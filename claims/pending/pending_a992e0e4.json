@@ -9,9 +9,46 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased metastatic potential",
+    "object_id": "MP:0001272"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001272",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0153676",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2064",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_L871",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "a992e0e4",
@@ -35,5 +77,8 @@
   "genotype": "BALB/c congenic Rosa26-LSL-Cas9 transgenic",
   "construct": "sgNf1 in TSAE1+mHer2 (Trp53 G809A/R270H)",
   "assay": "tail vein injection experimental metastasis assay; lung nodule counting",
-  "notes": "Context from preceding sentence and Fig. 3G-I legend: 'Cas9 transgenic mice received TVI of TSAE1 tumor cells with sgRNA mediated Nf1, Tsc1, or Tgfbr2 deletion' (5x10^4 TSAE1Her2+ cells via tail vein; n=10 mice per group; two-tailed Student's t-test)."
+  "notes": "Context from preceding sentence and Fig. 3G-I legend: 'Cas9 transgenic mice received TVI of TSAE1 tumor cells with sgRNA mediated Nf1, Tsc1, or Tgfbr2 deletion' (5x10^4 TSAE1Her2+ cells via tail vein; n=10 mice per group; two-tailed Student's t-test). Grounding (2026-12-27, Otto): SRI Name Resolver (NCBITaxon:9606 for canonical human gene IDs) + SRI Node Normalizer, EBI OLS4 (HPO/MP/GO/UBERON/CL/OBI), Cellosaurus API; RTX-KG2 edge check: 0 existing edges. Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MP:0001272 (TSAE1 = TS/A clone E1, CVCL_L871; lung = UBERON:0002048).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_L871",
+  "tissue_id": "UBERON:0002048"
 }

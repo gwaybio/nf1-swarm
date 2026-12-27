@@ -11,7 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005494",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0153676",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001272",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "799d3862",
@@ -34,5 +65,6 @@
   "tissue": "mammary fat pad; lung",
   "construct": "sgNf1 (CRISPR/Cas9 lentiGuide-Puro)",
   "assay": "orthotopic mammary fat pad transplantation; lung metastatic nodule counting; caliper tumor measurement",
-  "notes": "Athymic nude mice injected in MFP #2 with 2x10^5 4T1-C1 cells; Fig. 3B (n=7 per group, lung surface metastasis normalized to tumor mass, one-way ANOVA with Sidak's test) and Fig. 3C (n=9 per group)."
+  "notes": "Athymic nude mice injected in MFP #2 with 2x10^5 4T1-C1 cells; Fig. 3B (n=7 per group, lung surface metastasis normalized to tumor mass, one-way ANOVA with Sidak's test) and Fig. 3C (n=9 per group). Grounding (2026-12-27, Otto): SRI Name Resolver (NCBITaxon:9606 for canonical human gene IDs) + SRI Node Normalizer, EBI OLS4 (HPO/MP/GO/UBERON/CL/OBI), Cellosaurus API; RTX-KG2 edge check: 0 existing edges. 4T1-C1 is a Cas9-expressing subclone of 4T1 (CVCL_0125; cell_line_id left unset for subclone). Claim-only (semantic_triple: null): multi-outcome comparative perturbation (lung metastasis + primary tumor size; Nf1 KO vs Nf2 KO).",
+  "organism_id": "NCBITaxon:10090"
 }

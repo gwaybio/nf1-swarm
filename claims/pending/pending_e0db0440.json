@@ -9,9 +9,46 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Tofacitinib",
+    "subject_id": "CHEBI:71200",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "triple-negative breast carcinoma",
+    "object_id": "MONDO:0005494"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71200",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005494",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0153676",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3902",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "e0db0440",
@@ -36,5 +78,7 @@
   "genotype": "BALB/c congenic Rosa26-LSL-Cas9 transgenic",
   "construct": "sgNf1 vs sgNf2 (CRISPR/Cas9)",
   "assay": "CyTEK spectral flow cytometry; lung metastatic nodule counting normalized to tumor weight",
-  "notes": "Fig. 6I (n=4) and Fig. 6J (one-way ANOVA followed by Sidak's test). Dosing from Methods ('In vitro and in vivo mechanistic studies of the JAK-STAT pathway'): Tofacitinib 5 mg/kg i.p. three times a week starting day 5 after cancer cell injection."
+  "notes": "Fig. 6I (n=4) and Fig. 6J (one-way ANOVA followed by Sidak's test). Dosing from Methods ('In vitro and in vivo mechanistic studies of the JAK-STAT pathway'): Tofacitinib 5 mg/kg i.p. three times a week starting day 5 after cancer cell injection. Grounding (2026-12-27, Otto): SRI Name Resolver (NCBITaxon:9606 for canonical human gene IDs) + SRI Node Normalizer, EBI OLS4 (HPO/MP/GO/UBERON/CL/OBI), Cellosaurus API; RTX-KG2 edge check: 0 existing edges. Triple: CHEBI:71200 BENEFICIAL_IN_MODELS_OF MONDO:0005494 (RTX-KG2: 0 matches; genotype-specific to 4T1-sgNf1 vs 4T1-sgNf2).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000084"
 }

@@ -9,9 +9,41 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased metastatic potential",
+    "object_id": "MP:0001272"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001272",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0153676",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005494",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0125",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "2ea8caab",
@@ -34,5 +71,7 @@
   "tissue": "mammary fat pad; lung",
   "construct": "shNf1 lentiviral shRNA",
   "assay": "orthotopic mammary fat pad transplantation; Indian ink lung staining and metastatic nodule counting",
-  "notes": "Fig. 3D (Western blot confirmation of shRNA knockdown) and Fig. 3E (n=10 mice per group, two-tailed Student's t-test)."
+  "notes": "Fig. 3D (Western blot confirmation of shRNA knockdown) and Fig. 3E (n=10 mice per group, two-tailed Student's t-test). Grounding (2026-12-27, Otto): SRI Name Resolver (NCBITaxon:9606 for canonical human gene IDs) + SRI Node Normalizer, EBI OLS4 (HPO/MP/GO/UBERON/CL/OBI), Cellosaurus API; RTX-KG2 edge check: 0 existing edges. Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MP:0001272 (4T1 = CVCL_0125).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_0125"
 }

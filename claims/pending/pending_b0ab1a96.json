@@ -9,9 +9,36 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "basal-like breast carcinoma",
+    "object_id": "MONDO:0004984"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004984",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "b0ab1a96",
@@ -32,5 +64,6 @@
   "organism": "human",
   "tissue": "breast tumor",
   "assay": "TCGA-BRCA transcriptomic subtype analysis",
-  "notes": "From section 'Immune therapy targeting LAG3 and PD-L1 decreased metastatic progression of tumors with NF1, TSC1, and TβRII deficiency' (Fig. 7A, TCGA dataset; NF1 is listed as a Group I basal-low TSG in Table 1)."
+  "notes": "From section 'Immune therapy targeting LAG3 and PD-L1 decreased metastatic progression of tumors with NF1, TSC1, and TβRII deficiency' (Fig. 7A, TCGA dataset; NF1 is listed as a Group I basal-low TSG in Table 1). Grounding (2026-12-27, Otto): SRI Name Resolver (NCBITaxon:9606 for canonical human gene IDs) + SRI Node Normalizer, EBI OLS4 (HPO/MP/GO/UBERON/CL/OBI), Cellosaurus API; RTX-KG2 edge check: 0 existing edges. Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0004984 (RTX-KG2: 0 matches).",
+  "organism_id": "NCBITaxon:9606"
 }
