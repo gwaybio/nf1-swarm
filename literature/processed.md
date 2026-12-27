@@ -3651,3 +3651,4 @@
 | Yilmaz et al. (2013) Case Rep Neurol Med | 23533858 | 2 | 2026-12-27 | f3497e4b, 9897dd85 |
 | Lee et al. (2013) Mol Ecol | 23506114 | 8 | 2026-12-27 | pending_c432ab48, pending_a81627b7, pending_c107ac02, pending_5f77bdca, pending_110aa769, pending_be74fd5a, pending_9f233d1c, pending_2d9f9e33 |
 | Gregersen et al. (2012) — Goblet cell carcinoid in a patient with NF1 | 23304574 | 3 | 2026-12-27 | 4b081b7d, 5e2d10d0, 9a07c12e |
+| Mellert K, Uhl M, Högel J et al. (2011) — Genes (Basel) | 24710210 | 8 | 2026-12-27 | de267eaf, 0d4d2a1c, 5bd85893, ec5b9fae, 2a02a3dc, 9711c55f, 44540d5f, 15707058 |
