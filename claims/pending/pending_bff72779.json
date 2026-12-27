@@ -12,12 +12,38 @@
   "source_year": 2018,
   "source_date": "2018-01-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case report of a 35-year-old Korean man meeting NIH diagnostic criteria for NF1 ('The patient was compatible with NF1 based on the National Institutes of Health criteria [2]', Case description) and his two sisters ('his two sisters who showed clinical signs of NF1', Case description). Method context: 'Genomic DNA was isolated from peripheral white blood cells using a Flexigene DNA kit... Polymerase chain reaction (PCR) was performed using intronic primers for the 60 exons of the NF1 gene. Purified PCR products were sequenced with an ABI3730xl genetic analyzer... Mutations were identified by comparing with the reported cDNA reference sequence (GenBank accession number: NM_000267.3).' Population control context: 'No reports were found at this position in the National Center for Biotechnology Information and none of these novel sequence variations were found in 23 unrelated Koreans.' Note: the paper prints 'NF1c.6533delT' without a space and writes the predicted protein change as 'p.L2178XfsX641'. Authors explicitly state they could not determine whether this mutation correlates with pheochromocytoma because the two mutation-positive sisters showed no signs of pheochromocytoma and refused further evaluation.",
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "UniProtKB:P21359",
+      "label": "Protein",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case report of a 35-year-old Korean man meeting NIH diagnostic criteria for NF1 ('The patient was compatible with NF1 based on the National Institutes of Health criteria [2]', Case description) and his two sisters ('his two sisters who showed clinical signs of NF1', Case description). Method context: 'Genomic DNA was isolated from peripheral white blood cells using a Flexigene DNA kit... Polymerase chain reaction (PCR) was performed using intronic primers for the 60 exons of the NF1 gene. Purified PCR products were sequenced with an ABI3730xl genetic analyzer... Mutations were identified by comparing with the reported cDNA reference sequence (GenBank accession number: NM_000267.3).' Population control context: 'No reports were found at this position in the National Center for Biotechnology Information and none of these novel sequence variations were found in 23 unrelated Koreans.' Note: the paper prints 'NF1c.6533delT' without a space and writes the predicted protein change as 'p.L2178XfsX641'. Authors explicitly state they could not determine whether this mutation correlates with pheochromocytoma because the two mutation-positive sisters showed no signs of pheochromocytoma and refused further evaluation. Grounding (Otto, 2026-12-27): SRI Name Resolver/Node Normalizer & nf1_core_cache (NCBIGene:4763 NF1, MONDO:0018975 neurofibromatosis type 1, UniProtKB:P21359 Neurofibromin); NCBITaxon:9606; ECO:0000180 verified via ECO/OLS4; VariantValidator 4.0.1.dev7+gbdab9c72f normalized NM_000267.3:c.6533delT to NC_000017.11:g.31337536del / MANE Select NM_001042492.3:c.6596del / NP_001035957.1:p.(Leu2199Ter). tissue_id left null (peripheral white blood cells is a cell population, not a UBERON tissue); assay_id left null (composite PCR + Sanger sequencing). RTX-KG2 edge check (NCBIGene:4763|MONDO:0018975): 0 matches returned.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "Genetic analysis of the index patient detected a novel germline NF1c.6533delT in exon 43 of the NF1 gene, and the identical germline mutation was found in both sisters (other family members refused genetic analysis) (Fig. 3). This mutation resulted in a frame shift with shortening by 641 amino acids (p.L2178XfsX641).",
   "bel_notation": null,
@@ -26,12 +52,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,6 +76,12 @@
   "assay_id": null,
   "variant": {
     "text": "c.6533delT",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31337536del",
+    "mane_c_hgvs": "NM_001042492.3:c.6596del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Leu2199Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   }
 }
