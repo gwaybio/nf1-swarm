@@ -3582,3 +3582,4 @@
 | Bai Z, Qu Y, Shi L et al. (2021) Cell Death Dis | 34344877 | 9 | 2026-12-27 | 49c3dfcb, 0fb6a328, 5a63e443, b8abb915, 652ff350, 32045946, 89941796, 42e4a424, bd354f00 |
 | Laurent et al. (2021) Neurooncol Adv | 34131650 | 8 | 2026-12-27 | 3ea663e4, 939f815f, 473aafa5, dead94da, 798f129e, 5e422b1c, 8fc621b4, 61f29fe1 |
 | Zhang T, Han T, Dong Z et al. (2021) | 34046057 | 14 | 2026-12-27 | 11d763ff, 3d4cd09b, f17a29fc, e46ad5e5, 35ca84aa, 8b51bf43, 8bddfc36, 9937ef4a, 39b57984, 1a2ac36b, 2a575bf0, de39df80, 3101ee04, d6253349 |
+| Yethindra et al. (2021) Clin Case Rep | 33936702 | 7 | 2026-12-27 | 7f7360e8, 05ddd940, 4a587324, 16edc4cb, 34cd28dd, 128027f9, 4eb0da6f |
