@@ -12,7 +12,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001835",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +32,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "face",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001456",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +59,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Facial nerve paralysis was not encountered after the surgery. Postoperative appearance was improved.",
-  "notes": "From Results and Table 1 (single-center uncontrolled case series, 2011-2014; average follow-up 1 year). Internal paper discrepancy flagged: Abstract and Patients and methods report n = 3 facial NF1 patients, whereas Table 1 lists 4 facial NF1 rows (ages 31, 35, 39, 39; excised tumour weight 0.5-2.6 kg; 4/4 received copper needle haemostasis; 2/4 received preoperative embolisation; 0/4 re-bleeding). Full text obtained from PMC7949877 HTML."
+  "notes": "From Results and Table 1 (single-center uncontrolled case series, 2011-2014; average follow-up 1 year). Internal paper discrepancy flagged: Abstract and Patients and methods report n = 3 facial NF1 patients, whereas Table 1 lists 4 facial NF1 rows (ages 31, 35, 39, 39; excised tumour weight 0.5-2.6 kg; 4/4 received copper needle haemostasis; 2/4 received preoperative embolisation; 0/4 re-bleeding). Full text obtained from PMC7949877 HTML. Grounding (Otto, 2026-12-27): Claim-only (semantic_triple: null; measured surgical clinical outcome — no postoperative facial nerve paralysis and improved appearance — for a multidisciplinary surgical pathway with copper needle haemostasis, no Biolink predicate applies). Grounded neurofibromatosis type 1 -> MONDO:0018975 (Disease), facial paralysis -> MONDO:0001835 (Disease; preferred over HP:0010628 which normalizes to Bell's palsy MONDO:0005665), human -> NCBITaxon:9606, and face -> UBERON:0001456 via SRI Name Resolver + SRI Node Normalizer (batch_ground_lookup.py, 2026-12-27). Copper needle haemostasis is a surgical technique rather than a small-molecule drug and is not added as a Drug node. RTX-KG2 check: N/A (claim-only, no semantic triple)."
 }
