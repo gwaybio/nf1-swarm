@@ -3704,3 +3704,4 @@
 | Yamauchi T, Suka M (2023) | 38057084 | 8 | 2026-12-27 | ffcffe0e, b0d0b789, d08d6b63, 24a2de5d, 6d8fa7bc, 0acdb513, 75810ad4, 10e3885b |
 | López-Rivera et al. (2023) Brain | 36226386 | 4 | 2026-12-27 | a1cfa850, 06240699, 54e5d433, fb1f7f0e |
 | Xiao et al. (2021) J Surg Case Rep | 33815755 | 3 | 2026-12-27 | ca7eb83e, 23d9f413, 4899a3fe |
+| Alon et al. (2018) Oncotarget | 30131853 | 26 | 2026-12-27 | 038fd054, edef5a40, 6a0dd839, 671a1c35, c8c57c0f, 581f7e5f, 80c18f73, 9320608f, 12af25e0, e5559521, e442ab49, 0d19d927, 22b60153, 42c6c8fa, 9dfbbba2, 2ed5d410, e2effd45, eeff22db, 7cbca57e, 5136f986, c6704aba, 916e66ee, b69094d6, 71e12c70, f7621f16, f026689e |
