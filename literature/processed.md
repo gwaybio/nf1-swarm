@@ -3689,3 +3689,4 @@
 | Luijten et al. (2001) J Med Genet | 11476066 | 6 | 2026-12-27 | 09b07d19, 380677c4, f9735806, b1591561, 54987577, 12049fd1 |
 | LaDuca H et al. (2020) Genet Med | 31406321 | 2 | 2026-12-27 | 9acb34a9, 629104e1 |
 | Dorling et al. (2021) — N Engl J Med | 33471991 | 1 | 2026-12-27 | pending_8eb63a21 |
+| DeSisto J, Lucas JT Jr, Xu K et al. (2021) — Nat Commun | 34545084 | 4 | 2026-12-27 | pending_5495bd9c, pending_32529d3c, pending_61b6ec75, pending_51c4ba2b |
