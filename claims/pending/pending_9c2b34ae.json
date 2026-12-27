@@ -12,8 +12,21 @@
   "source_date": "2022-03-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1). Patient NF1 context from opening sentence of Case presentation: \"A 34-year-old female patient with neurofibromatosis type 1 (NF1) was admitted in our department of neurosurgery...\". Authors note that any causal correlation between RAI therapy and subsequent GBM was not established (\"not possible but rather evoked\").",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005075",
+      "name": "thyroid gland papillary carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1). Patient NF1 context from opening sentence of Case presentation: \"A 34-year-old female patient with neurofibromatosis type 1 (NF1) was admitted in our department of neurosurgery...\". Authors note that any causal correlation between RAI therapy and subsequent GBM was not established (\"not possible but rather evoked\"). Grounding (2026-12-27, SRI Name Resolver + Node Normalizer; MONDO, NCBITaxon, UBERON; edge_constraints.yaml v2.2): MONDO:0018975 (neurofibromatosis type 1), MONDO:0005075 (thyroid gland papillary carcinoma), NCBITaxon:9606 (Homo sapiens), UBERON:0002046 (thyroid gland). Radioactive iodine ablation therapy (RAI, 30 mCi) left ungrounded as a therapeutic modality without a specified compound/salt formulation. Claim-only (semantic_triple: null): measured clinical outcome (2-year recurrence-free and metastasis-free follow-up) following multimodal surgery (gross total thyroidectomy) plus RAI. RTX-KG2 check (2026-12-27): 0 edges for MONDO:0018975|MONDO:0005075.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +38,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "thyroid",
+  "tissue_id": "UBERON:0002046",
   "assay": "clinical follow-up examination"
 }
