@@ -3988,3 +3988,4 @@
 | Woo SH, Jung HK, Kim W et al. (2021) | 36238736 | 4 | 2026-12-27 | 29dbb106, 99414882, 39e1b681, ee3909b8 |
 | Chuang XE, Chan D, Oon ML et al. (2021) Ann R Coll Surg Engl | 33559560 | 3 | 2026-12-27 | 70c0b21d, 5aa1611a, 838b87f1 |
 | Beck et al. (2020) — J Surg Case Rep | 33391646 | 3 | 2026-12-27 | 96892c02, 9d4dbb97, 826fe725 |
+| Patel M, Patel D, Nehme C et al. (2020) — Cureus | 33269172 | 2 | 2026-12-27 | fc0fc637, 89bcb3dc |
