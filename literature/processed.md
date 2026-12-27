@@ -3407,3 +3407,4 @@
 | Gebreselassie KZ et al. (2025) | 41487805 | 2 | 2026-12-27 | 54f561c3, 3f8f49f5 |
 | Noordhoek et al. (2025) | 41464147 | 10 | 2026-12-27 | 0aefe3d0, 514bbaef, 2da72308, 7bc447d5, 67e253e4, c86cc701, 8e2413f1, a8e8745e, f7dca908, d8cdcce6 |
 | Yahia et al. (2026) Eur J Pediatr | 41540280 | 5 | 2026-12-27 | 35f0b454, 07e55228, 48be6b0c, afc51378, 3424428f |
+| Rabhi MA, Bouchlarhem S, Sbai AA et al. (2025) Radiol Case Rep — isolated sporadic non-NF1 myxoid neurofibroma of the nasal vestibule case report (37-year-old man explicitly without café-au-lait spots, axillary freckling, or family history of NF1; PMC12362367 full text read, no ErratumIn; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 40837390 | 0 | 2026-12-27 | 0 claims |
