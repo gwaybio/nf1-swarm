@@ -29,6 +29,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -148,13 +149,20 @@ def close_graphed_issues(
 
     closed: list[int] = []
     errors: list[dict] = []
-    if apply:
-        for item in closable:
+    if apply and closable:
+        def _close_one(item: dict) -> tuple[int, dict | None]:
             try:
                 close_issue(item["number"], item["pmid"], item["accepted_count"], sha, root=root)
-                closed.append(item["number"])
+                return item["number"], None
             except Exception as exc:
-                errors.append({"number": item["number"], "pmid": item["pmid"], "error": str(exc)})
+                return item["number"], {"number": item["number"], "pmid": item["pmid"], "error": str(exc)}
+
+        with ThreadPoolExecutor(max_workers=min(8, len(closable))) as pool:
+            for number, err in pool.map(_close_one, closable):
+                if err is None:
+                    closed.append(number)
+                else:
+                    errors.append(err)
 
     return {
         "mode": "apply" if apply else "dry_run",

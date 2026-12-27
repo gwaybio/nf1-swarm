@@ -138,3 +138,48 @@ def test_build_graph_only_autocloses_on_live_apply(monkeypatch):
     # 4. Live port --apply -> autocloses built_pmids
     assert B.main(["--apply"]) == 0
     assert autoclose_calls == [{"11111111"}]
+
+
+def test_close_graphed_issues_parallel_deterministic_order_and_error_handling(tmp_path: Path, monkeypatch):
+    import threading
+    import time
+
+    (tmp_path / "claims" / "accepted").mkdir(parents=True)
+    (tmp_path / "claims" / "pending").mkdir(parents=True)
+    open_issues = []
+    built = set()
+    for i in range(10):
+        num = 101 + i
+        pmid = str(20000000 + i)
+        built.add(pmid)
+        (tmp_path / "claims" / "accepted" / f"C{i + 1:04d}.json").write_text(
+            json.dumps({"source_pmid": f"PMID:{pmid}"})
+        )
+        open_issues.append({"number": num, "title": f"[DIRK] Paper {i} — PMID:{pmid}"})
+
+    monkeypatch.setattr(C, "fetch_open_issues", lambda root=tmp_path, limit=1000: open_issues)
+
+    lock = threading.Lock()
+    active = 0
+    peak = 0
+
+    def fake_close(number, pmid, accepted_count, commit_sha, root=tmp_path):
+        nonlocal active, peak
+        with lock:
+            active += 1
+            peak = max(peak, active)
+        # Sleep longer for lower issue numbers so completion order is reversed vs sorted input
+        time.sleep(0.01 * (112 - number))
+        with lock:
+            active -= 1
+        if number in (103, 107):
+            raise RuntimeError(f"gh failed for {number}")
+
+    monkeypatch.setattr(C, "close_issue", fake_close)
+    res = C.close_graphed_issues(root=tmp_path, built_pmids=built, apply=True, commit_sha="abc1234")
+    assert peak >= 2
+    assert res["eligible"] == 10
+    assert res["closed_count"] == 8
+    assert res["closed_issues"] == [101, 102, 104, 105, 106, 108, 109, 110]
+    assert [e["number"] for e in res["errors"]] == [103, 107]
+    assert all("gh failed" in e["error"] for e in res["errors"])

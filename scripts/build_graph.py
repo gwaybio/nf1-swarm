@@ -56,6 +56,14 @@ SPECS = ROOT / "scientific-governance" / "scientific-claim-rules"
 LINK_TYPES = ("HAS_SUBJECT", "HAS_OBJECT")
 COMPUTED = ("reinforced_by", "contradicted_by")        # taken from literature_history, not copied
 STALE_NODE_PROPS = ("extracted_by", "extraction_date", "curation_date", "curated_by", "graph_representation")
+BATCH_SIZE = 2000
+
+
+def _chunks(rows, size=None):
+    if size is None:
+        size = BATCH_SIZE
+    for i in range(0, len(rows), size):
+        yield rows[i : i + size]
 
 
 class BuildError(Exception):
@@ -235,6 +243,7 @@ def apply_plan(tx, plan):
         run("MATCH (c:Counter {name: $n}) SET c.value = CASE WHEN c.value >= $v THEN c.value ELSE $v END", n=name, v=floor)
     existing = {r["id"]: (r["label"], r["name"]) for r in tx.run(
         "MATCH (n) WHERE n.id IS NOT NULL RETURN n.id AS id, labels(n)[0] AS label, coalesce(n.name, n.symbol) AS name").data()}
+    entity_groups = defaultdict(list)
     for ident, label in plan["entities"].items():
         if ident in existing:
             if existing[ident][0] != label:
@@ -243,23 +252,61 @@ def apply_plan(tx, plan):
                 rep["names"]["seed"] += 1
                 continue
         nm = plan["names"].get(ident)
-        q = f"MERGE (n:{label} {{id: $id}})" + (f" SET n.{name_key(label)} = $name" if nm else "")
-        run(q, id=ident, name=nm)
         if nm:
+            entity_groups[(label, True)].append({"id": ident, "name": nm})
             rep["names"]["table"] += 1
         else:
+            entity_groups[(label, False)].append({"id": ident})
             rep["names"]["id only"].append((ident, label))
-    for p in plan["publications"].values():
-        run("MERGE (p:Publication {pmid: $pmid}) SET p += $props", pmid=p["pmid"], props={k: v for k, v in p.items() if k != "pmid"})
+    for (label, has_name), rows in sorted(entity_groups.items()):
+        if has_name:
+            q = f"UNWIND $rows AS row MERGE (n:{label} {{id: row.id}}) SET n.{name_key(label)} = row.name"
+        else:
+            q = f"UNWIND $rows AS row MERGE (n:{label} {{id: row.id}})"
+        for chunk in _chunks(rows):
+            run(q, rows=chunk)
+    pub_rows = [
+        {"pmid": p["pmid"], "props": {k: v for k, v in p.items() if k != "pmid"}}
+        for p in plan["publications"].values()
+    ]
+    for chunk in _chunks(pub_rows):
+        run("UNWIND $rows AS row MERGE (p:Publication {pmid: row.pmid}) SET p += row.props", rows=chunk)
+    claim_rows = [{"props": c["props"]} for c in plan["claims"]]
+    for chunk in _chunks(claim_rows):
+        run("UNWIND $rows AS row CREATE (c:Claim) SET c = row.props", rows=chunk)
+    extracted_rows = [{"claim_id": c["claim_id"], "pmid": c["pmid"]} for c in plan["claims"]]
+    for chunk in _chunks(extracted_rows):
+        run(
+            "UNWIND $rows AS row MATCH (c:Claim {claim_id: row.claim_id}), (p:Publication {pmid: row.pmid}) CREATE (c)-[:EXTRACTED_FROM]->(p)",
+            rows=chunk,
+        )
+    link_groups = defaultdict(list)
+    entities = plan["entities"]
     for c in plan["claims"]:
-        run("CREATE (c:Claim) SET c = $props", props=c["props"])
-        run("MATCH (c:Claim {claim_id: $id}), (p:Publication {pmid: $pmid}) CREATE (c)-[:EXTRACTED_FROM]->(p)", id=c["claim_id"], pmid=c["pmid"])
+        cid = c["claim_id"]
         for lt, ident in c["links"]:
-            run(f"MATCH (c:Claim {{claim_id: $id}}), (e {{id: $e}}) CREATE (c)-[:{lt}]->(e)", id=c["claim_id"], e=ident)
+            link_groups[(lt, entities[ident])].append({"claim_id": cid, "eid": ident})
+    for (lt, elabel), rows in sorted(link_groups.items()):
+        q = f"UNWIND $rows AS row MATCH (c:Claim {{claim_id: row.claim_id}}), (e:{elabel} {{id: row.eid}}) CREATE (c)-[:{lt}]->(e)"
+        for chunk in _chunks(rows):
+            run(q, rows=chunk)
+    edge_groups = defaultdict(list)
     for e in plan["edges"]:
-        pred, sl, ol = e["predicate"], e["slabel"], e["olabel"]
-        run(f"MATCH (a:{sl} {{id: $s}}), (b:{ol} {{id: $o}}) MERGE (a)-[r:{pred} {{result_polarity: $pol}}]->(b) "
-            "SET r.claim_ids = $ids, r.first_reported = $first", s=e["subject"], o=e["object"], pol=e["polarity"], ids=e["claim_ids"], first=e["first_reported"])
+        edge_groups[(e["slabel"], e["predicate"], e["olabel"])].append({
+            "subject": e["subject"],
+            "object": e["object"],
+            "polarity": e["polarity"],
+            "claim_ids": e["claim_ids"],
+            "first_reported": e["first_reported"],
+        })
+    for (sl, pred, ol), rows in sorted(edge_groups.items()):
+        q = (
+            f"UNWIND $rows AS row MATCH (a:{sl} {{id: row.subject}}), (b:{ol} {{id: row.object}}) "
+            f"MERGE (a)-[r:{pred} {{result_polarity: row.polarity}}]->(b) "
+            "SET r.claim_ids = row.claim_ids, r.first_reported = row.first_reported"
+        )
+        for chunk in _chunks(rows):
+            run(q, rows=chunk)
     for pred, spec in plan["edge_types"].items():
         if spec.get("biolink_predicate") and pred not in LINK_TYPES:
             props = {"biolink_predicate": spec["biolink_predicate"], **(spec.get("qualifier_slots") or {})}
@@ -277,10 +324,12 @@ def verify(tx, plan):
     add = lambda n, ok, d="": res.append((n, bool(ok), d))
     n_claims = len(plan["claims"])
     add("Claim nodes equal accepted files", _scalar(tx, "MATCH (c:Claim) RETURN count(c)") == n_claims, f"{n_claims}")
-    bad = 0
-    for c in plan["claims"]:
-        got = tx.run("MATCH (c:Claim {claim_id: $id}) RETURN properties(c) AS p", id=c["claim_id"]).single()["p"]
-        bad += got != c["props"]
+    got_claims = {
+        r["id"]: r["p"]
+        for r in tx.run("MATCH (c:Claim) RETURN c.claim_id AS id, properties(c) AS p").data()
+    }
+    want_claims = {c["claim_id"]: c["props"] for c in plan["claims"]}
+    bad = sum(got_claims.get(cid) != props for cid, props in want_claims.items())
     add("every Claim node holds exactly the schema properties of its file", bad == 0, f"{bad} differ")
     n_links = sum(len(c["links"]) for c in plan["claims"])
     add("HAS_SUBJECT + HAS_OBJECT links equal related_nodes entries", _scalar(tx, "MATCH (:Claim)-[r:HAS_SUBJECT|HAS_OBJECT]->() RETURN count(r)") == n_links, f"{n_links}")

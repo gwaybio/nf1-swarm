@@ -250,3 +250,157 @@ def test_schema_only_runs_every_schema_statement_and_reports_the_difference(monk
     out = capsys.readouterr().out
     assert "dropped: ['old']" in out and "created: ['new']" in out and "kept:    ['a']" in out
     assert not any("MATCH (n)" in q or "DETACH" in q for q in sess.ran)
+
+
+def test_apply_plan_batches_with_unwind_and_labels_all_entity_lookups(monkeypatch):
+    monkeypatch.setattr(B, "BATCH_SIZE", 2)
+    calls = []
+
+    class FakeResult:
+        def __init__(self, rows=None):
+            self._rows = rows or []
+        def consume(self):
+            return None
+        def data(self):
+            return self._rows
+
+    class FakeTx:
+        def run(self, q, **kwargs):
+            calls.append((q, kwargs))
+            if "coalesce(n.name, n.symbol) AS name" in q:
+                return FakeResult([{"id": "HGNC:7765", "label": "Gene", "name": "NF1"}])
+            return FakeResult()
+
+    plan = {
+        "seed_files": [],
+        "counters": {"claim_id": 3, "rejection_id": 0},
+        "entities": {
+            "HGNC:7765": "Gene",
+            "HGNC:11998": "Gene",
+            "MONDO:0018975": "Disease",
+            "HP:0000957": "Phenotype",
+        },
+        "names": {
+            "HGNC:11998": "TP53",
+            "MONDO:0018975": "neurofibromatosis type 1",
+        },
+        "publications": {
+            "11111111": {"pmid": "11111111", "year": 2020},
+            "22222222": {"pmid": "22222222", "year": 2021},
+            "33333333": {"pmid": "33333333", "year": 2022},
+        },
+        "claims": [
+            {"claim_id": "C0001", "props": {"claim_id": "C0001"}, "pmid": "11111111",
+             "links": [("HAS_OBJECT", "MONDO:0018975"), ("HAS_SUBJECT", "HGNC:7765")], "triple": True},
+            {"claim_id": "C0002", "props": {"claim_id": "C0002"}, "pmid": "22222222",
+             "links": [("HAS_OBJECT", "MONDO:0018975"), ("HAS_SUBJECT", "HGNC:11998")], "triple": True},
+            {"claim_id": "C0003", "props": {"claim_id": "C0003"}, "pmid": "33333333",
+             "links": [("HAS_OBJECT", "HP:0000957"), ("HAS_SUBJECT", "HGNC:7765")], "triple": True},
+        ],
+        "edges": [
+            {"subject": "HGNC:7765", "predicate": "CAUSES", "object": "MONDO:0018975", "polarity": "positive",
+             "slabel": "Gene", "olabel": "Disease", "claim_ids": ["C0001"], "first_reported": "2020-01-01"},
+            {"subject": "HGNC:11998", "predicate": "CAUSES", "object": "MONDO:0018975", "polarity": "positive",
+             "slabel": "Gene", "olabel": "Disease", "claim_ids": ["C0002"], "first_reported": "2021-01-01"},
+            {"subject": "HGNC:7765", "predicate": "CAUSES", "object": "MONDO:0018975", "polarity": "negative",
+             "slabel": "Gene", "olabel": "Disease", "claim_ids": ["C0003"], "first_reported": "2022-01-01"},
+        ],
+        "edge_types": {
+            "CAUSES": {"biolink_predicate": "biolink:causes", "qualifier_slots": {}},
+        },
+    }
+
+    rep = B.apply_plan(FakeTx(), plan)
+    assert rep["names"] == {"seed": 1, "table": 2, "id only": [("HP:0000957", "Phenotype")]}
+
+    queries = [q for q, _ in calls]
+    # No unlabelled entity MATCH scans anywhere
+    assert not any("(e {id:" in q or "(n {id:" in q for q in queries)
+
+    # Entity UNWIND queries set symbol for Gene, name for Disease, and nothing for id-only Phenotype
+    assert any("UNWIND $rows AS row MERGE (n:Gene {id: row.id}) SET n.symbol = row.name" == q for q in queries)
+    assert any("UNWIND $rows AS row MERGE (n:Disease {id: row.id}) SET n.name = row.name" == q for q in queries)
+    assert any("UNWIND $rows AS row MERGE (n:Phenotype {id: row.id})" == q for q in queries)
+
+    # Publications, Claims, EXTRACTED_FROM are batched into chunks of <= 2 (3 items -> 2 calls each)
+    pub_calls = [kw["rows"] for q, kw in calls if "MERGE (p:Publication {pmid: row.pmid})" in q]
+    assert [len(r) for r in pub_calls] == [2, 1]
+    claim_calls = [kw["rows"] for q, kw in calls if "CREATE (c:Claim) SET c = row.props" in q]
+    assert [len(r) for r in claim_calls] == [2, 1]
+    ext_calls = [kw["rows"] for q, kw in calls if "CREATE (c)-[:EXTRACTED_FROM]->(p)" in q]
+    assert [len(r) for r in ext_calls] == [2, 1]
+
+    # HAS_SUBJECT / HAS_OBJECT links use entity labels and batch via UNWIND
+    subj_gene = [kw["rows"] for q, kw in calls
+                 if q == "UNWIND $rows AS row MATCH (c:Claim {claim_id: row.claim_id}), (e:Gene {id: row.eid}) CREATE (c)-[:HAS_SUBJECT]->(e)"]
+    assert [len(r) for r in subj_gene] == [2, 1]
+    obj_dis = [kw["rows"] for q, kw in calls
+               if q == "UNWIND $rows AS row MATCH (c:Claim {claim_id: row.claim_id}), (e:Disease {id: row.eid}) CREATE (c)-[:HAS_OBJECT]->(e)"]
+    assert [len(r) for r in obj_dis] == [2]
+    obj_pheno = [kw["rows"] for q, kw in calls
+                 if q == "UNWIND $rows AS row MATCH (c:Claim {claim_id: row.claim_id}), (e:Phenotype {id: row.eid}) CREATE (c)-[:HAS_OBJECT]->(e)"]
+    assert [len(r) for r in obj_pheno] == [1]
+
+    # Summary edges grouped by (slabel, predicate, olabel) and batched into chunks of <= 2
+    edge_calls = [kw["rows"] for q, kw in calls if "MERGE (a)-[r:CAUSES {result_polarity: row.polarity}]->(b)" in q]
+    assert [len(r) for r in edge_calls] == [2, 1]
+
+
+def test_verify_fetches_all_claim_properties_in_one_bulk_query():
+    def _run_verify(claim_rows):
+        queries = []
+
+        class FakeResult:
+            def __init__(self, single_val=None, rows=None):
+                self._single = single_val
+                self._rows = rows or []
+            def single(self):
+                return [self._single]
+            def data(self):
+                return self._rows
+
+        class FakeTx:
+            def run(self, q, **kwargs):
+                queries.append(q)
+                if q == "MATCH (c:Claim) RETURN count(c)":
+                    return FakeResult(single_val=len(claim_rows))
+                if q == "MATCH (c:Claim) RETURN c.claim_id AS id, properties(c) AS p":
+                    return FakeResult(rows=claim_rows)
+                if "HAS_SUBJECT|HAS_OBJECT" in q:
+                    return FakeResult(single_val=0)
+                if "EXTRACTED_FROM" in q and "count(r)" in q:
+                    return FakeResult(single_val=len(claim_rows))
+                if "MATCH (p:Publication)" in q:
+                    return FakeResult(single_val=0)
+                if "WHERE e.claim_ids IS NOT NULL" in q:
+                    return FakeResult(rows=[])
+                if "MATCH (c:Counter)" in q:
+                    return FakeResult(rows=[{"n": "claim_id", "v": 2}])
+                return FakeResult(single_val=0)
+
+        plan = {
+            "claims": [
+                {"claim_id": "C0001", "props": {"claim_id": "C0001", "status": "accepted"}, "links": [], "triple": False},
+                {"claim_id": "C0002", "props": {"claim_id": "C0002", "status": "accepted"}, "links": [], "triple": False},
+            ],
+            "publications": {},
+            "edges": [],
+            "counters": {"claim_id": 2},
+        }
+        return B.verify(FakeTx(), plan), queries
+
+    checks_ok, queries_ok = _run_verify([
+        {"id": "C0001", "p": {"claim_id": "C0001", "status": "accepted"}},
+        {"id": "C0002", "p": {"claim_id": "C0002", "status": "accepted"}},
+    ])
+    assert queries_ok.count("MATCH (c:Claim) RETURN c.claim_id AS id, properties(c) AS p") == 1
+    assert not any("{claim_id: $id}" in q for q in queries_ok)
+    prop_check = dict((name, (ok, detail)) for name, ok, detail in checks_ok)["every Claim node holds exactly the schema properties of its file"]
+    assert prop_check == (True, "0 differ")
+
+    # 1 mismatched property + 1 missing claim -> 2 differ
+    checks_bad, _ = _run_verify([
+        {"id": "C0001", "p": {"claim_id": "C0001", "status": "wrong"}},
+    ])
+    prop_check_bad = dict((name, (ok, detail)) for name, ok, detail in checks_bad)["every Claim node holds exactly the schema properties of its file"]
+    assert prop_check_bad == (False, "2 differ")
