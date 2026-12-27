@@ -3351,3 +3351,4 @@
 | Smith AE et al. (2021) Nat Commun | 34795269 | 12 | 2026-12-26 | 95f11adc, 20391156, 23bccd24, f6ad561e, df155799, 347195f6, 9b4bf403, ff9db013, 5de7d358, 8db272ff, cf049e1f, 1bbe6a2b |
 | McGlinchey et al. (1982) | 6808470 | 1 | 2026-12-26 | pending_2f0dd9eb |
 | Oikonomou A, Mikroulis D, Mintzopoulou P et al. (2013) | 23533906 | 3 | 2026-12-26 | pending_2a26a231, pending_c49246c8, pending_21664ea3 |
+| Hsu A, Han S (2015) Clin Case Rep | 26734134 | 3 | 2026-12-26 | pending_b15e0b57, pending_693c21d1, pending_c47cea8a |
