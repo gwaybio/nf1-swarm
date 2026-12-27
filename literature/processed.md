@@ -4008,3 +4008,4 @@
 | Top Karti et al. (2021) Neuroophthalmology | 34483408 | 2 | 2026-12-27 | 7844f65d, e6a3fe21 |
 | Calvão J et al. (2019) BMJ Case Rep | 31712230 | 1 | 2026-12-27 | 0d41c8d7 |
 | Jung et al. (2019) | 31620615 | 4 | 2026-12-27 | pending_e0743fbd, pending_1318e3ce, pending_50539b35, pending_255710c5 |
+| Kalayanamitra R et al. (2019) Cureus | 31417813 | 2 | 2026-12-27 | a65b5359, c39ef794 |
