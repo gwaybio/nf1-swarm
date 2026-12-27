@@ -3707,3 +3707,4 @@
 | Alon et al. (2018) Oncotarget | 30131853 | 26 | 2026-12-27 | 038fd054, edef5a40, 6a0dd839, 671a1c35, c8c57c0f, 581f7e5f, 80c18f73, 9320608f, 12af25e0, e5559521, e442ab49, 0d19d927, 22b60153, 42c6c8fa, 9dfbbba2, 2ed5d410, e2effd45, eeff22db, 7cbca57e, 5136f986, c6704aba, 916e66ee, b69094d6, 71e12c70, f7621f16, f026689e |
 | Song CQ, Li Y, Mou H et al. (2017) — Gastroenterology | 27956228 | 11 | 2026-12-27 | 0f050ad5, 9501a0e5, 71a44941, 29a893ef, 69ee8344, 638e7472, bdb5f66b, 8a81064e, 92e84d3d, 480b7cdf, b9d4c51b |
 | Shi X, Sun Y, Shen C et al. (2022) — Cell Discov | 36344509 | 3 | 2026-12-27 | pending_a32ecfcc, pending_341a1a03, pending_cd4c5aee |
+| Pardej et al. (2026) — Cerebellum | 41667872 | 7 | 2026-12-27 | pending_5dc81bfa, pending_87cb340a, pending_0acff573, pending_fa34967f, pending_813ec6d8, pending_07ee631b, pending_91c546ef |
