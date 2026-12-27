@@ -8,7 +8,23 @@
   "source_date": "2020-08-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005191",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,20 +35,25 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
   "pending_id": "185c7097",
   "claim_text": "Among human melanoma brain metastases (MBM) profiled by targeted next-generation sequencing and stratified by TCGA molecular subgroups, the NF1-mutated subgroup exhibited a significantly higher rate of SWI/SNF pathway alterations compared to NF1 wild-type MBM (60.0% vs. 11.6%, p = 0.003).",
@@ -43,5 +64,5 @@
   "tissue": "brain",
   "assay": "next-generation sequencing (Illumina NextSeq 592-gene / MiSeq 45-gene panel)",
   "source_quote": "Amongst the NF1 mutated subgroup, we noted higher rates of alterations among the SWI/SNF pathway, compared to NF1 wild type (60.0% v 11.6%, p = .003).",
-  "notes": "Context from preceding sentence (Results, Signaling pathway analysis by anatomic site and molecular subgroup): \"We then analyzed the 7 specific pathways among MBM samples stratified by TCGA molecular subgroups.\" Overall MBM cohort n=132 (exact NF1-mutated vs NF1 wild-type subgroup n not reported in main text; Supplementary Table 1 not included in PMC text). Pathway considered altered if at least one GO/KEGG-assigned gene contained a genetic alteration; dichotomous outcomes compared by Fisher exact or Pearson Chi-square test with Benjamini-Hochberg FDR adjustment (Materials and Methods)."
+  "notes": "Context from preceding sentence (Results, Signaling pathway analysis by anatomic site and molecular subgroup): \"We then analyzed the 7 specific pathways among MBM samples stratified by TCGA molecular subgroups.\" Overall MBM cohort n=132 (exact NF1-mutated vs NF1 wild-type subgroup n not reported in main text; Supplementary Table 1 not included in PMC text). Pathway considered altered if at least one GO/KEGG-assigned gene contained a genetic alteration; dichotomous outcomes compared by Fisher exact or Pearson Chi-square test with Benjamini-Hochberg FDR adjustment (Materials and Methods). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer + EBI OLS4 (accessed 2026-12-27); claim-only (semantic_triple: null per DESIGN.md A7) because subgroup co-alteration rate comparison between NF1-mutated and NF1 wild-type MBM for the paper's custom GO/KEGG SWI/SNF gene set has no matching Biolink predicate in edge_constraints.yaml (SWI/SNF complex GO:0016514 is a CellularComponent, not a Pathway). NF1 -> NCBIGene:4763, melanoma brain metastases -> MONDO:0005191 (metastatic melanoma; brain site in tissue_id UBERON:0000955), cutaneous melanoma phenotype -> HP:0012056, organism -> NCBITaxon:9606, assay -> OBI:0000626 (DNA sequencing). RTX-KG2 edge check (NCBIGene:4763 | MONDO:0005191): 0 edges returned."
 }

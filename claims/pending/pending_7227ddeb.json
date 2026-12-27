@@ -8,31 +8,58 @@
   "source_date": "2020-08-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005191",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "metastatic melanoma",
+    "object_id": "MONDO:0005191"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
   "pending_id": "7227ddeb",
   "claim_text": "In a retrospective Caris Life Sciences cohort of 132 human melanoma brain metastases (MBM) profiled by targeted next-generation sequencing, NF1 was among the most frequently altered genes, with alterations detected in 18.9% of MBM samples.",
@@ -43,5 +70,5 @@
   "tissue": "brain",
   "assay": "next-generation sequencing (Illumina NextSeq 592-gene / MiSeq 45-gene panel)",
   "source_quote": "Among MBM samples as well, the most frequently altered genes were: BRAF (52.4%), NRAS (26.6%), CDKN2A (23.3%), NF1 (18.9%), and TP53 (18.0%).",
-  "notes": "Cohort denominator: n=132 MBM samples from Caris Life Sciences tissue repository (Results, Patient demographics: \"A total of 2,067 cutaneous melanoma samples were included in this analysis: 132 MBM, 745 PCM and 1190 ECM\"). NGS performed on FFPE tumor DNA using Illumina NextSeq (592-gene) or MiSeq (45-gene) panels; copy number variants generated only for 592-gene panel (Materials and Methods, Next-generation sequencing). Authors note potential selection bias from clinical decision-making profiling repository and lack of clinical outcomes data (Discussion)."
+  "notes": "Cohort denominator: n=132 MBM samples from Caris Life Sciences tissue repository (Results, Patient demographics: \"A total of 2,067 cutaneous melanoma samples were included in this analysis: 132 MBM, 745 PCM and 1190 ECM\"). NGS performed on FFPE tumor DNA using Illumina NextSeq (592-gene) or MiSeq (45-gene) panels; copy number variants generated only for 592-gene panel (Materials and Methods, Next-generation sequencing). Authors note potential selection bias from clinical decision-making profiling repository and lack of clinical outcomes data (Discussion). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer + EBI OLS4 (accessed 2026-12-27); NF1 -> NCBIGene:4763, melanoma brain metastases -> MONDO:0005191 (metastatic melanoma; no specific MONDO term for melanoma brain metastasis, brain site captured by tissue_id UBERON:0000955), cutaneous melanoma phenotype -> HP:0012056, organism -> NCBITaxon:9606, assay -> OBI:0000626 (DNA sequencing). RTX-KG2 edge check (NCBIGene:4763 | MONDO:0005191): 0 edges returned."
 }
