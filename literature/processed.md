@@ -3914,3 +3914,4 @@
 | Florou et al. (2023) — Cureus | 38152792 | 2 | 2026-12-27 | e729db58, 409cf07c |
 | Guida et al. (2023) | 38145120 | 4 | 2026-12-27 | bbff811e, 3c10ffa2, aae4bfdc, b7ee0f0c |
 | Suzuki et al. (2024) | 38259702 | 3 | 2026-12-27 | 36eec9ca, 05ba4e8f, 1725c809 |
+| Jawad A, Hannouneh ZA, Soqia J et al. (2023) — Ann Med Surg (Lond) | 37915684 | 3 | 2026-12-27 | 0f914edf, f0276720, 91de37f2 |
