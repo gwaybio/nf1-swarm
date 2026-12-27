@@ -3567,3 +3567,4 @@
 | Kosako H, Yamashita Y, Tanaka K et al. (2022) — Medicina (Kaunas) | 36557032 | 4 | 2026-12-27 | 0835d6bd, 95ac1f81, 17c69f31, 8c02ab08 |
 | Bewley et al. (2022) — Neurol Genet | 37435433 | 5 | 2026-12-27 | a267bd6d, bf9727fb, 26698e8b, fb07fbf1, 93a1bb6d |
 | Su et al. (2022) Mol Cell | 35613620 | 9 | 2026-12-27 | pending_2492e4b1, pending_bafeee67, pending_fea06530, pending_82f96c39, pending_de8eb4e5, pending_de95a03b, pending_cbece699, pending_3332207b, pending_edc3f3c8 |
+| Tian et al. (2023) Cancer Med | 35702826 | 19 | 2026-12-27 | 74d09366, 94d23a6c, ad80801a, abaf1236, d7ed1e72, a5c5e502, d53758d4, 2c1c52fe, 70873b43, 9b494180, 23c8268b, bd1c9179, 1fbf42f6, 4fc4febc, f4530fad, 8e900c46, 0d559c6f, 3d8390bb, 15116f68 |
