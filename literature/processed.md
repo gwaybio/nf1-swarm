@@ -3449,3 +3449,4 @@
 | Armstrong AE et al. (2023) BMC Cancer | 37328781 | 16 | 2026-12-27 | 5c03e89f, 16a7a729, 28e1d7b1, 48cada07, 8d1b62e9, 8e9a8d9d, 02cd130b, b1549940, 5548a6ee, 26f1c2f0, 490c00cc, a7488116, 36475581, 1a6a6cb5, 4e97fe00, c3160fc6 |
 | Azadi JR, Fishman EK (2020) | 33778620 | 2 | 2026-12-27 | 20ca73bc, d0599421 |
 | Cosmo E, Frizziero L, Miglionico G et al. (2022) | 35326581 | 8 | 2026-12-27 | 2f34edc6, d2ea46cb, 9f7c3610, 8555d6dd, 2641c708, b83c8d2e, a83ab20e, edac62c9 |
+| de Blank et al. (2020) Genet Med — Late morbidity and mortality in adult survivors of childhood glioma with NF1 | 32572180 | 15 | 2026-12-27 | 25f25c3d, cb5db874, ea31ed2b, 80b5432a, d39eae14, 8212e801, aa6ed8b2, e3fe323c, b4dce261, c63cce0e, 6ccb8d54, 040d85af, fd370b00, d172005a, c0a08110 |
