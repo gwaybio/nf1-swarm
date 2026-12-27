@@ -3269,3 +3269,4 @@
 | Zhang Z, Chen X, Zhou R et al. (2020) BMC Pediatr | 32357851 | 3 | 2026-12-26 | 9ab3859e, 97c31884, 2cc8a098 |
 | Gousias et al. (2010) Radiat Oncol | 21106096 | 8 | 2026-12-26 | pending_036bca79, pending_dbe05cf8, pending_cacb282a, pending_e621c0c0, pending_eb52d77f, pending_1964f398, pending_1bd440b0, pending_c733ca60 |
 | Tati et al. (2011) Indian J Surg | 22654338 | 3 | 2026-12-26 | 46610ebc, 2f4be18b, 78a170d8 |
+| Foley et al. (2015) Case Rep Surg | 25893129 | 4 | 2026-12-26 | da0e1c59, 3a0a7200, 5c5d798d, 82ab1e06 |
