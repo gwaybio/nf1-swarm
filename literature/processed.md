@@ -3941,3 +3941,4 @@
 | Hamdani O, Al-Yahyai B, Stephen E et al. (2022) — Sultan Qaboos Univ Med J | 36407713 | 1 | 2026-12-27 | pending_3145198d |
 | AlAnsari et al. (2022) — AME Case Rep | 36339910 | 4 | 2026-12-27 | 8aadbe5e, cb78c2a3, e0890744, da3d7245 |
 | Baddi et al. (2022) — Cureus | 36321000 | 3 | 2026-12-27 | d94de9dc, 262b28a5, 414bd904 |
+| Orciulo et al. (2022) Acta Biomed — Twig-like middle cerebral artery in a case of NF1 | 36239750 | 5 | 2026-12-27 | d8d67efa, c59a2c04, 32787615, ce27876c, ab7ba330 |
