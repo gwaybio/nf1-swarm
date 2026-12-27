@@ -3273,3 +3273,4 @@
 | Chen et al. (2024) — J Mol Neurosci | 39373898 | 11 | 2026-12-26 | c923abf9, 84a4dde3, 33bbe84c, 52f98c15, b1208a8f, 830532ff, ef912ae8, 17b8de77, d4982384, 42958f51, b70fb6ef |
 | Shekar TY, Gole G, Prabhala S et al. (2010) — J Surg Tech Case Rep | 22091342 | 2 | 2026-12-26 | pending_fb35c20d, pending_131697e4 |
 | Denayer et al. (2011) Am J Med Genet C Semin Med Genet | 21495177 | 8 | 2026-12-26 | 35e56090, 7167a881, a7057c04, a2d4b3a4, a5dd4c22, d78523e9, 7c13a625, cbd6f2e8 |
+| Finsterer et al. (2013) Int J Gen Med | 24043952 | 3 | 2026-12-26 | 568b3ab0, fbd2052b, d2139b5d |
