@@ -4044,3 +4044,4 @@
 | Dobran et al. (2017) Case Rep Med | 28250774 | 3 | 2026-12-27 | 4c64d01a, 27e9a2da, 29a5dcfc |
 | Pandey et al. (2017) | 28381935 | 2 | 2026-12-27 | 091a366e, eaaf8b0e |
 | Sequeira T et al. (2016) BMJ Case Rep | 27797864 | 3 | 2026-12-27 | pending_64fce60b, pending_5a6cafea, pending_945c1cb2 |
+| Shimada Y, Horiguchi M (2016) Case Rep Ophthalmol | 27721788 | 3 | 2026-12-27 | 3e052474, 724deb8e, e82ae1d8 |
