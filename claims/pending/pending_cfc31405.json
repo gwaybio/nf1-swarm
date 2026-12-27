@@ -12,12 +12,39 @@
   "source_year": 2016,
   "source_date": "2016-10-12",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (Case Report section): 23-year-old woman with clinically and genetically confirmed NF1 (heterozygous NF1 c.2970_2972delAAT) and intramedullary T1-T12 spinal cord pilomyxoid astrocytoma who underwent T4-T8 laminectomy with subtotal excision before carboplatin; radiotherapy was avoided due to NF1-associated risk of secondary malignancies. Note: Abstract and Case Report text report 11-month follow-up, Fig. 1c shows MRI 9 months after initiating chemotherapy, and Table 1 lists 'maintained a PR at 6-month follow-up'.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016692",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (Case Report section): 23-year-old woman with clinically and genetically confirmed NF1 (heterozygous NF1 c.2970_2972delAAT) and intramedullary T1-T12 spinal cord pilomyxoid astrocytoma who underwent T4-T8 laminectomy with subtotal excision before carboplatin; radiotherapy was avoided due to NF1-associated risk of secondary malignancies. Note: Abstract and Case Report text report 11-month follow-up, Fig. 1c shows MRI 9 months after initiating chemotherapy, and Table 1 lists 'maintained a PR at 6-month follow-up'. Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (CHEBI:31355 Carboplatin, MONDO:0016692 pilomyxoid astrocytoma, UBERON:0002240 spinal cord) and nf1_core_cache (NCBIGene:4763, MONDO:0018975, NCBITaxon:9606). RTX-KG2 (2026-12-27): 0 edges for CHEBI:31355|MONDO:0016692. variant_normalizer.py (2026-12-27): not normalized because no reference sequence is stated in the paper.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "carboplatin",
+    "subject_id": "CHEBI:31355",
+    "predicate": "TREATS",
+    "object": "pilomyxoid astrocytoma",
+    "object_id": "MONDO:0016692"
+  },
   "source_tier": "primary",
   "source_quote": "The patient was then treated with intravenous carboplatin 560 mg/m2 administered every 4 weeks. At the 11-month follow-up, the patient maintained a partial radiographic response and had returned to her neurologic baseline.",
   "bel_notation": null,
@@ -26,12 +53,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spinal cord",
+  "tissue_id": "UBERON:0002240",
   "variant": {
     "text": "c.2970_2972delAAT",
     "reference_sequence": "not stated"
