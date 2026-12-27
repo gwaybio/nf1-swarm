@@ -3965,3 +3965,4 @@
 | Grosek et al. (2022) — J Minim Access Surg | 35046164 | 4 | 2026-12-27 | pending_44829e75, pending_4e74b71b, pending_64763399, pending_aa95e460 |
 | Kim Y, Malicki D, Levy M et al. (2022) BMJ Case Rep | 35228248 | 6 | 2026-12-27 | 123e80bc, 2a0987d8, c09599f8, 03291dd8, 6e4b4d42, 6fa99be5 |
 | Shimoyama et al. (2021) — Medicine (Baltimore) | 34941051 | 2 | 2026-12-27 | pending_2e3145f6, pending_74f51fee |
+| Aggarwal K, Fine K, Wong D (2021) — Cureus | 34745780 | 2 | 2026-12-27 | 9e001e3f, 02fc3415 |
