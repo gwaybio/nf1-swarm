@@ -3786,3 +3786,4 @@
 | Baudou E, Nemmi F, Peran P et al. (2022) — J Neurodev Disord | 35232382 | 6 | 2026-12-27 | 311970ec, 3223fffd, da8f742c, fde11cf1, ecd55c86, 3b2bbfe0 |
 | Castiglioni et al. (2022) — J Vet Diagn Invest | 35291897 | 2 | 2026-12-27 | pending_fb82eaab, pending_7e8934c4 |
 | Mançano AD (2022) Radiol Bras | 35210668 | 8 | 2026-12-27 | 88fec6a9, 0e86d06d, 11ebb35d, a18a5bea, 83cf535d, 925554f4, d3d6553b, 990788db |
+| Tak E, Kim M, Cho Y et al. (2022) Oncol Rep | 34779495 | 14 | 2026-12-27 | pending_fa2b5e2c, pending_9016d222, pending_99b7ef99, pending_8804fbc7, pending_a45f829f, pending_2c0ff64f, pending_aa39dad5, pending_cb2c20f0, pending_65cc2a41, pending_93517bd8, pending_e0b73f90, pending_bd7514aa, pending_6759516e, pending_234aaa07 |
