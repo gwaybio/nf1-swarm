@@ -3896,3 +3896,4 @@
 | Garland et al. (2024) Cureus | 39835036 | 4 | 2026-12-27 | pending_f8ffa689, pending_8c9024e1, pending_55b2bd7e, pending_14ebf26d |
 | Slaymaker CP, Channagiri Srinivas B, Reddy P et al. (2025) ACG Case Rep J | 39839256 | 2 | 2026-12-27 | 4376d93e, 8b96bdeb |
 | Dang QL, Fairman AS (2025) — J Vasc Surg Cases Innov Tech | 39659826 | 5 | 2026-12-27 | c16b5982, 8b083669, bee5505a, 5f6db9ff, d16c016b |
+| Desouky et al. (2024), Cureus — Urinary retention from pelvic mass in NF1 | 39655114 | 2 | 2026-12-27 | b615dedf, 4a705b42 |
