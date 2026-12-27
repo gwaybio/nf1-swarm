@@ -15,18 +15,50 @@
   "source_quote": "We present the case of a 76-year-old man with NF1, diagnosed with conjunctival B-cell NHL compatible with EMZL with plasmacytoid differentiation and a monoclonal IgM paraprotein of 1160 mg/dl, without any systemic involvement.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0007650",
+      "name": "MALT lymphoma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0015759",
+      "name": "B-cell non-Hodgkin lymphoma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0005508",
+      "name": "Monoclonal elevation of circulating IgM concentration",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "conjunctiva",
+  "tissue_id": "UBERON:0001811",
   "assay": "histological and immunophenotypical analysis",
-  "notes": "Single clinical case report (n=1, 76-year-old male with NF1 since childhood; mild NF1 manifestations, no prior systemic neoplasia). Mass originated from the \"upper nasal bulbar conjunctiva\" and developed over six months (Case presentation); orbit and brain MRI with paramagnetic contrast ruled out \"intraneural spread of the tumor or invasion into extraocular muscles\" (Case presentation). Diagnosis confirmed by \"histological and immunophenotypical analysis\" after surgical excisional biopsy (Case presentation). Authors note in Conclusions that it is plausible NF1 and conjunctival EMZL manifested as distinct entities and that rarity prevents establishing a conclusive etiological correlation.",
+  "notes": "Single clinical case report (n=1, 76-year-old male with NF1 since childhood; mild NF1 manifestations, no prior systemic neoplasia). Mass originated from the \"upper nasal bulbar conjunctiva\" and developed over six months (Case presentation); orbit and brain MRI with paramagnetic contrast ruled out \"intraneural spread of the tumor or invasion into extraocular muscles\" (Case presentation). Diagnosis confirmed by \"histological and immunophenotypical analysis\" after surgical excisional biopsy (Case presentation). Authors note in Conclusions that it is plausible NF1 and conjunctival EMZL manifested as distinct entities and that rarity prevents establishing a conclusive etiological correlation. Grounded by Otto (2026-12-27) using SRI Name Resolver / Node Normalizer (live API) and EBI OLS4 (MONDO, HPO, UBERON; live API): NF1 -> MONDO:0018975, extranodal marginal zone B-cell lymphoma (EMZL) -> MONDO:0007650 (MALT lymphoma), B-cell non-Hodgkin lymphoma -> MONDO:0015759, monoclonal IgM paraprotein -> HP:0005508 (Monoclonal elevation of circulating IgM concentration; kept as HPO Phenotype rather than Node Normalizer's MONDO:0100280 Waldenstrom macroglobulinemia), organism -> NCBITaxon:9606, tissue -> UBERON:0001811 (conjunctiva); assay_id left null (composite pathology workup). Left semantic_triple=null (claim-only per DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml models Disease-to-Disease co-occurrence in a single case report without established etiological correlation. RTX-KG2 edge check (live API, 2026-12-27): 0 matches for MONDO:0018975|MONDO:0007650, MONDO:0018975|MONDO:0015759, and MONDO:0018975|HP:0005508.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

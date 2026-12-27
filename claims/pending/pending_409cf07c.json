@@ -15,17 +15,49 @@
   "source_quote": "The patient underwent combined chemo-immunotherapy, including six cycles of rituximab and chlorambucil, followed by an additional six cycles of chlorambucil (10 mg orally for 10 days per month). Radiation therapy was deemed unnecessary. Subsequent hematological and imaging controls indicated remission that persists to the present day.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "UNII:4F4X42SYQ6",
+      "name": "Rituximab",
+      "label": "Drug",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CHEBI:28830",
+      "name": "Chlorambucil",
+      "label": "Drug",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0007650",
+      "name": "MALT lymphoma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "conjunctiva",
-  "notes": "Single clinical case report (n=1, 76-year-old male with NF1 and localized conjunctival EMZL with plasmacytoid differentiation and monoclonal IgM paraprotein of 1160 mg/dl, without systemic involvement). Preceded by \"surgical excisional biopsy\" with \"wide excision with some margins, extending to the equator\" and amniotic membrane patch (Case presentation). Abstract describes outcome as \"complete remission to date\"; exact follow-up duration is not reported.",
+  "tissue_id": "UBERON:0001811",
+  "notes": "Single clinical case report (n=1, 76-year-old male with NF1 and localized conjunctival EMZL with plasmacytoid differentiation and monoclonal IgM paraprotein of 1160 mg/dl, without systemic involvement). Preceded by \"surgical excisional biopsy\" with \"wide excision with some margins, extending to the equator\" and amniotic membrane patch (Case presentation). Abstract describes outcome as \"complete remission to date\"; exact follow-up duration is not reported. Grounded by Otto (2026-12-27) using SRI Name Resolver / Node Normalizer (live API) and EBI OLS4 (MONDO, UBERON; live API): rituximab -> UNII:4F4X42SYQ6, chlorambucil -> CHEBI:28830, extranodal marginal zone B-cell lymphoma (EMZL) -> MONDO:0007650 (MALT lymphoma), NF1 -> MONDO:0018975, organism -> NCBITaxon:9606, tissue -> UBERON:0001811 (conjunctiva). Left semantic_triple=null (claim-only per DESIGN.md A7) because remission followed surgical excisional biopsy plus combined multi-agent chemo-immunotherapy (rituximab + chlorambucil followed by oral chlorambucil maintenance), so a single Drug->Disease TREATS triple would misattribute the combination regimen. RTX-KG2 edge check (live API, 2026-12-27): 0 matches for UNII:4F4X42SYQ6|MONDO:0007650 and CHEBI:28830|MONDO:0007650.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
