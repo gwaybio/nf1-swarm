@@ -3688,3 +3688,4 @@
 | Jiang J, Jiang L, Maldonato BJ et al. (2024) | 38593348 | 3 | 2026-12-27 | 7d27a250, 21e79c10, d852dfbb |
 | Luijten et al. (2001) J Med Genet | 11476066 | 6 | 2026-12-27 | 09b07d19, 380677c4, f9735806, b1591561, 54987577, 12049fd1 |
 | LaDuca H et al. (2020) Genet Med | 31406321 | 2 | 2026-12-27 | 9acb34a9, 629104e1 |
+| Dorling et al. (2021) — N Engl J Med | 33471991 | 1 | 2026-12-27 | pending_8eb63a21 |
