@@ -8,7 +8,14 @@
   "source_date": "2012-04-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Drug", "identifier": "CHEBI:45783", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:18015", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:14464", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:18595", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:18596", "edge_type": "HAS_OBJECT"},
+    {"label": "Pathway", "identifier": "GO:0003347", "edge_type": "HAS_OBJECT"}
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,20 +26,28 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "pending_id": "c6d390ce",
   "claim_text": "Imatinib mesylate (2 uM), a PDGFR-alpha and PDGFR-beta tyrosine kinase inhibitor, inhibits both the spontaneous EMT phenotype in primary epicardial cultures and the enhanced ex vivo myocardial migration of Nf1-deficient epicardial cells from E12.5 Nf1fl/fl;Gata5-CreTg mouse hearts.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "cell_type": "epicardial cell",
+  "cell_type_id": "CL:0011019",
   "tissue": "heart",
+  "tissue_id": "UBERON:0000948",
   "genotype": "Nf1fl/fl;Gata5-CreTg (Nf1G5KO)",
   "assay": "ex vivo embryonic heart epicardial migration assay and primary epicardial culture EMT assay",
   "source_quote": "Imatinib mesylate, a potent inhibitor of both Pdgfrα and Pdgfrβ, inhibited the EMT phenotype caused by loss of Nf1 in the epicardial culture EMT assay (data not shown) and the ex vivo migration of epicardial cells (Fig. 6A,B).",
-  "notes": "2 uM imatinib mesylate in E12.5 heart ex vivo migration assay for 2 days (Fig. 6A,B, *P<0.0005, **P<0.001). Similar results were reported with AG1296, another PDGFR inhibitor (data not shown)."
+  "notes": "2 uM imatinib mesylate in E12.5 heart ex vivo migration assay for 2 days (Fig. 6A,B, *P<0.0005, **P<0.001). Similar results were reported with AG1296, another PDGFR inhibitor (data not shown). Grounding (2026-12-27, SRI Name Resolver + Node Normalizer v2.5.1, EBI OLS4 CL/UBERON): imatinib=CHEBI:45783 (parent SmallMolecule; mesylate salt is CHEBI:31690), Nf1=NCBIGene:18015, Gata5=NCBIGene:14464, Pdgfra=NCBIGene:18595, Pdgfrb=NCBIGene:18596, epicardial EMT=GO:0003347, organism=NCBITaxon:10090, cell_type=CL:0011019 (mesothelial cell of epicardium), tissue=UBERON:0000948 (heart); genotype_id left null. RTX-KG2 edge check (CHEBI:45783|NCBIGene:18595, CHEBI:45783|NCBIGene:4763): 0 matches. Claim-only (semantic_triple: null): ex vivo/in vitro pharmacological rescue of conditional-KO epicardial EMT/migration has no clean Biolink predicate in edge_constraints.yaml."
 }
