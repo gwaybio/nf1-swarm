@@ -3546,3 +3546,4 @@
 | Castroneves LA, Mangone FRR, Lerario AM et al. (2024) — J Endocr Soc | 38655100 | 5 | 2026-12-27 | b4e307c5, 85562752, a2616e64, 33ef914a, 9c036065 |
 | Chelleri C, Scala M, De Marco P et al. (2023) — Hum Mutat | 40225171 | 4 | 2026-12-27 | e3885141, b30aa473, 0858bf5e, 3008e497 |
 | Chen et al. (2023) Molecules | 37446790 | 11 | 2026-12-27 | fbfa2afb, 3812c157, 7a8ea782, b0db847b, 1b75e021, 2b53e486, af975736, 19143c35, 6c139ac0, dd8017d4, d58e2ef1 |
+| Yap YS, Hu J (2023) Cell Rep Med | 37075699 | 14 | 2026-12-27 | 04a9f197, 0790fa64, 0fe8aa7f, 64b6e751, 716366c4, 7be720f5, 8c4d5085, 9572822f, 9a4fef39, b137ea41, b8e62bd2, c9631841, e67ff8b8, f4423e13 |
