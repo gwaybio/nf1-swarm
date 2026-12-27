@@ -3840,3 +3840,4 @@
 | Kang et al. (2016) J Pathol Transl Med | 27237132 | 4 | 2026-12-27 | pending_acd29720, pending_8f800de8, pending_80a32e7c, pending_55645a40 |
 | Vakilian A, Moghadam-Ahmadi A, Farahmand H (2016) Iran J Neurol | 27141278 | 3 | 2026-12-27 | pending_9a9c111e, pending_5f2fbce3, pending_71763974 |
 | Han LT, Fang Y, Cao Y et al. (2016) — Onco Targets Ther | 27103823 | 20 | 2026-12-27 | 8d99799b, a68dad91, ec3aa035, 934ce41b, f2cd6226, 30c37481, 5b93ca19, 2d25c1ef, bcc80d0e, e171e3bd, 2e865478, a46371fe, fdedbbe7, 264041f4, 538ca6a2, 7601c2b9, 97c19a5f, 13c4d079, 522f2982, c565f754 |
+| Chen B, Xu M, Song H et al. (2017) — Int Wound J | 27072853 | 5 | 2026-12-27 | d94573cd, 910b610b, 6ddcb898, 3382b094, c11439b7 |
