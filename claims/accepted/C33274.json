@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "C33274",
   "resurrected_from": null,
   "source_pmid": "PMID:38997291",
   "source_doi": "DOI:10.1038/s41467-024-50262-8",
@@ -7,7 +7,7 @@
   "source_year": 2024,
   "source_date": "2024-07-12",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
@@ -25,11 +25,6 @@
     {
       "label": "Gene",
       "identifier": "NCBIGene:3718",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:3620",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -61,19 +56,24 @@
       "event": "grounded",
       "date": "2026-12-27",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-27",
+      "agent": "rey"
     }
   ],
-  "pending_id": "d37b8c8c",
-  "claim_text": "In cultured 4T1-C1 mouse mammary tumor cells, sgRNA-mediated Nf1 knockout increases mRNA and protein levels of IL6, JAK3, and IDO1 and decreases mRNA and protein levels of CCL2 compared with 4T1-C1 control cells.",
+  "pending_id": null,
+  "claim_text": "In cultured 4T1-C1 mouse mammary tumor cells, sgRNA-mediated Nf1 knockout increases chromatin accessibility (ATAC-seq peaks) at the Il6 and Jak3 promoter regions and decreases chromatin accessibility at the Ccl2 promoter compared with 4T1-C1 control cells.",
   "claim_type": "pathway_interaction",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
-  "source_quote": "Consistent with the ATAC-seq and RNA-seq data, there was an increased expression of IL6, JAK3, and IDO1, another inflammatory mediator, and a decreased expression of CCL2 by q-PCR (Fig. 5E). The increased protein levels of IL6, JAK3, and IDO1 were further validated by ELISA and Western (Fig. 5F, left three panels) and decreased in CCL2 by Cytokine Array (Fig. 5F, right two panels).",
+  "source_quote": "The promoter regions of JAK3 and IL6 genes showed clearly increased ATAC peaks for all three TS KOs (Fig. 5D). In contrast, the ATAC peaks were decreased at the CCL2 promoter in the three TS KOs (Fig. 5D).",
   "organism": "mouse",
   "cell_line": "4T1-C1",
   "construct": "sgNf1 (CRISPR/Cas9)",
-  "assay": "RT-qPCR; ELISA; Western blot; cytokine array",
-  "notes": "Fig. 5E (RT-qPCR, n=4) and Fig. 5F (IL6 and IDO1 ELISA n=3, JAK3 Western blot, CCL2 cytokine array; two-tailed Student's t-test). One replicate in Fig. 5F left panel was excluded due to a technical problem per Statistics & reproducibility. Grounding (2026-12-27, Otto): SRI Name Resolver (NCBITaxon:9606 for canonical human gene IDs) + SRI Node Normalizer, EBI OLS4 (HPO/MP/GO/UBERON/CL/OBI), Cellosaurus API; RTX-KG2 edge check: 0 existing edges. Claim-only (semantic_triple: null): multi-target mRNA/protein expression changes in opposing directions (IL6/JAK3/IDO1 up, CCL2 down) upon Nf1 knockout.",
+  "assay": "ATAC-seq",
+  "notes": "Context from Fig. 5B-D: in vitro cultured 4T1 cells with sgRNA-mediated deletion of Nf1, Tsc1, or Tgfbr2 vs 4T1-C1 control (differential ATAC peaks p<0.01, FC<-2 and >2; Gapdh as control). Grounding (2026-12-27, Otto): SRI Name Resolver (NCBITaxon:9606 for canonical human gene IDs) + SRI Node Normalizer, EBI OLS4 (HPO/MP/GO/UBERON/CL/OBI), Cellosaurus API; RTX-KG2 edge check: 0 existing edges. Claim-only (semantic_triple: null): multi-locus chromatin accessibility (ATAC-seq) changes upon Nf1 knockout have no clean Biolink predicate.",
   "organism_id": "NCBITaxon:10090"
 }
