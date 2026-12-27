@@ -3451,3 +3451,4 @@
 | Cosmo E, Frizziero L, Miglionico G et al. (2022) | 35326581 | 8 | 2026-12-27 | 2f34edc6, d2ea46cb, 9f7c3610, 8555d6dd, 2641c708, b83c8d2e, a83ab20e, edac62c9 |
 | de Blank et al. (2020) Genet Med — Late morbidity and mortality in adult survivors of childhood glioma with NF1 | 32572180 | 15 | 2026-12-27 | 25f25c3d, cb5db874, ea31ed2b, 80b5432a, d39eae14, 8212e801, aa6ed8b2, e3fe323c, b4dce261, c63cce0e, 6ccb8d54, 040d85af, fd370b00, d172005a, c0a08110 |
 | Chander V et al. (2015) Indian J Dermatol | 26677270 | 4 | 2026-12-27 | pending_7ca990e3, pending_bcbc4c4d, pending_a7fc539c, pending_a5735f22 |
+| Milburn et al. (2016) Ochsner J | 27999497 | 4 | 2026-12-27 | a92934e1, 1ce583e9, 157599d6, 14585c43 |
