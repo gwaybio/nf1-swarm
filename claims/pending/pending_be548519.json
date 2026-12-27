@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "pending_id": "be548519",
   "claim_text": "In 11 patients with NF1 (97 cutaneous neurofibromas, unclustered mean measurements), stiffness readings from the Delfin SkinFibroMeter and Rex Gauge durometer did not fit a linear model well (Pearson r = 0.5) and exhibited a bell-shaped LOESS relationship overall, transitioning to a positive nonlinear trend after excluding 4 outlier measurements (Delfin SkinFibroMeter value > 0.35).",
   "claim_type": "clinical_outcome",
@@ -32,5 +55,5 @@
   "knowledge_level": "statistical_association",
   "assay": "Delfin SkinFibroMeter and Rex Gauge OO durometer comparison (Pearson correlation and LOESS)",
   "source_quote": "The linear model did not fit the data well with the Pearson correlation coefficient r = 0.5. The locally estimated scatterplot smoothing fit revealed a bell-shape relationship. Consequently, at least 1 of them lacks a linear correlation with skin stiffness. However, possible outliers (DEFLIN value > 0.35, n = 4) may have influenced this pattern. After excluding these outliers, the relationship between DEFLIN and REX measurements followed a positive nonlinear trend.",
-  "notes": "Context anchored to Results ('Relationship between measurements of 2 instruments', Figure 6) and Materials and Methods ('Statistical analysis'): exploratory scatter plot of mean of 3 repeated measurements per cNF without accounting for clustering across 11 NF1 patients (97 cNFs); authors pre-specified Pearson r > 0.7 as a strong positive correlation. Note: paper spells DELFIN as 'DEFLIN' in the quote."
+  "notes": "Context anchored to Results ('Relationship between measurements of 2 instruments', Figure 6) and Materials and Methods ('Statistical analysis'): exploratory scatter plot of mean of 3 repeated measurements per cNF without accounting for clustering across 11 NF1 patients (97 cNFs); authors pre-specified Pearson r > 0.7 as a strong positive correlation. Note: paper spells DELFIN as 'DEFLIN' in the quote. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null per DESIGN.md A7 — inter-instrument agreement comparison between Delfin SkinFibroMeter and Rex Gauge OO durometer stiffness readings in NF1 cutaneous neurofibromas; no Biolink predicate fits cleanly). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), HP:0001067 (Neurofibroma; no cutaneous-specific HPO term, normalizes to MONDO:0016755 in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body); assay_id left null (no exact OBI term for durometer stiffness comparison). ECO:0000180 verified (clinical study evidence). RTX-KG2 check (2026-12-27 via batch_ground_lookup.py): MONDO:0018975 -> MONDO:0016755 and MONDO:0018975 -> HP:0001067 returned 0 direct matches. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-27), identifier_lookups.py (2026-12-27), edge_constraints.yaml v2.2."
 }

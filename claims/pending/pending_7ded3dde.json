@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "pending_id": "7ded3dde",
   "claim_text": "In 11 patients with NF1 (97 cutaneous neurofibromas and 11 normal skin areas measured 3 times across 2 visits 10-14 days apart by a single assessor), the Delfin SkinFibroMeter showed moderate within-tumor stiffness agreement (ICC = 0.607, 95% CI = 0.512-0.691) and moderate within-visit agreement (ICC = 0.732, 95% CI = 0.665-0.786), with patient-level ICC = 0.048 (95% CI = 0-0.155) in a multilevel linear mixed-effects model.",
   "claim_type": "clinical_outcome",
@@ -32,5 +55,5 @@
   "knowledge_level": "statistical_association",
   "assay": "Delfin SkinFibroMeter durometry (Newtons) with multilevel linear mixed-effects model",
   "source_quote": "Accordingly, patient-level intraclass correlation coefficient (ICC) (within-patient correlation) that quantifies the correlation between measurements in the same patient was 0.048 (95% CI = 0–0.155), tumor-within patient-level ICC (briefly, within-tumor correlation) that quantifies the correlation between measurements in the same cNF in the same patient was 0.607 (95% CI = 0.512–0.691), and visit-within tumor-within patient-level ICC (briefly, within-visit correlation) that quantifies the correlation between measurements taken at the same visit in the same cNF nested in the same patient was 0.732 (95% CI = 0.665–0.786). The result indicated moderate within-tumor agreement and moderate within-visit agreement.",
-  "notes": "Context anchored to Results ('Patient demographics and study design', 'Agreement among measurements for each instrument accounting for clustering', Table 1): 11 NF1 patients (aged 28-77 years, Fitzpatrick I-V), 97 cNFs (8 flat, 78 globular, 11 pedunculated) + 11 normal baseline skin areas, 2 visits 10-14 days apart, 3 measurements/visit by a single assessor (medical dermatology fellow; 648 observations). Fixed effect of measurement was not significant (all P > .05). Table 1 variance components: patient-level 0.0005 (4.8%), tumor-level 0.0053 (55.9%), visit-level 0.0012 (12.5%), residual 0.0025 (26.8%). Unclustered naive between-visit Lin's CCC = 0.744 (95% CI = 0.644-0.811); Bland-Altman repeated measurements 98.5% within LOAs and between-visit 4 points (3.7%) outside LOAs. Note: paper spells DELFIN as 'DEFLIN' in parts of Results/Discussion."
+  "notes": "Context anchored to Results ('Patient demographics and study design', 'Agreement among measurements for each instrument accounting for clustering', Table 1): 11 NF1 patients (aged 28-77 years, Fitzpatrick I-V), 97 cNFs (8 flat, 78 globular, 11 pedunculated) + 11 normal baseline skin areas, 2 visits 10-14 days apart, 3 measurements/visit by a single assessor (medical dermatology fellow; 648 observations). Fixed effect of measurement was not significant (all P > .05). Table 1 variance components: patient-level 0.0005 (4.8%), tumor-level 0.0053 (55.9%), visit-level 0.0012 (12.5%), residual 0.0025 (26.8%). Unclustered naive between-visit Lin's CCC = 0.744 (95% CI = 0.644-0.811); Bland-Altman repeated measurements 98.5% within LOAs and between-visit 4 points (3.7%) outside LOAs. Note: paper spells DELFIN as 'DEFLIN' in parts of Results/Discussion. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null per DESIGN.md A7 — clinical outcome measure reliability / ICC of Delfin SkinFibroMeter stiffness readings in NF1 cutaneous neurofibromas; no Biolink predicate fits cleanly). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), HP:0001067 (Neurofibroma; no cutaneous-specific HPO term, normalizes to MONDO:0016755 in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body); assay_id left null (no exact OBI term for durometer stiffness measurement). ECO:0000180 verified (clinical study evidence). RTX-KG2 check (2026-12-27 via batch_ground_lookup.py): MONDO:0018975 -> MONDO:0016755 and MONDO:0018975 -> HP:0001067 returned 0 direct matches. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-27), identifier_lookups.py (2026-12-27), edge_constraints.yaml v2.2."
 }

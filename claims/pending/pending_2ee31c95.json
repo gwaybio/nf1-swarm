@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "pending_id": "2ee31c95",
   "claim_text": "In 11 patients with NF1 (97 cutaneous neurofibromas, including 11 pedunculated tumors), cutaneous neurofibromas larger than 2 cm or with pedunculated morphology frequently displayed heterogeneous internal stiffness (ranging from hard to soft within a single tumor) and accounted for the largest inter-visit stiffness measurement differences and Bland-Altman outliers.",
   "claim_type": "phenotype_association",
@@ -32,5 +55,5 @@
   "knowledge_level": "observation",
   "assay": "Delfin SkinFibroMeter and Rex Gauge OO durometer with Bland-Altman analysis",
   "source_quote": "The tumors with the greatest differences on the Bland–Altman plots and outliers between visit 1 and visit 2 tended to be very large or pedunculated in morphology. These larger, >2 cm, or pedunculated tumors often had several different stiffness consistencies from hard to soft within a single tumor; therefore, placement of the device on the exact area was required to perform an accurate reading across visits.",
-  "notes": "Context anchored to Discussion (paragraph 5) and Results ('Patient demographics and study design'): 97 cNFs from 11 NF1 patients included 8 flat, 78 globular, and 11 pedunculated tumors measured across 2 visits 10-14 days apart by a single assessor. Based on this observation, authors recommend globular and sessile tumors between 0.5 and 2 cm for optimal durometer readings in clinical trials."
+  "notes": "Context anchored to Discussion (paragraph 5) and Results ('Patient demographics and study design'): 97 cNFs from 11 NF1 patients included 8 flat, 78 globular, and 11 pedunculated tumors measured across 2 visits 10-14 days apart by a single assessor. Based on this observation, authors recommend globular and sessile tumors between 0.5 and 2 cm for optimal durometer readings in clinical trials. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null per DESIGN.md A7 — morphological and measurement-variability observation on internal stiffness heterogeneity and inter-visit outliers in >2 cm or pedunculated NF1 cutaneous neurofibromas; no Biolink predicate fits cleanly). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), HP:0001067 (Neurofibroma; no cutaneous-specific HPO term, normalizes to MONDO:0016755 in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body); assay_id left null (no exact OBI term for durometer stiffness / Bland-Altman analysis). ECO:0000180 verified (clinical study evidence). RTX-KG2 check (2026-12-27 via batch_ground_lookup.py): MONDO:0018975 -> MONDO:0016755 and MONDO:0018975 -> HP:0001067 returned 0 direct matches. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-27), identifier_lookups.py (2026-12-27), edge_constraints.yaml v2.2."
 }
