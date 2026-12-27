@@ -3972,3 +3972,4 @@
 | Mu X, Zhang HY, Shen YH et al. (2021) — World J Clin Cases | 34734064 | 4 | 2026-12-27 | pending_b7a088b9, pending_c2441519, pending_e1f78c08, pending_f97ef836 |
 | Razmkon et al. (2021) | 38011477 | 3 | 2026-12-27 | pending_48a551af, pending_053a101c, pending_81ce122d |
 | Koffi GM, Mahassadi A, Koui S et al. (2021) Case Rep Gastroenterol | 34720831 | 3 | 2026-12-27 | e34bd63d, ed6b40f6, 674d96a2 |
+| Eubanks et al. 2021 | 34650853 | 2 | 2026-12-27 | 436e63a8, 195c3d90 |
