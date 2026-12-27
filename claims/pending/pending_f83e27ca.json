@@ -16,14 +16,35 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10721",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +57,17 @@
   "assay": "histopathology and CD117 immunohistochemistry",
   "assay_id": null,
   "variant": null,
-  "notes": "Case 1 (60-year-old female with NF1, Case N\u00b0 1). Adjuvant imatinib was administered after resection of multiple small-intestine GISTs following prior sigmoid resection for a moderate-risk colon GIST; no KIT or PDGFRA molecular genotyping was reported.",
+  "notes": "Case 1 (60-year-old female with NF1, Case N\u00b0 1). Adjuvant imatinib was administered after resection of multiple small-intestine GISTs following prior sigmoid resection for a moderate-risk colon GIST; no KIT or PDGFRA molecular genotyping was reported. Grounding (2026-12-27, Otto): Claim-only (semantic_triple: null per DESIGN.md A7) because this reports a single-patient post-resection recurrence-free clinical outcome on adjuvant imatinib rather than unconfounded drug-treats-disease efficacy. SRI Name Resolver + Node Normalizer (2026-12-27) resolved CHEBI:45783 (Imatinib), MONDO:0011719 (gastrointestinal stromal tumor), MONDO:0018975 (neurofibromatosis type 1), UniProtKB:P10721 (KIT/CD117 receptor; normalizes to NCBIGene:3815), NCBITaxon:9606 (Homo sapiens); tissue_id and assay_id left null (multi-site tissue and multi-modal assay). RTX-KG2 edge check (CHEBI:45783|MONDO:0011719, CHEBI:45783|MONDO:0018975): 0 matches returned.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
