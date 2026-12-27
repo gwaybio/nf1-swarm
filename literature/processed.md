@@ -3417,3 +3417,4 @@
 | Sejben A, Lantos T (2025) Diagnostics (Basel) — incidental sporadic solitary colonic ganglioneuroma case report in a 66-year-old female (PMC12607624 full text read; no ErratumIn; no NF1 diagnosis, stigmata, genetic testing, or primary NF1 biology reported; NF1 mentioned only in background discussion of hereditary diffuse ganglioneuromatosis citing WHO 2019 and sporadic ganglioneuroma case reports/reviews; out of scope, 0 NF1 claims) | 41226010 | 0 | 2026-12-27 | 0 claims |
 | Dang et al. (2025) Brain | 40577228 | 5 | 2026-12-27 | 83b1f1d9, 57e0cd98, fa02a860, fc805086, 360340b9 |
 | Hayama et al. (2025) | 41328093 | 2 | 2026-12-27 | 4bf3efff, 4d92c733 |
+| Li J et al. (2025) Gland Surg | 41215857 | 1 | 2026-12-27 | f4cd4f68 |
