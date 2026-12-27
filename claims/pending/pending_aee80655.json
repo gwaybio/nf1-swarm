@@ -8,7 +8,18 @@
   "source_date": "2015-03-18",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,16 +31,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "microglia",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000129",
   "tissue": "amygdala",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001876",
   "genotype": "NF1+/-",
   "genotype_id": null,
   "construct": null,
@@ -43,5 +59,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Morphologic analyses showed no major structural abnormalities. However, there was some evidence of increased density of microglial somata in the amygdala of NF1-deficient mice.",
-  "notes": "Full text unavailable, extracted from abstract (PMC4528004 publisher restricts XML download and PMC HTML is reCAPTCHA-gated; evidence_strength capped at 3). Authors qualify this as 'some evidence of increased density of microglial somata' (and 'increased density of microglia in juvenile NF1 mice specifically in the amygdala' in conclusion). Abstract states: 'Histology and immunohistochemistry were performed to test for structural changes.' Exact sample sizes, markers, and p-values were not accessible in the abstract."
+  "notes": "Full text unavailable, extracted from abstract (PMC4528004 publisher restricts XML download and PMC HTML is reCAPTCHA-gated; evidence_strength capped at 3). Authors qualify this as 'some evidence of increased density of microglial somata' (and 'increased density of microglia in juvenile NF1 mice specifically in the amygdala' in conclusion). Abstract states: 'Histology and immunohistochemistry were performed to test for structural changes.' Exact sample sizes, markers, and p-values were not accessible in the abstract. | Grounded by Otto (2026-12-27, claim-only: semantic_triple=null — regional histological/morphometric observation of increased amygdala microglial soma density alongside absence of major structural brain abnormalities; no Biolink predicate in edge_constraints.yaml v2.2 or exact HPO term captures regional microglial density without over-coercing to a disease term). Entities: NCBIGene:18015 (mouse Nf1), MONDO:0018975 (neurofibromatosis type 1). Context: NCBITaxon:10090 (Mus musculus), CL:0000129 (microglial cell), UBERON:0001876 (amygdala); genotype_id left null (specific MGI allele not stated in abstract); assay_id left null (composite histology and immunohistochemistry assay). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-27), EBI OLS4 (CL, UBERON, OBI, ECO, accessed 2026-12-27), NCBI Taxonomy (via identifier_lookups.py, accessed 2026-12-27), RTX-KG2 checked 2026-12-27 (0 edges returned for NCBIGene:18015|MONDO:0018975 and NCBIGene:4763|MONDO:0018975)."
 }
