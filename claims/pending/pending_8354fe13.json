@@ -9,17 +9,29 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "8354fe13",
@@ -29,5 +41,5 @@
   "knowledge_level": "statistical_association",
   "claim_text": "In unadjusted comparisons of pediatric and young adult spinal fusion patients (<=26 years, NIS 2005-2014; 238 NF1 vs. 25,558 non-NF1), NF1 patients had more vertebrae fused, required more transfusions, had longer length of stay, and were less likely to be discharged home, whereas no statistically significant differences remained after propensity score matching (P > 0.05).",
   "source_quote": "Perioperatively, NF1 patients underwent more anterior approaches, had more vertebrae fused, required more transfusions, had a longer length of stay (LOS), and were less likely to be discharged home. However, after PS- matching, all differences between NF1 and non-NF1 groups disappeared were similar (P > 0.05).",
-  "notes": "Quote from Abstract/Results contains the paper's verbatim typo \"disappeared were similar (P > 0.05)\". Cohort: 238 (0.92%) NF1 vs. 25,558 (99.08%) non-NF1 patients <=26 years from NIS 2005-2014. Nonsignificance after PS-matching (P > 0.05) does not establish clinical equivalence. Tables 2-4 in PMC7193189 XML are image-only and inaccessible as text."
+  "notes": "Quote from Abstract/Results contains the paper's verbatim typo \"disappeared were similar (P > 0.05)\". Cohort: 238 (0.92%) NF1 vs. 25,558 (99.08%) non-NF1 patients <=26 years from NIS 2005-2014. Nonsignificance after PS-matching (P > 0.05) does not establish clinical equivalence. Tables 2-4 in PMC7193189 XML are image-only and inaccessible as text. Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer via batch_ground_lookup.py / nf1_core_cache): MONDO:0018975 (neurofibromatosis type 1, Disease), NCBITaxon:9606 (Homo sapiens). Left claim-only (semantic_triple: null, DESIGN.md A7) because multi-outcome perioperative metrics and null post-PS-matching findings lack a clean Biolink predicate; RTX-KG2 edge check not applicable."
 }
