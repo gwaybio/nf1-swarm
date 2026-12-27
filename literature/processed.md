@@ -3742,3 +3742,4 @@
 | Li X, Guo Z, Yang Y et al. (2024) Am J Transl Res — Neurofibromin 2 (NF2/Merlin) siRNA knockdown and lentiviral overexpression modulating Hippo pathway proteins LATS1, MST1, and p-MST1/2 in A549 lung cancer cells (PMC11236635 full text read; no ErratumIn; zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, tables, or figure legends, appearing only in reference [29] review title; out of scope, 0 NF1 claims) | 39006253 | 0 | 2026-12-27 | 0 claims |
 | Plunkett C, Pilkington M (2025) J Health Psychol | 38859614 | 5 | 2026-12-27 | f86307e6, 3ac7ff18, c07ef862, 78bce4b0, eda699c7 |
 | Keen et al. (2024) — JPRAS Open | 38689635 | 3 | 2026-12-27 | cd7865f6, f79d654e, 12201488 |
+| Gharbi MA et al. (2024) | 38584901 | 3 | 2026-12-27 | 08d7bb06, 44acb989, f64be640 |
