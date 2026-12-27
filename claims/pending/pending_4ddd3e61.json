@@ -8,7 +8,28 @@
   "source_date": "2023-09-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O00425",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005494",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0062",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +56,9 @@
   "knowledge_level": "observation",
   "source_quote": "Moreover, RIP assay was performed in MDA‐MB‐231 and HCC‐1806 cells. The results indicated that NF1 mRNA was tested in the input and IGF2BP3 group but not in the IgG (Figure 6E,F). In addition, MeRIP assay results showed that NF1 could be bound to m6A sites (Figure 6G,H).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MDA-MB-231",
+  "cell_line_id": "CVCL_0062",
   "assay": "RIP-qPCR and MeRIP-qPCR",
-  "notes": "PMC10518495 Results > IGF2BP3 regulated NF1 mRNA expression via m6A-dependent manner (Fig. 6E-H); also supported by RIP-seq and MeRIP-seq overlap in MDA-MB-231 cells (Fig. 5A,B). Split by cell line (MDA-MB-231 vs HCC-1806) per DESIGN.md A5. Verification flag: dual-luciferase text (Fig. 6J-N) states IGF2BP3 knockdown decreased NF1-B/C reporter activity and NF1-B-mut/C-mut decreased activity vs control while concluding IGF2BP3 binds NF1-B/C m6A sites (bases 5291, 5450, 7587) to decrease NF1 expression; directional consistency should be checked against Fig. 6J-N."
+  "notes": "PMC10518495 Results > IGF2BP3 regulated NF1 mRNA expression via m6A-dependent manner (Fig. 6E-H); also supported by RIP-seq and MeRIP-seq overlap in MDA-MB-231 cells (Fig. 5A,B). Split by cell line (MDA-MB-231 vs HCC-1806) per DESIGN.md A5. Verification flag: dual-luciferase text (Fig. 6J-N) states IGF2BP3 knockdown decreased NF1-B/C reporter activity and NF1-B-mut/C-mut decreased activity vs control while concluding IGF2BP3 binds NF1-B/C m6A sites (bases 5291, 5450, 7587) to decrease NF1 expression; directional consistency should be checked against Fig. 6J-N. [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer (UniProtKB:O00425 IGF2BP3 protein, NCBIGene:4763 NF1, MONDO:0005494 triple-negative breast carcinoma), Cellosaurus API (CVCL_0062 MDA-MB-231), and NCBI Taxonomy (NCBITaxon:9606). Claim-only (semantic_triple: null) per edge_constraints.yaml v2.2: protein-mRNA binding and m6A modification have no fitting allowed predicate (TARGETS domain is Drug only). RTX-KG2 check: 0 edges for NCBIGene:10643|NCBIGene:4763 and UniProtKB:O00425|UniProtKB:P21359."
 }

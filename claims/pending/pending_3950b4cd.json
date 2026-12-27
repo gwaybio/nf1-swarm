@@ -8,7 +8,28 @@
   "source_date": "2023-09-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10643",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005494",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0062",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +56,9 @@
   "knowledge_level": "observation",
   "source_quote": "(C–E) Expression of NF1 was increased or decreased following IGF2BP3 knockdown or overexpression in MDA‐MB‐231 and HCC‐1806 cells at mRNA (C and D) and protein levels (E).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MDA-MB-231",
+  "cell_line_id": "CVCL_0062",
   "assay": "qRT-PCR and western blot",
-  "notes": "PMC10518495 Results > NF1 was an m6A target of IGF2BP3 in TNBC (Fig. 5C-E). Split by cell line (MDA-MB-231 vs HCC-1806) per DESIGN.md A5. Methods > Lentivirus and siRNA transfection: stable shIGF2BP3-1 knockdown vs shRNA-NC and IGF2BP3 overexpression vs Vector; *p < 0.05 in triplicate."
+  "notes": "PMC10518495 Results > NF1 was an m6A target of IGF2BP3 in TNBC (Fig. 5C-E). Split by cell line (MDA-MB-231 vs HCC-1806) per DESIGN.md A5. Methods > Lentivirus and siRNA transfection: stable shIGF2BP3-1 knockdown vs shRNA-NC and IGF2BP3 overexpression vs Vector; *p < 0.05 in triplicate. [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer (NCBIGene:10643 IGF2BP3, NCBIGene:4763 NF1, MONDO:0005494 triple-negative breast carcinoma), Cellosaurus API (CVCL_0062 MDA-MB-231), and NCBI Taxonomy via identifier_lookups (NCBITaxon:9606). Claim-only (semantic_triple: null) per edge_constraints.yaml v2.2: regulation of mRNA/protein expression abundance is not encoded by INHIBITS (which qualifies protein activity). RTX-KG2 check: 0 edges for NCBIGene:10643|NCBIGene:4763 and UniProtKB:O00425|UniProtKB:P21359."
 }
