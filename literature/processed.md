@@ -3519,3 +3519,4 @@
 | Leite et al. (2025) Endocrinol Diabetes Metab Case Rep | 39932063 | 5 | 2026-12-27 | bbfb879b, 34a15350, 374ee2e0, f6134755, e4c85a6b |
 | de la Guardia V et al. (2024) — Atypical cellular neurothekeoma with novel NF1 mutation | 39578817 | 4 | 2026-12-27 | 5225033c, c3ae3932, 92c5df45, 5d5c9c59 |
 | Mancini et al. (2025) Case Rep Ophthalmol | 40551856 | 3 | 2026-12-27 | 76ab9459, f1564d85, ba5a1be0 |
+| Tang N, Cheng L, Hao J et al. (2025) — Acta Neuropathol Commun | 40025578 | 11 | 2026-12-27 | b43849dc, c06bba23, 51b59364, dc480b3a, e5b58dc1, 15da1b9f, 2102ad8d, a88fe2fd, 80dfc75b, 3c9a888c, 287b90a1 |
