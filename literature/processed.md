@@ -3644,3 +3644,4 @@
 | Ishida M, Okabe H (2013) Oncol Lett | 24137429 | 2 | 2026-12-27 | pending_c6c94eae, pending_d93198ca |
 | Zhou X, Kim SH, Shen L et al. (2014) — Cell Cycle | 25483185 | 5 | 2026-12-27 | pending_510ecaf9, pending_cbd5262e, pending_64c71ab9, pending_0405998f, pending_85eb1bfb |
 | Hamby et al. (2013) Hum Genomics | 23947441 | 8 | 2026-12-27 | pending_134147e3, pending_3b76be46, pending_0d50e5d6, pending_6556291a, pending_4d3248b2, pending_1913e8ce, pending_90be33c3, pending_9f99948a |
+| Widemann BC, Acosta MT, Ammoun S et al. (2014) — Am J Med Genet A | 24443315 | 30 | 2026-12-27 | 086927e9, 932700d3, 1cbd92ea, 0650c015, 7a3e3d37, 6e314f58, a3de6f90, adc44005, a9d2e040, f3327633, a932509b, 8f75c218, ec76d1f0, 491b939d, 1ebe81e8, 6abee9d6, 52662845, 9e4cdde7, 8a86c49a, 744ab3e4, aef2a463, a4096d98, e97db4c6, 88d8f05a, b568ac49, 73c6f17f, 50bac2fc, 506a4605, 460d9787, f1b5bf39 |
