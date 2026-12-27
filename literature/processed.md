@@ -3849,3 +3849,4 @@
 | Silva et al. (2016) PLoS One | 26881921 | 8 | 2026-12-27 | 46ed6e98, f6adb4e0, 1c5e0ce6, 1c344faf, 81d6a704, c91163ba, b5499d00, 2b9002cb |
 | Alurkar et al. (2014) J Vasc Interv Neurol | 24920981 | 3 | 2026-12-27 | d35824b1, f1c9538e, 271610f3 |
 | Chudy-Onwugaje et al. (2014) — Case Rep Gastrointest Med | 25093126 | 6 | 2026-12-27 | pending_f130e2b8, pending_7dbb2502, pending_9d6d2e45, pending_de02420b, pending_ffc97fa5, pending_442aea8f |
+| de Blank P et al. (2014) Curr Oncol | 24764718 | 6 | 2026-12-27 | 4bc4a30d, 9bfa25f8, 1eed0cd5, a853861e, 15684a93, 77e9cc34 |
