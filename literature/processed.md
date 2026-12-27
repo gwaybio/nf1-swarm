@@ -3387,3 +3387,4 @@
 | Ortega-Bertran et al. (2026) J Transl Med | 41639724 | 15 | 2026-12-27 | df36e70e, 2092a248, f6d073b2, 3f4f37ca, b905c2ac, eaaf9b61, efc311fb, 2a183639, 4c1d3dc5, 48b2b9b5, bf737bc9, 601bce73, ef749890, b396fa18, 5325ab43 |
 | Schatz et al. (2026) — Neurol Genet | 41630929 | 3 | 2026-12-27 | 15d3875b, 95507652, 1a3e9818 |
 | Embring et al. (2026) — Acta Oncol | 41693214 | 7 | 2026-12-27 | a2e06db1, a09afcfd, 31389732, 996daa76, 71527a41, 3d3e4de3, d99b23a7 |
+| Qajia et al. (2026) | 41323161 | 3 | 2026-12-27 | pending_0a3d088a, pending_f34549cb, pending_e3c0cd12 |
