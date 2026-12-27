@@ -10,20 +10,44 @@
   "source_date": "2020-05-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bone marrow",
+  "tissue_id": "UBERON:0002371",
   "variant": {
     "text": "c.4430+delT",
     "reference_sequence": "not stated"
@@ -33,5 +57,5 @@
   "claim_type": "genetic_association",
   "source_quote": "Blasts comprised 1% of total cells. The only abnormality was an NF1 mutation (c.4430+delT;splice-region) with variant allele frequency (VAF) 17% on an expanded NGS panel.",
   "assay": "expanded NGS panel",
-  "notes": "Single case report (58-year-old Hispanic man with ankylosing spondylitis history). Case presentation: initial bone marrow biopsy showed 40-50% blasts (CD34+, CD117+, MPO+, CD13+, CD33+), normal cytogenetics, and negative 11-gene AML NGS panel; repeat biopsy showed 25% blasts; third bone marrow biopsy (~4 weeks after initial assessment, 50-70% cellularity, 1% blasts) identified NF1 c.4430+delT (splice-region, VAF 17%) on an expanded NGS panel. Paper writes \"c.4430+delT\" verbatim without an intronic offset number and states in Discussion that it targets Arginine 1477 with a frameshift deletion in a splice region expected to cause premature termination and a truncated protein lacking the C-terminal nuclear localization signal, and has not previously been reported in AML."
+  "notes": "Single case report (58-year-old Hispanic man with ankylosing spondylitis history). Case presentation: initial bone marrow biopsy showed 40-50% blasts (CD34+, CD117+, MPO+, CD13+, CD33+), normal cytogenetics, and negative 11-gene AML NGS panel; repeat biopsy showed 25% blasts; third bone marrow biopsy (~4 weeks after initial assessment, 50-70% cellularity, 1% blasts) identified NF1 c.4430+delT (splice-region, VAF 17%) on an expanded NGS panel. Paper writes \"c.4430+delT\" verbatim without an intronic offset number and states in Discussion that it targets Arginine 1477 with a frameshift deletion in a splice region expected to cause premature termination and a truncated protein lacking the C-terminal nuclear localization signal, and has not previously been reported in AML. Otto (2026-12-27): Grounded NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer), acute myeloid leukemia -> MONDO:0018874 (SRI Name Resolver + Node Normalizer, NCBITaxon:9606), human -> NCBITaxon:9606, bone marrow -> UBERON:0002371; verified evidence_type ECO:0000180 (clinical study evidence) via identifier_lookups.py. RTX-KG2 check (NCBIGene:4763 -> MONDO:0018874): 0 matches. Variant c.4430+delT not normalized via variant_normalizer.py because reference_sequence is not stated in the paper (ambiguous between NM_000267 and NM_001042492.3 past c.4110, and written without an intronic offset)."
 }

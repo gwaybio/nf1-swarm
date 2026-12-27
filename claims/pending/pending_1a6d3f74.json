@@ -10,7 +10,18 @@
   "source_date": "2020-05-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "curation_history": [
@@ -18,12 +29,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bone marrow",
+  "tissue_id": "UBERON:0002371",
   "variant": {
     "text": "c.4430+delT",
     "reference_sequence": "not stated"
@@ -33,5 +51,5 @@
   "claim_type": "clinical_outcome",
   "source_quote": "The patient had an NF1 variant that was previously unreported in AML as the only clonal abnormality.  After treatment of the infection, the increased blast population subsided with no leukemia-directed therapy, and the patient has remained in a continuous, spontaneous complete remission for > 2 years.",
   "assay": "bone marrow biopsy",
-  "notes": "Single case report (58-year-old Hispanic man). Case presentation: presented with GI septicemia/acute colitis, 40-50% marrow blasts initially and 25% on repeat biopsy, normal cytogenetics; AML induction was postponed while treated with IV antibiotics and blood transfusions. Blasts declined to 1% at ~4 weeks (when NF1 c.4430+delT, VAF 17%, was detected on expanded NGS panel); 6-month follow-up bone marrow biopsy showed normocellular marrow (20-40%) with no evidence of acute leukemia (NF1 reassessment could not be done due to insurance barriers); continuous SR >2 years (24 months in Discussion/Table 1). Authors note in Discussion that this may reflect either de novo AML undergoing true spontaneous remission or an atypical self-resolving marrow stress response / blastic leukemoid reaction in the setting of clonal hematopoiesis with isolated NF1 mutation."
+  "notes": "Single case report (58-year-old Hispanic man). Case presentation: presented with GI septicemia/acute colitis, 40-50% marrow blasts initially and 25% on repeat biopsy, normal cytogenetics; AML induction was postponed while treated with IV antibiotics and blood transfusions. Blasts declined to 1% at ~4 weeks (when NF1 c.4430+delT, VAF 17%, was detected on expanded NGS panel); 6-month follow-up bone marrow biopsy showed normocellular marrow (20-40%) with no evidence of acute leukemia (NF1 reassessment could not be done due to insurance barriers); continuous SR >2 years (24 months in Discussion/Table 1). Authors note in Discussion that this may reflect either de novo AML undergoing true spontaneous remission or an atypical self-resolving marrow stress response / blastic leukemoid reaction in the setting of clonal hematopoiesis with isolated NF1 mutation. Otto (2026-12-27): Claim-only (semantic_triple: null per DESIGN.md A7 — clinical outcome / spontaneous complete remission natural-history observation, no clean Biolink predicate). Grounded NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer), acute myeloid leukemia -> MONDO:0018874 (SRI Name Resolver + Node Normalizer, NCBITaxon:9606), human -> NCBITaxon:9606, bone marrow -> UBERON:0002371; verified evidence_type ECO:0000180 (clinical study evidence) via identifier_lookups.py. RTX-KG2 check (NCBIGene:4763 -> MONDO:0018874): 0 matches. Variant c.4430+delT not normalized via variant_normalizer.py because reference_sequence is not stated in the paper (ambiguous between NM_000267 and NM_001042492.3 past c.4110, and written without an intronic offset)."
 }
