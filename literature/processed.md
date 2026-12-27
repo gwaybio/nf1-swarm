@@ -3962,3 +3962,4 @@
 | El Qadiry et al. (2022) Case Rep Endocrinol | 35463623 | 5 | 2026-12-27 | 5107264e, dc0890b0, 7547ce3b, 9126ab42, 7987a3c8 |
 | Shongwe & Mpe (2021) — Afr J Thorac Crit Care Med | 35359697 | 2 | 2026-12-27 | pending_351a0da9, pending_c6084221 |
 | Shahait et al. (2022) Cureus — Adrenal MPNST in NF1 | 35251852 | 3 | 2026-12-27 | 5c8500b9, 648e9758, 9f2356d3 |
+| Grosek et al. (2022) — J Minim Access Surg | 35046164 | 4 | 2026-12-27 | pending_44829e75, pending_4e74b71b, pending_64763399, pending_aa95e460 |
