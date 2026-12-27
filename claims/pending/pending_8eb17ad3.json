@@ -7,29 +7,61 @@
   "source_date": "2022-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002315",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -45,5 +77,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "Systemic examination revealed a light brown plaque with clear boundaries of different sizes scattered on the chest and abdomen, back, shoulder, and left upper arm, not protruding from the skin surface, and with a diameter of 0.3–8.0 cm (Figure 1). The patient's mother had similar skin manifestations, but did not have headaches.",
-  "notes": "Full text read from PMC9376313 (PMID:35979058; no ErratumIn on PubMed XML, checked 2026-12-27). Demonstrates intrafamilial phenotypic variability between the 13-year-old proband and his mother, both carrying NF1 c.1541_1542del (p. Q514Rfs*) per Case description WES/MLPA. Introduction and Discussion refer to these light brown plaques as café au lait patches/spots."
+  "notes": "Full text read from PMC9376313 (PMID:35979058; no ErratumIn on PubMed XML, checked 2026-12-27). Demonstrates intrafamilial phenotypic variability between the 13-year-old proband and his mother, both carrying NF1 c.1541_1542del (p. Q514Rfs*) per Case description WES/MLPA. Introduction and Discussion refer to these light brown plaques as café au lait patches/spots. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (nf1_core_cache) and identifier_lookups.py (NCBITaxon:9606 Homo sapiens; UBERON:0002097 skin of body; ECO:0000180 clinical study evidence). Triple captures the shared NF1 -> Cafe-au-lait spot phenotype (HP:0000957); HP:0002315 (Headache) and NCBIGene:4763 (NF1) included in related_nodes. RTX-KG2 edge check (MONDO:0018975|HP:0000957) returned 0 matches. variant_normalizer.py could not normalize c.1541_1542del because no RefSeq transcript is stated in the paper."
 }
