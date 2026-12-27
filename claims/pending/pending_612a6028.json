@@ -10,7 +10,18 @@
   "source_year": 2021,
   "source_date": "2021-09-23",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:397276",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:100526136",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,16 +33,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "pig",
+  "organism_id": "NCBITaxon:9823",
   "tissue": "tail",
+  "tissue_id": "UBERON:0002415",
   "pending_id": "612a6028",
   "claim_text": "Copy number variation analysis of F1 offspring from crossbred CRISPR/Cas9-edited TP53 founder pigs confirmed a PCR-unamplifiable cryptic TP53 allele, demonstrating that CRISPR-induced cryptic alleles are not unique to the NF1 locus.",
   "source_quote": "Indeed, CNV analysis of the F1 pigs (Figure 6B) confirmed the presence of a cryptic TP53 allele which we were unable to amplify with PCR. These results shows that the phenomenon of cryptic alleles is not unique to CRISPR editing of any specific gene (e.g., NF1).",
   "knowledge_level": "observation",
   "genotype": "TP53 LOF",
   "assay": "droplet digital PCR (dPCR) copy number variation (CNV) assay",
-  "notes": "Results section 'TP53 Loss of Function (LOF) Model' and Figure 6B: F1 pigs appeared unexpectedly homozygous by sequencing for an allele present in only one parent, and dPCR CNV analysis confirmed an unamplifiable cryptic TP53 allele."
+  "notes": "Results section 'TP53 Loss of Function (LOF) Model' and Figure 6B: F1 pigs appeared unexpectedly homozygous by sequencing for an allele present in only one parent, and dPCR CNV analysis confirmed an unamplifiable cryptic TP53 allele. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — genotyping/CNV confirmation of PCR-unamplifiable cryptic TP53 allele in F1 pigs demonstrating phenomenon is not unique to NF1; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): NCBIGene:397276 (Sus scrofa TP53), NCBIGene:100526136 (Sus scrofa NF1). Context: organism_id=NCBITaxon:9823 (Sus scrofa), tissue_id=UBERON:0002415 (tail), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py; assay_id omitted (no OBI term for dPCR CNV assay; method text preserved); genotype_id null (porcine allele). RTX-KG2 check: 0 edges for NCBIGene:397276|MONDO:0018975 and NCBIGene:100526136|MONDO:0018975. Sources (2026-12-27): SRI Name Resolver & Node Normalizer (batch_ground_lookup.py), EBI OLS4 (UBERON/ECO/NCBITaxon via identifier_lookups.py), edge_constraints.yaml v2.2."
 }
