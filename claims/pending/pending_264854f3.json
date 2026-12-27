@@ -8,11 +8,28 @@
   "source_date": "2022-06-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001140",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Limbal dermoid",
+    "object_id": "HP:0001140"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,15 +37,20 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0010409",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +65,5 @@
   "source_quote": "On ocular examination, the left eye had a limbal dermoid and a normal posterior segment [Figure 1b].",
   "tissue": "ocular surface",
   "assay": "ocular examination",
-  "notes": "Observed in a 55-year-old woman with NF1 ('We present a rare association of CCH in the case of neurofibromatosis type 1 (NF1)'), ipsilateral to the left upper eyelid plexiform neurofibroma. Figure 1b caption describes 'Ocular surface of the left eye showing a temporal limbal dermoid'."
+  "notes": "Observed in a 55-year-old woman with NF1 ('We present a rare association of CCH in the case of neurofibromatosis type 1 (NF1)'), ipsilateral to the left upper eyelid plexiform neurofibroma. Figure 1b caption describes 'Ocular surface of the left eye showing a temporal limbal dermoid'. Grounding (Otto, 2026-12-27): neurofibromatosis type 1 -> MONDO:0018975 (MONDO 2026-12-01, SRI Node Normalizer); limbal dermoid -> HP:0001140 (Limbal dermoid; HPO 2026-12-09 via EBI OLS4; note SRI Node Normalizer maps HP:0001140 to broader MONDO:0021454 'benign neoplasm of eye', so exact HPO term HP:0001140 is retained); organism -> NCBITaxon:9606 (NCBITaxon 2026-11-09); tissue ocular surface -> UBERON:0010409 (ocular surface region, UBERON 2026-11-05). RTX-KG2 check: no existing edge for MONDO:0018975|HP:0001140 (0 matches)."
 }
