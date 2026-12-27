@@ -3904,3 +3904,4 @@
 | Sato et al. (2024) | 39246768 | 3 | 2026-12-27 | 7e224d6e, cf503a68, 401dda08 |
 | Fueng-Hin Liang et al. (2024) — Case Rep Gastroenterol | 38895585 | 4 | 2026-12-27 | af1f804d, e389433b, e4f78984, acae024f |
 | Shang F, Xi B, Qiu D et al. (2024) | 39011455 | 3 | 2026-12-27 | b3c788e6, c6024092, 28ff0028 |
+| Oda R, Endo D, Udagawa T et al. (2024) — Surg Case Rep | 39210188 | 3 | 2026-12-27 | cb3c03cf, 90e6fd1f, 61c77d9c |
