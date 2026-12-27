@@ -3916,3 +3916,4 @@
 | Suzuki et al. (2024) | 38259702 | 3 | 2026-12-27 | 36eec9ca, 05ba4e8f, 1725c809 |
 | Jawad A, Hannouneh ZA, Soqia J et al. (2023) — Ann Med Surg (Lond) | 37915684 | 3 | 2026-12-27 | 0f914edf, f0276720, 91de37f2 |
 | Papasavvas & Herbort (2023) | 38074305 | 1 | 2026-12-27 | pending_da0beff1 |
+| Wozniak et al. (2023) | 37899948 | 6 | 2026-12-27 | caae9683, effcb006, 52d1e2a1, 9d0b23d5, 6c93eebe, 14dd2527 |
