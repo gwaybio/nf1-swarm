@@ -3380,3 +3380,4 @@
 | Ikehata et al. (2026) Intern Med | 41034007 | 2 | 2026-12-27 | 40a4288e, 2a225f13 |
 | Alkhaja et al. (2026) Radiol Case Rep | 41660385 | 6 | 2026-12-27 | 384c463d, fc59c96e, 4e95024c, 166b18f4, 902e18b8, 569e891c |
 | Zhang et al. (2026) — Hepatobiliary Surg Nutr | 41983221 | 4 | 2026-12-27 | pending_b537bd23, pending_f9a1eaee, pending_7f7020fd, pending_e1ffbe05 |
+| Selig et al. (2026) FEBS Open Bio | 41220108 | 10 | 2026-12-27 | 154b75ab, 92e85e2a, 5270cd91, b7a19ec0, 7aa3350f, 44aa95e0, d7a7ea44, 35c713ac, 1d277053, 4a9593d7 |
