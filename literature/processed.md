@@ -3606,3 +3606,4 @@
 | Ferner RE et al. (2019) Am J Med Genet A | 30908866 | 13 | 2026-12-27 | pending_4d742226, pending_8ea65a2e, pending_4aa8a099, pending_d19c6176, pending_61b24a6d, pending_3dd0dbb3, pending_f39ded3f, pending_74406cf2, pending_99a6e9be, pending_d6c84450, pending_21662e73, pending_902d2938, pending_cc88de6a |
 | Yang et al. (2018) Balkan J Med Genet | 30984524 | 2 | 2026-12-27 | pending_e5613f2b, pending_3807fdd5 |
 | Lee JC et al. (2019) | 30649606 | 6 | 2026-12-27 | aa518934, 060dc742, da5bae26, 7dbb6e1c, 29dc82a2, cd939878 |
+| Li et al. (2018) | 30203805 | 4 | 2026-12-27 | 50ed7014, 0bb73994, 683c2397, 5ab41045 |
