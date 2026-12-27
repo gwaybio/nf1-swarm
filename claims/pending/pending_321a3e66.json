@@ -12,25 +12,59 @@
   "source_date": "2023-09-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "scoliosis",
+    "object_id": "HP:0002650"
+  },
   "bel_notation": null,
   "source_quote": "We described a novel pathogenic variant in NF1 named p.(Trp2348*) which may cause severe dystrophic scoliosis and deteriorate the quality of life and physical function, as well as Her-2 positive ductal breast carcinoma.",
-  "notes": "Single-patient case report (n=1, 38-year-old woman with clinical NF1). Genetic Studies section states: 'heterozygous nonsense variant in the NF1 gene c.7044G>A in exon 47, GenBank reference sequence (NM_000267.3(NF1). Variant is also named c.7107G>A, p.Trp2369Ter according to GenBank reference sequence NM_001042492.3(NF1). Variant was confirmed by bi-directional Sanger sequencing.' Absent from gnomAD and SISu; previously reported twice in ClinVar (ID: 404475) and predicted disease-causing by MutationTaster. Case Presentation notes 'major scoliosis curve in the thoracolumbar region of 80 degrees and a marked kyphosis'.",
+  "notes": "Single-patient case report (n=1, 38-year-old woman with clinical NF1). Genetic Studies section states: 'heterozygous nonsense variant in the NF1 gene c.7044G>A in exon 47, GenBank reference sequence (NM_000267.3(NF1). Variant is also named c.7107G>A, p.Trp2369Ter according to GenBank reference sequence NM_001042492.3(NF1). Variant was confirmed by bi-directional Sanger sequencing.' Absent from gnomAD and SISu; previously reported twice in ClinVar (ID: 404475) and predicted disease-causing by MutationTaster. Case Presentation notes 'major scoliosis curve in the thoracolumbar region of 80 degrees and a marked kyphosis'. [Otto 2026-12-27] Grounded via SRI Name Resolver + SRI Node Normalizer (NCBIGene:4763, HP:0002650 [normalizes to MONDO:0005392], MONDO:0018975, NCBITaxon:9606). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f. RTX-KG2 lookup for NCBIGene:4763|HP:0002650 returned 0 edges. tissue_id and assay_id left unset (no exact UBERON term for thoracolumbar spine; compound assay string).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "thoracolumbar spine",
   "assay": "next-generation sequencing gene panel; bi-directional Sanger sequencing",
   "variant": {
     "text": "c.7044G>A",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31343053G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.7107G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Trp2369Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   }
 }
