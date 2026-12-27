@@ -8,7 +8,18 @@
   "source_date": "2019-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +31,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "fd0f6937",
   "claim_text": "In multivariate SVM classification of resting-state fMRI indices in children aged 8 to 12 years, local correlation significantly discriminated NF1 from typically developing children whereas global correlation and fractional amplitude of low-frequency fluctuations (fALFF) did not.",
   "claim_type": "phenotype_association",
@@ -30,7 +47,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "resting-state functional MRI (rs-fMRI)",
+  "assay_id": "OBI:0002985",
   "source_quote": "On the other hand, we found that of the indices pertaining to brain activity and connectivity, only local correlation could discriminate the two groups, while global correlation and fALFF could not.",
-  "notes": "Section 4 (Discussion), anchored to Sections 3.4.4-3.4.6 (n=38 NF1, n=42 TD): fALFF accuracy = 0.56 (95% CI [0.54-0.58], median p = 0.3); global correlation accuracy = 0.63 (95% CI [0.59-0.65], median p = 0.1); local correlation accuracy = 0.64 (95% CI [0.62-0.67], median p = 0.03). Non-significance does not prove equivalence; authors note motion and global signal regression may have removed discriminative signal."
+  "notes": "Section 4 (Discussion), anchored to Sections 3.4.4-3.4.6 (n=38 NF1, n=42 TD): fALFF accuracy = 0.56 (95% CI [0.54-0.58], median p = 0.3); global correlation accuracy = 0.63 (95% CI [0.59-0.65], median p = 0.1); local correlation accuracy = 0.64 (95% CI [0.62-0.67], median p = 0.03). Non-significance does not prove equivalence; authors note motion and global signal regression may have removed discriminative signal. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- comparative multivariate SVM classification across rs-fMRI indices [local correlation significant, global correlation and fALFF non-significant]; no Biolink predicate in edge_constraints.yaml v2.2 models classifier comparisons or null findings). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-27). RTX-KG2 (checked 2026-12-27 via scripts/batch_ground_lookup.py): MONDO:0018975 -> HP:0410263 has 0 direct edges. Sources: SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py, 2026-12-27), EBI OLS4 (UBERON/OBI/ECO/HP via scripts/identifier_lookups.py, 2026-12-27), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

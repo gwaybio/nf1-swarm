@@ -8,7 +8,18 @@
   "source_date": "2019-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +31,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "ec176b27",
   "claim_text": "Children with NF1 exhibit significantly lower resting-state fMRI local correlation than typically developing children in the anterior right middle temporal gyrus (p = 0.013), bilateral precuneus/lateral occipital cortex (p < 0.001), and bilateral posterior cingulate cortex (p < 0.001).",
   "claim_type": "phenotype_association",
@@ -30,7 +47,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "tissue": "gray matter",
+  "tissue_id": "UBERON:0002020",
   "assay": "resting-state functional MRI (rs-fMRI)",
+  "assay_id": "OBI:0002985",
   "source_quote": "On the contrary, in clusters in the anterior division of the right middle temporal gyrus (p = .013), in the right (p < .001) and left (p < .001) precuneous/lateral occipital cortex, and in the left (p < .001) and right (p < .001) posterior cingulate cortex TD showed higher local correlation than NF1 children.",
-  "notes": "Section 3.4.6 (n=38 NF1, n=42 TD). Post-hoc Bonferroni-corrected t-tests among 25 clusters present in >50 CV folds after regressing out framewise displacement and global signal variation. Strength 2 because authors caution overall rs-fMRI local correlation discrimination was modest (accuracy 0.64, median p = 0.03)."
+  "notes": "Section 3.4.6 (n=38 NF1, n=42 TD). Post-hoc Bonferroni-corrected t-tests among 25 clusters present in >50 CV folds after regressing out framewise displacement and global signal variation. Strength 2 because authors caution overall rs-fMRI local correlation discrimination was modest (accuracy 0.64, median p = 0.03). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- regional quantitative rs-fMRI local correlation decreases in anterior right middle temporal gyrus, bilateral precuneus/lateral occipital cortex, and bilateral posterior cingulate cortex; no Biolink predicate in edge_constraints.yaml v2.2 captures regional functional connectivity metrics). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002020 (gray matter), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-27). RTX-KG2 (checked 2026-12-27 via scripts/batch_ground_lookup.py): MONDO:0018975 -> HP:0410263 has 0 direct edges. Sources: SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py, 2026-12-27), EBI OLS4 (UBERON/OBI/ECO/HP via scripts/identifier_lookups.py, 2026-12-27), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

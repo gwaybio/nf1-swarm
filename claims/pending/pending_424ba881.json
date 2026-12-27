@@ -8,7 +8,18 @@
   "source_date": "2019-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +31,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "424ba881",
   "claim_text": "Unidentified bright objects (UBOs) were observed on FLAIR MRI in 18 of 38 (47.4%) children aged 8 to 12 years with NF1.",
   "claim_type": "phenotype_association",
@@ -30,7 +47,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "FLAIR MRI",
+  "assay_id": "OBI:0002985",
   "source_quote": "We identified UBOs in 18 out of 38 NF1 children included in the study, 11 (out of 21) acquired in Toulouse and 7 (out of 18) acquired in Marseille.",
-  "notes": "UBOs manually segmented on FLAIR images by one author (Section 2.6, 3.3). Note minor typographical discrepancy in Section 3.3 ('7 (out of 18) acquired in Marseille' vs. 17 NF1 children in Marseille in Section 2.1, 21+17=38 total)."
+  "notes": "UBOs manually segmented on FLAIR images by one author (Section 2.6, 3.3). Note minor typographical discrepancy in Section 3.3 ('7 (out of 18) acquired in Marseille' vs. 17 NF1 children in Marseille in Section 2.1, 21+17=38 total). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- cohort prevalence [18/38, 47.4%] of FLAIR MRI unidentified bright objects [UBOs] in NF1 children; HPO has no general brain UBO/FLAIR-hyperintensity term, so broad parent HP:0410263 is recorded in related_nodes without asserting a coarse direct HAS_PHENOTYPE edge that drops UBO specificity and prevalence, matching C11182). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-27). RTX-KG2 (checked 2026-12-27 via scripts/batch_ground_lookup.py): MONDO:0018975 -> HP:0410263 has 0 direct edges. Sources: SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py, 2026-12-27), EBI OLS4 (UBERON/OBI/ECO/HP via scripts/identifier_lookups.py, 2026-12-27), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

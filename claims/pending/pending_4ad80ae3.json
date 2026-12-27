@@ -8,7 +8,23 @@
   "source_date": "2019-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012443",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +36,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "4ad80ae3",
   "claim_text": "After controlling for total intracranial volume and acquisition site, children with NF1 show significantly greater gray matter volume than typically developing children in a large cluster spanning the thalamus, striatum, parahippocampal gyrus, brainstem, and cerebellum (p < 0.001), as well as isolated clusters in right thalamus, right anterior parahippocampal gyrus, and cerebellar lobules right V and left IX.",
   "claim_type": "phenotype_association",
@@ -30,7 +52,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "tissue": "gray matter",
+  "tissue_id": "UBERON:0002020",
   "assay": "T1-weighted structural MRI",
+  "assay_id": "OBI:0002985",
   "source_quote": "NF1 had greater volume relative to controls in a large cluster spanning the thalamus, the striatum, the parahippocampal gyrus, the brainstem and part of the cerebellum (p < .001) and in smaller isolated clusters within the right thalamus (p < .02), the anterior division of the right parahippocampal gyrus (p = .034), the right V lobule of the cerebellum (p = .036) and in the left IX lobules of the cerebellum (p = .031).",
-  "notes": "Section 3.4.1 (n=38 NF1, n=42 TD). Post-hoc independent-sample t-tests with Bonferroni correction within modality on GM clusters appearing in >50 of 100 cross-validation folds (30 clusters total) after regressing out TIV and acquisition center (Sections 2.4.1, 2.5)."
+  "notes": "Section 3.4.1 (n=38 NF1, n=42 TD). Post-hoc independent-sample t-tests with Bonferroni correction within modality on GM clusters appearing in >50 of 100 cross-validation folds (30 clusters total) after regressing out TIV and acquisition center (Sections 2.4.1, 2.5). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-region quantitative gray matter volume increases across subcortical, cortical, brainstem, and cerebellar VBM clusters after TIV/site regression; no Biolink predicate in edge_constraints.yaml v2.2 captures regional quantitative morphometry). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality), HP:0012443 (Abnormal brain morphology). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002020 (gray matter), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-27). RTX-KG2 (checked 2026-12-27 via scripts/batch_ground_lookup.py): MONDO:0018975 -> HP:0410263 and HP:0012443 have 0 direct edges. Sources: SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py, 2026-12-27), EBI OLS4 (UBERON/OBI/ECO/HP via scripts/identifier_lookups.py, 2026-12-27), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
