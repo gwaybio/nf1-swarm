@@ -3602,3 +3602,4 @@
 | Temelkova & Tchernev (2019) | 31110582 | 4 | 2026-12-27 | pending_2aa13317, pending_230d076f, pending_f17c56b3, pending_a2c5e180 |
 | Liu B et al. (2019) | 31901038 | 2 | 2026-12-27 | pending_9d83f464, pending_c2d2477f |
 | Murakami et al. (2019) Hum Genome Var | 31044082 | 2 | 2026-12-27 | 133b0a72, e967d880 |
+| Varyani et al. (2019) | 30983754 | 2 | 2026-12-27 | ffabb1ee, 8342b304 |
