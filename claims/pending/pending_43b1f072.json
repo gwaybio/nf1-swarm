@@ -13,9 +13,32 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "The number of PLA dots increased with caffeine concentration to reach an average value of 65 ± 3 PLA dots at 1 mM caffeine. This value was not found different from the three cell lines tested (p > 0.8). For higher caffeine concentrations, the number of PLA dots remained constant, increased or decreased in control, AD or NF1 cells, respectively (Figure 6B).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "caffeine",
+    "subject_id": "CHEBI:27732",
+    "predicate": "TARGETS",
+    "object": "ATM",
+    "object_id": "UniProtKB:Q13315",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27732",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13315",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,13 +47,20 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "RACKHAM37 (R37)",
   "cell_type": "cutaneous fibroblast",
+  "cell_type_id": "CL:0002620",
   "assay": "in situ proximity ligation assay (PLA)",
-  "notes": "Section 2.5 & 3.4, Figure 6A–B: in situ PLA using anti-ATM (#OAEF00486) and anti-caffeine (#ARG42618) antibodies in quiescent RACKHAM37 (R37) NF1 fibroblasts treated with caffeine (up to 10 mM); maximal values across the three cell lines ranged from 60 to 80 dots/cell; >=2 independent replicates."
+  "notes": "Section 2.5 & 3.4, Figure 6A–B: in situ PLA using anti-ATM (#OAEF00486) and anti-caffeine (#ARG42618) antibodies in quiescent RACKHAM37 (R37) NF1 fibroblasts treated with caffeine (up to 10 mM); maximal values across the three cell lines ranged from 60 to 80 dots/cell; >=2 independent replicates. Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer (CHEBI:27732 caffeine, UniProtKB:Q13315 ATM -> NCBIGene:472, MONDO:0018975 NF1), EBI OLS4 (CL:0002620 skin fibroblast), and NCBITaxon:9606. RACKHAM37/R37 has no Cellosaurus accession (cell_line_id left unset); no exact OBI term for in situ PLA (assay_id left unset). Triple CHEBI:27732 TARGETS (biolink:physically_interacts_with) UniProtKB:Q13315 captures physical complex formation detected by PLA. RTX-KG2 check: 0 edges for CHEBI:27732|UniProtKB:Q13315 and CHEBI:27732|NCBIGene:472."
 }
