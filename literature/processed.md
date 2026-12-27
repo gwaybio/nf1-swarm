@@ -3497,3 +3497,4 @@
 | Acuña JA, Miller J, Bhutda S et al. (2026) PLoS Pathog | 42490662 | 6 | 2026-12-27 | 707fb32c, 8a7ba300, e6a308f6, cdc123d3, 369e6cdf, 45eb021e |
 | Su L, Lu AY, Narasimhamurthy M et al. (2026) — Cureus | 41694968 | 1 | 2026-12-27 | 17731bc0 |
 | Saito R, Hanihara M, Okamoto T et al. (2025) — Neurosurg Pract | 41163739 | 5 | 2026-12-27 | pending_0cd68f95, pending_358ecee2, pending_18a7c0a4, pending_e88bd892, pending_fa5b7a78 |
+| Harahsheh et al. (2026) — Ann Intern Med Clin Cases | 41696550 | 6 | 2026-12-27 | pending_41216767, pending_ceef46e8, pending_9fa4c844, pending_92e0a729, pending_b8fa5e7a, pending_cdcfcae3 |
