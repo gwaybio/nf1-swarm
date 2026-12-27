@@ -3310,3 +3310,4 @@
 | Hari Kumar et al. (2011) Indian J Endocrinol Metab | 22145148 | 2 | 2026-12-26 | pending_1d2f45fd, pending_7ee82d78 |
 | Miettinen et al. (2015) Am J Surg Pathol | 25724000 | 6 | 2026-12-26 | b19306db, ec5e6633, 7713093d, d24fbdbe, 9c8ab118, 929d5244 |
 | Ho CY, Bar E, Giannini C et al. (2013) — Neuro Oncol | 23161775 | 6 | 2026-12-26 | 1f78eb98, 59605b63, 80823e0f, 89cc868a, d67feefb, de292c80 |
+| Tate JM, Gyorffy JB, Colburn JA (2017) — SAGE Open Med Case Rep | 29201372 | 4 | 2026-12-26 | pending_e8fd9bfa, pending_e30f8464, pending_5f351746, pending_f15b9284 |
