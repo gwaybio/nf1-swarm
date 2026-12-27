@@ -3267,3 +3267,4 @@
 | Qin S et al. (2023) — J Clin Res Pediatr Endocrinol | 35633639 | 4 | 2026-12-26 | pending_6b413928, pending_da6a4737, pending_d0163d10, pending_5f1742b4 |
 | Sumislawski et al. (2022) — Endocrine | 35171439 | 2 | 2026-12-26 | pending_e0a75a1c, pending_6b9ec123 |
 | Zhang Z, Chen X, Zhou R et al. (2020) BMC Pediatr | 32357851 | 3 | 2026-12-26 | 9ab3859e, 97c31884, 2cc8a098 |
+| Gousias et al. (2010) Radiat Oncol | 21106096 | 8 | 2026-12-26 | pending_036bca79, pending_dbe05cf8, pending_cacb282a, pending_e621c0c0, pending_eb52d77f, pending_1964f398, pending_1bd440b0, pending_c733ca60 |
