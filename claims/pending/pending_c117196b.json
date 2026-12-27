@@ -17,9 +17,35 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "stomach and small intestine",
   "assay": "exploratory laparotomy and H&E histopathology",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0020664",
+      "label": "Disease",
+      "name": "spindle cell neoplasm",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0011719",
+      "label": "Disease",
+      "name": "gastrointestinal stromal tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0100723",
+      "label": "Phenotype",
+      "name": "Gastrointestinal stroma tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -30,7 +56,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Single clinical case report (n=1; 'A 65-year-old man', Case report) diagnosed with NF1 clinically via NIH criteria ('multiple café-au-lait spots distributed on his trunk and multiple cutaneous neurofibromas over the face and neck', Case report). Histology evaluated on H&E-stained sections at 40x and 200x magnification (Figure 5). Caveat: 'Confirmation of the diagnosis of GISTs requires an immunohistochemical test, but this test has not been available to the patient due to its high cost and few laboratories to perform' (Case report); no KIT/CD117 or DOG1 IHC or molecular testing performed."
+  "notes": "Single clinical case report (n=1; 'A 65-year-old man', Case report) diagnosed with NF1 clinically via NIH criteria ('multiple café-au-lait spots distributed on his trunk and multiple cutaneous neurofibromas over the face and neck', Case report). Histology evaluated on H&E-stained sections at 40x and 200x magnification (Figure 5). Caveat: 'Confirmation of the diagnosis of GISTs requires an immunohistochemical test, but this test has not been available to the patient due to its high cost and few laboratories to perform' (Case report); no KIT/CD117 or DOG1 IHC or molecular testing performed. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — descriptive surgical and H&E histopathologic finding of an unconfirmed spindle cell neoplasm likely representing GIST in a single NF1 patient; asserting a direct HAS_PHENOTYPE triple would overstate tentative H&E-only pathology without IHC confirmation and omit the morphologic finding; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0020664 (spindle cell neoplasm), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor; normalizes to MONDO:0011719 in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id omitted (compound multi-organ tissue 'stomach and small intestine'); assay_id omitted (compound surgical/histopathology procedure). Sources: SRI Name Resolver + SRI Node Normalizer (via batch_ground_lookup.py, 2026-12-27); EBI OLS4 (HPO, ECO:0000180 verified via identifier_lookups.py); RTX-KG2 checked 2026-12-27 (0 matches for MONDO:0018975|HP:0100723 and MONDO:0018975|MONDO:0011719)."
 }
