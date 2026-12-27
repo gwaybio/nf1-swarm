@@ -3636,3 +3636,4 @@
 | Dunn-Pirio et al. (2016) — Case Rep Oncol | 27920686 | 3 | 2026-12-27 | 0073ba38, cfc31405, f11e6b1e |
 | Zhu H et al. (2016) PLoS One | 26990425 | 6 | 2026-12-27 | pending_d11522ec, pending_e4457750, pending_d936e963, pending_8e527544, pending_9a5b474d, pending_80c7e85a |
 | Zhou X, Shen L, Parris T et al. (2014) — Oncotarget | 25301738 | 17 | 2026-12-27 | cc7040b8, 826b9a01, 558c817f, 7e035947, 532cd569, acfb4637, bb7aae51, 533af1ec, 2d4d4900, 2367142a, 2d18cccc, 6b43517c, 20eb9e48, 15367074, 691d1da6, f1bb72b0, 01f4f531 |
+| Apostolova et al. (2015) J Cereb Blood Flow Metab | 25785829 | 3 | 2026-12-27 | pending_b6ac12a6, pending_72b33224, pending_aee80655 |
