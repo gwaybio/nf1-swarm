@@ -3702,3 +3702,4 @@
 | In GK, Poorman K, Saul M et al. (2020) — Oncotarget | 32913556 | 5 | 2026-12-27 | 7227ddeb, dbd10d69, ddff191a, 185c7097, 93f63954 |
 | Park & Jang 2023 | 36544348 | 4 | 2026-12-27 | pending_09295628, pending_232dec82, pending_dd1872aa, pending_48713b89 |
 | Yamauchi T, Suka M (2023) | 38057084 | 8 | 2026-12-27 | ffcffe0e, b0d0b789, d08d6b63, 24a2de5d, 6d8fa7bc, 0acdb513, 75810ad4, 10e3885b |
+| López-Rivera et al. (2023) Brain | 36226386 | 4 | 2026-12-27 | a1cfa850, 06240699, 54e5d433, fb1f7f0e |
