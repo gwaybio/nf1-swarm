@@ -13,12 +13,34 @@
   "source_date": "2016-10-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort and assay (Results, 'Whole-exome sequencing of FTA and FTC genomes'; Materials and Methods): 'a total of 27 thyroid follicular tumor genomes (14 FTAs and 13 FTCs) were analyzed in this study' from 'All 27 patients were Korean' via WES of tumor and matched normal thyroid tissues (median depth 82X tumor, 74X normal; MuTect and SomaticIndelDetector). Driver criteria (Results, 'Driver mutations and pathways of thyroid follicular tumor genomes'): NF1 was identified by CHASM ('mutations that significantly predicted as driver (FDR < 0.2) and overlapped either with the cancer Gene Census or the Cancer Driver Database were considered potential driver mutations'). Singleton status (Discussion): 'since these mutations in six genes are singleton mutations, further studies in a larger cohort are necessary to confirm our hypothesis' (i.e., 1/14 FTAs, 0/13 FTCs). Note typo in source quote: 'KDM2C' refers to KMT2C. Inaccessible supplementary data: specific NF1 variant coordinates, amino acid change, VAF, and individual FTA case ID are reported only in Figure 3A and Table S2, which are not included in the PMC full-text XML.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005032",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005034",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort and assay (Results, 'Whole-exome sequencing of FTA and FTC genomes'; Materials and Methods): 'a total of 27 thyroid follicular tumor genomes (14 FTAs and 13 FTCs) were analyzed in this study' from 'All 27 patients were Korean' via WES of tumor and matched normal thyroid tissues (median depth 82X tumor, 74X normal; MuTect and SomaticIndelDetector). Driver criteria (Results, 'Driver mutations and pathways of thyroid follicular tumor genomes'): NF1 was identified by CHASM ('mutations that significantly predicted as driver (FDR < 0.2) and overlapped either with the cancer Gene Census or the Cancer Driver Database were considered potential driver mutations'). Singleton status (Discussion): 'since these mutations in six genes are singleton mutations, further studies in a larger cohort are necessary to confirm our hypothesis' (i.e., 1/14 FTAs, 0/13 FTCs). Note typo in source quote: 'KDM2C' refers to KMT2C. Inaccessible supplementary data: specific NF1 variant coordinates, amino acid change, VAF, and individual FTA case ID are reported only in Figure 3A and Table S2, which are not included in the PMC full-text XML. Grounding (Otto, 2026-12-26): NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer); follicular thyroid adenoma -> MONDO:0005032 and follicular thyroid carcinoma -> MONDO:0005034 (SRI Name Resolver + Node Normalizer, NCBITaxon:9606); context IDs verified via EBI OLS4 / identifier_lookups.py (NCBITaxon:9606 = Homo sapiens, UBERON:0002046 = thyroid gland, OBI:0002118 = exome sequencing assay; ECO:0000180 = clinical study evidence). RTX-KG2 check: 0 existing edges for NCBIGene:4763|MONDO:0005032 and NCBIGene:4763|MONDO:0005034. Semantic triple encodes the positive FTA association (NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0005032); FTC (MONDO:0005034, 0/13 mutated) is linked in related_nodes as HAS_OBJECT only.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "follicular thyroid adenoma",
+    "object_id": "MONDO:0005032"
+  },
   "bel_notation": null,
   "source_quote": "BRAF, BRIP1, TCF12, CNOT1, STAG2, MAP4K3 and IGF2BP3 mutations were observed only in FTC while EZH1, TSHR, SPOP, KDM5C and NF1 mutations were detected only in FTA. Overall, 16 genes with 31 nonsilent mutations were identified as potential driver mutations; NRAS, HRAS, EIF1AX, KDM2C, EZH1, TSHR, SPOP, KDM5C, NF1, BRAF, BRIP1, TCF12, CNOT1, STAG2, MAP4K3 and IGF2BP3 (Figure 3A, Table S2).",
   "curation_history": [
@@ -26,22 +48,27 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thyroid",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002046",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "whole-exome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null
 }
