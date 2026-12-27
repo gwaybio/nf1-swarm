@@ -8,8 +8,25 @@
   "source_date": "2021-09-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1010030",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "pediatric high-grade glioma",
+    "object_id": "MONDO:1010030"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -21,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "The MEK inhibitor trametinib shows sub-micromolar IC50 growth-inhibitory activity in vitro in the human pediatric radiation-induced high-grade glioma Group A cell line MAF-496.",
@@ -29,8 +51,10 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "Aldoxorubicin (an anthracycline that can penetrate the blood\u2013brain barrier), etoposide, paclitaxel, and vinblastine showed sub-micromolar IC50 values in both cell lines (Fig. 7d and Supplementary Fig. 11B, C), as did the MEK inhibitor trametinib (Fig. 7d and Supplementary Fig. 11D).",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MAF-496",
   "assay": "CellTiter 96 Aqueous One Solution Cell Proliferation Assay",
-  "notes": "Full text PMC8452624 (DeSisto et al., Nat Commun 2021-09-20). Erratum check: no ErratumIn on PMID:34545084. Results (\"In silico and in vitro drug screening\") & Methods (\"In vitro drug screen and validation\"): validation tests used 0.316 nM to 10 uM in half-log10 increments for 120 h with 3 biological replicates per concentration, assessed by CellTiter 96 Aqueous One Solution Cell Proliferation Assay (Promega) vs 0.1% DMSO control. Split from MAF-145 per DESIGN.md A5. Discussion notes MAPK pathway targeting with trametinib as a strategy given frequent NF1 mutations in RIG. Exact nM IC50 is plotted in Fig. 7d / Supplementary Fig. 11D.",
+  "assay_id": "OBI:0000891",
+  "notes": "Full text PMC8452624 (DeSisto et al., Nat Commun 2021-09-20). Erratum check: no ErratumIn on PMID:34545084. Results (\"In silico and in vitro drug screening\") & Methods (\"In vitro drug screen and validation\"): validation tests used 0.316 nM to 10 uM in half-log10 increments for 120 h with 3 biological replicates per concentration, assessed by CellTiter 96 Aqueous One Solution Cell Proliferation Assay (Promega) vs 0.1% DMSO control. Split from MAF-145 per DESIGN.md A5. Discussion notes MAPK pathway targeting with trametinib as a strategy given frequent NF1 mutations in RIG. Exact nM IC50 is plotted in Fig. 7d / Supplementary Fig. 11D. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (CHEBI:75998 [trametinib]; MONDO:1010030 [pediatric high-grade glioma]); EBI OLS4 (OBI:0000891 [cell proliferation assay]; ECO:0000178 [in vivo assay evidence = living cells in culture per claim_contract.yaml]); NCBITaxon:9606. Cellosaurus search for MAF-496 returned no record (patient-derived RIG cell line; cell_line_id left unset). RTX-KG2 lookup for CHEBI:75998|MONDO:1010030 and CHEBI:75998|MONDO:0021042 returned 0 matches (may reflect empty/unavailable response).",
   "pending_id": "51c4ba2b"
 }
