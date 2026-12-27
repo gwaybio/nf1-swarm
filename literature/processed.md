@@ -3348,3 +3348,4 @@
 | Landa et al. (2016) J Clin Invest | 26878173 | 2 | 2026-12-26 | 240011c0, d3ec153d |
 | Yap et al. (2014) Oncotarget | 25026295 | 20 | 2026-12-26 | 07a6b263, 0bb68806, d35e054f, cd188bf6, 06c8b727, 8eeb2716, f010963b, 3ea3771d, d33ed22f, b141ff97, 607f851d, fc83a8d8, c3a1500f, 0c928ced, bb8337cb, 8e4c4c55, 9dac4a6e, cd6e9e6c, 8c8f4c40, 509aa4bc |
 | Nguyen et al. (2022) Cell | 35120664 | 1 | 2026-12-26 | pending_df186592 |
+| Smith AE et al. (2021) Nat Commun | 34795269 | 12 | 2026-12-26 | 95f11adc, 20391156, 23bccd24, f6ad561e, df155799, 347195f6, 9b4bf403, ff9db013, 5de7d358, 8db272ff, cf049e1f, 1bbe6a2b |
