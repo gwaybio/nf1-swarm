@@ -3472,3 +3472,4 @@
 | Jacobsen et al. (2025) — Cureus | 41141169 | 1 | 2026-12-27 | pending_7c976ae5 |
 | Honda et al. (2025) | 40247846 | 8 | 2026-12-27 | 826fc501, 44366aaa, 553f1789, d327aa8f, 132c2175, abfb74b4, 686df44b, 56bb2b98 |
 | Park EK et al. (2019) | 31650799 | 4 | 2026-12-27 | ead3cec4, 7f44bfa2, acb15f0d, 0fb1028f |
+| Yao et al. (2023) — World J Clin Cases | 37122520 | 4 | 2026-12-27 | fccc4d5e, 37906934, 1cdacc8c, ca7a6f4c |
