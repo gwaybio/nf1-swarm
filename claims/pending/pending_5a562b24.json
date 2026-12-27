@@ -8,17 +8,39 @@
   "source_date": "2025-06-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,10 +52,11 @@
   "knowledge_level": "observation",
   "source_quote": "A heterozygous pathogenic variant was identified in the NF1 gene (neurofibromin 1, OMIM 613113), located on chromosome 17 (Chr17:31,357,091 G>A), corresponding to c.7869+1G>A (ENST00000358273), confirming the molecular diagnosis of NF1.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "next-generation sequencing",
   "variant": {
     "text": "c.7869+1G>A",
     "reference_sequence": "ENST00000358273"
   },
-  "notes": "Single case report (n=1) of a de novo NF1 variant ('representing a new pathogenic variant in the family', Case presentation). Clinical NF1 features included multiple cafe-au-lait macules, axillary and inguinal freckling, spinal and cervical/temporal plexiform neurofibromas on whole-body MRI, scoliosis, short stature, and biopsy-confirmed minimal change disease."
+  "notes": "Single case report (n=1) of a de novo NF1 variant ('representing a new pathogenic variant in the family', Case presentation). Clinical NF1 features included multiple cafe-au-lait macules, axillary and inguinal freckling, spinal and cervical/temporal plexiform neurofibromas on whole-body MRI, scoliosis, short stature, and biopsy-confirmed minimal change disease. Grounding (2026-12-27, SRI Name Resolver + Node Normalizer, EBI OLS4): NF1 -> NCBIGene:4763 (Gene), neurofibromatosis type 1 -> MONDO:0018975 (Disease), human -> NCBITaxon:9606; assay 'next-generation sequencing' left without assay_id (no exact OBI term). variant_normalizer.py could not normalize c.7869+1G>A on ENST00000358273 (not a versioned RefSeq accession; Dirk's reference_sequence preserved). RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 matches returned."
 }
