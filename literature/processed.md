@@ -3584,3 +3584,4 @@
 | Zhang T, Han T, Dong Z et al. (2021) | 34046057 | 14 | 2026-12-27 | 11d763ff, 3d4cd09b, f17a29fc, e46ad5e5, 35ca84aa, 8b51bf43, 8bddfc36, 9937ef4a, 39b57984, 1a2ac36b, 2a575bf0, de39df80, 3101ee04, d6253349 |
 | Yethindra et al. (2021) Clin Case Rep | 33936702 | 7 | 2026-12-27 | 7f7360e8, 05ddd940, 4a587324, 16edc4cb, 34cd28dd, 128027f9, 4eb0da6f |
 | Cohen PR (2021) — Cureus | 33954070 | 2 | 2026-12-27 | 04eea3ae, cb5cbbbe |
+| Kwong HL, Tay YK, Tan EC (2021) — F1000Res | 34164111 | 3 | 2026-12-27 | 14d224be, 1b995a31, bb7c9eec |
