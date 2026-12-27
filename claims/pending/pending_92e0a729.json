@@ -9,7 +9,38 @@
   "source_year": 2026,
   "source_date": "2026-02-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010576",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100702",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +52,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -44,7 +80,13 @@
   "assay": "surveillance neuroimaging",
   "variant": {
     "text": "c.4265C>T, p.(Ser1422Leu)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31258498C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.4328C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ser1443Leu)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
-  "notes": "Case Report (Individual II) and Figure 2A ('Axial T2 sequence showing the cyst of the velum interpositum, within the roof of the third ventricle'). Source text spells 'vellum interpositum' in this sentence (preserved verbatim in source_quote; standard spelling 'velum interpositum' used in claim_text and Figure 2A). Variant previously reported in Ref 14 (PMID:36251260)."
+  "notes": "Case Report (Individual II) and Figure 2A ('Axial T2 sequence showing the cyst of the velum interpositum, within the roof of the third ventricle'). Source text spells 'vellum interpositum' in this sentence (preserved verbatim in source_quote; standard spelling 'velum interpositum' used in claim_text and Figure 2A). Variant previously reported in Ref 14 (PMID:36251260). Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (MONDO:0018975, NCBIGene:4763, HP:0000957, HP:0001067; NCBITaxon:9606), EBI OLS4 (HP:0010576 Intracranial cystic lesion, HP:0100702 Arachnoid cyst), and VariantValidator 4.0.1.dev7+gbdab9c72f (normalized from NM_000267.3:c.4265C>T -> MANE Select NM_001042492.3:c.4328C>T, NP_001035957.1:p.(Ser1443Leu)). Claim-only (semantic_triple: null, DESIGN.md A7) because velum interpositum cyst has no exact HPO or MONDO CURIE (parent HP:0010576 included in related_nodes); tissue_id left null (no exact UBERON term for roof of the third ventricle). RTX-KG2 check (2026-12-27) for MONDO:0018975 -> HP:0100702 returned 0 matches."
 }

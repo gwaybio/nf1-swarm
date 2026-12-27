@@ -9,7 +9,28 @@
   "source_year": 2026,
   "source_date": "2026-02-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006328",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100702",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,17 +42,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000401",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -44,7 +70,13 @@
   "assay": "magnetic resonance imaging of the brain",
   "variant": {
     "text": "c.40del (p.Val14Serfs*10)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31095349del",
+    "mane_c_hgvs": "NM_001042492.3:c.40del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Val14SerfsTer10)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
-  "notes": "Case Report (Individual I, 18-year-old man) and Figure 1B ('Sagittal T2 sequence showing cystic structure in the left mandibular ramus'). Custom gene panel found no reportable variants in Gorlin-Goltz syndrome genes (PTCH1, SUFU, PTCH2) and no craniofacial dysmorphisms or palmar/plantar pits."
+  "notes": "Case Report (Individual I, 18-year-old man) and Figure 1B ('Sagittal T2 sequence showing cystic structure in the left mandibular ramus'). Custom gene panel found no reportable variants in Gorlin-Goltz syndrome genes (PTCH1, SUFU, PTCH2) and no craniofacial dysmorphisms or palmar/plantar pits. Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (MONDO:0018975, NCBIGene:4763, MONDO:0006328 odontogenic cyst; NCBITaxon:9606), EBI OLS4 (HP:0100702 Arachnoid cyst; UBERON:0000401 mandibular ramus), and VariantValidator 4.0.1.dev7+gbdab9c72f (normalized from NM_000267.3:c.40del). Claim-only (semantic_triple: null, DESIGN.md A7) because odontogenic cyst resolves to MONDO:0006328 (Disease) with no HPO Phenotype term and edge_constraints.yaml has no Disease->Disease predicate. RTX-KG2 check (2026-12-27) for MONDO:0018975 -> MONDO:0006328 returned 0 matches."
 }
