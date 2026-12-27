@@ -14,7 +14,18 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Examples of IGF1R amplification (sensitive n=1/18, 5.6%; resistant n=4/41, 9.8%), NF1 alteration (sensitive n=1/18, 5.6%; resistant n=4/41, 9.8%), and MYC amplification (sensitive n=1/18, 5.6%; resistant n=8/41, 19.5%) were also demonstrated across the cohort.",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0700079",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +36,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +57,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "whole-exome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
-  "notes": "Cohort context (Results, 'The genomic landscape of intrinsic and acquired CDK4/6i resistance'): 'WES was successfully performed on 59 biopsies from 58 patients... This included 18 sensitive biopsies, 28 intrinsic resistance biopsies, and 13 acquired resistance biopsies.' Most patients (55/58, 94.8%) received an aromatase inhibitor or fulvestrant plus a CDK4/6 inhibitor (49/58, 84.5% palbociclib-based). Resistant biopsies combine intrinsic (n=28) and acquired (n=13) resistance (total n=41). Specific NF1 variant details are in Supplemental Tables 3-4 (inaccessible in PMC text). No statistical enrichment p-value was reported for NF1, and the authors explicitly did not functionally validate NF1 ('Although additional potential alterations of interest were noted in genes including in IGF1R, NF1, and MYC (among others), in this study we opted to focus our functional validation of the subset of resistance mediators highlighted above'; Results)."
+  "notes": "Cohort context (Results, 'The genomic landscape of intrinsic and acquired CDK4/6i resistance'): 'WES was successfully performed on 59 biopsies from 58 patients... This included 18 sensitive biopsies, 28 intrinsic resistance biopsies, and 13 acquired resistance biopsies.' Most patients (55/58, 94.8%) received an aromatase inhibitor or fulvestrant plus a CDK4/6 inhibitor (49/58, 84.5% palbociclib-based). Resistant biopsies combine intrinsic (n=28) and acquired (n=13) resistance (total n=41). Specific NF1 variant details are in Supplemental Tables 3-4 (inaccessible in PMC text). No statistical enrichment p-value was reported for NF1, and the authors explicitly did not functionally validate NF1 ('Although additional potential alterations of interest were noted in genes including in IGF1R, NF1, and MYC (among others), in this study we opted to focus our functional validation of the subset of resistance mediators highlighted above'; Results). Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer, EBI OLS4 OBI, RTX-KG2): NF1 -> NCBIGene:4763 (Gene); HR+/HER2- metastatic breast cancer -> MONDO:0700079 (hormone receptor-positive breast cancer; no single MONDO term combines HR+/HER2-/metastatic); organism -> NCBITaxon:9606 (Homo sapiens); assay -> OBI:0002118 (exome sequencing assay); tissue_id left null (metastatic tumor biopsies span multiple sites; tumor identity is in MONDO); CDK4/6 inhibitors omitted as a generic drug class rather than a single compound. Left claim-only (semantic_triple: null, DESIGN.md A7): observational alteration-frequency comparison across a generic drug class without statistical enrichment testing has no clean Biolink predicate. RTX-KG2 check: 0 edges returned for NCBIGene:4763|MONDO:0700079 and NCBIGene:4763|MONDO:0007254."
 }
