@@ -3992,3 +3992,4 @@
 | Abdulrauf BMI (2020) Plast Reconstr Surg Glob Open | 33173680 | 6 | 2026-12-27 | pending_618f2553, pending_4914b14c, pending_ccb60f66, pending_20d371ed, pending_0ce4d132, pending_f962cae0 |
 | Murakami et al. (2021) — BMJ Case Rep | 33495177 | 2 | 2026-12-27 | pending_fd494df5, pending_43dee54d |
 | Krüger et al. (2021) Respir Med Case Rep | 33364157 | 3 | 2026-12-27 | pending_8222dc0f, pending_2d10fca7, pending_4549112a |
+| Khan S, Fayyaz B, Patel J et al. (2020) — J Community Hosp Intern Med Perspect | 32864052 | 3 | 2026-12-27 | pending_f747fa48, pending_dcb54ea0, pending_3e2fa21d |
