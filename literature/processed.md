@@ -3404,3 +3404,4 @@
 | Sharma et al. (2025) Cureus | 41523545 | 3 | 2026-12-27 | 64dd5c37, 9fd8312a, b7aaffcd |
 | Moliard et al. (2025) Biomolecules | 41594582 | 5 | 2026-12-27 | 0d61da75, 3919a55c, b34a3576, 43b1f072, 91de88a8 |
 | Friedrich RE et al. (2026) | 41487931 | 7 | 2026-12-27 | 47a17e35, 9558ec9d, e9cbf0f6, 672d20ad, 3879bd4d, 88c50a48, f4ad7228 |
+| Gebreselassie KZ et al. (2025) | 41487805 | 2 | 2026-12-27 | 54f561c3, 3f8f49f5 |
