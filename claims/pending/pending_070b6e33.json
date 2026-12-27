@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -32,16 +32,47 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6794",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02352844",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Phase II basket trial NCT02352844 (Methods, Study design). Although patients with TSC1, TSC2, NF1, NF2, or STK11 mutations were eligible, only patients with STK11 (n=7; 58.3%) or NF1 (n=5; 41.7%) mutations enrolled (Table 1; N=12 ITT, median 3 prior therapy lines [range 1-5]). Eight patients were evaluable for response at 2 cycles (4 NF1, 4 STK11; 4 withdrew/lost to follow-up prior to first scan): 1 CR (12.5%, STK11-mutant lung adenocarcinoma), 1 SD (12.5%, NF1-mutant lung adenocarcinoma), and 6 PD (75%, including 3/4 NF1-mutant patients: NSCLC NOS with NF1 p.E8*, lung adenocarcinoma with NF1 R1038T + HRAS E91Q, and pancreatic adenocarcinoma with NF1 c.7190C>T/c.7253C>T + KRAS G12D; Table 3). Note: the Abstract/Results summary reversed the gene order (\"NF1 or STK11 mutations, respectively\"), whereas Molecular characteristics and Table 3 confirm the CR was STK11-mutant and the SD was NF1-mutant. Results text also contains a minor arithmetic typo reporting 8/12 evaluable patients as \"75%\" instead of 66.7%.",
+  "notes": "Phase II basket trial NCT02352844 (Methods, Study design). Although patients with TSC1, TSC2, NF1, NF2, or STK11 mutations were eligible, only patients with STK11 (n=7; 58.3%) or NF1 (n=5; 41.7%) mutations enrolled (Table 1; N=12 ITT, median 3 prior therapy lines [range 1-5]). Eight patients were evaluable for response at 2 cycles (4 NF1, 4 STK11; 4 withdrew/lost to follow-up prior to first scan): 1 CR (12.5%, STK11-mutant lung adenocarcinoma), 1 SD (12.5%, NF1-mutant lung adenocarcinoma), and 6 PD (75%, including 3/4 NF1-mutant patients: NSCLC NOS with NF1 p.E8*, lung adenocarcinoma with NF1 R1038T + HRAS E91Q, and pancreatic adenocarcinoma with NF1 c.7190C>T/c.7253C>T + KRAS G12D; Table 3). Note: the Abstract/Results summary reversed the gene order (\"NF1 or STK11 mutations, respectively\"), whereas Molecular characteristics and Table 3 confirm the CR was STK11-mutant and the SD was NF1-mutant. Results text also contains a minor arithmetic typo reporting 8/12 evaluable patients as \"75%\" instead of 66.7%. Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer + nf1_core_cache): everolimus=CHEBI:68478, NF1=NCBIGene:4763, STK11=NCBIGene:6794, advanced solid tumors=MONDO:0004992 (cancer; no MONDO term specific to malignant solid tumor), trial=CLINICALTRIALS:NCT02352844, organism=NCBITaxon:9606. Claim-only (semantic_triple: null) per DESIGN.md A7: measured phase II basket ORR outcome in a genotype-restricted (NF1/STK11-mutant) cohort; asserting everolimus TREATS cancer with negative polarity would overgeneralize. RTX-KG2 check (CHEBI:68478|MONDO:0004992): 0 edges returned.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
