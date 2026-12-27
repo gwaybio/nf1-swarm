@@ -8,11 +8,39 @@
   "source_date": "2025-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:167672",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "tovorafenib",
+    "subject_id": "CHEBI:167672",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "32ab6aa0",
@@ -30,7 +63,9 @@
   "knowledge_level": "observation",
   "source_quote": "The impact of tovorafenib on tumor growth was assessed in two different NF1-LOF mutant models, including an NF1-LOF mutant ERMS PDX model and an NF1-LOF melanoma xenograft tumor model, MeWo. Lack of significant antitumor activity was observed in the ERMS PDX and MeWo models following treatment with tovorafenib at 25 mg/kg orally daily for 21 and 28 days, respectively (Fig. 2A and B, respectively).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "MeWo",
+  "cell_line_id": "CVCL_0445",
   "assay": "in vivo tumor volume measurement by caliper",
-  "notes": "Methods (Tumor-bearing mice and model establishment; Antitumor efficacy in vivo) and Fig. 2B caption: 7- to 9-week-old female BALB/c nude mice inoculated on the right flank with 5 x 10^6 MeWo cells, n = 10 mice/group, randomized at mean tumor size 100-300 mm3, compared with vehicle control dosed twice daily; experiment performed once; tovorafenib was well tolerated."
+  "notes": "Methods (Tumor-bearing mice and model establishment; Antitumor efficacy in vivo) and Fig. 2B caption: 7- to 9-week-old female BALB/c nude mice inoculated on the right flank with 5 x 10^6 MeWo cells, n = 10 mice/group, randomized at mean tumor size 100-300 mm3, compared with vehicle control dosed twice daily; experiment performed once; tovorafenib was well tolerated. Grounding (2026-12-27, SRI Name Resolver + Node Normalizer + Cellosaurus API): CHEBI:167672 (tovorafenib), MONDO:0005105 (melanoma), NCBIGene:4763 (NF1), CVCL_0445 (MeWo), NCBITaxon:10090 (mouse). RTX-KG2 check (2026-12-27): 0 edges for CHEBI:167672 -> MONDO:0005105."
 }

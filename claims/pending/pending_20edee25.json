@@ -8,7 +8,33 @@
   "source_date": "2025-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:167672",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "20edee25",
@@ -30,7 +61,9 @@
   "knowledge_level": "observation",
   "source_quote": "In addition, a single-dose PK–PD study using the MeWo melanoma xenograft model was conducted with tovorafenib at 25 mg/kg. No change in pERK was observed 4 hours after tovorafenib dose; however, an increase was observed 24 hours after dose relative to the vehicle control (Fig. 2C).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "MeWo",
+  "cell_line_id": "CVCL_0445",
   "assay": "Western blot for phosphorylated ERK1/2 (T202/Y204)",
-  "notes": "Methods (Phosphorylated ERK modulation in vivo) and Fig. 2C caption: female BALB/c nude mice bearing NF1-LOF MeWo tumors (300-500 mm3) given a single oral dose of 25 mg/kg tovorafenib or vehicle, n = 3 mice per timepoint, snap-frozen tumors analyzed by Western blotting."
+  "notes": "Methods (Phosphorylated ERK modulation in vivo) and Fig. 2C caption: female BALB/c nude mice bearing NF1-LOF MeWo tumors (300-500 mm3) given a single oral dose of 25 mg/kg tovorafenib or vehicle, n = 3 mice per timepoint, snap-frozen tumors analyzed by Western blotting. Grounding (2026-12-27, SRI Name Resolver + Node Normalizer + Cellosaurus API): CHEBI:167672 (tovorafenib), MONDO:0005105 (melanoma), NCBIGene:4763 (NF1), GO:0070371 (ERK1 and ERK2 cascade), CVCL_0445 (MeWo), NCBITaxon:10090 (mouse). Claim-only (semantic_triple: null): time-dependent PD observation (no change at 4h, paradoxical pERK increase at 24h) has no fitting Biolink predicate (ACTIVATES domain is Protein, not Drug). RTX-KG2 check (2026-12-27): 0 edges for CHEBI:167672 -> GO:0070371."
 }

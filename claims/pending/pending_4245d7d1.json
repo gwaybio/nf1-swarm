@@ -8,7 +8,33 @@
   "source_date": "2025-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:167672",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "4245d7d1",
@@ -30,7 +61,9 @@
   "knowledge_level": "observation",
   "source_quote": "The levels of pERK were measured using MSD ELISA 1 hour after treatment in three NF1-LOF tumor cell lines, including sNF96.2, MeWo, and NCI-H1838. Increased pERK levels were observed at lower concentrations of tovorafenib and decreased pERK levels at higher tovorafenib concentrations (Fig. 3A–C).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MeWo",
+  "cell_line_id": "CVCL_0445",
   "assay": "Meso Scale Discovery (MSD) ELISA for phospho-ERK1/2",
-  "notes": "Table 1 lists MeWo as Melanoma with mutation 'NF1 Q336' and tovorafenib pERK EC50 = 8.3 umol/L (n = 2 experiments, duplicate wells, 1.52 nmol/L to 10 umol/L, normalized to 0.1% DMSO control; Fig. 3B)."
+  "notes": "Table 1 lists MeWo as Melanoma with mutation 'NF1 Q336' and tovorafenib pERK EC50 = 8.3 umol/L (n = 2 experiments, duplicate wells, 1.52 nmol/L to 10 umol/L, normalized to 0.1% DMSO control; Fig. 3B). Grounding (2026-12-27, SRI Name Resolver + Node Normalizer + Cellosaurus API): CHEBI:167672 (tovorafenib), MONDO:0005105 (melanoma), NCBIGene:4763 (NF1), GO:0070371 (ERK1 and ERK2 cascade), CVCL_0445 (MeWo), NCBITaxon:9606 (human). Claim-only (semantic_triple: null): biphasic concentration-dependent pERK modulation (increased at lower concentrations, decreased at higher concentrations) cannot be represented by a single directional predicate. RTX-KG2 check (2026-12-27): 0 edges for CHEBI:167672 -> GO:0070371."
 }
