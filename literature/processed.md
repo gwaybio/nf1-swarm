@@ -3538,3 +3538,4 @@
 | Nagano et al. (2023) Diagn Pathol | 37789344 | 4 | 2026-12-27 | 2a5fb5ae, ab96d0f8, 6e70782b, a5601567 |
 | Pacot L et al. (2024) | 38448973 | 6 | 2026-12-27 | pending_e0b5fb13, pending_e19332bf, pending_6e37c3de, pending_baca56c1, pending_6877f1e8, pending_ef8c5ee5 |
 | Yang L, Fu J, Cheng J et al. (2023) — BMC Med Genomics | 37095468 | 5 | 2026-12-27 | pending_360828a1, pending_d3f9aa68, pending_07571750, pending_13ed955e, pending_82407c73 |
+| Zhang X, Shi L, Sun HD et al. (2023) — Clin Transl Med | 37743642 | 13 | 2026-12-27 | pending_3950b4cd, pending_3b641bf3, pending_04beb156, pending_1f383e14, pending_905dadbb, pending_0758ae0e, pending_4ddd3e61, pending_144de77c, pending_391345b9, pending_db91f320, pending_ed6afe3d, pending_cfd3d087, pending_78c344b6 |
