@@ -3612,3 +3612,4 @@
 | Kobayashi D, Tokuda T, Sato K et al. (2019) Mol Cell Proteomics | 30381327 | 6 | 2026-12-27 | pending_66616129, pending_226f1bd6, pending_a1691b4f, pending_cd474f70, pending_190eeea0, pending_e20b9daf |
 | Chen et al. (2018) | 30225235 | 4 | 2026-12-27 | pending_00ab5a2b, pending_49620fe8, pending_caf0ca1f, pending_6855468c |
 | Almeida PN, Barboza DDN, Luna EB et al. (2018) | 29941005 | 6 | 2026-12-27 | 1f340710, 27d6d30a, 8a97894a, 6de05bb1, d3c3b735, e939c4f2 |
+| Li Q, Zhao F, Ju Y (2018) | 29879026 | 2 | 2026-12-27 | pending_359bce0d, pending_128c17ab |
