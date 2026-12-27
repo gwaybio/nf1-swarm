@@ -3884,3 +3884,4 @@
 | Choudhary et al. (2025) Case Rep Radiol | 40496547 | 5 | 2026-12-27 | 9540c6ce, 6409adfb, d4ef400c, 8796b578, 59d05545 |
 | Wei et al. (2025) Cureus | 40568288 | 4 | 2026-12-27 | ee68ff23, cb59461d, 47b93646, c63cfbf5 |
 | Vulasala et al. (2025) | 40416267 | 4 | 2026-12-27 | pending_8f51a2b8, pending_c7e6ea05, pending_f34bf86e, pending_09271b33 |
+| Cui L, Guo Y (2025) Case Rep Oncol | 40688804 | 2 | 2026-12-27 | pending_0b43f0c4, pending_f2834fa5 |
