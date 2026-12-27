@@ -3731,3 +3731,4 @@
 | Liang W et al. (2025) | 39948669 | 5 | 2026-12-27 | e52d97f4, 51bceeee, 77669989, 64fe6a05, 2701886e |
 | Jalilova A, Cocca A (2025) | 40098424 | 20 | 2026-12-27 | f361e496, 4f1467f6, 04359ad8, cc07c71c, f3c07472, 67d221b4, 32875d35, 113a8885, 1bea28c8, 3e697b73, 64a63b3e, 27d03732, 1809464f, 87b93f05, fa544fe4, 2cb94e5d, 20f1714b, 83859de4, 1a8ee291, 5a7f51e1 |
 | Tsukamoto et al. (2025) BMC Musculoskelet Disord | 39905398 | 6 | 2026-12-27 | pending_75beb06a, pending_ae39f4e6, pending_08047c29, pending_ec37480d, pending_17dbb82d, pending_599347bd |
+| Moertel CL et al. (2025) J Clin Oncol | 40106741 | 5 | 2026-12-27 | fa2af950, 760e346f, d5620334, e0e91eb7, 4b7e7b4e |
