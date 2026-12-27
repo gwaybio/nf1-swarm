@@ -13,12 +13,34 @@
   "source_date": "2008-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (34-year-old woman with no family history of NF1). Case Report reports a soft, skin-colored cutaneous tumor >10 cm in diameter extending to the neck and bilateral shoulders, with H&E histology (Fig. 3) showing a myxoid background containing loosely arranged and diffuse neuroid spindle cells and numerous dilated vascular structures. Original abstract typo 'Biopsy lead' preserved verbatim in source_quote.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (34-year-old woman with no family history of NF1). Case Report reports a soft, skin-colored cutaneous tumor >10 cm in diameter extending to the neck and bilateral shoulders, with H&E histology (Fig. 3) showing a myxoid background containing loosely arranged and diffuse neuroid spindle cells and numerous dilated vascular structures. Original abstract typo 'Biopsy lead' preserved verbatim in source_quote. | Grounded by Otto (2026-12-26): MONDO:0859763 (mosaic neurofibromatosis type 1 / segmental neurofibromatosis) HAS_PHENOTYPE HP:0009732 (Plexiform neurofibroma; canonical Disease equivalent MONDO:0003304), with accompanying Phenotype:HP:0000957 (Cafe-au-lait spot) in related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (multi-region skin site), assay_id=null (composite MRI and histological biopsy), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-26): 0 direct matches for MONDO:0859763|HP:0009732, MONDO:0859763|MONDO:0003304, MONDO:0859763|HP:0000957, MONDO:0018975|HP:0009732, and MONDO:0018975|MONDO:0003304. Sources (accessed 2026-12-26): SRI Name Resolver, SRI Node Normalizer, NF1 core cache, RTX-KG2c PloverDB (via scripts/batch_ground_lookup.py), NCBI Taxonomy & EBI OLS4 (via scripts/identifier_lookups.py), edge_constraints.yaml v2.2, node_schemas.yaml v2.1.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mosaic neurofibromatosis type 1",
+    "subject_id": "MONDO:0859763",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Plexiform neurofibroma",
+    "object_id": "HP:0009732"
+  },
   "source_quote": "A 34-year-old woman presented with segmental neurofibromatosis manifesting as a soft lump with a large café-au-lait macule on her occipital region and neck. Magnetic resonance imaging showed a thick skin tumor in the occipital region and posterior neck, and a suboccipital meningocele which seemed to have no association with her symptoms. Biopsy lead to a histological diagnosis of giant plexiform neurofibroma.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +48,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
