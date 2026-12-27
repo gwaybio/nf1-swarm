@@ -14,8 +14,33 @@
   "source_tier": "primary",
   "source_quote": "The present case had NF-1 with sphenoid wing dysgenesis leading to enophthalmos, but neurofibroma was not observed.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (same 31-year-old white man with NF1). Discussion section, paragraph 2; ophthalmic examination (Case Report, paragraph 1) showed normal vision except right-sided lateral deviation paralysis and enophthalmos.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "name": "sphenoid wing dysplasia",
+      "identifier": "HP:6001124",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "name": "enophthalmos",
+      "identifier": "HP:0000490",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "name": "neurofibroma",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (same 31-year-old white man with NF1). Discussion section, paragraph 2; ophthalmic examination (Case Report, paragraph 1) showed normal vision except right-sided lateral deviation paralysis and enophthalmos. Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer: claim-only (semantic_triple: null, DESIGN.md A7) because the claim asserts a Phenotype -> Phenotype causal relationship (sphenoid wing dysgenesis leading to unilateral enophthalmos) conditioned on the absence of a detectable neurofibroma, which has no clean Biolink predicate in edge_constraints.yaml. Entities: MONDO:0018975 (neurofibromatosis type 1), HP:6001124 (Sphenoid wing dysplasia), HP:0000490 (Deeply set eye / enophthalmos; SRI canonical MONDO:0001210), MONDO:0016755 (neurofibroma); NCBITaxon:9606; tissue_id and assay_id left null (multiple anatomical structures and compound clinical+imaging assay). RTX-KG2 checks (MONDO:0018975|HP:6001124, MONDO:0018975|MONDO:0001210): n_matches=0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +51,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
