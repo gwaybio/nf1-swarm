@@ -3336,3 +3336,4 @@
 | Ning et al. (2020) Mol Genet Genomic Med | 31713330 | 5 | 2026-12-26 | 692f5a0e, 0e516ed3, c8bbea0c, 25872ca6, 2f4be78b |
 | Suarez-Kelly et al. (2018) Cold Spring Harb Mol Case Stud | 29449315 | 6 | 2026-12-26 | pending_08349dd5, pending_45f11c6f, pending_8766d35e, pending_4e477ffe, pending_8027fb6b, pending_a6b26a53 |
 | Jung SH et al. (2016) Oncotarget | 27626165 | 1 | 2026-12-26 | pending_9c650261 |
+| Kelly & Weiss (2013) Neuro Oncol | 24101736 | 5 | 2026-12-26 | pending_b726f475, pending_03161925, pending_7daebc81, pending_c42fad72, pending_8da94376 |
