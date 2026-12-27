@@ -192,7 +192,7 @@ def build_diagram(outpath: Path) -> None:
     ax.text(
         0.5,
         8.88,
-        "From primary NF1 biomedical literature to human-governed, evidence-graded Neo4j & LadybugDB graphs",
+        "From primary NF1 biomedical literature to human-governed, evidence-graded LadybugDB & Neo4j graphs",
         color=PALETTE["muted"],
         fontsize=10.6,
         ha="left",
@@ -362,21 +362,21 @@ def build_diagram(outpath: Path) -> None:
                 "rebuild from",
                 "accepted claims",
             ],
-            "foot": "build_graph / ladybug",
+            "foot": "ladybug / build_graph",
         },
         {
             "num": "6",
             "name": "Stan",
-            "role": "Score Bias",
+            "role": "Assertions",
             "color": PALETTE["gold"],
             "dashed": True,
-            "badge": "ACCUMULATING",
+            "badge": "ON QUESTION",
             "lines": [
-                "Publication bias",
-                "& independence",
-                "confidence score",
+                "Answer NF1 questions",
+                "with scope & verdict",
+                "(curated by Agnes)",
             ],
-            "foot": "across replications",
+            "foot": "derived Assertions",
         },
     ]
 
@@ -625,7 +625,7 @@ def build_diagram(outpath: Path) -> None:
     ax.text(
         l1_x + 0.26,
         storage_y + 0.56,
-        "• Folders: pending/ · accepted/ (C####+) · rejected/ (R####+)\n"
+        "• Folders: pending/ · secondary/ · accepted/ · rejected/\n"
         "• Verbatim quotes, ECO grades, bio context & curation history\n"
         "• Every bot commit attributed & co-authored by the human PI",
         color=PALETTE["subtext"],
@@ -642,7 +642,7 @@ def build_diagram(outpath: Path) -> None:
     ax.text(
         l2_x + 0.26,
         storage_y + 1.20,
-        "Derived Graphs: Neo4j & LadybugDB",
+        "Derived Graphs: LadybugDB & Neo4j",
         color=PALETTE["green"],
         fontsize=11.4,
         fontweight="bold",
@@ -666,8 +666,8 @@ def build_diagram(outpath: Path) -> None:
         l2_x + 0.26,
         storage_y + 0.56,
         "• 13 node types & 19 typed Biolink edges with full provenance\n"
-        "• Neo4j (live server) + LadybugDB (embedded .lbug, optional FTS)\n"
-        "• Zero-Docker LadybugDB build & 14-check parity verified in CI",
+        "• LadybugDB primary (.lbug + BM25 FTS) · Neo4j secondary mirror\n"
+        "• Read-only MCP Oracle (mcp_oracle.py) & 14-check CI parity",
         color=PALETTE["subtext"],
         fontsize=8.5,
         ha="left",
@@ -682,7 +682,7 @@ def build_diagram(outpath: Path) -> None:
     ax.text(
         (l1_x + l1_w + l2_x) / 2,
         mid_y + 0.30,
-        "build_graph.py\nbuild_ladybug.py",
+        "build_ladybug.py\nbuild_graph.py",
         color=PALETTE["green"],
         fontsize=7.7,
         fontweight="bold",
