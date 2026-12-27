@@ -8,7 +8,33 @@
   "source_date": "2026-03-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:970",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005005",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1051",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "179e8bde",
@@ -29,10 +60,13 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "786-O",
+  "cell_line_id": "CVCL_1051",
   "tissue": "clear cell renal cell carcinoma",
   "construct": "lentiviral CD70 overexpression in CD70-KO cells (CD70-OE)",
   "assay": "Western blot",
+  "assay_id": "OBI:0000854",
   "source_quote": "The results demonstrated that CD70 knockout upregulated NF1 expression while downregulating Ras/ERK signaling readouts, as indicated by reduced pan-Ras levels and phosphorylated ERK1/2 (p-ERK1/2) levels. Conversely, CD70 overexpression reversed these changes (Fig. 3G).",
-  "notes": "Western blot analysis in 786-O CD70-KO cells stably transduced with lentiviral human CD70 (Fig. 3G; Methods 'Lentivirus-mediated cell line engineering'). Authors note in Discussion that p-ERK1/2 and pan-Ras were used as Ras/ERK signaling readouts rather than direct Ras-GTP measurement."
+  "notes": "Western blot analysis in 786-O CD70-KO cells stably transduced with lentiviral human CD70 (Fig. 3G; Methods 'Lentivirus-mediated cell line engineering'). Authors note in Discussion that p-ERK1/2 and pan-Ras were used as Ras/ERK signaling readouts rather than direct Ras-GTP measurement. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (NCBIGene:970 CD70, UniProtKB:P21359 NF1, REACT:R-HSA-5673001 RAF/MAP kinase cascade, MONDO:0005005 clear cell renal carcinoma), Cellosaurus API (CVCL_1051 786-O), EBI OLS4 OBI (OBI:0000854 western blot assay). RTX-KG2 check: 0 edges for NCBIGene:970|NCBIGene:4763 and UniProtKB:P32970|UniProtKB:P21359. semantic_triple left null (claim-only): compound rescue readout of NF1 protein abundance and Ras/ERK signaling does not map cleanly to an activity predicate in edge_constraints.yaml v2.2."
 }

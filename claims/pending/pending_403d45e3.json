@@ -8,7 +8,33 @@
   "source_date": "2026-03-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:970",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016477",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005005",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1051",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "403d45e3",
@@ -29,10 +60,12 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "786-O",
+  "cell_line_id": "CVCL_1051",
   "tissue": "clear cell renal cell carcinoma",
   "construct": "CRISPR/Cas9 CD70-KO with lentiviral NF1 shRNA knockdown (shNF1 #1, shNF1 #2)",
   "assay": "Transwell migration and Matrigel invasion assays",
   "source_quote": "NF1 knockdown significantly enhanced both migration (Fig. 4E) and invasion (Fig. 4G) in 786-O CD70-KO cells.",
-  "notes": "Fig. 4F&H legend: n=3, data presented as mean +/- SEM; one-way ANOVA comparing shNF1 or shNF2 with DMSO to shNC with DMSO, P < 0.001."
+  "notes": "Fig. 4F&H legend: n=3, data presented as mean +/- SEM; one-way ANOVA comparing shNF1 or shNF2 with DMSO to shNC with DMSO, P < 0.001. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (NCBIGene:4763 NF1, NCBIGene:970 CD70, GO:0016477 cell migration, MONDO:0005005 clear cell renal carcinoma), Cellosaurus API (CVCL_1051 786-O). RTX-KG2 check: 0 edges for NCBIGene:4763|MONDO:0005005 and NCBIGene:970|NCBIGene:4763. semantic_triple left null (claim-only): in vitro cellular migration and invasion assay readouts do not map cleanly to a Biolink predicate in edge_constraints.yaml v2.2."
 }

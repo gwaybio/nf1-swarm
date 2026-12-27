@@ -8,7 +8,28 @@
   "source_date": "2026-03-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P32970",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005005",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1051",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "7c4570e9",
@@ -29,9 +55,11 @@
   "evidence_type": "ECO:0000181",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "786-O",
+  "cell_line_id": "CVCL_1051",
   "tissue": "clear cell renal cell carcinoma",
   "assay": "co-immunoprecipitation (Co-IP) and Western blot",
   "source_quote": "Co-IP combined with Western blot confirmed a potential physical interaction between CD70 and NF1, supporting their involvement in a shared regulatory axis.",
-  "notes": "Reciprocal Co-IP from 786-O cell lysates (Fig. 4A-B, Fig. S1; Methods 'Immunoprecipitation'). Authors note in Discussion that whether CD70 binds directly to specific NF1 domains or via mediator proteins/post-translational modifications remains unknown."
+  "notes": "Reciprocal Co-IP from 786-O cell lysates (Fig. 4A-B, Fig. S1; Methods 'Immunoprecipitation'). Authors note in Discussion that whether CD70 binds directly to specific NF1 domains or via mediator proteins/post-translational modifications remains unknown. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (UniProtKB:P32970 CD70, UniProtKB:P21359 NF1, MONDO:0005005 clear cell renal carcinoma), Cellosaurus API (CVCL_1051 786-O). RTX-KG2 check: 0 edges for UniProtKB:P32970|UniProtKB:P21359 and NCBIGene:970|NCBIGene:4763. semantic_triple left null (claim-only): edge_constraints.yaml v2.2 has no Protein-Protein physical interaction predicate (TARGETS is Drug->Gene/Protein only) and direct vs indirect binding is unresolved."
 }
