@@ -10,7 +10,38 @@
   "source_date": "2018-03-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:15552",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:51450",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9139",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +52,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +79,5 @@
   "claim_type": "drug_response",
   "claim_text": "In a 68-year-old female with neurofibromatosis type 1-associated pre-capillary pulmonary hypertension (NYHA class III), triple sequential therapy with iloprost (later switched to IV epoprostenol), bosentan, and sildenafil yielded no clinical response and was followed by progressive deterioration and death 18 months after treatment initiation.",
   "source_quote": "The patient began Iloprost in January 2014; Bosentan and Sildenafil were added a month later and Iloprost was changed to Epoprostenol IV 6 months later. There was no response to triple therapy and the patient experimented progressive deterioration culminating in death 18 months after treatment beginning.",
-  "notes": "Case report (n=1, 68-year-old non-smoking female with NF1 and WHO Group 5 pre-capillary PH, referred in NYHA class III). Note: \"experimented\" is verbatim in the source text (typo for \"experienced\")."
+  "notes": "Case report (n=1, 68-year-old non-smoking female with NF1 and WHO Group 5 pre-capillary PH, referred in NYHA class III). Note: \"experimented\" is verbatim in the source text (typo for \"experienced\"). Grounding (2026-12-27, SRI Name Resolver + Node Normalizer + nf1_core_cache): NF1=MONDO:0018975, pulmonary hypertension=MONDO:0005149, Iloprost=CHEBI:63916, Epoprostenol=CHEBI:15552, Bosentan=CHEBI:51450, Sildenafil=CHEBI:9139, organism=NCBITaxon:9606. Left semantic_triple null (claim-only) because the claim reports non-response and mortality on a sequential 4-drug combination regimen that cannot be represented as a single Drug->Disease triple."
 }
