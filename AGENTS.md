@@ -12,6 +12,8 @@ A claim moves from paper to graph. Dirk extracts it, Otto grounds it to ontology
 
 Claims live in `claims/pending/` (primary work in progress), `claims/secondary/` (review-sourced secondary leads; not counted in README/graph stats), `claims/accepted/` and `claims/rejected/`. `claims/schema.json` and the validator define a valid claim.
 
+An **Assertion** is a second-order object: the best current answer to a scientific question, derived from accepted claims, carrying a verdict that says how sure we are. Stan derives Assertions and Agnes curates them. That layer is still a design discussion (#5650, #7544): no folder, schema, identifiers or graph representation has been decided, and nothing persists until they are.
+
 ## Worktrees and the shared checkout
 
 Work in a git worktree, one per task:

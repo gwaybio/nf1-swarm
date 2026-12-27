@@ -23,10 +23,10 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[1]
-AGENTS = ["graude", "dirk", "otto", "archie", "stan", "kim", "rey", "emily", "milo"]
+AGENTS = ["graude", "dirk", "otto", "archie", "stan", "kim", "rey", "agnes", "emily", "milo"]
 SECRET = re.compile(r"(api[_-]?key|token|secret|password|bearer)\s*:\s*['\"]?[A-Za-z0-9_\-]{12,}|sk-[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{10,}|xox[bp]-", re.I)
 HARNESS = ".hermes/agentic_harness/skills"
-# Settings that may differ between agents; everything else in config.yaml must be identical for all nine.
+# Settings that may differ between agents; everything else in config.yaml must be identical for all ten.
 MAY_DIFFER = {"model.default", "skills.create_dir", "browser.use_real_profile"}
 READ_ONLY = ("SOUL.md", "gitconfig")        # come from the shared checkout
 WRITABLE = ("config.yaml", "profile.yaml")  # come from the agent-skills worktree

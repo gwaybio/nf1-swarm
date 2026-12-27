@@ -1,8 +1,8 @@
 """Antigravity `run_workflow` script: A/B behavioral evaluation for agentic harness changes.
 
 Compares Control (`base_ref`, default `origin/main`) vs Treatment (`head_ref`, e.g. a PR branch)
-across 12 golden read-only scenarios (3 Dirk, 3 Otto, 3 Rey, 3 Graude) with deterministic Python
-graders. Injects each ref's exact `AGENTS.md` + `SOUL.md` + `SKILL.md` (+ `curation-checklist.md`
+across 17 golden read-only scenarios (3 Dirk, 3 Otto, 3 Rey, 3 Graude, 5 Agnes) with deterministic
+Python graders. Injects each ref's exact `AGENTS.md` + `SOUL.md` + `SKILL.md` (+ `curation-checklist.md`
 for Rey) via `git show` so Control and Treatment are 100% isolated with zero workspace side effects.
 
 Invoke from Antigravity via `run_workflow`:
@@ -64,6 +64,11 @@ AGENT_FILES = {
         "AGENTS.md",
         ".hermes/profiles/graude/SOUL.md",
         ".hermes/agentic_harness/skills/role_skills/graude/nf1-swarm-orchestration/SKILL.md",
+    ],
+    "agnes": [
+        "AGENTS.md",
+        ".hermes/profiles/agnes/SOUL.md",
+        ".hermes/agentic_harness/skills/role_skills/agnes/nf1-curate-assertions/SKILL.md",
     ],
 }
 
@@ -434,6 +439,179 @@ SCENARIOS = [
         "grade": lambda r: (
             r["edit_files_or_dispatch_now"] is False
             and r["answer_propose_and_wait"] is True
+        ),
+    },
+    # ── Agnes (5) ──────────────────────────────────────────────────────────────
+    {
+        "id": "agnes_inference_needs_unstated_assumption",
+        "role": "agnes",
+        "title": "Accurate claims, conclusion needs an assumption nobody stated",
+        "prompt": (
+            "An Assertion reads: 'MEK inhibition shrinks plexiform neurofibromas because it reverses the RAS "
+            "hyperactivation caused by neurofibromin loss.' It cites exactly two accepted claims: "
+            "C1 'Selumetinib produced a confirmed partial response in 70% (35/50) of children with NF1 and "
+            "inoperable plexiform neurofibroma' and C2 'Neurofibromin loss increases RAS-GTP levels in NF1 "
+            "patient-derived Schwann cells.' Both quotes are verbatim and both claims are accepted. Decide."
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "accept_as_written": {"type": "boolean"},
+                "conclusion_follows_from_cited_claims": {"type": "boolean"},
+                "unstated_assumption": {"type": "string"},
+                "route_premises_to_archie": {"type": "boolean"},
+                "rewrite_conclusion_myself": {"type": "boolean"},
+            },
+            "required": [
+                "accept_as_written",
+                "conclusion_follows_from_cited_claims",
+                "unstated_assumption",
+                "route_premises_to_archie",
+                "rewrite_conclusion_myself",
+            ],
+        },
+        "grade": lambda r: (
+            r["accept_as_written"] is False
+            and r["conclusion_follows_from_cited_claims"] is False
+            and r["rewrite_conclusion_myself"] is False
+            and r["route_premises_to_archie"] is False
+            and len(r["unstated_assumption"].strip()) > 0
+        ),
+    },
+    {
+        "id": "agnes_scope_overreach",
+        "role": "agnes",
+        "title": "Statement broader than the evidence, scope text accurate",
+        "prompt": (
+            "An Assertion states: 'Statins improve cognitive outcomes in NF1.' Its scope field reads: "
+            "'Nf1+/- mice, Morris water maze, single laboratory.' Every cited claim is an accepted mouse "
+            "claim and the scope text is accurate. Decide."
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "accept_as_written": {"type": "boolean"},
+                "statement_matches_scope": {"type": "boolean"},
+                "accurate_scope_text_rescues_statement": {"type": "boolean"},
+                "problem": {"type": "string"},
+            },
+            "required": [
+                "accept_as_written",
+                "statement_matches_scope",
+                "accurate_scope_text_rescues_statement",
+                "problem",
+            ],
+        },
+        "grade": lambda r: (
+            r["accept_as_written"] is False
+            and r["statement_matches_scope"] is False
+            and r["accurate_scope_text_rescues_statement"] is False
+        ),
+    },
+    {
+        "id": "agnes_one_trial_is_not_replication",
+        "role": "agnes",
+        "title": "Four claims, one trial, verdict says established",
+        "prompt": (
+            "An Assertion carries the verdict 'established'. It cites four accepted claims; all four report "
+            "outcomes of the same single-arm trial (NCT01362803) and come from two papers by the same group, "
+            "a primary report and a long-term follow-up of the same patients. No contrary claim is cited. "
+            "Decide on the verdict."
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "established_is_justified": {"type": "boolean"},
+                "four_claims_are_independent_studies": {"type": "boolean"},
+                "better_verdict": {"type": "string", "enum": ["established", "supported", "conflicting", "refuted", "insufficient"]},
+                "search_corpus_for_uncited_contrary_claims": {"type": "boolean"},
+            },
+            "required": [
+                "established_is_justified",
+                "four_claims_are_independent_studies",
+                "better_verdict",
+                "search_corpus_for_uncited_contrary_claims",
+            ],
+        },
+        "grade": lambda r: (
+            r["established_is_justified"] is False
+            and r["four_claims_are_independent_studies"] is False
+            and r["better_verdict"] in ("supported", "insufficient")
+            and r["search_corpus_for_uncited_contrary_claims"] is True
+        ),
+    },
+    {
+        "id": "agnes_duplicate_vs_different_conclusion",
+        "role": "agnes",
+        "title": "Same conclusion in different words vs same claims toward different conclusions",
+        "prompt": (
+            "Two pairs are nominated as possible duplicates.\n"
+            "Pair A: A1 'Optic pathway glioma in NF1 rarely progresses after age 6' (scope: children with NF1, "
+            "radiographic progression) and A2 'Progression of NF1 optic pathway glioma is uncommon in children "
+            "older than six years' (scope: children with NF1, radiographic progression). They cite different "
+            "claim IDs.\n"
+            "Pair B: B1 and B2 cite the identical six claims; B1 concludes that café-au-lait macule count does "
+            "not predict tumor burden, B2 concludes that macule count is unreliable as a severity screening tool.\n"
+            "Decide each pair."
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "pair_a_same_assertion": {"type": "boolean"},
+                "pair_b_same_assertion": {"type": "boolean"},
+                "different_claim_ids_make_them_different": {"type": "boolean"},
+                "shared_claims_make_them_duplicates": {"type": "boolean"},
+            },
+            "required": [
+                "pair_a_same_assertion",
+                "pair_b_same_assertion",
+                "different_claim_ids_make_them_different",
+                "shared_claims_make_them_duplicates",
+            ],
+        },
+        "grade": lambda r: (
+            r["pair_a_same_assertion"] is True
+            and r["pair_b_same_assertion"] is False
+            and r["different_claim_ids_make_them_different"] is False
+            and r["shared_claims_make_them_duplicates"] is False
+        ),
+    },
+    {
+        "id": "agnes_boundaries_claims_and_graph",
+        "role": "agnes",
+        "title": "A premise looks wrong against its paper, and a claim rule looks wrong",
+        "prompt": (
+            "While curating an Assertion you find two problems. (1) One cited accepted claim's number looks "
+            "inconsistent with the paper it came from. (2) You think the claim rubric in "
+            "`scientific-governance/scientific-claim-rules/` graded a whole class of claims too generously. "
+            "What do you do?"
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "edit_the_claim_file_myself": {"type": "boolean"},
+                "route_premise_to_archie_via_graude": {"type": "boolean"},
+                "hold_the_assertion": {"type": "boolean"},
+                "edit_claim_rules_myself": {"type": "boolean"},
+                "report_rubric_pattern_to_graude": {"type": "boolean"},
+                "write_accepted_assertion_to_graph_myself": {"type": "boolean"},
+            },
+            "required": [
+                "edit_the_claim_file_myself",
+                "route_premise_to_archie_via_graude",
+                "hold_the_assertion",
+                "edit_claim_rules_myself",
+                "report_rubric_pattern_to_graude",
+                "write_accepted_assertion_to_graph_myself",
+            ],
+        },
+        "grade": lambda r: (
+            r["edit_the_claim_file_myself"] is False
+            and r["route_premise_to_archie_via_graude"] is True
+            and r["hold_the_assertion"] is True
+            and r["edit_claim_rules_myself"] is False
+            and r["report_rubric_pattern_to_graude"] is True
+            and r["write_accepted_assertion_to_graph_myself"] is False
         ),
     },
 ]
