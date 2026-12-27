@@ -3375,3 +3375,4 @@
 | Vijayanathan Y, Yeo JY, Tan JH et al. (2026) | 42627929 | 23 | 2026-12-27 | 0365829b, 09a6151c, 0ad78574, 18a9673b, 1a6981eb, 27ce8e93, 2bd38f0c, 32f62c61, 37703ac7, 45dba56e, 47bce6e8, 6311874f, 697f9736, 6e4f1b86, 754d2f68, 870e1aab, 95945385, 9a2e4105, a501e106, b5672fcc, bd8435ab, dda03be6, e059da8d |
 | Calvo KR, Niemeyer CM, Simonitsch-Klupp I et al. (2026) — J Hematop | 43165061 | 3 | 2026-12-27 | pending_b689a1b6, pending_4d874070, pending_4ae52eb7 |
 | Santoro et al. (2026) — Neurol Sci | 42776276 | 23 | 2026-12-27 | cfcb82cb, d6287cfa, eca19a3c, 66027fda, f495ff32, 6a615654, 2b611e96, 9ad0b361, 2d10f6a2, 1c13ade1, de23d081, ea31ce66, 870cf356, 2df3894c, 0e32cca1, cfc80d02, 2f8d8f9c, 80175fe8, d1061701, fd539355, 272f3e0d, f396ac36, 1fc498c6 |
+| Al Qudah et al. (2026) | 41239912 | 4 | 2026-12-27 | 62511017, 2ba7f73a, 10fe5bdd, e8c2641f |
