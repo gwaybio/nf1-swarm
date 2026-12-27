@@ -3815,3 +3815,4 @@
 | Meydan et al. (2019) | 32008535 | 7 | 2026-12-27 | cf9485cf, 4a704d65, 9e92ca3f, 4e16d242, f9e7fc0b, cae4ac49, 186a19fd |
 | Kunc et al. (2019) Indian J Plast Surg | 31602150 | 3 | 2026-12-27 | 1f09778e, 107c627c, a95fa3eb |
 | Saraç et al. (2019) Turk J Med Sci | 31655505 | 11 | 2026-12-27 | pending_26a7a12f, pending_4be588ec, pending_67287802, pending_7b89514e, pending_9537ffaf, pending_a4dbae4c, pending_ad9843b8, pending_c5b0cf07, pending_c967c0a3, pending_dd691cc7, pending_ed047bbf |
+| Yoshinaga A, Saito S (2019) | 31592379 | 4 | 2026-12-27 | pending_22a35770, pending_b196bff9, pending_913b3e44, pending_f556a069 |
