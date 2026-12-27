@@ -12,12 +12,35 @@
   "source_year": 2022,
   "source_date": "2022-05-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Patient and dosing context from Results (Case 4): 'A 34-year-old woman with known NF1', '2 ml of etoxisclerol and 3 ml of air -mix', and 'MRI showed no decrease in tumor size 1 week and 4 months after sclerotherapy.'",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:46859",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Patient and dosing context from Results (Case 4): 'A 34-year-old woman with known NF1', '2 ml of etoxisclerol and 3 ml of air -mix', and 'MRI showed no decrease in tumor size 1 week and 4 months after sclerotherapy.' | Grounded 2026-12-26 (Otto): etoxisclerol (brand name of polidocanol) -> CHEBI:46859 (Polidocanol), plexiform neurofibroma -> HP:0009732 (Plexiform neurofibroma), NF1 -> MONDO:0018975 (neurofibromatosis type 1), human -> NCBITaxon:9606 via SRI Name Resolver & Node Normalizer (2026-12-26). Triple: CHEBI:46859 TREATS HP:0009732 (result_polarity: negative). RTX-KG2 (2026-12-26): 0 existing edges for CHEBI:46859|HP:0009732 or CHEBI:46859|MONDO:0003304.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "polidocanol",
+    "subject_id": "CHEBI:46859",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "HP:0009732",
+    "result_polarity": "negative"
+  },
   "source_tier": "primary",
   "source_quote": "An ultrasound-guided injection of etoxisclerol-air mix to the patient's retrobulbar tumor induced transient loss of vision in the treated eye. While the vision returned, no decrease in tumor size was noted postsclerotherapy.",
   "bel_notation": null,
@@ -26,12 +49,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

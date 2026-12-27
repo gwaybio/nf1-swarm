@@ -12,12 +12,35 @@
   "source_year": 2022,
   "source_date": "2022-05-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Patient context from Results (Case 4): 'A 34-year-old woman with known NF1 was referred to the ENT Department from a regional hospital for further management.' Note: Case 4 text describes these as 'cutaneous neurofibromas in her face and neck', while Abstract ('Sclerotherapy abolished 1 patient's cutaneous plexiform neurofibromas.') and Discussion ('Sclerotherapy had reduced this patient's cutaneous PNs successfully.') refer to them as cutaneous plexiform neurofibromas.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:46859",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Patient context from Results (Case 4): 'A 34-year-old woman with known NF1 was referred to the ENT Department from a regional hospital for further management.' Note: Case 4 text describes these as 'cutaneous neurofibromas in her face and neck', while Abstract ('Sclerotherapy abolished 1 patient's cutaneous plexiform neurofibromas.') and Discussion ('Sclerotherapy had reduced this patient's cutaneous PNs successfully.') refer to them as cutaneous plexiform neurofibromas. | Grounded 2026-12-26 (Otto): etoxisclerol (brand name of polidocanol) -> CHEBI:46859 (Polidocanol), cutaneous neurofibroma -> HP:0001067 (Neurofibroma), NF1 -> MONDO:0018975 (neurofibromatosis type 1), human -> NCBITaxon:9606 via SRI Name Resolver & Node Normalizer (2026-12-26). Triple: CHEBI:46859 TREATS HP:0001067 (positive). RTX-KG2 (2026-12-26): 0 existing edges for CHEBI:46859|HP:0001067 or CHEBI:46859|MONDO:0016755.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "polidocanol",
+    "subject_id": "CHEBI:46859",
+    "predicate": "TREATS",
+    "object": "neurofibroma",
+    "object_id": "HP:0001067",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "In another tertiary ENT center, sclerotherapy with etoxisclerol (60 mg to 4 different areas, twice) had been performed to treat cutaneous neurofibromas in her face and neck with near complete and permanent shrinkage of the tumors.",
   "bel_notation": null,
@@ -26,12 +49,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
