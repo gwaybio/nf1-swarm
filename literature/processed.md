@@ -4031,3 +4031,4 @@
 | Galvan & Hofkamp (2018) Proc (Bayl Univ Med Cent) | 29686567 | 1 | 2026-12-27 | pending_8ac89dc8 |
 | Devnani B, Biswas A, Bakhshi S et al. (2017) Indian J Med Paediatr Oncol — sporadic non-NF1 primary intraosseous epithelioid MPNST of hand metacarpal case report (24-year-old male explicitly without personal/family history or stigmata of NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 28900340 | 0 | 2026-12-27 | 0 claims |
 | Vellaisamy G, Mohanty S, Rout P et al. (2017) Indian J Med Paediatr Oncol | 29200695 | 2 | 2026-12-27 | b0de05b1, 31ce928f |
+| Mann et al. (2017) | 28852451 | 2 | 2026-12-27 | pending_08741498, pending_8d3699e7 |
