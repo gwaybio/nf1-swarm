@@ -3924,3 +3924,4 @@
 | Anand N et al. (2023) — Indian J Anaesth | 37601929 | 3 | 2026-12-27 | ef2e3399, 1352c6e1, 64068752 |
 | Traore WM, Merbouh S, Diallo ID et al. (2023) — Radiol Case Rep | 37448607 | 3 | 2026-12-27 | 0a94a0b9, caad4a96, ba6a758b |
 | AlSheikh S (2023) Medicine (Baltimore) | 37417633 | 3 | 2026-12-27 | pending_86503958, pending_4b2aad3b, pending_9e9a180d |
+| da Fonseca et al. (2023) J Vasc Bras | 37312835 | 3 | 2026-12-27 | 5c3139cd, 996ade9b, f8986c52 |
