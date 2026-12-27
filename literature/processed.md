@@ -3763,3 +3763,4 @@
 | Tan Y et al. (2023) Front Pharmacol | 36755948 | 5 | 2026-12-27 | f0500705, 9d7fa1c1, e860aa6e, aa92f118, 3ef014c8 |
 | Kaur et al. (2023) | 37063611 | 3 | 2026-12-27 | b729cb10, 5156a99f, 8c608325 |
 | Wiener et al. (2023) Children (Basel) | 36980006 | 8 | 2026-12-27 | 150e1e38, 0f65f2a2, b3300838, e7cf478c, 5649bc5c, 7be7fa28, 3c8167dd, 9f82a861 |
+| Gutierrez WR, Rytlewski JD, Scherer A et al. (2023) — Curr Issues Mol Biol | 36826025 | 9 | 2026-12-27 | pending_738d8c50, pending_26f9a828, pending_ec75b7e0, pending_459ab7d3, pending_e39ba644, pending_c4f7d9d4, pending_fa694adf, pending_fafa2105, pending_aae86986 |
