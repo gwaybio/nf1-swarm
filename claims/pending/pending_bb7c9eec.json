@@ -13,12 +13,34 @@
   "source_year": 2021,
   "source_date": "2021-02-25",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report of mosaic generalized NF1 (24% allele fraction in peripheral blood DNA for NF1 NM_000267.3:c.5612T>A, p.L1871X). Patient was cognitively normal (Discussion: \"Our patient is cognitively normal\") and had no family history of NF1 in parents, three older siblings, or two daughters.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report of mosaic generalized NF1 (24% allele fraction in peripheral blood DNA for NF1 NM_000267.3:c.5612T>A, p.L1871X). Patient was cognitively normal (Discussion: \"Our patient is cognitively normal\") and had no family history of NF1 in parents, three older siblings, or two daughters. [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer (nf1_core_cache) & EBI OLS4: neurofibromatosis type 1=MONDO:0018975, Lisch nodules=HP:0009737, NF1=NCBIGene:4763, organism=NCBITaxon:9606 (Homo sapiens), tissue=UBERON:0001769 (iris). Absent features (plexiform neurofibromas, long bone deformities) omitted from related_nodes/triple so triple reflects the positive finding (MONDO:0018975 HAS_PHENOTYPE HP:0009737). Variant NM_000267.3:c.5612T>A normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-27) to NC_000017.11:g.31330361T>A, MANE Select NM_001042492.3:c.5675T>A, NP_001035957.1:p.(Leu1892Ter). ECO:0000180 verified (clinical study evidence). RTX-KG2 edge check (MONDO:0018975|HP:0009737): 0 matches returned.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Lisch nodules",
+    "object_id": "HP:0009737"
+  },
   "source_quote": "There were no lesions to suggest plexiform neurofibromas and no clinical evidence of long bone deformities. Slit-lamp examination revealed the presence of Lisch nodules in both irises.",
   "bel_notation": null,
   "curation_history": [
@@ -26,15 +48,28 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "iris",
+  "tissue_id": "UBERON:0001769",
   "assay": "slit-lamp examination",
   "variant": {
     "text": "c.5612T>A (p.L1871X)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31330361T>A",
+    "mane_c_hgvs": "NM_001042492.3:c.5675T>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Leu1892Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   }
 }
