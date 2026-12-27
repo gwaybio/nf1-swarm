@@ -3489,3 +3489,4 @@
 | Zapatero et al. (2021) Plast Reconstr Surg Glob Open | 33758729 | 1 | 2026-12-27 | pending_297703e2 |
 | Delibay Akgün et al. (2024) Turk J Ophthalmol | 39463178 | 3 | 2026-12-27 | 71c03bd6, f6b5a3c2, 88fabd2f |
 | Patel et al. (2024) | 39222090 | 4 | 2026-12-27 | 3a460fb0, e78f591b, e4e145a5, b3c72eee |
+| Qayyum MU et al. (2022) J Ayub Med Coll Abbottabad | 36550665 | 4 | 2026-12-27 | 3108a2d2, f285b267, 14b0cdcd, 15ce59b1 |
