@@ -3714,3 +3714,4 @@
 | Jhas et al. 2009 (Can J Neurol Sci) | 19650363 | 4 | 2026-12-27 | 11a7db73, 3bef227d, 5b910ef2, 9563834e |
 | Schettini & Bergamino (2025) EBioMedicine | 40680385 | 10 | 2026-12-27 | 58dfed74, 7696f372, 92442cd5, db87d83b, 56232662, d01e87d2, 2ddfff60, 6f22cd5f, 1708f746, 024bc2f8 |
 | Gandhi S, Nghiemphu PL (2025) — Neuro Oncol (Editorial on KOMET study) | 40702774 | 11 | 2026-12-27 | pending_b6b5de81, pending_a5562269, pending_51757430, pending_06c2bf03, pending_6b0a7772, pending_b906c48c, pending_fd3709cb, pending_ecc80274, pending_0ecbaff8, pending_2382a82b, pending_2d7dbfea |
+| Oliveira et al. (2025) — Rev Bras Ortop (Sao Paulo) | 40620752 | 5 | 2026-12-27 | pending_dd17885a, pending_b659ddeb, pending_2406325e, pending_15ad9783, pending_4531fbb4 |
