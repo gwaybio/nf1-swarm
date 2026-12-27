@@ -4023,3 +4023,4 @@
 | Ebrahim et al. (2018) Case Rep Otolaryngol | 29984027 | 6 | 2026-12-27 | 5f07d35f, 81936c1d, 70b6d8d0, 2c329a26, 8faf7099, a2831f73 |
 | Missmann & Benedetto (2017) | 30211369 | 3 | 2026-12-27 | 529bfba1, 9bde99ba, 085237c0 |
 | Miyahara et al. (2018) | 29682141 | 3 | 2026-12-27 | pending_467043d2, pending_31e6c48b, pending_72b8a6f2 |
+| Motoyama et al. (2018) | 29511546 | 5 | 2026-12-27 | 29e4d0f5, af5f14ed, 452b9c05, 721b37ba, 907876a0 |
