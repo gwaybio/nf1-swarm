@@ -4006,3 +4006,4 @@
 | Chung YH, Jang JW, Cho JY et al. (2020) Arch Plast Surg | 31964130 | 4 | 2026-12-27 | 511e8956, 30ba19da, 9e4a5f51, 68f28cf9 |
 | Dote Y, Kibe T, Murakami T et al. (2020) — CEN Case Rep | 32277359 | 2 | 2026-12-27 | a2103eb1, de345afb |
 | Top Karti et al. (2021) Neuroophthalmology | 34483408 | 2 | 2026-12-27 | 7844f65d, e6a3fe21 |
+| Calvão J et al. (2019) BMJ Case Rep | 31712230 | 1 | 2026-12-27 | 0d41c8d7 |
