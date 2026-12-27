@@ -7,7 +7,23 @@
   "source_year": 2015,
   "source_date": "2015-09-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P56693",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28906",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,7 +54,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "fe68bae1",
   "claim_text": "By immunohistochemistry, sinonasal tract neurofibroma lesional cells are positive for S100 protein, SOX10, and NFP, whereas CD34 highlights the perineurium.",
@@ -43,5 +64,5 @@
   "knowledge_level": "observation",
   "source_quote": "By immunohistochemistry, the lesional cells were S100 protein, SOX10 and NFP positive, while CD34 highlighted the perineurium.",
   "assay": "immunohistochemistry",
-  "notes": "Full text unavailable, extracted from abstract. Series of 12 sinonasal tract neurofibroma cases (2/12 NF1-associated). Abstract further notes 'S100 protein, SOX10 and NFP highlight the Schwann cells, with CD34 highlighting the perineural fibroblasts.'"
+  "notes": "Full text unavailable, extracted from abstract. Series of 12 sinonasal tract neurofibroma cases (2/12 NF1-associated). Abstract further notes 'S100 protein, SOX10 and NFP highlight the Schwann cells, with CD34 highlighting the perineural fibroblasts.' Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer + OLS4/identifier_lookups.py: MONDO:0016755 (neurofibroma), UniProtKB:P56693 (SOX10, normalizes to NCBIGene:6663), UniProtKB:P28906 (CD34, normalizes to NCBIGene:947), NCBITaxon:9606 (Homo sapiens), OBI:0001986 (immunohistochemistry). S100 protein and NFP (neurofilament protein) are generic IHC protein-family markers not assigned a single gene/protein CURIE. tissue_id left null (sinonasal tract spans UBERON:0001707 and UBERON:0001825). Claim-only (semantic_triple: null): multi-marker IHC immunophenotyping observation with no fitting Biolink predicate."
 }
