@@ -8,17 +8,39 @@
   "source_date": "2020-10-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020563",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "dedifferentiated liposarcoma",
+    "object_id": "MONDO:0020563"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,11 +52,12 @@
   "knowledge_level": "observation",
   "source_quote": "The NF1 stop gain mutation (c.7486C > T, p.Arg2496*, variant allele frequency 15.7%) was identified among the cancer-related genes listed in the Cancer Gene Census of COSMIC database (Fig. 2a). This variant was classified as ‘pathogenic’ in ClinVar DB (RCV000218957.1), and not reported in population level variant databases.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "thigh dedifferentiated liposarcoma",
   "assay": "whole-exome sequencing",
   "variant": {
     "text": "c.7486C > T, p.Arg2496*",
     "reference_sequence": "not stated"
   },
-  "notes": "Case report (n = 1): 84-year-old male with left-thigh DDLPS and multiple lung and pleural metastases who died 2 months post-surgery; no clinical sign of neurofibromatosis and no germline pathogenic/likely pathogenic variant in ClinVar DB (Case presentation). WES of frozen tumor (>70% purity, 218X) vs matched whole blood (223X), aligned to UCSC hg19 (GATK v4.1.1, wANNOVAR); Fig. 2a confirms somatic NF1 truncating mutation (c.7486C > T, p.Arg2496*, VAF 15.7%; written c.C7486T, p.R2496X in Abstract). Co-occurring 35 CNA regions included 12q13-15 amplification (DDIT3, CDK4, MDM2, YEATS4, FRS2), 1q32 MDM4 gain/amplification, and chromothripsis in 7p, 9q, and 20q."
+  "notes": "Case report (n = 1): 84-year-old male with left-thigh DDLPS and multiple lung and pleural metastases who died 2 months post-surgery; no clinical sign of neurofibromatosis and no germline pathogenic/likely pathogenic variant in ClinVar DB (Case presentation). WES of frozen tumor (>70% purity, 218X) vs matched whole blood (223X), aligned to UCSC hg19 (GATK v4.1.1, wANNOVAR); Fig. 2a confirms somatic NF1 truncating mutation (c.7486C > T, p.Arg2496*, VAF 15.7%; written c.C7486T, p.R2496X in Abstract). Co-occurring 35 CNA regions included 12q13-15 amplification (DDIT3, CDK4, MDM2, YEATS4, FRS2), 1q32 MDM4 gain/amplification, and chromothripsis in 7p, 9q, and 20q. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (2026-12-27): NF1=NCBIGene:4763, dedifferentiated liposarcoma=MONDO:0020563, human=NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py. tissue_id omitted (tumor identity belongs in MONDO). variant not normalized by variant_normalizer.py because reference_sequence is 'not stated' (bare c.7486C>T is ambiguous between NM_000267 and NM_001042492.3; ClinVar RCV000218957.1 noted in paper). RTX-KG2 check (2026-12-27): 0 existing edges for NCBIGene:4763|MONDO:0020563."
 }
