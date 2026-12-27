@@ -3296,3 +3296,4 @@
 | Lim Z, Gu TY, Tai BC et al. (2024) | 38191386 | 6 | 2026-12-26 | 36275b8a, 4e74a9f2, e7e33fa8, aa32d41b, eef178ec, 3b4f21b3 |
 | Samat et al. (2020) Int J Surg Case Rep | 33207410 | 9 | 2026-12-26 | pending_9e3af61f, pending_8e955809, pending_7808bbed, pending_df936a68, pending_3e33ebc4, pending_445a9f45, pending_71bfce96, pending_61a410cb, pending_cc4d0b94 |
 | Georgescu MM (2024) Cancers (Basel) | 38254850 | 8 | 2026-12-26 | pending_02fe25fc, pending_390ee767, pending_523f086d, pending_a2a6af48, pending_aa893380, pending_c65d0dfe, pending_d5b1e2b8, pending_f041589a |
+| Mroue et al. (2015) PLoS Genet | 26000738 | 12 | 2026-12-26 | b383c120, 537b54e4, 69050b0c, a5f0ce35, 1e54531a, eb0e56cb, 123186e5, 1440813a, fdc2a425, 980be7bc, b0853235, 39b57099 |
