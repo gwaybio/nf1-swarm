@@ -3548,3 +3548,4 @@
 | Chen et al. (2023) Molecules | 37446790 | 11 | 2026-12-27 | fbfa2afb, 3812c157, 7a8ea782, b0db847b, 1b75e021, 2b53e486, af975736, 19143c35, 6c139ac0, dd8017d4, d58e2ef1 |
 | Yap YS, Hu J (2023) Cell Rep Med | 37075699 | 14 | 2026-12-27 | 04a9f197, 0790fa64, 0fe8aa7f, 64b6e751, 716366c4, 7be720f5, 8c4d5085, 9572822f, 9a4fef39, b137ea41, b8e62bd2, c9631841, e67ff8b8, f4423e13 |
 | Hoffmann et al. (2023) Acta Neuropathol | 36973520 | 4 | 2026-12-27 | pending_3d2760ee, pending_be36d6c6, pending_cc3983dc, pending_a7de305c |
+| Zhang et al. (2023) J Transl Med | 37147639 | 19 | 2026-12-27 | 1f70a303, 7b51d4f5, 979bba60, 353c8ea6, 69eaa3b3, 9afda5e5, f2e45928, cec4f28e, 3eabf90f, 0d8dfb59, be780744, 210e097c, 13f123f5, d849cf7e, 16dd54ba, 812a823e, 72759fe5, 40dfaa71, c1a522d4 |
