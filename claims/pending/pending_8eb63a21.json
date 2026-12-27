@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,9 +30,32 @@
   "assay": "targeted germline panel sequencing",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "breast cancer",
+    "object_id": "MONDO:0007254",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,7 +64,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Study design (Methods, Studies): 44 BCAC studies comprising 60,466 women with breast cancer and 53,461 controls overall, of whom 48,826 patients and 50,703 controls were from 30 population-based studies (remaining 14 studies oversampled family history). Table 1 (PMC7611105): NF1 protein-truncating variant carriers in population-based studies = 31 women with breast cancer and 17 controls; prior probability = 0.2; Bayesian false-discovery probability (BFDP) = 0.25 (not < 0.05). Discussion: authors state that NF1 could not be classified (upper 95% CI > 2.0, BFDP >= 0.10) and that evidence of an association with breast cancer risk for NF1 remains equivocal. Also reported in Table 2 (PMC7611105, not in prose): rare missense variants (population frequency < 0.001) in NF1 showed no significant association with breast cancer overall (816 case carriers, 899 control carriers in population-based studies; OR 0.94, 95% CI 0.85 to 1.03, P = 0.19; P = 0.53 in all studies). Note: \"proteintruncating\" appears without a hyphen in the PMC full text."
+  "notes": "Study design (Methods, Studies): 44 BCAC studies comprising 60,466 women with breast cancer and 53,461 controls overall, of whom 48,826 patients and 50,703 controls were from 30 population-based studies (remaining 14 studies oversampled family history). Table 1 (PMC7611105): NF1 protein-truncating variant carriers in population-based studies = 31 women with breast cancer and 17 controls; prior probability = 0.2; Bayesian false-discovery probability (BFDP) = 0.25 (not < 0.05). Discussion: authors state that NF1 could not be classified (upper 95% CI > 2.0, BFDP >= 0.10) and that evidence of an association with breast cancer risk for NF1 remains equivocal. Also reported in Table 2 (PMC7611105, not in prose): rare missense variants (population frequency < 0.001) in NF1 showed no significant association with breast cancer overall (816 case carriers, 899 control carriers in population-based studies; OR 0.94, 95% CI 0.85 to 1.03, P = 0.19; P = 0.53 in all studies). Note: \"proteintruncating\" appears without a hyphen in the PMC full text. | Grounded by Otto on 2026-12-27: semantic_triple NCBIGene:4763 (NF1, Gene) -[GENE_ASSOCIATED_WITH_CONDITION / biolink:gene_associated_with_condition, positive]-> MONDO:0007254 (breast cancer, Disease); added HP:0003002 (breast carcinoma, Phenotype) to related_nodes per genetic_association contract (note: population-based OR 1.76, P=0.068, BFDP=0.25; all studies P=0.011; authors note evidence remains equivocal). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no exact OBI mapping for targeted germline panel sequencing). Evidence type verified via identifier_lookups.py: ECO:0000180 (clinical study evidence). Grounding sources: scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer) and scripts/identifier_lookups.py (ECO), checked 2026-12-27; RTX-KG2 PloverDB checked 2026-12-27: 0 matches for NCBIGene:4763|MONDO:0007254 and NCBIGene:4763|HP:0003002."
 }
