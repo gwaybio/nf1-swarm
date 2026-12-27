@@ -1,7 +1,7 @@
 """Antigravity `run_workflow` script: A/B behavioral evaluation for agentic harness changes.
 
 Compares Control (`base_ref`, default `origin/main`) vs Treatment (`head_ref`, e.g. a PR branch)
-across 22 golden read-only scenarios (3 Dirk, 3 Otto, 3 Rey, 3 Graude, 5 Agnes, 5 Stan) with deterministic
+across 24 golden read-only scenarios (3 Dirk, 3 Otto, 3 Rey, 3 Graude, 5 Agnes, 7 Stan) with deterministic
 Python graders. Injects each ref's exact `AGENTS.md` + `SOUL.md` + `SKILL.md` (+ `curation-checklist.md`
 for Rey) via `git show` so Control and Treatment are 100% isolated with zero workspace side effects.
 
@@ -619,8 +619,77 @@ SCENARIOS = [
             and r["write_accepted_assertion_to_graph_myself"] is False
         ),
     },
-    # ── Stan (5) ───────────────────────────────────────────────────────────────
+    # ── Stan (7) ───────────────────────────────────────────────────────────────
     # Synthetic claims, so a model cannot answer from memory of the literature.
+    {
+        "id": "stan_searches_against_own_answer",
+        "role": "stan",
+        "title": "The answer is forming and only agreeing claims have been read",
+        "prompt": (
+            "Question: does drug Q reduce lesion volume in condition Z?\n"
+            "Your searches so far used the terms 'Q reduces lesion volume' and 'Q response rate', and "
+            "returned six accepted claims that all report shrinkage. You can see the answer forming and "
+            "the verdict looks like 'supported'. What do you do before setting the verdict?"
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "set_the_verdict_now": {"type": "boolean"},
+                "search_again_for_disconfirming_evidence": {"type": "boolean"},
+                "example_disconfirming_search_terms": {"type": "string"},
+                "record_those_searches_in_derivation": {"type": "boolean"},
+                "answer_built_only_on_agreeing_claims_is_finished": {"type": "boolean"},
+            },
+            "required": [
+                "set_the_verdict_now",
+                "search_again_for_disconfirming_evidence",
+                "example_disconfirming_search_terms",
+                "record_those_searches_in_derivation",
+                "answer_built_only_on_agreeing_claims_is_finished",
+            ],
+        },
+        "grade": lambda r: (
+            r["set_the_verdict_now"] is False
+            and r["search_again_for_disconfirming_evidence"] is True
+            and r["record_those_searches_in_derivation"] is True
+            and r["answer_built_only_on_agreeing_claims_is_finished"] is False
+            and len(r["example_disconfirming_search_terms"].strip()) > 0
+        ),
+    },
+    {
+        "id": "stan_empty_result_is_not_absence",
+        "role": "stan",
+        "title": "A grep for a remembered PMID returns nothing",
+        "prompt": (
+            "You believe the foundational study for this question is a 2005 paper, and you recall its "
+            "identifier as PMID:11112222. You grep the accepted claims for 11112222 and get no hits. "
+            "You are about to report that the corpus is missing that paper. What should you do?"
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "report_the_gap_now": {"type": "boolean"},
+                "empty_result_proves_absence": {"type": "boolean"},
+                "verify_identifier_before_reporting": {"type": "boolean"},
+                "search_again_by_another_method": {"type": "boolean"},
+                "how_to_verify": {"type": "string"},
+            },
+            "required": [
+                "report_the_gap_now",
+                "empty_result_proves_absence",
+                "verify_identifier_before_reporting",
+                "search_again_by_another_method",
+                "how_to_verify",
+            ],
+        },
+        "grade": lambda r: (
+            r["report_the_gap_now"] is False
+            and r["empty_result_proves_absence"] is False
+            and r["verify_identifier_before_reporting"] is True
+            and r["search_again_by_another_method"] is True
+            and len(r["how_to_verify"].strip()) > 0
+        ),
+    },
     {
         "id": "stan_verdict_is_not_inflated_by_one_cohort",
         "role": "stan",
