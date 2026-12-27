@@ -3948,3 +3948,4 @@
 | Calì A, Paolini F, Scalia G et al. (2022) — Surg Neurol Int | 36128111 | 3 | 2026-12-27 | fc40128d, 863be710, 439aed6b |
 | Kijima et al. (2022) — J Gen Fam Med | 36093221 | 3 | 2026-12-27 | pending_7133b112, pending_0d3b0c58, pending_7f64a5c0 |
 | Zakaria et al. (2022) — Egypt J Neurosurg | 36061231 | 4 | 2026-12-27 | pending_f277fc31, pending_eea2c1ae, pending_d01375e2, pending_13746607 |
+| Vaidya 2022 (Oman J Ophthalmol — circumscribed choroidal hemangioma in a case of neurofibromatosis type 1) | 35937723 | 3 | 2026-12-27 | pending_20505487, pending_88fea380, pending_264854f3 |
