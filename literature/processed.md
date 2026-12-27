@@ -3520,3 +3520,4 @@
 | de la Guardia V et al. (2024) — Atypical cellular neurothekeoma with novel NF1 mutation | 39578817 | 4 | 2026-12-27 | 5225033c, c3ae3932, 92c5df45, 5d5c9c59 |
 | Mancini et al. (2025) Case Rep Ophthalmol | 40551856 | 3 | 2026-12-27 | 76ab9459, f1564d85, ba5a1be0 |
 | Tang N, Cheng L, Hao J et al. (2025) — Acta Neuropathol Commun | 40025578 | 11 | 2026-12-27 | b43849dc, c06bba23, 51b59364, dc480b3a, e5b58dc1, 15da1b9f, 2102ad8d, a88fe2fd, 80dfc75b, 3c9a888c, 287b90a1 |
+| Jancic et al. (2024) Front Neurol | 39105060 | 9 | 2026-12-27 | pending_2b94165f, pending_e4ccd1e4, pending_df4a394e, pending_41abc464, pending_b610285b, pending_f6ed7c0b, pending_8612a871, pending_c46447c4, pending_0d41bdfe |
