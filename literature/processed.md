@@ -3788,3 +3788,4 @@
 | Mançano AD (2022) Radiol Bras | 35210668 | 8 | 2026-12-27 | 88fec6a9, 0e86d06d, 11ebb35d, a18a5bea, 83cf535d, 925554f4, d3d6553b, 990788db |
 | Tak E, Kim M, Cho Y et al. (2022) Oncol Rep | 34779495 | 14 | 2026-12-27 | pending_fa2b5e2c, pending_9016d222, pending_99b7ef99, pending_8804fbc7, pending_a45f829f, pending_2c0ff64f, pending_aa39dad5, pending_cb2c20f0, pending_65cc2a41, pending_93517bd8, pending_e0b73f90, pending_bd7514aa, pending_6759516e, pending_234aaa07 |
 | Doucet E et al. (2021) Int J Mol Sci | 34576341 | 12 | 2026-12-27 | 1280d207, 88e7649e, 7823bb20, e3d556fb, ef0fb181, aa97fdfb, 564acd01, 459066a6, 52218dcf, c6999631, a85b6064, 94651fa6 |
+| Devarakonda et al. (2021) — J Thorac Dis | 34422335 | 3 | 2026-12-27 | 070b6e33, 4b21f511, 5636decf |
