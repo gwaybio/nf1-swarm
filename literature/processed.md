@@ -3301,3 +3301,4 @@
 | Virk et al. (2015) | 25950952 | 1 | 2026-12-26 | 682eae18 |
 | Sekelska et al. (2017) Gen Physiol Biophys | 28150585 | 4 | 2026-12-26 | 760f05f2, be1cb14e, c414c791, f70f1073 |
 | Liang et al. (2023) Neurosci Bull | 36592273 | 8 | 2026-12-26 | pending_72fb87cd, pending_674e4bb7, pending_ee3e7ac1, pending_bac961c2, pending_05c616c9, pending_88662310, pending_046d33cd, pending_351f25ed |
+| Tariq H et al. (2025) Eur J Haematol | 40151938 | 11 | 2026-12-26 | 5dfee736, c78a07fc, 3e5c1010, 4ddfa0d0, d76574eb, 052263de, 0b99bf5b, ef111232, c8915655, b54f4e12, d77c52d8 |
