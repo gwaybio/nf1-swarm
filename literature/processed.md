@@ -3721,3 +3721,4 @@
 | Gunay M, Kurt IM, Yilmaz U et al. (2025) Eye (Lond) | 40369288 | 6 | 2026-12-27 | pending_fa9d3234, pending_795babc2, pending_f756a59e, pending_20642635, pending_df048abe, pending_8cb0b5af |
 | Lo YS, Dai YT, Qiu Y et al. (2025) J Orthop Surg Res | 40380173 | 5 | 2026-12-27 | b29794f2, 0e26b85b, 1be48a69, 56366e3b, 0becc6af |
 | Terrusa M, Sangiovanni E, Motta M et al. (2025) — Int J Mol Sci | 40362579 | 7 | 2026-12-27 | pending_63b0e1dc, pending_7b04ed36, pending_a0d2270f, pending_d2a6d0d2, pending_c06365d5, pending_69cbe4d1, pending_41d63ace |
+| Santangelo et al. (2025) Cancers | 40361417 | 7 | 2026-12-27 | 8c18d41b, 027a297b, c65c4974, e6c22fdd, 5ccb8bf7, 5b479cdb, 7c178ee1 |
