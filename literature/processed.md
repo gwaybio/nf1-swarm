@@ -3993,3 +3993,4 @@
 | Murakami et al. (2021) — BMJ Case Rep | 33495177 | 2 | 2026-12-27 | pending_fd494df5, pending_43dee54d |
 | Krüger et al. (2021) Respir Med Case Rep | 33364157 | 3 | 2026-12-27 | pending_8222dc0f, pending_2d10fca7, pending_4549112a |
 | Khan S, Fayyaz B, Patel J et al. (2020) — J Community Hosp Intern Med Perspect | 32864052 | 3 | 2026-12-27 | pending_f747fa48, pending_dcb54ea0, pending_3e2fa21d |
+| Narayana Kurup JK, Shah HH (2020) — J Orthop | 33029048 | 4 | 2026-12-27 | c071d7da, a0b44ce9, ac15fca0, 4354ed19 |
