@@ -12,12 +12,29 @@
   "source_year": 2022,
   "source_date": "2022-07-08",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single Chinese NF1 pedigree (proband, affected mother, unaffected father) diagnosed using NIH criteria; traditional Sanger sequencing was used for NF1 mutation detection (Section 1, Introduction; Section 2, Case report). Paper reports this variant as previously listed in ClinVar and uses the exact phrasing 'sicked mother' and 'neurofibroma protein' in Section 2.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single Chinese NF1 pedigree (proband, affected mother, unaffected father) diagnosed using NIH criteria; traditional Sanger sequencing was used for NF1 mutation detection (Section 1, Introduction; Section 2, Case report). Paper reports this variant as previously listed in ClinVar and uses the exact phrasing 'sicked mother' and 'neurofibroma protein' in Section 2. Grounding (2026-12-27, Otto): SRI Name Resolver + Node Normalizer (2026-12-27): NF1 -> NCBIGene:4763 (Gene), neurofibromatosis type 1 -> MONDO:0018975 (Disease); organism human -> NCBITaxon:9606; assay_id left null (no exact OBI term for Sanger sequencing). Variant c.6641delG (p. Arg2214Asnfs*30) not normalized via variant_normalizer.py because reference_sequence is not stated in the paper and c.6641 is past c.4110 where NM_000267 and MANE Select NM_001042492.3 diverge. RTX-KG2 edge check (NCBIGene:4763|MONDO:0018975): 0 matches returned.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "source_tier": "primary",
   "source_quote": "We found a heterozygous c.6641delG mutation in exon 43 of the NF1 gene in proband (Fig 1D). The sicked mother of the patient also carried the same pathogenic mutation (Fig 1D), which resulted in premature termination of neurofibroma protein translation at amino acid 2244 (p. Arg2214Asnfs*30), and the healthy father did not carry the pathogenic mutation (Fig 1D).",
   "bel_notation": null,
@@ -26,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
