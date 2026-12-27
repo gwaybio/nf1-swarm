@@ -8,7 +8,50 @@
   "source_date": "2023-04-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:5781",
+      "label": "Gene",
+      "name": "PTPN11",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:673",
+      "label": "Gene",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:2260",
+      "label": "Gene",
+      "name": "FGFR1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:7249",
+      "label": "Gene",
+      "name": "TSC2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0021211",
+      "label": "Disease",
+      "name": "brain neoplasm",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0005384",
+      "label": "Disease",
+      "name": "focal epilepsy",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "semantic_triple": null,
@@ -18,21 +61,26 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "pending_id": "fb1f7f0e",
   "claim_text": "In surgically resected human low-grade epilepsy-associated tumours (LEAT) carrying somatic PTPN11 single-nucleotide variants, co-occurring pathogenic somatic single-nucleotide variants were present in NF1, BRAF, FGFR1, or TSC2, suggesting a modifier role for PTPN11 in LEAT.",
@@ -45,5 +93,5 @@
     "overlapping_cohort:PMID:36973520"
   ],
   "source_quote": "The LEAT samples with somatic PTPN11 SNV had other pathogenic somatic SNV in TSC2, FGFR1, NF1 or BRAF (Supplementary Table 4). This finding suggests a modifier role for PTPN11 in LEAT, as shown for other components of the RAS-RAF-MAPK signalling pathway.82",
-  "notes": "Cohort: 154 surgically resected LEAT samples within a 474-patient drug-resistant focal epilepsy cohort; Results (L301) report 'eight somatic PTPN11 SNV across seven LEAT samples' while Discussion (L321) states 'five LEAT samples carrying a total of six variants in PTPN11' (internal count discrepancy noted in paper text; exact per-sample co-mutation breakdown with NF1 vs TSC2/FGFR1/BRAF is in Supplementary Table 4, which was not accessible in the PMC main text)."
+  "notes": "Cohort: 154 surgically resected LEAT samples within a 474-patient drug-resistant focal epilepsy cohort; Results (L301) report 'eight somatic PTPN11 SNV across seven LEAT samples' while Discussion (L321) states 'five LEAT samples carrying a total of six variants in PTPN11' (internal count discrepancy noted in paper text; exact per-sample co-mutation breakdown with NF1 vs TSC2/FGFR1/BRAF is in Supplementary Table 4, which was not accessible in the PMC main text). [Otto grounding 2026-12-27] Grounded via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (NCBIGene, MONDO, UBERON, NCBITaxon, OBI; accessed 2026-12-27): PTPN11=NCBIGene:5781, NF1=NCBIGene:4763, BRAF=NCBIGene:673, FGFR1=NCBIGene:2260, TSC2=NCBIGene:7249, brain neoplasm=MONDO:0021211 (nearest umbrella; LEAT has no exact MONDO/HPO term), focal epilepsy=MONDO:0005384; context: NCBITaxon:9606, UBERON:0000955, OBI:0002118 (exome sequencing assay). Left semantic_triple: null (claim-only) because somatic co-mutation / modifier relationship across PTPN11 and NF1/BRAF/FGFR1/TSC2 in LEAT has no matching Biolink predicate in edge_constraints.yaml. RTX-KG2 check (2026-12-27): 0 existing edges for NCBIGene:4763-MONDO:0005384."
 }

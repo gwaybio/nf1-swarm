@@ -8,7 +8,26 @@
   "source_date": "2023-04-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0021211",
+      "label": "Disease",
+      "name": "brain neoplasm",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0005384",
+      "label": "Disease",
+      "name": "focal epilepsy",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "semantic_triple": null,
@@ -18,21 +37,26 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "pending_id": "a1cfa850",
   "claim_text": "Somatic NF1 single-nucleotide variants show nominally significant exome-wide gene-burden enrichment in surgically resected human low-grade epilepsy-associated tumours (LEAT) from individuals with drug-resistant focal epilepsy.",
@@ -45,5 +69,5 @@
     "overlapping_cohort:PMID:36973520"
   ],
   "source_quote": "The genes FGFR1, NF1, PIK3CA and KRAS had additional evidence for a role in the LEAT aetiology (Fig. 2A). FGFR1 and NF1 had nominally significant variant enrichment and strong evidence in the literature based on patient reports with similar phenotypes (Supplementary Table 2).5,21,22",
-  "notes": "Cohort: 154 surgically resected LEAT samples (83 GG, 24 DNET, 47 other LEAT) within a 474-patient drug-resistant focal epilepsy cohort (Materials and methods, Study cohorts; Table 1). Method: deep WES (>350x, mean 364x) with Poisson-based dNdScv exome-wide burden testing where nominally significant/suggestive enrichment was defined as unadjusted P <= 0.005 (P < 5 x 10^-3), whereas FDR-significant enrichment required q <= 0.1 (Materials and methods, Exome-wide statistical identification; Results, 'genes with suggestive variant enrichment (P < 5 x 10^-3)'). Discussion notes 'no particular LEAT pathology was associated with NF1 variants'. Inaccessible table flag: Supplementary Table 2 (exact dNdScv P-value and LEAT NF1 variant count) and Supplementary Tables 4-5 (individual variants) were not included in the PMC main text."
+  "notes": "Cohort: 154 surgically resected LEAT samples (83 GG, 24 DNET, 47 other LEAT) within a 474-patient drug-resistant focal epilepsy cohort (Materials and methods, Study cohorts; Table 1). Method: deep WES (>350x, mean 364x) with Poisson-based dNdScv exome-wide burden testing where nominally significant/suggestive enrichment was defined as unadjusted P <= 0.005 (P < 5 x 10^-3), whereas FDR-significant enrichment required q <= 0.1 (Materials and methods, Exome-wide statistical identification; Results, 'genes with suggestive variant enrichment (P < 5 x 10^-3)'). Discussion notes 'no particular LEAT pathology was associated with NF1 variants'. Inaccessible table flag: Supplementary Table 2 (exact dNdScv P-value and LEAT NF1 variant count) and Supplementary Tables 4-5 (individual variants) were not included in the PMC main text. [Otto grounding 2026-12-27] Grounded via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (NCBIGene, MONDO, UBERON, NCBITaxon, OBI; accessed 2026-12-27): NF1=NCBIGene:4763, brain neoplasm=MONDO:0021211 (nearest umbrella; LEAT has no exact MONDO/HPO term), focal epilepsy=MONDO:0005384; context: NCBITaxon:9606, UBERON:0000955, OBI:0002118 (exome sequencing assay). Left semantic_triple: null (claim-only) because LEAT is a heterogeneous tumor umbrella with no exact MONDO/HPO term and enrichment was nominally significant/suggestive (P <= 0.005, not FDR-significant). RTX-KG2 check (2026-12-27): 0 existing edges for NCBIGene:4763-MONDO:0005384 and NCBIGene:4763-MONDO:0005027."
 }
