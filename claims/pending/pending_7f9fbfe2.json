@@ -17,10 +17,42 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "18F-FDG PET/CT texture analysis",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0002547",
+      "label": "Disease",
+      "name": "nerve sheath neoplasm",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0017827",
+      "label": "Disease",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0016752",
+      "label": "Disease",
+      "name": "benign peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CHEBI:49130",
+      "label": "Drug",
+      "name": "Fludeoxyglucose (18F)",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +61,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "From Results; preceding sentence states 'Overall, more texture features decreased (27/39 benign; 13/25 malignant) than increased (12/39 benign; 12/25 malignant) with time.' Table 2 details benign first-order 22/37 (6 increased, 16 decreased) vs malignant first-order 11/37 (9 increased, 2 decreased)."
+  "notes": "From Results; preceding sentence states 'Overall, more texture features decreased (27/39 benign; 13/25 malignant) than increased (12/39 benign; 12/25 malignant) with time.' Table 2 details benign first-order 22/37 (6 increased, 16 decreased) vs malignant first-order 11/37 (9 increased, 2 decreased). [Otto 2026-12-27] Grounded via SRI Name Resolver + SRI Node Normalizer (MONDO:0018975, MONDO:0002547, MONDO:0017827, MONDO:0016752, CHEBI:49130, NCBITaxon:9606). Claim-only (semantic_triple: null, DESIGN.md A7): reports directional patterns of measured dual-time-point 18F-FDG PET/CT texture feature changes across benign vs malignant tumours, which has no clean Biolink predicate in edge_constraints.yaml. RTX-KG2 check (2026-12-27): 0 edges returned for MONDO:0018975 vs MONDO:0002547 and MONDO:0017827 (empty response may reflect RTX-KG2 coverage or lookup limits)."
 }
