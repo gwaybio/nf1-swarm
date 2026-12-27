@@ -4038,3 +4038,4 @@
 | Lee TP, Chou YH, Tiu CM (2017) J Med Ultrasound | 30065469 | 2 | 2026-12-27 | pending_bcfa369a, pending_e439def2 |
 | Kaur J, Paul BS, Saggar K et al. (2017) BMJ Case Rep | 28478391 | 2 | 2026-12-27 | 8552ac46, f3b9f50c |
 | Thara K, Sharma R, Thiagarajan G et al. (2017) — J Clin Diagn Res | 28571159 | 1 | 2026-12-27 | 9ae2c174 |
+| Bogusz AM (2017) Case Rep Hematol | 28487787 | 2 | 2026-12-27 | b16a8d8e, 562c5f1a |
