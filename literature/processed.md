@@ -3716,3 +3716,4 @@
 | Gandhi S, Nghiemphu PL (2025) — Neuro Oncol (Editorial on KOMET study) | 40702774 | 11 | 2026-12-27 | pending_b6b5de81, pending_a5562269, pending_51757430, pending_06c2bf03, pending_6b0a7772, pending_b906c48c, pending_fd3709cb, pending_ecc80274, pending_0ecbaff8, pending_2382a82b, pending_2d7dbfea |
 | Oliveira et al. (2025) — Rev Bras Ortop (Sao Paulo) | 40620752 | 5 | 2026-12-27 | pending_dd17885a, pending_b659ddeb, pending_2406325e, pending_15ad9783, pending_4531fbb4 |
 | Huang PY et al. (2025) Br J Cancer | 40890298 | 18 | 2026-12-27 | 10974c12, 76232f94, 4681c148, 266514aa, e7f1ac4e, 2da7194c, 6aa9e4c5, dad76b5d, 8952e888, e10e890a, 07e5b7c0, e7aef60e, 5374e62b, dab40b2f, d645fc79, 5608838a, f8ed867c, f55dfeb7 |
+| Forwood C, Hartley E, Fleming J et al. (2025) — Womens Health (Lond) | 40581956 | 5 | 2026-12-27 | f3b0d8a1, ddfef520, d6565ae7, e75b687a, a92bf36e |
