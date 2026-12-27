@@ -11,7 +11,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0000771",
+      "name": "Gynecomastia",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "UniProtKB:P08670",
+      "name": "Vimentin",
+      "label": "Protein",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "UniProtKB:P28906",
+      "name": "CD34",
+      "label": "Protein",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "c6024092",
@@ -29,8 +65,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "histopathology and immunohistochemistry",
+  "assay_id": "OBI:0001986",
   "source_quote": "The postoperative pathology report indicated the presence of gynecomastia and neurofibroma (Figures 3A,B). Immunohistochemistry results (Table 2) showed S-100(+), NF(−), Vim(+), CD34(+), which led to the patient being diagnosed with NF-1 neurofibromatosis (Figures 3C–F).",
-  "notes": "Case report, para 1-2: 14-year-old male with 13-year progressive unilateral left breast enlargement (palpable mass 9.0 cm x 6.0 cm x 5.0 cm), >6 café-au-lait spots, and thoracic scoliosis on chest CT. Table 1 (\"Initial laboratory assessment\") showed normal reproductive hormones (FSH 1.95 mIU/L, LH 1.78 mIU/L, PRL 6.59 ng/mL, Testo 6.73 ng/mL, Prog 0.25 ng/mL, E2 21.49 pg/mL) and elevated IL-6 (7.56 pg/mL; ref 0.00-7.00) and IL-8 (1,567 pg/mL; ref 0.00-20.60). Table 2 (\"Summary of immunohistochemistry\") also reported EMA+, SOX-10+, Ki-67+, ERG+, P16+, Melan-A+ and CK-, CD68-, SMA-, Des-, P53-, HMB45-. Note: text and Table 2 report NF(-) whereas Figure 3D caption writes \"Immunostaining for NF-1(200X)\"."
+  "notes": "Case report, para 1-2: 14-year-old male with 13-year progressive unilateral left breast enlargement (palpable mass 9.0 cm x 6.0 cm x 5.0 cm), >6 café-au-lait spots, and thoracic scoliosis on chest CT. Table 1 (\"Initial laboratory assessment\") showed normal reproductive hormones (FSH 1.95 mIU/L, LH 1.78 mIU/L, PRL 6.59 ng/mL, Testo 6.73 ng/mL, Prog 0.25 ng/mL, E2 21.49 pg/mL) and elevated IL-6 (7.56 pg/mL; ref 0.00-7.00) and IL-8 (1,567 pg/mL; ref 0.00-20.60). Table 2 (\"Summary of immunohistochemistry\") also reported EMA+, SOX-10+, Ki-67+, ERG+, P16+, Melan-A+ and CK-, CD68-, SMA-, Des-, P53-, HMB45-. Note: text and Table 2 report NF(-) whereas Figure 3D caption writes \"Immunostaining for NF-1(200X)\". Grounding (Otto, 2026-12-27): Claim-only (semantic_triple: null) because this is a composite postoperative histopathology/IHC observation (concurrent gynecomastia, neurofibroma, and 4-marker IHC panel) with no single clean Biolink predicate. MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0000771 (Gynecomastia; SRI normalizes to MONDO:0001571), UniProtKB:P08670 (Vimentin; SRI normalizes to NCBIGene:7431), and UniProtKB:P28906 (CD34; SRI normalizes to NCBIGene:947) verified via SRI Name Resolver + Node Normalizer (2026-12-27). S-100 (protein family IHC panel) and NF (ambiguous between neurofilament in text/Table 2 and NF-1 in Figure 3D caption) left ungrounded. Context IDs NCBITaxon:9606, UBERON:0000310, and OBI:0001986 verified via scripts/identifier_lookups.py (EBI OLS4, 2026-12-27). RTX-KG2 checks (MONDO:0018975|HP:0000771, MONDO:0018975|HP:0001067): 0 matches returned (may reflect empty/unavailable query)."
 }

@@ -9,9 +9,34 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "label": "Gene",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0000957",
+      "name": "Cafe-au-lait spot",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "b3c788e6",
@@ -29,11 +59,13 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "next generation sequencing",
+  "assay_id": "OBI:0000626",
   "variant": {
     "text": "c.1431del:p.F477Lfs*21",
     "reference_sequence": "not stated"
   },
   "source_quote": "Further investigation into the patient’s family history revealed that his father was in good health, while his mother and sister exhibited multiple flaky café-au-lait spots all over their skin and were both diagnosed with NF-1 neurofibromatosis. Genetic analysis of the family identified a heterozygous frameshift deletion variant c.1431del:p.F477Lfs*21 in the NF1 gene in all three individuals.",
-  "notes": "Case report, para 1 and 3: proband is a 14-year-old male with unilateral severe left breast gynecomastia, >6 café-au-lait spots, and thoracic scoliosis; Figure 4A caption specifies \"The results of the next generation sequencing of the NF1 gene is shown in (A)\". Paper states deletion of base 1,431 in cDNA changes phenylalanine to leucine at codon 477 causing a frameshift to a premature stop codon; reference sequence not stated."
+  "notes": "Case report, para 1 and 3: proband is a 14-year-old male with unilateral severe left breast gynecomastia, >6 café-au-lait spots, and thoracic scoliosis; Figure 4A caption specifies \"The results of the next generation sequencing of the NF1 gene is shown in (A)\". Paper states deletion of base 1,431 in cDNA changes phenylalanine to leucine at codon 477 causing a frameshift to a premature stop codon; reference sequence not stated. Grounding (Otto, 2026-12-27): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), HP:0000957 (Cafe-au-lait spot) verified via SRI Name Resolver + Node Normalizer (2026-12-27); context IDs NCBITaxon:9606 and OBI:0000626 verified via scripts/identifier_lookups.py (EBI OLS4, 2026-12-27); variant_normalizer.py could not normalize c.1431del:p.F477Lfs*21 without a stated RefSeq accession. RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 matches returned (may reflect empty/unavailable query)."
 }
