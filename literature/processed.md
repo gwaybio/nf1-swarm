@@ -3719,3 +3719,4 @@
 | Forwood C, Hartley E, Fleming J et al. (2025) — Womens Health (Lond) | 40581956 | 5 | 2026-12-27 | f3b0d8a1, ddfef520, d6565ae7, e75b687a, a92bf36e |
 | Chamseddin et al. (2025) JID Innov | 40529476 | 4 | 2026-12-27 | pending_7ded3dde, pending_51084528, pending_be548519, pending_2ee31c95 |
 | Gunay M, Kurt IM, Yilmaz U et al. (2025) Eye (Lond) | 40369288 | 6 | 2026-12-27 | pending_fa9d3234, pending_795babc2, pending_f756a59e, pending_20642635, pending_df048abe, pending_8cb0b5af |
+| Lo YS, Dai YT, Qiu Y et al. (2025) J Orthop Surg Res | 40380173 | 5 | 2026-12-27 | b29794f2, 0e26b85b, 1be48a69, 56366e3b, 0becc6af |
