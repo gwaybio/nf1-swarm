@@ -15,9 +15,36 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0032445",
+      "name": "Pulmonary cyst",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002097",
+      "name": "Emphysema",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0032446",
+      "name": "Pulmonary bulla",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "CT scan of the chest",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
@@ -26,7 +53,12 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "Case report (n=1). Patient context from Case Presentation and Differential Diagnosis: 45-year-old male with NF1 and a 10-pack-year smoking history. Authors note in Discussion: \"However, given our patient's smoking history, it remains unclear whether these changes were secondary to tobacco use, underlying NF1-related lung disease, or a combination of both.\""
+  "notes": "Case report (n=1). Patient context from Case Presentation and Differential Diagnosis: 45-year-old male with NF1 and a 10-pack-year smoking history. Authors note in Discussion: \"However, given our patient's smoking history, it remains unclear whether these changes were secondary to tobacco use, underlying NF1-related lung disease, or a combination of both.\" Grounding (otto, 2026-12-26, SRI Name Resolver + Node Normalizer): MONDO:0018975 (NF1), HP:0032445 (Pulmonary cyst), HP:0002097 (Emphysema; normalizes to MONDO:0004849), HP:0032446 (Pulmonary bulla), NCBITaxon:9606, UBERON:0002048 (lung). RTX-KG2 edge check: 0 edges for MONDO:0018975|HP:0032445, MONDO:0018975|HP:0002097, MONDO:0018975|MONDO:0004849, and MONDO:0018975|HP:0032446. Left semantic_triple null (claim-only, DESIGN.md A7): multi-finding radiological case observation with uncertain smoking vs NF1 etiology."
 }
