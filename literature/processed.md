@@ -3476,3 +3476,4 @@
 | Angus et al. (2019) Nat Genet | 31570896 | 4 | 2026-12-27 | 43fd534b, 987f2d30, 9f35e5cd, d1cb5e9a |
 | Gupta et al. (2025) — Int J Surg Case Rep | 40054407 | 3 | 2026-12-27 | pending_e4b84d62, pending_d9b033a4, pending_47e5f7ba |
 | Macias VC, Rafael M, Fernandes C et al. (2013) — An Bras Dermatol | 24346909 | 3 | 2026-12-27 | 8200a193, c459d6e1, ffd9aa31 |
+| Keene KS et al. (2018) NPJ Breast Cancer | 30345349 | 6 | 2026-12-27 | pending_3aebc4df, pending_4a665809, pending_99014f44, pending_264b99c5, pending_1840f63b, pending_71f9cd69 |
