@@ -1,19 +1,19 @@
 {
-  "claim_id": null,
+  "claim_id": "C34256",
   "resurrected_from": null,
   "source_pmid": "PMID:27741517",
   "source_doi": "DOI:10.18632/oncotarget.12607",
   "source_title": "Ral A, via activating the mitotic checkpoint, sensitizes cells lacking a functional Nf1 to apoptosis in the absence of protein kinase C.",
   "source_year": 2016,
   "source_date": "2016-12-20",
-  "status": "pending",
+  "status": "accepted",
   "source_tier": "primary",
   "semantic_triple": {
     "subject": "Ral A",
     "subject_id": "UniProtKB:P11233",
     "predicate": "ACTIVATES",
-    "object": "Chk1",
-    "object_id": "UniProtKB:O14757"
+    "object": "mitotic cell cycle checkpoint signaling",
+    "object_id": "GO:0007093"
   },
   "bel_notation": null,
   "related_nodes": [
@@ -23,8 +23,13 @@
       "edge_type": "HAS_SUBJECT"
     },
     {
-      "label": "Protein",
-      "identifier": "UniProtKB:O14757",
+      "label": "Pathway",
+      "identifier": "GO:0007093",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0032484",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -46,16 +51,6 @@
       "label": "Disease",
       "identifier": "MONDO:0017827",
       "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Pathway",
-      "identifier": "GO:0032484",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Pathway",
-      "identifier": "GO:0007093",
-      "edge_type": "HAS_OBJECT"
     }
   ],
   "supporting_dois": [],
@@ -72,20 +67,25 @@
       "event": "grounded",
       "date": "2026-12-27",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-27",
+      "agent": "rey"
     }
   ],
-  "pending_id": "69c4a407",
-  "claim_text": "Silencing Ral A with siRNA prevents Chk1 phosphorylation in HMG-treated NF1-deficient human ST cells, whereas Ral B knockdown does not affect Chk1 phosphorylation.",
+  "pending_id": null,
+  "claim_text": "Knockdown of Ral A releases the majority of HMG-treated NF1-deficient human ST cells from mitotic (M-phase) arrest, whereas scrambled RNA or Ral B knockdown does not prevent M-phase accumulation.",
   "claim_type": "pathway_interaction",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
-  "source_quote": "After introduced siRNA-Ral A into ST cells, Chk1 was unable to be phosphorylated in HMG-treated ST cells. The knockdown of Ral B did not affect Chk1 phosphorylation status, as expected.",
+  "source_quote": "The introduction of scRNA-Ral A and sc or siRNA-Ral B did not prevent the majority of HMG-treated ST cells from accumulating in the M phase of the cell cycle. However, after the knockdown of Ral A, the majority of HMG-treated ST cells exited the M phase.",
   "organism": "human",
   "cell_line": "ST",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "construct": "siRNA-Ral A",
-  "assay": "immunoblotting",
-  "notes": "Figure 3C (Results, 'Chk1 is phosphorylated and translocated to the nucleus in Nf1-defective cells treated with HMG'; note panel B/C labels are transposed between text and figure legend): anti-phosphorylated-Chk1 immunoblotting after transient transfection of sc, siRNA-Ral A, or siRNA-Ral B. Grounded by Otto (2026-12-27) via SRI Name Resolver, SRI Node Normalizer, EBI OLS4, Cellosaurus, and NCBITaxon (identifier_lookups.py). HMG = 1-O-hexadecyl-2-O-methyl-rac-glycerol (mesh:C059039 -> PUBCHEM.COMPOUND:1380). Cell line 'ST' left without cell_line_id (paper does not explicitly designate ST88-14). Triple UniProtKB:P11233 ACTIVATES UniProtKB:O14757 reflects Ral A requirement for HMG-induced Chk1 phosphorylation in NF1-deficient ST cells. RTX-KG2 NCBIGene:5898|NCBIGene:1111 and UniProtKB:P11233|UniProtKB:O14757: 0 edges.",
+  "assay": "flow cytometry cell cycle analysis",
+  "notes": "Figure 5A (Results, 'Ral A is necessary for HMG-mediated M phase arrest and induction of apoptosis in Nf1-deficient cells'): ST cells transfected with scRNA, siRNA-Ral A, or siRNA-Ral B prior to 24 h HMG treatment. Grounded by Otto (2026-12-27) via SRI Name Resolver, SRI Node Normalizer, EBI OLS4, Cellosaurus, and NCBITaxon (identifier_lookups.py). HMG = 1-O-hexadecyl-2-O-methyl-rac-glycerol (mesh:C059039 -> PUBCHEM.COMPOUND:1380). Cell line 'ST' left without cell_line_id (paper does not explicitly designate ST88-14). Triple UniProtKB:P11233 ACTIVATES GO:0007093 reflects Ral A requirement for HMG-induced M-phase mitotic arrest in NF1-deficient ST cells. RTX-KG2 check: 0 existing edges for queried pairs.",
   "organism_id": "NCBITaxon:9606"
 }
