@@ -4043,3 +4043,4 @@
 | Mikirova et al. (2016) | 27773919 | 4 | 2026-12-27 | 37ed08bf, 836ae787, 80c22fc7, 1dd61cc2 |
 | Dobran et al. (2017) Case Rep Med | 28250774 | 3 | 2026-12-27 | 4c64d01a, 27e9a2da, 29a5dcfc |
 | Pandey et al. (2017) | 28381935 | 2 | 2026-12-27 | 091a366e, eaaf8b0e |
+| Sequeira T et al. (2016) BMJ Case Rep | 27797864 | 3 | 2026-12-27 | pending_64fce60b, pending_5a6cafea, pending_945c1cb2 |
