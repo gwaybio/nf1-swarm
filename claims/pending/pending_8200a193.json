@@ -13,8 +13,25 @@
   "source_date": "2013-11-01",
   "source_quote": "We report the case of a 42-year-old man who had a diffuse neurofibroma on the scalp presenting as alopecic plaques.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0432361",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001596",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "diffuse neurofibroma",
+    "subject_id": "UMLS:C0432361",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "alopecia",
+    "object_id": "HP:0001596"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -24,11 +41,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "scalp",
-  "notes": "Single case report of a 42-year-old Caucasian male with sporadic diffuse neurofibroma of the frontal and left temporal scalp presenting as three confluent alopecic, hyperpigmented plaques (9 cm, 8 cm, and 6 cm) enlarging since age 17; patient had no family history of NF, no other NF features, no Lisch nodules, and no cognitive impairment (Case Report)."
+  "tissue_id": "UBERON:0000403",
+  "notes": "Single case report of a 42-year-old Caucasian male with sporadic diffuse neurofibroma of the frontal and left temporal scalp presenting as three confluent alopecic, hyperpigmented plaques (9 cm, 8 cm, and 6 cm) enlarging since age 17; patient had no family history of NF, no other NF features, no Lisch nodules, and no cognitive impairment (Case Report). | Grounded by Otto (2026-12-27): semantic_triple UMLS:C0432361 (Diffuse neurofibroma, Disease; absent from MONDO) -[:HAS_PHENOTYPE]-> HP:0001596 (Alopecia, Phenotype; SRI Node Normalizer maps HP:0001596 to MONDO:0004907, retained canonical HPO CURIE for HAS_PHENOTYPE range Phenotype). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000403 (scalp), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-27): 0 edges for UMLS:C0432361 -> HP:0001596/MONDO:0004907 and MONDO:0016755 -> HP:0001596/MONDO:0004907. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), NCBI Taxonomy, UBERON, HPO, ECO (via identifier_lookups.py), RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
