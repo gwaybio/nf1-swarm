@@ -3646,3 +3646,4 @@
 | Hamby et al. (2013) Hum Genomics | 23947441 | 8 | 2026-12-27 | pending_134147e3, pending_3b76be46, pending_0d50e5d6, pending_6556291a, pending_4d3248b2, pending_1913e8ce, pending_90be33c3, pending_9f99948a |
 | Widemann BC, Acosta MT, Ammoun S et al. (2014) — Am J Med Genet A | 24443315 | 30 | 2026-12-27 | 086927e9, 932700d3, 1cbd92ea, 0650c015, 7a3e3d37, 6e314f58, a3de6f90, adc44005, a9d2e040, f3327633, a932509b, 8f75c218, ec76d1f0, 491b939d, 1ebe81e8, 6abee9d6, 52662845, 9e4cdde7, 8a86c49a, 744ab3e4, aef2a463, a4096d98, e97db4c6, 88d8f05a, b568ac49, 73c6f17f, 50bac2fc, 506a4605, 460d9787, f1b5bf39 |
 | Sugiyama N, Tsutsumi S, Akiba C et al. (2014) — Neurol Med Chir (Tokyo) | 24140765 | 3 | 2026-12-27 | c93dd33c, 56b73272, c1fea347 |
+| Sartor C, Papayannidis C, Chiara Abbenante M et al. (2013) — Hematol Rep | 23888244 | 5 | 2026-12-27 | pending_611aa832, pending_a29cddad, pending_f875ba85, pending_16fcd9e5, pending_62500391 |
