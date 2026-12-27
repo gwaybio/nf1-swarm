@@ -11,8 +11,34 @@
   "source_year": 2025,
   "source_date": "2025-11-05",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Table 2 ('The next-generation sequencing (NGS) results from the second biopsy') reports the emergent NF1 variant in exon 14 as c.A1636T (non-standard HGVS order in source table), p.M546L at 29.14% mutation frequency (absent in initial biopsy Table 1), co-occurring with HGF exon 10 c.G1202C (p.G401A, 36.74%), TP53 p.T125T (53.37%), ARID1A p.L1694Cfs*9 (53.87%), and other somatic alterations. Case presentation reports a 56-year-old male with HBV-related cirrhotic HCC (initial MET copy number 30.2) treated with crizotinib 200 mg/day who progressed after approximately 18 months of disease stability (re-biopsy in February 2025). Discussion (Limitations) notes no variant-specific functional assays were performed for NF1 p.M546L, so any mechanistic role in resistance is hypothesis-generating. Single-patient case report (n=1); baseline clinical course previously reported in PMID:37655101 (Gu et al., 2023).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3082",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007256",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:64310",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Table 2 ('The next-generation sequencing (NGS) results from the second biopsy') reports the emergent NF1 variant in exon 14 as c.A1636T (non-standard HGVS order in source table), p.M546L at 29.14% mutation frequency (absent in initial biopsy Table 1), co-occurring with HGF exon 10 c.G1202C (p.G401A, 36.74%), TP53 p.T125T (53.37%), ARID1A p.L1694Cfs*9 (53.87%), and other somatic alterations. Case presentation reports a 56-year-old male with HBV-related cirrhotic HCC (initial MET copy number 30.2) treated with crizotinib 200 mg/day who progressed after approximately 18 months of disease stability (re-biopsy in February 2025). Discussion (Limitations) notes no variant-specific functional assays were performed for NF1 p.M546L, so any mechanistic role in resistance is hypothesis-generating. Single-patient case report (n=1); baseline clinical course previously reported in PMID:37655101 (Gu et al., 2023). | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null; n=1 acquired crizotinib resistance case report with emergent somatic NF1 p.M546L, loss of MET amplification, and emergent HGF p.G401A proposed as a hypothesis-generating RAS/MAPK bypass route — no Biolink predicate cleanly represents acquired drug resistance with an unvalidated somatic bypass mutation, DESIGN.md A7). Entities: NCBIGene:4763 (NF1), NCBIGene:4233 (MET), NCBIGene:3082 (HGF), MONDO:0007256 (hepatocellular carcinoma), CHEBI:64310 (crizotinib; equivalent to CHEMBL.COMPOUND:CHEMBL601719). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002107 (liver), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). Variant normalization: variant_normalizer.py could not normalize p.M546L because reference_sequence is 'not stated' in the paper (left unmodified). RTX-KG2 checked 2026-12-27 via batch_ground_lookup.py: NCBIGene:4763|MONDO:0007256 (0 edges), CHEBI:64310|MONDO:0007256 (0 edges), NCBIGene:4233|MONDO:0007256 (0 edges), NCBIGene:4763|CHEMBL.COMPOUND:CHEMBL601719 (0 edges). Sources: SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py; EBI OLS4 & NCBI Taxonomy via scripts/identifier_lookups.py; scripts/variant_normalizer.py (all queried 2026-12-27).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,13 +51,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "liver",
+  "tissue_id": "UBERON:0002107",
   "assay": "next-generation sequencing",
+  "assay_id": "OBI:0000626",
   "variant": {
     "text": "p.M546L",
     "reference_sequence": "not stated"
