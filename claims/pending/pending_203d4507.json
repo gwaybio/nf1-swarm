@@ -8,7 +8,23 @@
   "source_date": "2001-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,18 +35,23 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "adrenal medulla",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001236",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "The tumor was removed by laparoscopy assisted adrenalectomy without pneumoperitoneum. The resected specimen was 35 x 60 x 75 mm in size and weighed 70 g. Pathological diagnosis was adrenomedullary pheochromocytoma. Postoperative course was uneventful. She has been well with no signs of recurrence after 7.5 years.",
-  "notes": "Full text unavailable, extracted from abstract (Japanese-language article; J-STAGE OA PDF download failed due to server-side connection reset). Patient context from abstract sentence 1: 'A 19-year-old woman with von Recklinghausen's disease was referred to our hospital because of right adrenal pheochromocytoma.'"
+  "notes": "Full text unavailable, extracted from abstract (Japanese-language article; J-STAGE OA PDF download failed due to server-side connection reset). Patient context from abstract sentence 1: 'A 19-year-old woman with von Recklinghausen's disease was referred to our hospital because of right adrenal pheochromocytoma.' | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null per DESIGN.md A7 — surgical clinical outcome / 7.5-year recurrence-free postoperative course after laparoscopy-assisted adrenalectomy; no Biolink predicate in edge_constraints.yaml captures surgical procedure outcomes). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), HP:0002666 (Pheochromocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001236 (adrenal medulla). RTX-KG2 check (2026-12-26): 0 direct edges for MONDO:0018975->MONDO:0008233 or MONDO:0018975->HP:0002666. Sources: SRI Name Resolver & Node Normalizer, EBI OLS4 (HPO, UBERON), identifier_lookups.py (ECO:0000180 verified), RTX-KG2 PloverDB (checked 2026-12-26)."
 }
