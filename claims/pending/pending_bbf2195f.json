@@ -9,7 +9,12 @@
   "source_year": 2022,
   "source_date": "2022-09-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Disease", "identifier": "MONDO:0018975", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0020696", "edge_type": "HAS_OBJECT"},
+    {"label": "Drug", "identifier": "CHEBI:176843", "edge_type": "HAS_OBJECT"},
+    {"label": "Drug", "identifier": "CHEBI:27470", "edge_type": "HAS_OBJECT"}
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +26,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001977",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +53,5 @@
   "source_quote": "Serum folate levels were normal in all patients, while 28 (53.8%) patients had a serum vitamin B12 level below 200 pg/mL.",
   "tissue": "serum",
   "assay": "serum vitamin B12 and folate assay",
-  "notes": "Retrospective cohort of 52 pediatric NF1 patients; overall mean vitamin B12 was 210.0 ± 76.9 pg/mL (normal reference 200–1,170 pg/mL) and mean folate was 7.8 ± 2.5 ng/mL (normal reference 3.8–16 ng/mL) (Table 1; Results paragraph 2)."
+  "notes": "Retrospective cohort of 52 pediatric NF1 patients; overall mean vitamin B12 was 210.0 ± 76.9 pg/mL (normal reference 200–1,170 pg/mL) and mean folate was 7.8 ± 2.5 ng/mL (normal reference 3.8–16 ng/mL) (Table 1; Results paragraph 2). | Grounded by Otto (2026-12-27; SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, RTX-KG2c via scripts/batch_ground_lookup.py; ECO/context verified via scripts/identifier_lookups.py; edge_constraints.yaml v2.2): claim-only (semantic_triple: null per DESIGN.md A7; compound multi-analyte observational prevalence finding reporting low serum vitamin B12 in 53.8% alongside normal serum folate in 100%, and vitamin B12 deficiency is modeled as Disease MONDO:0020696 rather than an HPO Phenotype). Entities (all HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0020696 (vitamin B12 deficiency), CHEBI:176843 (vitamin B12), CHEBI:27470 (Folic acid). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001977 (blood serum), assay_id=null, ECO:0000180 verified."
 }

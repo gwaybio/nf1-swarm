@@ -9,7 +9,10 @@
   "source_year": 2022,
   "source_date": "2022-09-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Disease", "identifier": "MONDO:0018975", "edge_type": "HAS_OBJECT"},
+    {"label": "Phenotype", "identifier": "HP:0004349", "edge_type": "HAS_OBJECT"}
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,20 +24,25 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002414",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002986",
   "variant": null,
   "pending_id": "2ba8ce58",
   "claim_text": "In pediatric NF1 patients aged 3–18 years (n = 52), age was significantly negatively correlated with lumbar spine (L2–L4) trabecular bone mineral density Z-score measured by QCT (r = -0.41, P = 0.003).",
@@ -43,5 +51,5 @@
   "source_quote": "There was a significant negative correlation between age and trabecular Z-score (r = −0.41, P = 0.003).",
   "tissue": "lumbar vertebra (L2-L4)",
   "assay": "lumbar spine quantitative computed tomography (QCT)",
-  "notes": "Correlation analysis across n = 52 pediatric NF1 patients aged 3–18 years (Abstract Results and Results paragraph 4)."
+  "notes": "Correlation analysis across n = 52 pediatric NF1 patients aged 3–18 years (Abstract Results and Results paragraph 4). | Grounded by Otto (2026-12-27; SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, RTX-KG2c via scripts/batch_ground_lookup.py; ECO/context verified via scripts/identifier_lookups.py; edge_constraints.yaml v2.2): claim-only (semantic_triple: null per DESIGN.md A7; continuous statistical correlation between patient age and trabecular BMD Z-score). Entities (all HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0004349 (Reduced bone mineral density). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002414 (lumbar vertebra), assay_id=OBI:0002986 (computed tomography imaging assay), ECO:0000180 verified. RTX-KG2c check: MONDO:0018975|HP:0004349 returned 0 edges."
 }

@@ -9,7 +9,11 @@
   "source_year": 2022,
   "source_date": "2022-09-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Disease", "identifier": "MONDO:0018975", "edge_type": "HAS_OBJECT"},
+    {"label": "Phenotype", "identifier": "HP:0100512", "edge_type": "HAS_OBJECT"},
+    {"label": "Drug", "identifier": "CHEBI:17933", "edge_type": "HAS_OBJECT"}
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +25,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001977",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +52,5 @@
   "source_quote": "The frequency of 25OHD inadequacy was significantly higher in pubertal/postpubertal patients than prepubertal patients (61.9% vs. 29.0%, P = 0.019).",
   "tissue": "serum",
   "assay": "serum 25-hydroxyvitamin D assay",
-  "notes": "Pearson Chi-square test, P = 0.019 (Table 2, row '25OHD inadequacy (<20 ng/mL)'). Note paper typo in Table 2 column headers listing n=23/n=29 instead of n=31 prepubertal (9/31 = 29.0%) and n=21 pubertal/postpubertal (13/21 = 61.9%)."
+  "notes": "Pearson Chi-square test, P = 0.019 (Table 2, row '25OHD inadequacy (<20 ng/mL)'). Note paper typo in Table 2 column headers listing n=23/n=29 instead of n=31 prepubertal (9/31 = 29.0%) and n=21 pubertal/postpubertal (13/21 = 61.9%). | Grounded by Otto (2026-12-27; SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, RTX-KG2c via scripts/batch_ground_lookup.py; ECO/context verified via scripts/identifier_lookups.py; edge_constraints.yaml v2.2): claim-only (semantic_triple: null per DESIGN.md A7; within-NF1 pubertal subgroup comparison of serum 25OHD inadequacy frequency). Entities (all HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0100512 (Decreased circulating vitamin D concentration; SRI NN canonicalizes to MONDO:0100471), CHEBI:17933 (Calcifediol / 25-hydroxyvitamin D3). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001977 (blood serum), assay_id=null, ECO:0000180 verified. RTX-KG2c check: MONDO:0018975|HP:0100512 returned 0 edges."
 }
