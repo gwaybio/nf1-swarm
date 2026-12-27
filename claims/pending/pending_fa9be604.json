@@ -11,23 +11,62 @@
   "source_date": "2018-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0012669",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Legius syndrome",
+    "subject_id": "MONDO:0012669",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Nevus anemicus",
+    "object_id": "HP:0025105"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "molecular genetic testing",
   "pending_id": "fa9be604",
   "claim_text": "Nevus anemicus occurred on the lower back of a 2-year-old girl with genetically confirmed Legius syndrome carrying a SPRED1 c.423+5G>C exon-4 skipping mutation and >10 café-au-lait macules without other NF1 features.",
@@ -36,5 +75,5 @@
     "text": "SPRED1 c.423+5G>C",
     "reference_sequence": "not stated"
   },
-  "notes": "Case report (Patient 1, n=1); also had an infantile hemangioma. Demonstrates nevus anemicus in a genetically confirmed non-NF1 RASopathy (Legius syndrome), challenging its specificity as a diagnostic marker for NF1."
+  "notes": "Case report (Patient 1, n=1); also had an infantile hemangioma. Demonstrates nevus anemicus in a genetically confirmed non-NF1 RASopathy (Legius syndrome), challenging its specificity as a diagnostic marker for NF1. [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer, EBI OLS4 (HP, MONDO), scripts/batch_ground_lookup.py, and scripts/identifier_lookups.py (2026-12-26). Triple: MONDO:0012669 (Legius syndrome) HAS_PHENOTYPE HP:0025105 (Nevus anemicus; SRI Node Normalizer canonicalizes HP:0025105 to MONDO:0008095, retained as HP:0025105 for HAS_PHENOTYPE Phenotype range). Related: NCBIGene:161742 (SPRED1), HP:0000957 (Cafe-au-lait spot), MONDO:0018975 (neurofibromatosis type 1, differential diagnosis context). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002097 (skin of body), assay_id=null (molecular genetic testing), evidence_type=ECO:0000180 verified. Variant SPRED1 c.423+5G>C not normalized (reference_sequence not stated in paper). RTX-KG2: 0 edges for MONDO:0012669 -> HP:0025105/MONDO:0008095 and NCBIGene:161742 -> HP:0025105/MONDO:0008095."
 }
