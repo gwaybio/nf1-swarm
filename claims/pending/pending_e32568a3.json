@@ -8,7 +8,53 @@
   "source_date": "2022-05-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5138",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5613",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:47780",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9925",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007743",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008114",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007661",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002050",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +65,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +94,5 @@
   "claim_type": "drug_response",
   "claim_text": "Augmenting fluvoxamine, haloperidol, and clomipramine with sodium valproate (up to 1000 mg) and Habit Reversal Therapy in an NF1 patient with co-occurring ADHD, OCD, Tourette's syndrome, and depression resulted in symptom scores of YBOCS 11, YGTSS 41, and HDRS 2 after three months.",
   "source_quote": "Subsequently, this was augmented with tab sodium valproate (up to 1000 mg) and Habit Reversal Therapy (HRT), after which the scores were YBOCS-11, YGTSS-41, HDRS-2 by the end of three months.",
-  "notes": "Single case report (n=1): \"A 22-year-old unmarried male, known case of NF1\" (Case Presentation, para 1). Admission baseline scores were \"YBOCS, YGTSS, and HDRS scores at the time of admission were 27, 81, and 14, respectively\" (Case Presentation, para 2). Prior regimen: \"tab fluvoxamine (up to 200 mg) and tab haloperidol 10 mg, followed by gradually building tab clomipramine (up to 300 mg)\"; HRT was \"discontinued after six weekly sessions\" due to easy distractibility (Case Presentation, para 3)."
+  "notes": "Single case report (n=1): \"A 22-year-old unmarried male, known case of NF1\" (Case Presentation, para 1). Admission baseline scores were \"YBOCS, YGTSS, and HDRS scores at the time of admission were 27, 81, and 14, respectively\" (Case Presentation, para 2). Prior regimen: \"tab fluvoxamine (up to 200 mg) and tab haloperidol 10 mg, followed by gradually building tab clomipramine (up to 300 mg)\"; HRT was \"discontinued after six weekly sessions\" due to easy distractibility (Case Presentation, para 3). Grounding (Otto, 2026-12-27, SRI Name Resolver + SRI Node Normalizer via batch_ground_lookup.py): CHEBI:5138 (Fluvoxamine), CHEBI:5613 (Haloperidol), CHEBI:47780 (Clomipramine), CHEBI:9925 (sodium valproate), MONDO:0018975 (neurofibromatosis type 1), MONDO:0007743 (attention deficit-hyperactivity disorder), MONDO:0008114 (obsessive-compulsive disorder), MONDO:0007661 (Tourette syndrome), MONDO:0002050 (depressive disorder), NCBITaxon:9606 (Homo sapiens). RTX-KG2 checks (CHEBI:9925 vs MONDO:0008114, MONDO:0007661) returned 0 matches. Left semantic_triple null (claim-only, DESIGN.md A7) because multi-drug plus behavioral therapy augmentation with measured symptom scores (YBOCS, YGTSS, HDRS) has no clean single Biolink predicate."
 }
