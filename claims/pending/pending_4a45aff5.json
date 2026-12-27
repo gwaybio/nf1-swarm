@@ -10,17 +10,44 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0046505",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "An atypically located solitary neurofibroma of the ulnar nerve in an extrafascicular location outside Guyon canal caused hypothenar pain without clinical neurologic impairment and served as the inaugural presentation leading to diagnosis of NF1 in a 34-year-old woman.",
@@ -29,7 +56,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ulnar nerve",
+  "tissue_id": "UBERON:0001494",
   "source_quote": "We report the case of a 34-year-old woman with hypothenar pain due to a solitary neurofibroma (NF) of the ulnar nerve, with an extrafascicular location, outside Guyon canal, with no clinical evidence of associated neurologic impairment, who was successfully treated with surgical resection. The identification of this isolated tumor led to the diagnosis of a new genetic variant of neurofibromatosis type 1 after genome sequencing.",
-  "notes": "Single-patient case report. Tumor dimensions (Case Report): '12 × 7 × 5 mm, was identified over the roof of Guyon canal (volar carpal ligament)'. Histopathology (Fig. 5 caption): 'Predominance of cells with thin, wavy nuclei embedded in a myxoid matrix with variable amounts of collagen arranged in a haphazard fashion. The immunophenotype is characterized by uniform S100 expression in the neoplastic cells'. MRI showed no target sign, split-fat sign, or denervation edema."
+  "notes": "Single-patient case report. Tumor dimensions (Case Report): '12 × 7 × 5 mm, was identified over the roof of Guyon canal (volar carpal ligament)'. Histopathology (Fig. 5 caption): 'Predominance of cells with thin, wavy nuclei embedded in a myxoid matrix with variable amounts of collagen arranged in a haphazard fashion. The immunophenotype is characterized by uniform S100 expression in the neoplastic cells'. MRI showed no target sign, split-fat sign, or denervation edema. Grounding (2026-12-27, Otto): MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma; SRI Node Normalizer canonical MONDO:0016755, retained as HP:0001067 Phenotype for HAS_PHENOTYPE range), and HP:0046505 (Hand pain, representing hypothenar pain) verified via SRI Name Resolver / Node Normalizer; NCBITaxon:9606 (Homo sapiens) and UBERON:0001494 (ulnar nerve) via EBI OLS4; ECO:0000180 verified via identifier_lookups.py. RTX-KG2 edge check for MONDO:0018975|HP:0001067 returned 0 matches (empty response may reflect endpoint availability)."
 }

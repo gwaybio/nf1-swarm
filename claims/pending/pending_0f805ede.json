@@ -10,17 +10,39 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "Heterozygous NF1 missense variant c.1722C>A p.(Ser574Arg), absent from gnomAD (PM2), was identified by genome sequencing in a 34-year-old woman with no family history of NF1, establishing a diagnosis of neurofibromatosis type 1.",
@@ -29,11 +51,13 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "genome sequencing",
+  "assay_id": "OBI:0002117",
   "variant": {
     "text": "c.1722C>A p. (Ser574Arg)",
     "reference_sequence": "not stated"
   },
   "source_quote": "After genome sequencing, heterozygotic variant c.1722C>A p. (Ser574Arg) of the NF-1 gene was found, and the diagnosis of NF-1 was established. To our knowledge, this variant has never been described before and therefore cannot be found in the worldwide genome database gnomAD (PM2).",
-  "notes": "Single-patient case report (34-year-old woman, Hospital da Luz Lisboa). Case Report notes: 'There were no records of a familial history of NF-1' and 'cafe au lait spots were noticed on the patient’s back, lower portion of the abdomen, and neck upon follow-up evaluation (Fig. 6).'"
+  "notes": "Single-patient case report (34-year-old woman, Hospital da Luz Lisboa). Case Report notes: 'There were no records of a familial history of NF-1' and 'cafe au lait spots were noticed on the patient’s back, lower portion of the abdomen, and neck upon follow-up evaluation (Fig. 6).' Grounding (2026-12-27, Otto): NCBIGene:4763 (NF1, HGNC:7765) and MONDO:0018975 (neurofibromatosis type 1) verified via SRI Name Resolver / Node Normalizer (nf1_core_cache); NCBITaxon:9606 (Homo sapiens) and OBI:0002117 (whole genome sequencing assay) via EBI OLS4; ECO:0000180 verified via identifier_lookups.py. Variant c.1722C>A p.(Ser574Arg) could not be normalized by variant_normalizer.py because reference_sequence is not stated in the paper (ambiguous between NM_000267 and NM_001042492.3); left unnormalized per protocol. RTX-KG2 edge check for NCBIGene:4763|MONDO:0018975 returned 0 matches (empty response may reflect endpoint availability)."
 }
