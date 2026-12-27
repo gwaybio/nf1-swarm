@@ -8,7 +8,43 @@
   "source_date": "2025-10-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100711",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002943",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004626",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002944",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002808",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +55,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "75dc270e",
   "claim_text": "In a cohort of seven patients with NF1-associated dystrophic scoliosis, thoracic vertebral abnormalities were detected in five patients, with three presenting with thoracic scoliosis (including one with kyphotic deformity), two with lumbar scoliosis, and two with thoracolumbar involvement.",
   "claim_type": "phenotype_association",
@@ -30,5 +72,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Abnormalities of thoracic vertebrae were detected in five of seven patients. Among the seven patients, three had thoracic scoliosis (including one with kyphotic deformity), two had lumbar scoliosis, and two had thoracolumbar involvement.",
-  "notes": "Results (Baseline characteristics of the participants) and Table 1; cohort of 7 NF1 patients with dystrophic scoliosis (3 male, 4 female, ages 10-17 years)."
+  "notes": "Results (Baseline characteristics of the participants) and Table 1; cohort of 7 NF1 patients with dystrophic scoliosis (3 male, 4 female, ages 10-17 years). [Otto grounding 2026-12-27] Claim-only (semantic_triple: null; DESIGN.md A7): multi-phenotype anatomical breakdown across thoracic vertebral abnormalities, scoliosis subtypes, and kyphosis within an NF1 dystrophic scoliosis cohort rather than a single Disease-Phenotype edge. Entities grounded via batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver + Node Normalizer, edge_constraints.yaml v2.2): MONDO:0018975 (neurofibromatosis type 1), HP:0002650 (Scoliosis), HP:0100711 (Abnormal thoracic spine morphology), HP:0002943 (Thoracic scoliosis), HP:0004626 (Lumbar scoliosis), HP:0002944 (Thoracolumbar scoliosis), HP:0002808 (Kyphosis); organism_id=NCBITaxon:9606 (Homo sapiens); ECO:0000180 verified via identifier_lookups.py. RTX-KG2c PloverDB checked 2026-12-27 (claim-only multi-phenotype distribution)."
 }

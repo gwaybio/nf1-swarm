@@ -8,7 +8,18 @@
   "source_date": "2025-10-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "1a4a631a",
   "claim_text": "In a single-center cohort of seven patients with NF1-associated dystrophic scoliosis followed for 6 months to 2 years, all six patients who underwent posterior spinal fusion had no postoperative complications including increased Cobb angle, failed internal fixation, or neurological dysfunction.",
   "claim_type": "clinical_outcome",
@@ -30,5 +47,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Among the seven patients, the shortest and longest follow-up time are 6 months and 2 years, respectively, since the diagnosis of scoliosis. Ultimately, six patients underwent surgical treatment after follow-up and there were no related complications such as increased Cobb angle, failed internal fixation, or neurological dysfunction.",
-  "notes": "Table 1 specifies posterior spinal fusion (PSF; one robot-assisted) in 6 of 7 patients (ages 10-17, preoperative Cobb 36.9-68 degrees, last follow-up Cobb 6.5-13 degrees). Note internal discrepancy in paper: text states maximum postoperative correction rate was 85.3%, whereas Table 1 lists 88.6% for Patient 1 (57 to 6.5 degrees) and 85.3% for Patient 5 (68 to 7.9 degrees)."
+  "notes": "Table 1 specifies posterior spinal fusion (PSF; one robot-assisted) in 6 of 7 patients (ages 10-17, preoperative Cobb 36.9-68 degrees, last follow-up Cobb 6.5-13 degrees). Note internal discrepancy in paper: text states maximum postoperative correction rate was 85.3%, whereas Table 1 lists 88.6% for Patient 1 (57 to 6.5 degrees) and 85.3% for Patient 5 (68 to 7.9 degrees). [Otto grounding 2026-12-27] Claim-only (semantic_triple: null; DESIGN.md A7): surgical clinical outcome reporting absence of postoperative complications after posterior spinal fusion has no faithful Biolink predicate. Entities grounded via batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver + Node Normalizer, edge_constraints.yaml v2.2): MONDO:0018975 (neurofibromatosis type 1), HP:0002650 (Scoliosis; Node Normalizer canonical MONDO:0005392); organism_id=NCBITaxon:9606 (Homo sapiens); ECO:0000180 verified via identifier_lookups.py. RTX-KG2c PloverDB checked 2026-12-27 (no surgical outcome triple)."
 }
