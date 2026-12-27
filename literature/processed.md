@@ -3929,3 +3929,4 @@
 | MacLeod et al. (2023) Eur Heart J Case Rep | 37090757 | 4 | 2026-12-27 | ca5594ff, e841bb30, a5aef9b8, d8167996 |
 | Ando et al. (2023) Radiol Case Rep | 37123039 | 5 | 2026-12-27 | b4606d27, d77444e5, 042efe3a, c90667b3, 09520fc7 |
 | Saito S, Omori T, Murasugi S et al. (2023) Case Rep Gastroenterol | 36910880 | 4 | 2026-12-27 | 341b0f79, 0999232d, de440b18, 64e5c728 |
+| Hakobyan N et al. (2023) — Cureus | 36843810 | 2 | 2026-12-27 | b196dccd, 71332b38 |
