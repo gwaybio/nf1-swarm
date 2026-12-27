@@ -3603,3 +3603,4 @@
 | Liu B et al. (2019) | 31901038 | 2 | 2026-12-27 | pending_9d83f464, pending_c2d2477f |
 | Murakami et al. (2019) Hum Genome Var | 31044082 | 2 | 2026-12-27 | 133b0a72, e967d880 |
 | Varyani et al. (2019) | 30983754 | 2 | 2026-12-27 | ffabb1ee, 8342b304 |
+| Ferner RE et al. (2019) Am J Med Genet A | 30908866 | 13 | 2026-12-27 | pending_4d742226, pending_8ea65a2e, pending_4aa8a099, pending_d19c6176, pending_61b24a6d, pending_3dd0dbb3, pending_f39ded3f, pending_74406cf2, pending_99a6e9be, pending_d6c84450, pending_21662e73, pending_902d2938, pending_cc88de6a |
