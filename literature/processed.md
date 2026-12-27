@@ -3977,3 +3977,4 @@
 | Shimizu T et al. (2021) | 34581917 | 3 | 2026-12-27 | 25e77132, 07a46c72, 362637c1 |
 | Nnomadim OP, Bustamante Helfrich B (2021) | 34430126 | 5 | 2026-12-27 | f6afd13c, 20756920, f700aadf, b99f7b63, 94e4240d |
 | Berriche et al. (2021) — Pan Afr Med J | 34539959 | 1 | 2026-12-27 | b3115dda |
+| Schellhase et al. (2021) Case Rep Ophthalmol Med | 34341693 | 4 | 2026-12-27 | 8a4b9427, 90a4cd89, 795b3b9d, d8c2abc9 |
