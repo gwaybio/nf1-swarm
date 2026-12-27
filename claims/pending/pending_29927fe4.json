@@ -9,7 +9,13 @@
   "source_date": "2026-08-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +26,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +44,8 @@
   "tissue": "cerebral cortex",
   "cell_type": "oligodendrocyte precursor cell",
   "assay": "single-nuclei RNA-sequencing reanalysis",
-  "notes": "Seurat v5 reanalysis of Single Cell Portal adult mouse cortex dataset SCP2126 (Results, Fig. 9E); aligns with IHC observation that only a subset of Olig2+ oligodendrocytes express NF1."
+  "notes": "Seurat v5 reanalysis of Single Cell Portal adult mouse cortex dataset SCP2126 (Results, Fig. 9E); aligns with IHC observation that only a subset of Olig2+ oligodendrocytes express NF1. Grounding (Otto, 2026-12-27): Claim-only (semantic_triple: null; no Biolink predicate in edge_constraints.yaml v2.2 for anatomical/cellular expression localization). Entities grounded via SRI Node Normalizer (2026-12-27): mouse Nf1 (NCBIGene:18015). Context IDs verified via EBI OLS4 / identifier_lookups.py (2026-12-27): NCBITaxon:10090 (Mus musculus), UBERON:0000956 (cerebral cortex), CL:0002453 (oligodendrocyte precursor cell); assay_id left unset for snRNA-seq reanalysis (Single Cell Portal SCP2126). No RTX-KG2 edge check applicable (claim-only).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000956",
+  "cell_type_id": "CL:0002453"
 }
