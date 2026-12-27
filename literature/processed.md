@@ -4050,3 +4050,4 @@
 | Sharma & Sharma (2016) | 27241659 | 3 | 2026-12-27 | c7f43f95, 4d0ad639, 4e70fdb4 |
 | Zafar et al. (2016) Radiol Case Rep | 26973730 | 4 | 2026-12-27 | pending_2c0abfcb, pending_fabfd916, pending_0e5299d9, pending_5b4355b2 |
 | Kim SW, Kim D (2016) — J Thorac Dis | 26904244 | 3 | 2026-12-27 | pending_cb04665f, pending_c18d6097, pending_9c3642dc |
+| Mallick et al. (2016) J Clin Diagn Res | 27504321 | 3 | 2026-12-27 | bcb96382, fe130dc6, 75ad3e28 |
