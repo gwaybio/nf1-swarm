@@ -3397,3 +3397,4 @@
 | He et al. (2026) Hum Mutat | 42158468 | 13 | 2026-12-27 | pending_f13d8cf5, pending_0a424b98, pending_b427c023, pending_0bba2a5a, pending_5ea07c96, pending_2a4172ba, pending_4e213b79, pending_cbc7fb81, pending_424c8498, pending_577baa88, pending_676a2903, pending_19069fbd, pending_e36adb37 |
 | Fareed A, Barrett J, Al-Mashat A, Karunaratne S et al. (2026) — J Surg Case Rep | 41626251 | 4 | 2026-12-27 | pending_800c86e2, pending_d863b0e2, pending_9c3da58b, pending_fa577b88 |
 | Kojima et al. (2026) Cancers (Basel) | 41595138 | 2 | 2026-12-27 | bf1833f5, e91b60bc |
+| Al Harrak et al. (2026) — Oxf Med Case Reports | 41589090 | 2 | 2026-12-27 | d0dcf20f, bc619164 |
