@@ -15,21 +15,51 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "right lung",
+  "tissue_id": "UBERON:0002167",
   "assay": "chest CT",
+  "assay_id": "OBI:0002986",
   "source_quote": "The first cause of pneumothorax in this patient is the small emphysematous lesions in the right lung associated with neurofibromatosis, as confirmed by chest CT at the time of COVID-19 infection (Fig. 2).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Emphysema",
+    "object_id": "HP:0002097"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002097",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100096",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single case report: 'A male patient in his 60s, previously diagnosed with neurofibromatosis type I, had no history of smoking' (Case report). Fig. 2B caption: 'High-resolution CT findings showed small emphysematous lesions (yellow arrows) in the lung with neurofibromatosis.' ErratumIn PMID:36588598 concerns only a missing patient consent statement and does not affect clinical data.",
+  "notes": "Single case report: 'A male patient in his 60s, previously diagnosed with neurofibromatosis type I, had no history of smoking' (Case report). Fig. 2B caption: 'High-resolution CT findings showed small emphysematous lesions (yellow arrows) in the lung with neurofibromatosis.' ErratumIn PMID:36588598 concerns only a missing patient consent statement and does not affect clinical data. Grounded 2026-12-27 via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (MONDO, HPO, UBERON, OBI, NCBITaxon): MONDO:0018975 (neurofibromatosis type 1), HP:0002097 (Emphysema; SRI Node Normalizer canonicalizes to MONDO:0004849, retained HP:0002097 for Phenotype range of HAS_PHENOTYPE), MONDO:0100096 (COVID-19), NCBITaxon:9606 (Homo sapiens), UBERON:0002167 (right lung), OBI:0002986 (computed tomography imaging assay). RTX-KG2 edge check (2026-12-27): 0 edges for MONDO:0018975|HP:0002097 and MONDO:0018975|MONDO:0004849.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
