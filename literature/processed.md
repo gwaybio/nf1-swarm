@@ -3554,3 +3554,4 @@
 | Canson et al. (2023) HGG Adv | 36908940 | 5 | 2026-12-27 | 1ff058e7, 8bd227a1, e589fcf3, c78ed7e6, 053d59c2 |
 | Carvalho DR et al. (2022) — J Hand Surg Glob Online | 36157301 | 3 | 2026-12-27 | 0f805ede, 4a45aff5, c5ac705f |
 | Zhao B, Chen L, Zhang P et al. (2023) BMC Ophthalmol | 37041514 | 2 | 2026-12-27 | d2c1270b, 4328c796 |
+| Lu YT et al. (2023) Kidney Blood Press Res | 37562365 | 3 | 2026-12-27 | b86fde2e, c5d170f1, d2e6c63a |
