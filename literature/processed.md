@@ -3712,3 +3712,4 @@
 | Kaczorowski JA et al. (2026) J Pediatr Health Care | 41186553 | 11 | 2026-12-27 | pending_d2ae1fcd, pending_5acdae18, pending_7b5a072f, pending_ca11d5e8, pending_feb53fa6, pending_c8659320, pending_1aca4a55, pending_8bbb16d2, pending_5e24b0fd, pending_ed242194, pending_91cc5f8f |
 | Leisz et al. (2025) | 41001593 | 11 | 2026-12-27 | 1790f306, cd9feb40, 8c370df9, 1b107199, c4e65cb0, 2221f713, 5c30e1b8, bf007b11, 7ac0bf42, 5c8ad582, 5e1ff258 |
 | Jhas et al. 2009 (Can J Neurol Sci) | 19650363 | 4 | 2026-12-27 | 11a7db73, 3bef227d, 5b910ef2, 9563834e |
+| Schettini & Bergamino (2025) EBioMedicine | 40680385 | 10 | 2026-12-27 | 58dfed74, 7696f372, 92442cd5, db87d83b, 56232662, d01e87d2, 2ddfff60, 6f22cd5f, 1708f746, 024bc2f8 |
