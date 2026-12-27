@@ -8,7 +8,23 @@
   "source_date": "2006-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q06124",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01579",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,10 +50,13 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "U937",
+  "cell_line_id": "CVCL_0007",
   "cell_type": "myeloid leukemia cell",
   "construct": "wild-type SHP2; E76K SHP2",
   "assay": "Western blotting",
+  "assay_id": "OBI:0000854",
   "source_quote": "We found that overexpression of wild-type SHP2 does not significantly decrease Nf1 expression in U937 cells either with or without IFN-γ differentiation. In contrast, expression of E76K SHP2 slightly decreases Nf1 expression in undifferentiated U937 cells and blocks IFN-γ-induced Nf1 expression during differentiation.",
-  "notes": "Results (Fig. 3A): Analyzed across at least three independent G418-selected stable transfectant pools per construct; wild-type and E76K SHP2 were equivalently overexpressed and total ICSBP protein abundance was unaltered."
+  "notes": "Results (Fig. 3A): Analyzed across at least three independent G418-selected stable transfectant pools per construct; wild-type and E76K SHP2 were equivalently overexpressed and total ICSBP protein abundance was unaltered. Grounding (otto, 2026-12-27): SRI Name Resolver + Node Normalizer (PTPN11/SHP2 UniProtKB:Q06124, Neurofibromin/Nf1 UniProtKB:P21359, IFNG UniProtKB:P01579), Cellosaurus (CVCL_0007), EBI OLS4 (NCBITaxon:9606, OBI:0000854); cell_type_id left null (tumor cell line); RTX-KG2 check returned 0 existing edges for PTPN11-NF1; claim-only (semantic_triple: null) because the effect on Nf1 protein abundance is specific to constitutively active E76K SHP2 (wild-type SHP2 had no significant effect)."
 }
