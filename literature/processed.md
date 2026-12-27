@@ -3505,3 +3505,4 @@
 | Chen Z, Luo S, Gu Y et al. (2025) Front Pharmacol | 41268440 | 1 | 2026-12-27 | pending_3d436885 |
 | Lloyd et al. (2025) | 40578027 | 24 | 2026-12-27 | pending_844cceb5, pending_ce21cfb0, pending_c5d5a392, pending_1a4142f1, pending_077650a0, pending_12377c85, pending_b1cd61e7, pending_48a9390a, pending_e31ae2ef, pending_1136b944, pending_6b539ed9, pending_9a2d88c5, pending_9f6f4db6, pending_cf065b2c, pending_5d8b1eaf, pending_92574ce4, pending_7a912702, pending_0a2edf9d, pending_19b6a290, pending_afaf3f42, pending_64dd4356, pending_3e14ee74, pending_b9fe2ef7, pending_547ee5c4 |
 | Sun Y, Cheng Q, Zhou Q et al. (2026) Clin Exp Med | 41546842 | 11 | 2026-12-27 | f6b80655, 9d2dd273, 720737f1, ec5396f8, bee9ec6f, 65672f21, 901ab85e, 226c4398, 91d343ba, 1f1d4686, d951394c |
+| Sherief M, Fatteh M, Wehr J et al. (2026) — Neurooncol Adv | 41853813 | 4 | 2026-12-27 | f645faf7, e0061bc8, 2df07ea4, f1a6ff9c |
