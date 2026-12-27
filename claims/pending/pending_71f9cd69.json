@@ -14,10 +14,26 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "There was no association between NF1 and an elevated Ki-67; p-value = 0.1835 (Supplementary Figure 2).",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000618",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Null/non-significant finding (not equivalence). Discussion notes the small number of NF1-mutant cases (n = 8) and wide Ki-67 range (1% to 75% in the study), noting NF1 mutations could be independent of Ki-67. Supplementary Figure 2 not included in PMC full text.",
+  "notes": "Null/non-significant finding (not equivalence). Discussion notes the small number of NF1-mutant cases (n = 8) and wide Ki-67 range (1% to 75% in the study), noting NF1 mutations could be independent of Ki-67. Supplementary Figure 2 not included in PMC full text. Grounding (2026-12-27, Otto): SRI Name Resolver + Node Normalizer (checked 2026-12-27): NF1 -> NCBIGene:4763 (NCBITaxon:9606), Ki-67 protein (IHC) -> UniProtKB:P46013 (normalizes to NCBIGene:4288 MKI67), HER2-negative breast cancer -> MONDO:0000618, human -> NCBITaxon:9606. Claim-only (semantic_triple: null, DESIGN.md A7): null statistical association with Ki-67 proliferation index. RTX-KG2 check (2026-12-27): NCBIGene:4763|MONDO:0000618 = 0 edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "primary breast tumor",
   "assay": "hybrid capture targeted DNA sequencing and Ki-67 immunohistochemistry (Dako #M7240)"
 }
