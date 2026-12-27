@@ -13,7 +13,23 @@
   "source_date": "2024-09-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015063",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +41,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "assay": "histopathology and Ki67 immunohistochemistry",
   "assay_id": null,
   "variant": null,
-  "notes": "Single 50-year-old male NF1 patient resected via Whipple procedure (Treatment; Outcome and follow-up). Staged as AJCC 8th edition pT2N1M0, G1, R0, stage IIIB, with uneventful postoperative recovery and hospital discharge 20 days later (Outcome and follow-up)."
+  "notes": "Single 50-year-old male NF1 patient resected via Whipple procedure (Treatment; Outcome and follow-up). Staged as AJCC 8th edition pT2N1M0, G1, R0, stage IIIB, with uneventful postoperative recovery and hospital discharge 20 days later (Outcome and follow-up). Grounding (2026-12-27, otto): SRI Name Resolver + Node Normalizer (MONDO:0018975 neurofibromatosis type 1; MONDO:0015063 duodenal neuroendocrine tumor, well differentiated, low or intermediate grade; NCBITaxon:9606 Homo sapiens); UniProtKB REST API (UniProtKB:P46013 Proliferation marker protein Ki-67). tissue_id left null (no exact UBERON term for peripancreatic lymph node; UBERON:0002527 is pancreatic lymph node); assay_id left null (composite histopathology + Ki67 IHC; IHC is OBI:0001986 via EBI OLS4). RTX-KG2 edge check (MONDO:0018975|MONDO:0015063): 0 matches. Left semantic_triple: null (claim-only; single-case lymph node metastasis counts and Ki67 index)."
 }
