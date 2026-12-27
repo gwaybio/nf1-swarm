@@ -3979,3 +3979,4 @@
 | Berriche et al. (2021) — Pan Afr Med J | 34539959 | 1 | 2026-12-27 | b3115dda |
 | Schellhase et al. (2021) Case Rep Ophthalmol Med | 34341693 | 4 | 2026-12-27 | 8a4b9427, 90a4cd89, 795b3b9d, d8c2abc9 |
 | Lehan et al. (2021) — ACG Case Rep J | 34007861 | 3 | 2026-12-27 | 2512af21, 6fee883a, 16c1ac44 |
+| Yavuz et al. (2021) — Cureus | 34408961 | 2 | 2026-12-27 | ae21a78f, 12a90447 |
