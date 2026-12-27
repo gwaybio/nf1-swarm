@@ -6,11 +6,43 @@
   "source_year": 2017,
   "source_date": "2017-02-02",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0012669",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004681",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "NCBIGene:161742",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Legius syndrome",
+    "object_id": "MONDO:0012669"
+  },
   "bel_notation": null,
   "source_tier": "primary",
   "curation_history": [
@@ -18,11 +50,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "760f05f2",
   "claim_text": "The SPRED1 exon 2 nonsense mutation c.46C>T (p.Arg16*), which introduces a premature stop codon in the N-terminal EVH1 domain, was identified in an NF1-mutation-negative Slovak patient (P62) with 9 café-au-lait macules and learning disability, confirming Legius syndrome.",
   "claim_type": "genetic_association",
@@ -34,5 +72,5 @@
     "text": "c.46C>T (p.Arg16*)",
     "reference_sequence": "NM_152594.2"
   },
-  "notes": "Methods (p. 208): \"SPRED1 reference sequence NM_152594.2 from Ensemble database was used for variant description.\" Abstract (p. 205) and Figure 1 (p. 208) localize c.46C>T (p.Arg16*) to exon 2 / N-terminal EVH1 domain. Results and Discussion (p. 208): \"The first Legius syndrom patient in Slovakia is a 21 years old male, who shows 9 CALMs and learning disability.\" Previously reported variant."
+  "notes": "Methods (p. 208): \"SPRED1 reference sequence NM_152594.2 from Ensemble database was used for variant description.\" Abstract (p. 205) and Figure 1 (p. 208) localize c.46C>T (p.Arg16*) to exon 2 / N-terminal EVH1 domain. Results and Discussion (p. 208): \"The first Legius syndrom patient in Slovakia is a 21 years old male, who shows 9 CALMs and learning disability.\" Previously reported variant. | Grounded by Otto (2026-12-26) via scripts/batch_ground_lookup.py (SRI Name Resolver & Node Normalizer, nf1_core_cache, edge_constraints.yaml v2.2): triple NCBIGene:161742 (SPRED1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0012669 (Legius syndrome); additional HAS_OBJECT nodes NCBIGene:4763 (NF1), HP:0000957 (Cafe-au-lait spot), MONDO:0004681 (learning disability); organism_id=NCBITaxon:9606; ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. Variant normalizer note: scripts/variant_normalizer.py is NF1-only and returned 'NM_152594.2:c.46C>T is in SPRED1, not NF1', so Dirk's variant fields were preserved as extracted. RTX-KG2 check: NCBIGene:161742 -> MONDO:0012669 (0 matches), NCBIGene:161742 -> HP:0000957 (0 matches)."
 }
