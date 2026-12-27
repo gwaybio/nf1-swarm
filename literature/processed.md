@@ -3342,3 +3342,4 @@
 | Damnernsawad et al. (2022) Haematologica | 33375770 | 6 | 2026-12-26 | pending_88e02e3f, pending_054a8638, pending_6c58c04c, pending_25614ff2, pending_34ee0edd, pending_b87aab70 |
 | Jones TJ, Marshall TL (1987) — Gut | 3119436 | 1 | 2026-12-26 | d16dcf58 |
 | Melo et al. (2019) | 31166374 | 3 | 2026-12-26 | ecbe56e7, 26b210e8, 507e8b47 |
+| Cancer Genome Atlas Research Network (2014) Cell | 25417114 | 2 | 2026-12-26 | c9405e8c, 8a5e1404 |
