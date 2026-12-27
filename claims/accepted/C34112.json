@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "c62be436",
+  "claim_id": "C34112",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "In a 12-year-old NF1 patient treated with trametinib (1 mg/day), the optic pathway glioma showed no significant radiological improvement on successive MRI scans.",
+  "claim_text": "In a 12-year-old NF1 patient treated with trametinib (1 mg/day), successive MRI scans showed no significant radiological improvement of the cervical neurofibroma despite clinical symptom relief.",
   "claim_type": "drug_response",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -13,16 +13,16 @@
   "source_date": "2018-08-28",
   "source_tier": "primary",
   "source_quote": "There was no significant radiological improvement on successive MRIs on either the cervical neurofibroma or the optic glioma.",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Drug",
       "identifier": "CHEBI:75998",
-      "edge_type": "HAS_SUBJECT"
+      "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Disease",
-      "identifier": "MONDO:0016167",
+      "identifier": "MONDO:0016755",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -31,16 +31,9 @@
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "semantic_triple": {
-    "subject": "trametinib",
-    "subject_id": "CHEBI:75998",
-    "predicate": "TREATS",
-    "object": "optic pathway glioma",
-    "object_id": "MONDO:0016167",
-    "result_polarity": "negative"
-  },
+  "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Negative radiological response in single case report (n=1) treated with trametinib 1 mg/day. Discussion notes: \"the optico-chiasmatic glioma, which was asymptomatic and was not progressing, did not respond to treatment\". Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer & EBI OLS4 (ChEBI/MONDO/UBERON/NCBITaxon); RTX-KG2 check (2026-12-27): 0 edges for CHEBI:75998|MONDO:0016167.",
+  "notes": "Negative radiological response (no volume reduction) in single case report (n=1) treated with trametinib 1 mg/day. Discussion states: \"MRIs performed to evaluate the neurofibromas did not show any reduction in volume following treatment with an MEK inhibitor.\" Claim-only (semantic_triple: null): specific negative MRI volume endpoint despite clinical symptom relief (TREATS lacks radiological-vs-clinical granularity). Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer & EBI OLS4 (ChEBI/MONDO/UBERON/NCBITaxon); RTX-KG2 check (2026-12-27): 0 edges for CHEBI:75998|MONDO:0016755.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -54,13 +47,18 @@
       "event": "grounded",
       "date": "2026-12-27",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-27",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
-  "tissue": "optic nerve",
-  "tissue_id": "UBERON:0000941",
+  "tissue": "cervical nerve root",
+  "tissue_id": "UBERON:0009632",
   "assay": "magnetic resonance imaging (MRI)"
 }
