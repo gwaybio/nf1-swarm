@@ -4028,3 +4028,4 @@
 | Dogan GM, Siğirci A, Karaca L (2018) | 29493184 | 4 | 2026-12-27 | ae54bdf8, 2d50a5c5, 18bcb0d0, e89d73a7 |
 | Tchernev G, Chokoeva AA, Wollina U et al. (2018) | 29483987 | 2 | 2026-12-27 | 80473491, 311c1cb7 |
 | Rodrigues et al. (2018) Respir Med Case Rep | 29977746 | 6 | 2026-12-27 | 5428bbf6, 136ae669, ce33dba7, 89088a35, 2c9a4314, 90c33312 |
+| Galvan & Hofkamp (2018) Proc (Bayl Univ Med Cent) | 29686567 | 1 | 2026-12-27 | pending_8ac89dc8 |
