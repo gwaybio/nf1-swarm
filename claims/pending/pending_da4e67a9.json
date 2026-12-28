@@ -8,7 +8,44 @@
   "source_date": "2025-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:124916",
+      "name": "VE-821",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13535",
+      "name": "ATR",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:9401",
+      "name": "RECQL4",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "name": "ST88-14",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,12 +57,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88-14",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_8916",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -34,7 +76,7 @@
   "genotype_id": null,
   "construct": "RECQL4sh2 and RECQL4sh5 shRNA vs pLKO.1 vector control",
   "assay": "CellTiter-Blue 7-day cell survival fraction assay",
-  "assay_id": null,
+  "assay_id": "OBI:0003583",
   "variant": null,
   "pending_id": "da4e67a9",
   "claim_text": "In the human NF1-associated MPNST cell line ST88-14, RECQL4 shRNA knockdown increased sensitivity to the ATR kinase inhibitor VE-821 compared to pLKO.1 vector control cells, reducing survival fraction over 7 days of treatment.",
@@ -43,5 +85,5 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Treatment with ATR kinase inhibitors (AZD6738 and VE-821) led to a marked reduction in the survival fraction across all tested cell lines. However, RECQL4-knockdown cells exhibited greater sensitivity to both inhibitors compared to the corresponding pLKO.1 control cells (although the magnitude of this effect varied among different cell lines) (Figure 7).",
-  "notes": "Methods (Cell growth assessment): 7-day exposure to various concentrations of VE-821 vs DMSO vehicle control, >=3 biological replicates. Results (Figure 7 lower right); Discussion clarifies that enhanced AZD6738 effect was not evident in ST88-14 while Results reports increased sensitivity across tested cell lines with varying magnitude. Exact IC50 and P values are not stated in prose."
+  "notes": "Methods (Cell growth assessment): 7-day exposure to various concentrations of VE-821 vs DMSO vehicle control, >=3 biological replicates. Results (Figure 7 lower right); Discussion clarifies that enhanced AZD6738 effect was not evident in ST88-14 while Results reports increased sensitivity across tested cell lines with varying magnitude. Exact IC50 and P values are not stated in prose. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — in vitro gene-drug sensitization comparison showing RECQL4 shRNA knockdown increases sensitivity to VE-821 vs pLKO.1 control in ST88-14 cells; no Biolink predicate in edge_constraints.yaml captures knockdown-dependent drug sensitization, and BENEFICIAL_IN_MODELS_OF is reserved for in vivo preclinical efficacy). Entities: CHEBI:124916 (VE-821), UniProtKB:Q13535 (ATR kinase; normalizes to NCBIGene:545), NCBIGene:9401 (RECQL4, human NCBITaxon:9606), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), CVCL_8916 (ST88-14). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8916 (ST88-14), assay_id=OBI:0003583 (cell viability assay). RTX-KG2c check: 0 direct edges for CHEBI:124916 -> MONDO:0017827 and 0 for CHEBI:124916 -> NCBIGene:545. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27 via batch_ground_lookup.py), Cellosaurus API (accessed 2026-12-27), identifier_lookups.py (ECO, NCBI Taxonomy, Cellosaurus, OBI), RTX-KG2c PloverDB checked 2026-12-27."
 }

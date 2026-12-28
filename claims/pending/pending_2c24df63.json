@@ -8,7 +8,26 @@
   "source_date": "2025-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O94761",
+      "name": "RECQL4",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +39,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +58,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "immunohistochemistry (IHC) tissue microarray H-score",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "2c24df63",
   "claim_text": "In human nerve sheath tumor tissue microarrays assessed by immunohistochemistry, RECQL4 protein expression was significantly higher in neurofibromas (n=67, median H-score 160) than in malignant peripheral nerve sheath tumors (n=32, median H-score 97.5; Wilcoxon rank-sum W=1590, P<0.0001).",
@@ -43,5 +67,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "RECQL4 scoring in 67 neurofibromas and 32 MPNSTs are presented in Figure 3 and Table 4. RECQL4 expression was significantly higher in neurofibromas (median H-score: 160) compared with MPNST (median H-score: 97.5, Wilcoxon rank-sum test, W = 1590, P < 0.0001).",
-  "notes": "Methods (Immunohistochemistry evaluation of RECQL4 expression): anti-RECQL4 antibody (Proteintech 17008-1-AP, 1:50), H-score (0-200) assessed by one pathologist (F.J.R.). Table 4 mean +/- SD: neurofibromas 157.8 +/- 25.8 (n=67); MPNST 115.6 +/- 46.5 (n=32)."
+  "notes": "Methods (Immunohistochemistry evaluation of RECQL4 expression): anti-RECQL4 antibody (Proteintech 17008-1-AP, 1:50), H-score (0-200) assessed by one pathologist (F.J.R.). Table 4 mean +/- SD: neurofibromas 157.8 +/- 25.8 (n=67); MPNST 115.6 +/- 46.5 (n=32). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — comparative IHC protein expression H-score between neurofibroma [median 160] and MPNST [median 97.5]; no Biolink predicate in edge_constraints.yaml captures relative expression comparisons across tumor types). Entities: UniProtKB:O94761 (RECQL4 protein; normalizes to NCBIGene:9401), MONDO:0016755 (neurofibroma), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry); tissue_id left null (tumor identity belongs in MONDO, not UBERON). RTX-KG2c check: 0 direct edges for NCBIGene:9401 -> MONDO:0017827 and 0 for NCBIGene:9401 -> MONDO:0016755. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27 via batch_ground_lookup.py), EBI OLS4 (MONDO, OBI, accessed 2026-12-27), identifier_lookups.py (ECO, NCBI Taxonomy, OBI), RTX-KG2c PloverDB checked 2026-12-27."
 }

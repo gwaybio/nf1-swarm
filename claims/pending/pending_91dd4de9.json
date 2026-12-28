@@ -8,7 +8,26 @@
   "source_date": "2025-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O94761",
+      "name": "RECQL4",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-9006821",
+      "name": "Alternative Lengthening of Telomeres (ALT)",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +39,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +67,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Among MPNSTs, ALT-positive cases (n = 5) had no significant differences when compared to (median 95) ALT-negative cases (n = 25, median 110, P > 0.05).",
-  "notes": "Table 4 mean +/- SD: ALT+ MPNST (n=5) 88.0 +/- 25.6; ALT- MPNST (n=25) 119.0 +/- 47.5. Among ALT+ MPNSTs, ATRX-retained (n=3, median 80) vs ATRX-lost (n=2, median 107.5) also showed no statistically significant difference (P>0.05). Nonsignificance in a small ALT+ subgroup (n=5) does not establish equivalence."
+  "notes": "Table 4 mean +/- SD: ALT+ MPNST (n=5) 88.0 +/- 25.6; ALT- MPNST (n=25) 119.0 +/- 47.5. Among ALT+ MPNSTs, ATRX-retained (n=3, median 80) vs ATRX-lost (n=2, median 107.5) also showed no statistically significant difference (P>0.05). Nonsignificance in a small ALT+ subgroup (n=5) does not establish equivalence. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — null statistical comparison of RECQL4 IHC H-scores between ALT-positive and ALT-negative MPNSTs, P>0.05). Entities: UniProtKB:O94761 (RECQL4 protein; normalizes to NCBIGene:9401), MONDO:0017827 (malignant peripheral nerve sheath tumor), REACT:R-HSA-9006821 (Alternative Lengthening of Telomeres (ALT) (Homo sapiens)). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO, not UBERON); assay_id left null (composite IHC + telomere FISH/C-circle ALT assay). RTX-KG2c check: 0 direct edges for NCBIGene:9401 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27 via batch_ground_lookup.py), EBI OLS4 (MONDO, accessed 2026-12-27), identifier_lookups.py (ECO, NCBI Taxonomy), RTX-KG2c PloverDB checked 2026-12-27."
 }

@@ -8,7 +8,26 @@
   "source_date": "2025-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O94761",
+      "name": "RECQL4",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +39,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +58,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "immunohistochemistry (IHC) tissue microarray H-score",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "3b6fbd4d",
   "claim_text": "Among human malignant peripheral nerve sheath tumors evaluated by immunohistochemistry, NF1-associated MPNSTs (n=24, median H-score 95) expressed significantly less RECQL4 protein than sporadic MPNSTs (n=8, median H-score 162.5; P<0.001).",
@@ -43,5 +67,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Among MPNSTs, NF1-associated cases (n = 24, median 95) expressed significantly less RECQL4 than sporadic cases (n = 8, median 162.5, P < 0.001).",
-  "notes": "Abstract reports pairwise P<0.001. Results and Figure 3 report global 3-group Kruskal-Wallis test across neurofibromas (n=67, median 160), NF1-associated MPNST (n=24, median 95, mean 105.4 +/- 43.8), and sporadic MPNST (n=8, median 162.5, mean 146.3 +/- 42.9): chi2=20.54, df=2, P=0.000035 (Table 4). Anti-RECQL4 antibody Proteintech 17008-1-AP (1:50)."
+  "notes": "Abstract reports pairwise P<0.001. Results and Figure 3 report global 3-group Kruskal-Wallis test across neurofibromas (n=67, median 160), NF1-associated MPNST (n=24, median 95, mean 105.4 +/- 43.8), and sporadic MPNST (n=8, median 162.5, mean 146.3 +/- 42.9): chi2=20.54, df=2, P=0.000035 (Table 4). Anti-RECQL4 antibody Proteintech 17008-1-AP (1:50). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — comparative IHC protein expression H-score between NF1-associated MPNST [median 95] and sporadic MPNST [median 162.5]; no Biolink predicate in edge_constraints.yaml captures relative subgroup expression). Entities: UniProtKB:O94761 (RECQL4 protein; normalizes to NCBIGene:9401), MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry); tissue_id left null (tumor identity belongs in MONDO, not UBERON). RTX-KG2c check: 0 direct edges for NCBIGene:9401 -> MONDO:0017827 and 0 for NCBIGene:9401 -> MONDO:0018975. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27 via batch_ground_lookup.py), EBI OLS4 (MONDO, OBI, accessed 2026-12-27), identifier_lookups.py (ECO, NCBI Taxonomy, OBI), RTX-KG2c PloverDB checked 2026-12-27."
 }
