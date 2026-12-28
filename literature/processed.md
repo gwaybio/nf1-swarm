@@ -4635,3 +4635,4 @@
 | Zakzouk A et al. (2014) Int J Surg Case Rep | 25123649 | 4 | 2026-12-27 | pending_88350b40, pending_f247d937, pending_bc4323eb, pending_f9aa87d1 |
 | Perrino et al. (2024) | 38458648 | 15 | 2026-12-27 | 6495db6f, d847c609, a6df1258, df91a5b9, d0efee20, 0b40522a, 315c2114, f4609905, a6d29253, 9e9369fd, a3e0ea7b, 3f58a602, 492354a7, a1e2aa89, d0d28388 |
 | Hu et al. (2016) — J Craniofac Surg | 27526236 | 4 | 2026-12-27 | e806e99f, 48f6881c, 566da16d, a91c506f |
+| Zhang X, Hu C, Li D et al. (2024) | 37938540 | 10 | 2026-12-27 | 0ba0465a, cc1dafcd, e5a2269a, f079a01f, 574fd684, d1ec7fa1, 1fe0c0ba, 143d6d2c, 3744848f, 7fe09c8f |
