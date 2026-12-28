@@ -5287,3 +5287,4 @@
 | Guo X, Jia W, Yang X et al. (2025) Transl Oncol | 40494174 | 2 | 2026-12-28 | pending_9d84dd3b, pending_d127f91d |
 | Li Y, Yang H, Zhang X et al. (2025) — Front Endocrinol (Lausanne) | 40822952 | 2 | 2026-12-28 | 696cc751, 864ec880 |
 | Ruhle B et al. (2025) Clin Endocrinol (Oxf) | 40235160 | 1 | 2026-12-28 | 3bcdf86b |
+| Pereira et al. (2025) Clin Cancer Res | 40063504 | 4 | 2026-12-28 | 94f9143f, b8b0462d, 9f9d49af, 15cf39e8 |
