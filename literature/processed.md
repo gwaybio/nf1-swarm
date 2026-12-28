@@ -4421,3 +4421,4 @@
 | Li et al. (2022) BMC Med Imaging | 35836141 | 5 | 2026-12-27 | pending_f66e0a7a, pending_952bdc74, pending_a938a5c7, pending_f4f6d654, pending_0f7f7294 |
 | Bachmann N, Leiser D, Pica A et al. (2022) — Front Oncol | 35832560 | 7 | 2026-12-27 | 65c559a1, 4b86169c, d5408592, b3ab742a, 2d7d6f74, 200724aa, a5051d6f |
 | Allison CM, Shumon S, Joshi A et al. (2021) — J Neurosurg Case Lessons | 35854906 | 4 | 2026-12-27 | pending_b02e0c38, pending_b55dc5d4, pending_4ea4b946, pending_3ce45ab7 |
+| Shrot et al. (2022) — AJNR Am J Neuroradiol | 36007944 | 6 | 2026-12-27 | pending_6966632d, pending_4b26ce1f, pending_500d7338, pending_105986c0, pending_ce0bbd62, pending_a44d6d87 |
