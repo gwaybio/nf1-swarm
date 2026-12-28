@@ -15,11 +15,27 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08670",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,9 +46,9 @@
   "genotype_id": null,
   "construct": null,
   "assay": "immunohistochemistry (IHC)",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
-  "notes": "Case Report, 60-year-old male with neurofibromatosis type 1; tumor arose from the right lateral thoracic nerve ('During dissection, it was found that the tumor was arising from the right lateral thoracic nerve'). Histopathology showed 'malignant spindle cell neoplasm, with areas of necrosis, hyalinization, and myxoid change with giant cell reaction to the tumor'.",
+  "notes": "Case Report, 60-year-old male with neurofibromatosis type 1; tumor arose from the right lateral thoracic nerve ('During dissection, it was found that the tumor was arising from the right lateral thoracic nerve'). Histopathology showed 'malignant spindle cell neoplasm, with areas of necrosis, hyalinization, and myxoid change with giant cell reaction to the tumor'. Grounding (2026-12-28, Otto): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), UniProtKB:P08670 (vimentin protein; normalizes to NCBIGene:7431 in SRI Node Normalizer), NCBITaxon:9606 (Homo sapiens), OBI:0001986 (immunohistochemistry) via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (2026-12-28). S100 IHC reactivity refers to the S100 protein family rather than a single gene/protein, so no single CURIE was assigned; lateral thoracic nerve has no exact UBERON term (tissue_id left null). Left semantic_triple null (claim-only, DESIGN.md A7) because IHC marker positivity/negativity profiles have no fitting Biolink predicate. RTX-KG2 edge checks: MONDO:0018975|MONDO:0017827 (0 edges), MONDO:0017827|NCBIGene:7431 (0 edges).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
