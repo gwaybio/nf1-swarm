@@ -5217,3 +5217,4 @@
 | Tomassoni-Ardori F, Reilly KM, Barrick C et al. (2026) Cancer Res Commun — BRAF V600E c-Kit+ ICC mouse model of GIST; out of scope, 0 NF1 claims | 41697759 | 0 | 2026-12-28 | 0 claims |
 | Wan J et al. (2026) Clin Cancer Res | 41460204 | 3 | 2026-12-28 | 7d7f0cc9, 03a850ee, ba6e4181 |
 | Akyerli et al. (2026) | 41828669 | 2 | 2026-12-28 | pending_39cc6f86, pending_ee78c77e |
+| Yao ZG, Li XL, Wen WJ et al. (2026) — Acta Neuropathol Commun | 41782063 | 3 | 2026-12-28 | 6e34ecc1, 97a7839f, 4fffaab0 |
