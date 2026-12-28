@@ -4079,3 +4079,4 @@
 | Lueangarun & Auewarakul (2012) J Med Case Rep | 22236362 | 4 | 2026-12-27 | pending_fb082553, pending_3639e313, pending_691394a5, pending_4e81732c |
 | Kim JH et al. (2011) J Korean Surg Soc — Giant retroperitoneal lymphangioma in NF1 | 22066082 | 2 | 2026-12-27 | 39d8f375, daca4845 |
 | Kitayama et al. (1991) Nucleic Acids Res 19(20):5801 | 1682889 | 4 | 2026-12-27 | pending_923ba8a6, pending_f5acbc58, pending_cef21fca, pending_632870e0 |
+| Tavares AB, Viveiros FA, Cidade CN, Maciel J (2012) BMJ Case Rep — synchronous gastric GIST and well-differentiated pancreatic neuroendocrine carcinoma in a 64-year-old woman explicitly without neurofibromatosis type 1 (PMC4543145 full text read; no ErratumIn; no NF1 genetic testing or primary NF1 biology/clinical outcomes reported; NF1 mentioned only in background/Table 1/discussion citing prior literature; out of scope, 0 NF1 claims) | 22675144 | 0 | 2026-12-27 | 0 claims |
