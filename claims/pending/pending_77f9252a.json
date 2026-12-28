@@ -7,7 +7,18 @@
   "source_year": 2026,
   "source_date": "2026-02-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,11 +31,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,7 +52,13 @@
   "construct": null,
   "variant": {
     "text": "chr17:31358501 G>A",
-    "reference_sequence": "GRCh38"
+    "reference_sequence": "GRCh38",
+    "genomic_hgvs": "NC_000017.11:g.31358501G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.7992G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Lys2664=)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
   "claim_text": "In a retrospective cohort of 353 human non-small cell lung cancer (NSCLC) patients sequenced with the 52-gene IonTorrent Oncomine Focus tumor-only NGS panel, the novel synonymous NF1 variant chr17:31358501 G>A (GRCh38) was detected in 1 patient (1/353; variant allele frequency 0.0566038).",
   "claim_type": "genetic_association",
@@ -45,6 +67,6 @@
   "knowledge_level": "observation",
   "assay": "IonTorrent Oncomine Focus 52-gene tumor-only NGS panel",
   "assay_id": null,
-  "notes": "Table 2 (\"Synonymous variants with possible pathogenicity in cancer as defined by CScape score > 0.5. Scores for additional predictive algorithms, occurrence, and allele frequency or range are also included.\") and Table 3 (\"Synonymous variants with potential pathogenicity as denoted by TraP score > 0.100.\"). Cohort: n=353 NSCLC patients at Saint John Regional Hospital, New Brunswick, Canada (Jan 2019\u2013Jan 2023); VCFs lifted from GRCh37 to GRCh38 via CrossMap v0.6.6 and filtered for VAF >= 2.5% and gnomAD AF <= 0.5%. Caveat (Discussion): tumor-only sequencing cannot unequivocally distinguish somatic from germline variants; prevalence was too low for survival analysis (\"No variants had a high enough prevalence within the cohort to be statistically assessed for impact on survival.\").",
+  "notes": "Table 2 (\"Synonymous variants with possible pathogenicity in cancer as defined by CScape score > 0.5. Scores for additional predictive algorithms, occurrence, and allele frequency or range are also included.\") and Table 3 (\"Synonymous variants with potential pathogenicity as denoted by TraP score > 0.100.\"). Cohort: n=353 NSCLC patients at Saint John Regional Hospital, New Brunswick, Canada (Jan 2019\u2013Jan 2023); VCFs lifted from GRCh37 to GRCh38 via CrossMap v0.6.6 and filtered for VAF >= 2.5% and gnomAD AF <= 0.5%. Caveat (Discussion): tumor-only sequencing cannot unequivocally distinguish somatic from germline variants; prevalence was too low for survival analysis (\"No variants had a high enough prevalence within the cohort to be statistically assessed for impact on survival.\"). [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28; nf1_core_cache for NCBIGene:4763 NF1; MONDO:0005233 non-small cell lung carcinoma; NCBITaxon:9606 human) and VariantValidator 4.0.1.dev7+gbdab9c72f (NC_000017.11:g.31358501G>A -> NM_001042492.3:c.7992G>A, NP_001035957.1:p.(Lys2664=)). tissue_id left null (NSCLC tumor identity is captured by MONDO:0005233). RTX-KG2 check (NCBIGene:4763|MONDO:0005233): 0 matching edges. Kept claim-only (semantic_triple: null) because a single 1/353 tumor-only detection of an uncharacterized synonymous variant (somatic vs germline unresolved, no statistical association) does not support a Biolink GENE_ASSOCIATED_WITH_CONDITION triple.",
   "pending_id": "77f9252a"
 }

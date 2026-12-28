@@ -7,7 +7,18 @@
   "source_year": 2026,
   "source_date": "2026-02-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,11 +31,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,7 +52,13 @@
   "construct": null,
   "variant": {
     "text": "chr17:31358501 G>A",
-    "reference_sequence": "GRCh38"
+    "reference_sequence": "GRCh38",
+    "genomic_hgvs": "NC_000017.11:g.31358501G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.7992G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Lys2664=)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
   "claim_text": "Computational pathogenicity predictors classify the novel synonymous NF1 variant chr17:31358501 G>A (GRCh38) identified in human NSCLC as potentially oncogenic by CScape (score 0.667882, low confidence; threshold > 0.5) and potentially pathogenic by TraP (score 0.104; threshold > 0.100), whereas its CADD Phred-like score is 8.931 (below the study threshold of 10).",
   "claim_type": "molecular_function",
@@ -45,6 +67,6 @@
   "knowledge_level": "prediction",
   "assay": "in silico pathogenicity prediction (CScape, TraP v3.0, CADD)",
   "assay_id": null,
-  "notes": "Table 2 (CScape score > 0.5; NF1 chr17:31358501 G>A scored 0.667882, Prediction=Oncogenic, Confidence=Low) and Table 3 (TraP score > 0.100, 50th\u201375th percentile threshold; score=0.104). Not listed in Table 4 (CADD Phred-like score > 10) because its CADD Phred-like score is 8.931. Per Figure 2 classification (Class II: identified by two algorithms including CScape), unvalidated computational prediction only; no functional assay was performed.",
+  "notes": "Table 2 (CScape score > 0.5; NF1 chr17:31358501 G>A scored 0.667882, Prediction=Oncogenic, Confidence=Low) and Table 3 (TraP score > 0.100, 50th\u201375th percentile threshold; score=0.104). Not listed in Table 4 (CADD Phred-like score > 10) because its CADD Phred-like score is 8.931. Per Figure 2 classification (Class II: identified by two algorithms including CScape), unvalidated computational prediction only; no functional assay was performed. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28; nf1_core_cache for NCBIGene:4763 NF1; MONDO:0005233 non-small cell lung carcinoma; NCBITaxon:9606 human) and VariantValidator 4.0.1.dev7+gbdab9c72f (NC_000017.11:g.31358501G>A -> NM_001042492.3:c.7992G>A, NP_001035957.1:p.(Lys2664=)). tissue_id left null (NSCLC tumor identity is captured by MONDO:0005233). RTX-KG2 check (NCBIGene:4763|MONDO:0005233): 0 matching edges. Kept claim-only (semantic_triple: null) because multi-tool in silico pathogenicity score classifications (CScape, TraP, CADD) without functional assay have no clean Biolink predicate.",
   "pending_id": "973c1a80"
 }
