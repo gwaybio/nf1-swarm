@@ -4086,3 +4086,4 @@
 | Mohd Ariff et al. (2011) Malays Orthop J | 25279032 | 3 | 2026-12-27 | pending_96bcc20c, pending_27951798, pending_e4b328a6 |
 | Krishnaswami et al. (2012) BMJ Case Rep | 23001093 | 2 | 2026-12-27 | pending_2e447566, pending_1ee5f80f |
 | Steib JP, Bouchaïb J, Walter A et al. (2010) — Eur Spine J | 20449613 | 2 | 2026-12-27 | 80855d27, 976ab2e3 |
+| Ibrahim LF, Brenner C, McMenamin J et al. (2011) — BMJ Case Rep | 22698902 | 3 | 2026-12-27 | b8433139, cf0d9d75, aefba637 |
