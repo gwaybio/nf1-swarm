@@ -4453,3 +4453,4 @@
 | Shi et al. (2022) Mol Cancer | 35130920 | 4 | 2026-12-27 | b2ae0d64, 2a2d07d9, dc0cd2c4, f517c495 |
 | Staber D, Oppold J, Grimm A et al. (2022) Diagnostics (Basel) | 35204451 | 7 | 2026-12-27 | d6e95a7f, 1139bd83, 1f1f2e8c, e3383752, 1348c095, 53252c4d, fa769e75 |
 | Shah et al. (2021) | 35071091 | 4 | 2026-12-27 | 72a1ad7a, 563a5d18, f57891ed, 8bf11584 |
+| Shimizu K, Mitsuhara T, Takeda M et al. (2021) — NMC Case Rep J | 35079468 | 2 | 2026-12-27 | 6705b923, 93b620f5 |
