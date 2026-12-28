@@ -4131,3 +4131,4 @@
 | Tanaka et al. (1991) PNAS | 1988946 | 4 | 2026-12-27 | pending_3a2b7da6, pending_3260a97e, pending_c44b2d24, pending_5d0dcb6b |
 | Chong et al. (2013) Neuro Oncol | 23295772 | 6 | 2026-12-27 | pending_56312db2, pending_cde4782e, pending_5078bae6, pending_4ae26985, pending_06d3c64d, pending_12bf1df2 |
 | Mitts MR, Bradshaw-Rouse J, Heideman W (1991) — Mol Cell Biol | 1875942 | 4 | 2026-12-27 | c91fb02c, be0969a6, 3b82bf86, 77d88f65 |
+| Hyun JI et al. (2017) Korean J Intern Med | 26951918 | 2 | 2026-12-27 | e369bc72, 9cf4022e |
