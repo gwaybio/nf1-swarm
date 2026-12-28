@@ -5143,3 +5143,4 @@
 | Fadare O (2006) — Diagn Pathol | 16981999 | 4 | 2026-12-28 | pending_ef497b59, pending_447f1a30, pending_9f594c74, pending_8953fc8c |
 | Johna et al. (2004) | 15347121 | 3 | 2026-12-28 | pending_ebb99eb2, pending_65ed2bef, pending_88033398 |
 | NIEHS News (1995) Environ Health Perspect — unauthored institutional news feature profiling the University of Miami Marine and Freshwater Biomedical Sciences Center (PMC1519076 full text read; PubMed PublicationType: News; no ErratumIn; zero references/cited PMIDs; summarizes marine toxins, Aplysia, gulf toadfish, Biscayne Bay bioindicators, and Michael Schmale/Churchill McKinney's viral damselfish neurofibromatosis [DNF] model in Pomacentrus partitus with brief textbook NF1 background only; zero primary NF1 data or traceable secondary citations; out of scope, 0 NF1 claims) | 7768220 | 0 | 2026-12-28 | 0 claims |
+| Draper et al. (1996) | 8679450 | 3 | 2026-12-28 | 5af478ca, 6df3217c, 8ee4c789 |
