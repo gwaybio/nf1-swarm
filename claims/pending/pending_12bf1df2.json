@@ -3,7 +3,7 @@
   "pending_id": "12bf1df2",
   "resurrected_from": null,
   "claim_text": "In a retrospective Canadian cohort of 15 adolescents (aged >=10 years) with optic pathway/hypothalamic glioma (OPHG) treated with chemotherapy (11 first-line, 4 after prior surgery and/or radiation failure), 12 of 15 (80%) remained progression free at a mean of 52.9 months (range 9-149 months), while 1 progressed radiologically during chemotherapy at 6 months.",
-  "claim_type": "drug_response",
+  "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_pmid": "PMID:23295772",
@@ -12,8 +12,15 @@
   "source_year": 2013,
   "source_date": "2013-01-07",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Mixed cohort predominantly non-NF1: Table 3 identifies patient 32 as having NF1 (1 of 11 first-line chemotherapy adolescents; partial radiological response, stable visual acuity/fields, PFS 7 months at last follow-up). Discussion notes chemotherapy regimens were predominantly carboplatin with or without vincristine; Results notes adolescents receiving chemotherapy as first active therapy had virtually no endocrinopathies at last follow-up (Table 3).",
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0016167",
+      "label": "Disease",
+      "name": "optic pathway glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Mixed cohort predominantly non-NF1: Table 3 identifies patient 32 as having NF1 (1 of 11 first-line chemotherapy adolescents; partial radiological response, stable visual acuity/fields, PFS 7 months at last follow-up). Discussion notes chemotherapy regimens were predominantly carboplatin with or without vincristine; Results notes adolescents receiving chemotherapy as first active therapy had virtually no endocrinopathies at last follow-up (Table 3). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (MONDO:0016167, NCBITaxon:9606). Reclassified claim_type from drug_response to clinical_outcome because claim_text refers to generic chemotherapy (multiple regimens) rather than a single drug compound; per source fidelity, no specific Drug CURIE was substituted. Claim-only (semantic_triple: null): generic drug class and measured clinical outcome (PFS). tissue_id left null (compound anatomical string 'optic pathway; hypothalamus').",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +33,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway; hypothalamus",
   "assay": "retrospective clinical chart, MRI/CT radiological response, and ophthalmological follow-up"
 }

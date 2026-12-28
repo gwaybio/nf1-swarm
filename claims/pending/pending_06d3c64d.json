@@ -3,7 +3,7 @@
   "pending_id": "06d3c64d",
   "resurrected_from": null,
   "claim_text": "In a retrospective Canadian cohort of pediatric patients with optic pathway/hypothalamic glioma (OPHG) receiving chemotherapy as first-line therapy or after prior nonchemotherapy failure, progression-free survival was 62.9 months in adolescents aged >=10 years versus 38.9 months in children aged <10 years, a difference that was not statistically significant (log-rank P = .16).",
-  "claim_type": "drug_response",
+  "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "source_pmid": "PMID:23295772",
@@ -12,8 +12,15 @@
   "source_year": 2013,
   "source_date": "2013-01-07",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Discussion notes most chemotherapy-treated patients received carboplatin with or without vincristine (other regimens: thioguanine/procarbazine/CCNU/vincristine, vinblastine, or carboplatin monotherapy). Table 2/Table 3: 1 of 11 adolescents receiving first-line chemotherapy had NF1 (patient 32), whereas 19 of 40 younger children (<10y) receiving first-line chemotherapy (alone or with surgery) had NF1. Nonsignificance (P = .16) does not establish superiority.",
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0016167",
+      "label": "Disease",
+      "name": "optic pathway glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Discussion notes most chemotherapy-treated patients received carboplatin with or without vincristine (other regimens: thioguanine/procarbazine/CCNU/vincristine, vinblastine, or carboplatin monotherapy). Table 2/Table 3: 1 of 11 adolescents receiving first-line chemotherapy had NF1 (patient 32), whereas 19 of 40 younger children (<10y) receiving first-line chemotherapy (alone or with surgery) had NF1. Nonsignificance (P = .16) does not establish superiority. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (MONDO:0016167, NCBITaxon:9606). Reclassified claim_type from drug_response to clinical_outcome because claim_text refers to generic chemotherapy (multiple regimens) rather than a single drug compound; per source fidelity, no specific Drug CURIE was substituted. Claim-only (semantic_triple: null): generic drug class, measured clinical outcome (PFS), and null statistical finding (log-rank P = .16). tissue_id left null (compound anatomical string 'optic pathway; hypothalamus').",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +33,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway; hypothalamus",
   "assay": "Kaplan-Meier progression-free survival analysis with log-rank test"
 }
