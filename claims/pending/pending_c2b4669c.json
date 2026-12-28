@@ -8,7 +8,28 @@
   "source_date": "2024-07-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O08528",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P33434",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P41245",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
@@ -43,5 +69,5 @@
   "tissue": null,
   "assay": "spheroid formation assay (low-adhesion 96-well plates, 2 uM HK2peps for 12 days with half-media renewal every 3 days, ImageJ spheroid area quantification)",
   "source_quote": "The formation of MPNST cell spheroids was hampered both by HK2pep_1 and by the peptide carrying MMP1/2 cleavable sequences (HK2pep_2), whereas the other peptide variants were not effective (Figure 3B).",
-  "notes": "Section 3.3, Figure 3B; Section 2.8 (Spheroid Formation Assays): sMPNST spheroids treated with 2 uM HK2peps for 12 days (renewing half media and treatments every 3 days); Student t-test. Split from non-effective variants HK2pep_3 and HK2pep_4 per contrast-splitting rule."
+  "notes": "Section 3.3, Figure 3B; Section 2.8 (Spheroid Formation Assays): sMPNST spheroids treated with 2 uM HK2peps for 12 days (renewing half media and treatments every 3 days); Student t-test. Split from non-effective variants HK2pep_3 and HK2pep_4 per contrast-splitting rule. [Otto 2026-12-27] Grounded via SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (OBI), Cellosaurus, and RTX-KG2 (accessed 2026-12-27; edge_constraints.yaml v2.2). Claim-only (semantic_triple: null): custom synthetic peptides HK2pep_1 and HK2pep_2 have no canonical Drug CURIE in CHEBI/UNII/PUBCHEM.COMPOUND/UMLS (0 SRI Name Resolver matches); unresolved drug identity flagged. Mouse Hk2, Mmp2, Mmp9 grounded to UniProtKB:O08528/P33434/P41245; mouse MMP-1 (Mmp1a UniProtKB:Q9EPL5 vs Mmp1b UniProtKB:Q9EPL6) left ungrounded due to paralog ambiguity. cell_line_id left null (sMPNST absent from Cellosaurus)."
 }
