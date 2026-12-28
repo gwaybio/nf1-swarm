@@ -4616,3 +4616,4 @@
 | Pan Y, Duron C, Bush EC et al. (2018) PLoS One | 29787563 | 10 | 2026-12-27 | 068cefd5, c5e125e6, 4b1a138f, 8d88b501, 3b3dbfef, 1a051d2d, af39ce35, 6734c01d, dc81a7cd, fab9d000 |
 | Alotaiby et al. (2019) | 29931661 | 5 | 2026-12-27 | ae0a1d4f, debb68bd, 406b87ec, 135615ca, fef4333d |
 | Li JX, Fu WP, Zhang J et al. (2018) Int J Chron Obstruct Pulmon Dis — ADRB2 promoter SNP rs12654778 in COPD (PMC5859892 full text read; no ErratumIn; authors erroneously expanded TRANSFAC CCAAT-box Nuclear Factor 1 [NF-1/NFI] transcription factor motif and Santa Cruz mouse monoclonal NF-1 ChIP antibody as 'transcription factor neurofibromin 1 (NF1)'; no actual NF1/neurofibromin 1 or neurofibromatosis type 1 biology analyzed; entity-conflation false positive, out of scope, 0 NF1 claims) | 29588580 | 0 | 2026-12-27 | 0 claims |
+| Yucel et al. (2018) | 29736289 | 3 | 2026-12-27 | f8e335ab, ddf2a103, a998b437 |
