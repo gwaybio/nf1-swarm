@@ -16,15 +16,60 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "whole genome sequencing",
+  "assay_id": "OBI:0002117",
   "variant": {
     "text": "c.2033del",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31226466del",
+    "mane_c_hgvs": "NM_001042492.3:c.2033del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Pro678ArgfsTer10)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007179",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003778",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0040186",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -33,7 +78,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Single-patient case observation (ID No. 12; 1/25 probands) from a Korean suspected-IEI WGS cohort at Samsung Medical Center (July 2020–February 2022; Illumina NovaSeq 6000, 35x mean depth, GRCh38, 2015 ACMG/AMP classification). Table 2 reports: Genotype-driven | NA | NF1 | Neurofibromatosis type 1 | ID 12 | NM_001042492.3 | c.2033del | p.(Pro678Argfs*10) | FS | Het | PV | PMID 10712197. Authors explicitly caution in Discussion: \"it remains uncertain whether the autoimmune manifestations seen in our patient are coincidental or attributable to the NF1 defect.\" Erratum PMID:42295500 (PMC13269311, 2026-06-15) corrected Table 2 final-column PMIDs (now PMID:10712197, Fahsold et al. 2000), confirming c.2033del is previously reported despite Results prose calling it \"a novel frameshift variant in NF1\"."
+  "notes": "Single-patient case observation (ID No. 12; 1/25 probands) from a Korean suspected-IEI WGS cohort at Samsung Medical Center (July 2020–February 2022; Illumina NovaSeq 6000, 35x mean depth, GRCh38, 2015 ACMG/AMP classification). Table 2 reports: Genotype-driven | NA | NF1 | Neurofibromatosis type 1 | ID 12 | NM_001042492.3 | c.2033del | p.(Pro678Argfs*10) | FS | Het | PV | PMID 10712197. Authors explicitly caution in Discussion: \"it remains uncertain whether the autoimmune manifestations seen in our patient are coincidental or attributable to the NF1 defect.\" Erratum PMID:42295500 (PMC13269311, 2026-06-15) corrected Table 2 final-column PMIDs (now PMID:10712197, Fahsold et al. 2000), confirming c.2033del is previously reported despite Results prose calling it \"a novel frameshift variant in NF1\". Grounding (Otto, 2026-12-28): Claim-only (semantic_triple: null, DESIGN.md A7) because this is a single-patient multi-feature clinical presentation with absent hallmark NF1 features and explicit author uncertainty about attribution of autoimmune/rash manifestations to NF1. Entities grounded via SRI Name Resolver + Node Normalizer (2026-12-28; taxon NCBITaxon:9606): NF1 (NCBIGene:4763), neurofibromatosis type 1 (MONDO:0018975), autoimmune disease (MONDO:0007179), inborn error of immunity (MONDO:0003778), Maculopapular exanthema (HP:0040186), Cafe-au-lait spot (HP:0000957), neurofibroma (MONDO:0016755; HP:0001067 normalized via SRI). Context IDs verified via EBI OLS4 / identifier_lookups.py: NCBITaxon:9606 (Homo sapiens), UBERON:0000178 (blood, for peripheral blood), OBI:0002117 (whole genome sequencing assay), ECO:0000180 (clinical study evidence). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (NC_000017.11:g.31226466del; NM_001042492.3:c.2033del; NP_001035957.1:p.(Pro678ArgfsTer10)). RTX-KG2 edge checks (2026-12-28): NCBIGene:4763|MONDO:0018975 (0 matches), NCBIGene:4763|MONDO:0007179 (0 matches); empty results may reflect endpoint/service limitations rather than absence of evidence."
 }
