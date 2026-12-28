@@ -5074,3 +5074,4 @@
 | Taoka K, Arai S, Kataoka K et al. (2018) Sci Rep | 30367142 | 2 | 2026-12-28 | c95b9af9, 1b09857a |
 | Ignatius et al. (2018) eLife | 30192230 | 4 | 2026-12-28 | pending_2be04011, pending_eb52d20d, pending_f995ea23, pending_782789b9 |
 | Oh et al. (2018) | 30282421 | 3 | 2026-12-28 | e16bf35f, dcee6b22, 3e953ca1 |
+| Stratton et al. (2018) | 30364248 | 8 | 2026-12-28 | c24990a2, aebb380c, 037b4b21, e3a4f220, 637fa6bf, 6ffc831c, f9644cd6, c09eafb2 |
