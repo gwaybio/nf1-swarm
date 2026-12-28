@@ -15,7 +15,26 @@
   "source_quote": "Correlation analysis using the GEPIA database (http://gepia.cancer-pku.cn) revealed a positive association between ZNF460 and NF1 expression levels in both GC and adjacent non-tumorous tissues (Figure 7A), supporting the initial prediction.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "name": "ZNF460",
+      "label": "Gene",
+      "identifier": "NCBIGene:10794",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "name": "NF1",
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "name": "gastric cancer",
+      "label": "Disease",
+      "identifier": "MONDO:0001056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "curation_history": [
@@ -23,10 +42,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Results section 'ZNF460 enhances NF1 and circNF1 expression' (Figure 7A: TCGA STAD Tumor, TCGA STAD Tumor and Normal, and TCGA STAD combined with GTEx Stomach).",
+  "notes": "Results section 'ZNF460 enhances NF1 and circNF1 expression' (Figure 7A: TCGA STAD Tumor, TCGA STAD Tumor and Normal, and TCGA STAD combined with GTEx Stomach). Claim-only (DESIGN.md A7): computational gene-gene expression correlation in GEPIA; no matching Biolink predicate in edge_constraints.yaml. Grounded 2026-12-28 via SRI Name Resolver/Node Normalizer, UniProtKB (human reviewed), Cellosaurus, EBI OLS4 (GO/HP/UBERON), NCBITaxon; RTX-KG2 checked 2026-12-28 (0 matches for NCBIGene:4763|MONDO:0004950, UniProtKB:Q9NZI8|UniProtKB:P52926, UniProtKB:Q96MR9|UniProtKB:P21359). Note: circNF1 (circular RNA from NF1 exons 2-8) has no dedicated canonical CURIE and is linked to host gene NF1 (NCBIGene:4763).",
   "organism": "human",
   "tissue": "gastric cancer and adjacent non-tumorous tissue",
-  "assay": "GEPIA database correlation analysis"
+  "assay": "GEPIA database correlation analysis",
+  "organism_id": "NCBITaxon:9606"
 }
