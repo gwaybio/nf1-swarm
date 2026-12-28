@@ -5154,3 +5154,4 @@
 | Baroni (1964) Br J Cancer | 14264933 | 3 | 2026-12-28 | 005122ff, d6d8e2db, 3ebc57da |
 | Liu F, Yin D, Wang J et al. (2026) Polymers (Basel) — polymer chemistry study of a zwitterionic corn-starch-graft copolymer (J-1) for fluid-loss control in water-based petroleum drilling fluids; acronym collision with laboratory drilling-fluid additive 'NF-1' (PMC13807811 full text read; no ErratumIn; zero neurofibromatosis type 1 / NF1 gene / neurofibromin content or cited NF1 PMIDs; out of scope, 0 NF1 claims) | 43093216 | 0 | 2026-12-28 | 0 claims |
 | Herba et al. (2026) — Cancers (Basel) | 43173972 | 4 | 2026-12-28 | 993a86db, 46d7f0a5, c5b278a0, bddf4af9 |
+| Langrate et al. (2026) Cancers (Basel) | 43173815 | 1 | 2026-12-28 | 3abcc06d |
