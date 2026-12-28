@@ -4173,3 +4173,4 @@
 | Corbellini C, Vingiani A, Maffini F et al. (2012) — Ecancermedicalscience | 22654960 | 4 | 2026-12-27 | da450a93, 66f9ea11, bfb5e7db, 96b714f9 |
 | Depprich et al. (2009) — Head Face Med | 19912641 | 9 | 2026-12-27 | 882ccf87, a0d1fc6f, b99da424, c6ddccab, d5965b33, c334c7f9, 6e020947, afbf0888, 08d64337 |
 | Siggers DC (1976) Proc R Soc Med | 57623 | 1 | 2026-12-27 | pending_c0a77c1d |
+| Kapur BM, Sarin SK, Anand CS et al. (1983) | 6417636 | 1 | 2026-12-27 | b9099e1b |
