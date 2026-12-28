@@ -4181,3 +4181,4 @@
 | Lada PE, Frávega P, Caballero F et al. (2024) Acta Gastroenterol Latinoam — sporadic non-NF1 diffuse small bowel ganglioneuromatosis mimicking Crohn's disease in a 62-year-old woman (PMC12310258 full text read; no ErratumIn; patient had sporadic isolated adult intestinal ganglioneuromatosis without NF1; no NF1 genetic testing or primary NF1 biology/outcomes reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 41340617 | 0 | 2026-12-27 | 0 claims |
 | Laatfa I, Lachraf H (2025) — Pan Afr Med J | 41487410 | 3 | 2026-12-27 | 24c0a53c, 63663582, 54e1776b |
 | Zhang J et al. (2015) N Engl J Med | 26580448 | 2 | 2026-12-27 | db2b035b, bf941633 |
+| Hashem AM, Phuyal D (2026) — Plast Reconstr Surg Glob Open | 41497539 | 2 | 2026-12-27 | pending_12a82f00, pending_b95e4934 |
