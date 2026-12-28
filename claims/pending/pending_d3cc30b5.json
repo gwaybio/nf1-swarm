@@ -14,8 +14,26 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "At the age of 17 months, approximately 30 café au lait macules were present, two in the size of 2 × 15 mm, and the other in an average size of 4 mm. The girl’s psychomotor development was normal. Gene panel analysis excluded pathogenic variants of the NF1, NF2, SPRED1, and SMARCB1 genes and revealed the heterozygous likely pathogenic variant c.1927C < T, p. Gln643* in the LZTR1 gene (NM_006767.4), which results in a premature stop codon.",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8216",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "LZTR1",
+    "subject_id": "NCBIGene:8216",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,13 +41,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -39,12 +57,17 @@
     "text": "c.1927C<T, p.Gln643*",
     "reference_sequence": "NM_006767.4"
   },
-  "notes": "Clinical report, Patient 5 (Family 3, Table 1). Paper typo preserved verbatim: nucleotide substitution is printed as 'c.1927C < T' (with '<' instead of '>') throughout the paper (Abstract, Table 1, Clinical report, Discussion). Targeted NGS verified by Sanger sequencing (Methods); ACMG class 4 (likely pathogenic). Inherited from asymptomatic carrier mother.",
+  "notes": "Clinical report, Patient 5 (Family 3, Table 1). Paper typo preserved verbatim: nucleotide substitution is printed as 'c.1927C < T' (with '<' instead of '>') throughout the paper (Abstract, Table 1, Clinical report, Discussion). Targeted NGS verified by Sanger sequencing (Methods); ACMG class 4 (likely pathogenic). Inherited from asymptomatic carrier mother. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (NCBIGene:8216, HP:0000957, NCBITaxon:9606, UBERON:0002097); RTX-KG2 check: 0 matches for NCBIGene:8216|HP:0000957; variant_normalizer.py is NF1-only so LZTR1 variant kept verbatim.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

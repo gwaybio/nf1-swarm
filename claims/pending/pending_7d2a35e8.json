@@ -14,8 +14,26 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "She exhibited seven café au lait macules with a size of more than 0.5 cm and two additional smaller café au lait macules, no skinfold freckling, and no facial dysmorphisms (Figure 1, Table 1). Her psychomotor development was normal. Echocardiographic investigation at the age of 2 years excluded a congenital heart defect or cardiomyopathy. Gene panel analysis, including the genes NF1, NF2, SPRED1, SMARCB1, and LZTR1, identified a likely pathogenic variant in the LZTR1 gene, c.1018C > T, p.Arg340* (NM_006767.4).",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8216",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "LZTR1",
+    "subject_id": "NCBIGene:8216",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,13 +41,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -39,12 +57,17 @@
     "text": "c.1018C>T, p.Arg340*",
     "reference_sequence": "NM_006767.4"
   },
-  "notes": "Clinical report, Patient 1 (Family 1, Table 1). Targeted NGS on peripheral blood DNA verified by Sanger sequencing (Methods); ACMG likely pathogenic. The same variant also segregated in the affected mother (Patient 2, bilateral axillary freckling and 4 CALMs) and 12-month-old brother (Patient 3, >=6 CALMs).",
+  "notes": "Clinical report, Patient 1 (Family 1, Table 1). Targeted NGS on peripheral blood DNA verified by Sanger sequencing (Methods); ACMG likely pathogenic. The same variant also segregated in the affected mother (Patient 2, bilateral axillary freckling and 4 CALMs) and 12-month-old brother (Patient 3, >=6 CALMs). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (NCBIGene:8216, HP:0000957, NCBITaxon:9606, UBERON:0002097); RTX-KG2 check: 0 matches for NCBIGene:8216|HP:0000957; variant_normalizer.py is NF1-only so LZTR1 variant kept verbatim.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

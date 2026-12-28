@@ -14,8 +14,31 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "At the age of 10 months, examination showed 13 café au lait macules, strabismus, and no freckling or facial dysmorphism. At 2 years, height (85 cm, 32nd centile, −0.47 SD), weight (12.5 kg, 63rd centile, +0.33 SD), and OFC (47 cm, 14th centile, −1.06 SD) were in the normal range. Gene panel analysis including the NF1, NF2, SPRED1, and SMARCB1 genes identified a likely pathogenic variant c.857_858delinsT, p.Gly286Valfs*65 in the LZTR1 gene, which results in a premature stop codon.",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8216",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000486",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "LZTR1",
+    "subject_id": "NCBIGene:8216",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,13 +46,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -39,12 +62,17 @@
     "text": "c.857_858delinsT, p.Gly286Valfs*65",
     "reference_sequence": "not stated"
   },
-  "notes": "Clinical report, Patient 6 (Family 4, Table 1). Reference sequence was not explicitly stated in Patient 6's text or Table 1 (NM_006767.4 was stated for Patients 1, 4, and 5). Whole exome enrichment (Twist) with multi-gene panel evaluation (Methods); ACMG class 4 (likely pathogenic). Segregation analysis was not performed in Family 4.",
+  "notes": "Clinical report, Patient 6 (Family 4, Table 1). Reference sequence was not explicitly stated in Patient 6's text or Table 1 (NM_006767.4 was stated for Patients 1, 4, and 5). Whole exome enrichment (Twist) with multi-gene panel evaluation (Methods); ACMG class 4 (likely pathogenic). Segregation analysis was not performed in Family 4. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (NCBIGene:8216, HP:0000957, HP:0000486 [normalizes to MONDO:0003432; kept HPO Phenotype], NCBITaxon:9606, UBERON:0002097); RTX-KG2 check: 0 matches for NCBIGene:8216|HP:0000957; variant_normalizer.py is NF1-only and reference_sequence not stated.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
