@@ -4468,3 +4468,4 @@
 | Shao X, Huang Z, Yang J et al. (2021) — J Orthop Surg Res | 34930400 | 7 | 2026-12-27 | efabfa97, aa3d77a1, 972e2038, 81600f7a, ea5b1550, abc782f3, 2e2085ac |
 | Taneja et al. (2021) J Oral Maxillofac Pathol | 34703146 | 5 | 2026-12-27 | pending_c4e540ad, pending_24256c37, pending_280d6190, pending_0a73ae0d, pending_9f8f189b |
 | McFall T, Stites EC (2021) — Cell Rep | 34910921 | 9 | 2026-12-27 | 9bc7ae70, 6ecbc456, e06d58b8, b04fb252, 18b776ab, a501087f, b319171b, ad53470e, 8ef3bd93 |
+| Kahraman Çetin et al. (2021) — Balkan Med J | 34860166 | 5 | 2026-12-27 | 2ab1e4ea, f78dbb31, 1c52fa08, e45e22c6, 3c27e219 |
