@@ -4780,3 +4780,4 @@
 | Shankarling GS, MacDonald CC (2013) Gene — primary study of neuronal βCstF-64 (CSTF2 splice variant) NGF-induced expression, CstF-77 interaction, and SV40/Add2 polyadenylation activity in rat PC-12 cells (PMC3783208 full text read; no ErratumIn; zero NF1 experiments, models, mutations, or neurofibromin biology; NF1 mentioned once in Discussion as precedent for NGF-regulated alternative splicing in PC-12 cells citing Ref 32 [PMID:8892969]; 1 cited primary NF1 PMID extracted; out of scope, 0 NF1 claims) | 23948079 | 0 | 2026-12-28 | 0 claims |
 | Chelimilla et al. (2013) Case Rep Gastroenterol | 24163647 | 4 | 2026-12-28 | 33e54914, fac63798, ebe22ed9, 99c12f0b |
 | El Amrani F, Ismaili N (2013) Pan Afr Med J 15:98 | 24198892 | 2 | 2026-12-28 | pending_d514d7c3, pending_6b0ba875 |
+| Makino S, Tampo H (2013) Case Rep Ophthalmol | 24019791 | 1 | 2026-12-28 | 66c8312c |
