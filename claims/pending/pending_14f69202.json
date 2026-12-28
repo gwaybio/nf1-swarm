@@ -7,11 +7,42 @@
   "source_year": 2013,
   "source_date": "2013-05-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:3815",
+      "label": "Gene",
+      "name": "KIT",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0008244",
+      "label": "Disease",
+      "name": "piebaldism",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0000957",
+      "label": "Phenotype",
+      "name": "Cafe-au-lait spot",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0001480",
+      "label": "Phenotype",
+      "name": "Freckling",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "KIT",
+    "subject_id": "NCBIGene:3815",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "piebaldism",
+    "object_id": "MONDO:0008244"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,10 +50,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "14f69202",
   "claim_text": "Complete coding-region sequencing of KIT identified a novel heterozygous missense mutation (p.E640D, c.1920A>T) in the intracellular tyrosine kinase domain in a 5-year-old boy with piebaldism, multiple café-au-lait macules, and intertriginous freckling.",
   "claim_type": "genetic_association",
@@ -35,5 +72,5 @@
     "text": "p.E640D:c.1920A>T",
     "reference_sequence": "not stated"
   },
-  "notes": "Proband phenotype anchored in Case Report ('The proband is a 5 year old male with a white forelock since birth and multiple CALM developing over time', 'twelve of which were >1 cm in size', 'Freckles were present bilaterally in the axillae and inguinal folds. There were no neurofibromas', 'no... Lisch nodules'). NF1 and SPRED1 were not sequenced."
+  "notes": "Proband phenotype anchored in Case Report ('The proband is a 5 year old male with a white forelock since birth and multiple CALM developing over time', 'twelve of which were >1 cm in size', 'Freckles were present bilaterally in the axillae and inguinal folds. There were no neurofibromas', 'no... Lisch nodules'). NF1 and SPRED1 were not sequenced. | Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (2026-12-27), NCBIGene/MONDO/HPO/NCBITaxon. Triple NCBIGene:3815 (KIT) GENE_ASSOCIATED_WITH_CONDITION MONDO:0008244 (piebaldism); accompanying proband phenotypes HP:0000957 (Cafe-au-lait spot) and HP:0001480 (Freckling; no dedicated HPO term for intertriginous freckling, proband had bilateral axillary HP:0000997 and inguinal HP:0030052 freckling) retained in related_nodes. Variant p.E640D:c.1920A>T not normalized (no RefSeq transcript accession stated in source; variant_normalizer.py cannot normalize without RefSeq). RTX-KG2 (2026-12-27): 0 matches for NCBIGene:3815->MONDO:0008244."
 }
