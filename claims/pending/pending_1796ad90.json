@@ -13,12 +13,39 @@
   "source_year": 2021,
   "source_date": "2021-07-12",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1, 16-year-old female). Case Report para 1 states: \"Whole exome sequencing revealed that her baseline clinical features were associated with a novel frameshift mutation of YPEL3 resulting in loss of function (3)\" (no HGVS notation reported in this paper). Case Report para 3 confirms mesenteric plexiform neurofibroma (MesPN) on histopathology without malignancy.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:83719",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004395",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002014",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1, 16-year-old female). Case Report para 1 states: \"Whole exome sequencing revealed that her baseline clinical features were associated with a novel frameshift mutation of YPEL3 resulting in loss of function (3)\" (no HGVS notation reported in this paper). Case Report para 3 confirms mesenteric plexiform neurofibroma (MesPN) on histopathology without malignancy. Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (YPEL3=NCBIGene:83719 [NCBITaxon:9606], plexiform neurofibroma=MONDO:0003304 [HP:0009732 normalizes to MONDO:0003304], malnutrition=HP:0004395, diarrhea=HP:0002014, mesentery=UBERON:0002095, human=NCBITaxon:9606); RTX-KG2 lookup for NCBIGene:83719|MONDO:0003304 and NCBIGene:83719|HP:0009732 returned 0 edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "YPEL3",
+    "subject_id": "NCBIGene:83719",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "source_quote": "This case demonstrates MesPN in a patient with malnutrition and diarrhea associated with pathogenic loss-of-function variant in YPEL3.",
   "bel_notation": null,
   "curation_history": [
@@ -26,18 +53,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "mesentery",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002095",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
