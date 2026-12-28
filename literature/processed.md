@@ -4573,3 +4573,4 @@
 | Morita D, Nemoto H, Togo T et al. (2019) — J Surg Case Rep | 31579506 | 3 | 2026-12-27 | 935068d5, f16f3e8a, 94e5eefa |
 | Liu et al. (2019) Oncol Lett | 31452757 | 1 | 2026-12-27 | pending_66f5cef1 |
 | Li et al. (2019) Cancer Manag Res | 31413638 | 4 | 2026-12-27 | pending_94c9c343, pending_09e9f56c, pending_9e12af5f, pending_54d8cbb4 |
+| Coven SL, Stanek JR, Hollingsworth E, Finlay JL (2018) Neurooncol Pract | 31386013 | 2 | 2026-12-27 | pending_3e9de45e, pending_03095808 |
