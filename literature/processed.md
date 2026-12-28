@@ -5065,3 +5065,4 @@
 | Jia et al. (2019) | 31852972 | 18 | 2026-12-28 | 9c04abac, 13b72843, f499472b, f57ea6b7, 07fcff99, 40d98c34, 77cd0c72, 2d731557, 3ec6eb1d, 0f90b584, 727ba1ce, 54a6f6f9, 69775e15, 980922a1, a28fff6b, bf05f339, 11e03cb2, b812fc2b |
 | Koga T, Chaim IA, Benitez JA et al. (2020) — Nat Commun | 31992716 | 11 | 2026-12-28 | pending_a94a4a1c, pending_83e430d0, pending_9dac9111, pending_4ad323ce, pending_8e046b6a, pending_2baa5e00, pending_bcc07384, pending_f6fd08a1, pending_fc7f3214, pending_4382f117, pending_f2b272af |
 | Lee JM, Ghonime MG, Cassady KA (2019) Mol Ther Oncolytics | 31650029 | 17 | 2026-12-28 | 8a7e1399, ba93bf2b, 4aa9d540, 99efae8e, fdd4d0e6, 6ec90ab3, 5f2f02f0, 7cbd1794, 1ee1c2ec, 136bf032, c68aa7a4, 16d08900, cbfbef02, 9f60dcf1, 698641e3, 5fb00538, d927b762 |
+| Fang et al. (2019) | 31811119 | 2 | 2026-12-28 | fcff31b2, 91e3e107 |
