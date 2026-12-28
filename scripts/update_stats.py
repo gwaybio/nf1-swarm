@@ -129,6 +129,7 @@ def compute_graph_stats(root: Path = REPO_ROOT) -> dict:
 
     n_claims = len(plan["claims"])
     n_pubs = len(plan["publications"])
+    n_assertions = count_accepted_assertions(root / "assertions" / "accepted")
     n_entities = len(all_entities)
     n_entity_links = sum(len(c["links"]) for c in plan["claims"])
     n_bio_edges = len(bio_edges)
@@ -138,14 +139,17 @@ def compute_graph_stats(root: Path = REPO_ROOT) -> dict:
         nodes_by_label["Claim"] = n_claims
     if n_pubs:
         nodes_by_label["Publication"] = n_pubs
+    if n_assertions:
+        nodes_by_label["Assertion"] = n_assertions
 
     edges_by_predicate = Counter(e["predicate"] for e in bio_edges)
 
     return {
-        "total_nodes": n_entities + n_claims + n_pubs,
+        "total_nodes": n_entities + n_claims + n_pubs + n_assertions,
         "biological_entities": n_entities,
         "claims": n_claims,
         "publications": n_pubs,
+        "assertions": n_assertions,
         "total_edges": n_bio_edges + n_entity_links + n_claims,
         "typed_biological_edges": n_bio_edges,
         "entity_links": n_entity_links,

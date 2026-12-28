@@ -12,6 +12,8 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 
 > **What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
 >
+> **What is an assertion?** A second-order scientific answer synthesized by Stan from multiple accepted claims (and independently curated by Agnes) for a single question, carrying a bounded conclusion, scope, verdict (`established`, `supported`, `conflicting`, `refuted`, or `insufficient`), and full claim-level provenance.
+>
 > **What is a triple?** A simple `(subject → relationship → object)` link between two biological entities — for example, *NF1* → `GENE_ASSOCIATED_WITH_CONDITION` → *Neurofibromatosis type 1* — attached to an accepted claim when the finding maps cleanly onto a standard Biolink relationship. **Unique triples** counts distinct relationships in the knowledge graph: multiple accepted claims from independent papers can support the same triple, strengthening confidence in that link.
 >
 > **How is the papers percentage estimated?** A rough denominator of `16,000` total NF1 PubMed articles (`ESTIMATED_NF1_PUBMED_TOTAL` in `scripts/update_stats.py`), derived from a Dec 2026 PubMed query (`16,058` records matching NF1 MeSH/title/abstract; consistent with Hallan et al. 2022, `PMID:35481324`, who found `13,599` Scopus NF1 documents in 2020).
@@ -21,7 +23,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 <!-- GRAPH_STATS_START -->
 | 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |
 |:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|
-| 54117 | 11143 | 190678 | 2239 | 149934 |
+| 54122 | 11143 | 190678 | 2239 | 149934 |
 <!-- GRAPH_STATS_END -->
 
 > **What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, their source `Publication` nodes, and all biological entities.

@@ -60,6 +60,7 @@ LABEL_COLORS: dict[str, str] = {
     "Dataset": "#6A8E8A",       # muted pine
     "Claim": "#64748B",         # cool slate gray
     "Publication": "#94A3B8",   # soft silver gray
+    "Assertion": "#C99A4E",     # warm antique gold
 }
 DEFAULT_COLOR = "#8C98A9"
 EDGE_BAR_COLOR = "#64829E"
