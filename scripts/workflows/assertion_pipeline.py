@@ -40,8 +40,10 @@ VALID_MODEL_TIERS = frozenset({"inherit", "pro", "flash", "flash_lite"})
 MAX_QUESTIONS = max(1, int(args.get("max_questions", 5)))
 CONCURRENCY = max(1, int(args.get("concurrency", 5)))
 EXPLICIT_QUESTION_IDS = [str(q).strip() for q in (args.get("question_ids") or []) if str(q).strip()]
+RUN_OTTO_QC = bool(args.get("run_otto_qc", True))
 INCLUDE_ARCHIE = bool(args.get("include_archie", True))
 INCLUDE_REY_TIEBREAKER = bool(args.get("include_rey_tiebreaker", True))
+OTTO_MODEL = str(args.get("otto_model") or "inherit").strip()
 STAN_MODEL = str(args.get("stan_model") or "inherit").strip()
 AGNES_MODEL = str(args.get("agnes_model") or "inherit").strip()
 ARCHIE_MODEL = str(args.get("archie_model") or "inherit").strip()
@@ -49,6 +51,7 @@ REY_MODEL = str(args.get("rey_model") or "inherit").strip()
 DRY_RUN = bool(args.get("dry_run", False))
 
 for _label, _tier in (
+    ("otto_model", OTTO_MODEL),
     ("stan_model", STAN_MODEL),
     ("agnes_model", AGNES_MODEL),
     ("archie_model", ARCHIE_MODEL),
@@ -546,18 +549,135 @@ async def process_one_question(item: dict, *, corpus_commit: str) -> dict:
         return result
 
 
+def _read_backlog_rows_from_git() -> list[dict]:
+    """Read questions/backlog.jsonl from origin/main (falling back to local disk)."""
+    res = subprocess.run(
+        ["git", "show", "origin/main:questions/backlog.jsonl"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    text = res.stdout if res.returncode == 0 else (BACKLOG_PATH.read_text(encoding="utf-8") if BACKLOG_PATH.is_file() else "")
+    rows: list[dict] = []
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        rec = json.loads(line)
+        if isinstance(rec, dict):
+            rows.append(rec)
+    return rows
+
+
+def _accepted_assertion_questions_from_git() -> set[str]:
+    """Return normalized question texts already covered by accepted Assertions on origin/main."""
+    res = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", "origin/main", "assertions/accepted"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    seen: set[str] = set()
+    if res.returncode != 0:
+        return seen
+    for path in res.stdout.splitlines():
+        if not path.endswith(".json"):
+            continue
+        show = subprocess.run(["git", "show", f"origin/main:{path}"], cwd=REPO, capture_output=True, text=True, check=False)
+        if show.returncode != 0:
+            continue
+        try:
+            obj = json.loads(show.stdout)
+            q = " ".join(str(obj.get("question") or "").lower().split())
+            if q:
+                seen.add(q)
+        except Exception:
+            continue
+    return seen
+
+
+OTTO_QC_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "status": {"type": "string"},
+        "commit_sha": {"type": "string"},
+        "raw_processed": {"type": "integer"},
+        "ready_added": {"type": "integer"},
+        "merged_count": {"type": "integer"},
+        "dropped_count": {"type": "integer"},
+        "summary": {"type": "string"},
+    },
+    "required": ["status", "commit_sha", "raw_processed", "ready_added", "merged_count", "dropped_count", "summary"],
+}
+
+
+async def run_otto_question_qc(raw_count: int) -> dict:
+    """Phase 1: Dispatch Otto (`nf1-curate-questions`) to QC/ground/dedup all `status: raw` rows."""
+    wt = f"/home/gway/repos/nf1-swarm-otto-qqc-{RUN_ID}"
+    branch = f"otto/question-qc-{RUN_ID}"
+    prompt = f"""You are Otto (nf1-swarm). Read .hermes/profiles/otto/SOUL.md and .hermes/agentic_harness/skills/role_skills/otto/nf1-curate-questions/SKILL.md (AGENTS.md is already in your rules).
+
+Task: Run Question QC, CURIE grounding, near-duplicate merging, de-compounding, and `score-readiness --write` on all {raw_count} `status: "raw"` rows in `questions/backlog.jsonl`.
+
+Steps:
+1. Create an isolated worktree: `scripts/new_worktree.sh otto {branch} qqc-{RUN_ID} --base origin/main`. Work strictly inside `{wt}`; NEVER touch `{REPO}`.
+2. Follow `nf1-curate-questions/SKILL.md`: ground `target_entities` via `scripts/batch_ground_lookup.py` + `knowledge-graph/seeds/entity_names.csv` (zero invented CURIEs), merge near-duplicates preserving `merged_sources`, split multi-part compound questions cleanly (`split_from`), drop non-falsifiable/out-of-scope fluff (`drop_reason`), check `assertions/accepted/*/*.json` for overlap, and run `uv run python scripts/question_queue.py score-readiness --write`.
+3. Validate every row of `questions/backlog.jsonl` against `questions/schema.json` and run `uv run --extra dev pytest tests/test_question_queue.py -q`.
+4. Commit ONLY `questions/backlog.jsonl` (`UV_FROZEN=1 git commit -m "ontology(otto): QC and ground {raw_count} raw questions ({RUN_ID})"` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`) and push/remove via:
+   `uv run python {QUEUE_CLI} push-worktree --worktree {wt} --remove`
+
+Do NOT open a PR and do NOT use `@` handles. Return the exact JSON via `finish`."""
+    return await agent(
+        prompt,
+        schema=OTTO_QC_SCHEMA,
+        role=f"Otto Question QC ({raw_count} raw)",
+        workspace="inherit",
+        model=OTTO_MODEL,
+    )
+
+
 # ── Main workflow ─────────────────────────────────────────────────────────────
 phase("Initialize")
 RUN_ID = f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:6]}"
 STARTED_AT = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
+
+otto_qc_result: dict | None = None
+_initial_rows = _read_backlog_rows_from_git()
+_raw_rows = [r for r in _initial_rows if r.get("status") == "raw"]
+if RUN_OTTO_QC and not DRY_RUN and _raw_rows:
+    phase(f"Otto Question QC ({len(_raw_rows)} raw questions)")
+    log(f"Found {len(_raw_rows)} raw question(s) in origin/main:questions/backlog.jsonl; running Otto QC first...")
+    otto_qc_result = await run_otto_question_qc(len(_raw_rows))
+    log(f"Otto QC finished: {otto_qc_result.get('summary', otto_qc_result.get('status'))}")
+    subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
+
 CORPUS_COMMIT = git_rev_parse("origin/main")
 
-selected_questions, missing_ids = load_ready_questions(
-    BACKLOG_PATH,
-    question_ids=EXPLICIT_QUESTION_IDS,
-    max_questions=MAX_QUESTIONS,
-)
+# Load ready questions directly from origin/main (skipping already-asserted questions unless explicitly requested)
+_fresh_rows = _read_backlog_rows_from_git()
+if EXPLICIT_QUESTION_IDS:
+    _by_id = {str(r.get("question_id")): r for r in _fresh_rows if r.get("question_id")}
+    selected_questions = [_by_id[q] for q in EXPLICIT_QUESTION_IDS if q in _by_id]
+    missing_ids = [q for q in EXPLICIT_QUESTION_IDS if q not in _by_id]
+else:
+    _already_asserted = _accepted_assertion_questions_from_git()
+    _ready = [
+        r for r in _fresh_rows
+        if r.get("status") == "ready"
+        and " ".join(str(r.get("question") or "").lower().split()) not in _already_asserted
+    ]
+    _ready.sort(
+        key=lambda r: (
+            -(int(r["corpus_claim_count"]) if isinstance(r.get("corpus_claim_count"), int) else -1),
+            -(int(r["corpus_pmid_count"]) if isinstance(r.get("corpus_pmid_count"), int) else -1),
+            str(r.get("question_id") or ""),
+        )
+    )
+    selected_questions = _ready[:MAX_QUESTIONS]
+    missing_ids = []
 if missing_ids:
     log(f"WARNING: Requested question_id(s) not found in {BACKLOG_PATH}: {missing_ids}")
 
@@ -629,14 +749,17 @@ summary = {
         "max_questions": MAX_QUESTIONS,
         "concurrency": CONCURRENCY,
         "question_ids": EXPLICIT_QUESTION_IDS,
+        "run_otto_qc": RUN_OTTO_QC,
         "include_archie": INCLUDE_ARCHIE,
         "include_rey_tiebreaker": INCLUDE_REY_TIEBREAKER,
+        "otto_model": OTTO_MODEL,
         "stan_model": STAN_MODEL,
         "agnes_model": AGNES_MODEL,
         "archie_model": ARCHIE_MODEL,
         "rey_model": REY_MODEL,
         "dry_run": DRY_RUN,
     },
+    "otto_qc": otto_qc_result,
     "missing_question_ids": missing_ids,
     "questions_attempted": len(all_results),
     "accepted_ids": [r["final_assertion_id"] for r in all_results if r["final_status"] in ("accepted", "rey_accept") and r.get("final_assertion_id")],

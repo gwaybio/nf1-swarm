@@ -30,6 +30,7 @@ Invoke from Antigravity via `run_workflow`:
 """
 import asyncio
 import json
+import random
 import re
 import subprocess
 import tempfile
@@ -48,6 +49,8 @@ BATCH_SIZE = max(1, int(args.get("batch_size", 5)))
 CONCURRENCY = max(1, int(args.get("concurrency", 10)))
 FETCH_CONCURRENCY = max(1, int(args.get("fetch_concurrency", 3)))
 FETCH_DELAY = max(0.0, float(args.get("fetch_delay", 0.4)))
+RANDOM_SAMPLE = bool(args.get("random_sample", False))
+RANDOM_SEED = int(args.get("random_seed", 42))
 MODEL = str(args.get("model", "flash") or "flash")
 DRY_RUN = bool(args.get("dry_run", False))
 
@@ -501,7 +504,13 @@ def build_batch_prompt(batch: list[dict]) -> str:
 
 # ── Phase 1: Discover unmined OA papers ────────────────────────────────────────
 phase("Discover unmined OA papers")
-unmined = run_question_queue_cli("list-unmined-oa", "--limit", str(MAX_PAPERS))
+if RANDOM_SAMPLE:
+    all_unmined = run_question_queue_cli("list-unmined-oa", "--limit", "10000")
+    rng = random.Random(RANDOM_SEED)
+    rng.shuffle(all_unmined)
+    unmined = all_unmined[:MAX_PAPERS]
+else:
+    unmined = run_question_queue_cli("list-unmined-oa", "--limit", str(MAX_PAPERS))
 log(
     f"Found {len(unmined)} unmined OA paper(s) "
     f"(max_papers={MAX_PAPERS}, chunk_size={CHUNK_SIZE}, batch_size={BATCH_SIZE}, "
