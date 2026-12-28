@@ -5028,3 +5028,4 @@
 | Urla et al. (2023) | 36131157 | 4 | 2026-12-28 | 84f8af3e, 43673b8d, 7e920815, da87745e |
 | Palmerini et al. (2022) — Front Oncol | 36568164 | 1 | 2026-12-28 | pending_4998bcdf |
 | Meyerholz et al. (2022) BMC Res Notes | 35752869 | 2 | 2026-12-28 | pending_8b570e70, pending_6b834de3 |
+| Dai et al. (2022) — World J Clin Cases | 36158022 | 6 | 2026-12-28 | 13fa4f78, 103d487e, d8c50d2f, 123e8b9a, dd008c3d, 490c6471 |
