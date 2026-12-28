@@ -8,11 +8,28 @@
   "source_date": "2015-12-03",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0012669",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "NCBIGene:161742",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Legius syndrome",
+    "object_id": "MONDO:0012669"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,15 +37,20 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +68,5 @@
     "text": "c.367_1insT (p.Ile60Tyrfs*18)",
     "reference_sequence": "NM152594"
   },
-  "notes": "Full text PMC4785569; PubMed ErratumIn check negative. Case 1 context (Body): \"Here, we describe two novel mutations (p.Ile60Tyrfs*18 and p.Pro422Arg) in an Italian family with Legius Syndrome\" and \"Case 1: The family has four affected members: two 3-year-old probands who are bichorionic-biamniotic twins, their 35-year-old mother and their 66-year-old grandmother.\" Controls (Body): \"None of the identified mutations were found in 200 healthy Italian subjects sequenced for the SPRED1 gene.\" Methods (Body): genomic DNA from peripheral blood; all 7 coding exons of SPRED1 sequenced on both strands and aligned to \"NG_008980.1/NM.152594 RefSeqGene\"; \"Both cases were also tested for the NF1 gene\" (NF1 result not explicitly stated in text). Variant notation caveat: c.367_1insT is recorded verbatim as written in the paper alongside p.Ile60Tyrfs*18, though c.367_1insT does not follow standard CDS numbering from the ATG start codon."
+  "notes": "Full text PMC4785569; PubMed ErratumIn check negative. Case 1 context (Body): \"Here, we describe two novel mutations (p.Ile60Tyrfs*18 and p.Pro422Arg) in an Italian family with Legius Syndrome\" and \"Case 1: The family has four affected members: two 3-year-old probands who are bichorionic-biamniotic twins, their 35-year-old mother and their 66-year-old grandmother.\" Controls (Body): \"None of the identified mutations were found in 200 healthy Italian subjects sequenced for the SPRED1 gene.\" Methods (Body): genomic DNA from peripheral blood; all 7 coding exons of SPRED1 sequenced on both strands and aligned to \"NG_008980.1/NM.152594 RefSeqGene\"; \"Both cases were also tested for the NF1 gene\" (NF1 result not explicitly stated in text). Variant notation caveat: c.367_1insT is recorded verbatim as written in the paper alongside p.Ile60Tyrfs*18, though c.367_1insT does not follow standard CDS numbering from the ATG start codon. Grounding (Otto, 2026-12-28; SRI Name Resolver + Node Normalizer + nf1_core_cache): SPRED1 -> NCBIGene:161742, Legius syndrome -> MONDO:0012669, organism -> NCBITaxon:9606, tissue peripheral blood -> UBERON:0000178; ECO:0000180 verified (clinical study evidence). RTX-KG2 check for NCBIGene:161742|MONDO:0012669 returned 0 edges. variant_normalizer.py could not normalize because reference_sequence 'NM152594' lacks a RefSeq version and c.367_1insT uses non-standard coordinates."
 }
