@@ -5203,3 +5203,4 @@
 | Semenova V, Sagoyan G, Zhukovskaya E et al. (2026) Int J Mol Sci | 42123644 | 2 | 2026-12-28 | 1be1ad7a, d00c3832 |
 | Kegoya Y et al. (2026) — Cancer Sci | 41742683 | 2 | 2026-12-28 | pending_27093ec9, pending_88c733de |
 | Cai et al. (2026) Cell Death Dis — mTOR inhibition enhances pan-RAF-MEK blockade via ATF4-MTHFD2 | 42091854 | 12 | 2026-12-28 | 4a54ff8c, 8696800a, bf74ddc6, 1516272a, f7d17662, 7c02b5a0, 9ed563dc, ce9f2619, 7a50a540, 5030af55, 3dc3cbf5, ca9fa1b3 |
+| Sherman et al. (2026) J Natl Cancer Inst | 41512289 | 1 | 2026-12-28 | c5c4e66d |
