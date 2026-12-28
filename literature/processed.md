@@ -4902,3 +4902,4 @@
 | Mikol et al. (1990) J Cell Biol | 2277079 | 4 | 2026-12-28 | a2a30c8e, de0ddc9d, e28ad14d, b0db958b |
 | Cohen L, Morgan PP (1988) CMAJ — medical ethics/journalism essay on press coverage of dramatic medical stories (PMC1268260 all 5 scanned pages read; no ErratumIn; NF1 mentioned only in a brief journalistic anecdote about media fundraising for a 14-year-old boy with localized neurofibromatosis; zero references, zero NF1 biology or clinical outcome data; out of scope, 0 NF1 claims) | 3138019 | 0 | 2026-12-28 | 0 claims |
 | Khosla S, Patel VM, Hay ID et al. (1991) | 2022740 | 3 | 2026-12-28 | 09b3e3c3, 82a5470d, 29367309 |
+| Ademiluyi SA, Ijaduola TG (1988) J Natl Med Assoc | 3149306 | 3 | 2026-12-28 | pending_fa16f5be, pending_b40b2c27, pending_3b763c02 |
