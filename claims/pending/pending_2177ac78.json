@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,9 +30,35 @@
   "assay": null,
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Panhypopituitarism",
+    "object_id": "HP:0000871",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT",
+      "name": "Neurofibromatosis type 1"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000871",
+      "edge_type": "HAS_OBJECT",
+      "name": "Panhypopituitarism"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002173",
+      "edge_type": "HAS_OBJECT",
+      "name": "Hypoglycemic seizures"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,7 +67,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text unavailable, extracted from abstract. Single case report of a 37-year-old man with known NF1; abstract states \"Neuroendocrine findings suggested panhypopituitarism with centrally derived adrenal insufficiency\" and \"A brain MRI showed gyral swelling with increased T2 fluid-attenuated inversion recovery signal and diffusion restriction in the left cerebral cortex.\""
+  "notes": "Full text unavailable, extracted from abstract. Single case report of a 37-year-old man with known NF1; abstract states \"Neuroendocrine findings suggested panhypopituitarism with centrally derived adrenal insufficiency\" and \"A brain MRI showed gyral swelling with increased T2 fluid-attenuated inversion recovery signal and diffusion restriction in the left cerebral cortex.\" Grounded by Otto (2026-12-27) via SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (NCBITaxon, MONDO, HP, CHEBI, UBERON, OBI, EFO, NCIT, UMLS). RTX-KG2 check: MONDO:0018975->HP:0000871 and MONDO:0018975->MONDO:0019591 returned 0 edges; MONDO:0018975->HP:0002173 returned 0 edges."
 }
