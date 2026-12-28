@@ -5175,3 +5175,4 @@
 | Tesser-Gamba F, Mendes TB, Lima FT et al. (2026) Int J Mol Sci | 42653206 | 1 | 2026-12-28 | 20a80ddf |
 | Schwartz M, Sweeney K, Smith SC et al. (2026) — Cancers (Basel) | 42588743 | 4 | 2026-12-28 | b2f1c518, b043bea1, 6cf58640, 613bf9b3 |
 | Semenova et al. (2026) Int J Mol Sci | 42511739 | 8 | 2026-12-28 | 7aad5074, c40dc075, 1a31a815, 8dc94d64, 664379b7, de4523c9, 4928d712, 6019a7a3 |
+| Cabello EM, Steindl K, Ivanovski I et al. (2026) — NPJ Genom Med | 43035557 | 3 | 2026-12-28 | c0797eee, da1f7612, 98f16ff1 |
