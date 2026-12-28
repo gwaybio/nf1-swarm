@@ -5301,3 +5301,4 @@
 | Kurt G, Tonge M, Börcek AO et al. (2010) Turk Neurosurg — technical report of 3-fraction Gamma Knife radiosurgery in 2 adult males with sporadic non-NF1 optic nerve tumors (1 pONSM, 1 chiasmatic optic nerve glioma; Unpaywall OA PDF full text read; no ErratumIn; both patients explicitly had no stigmata/signs of NF1, no NF1 genetic testing or primary NF1 biology/outcomes reported; NF1 mentioned only in one background sentence citing reviews; out of scope, 0 NF1 claims) | 20401852 | 0 | 2026-12-28 | 0 claims |
 | Miguchi et al. (2011) World J Surg Oncol | 21418642 | 5 | 2026-12-28 | 6284c4f8, bab533a8, aad875ab, 7d898d24, e030ea51 |
 | Park et al. (2013) | 23634272 | 2 | 2026-12-28 | 693e143e, 07497142 |
+| Grossi et al. (2014) Acta Vet Scand | 25492402 | 10 | 2026-12-28 | 11446620, cd70b965, f6e429f0, 0106b2f0, 600a839f, ee8cf7c7, a84623fb, 6ec4dae5, e65bef71, 4f6936be |
