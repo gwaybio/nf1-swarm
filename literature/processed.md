@@ -5361,3 +5361,4 @@
 | Zhou J, He T, Wen Y et al. (2025) | 40457786 | 1 | 2026-12-28 | 5bd624ac |
 | Ghosh et al. (2025) | 39164213 | 4 | 2026-12-28 | 20121c10, bbba7e59, 0ea570e3, 222280d5 |
 | Farkas SA et al. (2025) Sci Rep | 39789097 | 2 | 2026-12-28 | pending_3b7f7ead, pending_8740886d |
+| Zhu L, Xia Y, Ding H et al. (2024) Front Pediatr | 39850204 | 1 | 2026-12-28 | b80aae66 |
