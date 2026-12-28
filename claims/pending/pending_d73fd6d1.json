@@ -13,16 +13,33 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Among 76 identified cancer genes listed in Table 1, several genes were potential drivers (highlighted in bold) in EOC in the association analysis. These include: FH, GMPS, PIK3CA, EIF4A2, ZNF384, and SS18L1 (amplifications in serous tumors); TET2, FGFR10P, NF1, ERBB2, and SH3GL1 (deletions in serous tumors) and ERBB2 (amplifications in mucinous tumors).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "ovarian serous adenocarcinoma",
+    "object_id": "MONDO:0005211"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -35,12 +52,17 @@
   "assay": "Affymetrix Genome-Wide Human SNP Arrays 6.0 and Affymetrix GeneChip Human Gene 1.0ST Array",
   "assay_id": null,
   "variant": null,
-  "notes": "Table 1 maps NF1 to the 17q11.1-17q21.31 deletion cytoband in serous EOC (n=101 serous tumors across Dataset1 Kyoto, Dataset2 Taiwan, and Dataset3 GSE19539; 99 serous samples with paired gene expression). Filtering required GISTIC q < 0.25 (individual dataset), q < 0.05 (merged dataset), concordance in >= 2 datasets, and significant Spearman copy-number-to-expression correlation combined via Fisher's combined probability test (Methods, Data analysis). Per-gene NF1 deletion frequency and meta-p value were not reported in the main text, and NF1 expression was not independently validated by qPCR (only ERBB2 was validated).",
+  "notes": "Table 1 maps NF1 to the 17q11.1-17q21.31 deletion cytoband in serous EOC (n=101 serous tumors across Dataset1 Kyoto, Dataset2 Taiwan, and Dataset3 GSE19539; 99 serous samples with paired gene expression). Filtering required GISTIC q < 0.25 (individual dataset), q < 0.05 (merged dataset), concordance in >= 2 datasets, and significant Spearman copy-number-to-expression correlation combined via Fisher's combined probability test (Methods, Data analysis). Per-gene NF1 deletion frequency and meta-p value were not reported in the main text, and NF1 expression was not independently validated by qPCR (only ERBB2 was validated). | Grounded by Otto (2026-12-28): triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0005211 (ovarian serous adenocarcinoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity 'ovarian carcinoma' belongs in MONDO, not UBERON), assay_id=null (composite Affymetrix SNP 6.0 + Gene 1.0ST microarray platforms; no single OBI term), evidence_type=ECO:0000180 (clinical study evidence, verified via scripts/identifier_lookups.py). RTX-KG2 check (2026-12-28 via scripts/batch_ground_lookup.py): NCBIGene:4763|MONDO:0005211 returned 0 matches (empty response may indicate lookup failure or no match returned). Sources (2026-12-28): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer), scripts/identifier_lookups.py (ECO), edge_constraints.yaml v2.2.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
