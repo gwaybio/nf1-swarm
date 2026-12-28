@@ -5369,3 +5369,4 @@
 | Chen et al. (2025) — J Neurooncol | 39476147 | 2 | 2026-12-28 | pending_2c1f6b0c, pending_e8d58dc0 |
 | Sun D, Liu Y, Li X et al. (2024) Poult Sci — transcriptional activity, core promoter mapping, and SNP mutagenesis of long-chain fatty acid (PUFA) elongation/desaturation genes (ELOVLs, FADSs, SCDs) in Pekin ducks (PMC11577224 full text read; no ErratumIn; 'NF-1' refers exclusively to an AliBaba2.1-predicted Nuclear Factor 1 transcription factor binding motif; zero mentions of neurofibromatosis type 1, neurofibromin, or the NF1 tumor suppressor gene in full text or all 10 references; homonym false positive, out of scope, 0 NF1 claims) | 39510002 | 0 | 2026-12-28 | 0 claims |
 | Barnicle A, Ray-Coquard I, Rouleau E et al. (2024) — Genome Med | 39695768 | 4 | 2026-12-28 | 70d67e4a, abe1e4cf, 65f357c9, a53098c9 |
+| Oliveira LJC et al. (2024) Front Oncol | 39741970 | 2 | 2026-12-28 | pending_5ab7abb5, pending_0a2cd2c1 |
