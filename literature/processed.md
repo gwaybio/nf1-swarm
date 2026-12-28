@@ -5197,3 +5197,4 @@
 | Liu Y, Liu L, Esmael A et al. (2026) Clin Sci (Lond) — functional genomics study of the pleiotropic cardiovascular/SCAD risk locus ZNF827 (rs13128814) regulated by Nuclear Factor-1 (NF-1/NF1) family transcription factors (NFIA, NFIB, NFIC, NFIX) in vascular SMCs and fibroblasts (PMC13161183 full text read; no ErratumIn; NF1/NF-1 homonym false positive — refers exclusively to Nuclear Factor-1 transcription factors, zero mentions of neurofibromatosis type 1, neurofibromin, or the NF1 gene in full text or all 50 references; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 41983892 | 0 | 2026-12-28 | 0 claims |
 | Da et al. (2026) BMC Neurol | 42144589 | 1 | 2026-12-28 | pending_b70b7444 |
 | Park et al. (2026) — Oncol Res | 42232602 | 4 | 2026-12-28 | pending_c6317709, pending_04dcce33, pending_12a9330d, pending_4057b9cb |
+| Xie W, Zhang Y, Lu S et al. (2026) — NPJ Precis Oncol | 42151367 | 2 | 2026-12-28 | pending_837fe546, pending_76fb7bbe |
