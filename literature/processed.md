@@ -4671,3 +4671,4 @@
 | Hirata et al. (2002) Intern Med | 12487187 | 1 | 2026-12-28 | pending_271db852 |
 | Crona et al. (2013) Endocr Connect | 23781326 | 1 | 2026-12-28 | b7e1cad4 |
 | Ohno et al. (2010) Diagn Pathol | 20858283 | 7 | 2026-12-28 | 0995a282, 3ac487e9, f5444bf2, df318294, 8b116260, 1db6d97c, a4d4fe2c |
+| Kiss NB et al. (2013) Endocr Relat Cancer | 23154831 | 1 | 2026-12-28 | 6673d229 |
