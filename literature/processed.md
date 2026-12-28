@@ -4884,3 +4884,4 @@
 | Brunt LM, Lairmore TC, Doherty GM et al. (2002) Ann Surg | 11981218 | 1 | 2026-12-28 | pending_cbbf6011 |
 | Ratner N, Bloom GS, Brady ST (1998) — J Neurosci | 9742142 | 1 | 2026-12-28 | pending_c6b167ed |
 | Schroth-Diez B, Ponimaskin E, Reverey H et al. (1998) J Virol — influenza virus hemagglutinin (HA) transmembrane and cytoplasmic domain chimera fusion study using human neurofibromin peptide NF78 (residues 1441-1518) solely as an unrelated heterologous cytoplasmic tail (PMC109357 HTML full text read, PMC XML publisher-restricted; no ErratumIn; zero NF1 biology, RAS-GAP activity, or clinical outcomes; 3 cited primary NF1 PMIDs verified [7982912, 8226742, 9128141]; out of scope, 0 NF1 claims) | 9420208 | 0 | 2026-12-28 | 0 claims |
+| Lam KS, Mehdian H, White B (1997) Eur Spine J | 9093832 | 2 | 2026-12-28 | a32e1eab, dc27770f |
