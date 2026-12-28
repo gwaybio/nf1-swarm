@@ -4161,3 +4161,4 @@
 | Njoumi N et al. (2015) BMC Res Notes | 25879938 | 3 | 2026-12-27 | ae88a0c5, 086217ca, cf13d178 |
 | Riopelle & Riccardi (1987) Can J Neurol Sci | 3111672 | 4 | 2026-12-27 | df020ca9, e9865805, f71fd8d5, 2d5c56fb |
 | Rhee H, Kim S, Lee W et al. (2021) | 34678898 | 2 | 2026-12-27 | 7f045e19, b3df12db |
+| Ozgun et al. (2014) Kaohsiung J Med Sci | 24656164 | 3 | 2026-12-27 | 198f453e, 52a51ba1, 3b4ce407 |
