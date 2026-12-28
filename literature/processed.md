@@ -5249,3 +5249,4 @@
 | Daugs et al. (2025) Int J Cancer | 40857049 | 3 | 2026-12-28 | e33022ef, 5445d58d, ce8ca225 |
 | Huang et al. (2025) PLoS Biol | 41329641 | 1 | 2026-12-28 | pending_299568e9 |
 | Jin D, Mao L, Wu Y et al. (2025) — Ann Med | 41327009 | 1 | 2026-12-28 | 944e1d41 |
+| Colin-Leitzinger et al. (2025) | 41331781 | 4 | 2026-12-28 | 7d7bc362, 6fc3e387, 913b95de, 38e2be8b |
