@@ -4083,3 +4083,4 @@
 | Skaribas I et al. (2011) J Med Case Rep | 21569290 | 4 | 2026-12-27 | pending_67f7f74c, pending_7f7a6e69, pending_d5f5204a, pending_15bcf64f |
 | Freitas et al. (2013) BMJ Case Rep | 23853185 | 4 | 2026-12-27 | 0ad2d65a, 17daca83, 93fd847f, 3ef5998e |
 | Fukuda et al. (2012) Ann Vasc Dis | 23555499 | 3 | 2026-12-27 | 58622677, 520b59cc, 44e34a04 |
+| Mohd Ariff et al. (2011) Malays Orthop J | 25279032 | 3 | 2026-12-27 | pending_96bcc20c, pending_27951798, pending_e4b328a6 |
