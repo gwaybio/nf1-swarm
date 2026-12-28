@@ -15,19 +15,46 @@
   "source_quote": "Typical examples included known or putative tumor suppressors, such as NF1, DICER1, PML, PDS5A, MAP3K7, and PPP2R5A, in which SF3B1 mutation resulted in usage of alternative 3′ splice sites (Supplementary Fig. 26). The abnormal splicing in these genes yielded truncated transcripts with a reduction of canonical transcripts (Fig. 3c).",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23451",
+      "name": "SF3B1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018881",
+      "name": "myelodysplastic syndrome",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bone marrow",
+  "tissue_id": "UBERON:0002371",
   "cell_type": "CD34+ cells",
   "assay": "RNA sequencing",
+  "assay_id": "OBI:0001271",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Results, \"Target genes of mutant SF3B1-associated abnormal splicing\": candidate functional targets were defined as mutant SF3B1-associated splicing events \"recapitulated in the CRISPR cell lines\" (heterozygous SF3B1 K700E HEK293T clones, n=3 mutant vs n=3 wild-type, P < 0.05) with \"a mean PSI value that is greater than a 2-fold increase compared to controls and was greater than 10% in either primary samples or those treated with CHX\" (250 of 3831 events across 165 BMMNC and 100 CD34+ bone marrow samples from 214 myelodysplasia patients; 68 SF3B1-mutated). Canonical transcript reduction was assessed in CD34+ cells (Fig. 3c; n=32 SF3B1-mutated vs n=41 without known SF mutations, edgeR GLM likelihood ratio test, FDR q-value < 0.01). Gene-specific NF1 splice coordinates, PSI values, and fold-change are shown in Supplementary Fig. 26 (not included in PMC full text); no NF1-specific RT-PCR or protein validation was performed."
+  "notes": "Results, \"Target genes of mutant SF3B1-associated abnormal splicing\": candidate functional targets were defined as mutant SF3B1-associated splicing events \"recapitulated in the CRISPR cell lines\" (heterozygous SF3B1 K700E HEK293T clones, n=3 mutant vs n=3 wild-type, P < 0.05) with \"a mean PSI value that is greater than a 2-fold increase compared to controls and was greater than 10% in either primary samples or those treated with CHX\" (250 of 3831 events across 165 BMMNC and 100 CD34+ bone marrow samples from 214 myelodysplasia patients; 68 SF3B1-mutated). Canonical transcript reduction was assessed in CD34+ cells (Fig. 3c; n=32 SF3B1-mutated vs n=41 without known SF mutations, edgeR GLM likelihood ratio test, FDR q-value < 0.01). Gene-specific NF1 splice coordinates, PSI values, and fold-change are shown in Supplementary Fig. 26 (not included in PMC full text); no NF1-specific RT-PCR or protein validation was performed. Grounding (Otto, 2026-12-28): SF3B1 -> NCBIGene:23451, myelodysplastic syndrome -> MONDO:0018881 via SRI Name Resolver + SRI Node Normalizer; NF1 -> NCBIGene:4763 via nf1_core_cache + SRI Node Normalizer; context IDs NCBITaxon:9606, UBERON:0002371, OBI:0001271, and ECO:0000180 verified via identifier_lookups.py (cell_type_id left unset as CD34+ bone marrow cells represent a mixed HSPC population without an exact general CL term). Kept claim-only (semantic_triple: null, DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml v2.2 encodes somatic mutant SF3B1-induced aberrant 3' splice site usage / canonical transcript reduction of NF1. RTX-KG2 edge checks (NCBIGene:23451|NCBIGene:4763, NCBIGene:23451|MONDO:0018881, NCBIGene:4763|MONDO:0018881) returned 0 matches."
 }
