@@ -7,7 +7,43 @@
   "source_year": 2025,
   "source_date": "2025-03-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005210",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5159",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23522",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7994",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:284058",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,22 +55,27 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "uterine corpus",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0009853",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002759",
   "variant": null,
   "pending_id": "f0c61dc4",
   "claim_text": "In human uterine sarcomas with KAT6B/A::KANSL1 fusion, the tumor harboring concurrent DNA aberrations in TP53, NF1, and PDGFRB (case #6) exhibited a divergent gene expression pattern, clustering independently from the other cohort samples in PCA and unsupervised hierarchical clustering.",
@@ -43,5 +84,5 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "The principal component analysis (PCA) and unsupervised hierarchical clustering methodologies were employed, revealing distinct gene expression profiles between specimens harboring KAT6B fusion partners and the sample exhibiting a KAT6A gene fusion partner (#5). Furthermore, case 6, characterized by DNA aberrations in TP53, NF1, and PDGFRB, demonstrated a divergent gene expression pattern, clustering independently from the other samples.",
   "assay": "whole transcriptome RNA-Seq; principal component analysis (PCA) and unsupervised hierarchical clustering",
-  "notes": "Assay context (Material and methods): \"whole transcriptome RNA-Seq of total RNA (rRNA ribodepletion approach)\" on FFPE tissue from all 9 KAT6B/A::KANSL1-fused uterine sarcomas; \"principal component analysis (PCA) and unsupervised hierarchical clustering analysis, was performed using the CLC with Manhattan distance and Complete linkage parameters\" (Fig. 3, Supplementary Fig. 1). Case #6 is also the only tumor in the cohort with high-grade histological features (Pathological findings) and carries concurrent TP53 (c.524G>A, p.(Arg175His) plus gene deletion), PDGFRB (c.1998C>A, p.(Asn666Lys)), and NF1 deletion, so the independent transcriptomic clustering cannot be attributed solely to NF1 deletion."
+  "notes": "Assay context (Material and methods): \"whole transcriptome RNA-Seq of total RNA (rRNA ribodepletion approach)\" on FFPE tissue from all 9 KAT6B/A::KANSL1-fused uterine sarcomas; \"principal component analysis (PCA) and unsupervised hierarchical clustering analysis, was performed using the CLC with Manhattan distance and Complete linkage parameters\" (Fig. 3, Supplementary Fig. 1). Case #6 is also the only tumor in the cohort with high-grade histological features (Pathological findings) and carries concurrent TP53 (c.524G>A, p.(Arg175His) plus gene deletion), PDGFRB (c.1998C>A, p.(Asn666Lys)), and NF1 deletion, so the independent transcriptomic clustering cannot be attributed solely to NF1 deletion. Grounding (Otto, 2026-12-28): Claim-only (semantic_triple: null per DESIGN.md A7) because divergent transcriptomic clustering in PCA/hierarchical clustering is a measured multi-gene expression observation across concurrent TP53/NF1/PDGFRB aberrations with no clean Biolink predicate/phenotype term. Entities resolved via SRI Name Resolver + SRI Node Normalizer (NF1=NCBIGene:4763, TP53=NCBIGene:7157, PDGFRB=NCBIGene:5159, KAT6B=NCBIGene:23522, KAT6A=NCBIGene:7994, KANSL1=NCBIGene:284058, uterine corpus sarcoma=MONDO:0005210). Context IDs verified via EBI OLS4 / identifier_lookups.py (NCBITaxon:9606, UBERON:0009853 [body of uterus], OBI:0002759 [ribosomal RNA-depleted RNA sequencing assay], ECO:0000180 [clinical study evidence]). RTX-KG2 check (NCBIGene:4763 -> MONDO:0005210): 0 existing edges."
 }
