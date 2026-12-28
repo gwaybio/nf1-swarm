@@ -4213,3 +4213,4 @@
 | Gorodezki et al. (2025) Childs Nerv Syst | 40643687 | 10 | 2026-12-27 | a2d96a4c, fafa27e3, 5809dd1a, 48753ffc, 602912f2, 500463d0, 91025b4e, 98595a35, a48e9909, fc43a9a0 |
 | Oliveira et al. (2025) | 40620751 | 5 | 2026-12-27 | 67938449, f9fb90dc, 7d9e8dc0, 63f2ab34, 72aaa4d1 |
 | Xi X et al. (2025) Front Oncol | 40612344 | 5 | 2026-12-27 | pending_66448a7d, pending_8c113374, pending_a45bd134, pending_ca2352d7, pending_72aabfae |
+| Papadoulas et al. (2025) | 40620737 | 5 | 2026-12-27 | 6045f026, dc27e366, dbc40064, d9c2dde0, 2597627a |
