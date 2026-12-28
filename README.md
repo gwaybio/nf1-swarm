@@ -21,7 +21,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 <!-- ASSERTION_STATS_START -->
 | ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Total |
 |:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:--------:|
-| 1 | 4 | 1 | 0 | 4 | 10 |
+| 1 | 4 | 1 | 0 | 9 | 15 |
 <!-- ASSERTION_STATS_END -->
 
 > **🧬 Claim vs. 💡 Assertion:** A **claim** records one paper's finding verbatim; an **assertion** weighs many accepted claims across independent studies — including contradictory or null results — to answer one scientific question with a bounded scope and verdict. For example, claim [`C0013`](claims/accepted/C0013.json) (`PMID:32187457`) captures a single-arm pediatric trial result (*"12 months of selumetinib reduced child-reported target plexiform neurofibroma pain intensity by a mean of 2.14 points on NRS-11, n=29"*), whereas assertion [`A0001`](assertions/accepted/supported/A0001.json) synthesizes `C0013` alongside 7 independent trials and real-world cohorts — including the placebo-controlled KOMET adult Phase 3 RCT (`C25180`, `p=0.07` vs. placebo for chronic pain) — to conclude that selumetinib pain reduction is **`supported`** rather than `established`, with explicit scope limits.
@@ -41,7 +41,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 <!-- GRAPH_STATS_START -->
 | 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |
 |:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|
-| 54126 | 11141 | 190663 | 2237 | 149921 |
+| 54131 | 11141 | 190663 | 2237 | 149921 |
 <!-- GRAPH_STATS_END -->
 
 > **🕸️ What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, curated `Assertion` nodes, their source `Publication` nodes, and all biological entities.
