@@ -12,12 +12,56 @@
   "source_year": 2022,
   "source_date": "2022-04-19",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Retrospective commercial laboratory cohort of 1,727 individuals undergoing hereditary PPGL multigene panel testing (Ambry Genetics, August 2013\u2013December 2019). PMC text contains a double-percent typo (44.0%%) preserved verbatim in source_quote. The subsequent sentence reports all 7 individuals with isolated GIST and a pathogenic variant carried SDHA (5) or SDHB (2) variants.",
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0011719",
+      "label": "Disease",
+      "name": "gastrointestinal stromal tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0100723",
+      "label": "Phenotype",
+      "name": "Gastrointestinal stroma tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:6389",
+      "label": "Gene",
+      "name": "SDHA",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:6390",
+      "label": "Gene",
+      "name": "SDHB",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0017366",
+      "label": "Disease",
+      "name": "hereditary pheochromocytoma-paraganglioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Retrospective commercial laboratory cohort of 1,727 individuals undergoing hereditary PPGL multigene panel testing (Ambry Genetics, August 2013\u2013December 2019). PMC text contains a double-percent typo (44.0%%) preserved verbatim in source_quote. The subsequent sentence reports all 7 individuals with isolated GIST and a pathogenic variant carried SDHA (5) or SDHB (2) variants. Grounding (2026-12-28, Otto): resolved via SRI Name Resolver + SRI Node Normalizer (NCBIGene, MONDO, HP, NCBITaxon) and nf1_core_cache. tissue_id left null (tumor identity belongs in MONDO, not UBERON/CL); assay_id left null (PGLNext multigene NGS + del/dup panel has no single exact OBI term). RTX-KG2 API check (2026-12-28): 0 matches returned for NCBIGene:4763|MONDO:0011719 and NCBIGene:4763|HP:0100723.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "Eleven of the 25 (44.0%%) individuals with GIST had a pathogenic variant (6 SDHA, 3 SDHB, 2 NF1), 4 of whom also had a personal history of PPGL.",
   "bel_notation": null,
@@ -26,12 +70,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
