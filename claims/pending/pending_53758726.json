@@ -7,7 +7,18 @@
   "source_date": "2025-06-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2315",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,12 +29,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spinal cord",
+  "tissue_id": "UBERON:0002240",
   "pending_id": "53758726",
   "claim_text": "Immunoperoxidase staining of an epithelioid malignant peripheral nerve sheath tumour (EMPNST) demonstrated variable S100 expression and lack of Melan-A expression, consistent with a neural lineage tumour.",
   "claim_type": "phenotype_association",
@@ -31,5 +49,5 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "Immunoperoxidase stains showed variable S100 expression, supporting a neuromelanocytic lineage (Figure 5F). However, lack of Melan-A is more consistent with a neural lineage tumour (Figure 5H).",
   "assay": "immunoperoxidase staining",
-  "notes": "Single case report of sporadic thoracic intramedullary EMPNST arising from a schwannoma in a 56-year-old male without NF1 (Case presentation). Figure 5 legend also reports patchy SOX10 staining, desmin negativity in tumour cells, AE1/3 negativity, and a high Ki-67 index of 70%."
+  "notes": "Single case report of sporadic thoracic intramedullary EMPNST arising from a schwannoma in a 56-year-old male without NF1 (Case presentation). Figure 5 legend also reports patchy SOX10 staining, desmin negativity in tumour cells, AE1/3 negativity, and a high Ki-67 index of 70%. Grounding (2026-12-27, SRI Name Resolver + Node Normalizer + RTX-KG2): MONDO:0004540 (epithelioid malignant peripheral nerve sheath tumor); Melan-A (UniProtKB:Q16655) normalized to NCBIGene:2315 (MLANA); NCBITaxon:9606; UBERON:0002240. S100 left unmapped as a polyclonal protein-family IHC marker (not an unambiguous single gene). Claim-only (semantic_triple: null): multi-marker diagnostic IHC profile has no single fitting Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check (NCBIGene:2315|MONDO:0004540): 0 edges."
 }
