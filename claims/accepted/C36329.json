@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "C36329",
   "resurrected_from": null,
   "source_pmid": "PMID:32948135",
   "source_doi": "DOI:10.1186/s12885-020-07397-w",
@@ -7,13 +7,13 @@
   "source_year": 2020,
   "source_date": "2020-09-18",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "identifier": "CHEBI:131592",
       "label": "Drug",
       "name": "3-bromopyruvate",
-      "edge_type": "HAS_OBJECT"
+      "edge_type": "HAS_SUBJECT"
     },
     {
       "identifier": "MONDO:0017827",
@@ -37,7 +37,14 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "3-bromopyruvate",
+    "subject_id": "CHEBI:131592",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -50,15 +57,20 @@
       "event": "grounded",
       "date": "2026-12-27",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-27",
+      "agent": "rey"
     }
   ],
-  "pending_id": "6874b730",
-  "claim_text": "Serum starvation (0.2% FBS vs 10% FBS) significantly enhances the viability-reducing response to 3-bromopyruvate (3-BrPA, 0 to 80 uM) in human NF1-associated MPNST T265 cells (p <= 0.029, CellTiter-Blue assay).",
+  "pending_id": null,
+  "claim_text": "3-bromopyruvate (3-BrPA, 0 to 120 uM for 24 h) does not significantly reduce viability of human NF1-associated MPNST T265 cells compared to human BRGN control fibroblasts (p >= 0.605, CellTiter-Blue assay).",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "knowledge_level": "statistical_association",
-  "source_quote": "Thus, dose response to 3-BrPA treatment is clearly enhanced under starvation (Fig. 6b), but is pronounced at lower doses with significant differences in a range of 20 to 80 μM: 0 to 20 μM in S462 cells (p = 0.029), 0 to 40 μM in NSF1 cells (p ≤ 0.015), and 0 to 80 μM in T265 cells (p ≤ 0.029).",
+  "source_quote": "We found no significant decreases in the viability of T265 cells (p\u2009\u2265\u20090.605). At higher concentrations >\u200960\u2009\u03bcM, control fibroblasts also showed a reduced viability.",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
   "cell_line": "T265",
@@ -66,5 +78,5 @@
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "assay": "CellTiter-Blue cell viability assay",
   "assay_id": "OBI:0003583",
-  "notes": "Results section (Fig. 6a, c); cells pre-incubated 24 h in 0.2% vs 10% FBS prior to 24 h 3-BrPA treatment; starvation sensitized T265 cells across 0 to 80 uM. Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer, Cellosaurus, and EBI OLS4 (OBI/NCBITaxon); claim-only (semantic_triple: null) because serum-starvation sensitization of drug dose-response has no Biolink predicate in edge_constraints.yaml; RTX-KG2 check: 0 edges for CHEBI:131592 or CHEBI:131461 -> MONDO:0017827/MONDO:0018975."
+  "notes": "Results section (Fig. 1a-c); 8x10^3 cells in triplicates treated for 24 h in DMEM with 10% FBS; Mann-Whitney-Wilcoxon U test vs BRGN control fibroblasts (which also showed reduced viability above 60 uM). Negative/null comparison vs control fibroblasts under normal serum. Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer, Cellosaurus, and EBI OLS4 (OBI/NCBITaxon); negative polarity on BENEFICIAL_IN_MODELS_OF; RTX-KG2 check: 0 edges for CHEBI:131592 or CHEBI:131461 -> MONDO:0017827/MONDO:0018975."
 }
