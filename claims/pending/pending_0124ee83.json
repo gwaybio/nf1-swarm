@@ -7,7 +7,18 @@
   "source_year": 2016,
   "source_date": "2016-06-08",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10556",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +58,6 @@
   "knowledge_level": "statistical_association",
   "assay": "dual-probe digital PCR (NF1/RPP30)",
   "source_quote": "Performing the same assay for mixed samples from a DNA with a deletion and a non-deletion DNA, a highly significant linear relation was obtained between the set-up ratio of the two samples and the measured ratio of NF1/RPP30 (P<0.0001), suggesting the high potential of digital PCR in discriminating mosaic deletions.",
-  "notes": "Full text unavailable, extracted from abstract. Mixture proportions, number of replicates, and correlation coefficient are not reported in the abstract.",
+  "notes": "Full text unavailable, extracted from abstract. Mixture proportions, number of replicates, and correlation coefficient are not reported in the abstract. Grounding (otto, 2026-12-28): NF1 (NCBIGene:4763, nf1_core_cache + SRI Node Normalizer) and RPP30 (NCBIGene:10556, SRI Name Resolver taxon NCBITaxon:9606 + SRI Node Normalizer); organism_id grounded to NCBITaxon:9606; assay_id left null (dual-probe digital PCR preserved in assay text). Claim-only (semantic_triple: null, DESIGN.md A7) because this is an assay linearity/methodological validation finding with no fitting Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check (2026-12-28): 0 edges between NCBIGene:4763 and NCBIGene:10556.",
   "pending_id": "0124ee83"
 }
