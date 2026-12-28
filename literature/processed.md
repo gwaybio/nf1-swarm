@@ -4115,3 +4115,4 @@
 | Calvisi et al. (2011) J Hepatol | 21067840 | 4 | 2026-12-27 | pending_abd15cf8, pending_bad0d69c, pending_ddb59630, pending_c216b405 |
 | Lee TJ, Chopra M, Kim RH et al. (2023) Orphanet J Rare Dis | 37710322 | 5 | 2026-12-27 | 809c5125, 95a303ba, 25157216, fbd37c8a, 001298ad |
 | Landers et al. (2020) — J Cancer Sci Clin Ther | 33283192 | 13 | 2026-12-27 | be021ff7, 9d87d141, 053d5eff, 3a23a9e6, 4de50ab3, 944c38be, 7f36974e, 50599c1e, d37526da, 76b4f0d8, b4720943, af6051e3, 75769aa0 |
+| Linke et al. (2020) BMC Cancer | 32948135 | 10 | 2026-12-27 | 653d28da, 157859cb, 48463ef9, f7e177fd, 49b3a76c, 6874b730, a6ba78b0, 5d0d4b02, 8be4ab45, f5ed4de4 |
