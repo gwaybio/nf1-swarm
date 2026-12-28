@@ -4609,3 +4609,4 @@
 | Guo X et al. (2018) J Vis Exp | 30199013 | 1 | 2026-12-27 | 8eda238a |
 | Lasam G, Lasam M (2018) | 29904455 | 3 | 2026-12-27 | pending_3bcd45f5, pending_8789fa69, pending_13089a00 |
 | Taranu et al. (2018) Int J Mol Sci | 29966337 | 1 | 2026-12-27 | pending_a8a606a0 |
+| Du Y, Lu T, Huang S et al. (2018) Cancer Commun (Lond) — primary case report and whole-exome sequencing study of a sporadic grade I brain meningioma and its synchronous pulmonary metastasis driven by a somatic NF2 (neurofibromin 2) L125fs frameshift deletion and YAP1 elevation in a 58-year-old male (PMC5993143 full text read; no ErratumIn; 100% NF2/meningioma study with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 in abstract, full text, MeSH, or all 39 PubMed references; queued due to abstract phrasing 'neurofibromin 2 gene'; out of scope, 0 NF1 claims) | 29764516 | 0 | 2026-12-27 | 0 claims |
