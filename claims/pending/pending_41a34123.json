@@ -7,9 +7,46 @@
   "source_date": "2024-02-13",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "carboplatin",
+    "subject_id": "CHEBI:31355",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "hypersensitivity reaction disease",
+    "object_id": "MONDO:0000605"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "name": "carboplatin",
+      "edge_type": "HAS_SUBJECT",
+      "identifier": "CHEBI:31355"
+    },
+    {
+      "label": "Disease",
+      "name": "hypersensitivity reaction disease",
+      "edge_type": "HAS_OBJECT",
+      "identifier": "MONDO:0000605"
+    },
+    {
+      "label": "Drug",
+      "name": "vincristine",
+      "edge_type": "HAS_OBJECT",
+      "identifier": "CHEBI:28445"
+    },
+    {
+      "label": "Disease",
+      "name": "optic pathway glioma",
+      "edge_type": "HAS_OBJECT",
+      "identifier": "MONDO:0016167"
+    },
+    {
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT",
+      "identifier": "MONDO:0018975"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,9 +56,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway",
   "pending_id": "41a34123",
   "claim_text": "Among 12 children with optic pathway glioma treated with carboplatin-based chemotherapy (7 monotherapy, 5 with vincristine) in a 30-patient cohort (23.3% with clinical NF1), carboplatin hypersensitivity occurred in 28.5% of patients without severe reactions, permitting continued carboplatin therapy.",
@@ -30,5 +73,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Overall, 12 patients (40%) received chemotherapy, all of them with carboplatin: seven as monotherapy and 5 in combination with vincristine. Hypersensitivity to carboplatin was presented in 28.5% of the patients. No severe cases were reported, and patients were able to continue treatment with carboplatin.",
-  "notes": "Mixed cohort n=30 pediatric OPG patients (23.3% clinically diagnosed NF1, 76.6% non-NF1). Paper reports 28.5% hypersensitivity without giving the exact numerator."
+  "notes": "Mixed cohort n=30 pediatric OPG patients (23.3% clinically diagnosed NF1, 76.6% non-NF1). Paper reports 28.5% hypersensitivity without giving the exact numerator. [Otto 2026-12-27] Grounded via SRI Name Resolver + SRI Node Normalizer (CHEBI/MONDO/NCBITaxon, 2026-12-27): CHEBI:31355 (carboplatin) HAS_ADVERSE_EVENT MONDO:0000605 (hypersensitivity reaction disease), with CHEBI:28445 (vincristine), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606; tissue_id left null (optic pathway spans multiple UBERON structures). RTX-KG2 check (CHEBI:31355|MONDO:0000605): 0 matches."
 }
