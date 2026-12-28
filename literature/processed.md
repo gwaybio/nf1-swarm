@@ -4959,3 +4959,4 @@
 | Grübel et al. (2026) Cancers (Basel) | 42192878 | 10 | 2026-12-28 | 9779a09f, 7babc625, 0fa43c60, cae10a5e, 92cc2ea4, eddf6728, 0de186b8, 6f0a058f, 80384bc9, 0c72699a |
 | Ma S, Li Y, Fei T et al. (2026) Int J Mol Sci | 41977403 | 5 | 2026-12-28 | pending_ccf09a93, pending_b291ebfd, pending_0dc94a63, pending_d9795c91, pending_a65791a9 |
 | Al-Mistarehi AH et al. (2025) Cancers (Basel) | 40563647 | 8 | 2026-12-28 | 2fd18113, e81f9ea7, 76e413de, 54eebea8, 84521e85, c24467ec, e606823b, aabbd36d |
+| Wang HM, Hsu YC, Lee KW et al. (2006) — Kaohsiung J Med Sci | 17000448 | 2 | 2026-12-28 | 4d602bc8, c68cab09 |
