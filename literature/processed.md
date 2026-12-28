@@ -4632,3 +4632,4 @@
 | Itawi et al. (2017) Cureus | 29147633 | 4 | 2026-12-27 | 90427ffa, 4632d791, 8997d051, 6172d9db |
 | Gálvez JL, Errando CL, Serrano S et al. (2017) — Sultan Qaboos Univ Med J | 29372092 | 2 | 2026-12-27 | 3000edf3, 608442e0 |
 | Tripathy et al. (2010) Case Rep Neurol | 20671860 | 3 | 2026-12-27 | 11ba1137, 9da057e0, 43374c19 |
+| Zakzouk A et al. (2014) Int J Surg Case Rep | 25123649 | 4 | 2026-12-27 | pending_88350b40, pending_f247d937, pending_bc4323eb, pending_f9aa87d1 |
