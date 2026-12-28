@@ -4547,3 +4547,4 @@
 | Momen et al. (2020) Front Neurol | 32351443 | 2 | 2026-12-27 | pending_2765df65, pending_6347e520 |
 | Coleman DM et al. (2021) — J Vasc Surg | 32276022 | 2 | 2026-12-27 | 87a2aaab, a85249e5 |
 | Tian W, Hu W, Shi X et al. (2020) — Oncol Lett | 32256810 | 3 | 2026-12-27 | pending_9db3f373, pending_c0b56e70, pending_5642aaa4 |
+| Sanchez-Martin C, Menon D, Moroni E et al. (2021) — Antioxid Redox Signal | 32438819 | 16 | 2026-12-27 | 56944131, b9fb9204, 0dd0587c, 13b3518d, c3e1dad4, 622d4be6, f773be33, 3061d23b, 83aa4de7, a763d386, 1cda4417, a3de7eda, 511a5f3c, d0f7d934, 43f8b1cc, 5817f554 |
