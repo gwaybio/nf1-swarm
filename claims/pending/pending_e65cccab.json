@@ -13,12 +13,39 @@
   "source_date": "2020-03-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Patient NF1 diagnosis and demographics anchored in Case Report paragraph 1: \"A 23-year-old male patient with a history of asthma, NF1 and major depression presented to the emergency department (ED) due to persistent vomiting, epigastric pain, dizziness and fever in the last 2 days.\" Pre-operative CT showed an approximately 6 cm duodenal tumour; resection margins were tumour-free and tissue cells were positive for CAM 5.2, synaptophysin, and chromogranin A.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100634",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015063",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005438",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Patient NF1 diagnosis and demographics anchored in Case Report paragraph 1: \"A 23-year-old male patient with a history of asthma, NF1 and major depression presented to the emergency department (ED) due to persistent vomiting, epigastric pain, dizziness and fever in the last 2 days.\" Pre-operative CT showed an approximately 6 cm duodenal tumour; resection margins were tumour-free and tissue cells were positive for CAM 5.2, synaptophysin, and chromogranin A. Grounded 2026-12-27 (Otto) via SRI Name Resolver + Node Normalizer + EBI OLS4 (MONDO, HPO, UBERON, NCBITaxon, OBI): MONDO:0018975 (neurofibromatosis type 1), MONDO:0015063 (duodenal neuroendocrine tumor, well differentiated, low or intermediate grade), HP:0100634 (Neuroendocrine neoplasm), MONDO:0005438 (metastatic malignant neoplasm in the lymph nodes); context NCBITaxon:9606 (Homo sapiens), UBERON:0002114 (duodenum), OBI:0002564 (histopathology assay). RTX-KG2 edge check (MONDO:0018975|HP:0100634, MONDO:0018975|MONDO:0015063): 0 existing edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neuroendocrine neoplasm",
+    "object_id": "HP:0100634"
+  },
   "source_quote": "The pathology report revealed a duodenal NET—pTNM T3N1 G2 (moderately differentiated, 5 mitoses per 10 high power fields and Ki-67 of 4.7%) that invaded the pancreatic head, with 10 metastatic nodes from the 14 analysed and multiple lymphovascular and perineural invasion.",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +53,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "duodenum",
-  "assay": "histopathology"
+  "tissue_id": "UBERON:0002114",
+  "assay": "histopathology",
+  "assay_id": "OBI:0002564"
 }
