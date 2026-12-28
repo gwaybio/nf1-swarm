@@ -13,12 +13,34 @@
   "source_date": "2025-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "notes": "Johns Hopkins single-institution retrospective cohort (11/2017-01/2024; IRB00442172; adult patients >=18 years; 38 sequenced gliosarcoma samples [29 primary, 7 secondary, 2 unspecified] compared against contemporary institutional IDH-wildtype glioblastoma cohort [492 clinical cohort patients total; sequenced glioblastoma subset count not stated in main text]) assayed on the institutional >400-gene NGS Solid Tumor Panel (Methods, 'Genomic characterization of institutional patients', 'Statistical analyses'; Results, 'Genomic landscape of gliosarcoma', Fig. 1b). Exact NF1 alteration percentages per group are displayed in Fig. 1a/b (image not accessible as text in PMC XML) and not stated numerically in the text.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016681",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0850335",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Johns Hopkins single-institution retrospective cohort (11/2017-01/2024; IRB00442172; adult patients >=18 years; 38 sequenced gliosarcoma samples [29 primary, 7 secondary, 2 unspecified] compared against contemporary institutional IDH-wildtype glioblastoma cohort [492 clinical cohort patients total; sequenced glioblastoma subset count not stated in main text]) assayed on the institutional >400-gene NGS Solid Tumor Panel (Methods, 'Genomic characterization of institutional patients', 'Statistical analyses'; Results, 'Genomic landscape of gliosarcoma', Fig. 1b). Exact NF1 alteration percentages per group are displayed in Fig. 1a/b (image not accessible as text in PMC XML) and not stated numerically in the text. Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer + nf1_core_cache (NF1=NCBIGene:4763; gliosarcoma=MONDO:0016681; IDH-wildtype glioblastoma=MONDO:0850335; human=NCBITaxon:9606; brain=UBERON:0000955; ECO:0000180 verified via identifier_lookups.py; assay_id left unset as institutional NGS Solid Tumor Panel has no exact OBI mapping). RTX-KG2 edge check (2026-12-28): 0 existing edges for NCBIGene:4763|MONDO:0016681 and NCBIGene:4763|MONDO:0850335.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gliosarcoma",
+    "object_id": "MONDO:0016681"
+  },
   "bel_notation": null,
   "source_quote": "Notably, EGFR was more commonly altered in glioblastoma (p-adj = 0.00055) whereas NF1, PTEN, and TP53 were more commonly altered in gliosarcoma (p-adj = 0.00055, 0.047, and 0.0035, respectively).",
   "curation_history": [
@@ -26,11 +48,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "institutional next generation sequencing (NGS) Solid Tumor Panel (>400 cancer-related genes)"
 }
