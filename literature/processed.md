@@ -4266,3 +4266,4 @@
 | Zhang C, Saibaidula Y, Luo Y et al. (2025) — Biomed Rep | 39720298 | 4 | 2026-12-27 | 44eab79e, 659fc3a1, 53868972, 338b3235 |
 | Li CY, Liu AP, Mo S et al. (2024) Transl Pediatr — two-center pediatric case series of 5 children with germline mismatch repair (MMR) gene mutations and tumors (4 CMMRD: 2 MSH6, 1 MLH1, 1 clinical CMMRD by MSH6 IHC; 1 Lynch syndrome: MSH2; PMC11543129 full text read; no ErratumIn; zero NF1 patients, NF1 testing, or primary NF1 biology/clinical outcomes reported; NF1 and Watson syndrome mentioned only in background/discussion/Table 3 as CALM differential diagnoses; out of scope, 0 NF1 claims) | 39524392 | 0 | 2026-12-27 | 0 claims |
 | Almusallam AF et al. (2025) | 39662371 | 4 | 2026-12-27 | a6a0c907, ccd31d9d, 12446b99, 29c94600 |
+| Jaheddine F, Sfar K, Bouanane R et al. (2025) | 39619681 | 4 | 2026-12-27 | pending_7eb47a5a, pending_bdd5708d, pending_04c643c0, pending_3bbf9e1b |
