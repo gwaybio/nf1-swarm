@@ -5083,3 +5083,4 @@
 | Sumiyoshi et al. (2018) | 29575648 | 9 | 2026-12-28 | e7798901, 254afb10, 516dcb4a, 69b35e28, eb7b7e73, 80851dc1, bb63b0ff, 3ca9baa5, 1182da78 |
 | Patil PA et al. (2018) J Cytol Histol | 31093468 | 3 | 2026-12-28 | 03d43dc4, cb09c757, 33266b16 |
 | Kumari et al. (2018) Oncotarget | 29805750 | 10 | 2026-12-28 | beb9ec4c, 3be94a48, eb27b582, b204abfd, ba357e34, 0ecc8ecb, 06c99b68, a2b8cb5e, b35151ca, 5b8dbf6a |
+| Madhankumar et al. (2018) PLoS One | 29304038 | 12 | 2026-12-28 | 2746e134, be3b27fc, 20da1d4e, 30e69c47, 982a28a7, 20cefa18, 3be18cbe, 5fdb13cc, abda8b64, cd6a53f3, ac50594a, d431c2fe |
