@@ -5008,3 +5008,4 @@
 | Dhital et al. (2025) | 39895689 | 11 | 2026-12-28 | 4689aaa9, d0066a1c, 4aa98b44, 9c622be3, bf9b58eb, f42b597d, 63330f2b, 272a5986, 8a6bdda1, 2530474f, 6eff9882 |
 | Cero et al. (2025) | 39511408 | 17 | 2026-12-28 | 44f79937, d4c8c421, 3bc403da, 5df8b2b0, f9cedd0f, d7745a9f, e1ff62d2, 78a2118c, 7115b38c, 7715a640, 4714e235, 3aadfe23, 3f88d565, e7228666, ea42e57f, f73a6635, 83d12da5 |
 | Agrawal A et al. (2024) — Indian Dermatol Online J | 38283024 | 4 | 2026-12-28 | a0b75870, 06c54ddc, 119477f2, 9995cc57 |
+| Gampala S, Moon HR, Wireman R et al. (2024) | 38311014 | 9 | 2026-12-28 | 04195d4a, 4fedd336, 781bad86, 881e1013, 63d8bc42, 190d5e40, 666adbfd, ff431a32, ac036705 |
