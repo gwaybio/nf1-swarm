@@ -4832,3 +4832,4 @@
 | Paul LK (2011) J Neurodev Disord | 21484594 | 13 | 2026-12-28 | 0fee29da, 32abe38b, 0b67413e, 8f38861f, e99a0a98, 2f157d8c, 575ba1b3, 1a4ee7ee, 1a9c2f5c, f670e268, 2a34f46e, feca5818, 0e22f00c |
 | Kumar CA et al. (2011) Ann Saudi Med | 21293068 | 4 | 2026-12-28 | f4531ee0, eec85c04, 137c718a, 64d8ddf9 |
 | Bitel CL et al. (2010) | 21139978 | 2 | 2026-12-28 | 4004a3d3, 7fe6b89e |
+| van Veghel-Plandsoen et al. (2011) Eur J Hum Genet | 21487440 | 2 | 2026-12-28 | c21feb8f, 5981dd73 |
