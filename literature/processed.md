@@ -5332,3 +5332,4 @@
 | Veith et al. (2025) | 40191916 | 3 | 2026-12-28 | pending_29e517b2, pending_024504fc, pending_8f9d7d0b |
 | Nagano et al. (2025) Laryngoscope Investig Otolaryngol | 40061205 | 1 | 2026-12-28 | pending_038ad09b |
 | Preda AC et al. (2025) Int J Mol Sci | 40244261 | 6 | 2026-12-28 | a8a49b22, 259ac6ad, 76687d59, 55716629, d019244c, fc46c2f4 |
+| Ashok Kumar et al. (2025) | 40452844 | 1 | 2026-12-28 | pending_d70d62fa |
