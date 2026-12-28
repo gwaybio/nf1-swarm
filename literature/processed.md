@@ -4186,3 +4186,4 @@
 | Dietz et al. (2025) J Spine Surg | 41509831 | 1 | 2026-12-27 | eb2b3950 |
 | Bekiesińska-Figatowska et al. (2025) — Pol J Radiol | 41584556 | 4 | 2026-12-27 | 32b3d97d, a32e0b6f, b27ac8de, 838e72ab |
 | Fuentes Bolanos et al. (2026) Cancer | 41457435 | 2 | 2026-12-27 | 4bbd9e76, 4615c4ca |
+| Ates K, Ozturk M, Esener Z et al. (2025) Mol Syndromol | 41496802 | 3 | 2026-12-27 | 747af592, 3974845f, fabb5433 |
