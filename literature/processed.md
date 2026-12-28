@@ -4291,3 +4291,4 @@
 | Khan AA, Ahuja S, Zaheer S (2024) Indian J Otolaryngol Head Neck Surg — sporadic non-NF1 pediatric high-grade MPNST of the nasal sinuses, maxilla, and orbit in a 7-year-old child (PMC11306660 XML full text publisher-restricted, no local PDF; no ErratumIn; abstract explicitly states case is unrelated to Neurofibromatosis 1; out of scope, 0 NF1 claims) | 39130290 | 0 | 2026-12-27 | 0 claims |
 | Guo Y, Ma N, Chen S et al. (2025) — JAAD Case Rep | 40918552 | 4 | 2026-12-27 | 8c2febcf, 668dda7d, f7dd4aca, 940ba29b |
 | Moghrabi et al. (2024) Asia Ocean J Nucl Med Biol | 39050237 | 4 | 2026-12-27 | fc81d6eb, e9bd1e8b, 827d468d, a1b4ff00 |
+| Amri et al. (2024) | 39015197 | 2 | 2026-12-27 | f6735564, 430d2a09 |
