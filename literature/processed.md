@@ -4157,3 +4157,4 @@
 | Kim CH (2013) | 23730615 | 4 | 2026-12-27 | 619f76e6, 9585b0b9, f709f1ee, 286e705f |
 | Hindy et al. (2012) Case Rep Gastroenterol | 22423240 | 2 | 2026-12-27 | 880b754b, 246e975f |
 | Donk W et al. (2011) World J Gastroenterol | 22025885 | 4 | 2026-12-27 | 435a2831, c149afbe, 63acef19, fdfea668 |
+| Boto J, Boudabbous S, Lobrinus JA et al. (2015) J Radiol Case Rep — solitary neurofibroma of the spermatic cord case report in a 38-year-old man without NF1 (PMC4638375 full text read; no ErratumIn; dermatology workup showed an isolated 9x4 cm cafe au lait spot on the posterior right thigh with no cutaneous/plexiform neurofibromas, axillary/inguinal freckling, or Lisch nodules and NF1 was deemed very unlikely; no NF1 genetic testing or primary NF1 biology/outcomes reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 26622934 | 0 | 2026-12-27 | 0 claims |
