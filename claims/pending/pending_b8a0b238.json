@@ -7,17 +7,47 @@
   "source_year": 2016,
   "source_date": "2016-05-07",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "selumetinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,6 +58,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "source_quote": "At this dose selumetinib was well tolerated and all dose-limiting toxicities were reversible. Plexiform neurofibroma volume decreases were observed in more than 50% of the patients and associated with clinical improvement in some patients.",
-  "notes": "Conference proceedings summary of Brigitte Widemann's presentation (Clinical Trials in RASopathies section: 'Brigitte Widemann described results from the NCI phase I trial of selumetinib, a specific MEK inhibitor, in children with NF1 and inoperable plexiform neurofibromas [Widemann et al., 2014b]'; preceding sentence notes 'The maximum tolerated dose of selumetinib in this trial was 60% of the recommended dose for adults with solid cancers'; NCT01362803 noted in Collaborations section). Cited reference Widemann et al. 2014b is an ASCO conference abstract without a PMID."
+  "notes": "Conference proceedings summary of Brigitte Widemann's presentation (Clinical Trials in RASopathies section: 'Brigitte Widemann described results from the NCI phase I trial of selumetinib, a specific MEK inhibitor, in children with NF1 and inoperable plexiform neurofibromas [Widemann et al., 2014b]'; preceding sentence notes 'The maximum tolerated dose of selumetinib in this trial was 60% of the recommended dose for adults with solid cancers'; NCT01362803 noted in Collaborations section). Cited reference Widemann et al. 2014b is an ASCO conference abstract without a PMID. | Grounding (otto, 2026-12-28): Resolved via SRI Name Resolver + Node Normalizer (2026-12-28) and nf1_core_cache: CHEBI:90227 (selumetinib), MONDO:0003304 (plexiform neurofibroma; canonical Node Normalizer mapping for HP:0009732), MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606 (Homo sapiens). RTX-KG2 check (2026-12-28) for CHEBI:90227-MONDO:0003304, CHEBI:90227-HP:0009732, and CHEBI:90227-MONDO:0018975 returned 0 edges. Grounded semantic_triple CHEBI:90227 TREATS MONDO:0003304 (biolink:treats) for clinical tumor volume reduction and clinical improvement; NCT01362803 kept in notes only (mentioned in Collaborations section rather than the quoted summary)."
 }
