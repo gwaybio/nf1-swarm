@@ -4994,3 +4994,4 @@
 | Li T, Xiao S, Sun M et al. (2025) | 40030145 | 4 | 2026-12-28 | 89dab852, 38ea4c97, d919ec23, 8f79fc3a |
 | Mohammed MM et al. (2024) Front Oncol | 39534097 | 4 | 2026-12-28 | afe8f87c, 9ade1a24, 12f90076, 340931b3 |
 | Noguchi T, Ariga S, Moku R et al. (2025) — JCO Precis Oncol | 39823560 | 4 | 2026-12-28 | 6cc1c928, 3745b950, f26b309e, 47c528fc |
+| Lee J, Choi E, Kim H et al. (2025) | 40002695 | 14 | 2026-12-28 | ed576f56, d50f47e4, b8004b65, c29a718a, b607a46a, e2863833, ef8f9c9a, 91a55e48, d252f2da, 1f296422, 629f389d, f3cf382c, ac76db8a, 0f77fc61 |
