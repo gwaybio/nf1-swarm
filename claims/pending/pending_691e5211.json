@@ -12,12 +12,45 @@
   "source_year": 2013,
   "source_date": "2013-01-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, 64-year-old male with NF1; Abstract and Case Report). Reported dosing was 'Imatinib mesylate at a daily dose of 75 mg/kg for 4 weeks' (Case Report and Discussion; note likely dosing-unit typo in the paper for an adult patient) with no reported side effects ('He had no side effects from the drug', Discussion). On repeat LDDST with CRH stimulation 4 months post-treatment, day 3 cortisol suppressed to 27 nmol/L in prose (Table 2 reports 23, 24, and 29 nmol/L at 0, 15, and 30 min) and ACTH was < 5 ng/L, compared with pre-treatment day 3 cortisol 427 nmol/L and ACTH 10 ng/L (Table 1).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020527",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, 64-year-old male with NF1; Abstract and Case Report). Reported dosing was 'Imatinib mesylate at a daily dose of 75 mg/kg for 4 weeks' (Case Report and Discussion; note likely dosing-unit typo in the paper for an adult patient) with no reported side effects ('He had no side effects from the drug', Discussion). On repeat LDDST with CRH stimulation 4 months post-treatment, day 3 cortisol suppressed to 27 nmol/L in prose (Table 2 reports 23, 24, and 29 nmol/L at 0, 15, and 30 min) and ACTH was < 5 ng/L, compared with pre-treatment day 3 cortisol 427 nmol/L and ACTH 10 ng/L (Table 1). [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (2026-12-27): imatinib mesylate -> CHEBI:45783 (imatinib, canonical active moiety; salt form CHEBI:31690 imatinib methanesulfonate), ectopic Cushing syndrome -> MONDO:0020527 (see also MONDO:0043472 ectopic ACTH secretion syndrome), neurofibromatosis type 1 -> MONDO:0018975, plexiform neurofibroma -> MONDO:0003304, malignant peripheral nerve sheath tumor -> MONDO:0017827; context: human -> NCBITaxon:9606, retroperitoneum -> UBERON:0003693 (retroperitoneal space); assay left ungrounded (no single OBI term). Triple: CHEBI:45783 TREATS MONDO:0020527 (positive, clinical case report of biochemical resolution). RTX-KG2 check (2026-12-27): 0 edges for CHEBI:45783|MONDO:0020527, CHEBI:45783|MONDO:0043472, and CHEBI:45783|MONDO:0018912.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "imatinib",
+    "subject_id": "CHEBI:45783",
+    "predicate": "TREATS",
+    "object": "ectopic Cushing syndrome",
+    "object_id": "MONDO:0020527",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "In view of the available literature and role of c-kit signalling in neurofibromatosis, he was treated with Imitinib. Four months after the treatment his Cushings had resolved on biochemical testing.",
   "bel_notation": null,
@@ -26,11 +59,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "retroperitoneum",
+  "tissue_id": "UBERON:0003693",
   "assay": "low dose dexamethasone suppression test with CRH stimulation"
 }
