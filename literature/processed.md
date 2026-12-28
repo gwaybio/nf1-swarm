@@ -4969,3 +4969,4 @@
 | Zhu et al. (2026) J Clin Invest | 41766654 | 17 | 2026-12-28 | 7648cdae, 18380baa, ad84b8fa, 1cfc79a6, 6e823359, 5e0fc53e, 79ecca96, 7f461245, 0faf6325, 05fb47bf, 729cfb45, 70d015ba, 07b0fc89, c74fd912, e586db8d, 51216c48, 0d9fe9ce |
 | Park YH, Park SW, Kim JW et al. (2025) | 41413429 | 4 | 2026-12-28 | 1f266507, 1422e08c, 24fd9d67, 8ee942be |
 | Chino & Tsuruhara (1968) | 4974277 | 7 | 2026-12-28 | ede4ff58, 33542332, 2a9cd39d, 7209d792, cb989e6b, 3b5208fe, 3be269c1 |
+| Xiao et al. (2025) — Neurol Med Chir (Tokyo) | 40967773 | 6 | 2026-12-28 | 78e5fa3a, 1774586e, 6aba9f4f, 565b2fad, a9b975e9, 26fb3e27 |
