@@ -5376,3 +5376,4 @@
 | Cokpinar et al. (2024) — J Clin Med | 39685930 | 5 | 2026-12-28 | pending_6e683da6, pending_1e9bf074, pending_27efcf9a, pending_33690964, pending_33a6e6ea |
 | Lider-Burciulescu et al. (2024) | 39673085 | 4 | 2026-12-28 | pending_38a8b2a5, pending_8b068862, pending_ac64d494, pending_b2e0b8e1 |
 | Cabanillas et al. (2024) JAMA Oncol | 39446377 | 5 | 2026-12-28 | fa43dac7, 26d24403, 395c7531, 9a554470, aa8d3504 |
+| Kardani et al. (2025) | 39896074 | 12 | 2026-12-28 | 6db699f0, 896bdffd, 1765a9d3, 9ea62ffa, 4b1e1bda, cf093cdf, 7afa2e9b, 399105eb, 2f41c1cd, f466be2e, 33293cf5, def4ece1 |
