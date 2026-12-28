@@ -4546,3 +4546,4 @@
 | Gripp KW, Baker L, Robbins KM et al. (2020) Eur J Hum Genet | 32499600 | 2 | 2026-12-27 | pending_cc32c58f, pending_8db81988 |
 | Momen et al. (2020) Front Neurol | 32351443 | 2 | 2026-12-27 | pending_2765df65, pending_6347e520 |
 | Coleman DM et al. (2021) — J Vasc Surg | 32276022 | 2 | 2026-12-27 | 87a2aaab, a85249e5 |
+| Tian W, Hu W, Shi X et al. (2020) — Oncol Lett | 32256810 | 3 | 2026-12-27 | pending_9db3f373, pending_c0b56e70, pending_5642aaa4 |
