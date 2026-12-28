@@ -9,14 +9,53 @@
   "status": "pending",
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "ATF4",
+    "subject_id": "UniProtKB:P18848",
+    "predicate": "ACTIVATES",
+    "object": "MTHFD2",
+    "object_id": "UniProtKB:P13995"
+  },
+  "bel_notation": "p(HGNC:ATF4) -> p(HGNC:MTHFD2)",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P18848",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P13995",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-380994",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MeWo",
+  "cell_line_id": "CVCL_0445",
   "cell_type": "melanoma cell",
   "genotype": "NF1Q1336*",
   "curation_history": [
@@ -24,6 +63,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "7a50a540",
@@ -33,6 +77,7 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "assay": "Western blot analysis",
+  "assay_id": "OBI:0000854",
   "source_quote": "Bottom: Relative quantification of MTHFD2 protein following indicated treatment in WM3406 cells (left) and MeWo cells (right) (n = 3), showing that ATF4 depletion suppresses MTHFD2 expression and supporting MTHFD2 as a downstream effector of ATF4 signaling.",
-  "notes": "Results (Fig. 4e): n = 3, two-way ANOVA; text notes 'knockdown of ATF4 led to a decrease in MTHFD2 protein, while MTHFD1, which is independent of ATF4, remained unaffected (Fig. 4e).'"
+  "notes": "Results (Fig. 4e): n = 3, two-way ANOVA; text notes 'knockdown of ATF4 led to a decrease in MTHFD2 protein, while MTHFD1, which is independent of ATF4, remained unaffected (Fig. 4e).' | Grounded by Otto (2026-12-28): UniProtKB:P18848 (ATF4) ACTIVATES UniProtKB:P13995 (MTHFD2); Protein->Protein matches edge_constraints.yaml v2.2 ACTIVATES. RTX-KG2c check: UniProtKB:P18848|UniProtKB:P13995 (0 edges), NCBIGene:468|NCBIGene:10797 (0 edges). Related nodes: Protein UniProtKB:P18848 (HAS_SUBJECT; normalizes to NCBIGene:468 in SRI, retained as UniProtKB for Protein domain), Protein UniProtKB:P13995 (HAS_OBJECT; normalizes to NCBIGene:10797 in SRI, retained as UniProtKB for Protein range), Pathway REACT:R-HSA-380994 (ATF4 activates genes in response to endoplasmic reticulum stress), Gene NCBIGene:4763 (NF1), Disease MONDO:0005105 (melanoma), CellLine CVCL_0445 (MeWo). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0445 (MeWo), cell_type_id left null (tumor identity in MONDO:0005105), genotype_id left null, assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. Sources (accessed 2026-12-28): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), Cellosaurus API, NCBI Taxonomy, EBI OLS4 (OBI/ECO), RTX-KG2c PloverDB."
 }
