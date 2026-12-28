@@ -4444,3 +4444,4 @@
 | Devic et al. (2022) Eur Radiol Exp | 35301607 | 3 | 2026-12-27 | pending_a55a928e, pending_db1b5de9, pending_94c36a16 |
 | Mohd Ramli et al. (2021) | 35262048 | 3 | 2026-12-27 | cf4bbc44, 42a6b47c, 45737feb |
 | Greenblatt et al. (2022) | 35325978 | 9 | 2026-12-27 | f0958090, cc549e6d, 4584a2ae, 84848a7b, 51a54529, 99aedbd0, d07dda6b, c33c0983, 84dbd2b9 |
+| Hol JA, Kuiper RP, van Dijk F et al. (2022) — J Clin Oncol | 35230882 | 1 | 2026-12-27 | pending_9c995e14 |
