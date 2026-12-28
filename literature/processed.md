@@ -4352,3 +4352,4 @@
 | Vilanilam GK, Nayar D, Pandey I et al. (2024) Neuroradiol J — sporadic non-NF1 recurrent malignant triton tumor in the carotid sheath in a 33-year-old male without personal or familial history of neurofibromatosis (PMC11138328 XML full text publisher-restricted, PMC HTML reCAPTCHA-gated, Europe PMC 500, no local PDF; no ErratumIn; MeSH lacks Neurofibromatosis 1; abstract explicitly describes a sporadic case in the absence of neurofibromatosis and mentions NF1 only in background; out of scope, 0 NF1 claims) | 37608426 | 0 | 2026-12-27 | 0 claims |
 | Salem et al. (2023) Surg Neurol Int | 37560595 | 4 | 2026-12-27 | pending_6a54e81b, pending_4fc0310a, pending_a4e78e21, pending_b1afe32b |
 | Grünberger et al. (2023) J Clin Med | 37568383 | 7 | 2026-12-27 | pending_e510fafd, pending_da8adeb8, pending_04dc696c, pending_1bd76718, pending_4bbc236f, pending_c507ca7c, pending_b90082b5 |
+| Nery et al. (2023) | 37560581 | 2 | 2026-12-27 | fce5a94e, 56859f24 |
