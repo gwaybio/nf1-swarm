@@ -4723,3 +4723,4 @@
 | Mobashir et al. (2015) Int Arch Otorhinolaryngol | 26491483 | 5 | 2026-12-28 | 3ce7afc5, 6a4a75fa, cab34642, 8717df51, 50497412 |
 | Stevenson DA, Schill L, Schoyer L et al. (2016) Am J Med Genet A | 27155140 | 4 | 2026-12-28 | f7848ab8, 7c30f22b, b8a0b238, 38f50671 |
 | Koelsch et al. (2015) G3 (Bethesda) | 26530423 | 8 | 2026-12-28 | 241b69e3, f2885fed, ec5b021f, 19cbc33b, af2b8b9c, 32c4d40a, 5182f09b, b0186954 |
+| Mahfoudhi M, Khaled K (2015) | 26301012 | 3 | 2026-12-28 | 27bb1013, 1eed0211, 505e8490 |
