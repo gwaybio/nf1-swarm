@@ -16,7 +16,28 @@
   "source_quote": "Others included FGFR1 [4 (0.80) vs 3189 (4.44) OR 0.17/p<0.05], KEAP1 [15 (2.98) vs 9711 (13.51) OR 0.20/p<0.05], KMT2D [10 (1.99) vs 4690 (6.53) OR 0.29/p<0.05], KRAS [12 (2.39) vs 22226 (30.92) OR 0.05/p<0.05], MDM2 [45 (8.95) vs 3083 (4.29) OR 2.20/p<0.05], MET [6 (1.19) vs 3772 (5.25) OR 0.22/p<0.05], NF1 [10 (1.99) vs 5791 (8.06) OR 0.23/p<0.05], NSD3 [5 (0.99) vs 3583 (4.98) OR 0.19/p<0.05], PBRM1 [3 (0.60) vs 1671 (2.32) OR 0.25/p=0.03], PIK3CA [13 (2.58) vs 8231 (11.45) OR 0.21/p<0.05], RB1 [20(3.98) vs 5988 (8.33) OR 0.46/p<0.05], SMARC4 [10 (1.99) vs 5019 (6.98) OR 0.27/p<0.05], SOX2 [3 (0.60) vs 4553 (6.33) OR 0.09/p<0.05], STK11 [12 (2.39) vs 11641 (16.20) OR 0.13/p<0.05], TERC [12 (2.39) vs 3357 (4.67) OR 0.50/p=0.05], TP53 [211 (41.95) vs 50329 (70.02) OR 0.31/p<0.05], and ZNF703 [6 (1.19) vs 2650 (3.69) OR 0.32/p<0.05]. SETD2 [54 (10.74) vs 2078 (2.89) OR 4.05/p<0.05] was the only marker that was elevated in RETfus+ NSCLC.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5979",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,23 +46,28 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "hybrid capture-based comprehensive genomic profiling (FoundationOneCDx)",
   "assay_id": null,
   "variant": null,
-  "notes": "Results paragraph opens: 'On analyzing potentially targetable GAs, most alterations were found in lower frequency in the RETfus+ vs RETfus- cohort.' Table 1 ('Genomic alterations') reports denominators Total N = 503 (RET+EGFR-) vs 71,876 (RET-) for NF1 (10 [1.99%] vs 5,791 [8.06%], OR 0.23, p < 0.05) from a total cohort of 72,506 clinically advanced (inoperable or metastatic) NSCLC tissue samples sequenced Jan 2018-Jul 2022 via FoundationOneCDx (324 cancer-related genes; base substitutions, indels, copy number alterations, and select rearrangements). Cases with EGFR mutations were excluded from the RETfus+ group (Abstract/Methods; Table 1 column 'RET+EGFR-'). Statistical comparisons used Chi-square and Mann-Whitney U tests with Benjamini/Hochberg FDR adjustment (Abstract/Methods). Note: the paper's prose/abstract erroneously includes MDM2 in the lower-frequency list despite OR = 2.20 in Table 1, whereas NF1 is consistently lower in both text and Table 1."
+  "notes": "Results paragraph opens: 'On analyzing potentially targetable GAs, most alterations were found in lower frequency in the RETfus+ vs RETfus- cohort.' Table 1 ('Genomic alterations') reports denominators Total N = 503 (RET+EGFR-) vs 71,876 (RET-) for NF1 (10 [1.99%] vs 5,791 [8.06%], OR 0.23, p < 0.05) from a total cohort of 72,506 clinically advanced (inoperable or metastatic) NSCLC tissue samples sequenced Jan 2018-Jul 2022 via FoundationOneCDx (324 cancer-related genes; base substitutions, indels, copy number alterations, and select rearrangements). Cases with EGFR mutations were excluded from the RETfus+ group (Abstract/Methods; Table 1 column 'RET+EGFR-'). Statistical comparisons used Chi-square and Mann-Whitney U tests with Benjamini/Hochberg FDR adjustment (Abstract/Methods). Note: the paper's prose/abstract erroneously includes MDM2 in the lower-frequency list despite OR = 2.20 in Table 1, whereas NF1 is consistently lower in both text and Table 1. | Grounding (Otto, 2026-12-28): Claim-only (semantic_triple: null, DESIGN.md A7) because the finding compares somatic NF1 alteration frequency between RET fusion-positive and RET fusion-negative EGFR-mutation-negative NSCLC subgroups (OR = 0.23, FDR p < 0.05), which has no exact Biolink predicate in edge_constraints.yaml v2.2. Entities grounded via SRI Name Resolver + Node Normalizer (2026-12-28): NF1 (NCBIGene:4763), RET (NCBIGene:5979), EGFR (NCBIGene:1956), non-small cell lung carcinoma (MONDO:0005233). Context IDs: organism_id NCBITaxon:9606 (Homo sapiens), tissue_id UBERON:0002048 (lung); assay_id left null (FoundationOneCDx hybrid capture-based CGP has no exact OBI mapping). RTX-KG2 check (2026-12-28): 0 edges returned for NCBIGene:4763|MONDO:0005233 and NCBIGene:4763|NCBIGene:5979."
 }
