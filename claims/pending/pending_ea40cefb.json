@@ -8,24 +8,56 @@
   "source_date": "2020-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001920",
+      "name": "Renal artery stenosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100817",
+      "name": "Renovascular hypertension",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "University of Michigan pediatric RVH cohort (1991-2017); includes 50 patients previously reported in Stanley et al. 2006 (PMID:17055693)"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Renal artery stenosis",
+    "object_id": "HP:0001920"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "renal artery",
+  "tissue_id": "UBERON:0001184",
   "pending_id": "ea40cefb",
   "claim_text": "Among pediatric patients surgically treated for renovascular hypertension, ostial renal artery stenosis occurred in 90% (28/31) of patients with NF1 compared with 61% (84/138) of patients without NF1, while bilateral renal artery stenoses occurred in 58% (18/31) versus 53% (73/138).",
   "claim_type": "phenotype_association",
@@ -34,5 +66,5 @@
   "knowledge_level": "observation",
   "source_quote": "Table 3: Renal Vascular Anatomy and Associated Pathology Renal Artery Anatomy Entire Cohort (N=169) Absence of Abdominal Aortic Coarctation (N=93, 55% of total cohort) Abdominal Aortic Coarctation (N=76, 45% of total cohort) Presence of NF1 (N=31, 18% of total cohort) Absence of NF1 (N=138, 82% of total cohort) Bilateral Stenoses 91 (54%) 35 (38%) 56 (74%) 18 (58%) 73 (53%) Multiple Renal Arteries 36 (21%) 19 (20%) 17 (22%) 4 (13%) 32 (23%) Ostial Stenosis 112 (66%) 52 (56%) 60 (79%) 28 (90%) 84 (61%)",
   "assay": "arteriography and intraoperative vascular assessment",
-  "notes": "Extracted from Table 3 (\"Renal Vascular Anatomy and Associated Pathology\") in PMC7541589. Descriptive anatomic frequencies without formal statistical test reported between NF1 (N=31) and non-NF1 (N=138) subgroups; Table 3 also reports mid-renal artery stenosis in 0/31 NF1 vs 14/138 (10%) non-NF1."
+  "notes": "Extracted from Table 3 (\"Renal Vascular Anatomy and Associated Pathology\") in PMC7541589. Descriptive anatomic frequencies without formal statistical test reported between NF1 (N=31) and non-NF1 (N=138) subgroups; Table 3 also reports mid-renal artery stenosis in 0/31 NF1 vs 14/138 (10%) non-NF1. | Grounded by Otto on 2026-12-27 via SRI Name Resolver + Node Normalizer (MONDO/HPO/UBERON/NCBITaxon live endpoints; edge_constraints.yaml v2.2) and identifier_lookups.py (ECO:0000180 clinical study evidence verified): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0001920 (Renal artery stenosis); cohort context HP:0100817 (Renovascular hypertension; SRI NN canonical MONDO:0006947). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001184 (renal artery). RTX-KG2 check (2026-12-27): 0 direct edges for MONDO:0018975|HP:0001920 and MONDO:0018975|HP:0100817."
 }
