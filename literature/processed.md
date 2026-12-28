@@ -4249,3 +4249,4 @@
 | Gomez Garcia et al. (2025) | 40026987 | 2 | 2026-12-27 | 3ae91ff5, 3b91eb3d |
 | Ejaz et al. (2025) Surg Neurol Int | 40041064 | 6 | 2026-12-27 | pending_c129cd9a, pending_6990529e, pending_3a229bd3, pending_03d40857, pending_bcae7d7f, pending_f3cee8ab |
 | Tp Dinh H et al. (2025) Cureus | 39917125 | 3 | 2026-12-27 | ecb468ad, 0ce78d06, 7cf9a93a |
+| Ibenyahia A, Elkaddouri O, Salek M et al. (2025) Radiol Case Rep — incidental fibromuscular dysplasia (FMD) with giant intracranial carotid aneurysm and hypoplastic left iliac vein in a 74-year-old female (PMC11750457 full text read; no ErratumIn; non-NF1 case report with no NF1 diagnosis, genetic testing, or primary NF1 biology/outcomes; neurofibromatosis type 1 mentioned only in passing in the FMD differential diagnosis list in abstract and discussion; out of scope, 0 NF1 claims) | 39845280 | 0 | 2026-12-27 | 0 claims |
