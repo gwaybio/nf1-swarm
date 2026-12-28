@@ -4423,3 +4423,4 @@
 | Allison CM, Shumon S, Joshi A et al. (2021) — J Neurosurg Case Lessons | 35854906 | 4 | 2026-12-27 | pending_b02e0c38, pending_b55dc5d4, pending_4ea4b946, pending_3ce45ab7 |
 | Shrot et al. (2022) — AJNR Am J Neuroradiol | 36007944 | 6 | 2026-12-27 | pending_6966632d, pending_4b26ce1f, pending_500d7338, pending_105986c0, pending_ce0bbd62, pending_a44d6d87 |
 | Kuroki M et al. (2022) — Cureus | 35747011 | 1 | 2026-12-27 | 5d237c4f |
+| Del Baldo G, Cacchione A, Dell'Anna VA et al. (2022) — Front Surg | 35784925 | 7 | 2026-12-27 | ddc7d0ad, 1eff1b1f, f0a676bb, 9d4d91d8, 91e7d998, 9cca23d5, 5d37d021 |
