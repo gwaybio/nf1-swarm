@@ -8,7 +8,28 @@
   "source_date": "2026-07-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005191",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,12 +40,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "Using mutual information analysis across 462 genes, we identified 28 genes whose mutation status (mutant or wild‐type) was significantly associated with ITM versus other tumor types (p ≤ 0.1; Figure 3). Consistent with the analysis on driver mutations, NRASMUT was among the most informative mutations in ITM, and NF1WT was the top wild‐type gene associated with ITM.",
   "assay": "MSK-IMPACT 462-gene targeted next-generation sequencing and mutual information analysis",
-  "notes": "Full text from PMC13369827 (Results, 'Mutual Information and PCA Reveal Mutation Patterns Distinguishing ITM From Other Melanoma Subtypes', Figure 3). Cohort context (Results & Figure 3 caption): '339 tumor samples from Cohort III (ITM, n = 18; other melanoma subtypes, n = 321)' profiled on the 462-gene MSK-IMPACT panel; 'Significance was assessed by permutation testing (1000 permutations)'. Methods ('Advanced Computational Analysis'): 'Given the exploratory nature of the MI analysis, genes with permutation-based p-values < 0.1 were retained for downstream PCA and pairwise mutation-combination analyses.' Exact MI score and p-value for NF1WT are plotted in Figure 3 without numeric values in text. Assigned strength 2 (Preliminary) due to exploratory threshold (p <= 0.1) and small ITM sample size (n = 18)."
+  "notes": "Full text from PMC13369827 (Results, 'Mutual Information and PCA Reveal Mutation Patterns Distinguishing ITM From Other Melanoma Subtypes', Figure 3). Cohort context (Results & Figure 3 caption): '339 tumor samples from Cohort III (ITM, n = 18; other melanoma subtypes, n = 321)' profiled on the 462-gene MSK-IMPACT panel; 'Significance was assessed by permutation testing (1000 permutations)'. Methods ('Advanced Computational Analysis'): 'Given the exploratory nature of the MI analysis, genes with permutation-based p-values < 0.1 were retained for downstream PCA and pairwise mutation-combination analyses.' Exact MI score and p-value for NF1WT are plotted in Figure 3 without numeric values in text. Assigned strength 2 (Preliminary) due to exploratory threshold (p <= 0.1) and small ITM sample size (n = 18). [Otto 2026-12-28] Grounded via SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (HPO), and nf1_core_cache: NF1=NCBIGene:4763 (Gene), cutaneous melanoma=MONDO:0005012 (Disease) & HP:0012056 (Phenotype), metastatic melanoma=MONDO:0005191 (Disease), human=NCBITaxon:9606. In-transit metastasis has no MONDO/HP CURIE (SRI maps to UMLS:C2985554). assay_id left null (MSK-IMPACT + mutual information analysis has no exact OBI term). Claim-only (semantic_triple: null, DESIGN.md A7): exploratory mutual information association of wild-type NF1 status (NF1WT) with in-transit metastases versus other melanoma subtypes has no clean Biolink predicate. RTX-KG2 check (2026-12-28): NCBIGene:4763-MONDO:0005012 (0 matches), NCBIGene:4763-MONDO:0005191 (0 matches), NCBIGene:4763-MONDO:0005105 (0 matches)."
 }
