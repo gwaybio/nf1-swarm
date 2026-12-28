@@ -4837,3 +4837,4 @@
 | Siegel DH et al. (2011) Br J Dermatol | 21062266 | 10 | 2026-12-28 | pending_ab79d4d7, pending_ef3faee9, pending_cb495403, pending_25950fdc, pending_1837914f, pending_aea71d79, pending_f3381cea, pending_67990438, pending_0832782a, pending_c6fcd4be |
 | Ohtake S et al. (2010) J Med Case Rep | 20825631 | 3 | 2026-12-28 | f6e65875, baa5b534, be36f538 |
 | Paul M, John S, Menon MC et al. (2010) J Med Case Rep — case report of post-cesarean emphysematous gastritis with concomitant portal venous air successfully managed medically in a 25-year-old woman with incidental NF1 (PMC2881009 full text read; no ErratumIn; authors explicitly state no reported association of emphysematous gastritis with neurofibromatosis and attribute the event to recent pelvic surgery; 0 NF1 references among all 15 citations; out of scope, 0 NF1 claims) | 20482823 | 0 | 2026-12-28 | 0 claims |
+| Eisenhofer et al. (2011) | 21147885 | 4 | 2026-12-28 | 5b8756cd, 02cddcab, 6f792a58, fd1571e9 |
