@@ -4811,3 +4811,4 @@
 | Lasota et al. (2013) | 22892600 | 1 | 2026-12-28 | pending_39385f4f |
 | Merker VL, Esparza S, Smith MJ et al. (2012) Oncologist — retrospective clinical analysis of 87 schwannomatosis patients (abstract-only; PMC3481897 not in PMC OA XML subset and web page reCAPTCHA-gated; no ErratumIn; schwannomatosis-only cohort with NF1 mentioned only as differential stigmata checked; out of scope, 0 NF1 claims) | 22927469 | 0 | 2026-12-28 | 0 claims |
 | Liu-Chittenden et al. (2012) Genes Dev | 22677547 | 0 | 2026-12-28 | 0 claims |
+| Gupta AB, Wee LE, Zhou YT et al. (2012) — PLoS One | 22479462 | 4 | 2026-12-28 | c14dcb99, 8fdb7024, cf69427b, a9e5baa8 |
