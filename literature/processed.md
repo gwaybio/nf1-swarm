@@ -4993,3 +4993,4 @@
 | Judd S, Revon-Riviere G, Grover SA et al. (2024) Cancer Med — retrospective Canadian pediatric oncology audit of 352 out-of-trial innovative therapy drug access requests (2013-2020; PMC10891445 full text read; no ErratumIn; plexiform neurofibroma accounted for 6.5% of requests and NF1 alteration was cited in 6/170 molecularly informed requests [5 trametinib, 1 selumetinib], but the study explicitly did not capture clinical outcomes, efficacy, safety, or NF1 biology; 1 cited primary NF1 PMID verified [35289492]; out of scope, 0 NF1 claims) | 38400668 | 0 | 2026-12-28 | 0 claims |
 | Li T, Xiao S, Sun M et al. (2025) | 40030145 | 4 | 2026-12-28 | 89dab852, 38ea4c97, d919ec23, 8f79fc3a |
 | Mohammed MM et al. (2024) Front Oncol | 39534097 | 4 | 2026-12-28 | afe8f87c, 9ade1a24, 12f90076, 340931b3 |
+| Noguchi T, Ariga S, Moku R et al. (2025) — JCO Precis Oncol | 39823560 | 4 | 2026-12-28 | 6cc1c928, 3745b950, f26b309e, 47c528fc |
