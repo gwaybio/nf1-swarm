@@ -4653,3 +4653,4 @@
 | Chian et al. (2016) Oncotarget | 27418131 | 6 | 2026-12-27 | 3eab2c93, 7f7c18de, 9f2d0440, 569afcfc, 6511c532, 03ed54ab |
 | Hill et al. (2021) Childs Nerv Syst | 33532921 | 5 | 2026-12-27 | pending_0f0118e2, pending_246f98b7, pending_ea82f0c2, pending_37b90bba, pending_c396d464 |
 | Liu B, Zhang Y, Zhang L et al. (2017) — BMC Neurol | 28166752 | 4 | 2026-12-27 | 3a16da80, 9f3d2143, ad9f14fa, b68c340f |
+| Koezuka S, Hata Y, Sato F et al. (2014) | 25279186 | 3 | 2026-12-27 | pending_74140788, pending_f924dfd7, pending_c5e831f4 |
