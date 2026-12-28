@@ -19,31 +19,64 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "exome sequencing; SKAT rare-variant enrichment burden test (SKATBinary_Robust.SSD.All)",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Moyamoya phenomenon",
+    "object_id": "HP:0011834",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011834",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016820",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "87 of 104 pediatric MMA cases were previously clinically characterized in Zanoni et al. 2023 (PMID:37012328)"
   ],
-  "notes": "Results, \"Rare variant enrichment test\": \"Using a P < 0.01 from the Robust approach, the burden test resulted in 24 enriched genes in Test 1 (total cohort) and 13 enriched genes in Test 2 (samples having exclusively European ancestry).\" Test 1: 104 pediatric MMA cases vs 520 healthy controls; Test 2: 80 cases vs 381 controls (100% European ancestry). Four additional clinically diagnosed NF1 patients in the cohort had underlying deep-intronic disease-causing variants excluded by the exome target filtering (\u00b13 bp intronic). Supplementary Table S1 with exact gene-level p-values and q-values was not embedded in PMC XML. 87 of 104 cases overlap with Zanoni et al. 2023 (PMID:37012328)."
+  "notes": "Results, \"Rare variant enrichment test\": \"Using a P < 0.01 from the Robust approach, the burden test resulted in 24 enriched genes in Test 1 (total cohort) and 13 enriched genes in Test 2 (samples having exclusively European ancestry).\" Test 1: 104 pediatric MMA cases vs 520 healthy controls; Test 2: 80 cases vs 381 controls (100% European ancestry). Four additional clinically diagnosed NF1 patients in the cohort had underlying deep-intronic disease-causing variants excluded by the exome target filtering (\u00b13 bp intronic). Supplementary Table S1 with exact gene-level p-values and q-values was not embedded in PMC XML. 87 of 104 cases overlap with Zanoni et al. 2023 (PMID:37012328). | Grounded by Otto (2026-12-28): semantic_triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) HP:0011834 (Moyamoya phenomenon; captures umbrella Moyamoya angiopathy phenotype across syndromic and non-syndromic presentations). Additional related_nodes (HAS_OBJECT): MONDO:0016820 (Moyamoya disease), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood, closest UBERON term for peripheral blood), assay_id=OBI:0002118 (exome sequencing assay; SKAT burden test analytical method preserved in assay text); evidence_type ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (via batch_ground_lookup.py, 2026-12-28): 0 edges returned for NCBIGene:4763|HP:0011834, NCBIGene:4763|MONDO:0016820, and NCBIGene:4763|MONDO:0018975. Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), NCBI Taxonomy & EBI OLS4 UBERON/OBI/ECO (via scripts/identifier_lookups.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1."
 }
