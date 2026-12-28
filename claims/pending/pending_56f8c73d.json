@@ -19,18 +19,43 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "clinical dermatologic examination",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single-patient clinical case report ('Image en medicine', n=1; 50-year-old female with Von Recklinghausen disease/NF1). Original text in French; figure legend specifies 'A) taches café au lait; B) neurofibromes cutanés; C) nodules de lisch'."
+  "notes": "Single-patient clinical case report ('Image en medicine', n=1; 50-year-old female with Von Recklinghausen disease/NF1). Original text in French; figure legend specifies 'A) taches café au lait; B) neurofibromes cutanés; C) nodules de lisch'. | Grounded by Otto on 2026-12-28: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE (biolink:has_phenotype) HP:0001067 (Neurofibroma; closest active HPO term for cutaneous neurofibroma as HPO has no separate cutaneous-specific term; SRI Node Normalizer maps HP:0001067 to MONDO:0016755, retained as HP:0001067 with label Phenotype to satisfy HAS_PHENOTYPE range). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body); assay 'clinical dermatologic examination' left unmapped (no exact OBI term). RTX-KG2c check (2026-12-28): 0 direct edges for MONDO:0018975|HP:0001067. Sources: batch_ground_lookup.py (nf1_core_cache + SRI Node Normalizer, checked 2026-12-28), EBI OLS4 (HPO/UBERON, checked 2026-12-28), identifier_lookups.py (NCBI Taxonomy, UBERON, ECO:0000180 verified 2026-12-28), RTX-KG2c PloverDB (checked 2026-12-28)."
 }
