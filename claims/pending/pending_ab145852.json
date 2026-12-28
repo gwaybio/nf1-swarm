@@ -13,12 +13,30 @@
   "source_date": "2021-05-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "notes": "Retrospective somatic mutation profiling of the TCGA-OSC cohort (n = 348 total samples; MC3 TCGA somatic mutation dataset analyzed with maftools; HRD score = sum of TAI, LST, and LOH scores; non-HRD defined as HRD score <=57). Exact non-HRD subgroup denominator n is not stated in the main text (Figure 3B). Results section (\"Genomic landscape of non-HRD group showed a high proportion of actionable mutations in NF1 and CDK12\") notes that among the top 20 most frequently mutated genes in the non-HRD group, NF1 and CDK12 were OncoKB-actionable biomarkers (together accounting for 13% of non-HRD patients) and most variant classifications affected gene structure; Discussion specifies 8% NF1 loss-of-function mutations and 5% CDK12 loss-of-function mutations.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006046",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Retrospective somatic mutation profiling of the TCGA-OSC cohort (n = 348 total samples; MC3 TCGA somatic mutation dataset analyzed with maftools; HRD score = sum of TAI, LST, and LOH scores; non-HRD defined as HRD score <=57). Exact non-HRD subgroup denominator n is not stated in the main text (Figure 3B). Results section (\"Genomic landscape of non-HRD group showed a high proportion of actionable mutations in NF1 and CDK12\") notes that among the top 20 most frequently mutated genes in the non-HRD group, NF1 and CDK12 were OncoKB-actionable biomarkers (together accounting for 13% of non-HRD patients) and most variant classifications affected gene structure; Discussion specifies 8% NF1 loss-of-function mutations and 5% CDK12 loss-of-function mutations. [Otto 2026-12-28] Grounded via SRI Name Resolver + SRI Node Normalizer + identifier_lookups.py: NF1 -> NCBIGene:4763 (Gene), ovarian serous cystadenocarcinoma -> MONDO:0006046 (Disease), human -> NCBITaxon:9606, ovary -> UBERON:0000992, ECO:0000180 = clinical study evidence; assay_id left null (composite TCGA MC3/maftools + OncoKB workflow). RTX-KG2 edge check (NCBIGene:4763 | MONDO:0006046): 0 existing edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "ovarian serous cystadenocarcinoma",
+    "object_id": "MONDO:0006046",
+    "result_polarity": "positive"
+  },
   "source_quote": "Potentially actionable mutations were seen in 13% of non‐HRD patients: (a) loss‐of‐function mutations in NF1 were found in 8% of the patients; (b) loss‐of‐function mutations in CDK12 were found in 5% of the patients.",
   "bel_notation": null,
   "curation_history": [
@@ -26,19 +44,24 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "literature_history": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "ovary",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000992",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
