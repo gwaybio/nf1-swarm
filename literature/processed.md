@@ -5251,3 +5251,4 @@
 | Jin D, Mao L, Wu Y et al. (2025) — Ann Med | 41327009 | 1 | 2026-12-28 | 944e1d41 |
 | Colin-Leitzinger et al. (2025) | 41331781 | 4 | 2026-12-28 | 7d7bc362, 6fc3e387, 913b95de, 38e2be8b |
 | Wang C, Cheng B, Yang S et al. (2025) World J Surg Oncol | 41291737 | 3 | 2026-12-28 | pending_3bccd554, pending_69a07b07, pending_7aeae7e7 |
+| Andreeva et al. (2025) | 41373618 | 2 | 2026-12-28 | pending_83d704dc, pending_c53d496f |
