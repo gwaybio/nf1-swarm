@@ -5379,3 +5379,4 @@
 | Kardani et al. (2025) | 39896074 | 12 | 2026-12-28 | 6db699f0, 896bdffd, 1765a9d3, 9ea62ffa, 4b1e1bda, cf093cdf, 7afa2e9b, 399105eb, 2f41c1cd, f466be2e, 33293cf5, def4ece1 |
 | Zhang G, Mao S, Yuan G et al. (2024) | 39697733 | 2 | 2026-12-28 | pending_54330d72, pending_3bb09bc6 |
 | Nagy P, Papp J, Grolmusz VK et al. (2024) | 39684258 | 1 | 2026-12-28 | a363a352 |
+| Wang C, Chen J, Wang Y et al. (2024) — iScience | 39493880 | 8 | 2026-12-28 | pending_2ddf60a1, pending_38581771, pending_4104cea4, pending_4a3e7593, pending_6f0d891e, pending_8986ed4e, pending_8c998555, pending_e0a67916 |
