@@ -5372,3 +5372,4 @@
 | Oliveira LJC et al. (2024) Front Oncol | 39741970 | 2 | 2026-12-28 | pending_5ab7abb5, pending_0a2cd2c1 |
 | Barnett et al. (2024) Commun Med (Lond) | 39623081 | 1 | 2026-12-28 | 9b477163 |
 | Li XY, Wang PY, Wang QJ et al. (2024) — JOR Spine | 39713086 | 1 | 2026-12-28 | pending_0403f9ab |
+| Bansal R, Adeyelu T, Elliott A et al. (2024) — JCO Precis Oncol | 39637336 | 3 | 2026-12-28 | 31981df6, f3426ab9, 6b8a5f8a |
