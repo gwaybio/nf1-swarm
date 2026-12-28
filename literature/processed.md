@@ -5371,3 +5371,4 @@
 | Barnicle A, Ray-Coquard I, Rouleau E et al. (2024) — Genome Med | 39695768 | 4 | 2026-12-28 | 70d67e4a, abe1e4cf, 65f357c9, a53098c9 |
 | Oliveira LJC et al. (2024) Front Oncol | 39741970 | 2 | 2026-12-28 | pending_5ab7abb5, pending_0a2cd2c1 |
 | Barnett et al. (2024) Commun Med (Lond) | 39623081 | 1 | 2026-12-28 | 9b477163 |
+| Li XY, Wang PY, Wang QJ et al. (2024) — JOR Spine | 39713086 | 1 | 2026-12-28 | pending_0403f9ab |
