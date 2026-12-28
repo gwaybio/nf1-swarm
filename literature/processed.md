@@ -4390,3 +4390,4 @@
 | Mazuelas et al. (2023) STAR Protoc | 36976677 | 5 | 2026-12-27 | d7eb17d5, 95458905, 30376b2e, dbe282b5, a7b0777b |
 | Lugo-Fagundo et al. (2023) | 36471738 | 4 | 2026-12-27 | 5b684a83, 3ef21381, 02337dba, 627812ef |
 | Mousafeiris et al. (2022) — Cureus | 36348911 | 1 | 2026-12-27 | 6b51e04f |
+| Shah RH, Forde J, Arora KS et al. (2022) ACG Case Rep J — sporadic non-NF1 solitary neurofibroma of the peritoneal cavity diagnosed by EUS-guided biopsy in a 26-year-old woman (PMC9699656 full text read; no ErratumIn; explicitly not associated with NF1, NF2, or MEN; no NF1 diagnosis, clinical features, genetic testing, or primary NF1 biology/outcomes reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 36447773 | 0 | 2026-12-27 | 0 claims |
