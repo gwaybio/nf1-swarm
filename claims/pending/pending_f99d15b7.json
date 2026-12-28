@@ -12,12 +12,35 @@
   "source_year": 2020,
   "source_date": "2020-12-07",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1). Patient and tumor anchored in Case Presentation: \"A 16-year-old male with neurofibromatosis type 1\" undergoing \"fourth surgery for malignant peripheral nerve sheath tumor (MPNST)\". Dose and duration of pazopanib were not reported.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71219",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1). Patient and tumor anchored in Case Presentation: \"A 16-year-old male with neurofibromatosis type 1\" undergoing \"fourth surgery for malignant peripheral nerve sheath tumor (MPNST)\". Dose and duration of pazopanib were not reported. [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer (ChEBI, MONDO, UBERON, NCBITaxon, ECO verified 2026-12-27): pazopanib=CHEBI:71219, MPNST=MONDO:0017827, NF1=MONDO:0018975, human=NCBITaxon:9606, thoracic cavity=UBERON:0002224 (parent term for left thoracic cavity). Triple: CHEBI:71219 TREATS MONDO:0017827 with result_polarity=negative (tumor grew despite pazopanib). RTX-KG2 check (2026-12-27): 0 edges for CHEBI:71219|MONDO:0017827.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "pazopanib",
+    "subject_id": "CHEBI:71219",
+    "predicate": "TREATS",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "negative"
+  },
   "source_tier": "primary",
   "source_quote": "Six months after the operation, a local recurrence occurred in the left thoracic cavity. Pazopanib was administered, but the tumor grew.",
   "bel_notation": null,
@@ -26,10 +49,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "tissue": "left thoracic cavity"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "left thoracic cavity",
+  "tissue_id": "UBERON:0002224"
 }

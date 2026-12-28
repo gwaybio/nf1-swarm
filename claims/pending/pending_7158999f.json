@@ -12,12 +12,40 @@
   "source_year": 2020,
   "source_date": "2020-12-07",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1). Patient and tumor anchored in Case Presentation: \"A 16-year-old male with neurofibromatosis type 1\" with locally recurrent thoracic \"malignant peripheral nerve sheath tumor (MPNST)\" following prior pazopanib failure. Dose and schedule of trabectedin were not reported.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:84050",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002777",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1). Patient and tumor anchored in Case Presentation: \"A 16-year-old male with neurofibromatosis type 1\" with locally recurrent thoracic \"malignant peripheral nerve sheath tumor (MPNST)\" following prior pazopanib failure. Dose and schedule of trabectedin were not reported. [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer & EBI OLS4 (ChEBI, MONDO, HPO, UBERON, NCBITaxon, ECO verified 2026-12-27): trabectedin=CHEBI:84050, MPNST=MONDO:0017827, NF1=MONDO:0018975, tracheal stenosis=HP:0002777, human=NCBITaxon:9606, thoracic cavity=UBERON:0002224 (parent term for left thoracic cavity). Triple: CHEBI:84050 TREATS MONDO:0017827 with result_polarity=negative (trabectedin treatment unsuccessful). RTX-KG2 check (2026-12-27): 0 edges for CHEBI:84050|MONDO:0017827.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trabectedin",
+    "subject_id": "CHEBI:84050",
+    "predicate": "TREATS",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "negative"
+  },
   "source_tier": "primary",
   "source_quote": "At 10 months postoperatively, tracheal stenosis due to tumor growth occurred, and a tracheal stent was placed. He was treated with trabectedin but was unsuccessful and died 11 months after the surgery.",
   "bel_notation": null,
@@ -26,10 +54,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "tissue": "left thoracic cavity"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "left thoracic cavity",
+  "tissue_id": "UBERON:0002224"
 }
