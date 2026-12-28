@@ -294,7 +294,7 @@ def draw_diagram(output_path: Path) -> None:
     q_lines = [
         "• Git-native backlog (questions/backlog.jsonl): Discussion-mined H7b & constitutive waves",
         "• [QUESTION] GitHub issues: human PI, researchers & NF1-Craft player queries",
-        "• Schema-validated intake (questions/schema.json) — no issue spam on bulk waves",
+        "• Schema-validated raw intake (questions/schema.json) — zero deletions, full provenance",
     ]
     for i, line in enumerate(q_lines):
         ax.text(
@@ -379,7 +379,7 @@ def draw_diagram(output_path: Path) -> None:
     ax.text(
         15.20,
         6.97,
-        "Mandatory primary + counter_search  ·  Independent curation  ·  Software-owned IDs",
+        "Otto Question QC  ·  Primary + counter_search  ·  Independent curation  ·  Software-owned IDs",
         color=PALETTE["muted"],
         fontsize=8.0,
         ha="right",
@@ -387,16 +387,29 @@ def draw_diagram(output_path: Path) -> None:
         fontfamily=SANS,
     )
 
-    # Arrows from Band 1 into Stan (Card 1) — routed cleanly right of "2 · ASSERTION PIPELINE"
+    # Arrows from Band 1 into Band 2:
+    # - Question Intake (raw) -> Otto (Card 1), clearing "2 · ASSERTION PIPELINE"
+    # - Pinned Accepted Claims ("Exons") -> Stan (Card 2)
     draw_polyline_arrow(
         ax,
         [(2.95, 7.62), (2.95, 6.66)],
         color=PALETTE["blue"],
         lw=2.0,
     )
+    ax.text(
+        3.07,
+        7.36,
+        "raw",
+        color=PALETTE["blue"],
+        fontsize=7.3,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=MONO,
+    )
     draw_polyline_arrow(
         ax,
-        [(10.2, 7.62), (10.2, 7.36), (3.60, 7.36), (3.60, 6.66)],
+        [(10.2, 7.62), (10.2, 7.36), (5.03, 7.36), (5.03, 6.66)],
         color=PALETTE["cyan"],
         lw=2.0,
     )
@@ -404,6 +417,22 @@ def draw_diagram(output_path: Path) -> None:
     cards = [
         {
             "num": "1",
+            "name": "Otto",
+            "role": "Question QC",
+            "color": PALETTE["blue"],
+            "ls": "-",
+            "top_badge": None,
+            "lines": [
+                "Curates raw → ready /",
+                "merged / dropped; grounds",
+                "CURIEs, de-compounds &",
+                "scores corpus readiness",
+            ],
+            "pill": "score-readiness",
+            "pill_bg": "#172438",
+        },
+        {
+            "num": "2",
             "name": "Stan",
             "role": "Synthesize",
             "color": PALETTE["gold"],
@@ -419,7 +448,7 @@ def draw_diagram(output_path: Path) -> None:
             "pill_bg": "#272010",
         },
         {
-            "num": "2",
+            "num": "3",
             "name": "H2 Spine",
             "role": "Validate",
             "color": PALETTE["purple"],
@@ -435,7 +464,7 @@ def draw_diagram(output_path: Path) -> None:
             "pill_bg": "#211934",
         },
         {
-            "num": "3",
+            "num": "4",
             "name": "Archie",
             "role": "H9 Premise Audit",
             "color": PALETTE["amber"],
@@ -451,7 +480,7 @@ def draw_diagram(output_path: Path) -> None:
             "pill_bg": "#2c1d10",
         },
         {
-            "num": "4",
+            "num": "5",
             "name": "Agnes",
             "role": "PI Curate",
             "color": PALETTE["green"],
@@ -468,10 +497,10 @@ def draw_diagram(output_path: Path) -> None:
         },
     ]
 
-    card_w = 3.22
+    card_w = 2.56
     card_h = 2.04
     card_y = 4.62
-    xs = [0.82, 4.54, 8.26, 11.98]
+    xs = [0.78, 3.75, 6.72, 9.69, 12.66]
 
     for idx, (cx0, c) in enumerate(zip(xs, cards)):
         draw_box(
@@ -492,23 +521,23 @@ def draw_diagram(output_path: Path) -> None:
                 ax,
                 cx0 + card_w / 2,
                 card_y + card_h,
-                2.05,
+                1.95,
                 0.24,
                 c["top_badge"],
                 fc=PALETTE["bg"],
                 ec=c["color"],
                 text_color=c["color"],
-                fontsize=6.8,
+                fontsize=6.5,
                 zorder=8,
             )
 
-        draw_step_badge(ax, cx0 + 0.34, card_y + card_h - 0.38, c["num"], c["color"])
+        draw_step_badge(ax, cx0 + 0.30, card_y + card_h - 0.38, c["num"], c["color"])
         ax.text(
-            cx0 + 0.62,
+            cx0 + 0.56,
             card_y + card_h - 0.30,
             c["name"],
             color=PALETTE["text"],
-            fontsize=11.4,
+            fontsize=11.0,
             fontweight="bold",
             ha="left",
             va="center",
@@ -516,11 +545,11 @@ def draw_diagram(output_path: Path) -> None:
             zorder=6,
         )
         ax.text(
-            cx0 + 0.62,
+            cx0 + 0.56,
             card_y + card_h - 0.56,
             c["role"],
             color=c["color"],
-            fontsize=8.6,
+            fontsize=8.2,
             fontweight="bold",
             ha="left",
             va="center",
@@ -534,7 +563,7 @@ def draw_diagram(output_path: Path) -> None:
                 card_y + 1.18 - li * 0.21,
                 line,
                 color=PALETTE["subtext"],
-                fontsize=8.1,
+                fontsize=7.5,
                 ha="center",
                 va="center",
                 fontfamily=SANS,
@@ -545,13 +574,13 @@ def draw_diagram(output_path: Path) -> None:
             ax,
             cx0 + card_w / 2,
             card_y + 0.25,
-            2.42,
+            2.16,
             0.28,
             c["pill"],
             fc=c["pill_bg"],
             ec=PALETTE["border"],
             text_color=c["color"],
-            fontsize=7.3,
+            fontsize=7.0,
             font=MONO,
             zorder=6,
         )
@@ -560,33 +589,46 @@ def draw_diagram(output_path: Path) -> None:
         if idx < len(cards) - 1:
             draw_arrow(
                 ax,
-                cx0 + card_w + 0.06,
+                cx0 + card_w + 0.05,
                 card_y + card_h / 2,
-                xs[idx + 1] - 0.06,
+                xs[idx + 1] - 0.05,
                 card_y + card_h / 2,
                 color=PALETTE["muted"],
                 lw=2.0,
             )
+            if idx == 0:
+                ax.text(
+                    (cx0 + card_w + xs[idx + 1]) / 2,
+                    card_y + card_h / 2 + 0.16,
+                    "ready",
+                    color=PALETTE["blue"],
+                    fontsize=6.6,
+                    fontweight="bold",
+                    ha="center",
+                    va="bottom",
+                    fontfamily=MONO,
+                    zorder=7,
+                )
 
     # Return loop arrow: Agnes -> Stan (for revisions)
     draw_polyline_arrow(
         ax,
         [
-            (xs[3] + card_w * 0.35, card_y),
-            (xs[3] + card_w * 0.35, 4.30),
-            (xs[0] + card_w * 0.50, 4.30),
-            (xs[0] + card_w * 0.50, card_y),
+            (xs[4] + card_w * 0.35, card_y),
+            (xs[4] + card_w * 0.35, 4.30),
+            (xs[1] + card_w * 0.50, 4.30),
+            (xs[1] + card_w * 0.50, card_y),
         ],
         color=PALETTE["gold"],
         lw=1.7,
         ls="--",
     )
     ax.text(
-        7.80,
+        9.30,
         4.39,
         "returned for recalibration / revision  (same pending_<hex> · logged in curation_history)",
         color=PALETTE["gold"],
-        fontsize=7.9,
+        fontsize=7.8,
         fontweight="bold",
         ha="center",
         va="bottom",
@@ -611,7 +653,7 @@ def draw_diagram(output_path: Path) -> None:
     # Arrow from Agnes down to Git JSON Assertions (clears Band 3 header completely)
     draw_polyline_arrow(
         ax,
-        [(xs[3] + card_w * 0.72, card_y), (xs[3] + card_w * 0.72, 3.92), (6.65, 3.92), (6.65, 3.54)],
+        [(xs[4] + card_w * 0.72, card_y), (xs[4] + card_w * 0.72, 3.92), (6.65, 3.92), (6.65, 3.54)],
         color=PALETTE["purple"],
         lw=2.0,
     )
@@ -796,7 +838,7 @@ def draw_diagram(output_path: Path) -> None:
         fontfamily=SANS,
     )
     as_lines = [
-        "• Unit: 1 question × N accepted claims  (Stan → H2 Spine → [Archie H9] → Agnes)",
+        "• Unit: 1 question × N accepted claims  (Otto QC → Stan → H2 Spine → [Archie H9] → Agnes)",
         "• Proof: pinned corpus_commit, primary + counter_search, categorical verdict (no score)",
         "• Grounding: internal accepted claims only — re-derivable & traceable to every paper",
     ]

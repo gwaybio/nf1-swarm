@@ -638,3 +638,182 @@ def test_repo_backlog_jsonl_validates_against_schema():
     for row in rows:
         errors = list(validator.iter_errors(row))
         assert errors == [], f"Backlog row failed schema validation: {row.get('question_id')}: {errors}"
+
+
+def test_score_readiness_cli_and_matching_rules(tmp_path):
+    claims_dir = tmp_path / "accepted"
+    claims_dir.mkdir()
+    backlog = tmp_path / "backlog.jsonl"
+
+    # Claim 1: semantic_triple + related_nodes + context._id (matches selumetinib + PN + Schwann cell)
+    (claims_dir / "C0001.json").write_text(
+        json.dumps(
+            {
+                "claim_id": "C0001",
+                "claim_text": "Selumetinib shrinks plexiform neurofibromas in NF1.",
+                "source_quote": "Selumetinib reduced tumor volume in NF1-PN.",
+                "source_pmid": "PMID:32187457",
+                "semantic_triple": {
+                    "subject_id": "CHEBI:90227",
+                    "object_id": "MONDO:0003304",
+                },
+                "related_nodes": [{"identifier": "MONDO:0018975"}],
+                "context": {"cell_type_id": "CL:0002573"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    # Claim 2: same PMID as C0001, matches via related_nodes + ungrounded text fallback in source_quote
+    (claims_dir / "C0002.json").write_text(
+        json.dumps(
+            {
+                "claim_id": "C0002",
+                "claim_text": "MPNST local control after surgery.",
+                "source_quote": "Adjuvant Radiotherapy was evaluated in spinal MPNST.",
+                "source_pmid": "PMID:32187457",
+                "semantic_triple": None,
+                "related_nodes": [{"identifier": "MONDO:0017827"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    # Claim 3: different PMID, matches only generic NF1 + PN (should NOT match 2-entity selumetinib+PN,
+    # SHOULD match 1-specific-entity PN-only question)
+    (claims_dir / "C0003.json").write_text(
+        json.dumps(
+            {
+                "claim_id": "C0003",
+                "claim_text": "Plexiform neurofibroma burden in NF1 patients.",
+                "source_quote": "NF1 patients frequently develop plexiform neurofibromas.",
+                "source_pmid": "PMID:39000001",
+                "semantic_triple": {
+                    "subject_id": "NCBIGene:4763",
+                    "object_id": "MONDO:0003304",
+                },
+                "related_nodes": [{"identifier": "MONDO:0018975"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    # Claim 4: different PMID, matches selumetinib + context cell_type_id (CL:0002573)
+    (claims_dir / "C0004.json").write_text(
+        json.dumps(
+            {
+                "claim_id": "C0004",
+                "claim_text": "Selumetinib inhibits ERK in Schwann cells.",
+                "source_quote": "MEK inhibition blocked proliferation in Schwann cells.",
+                "source_pmid": "PMID:39000002",
+                "related_nodes": [{"identifier": "CHEBI:90227"}],
+                "context": {"cell_type_id": "CL:0002573"},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    rows = [
+        # Multi-entity ready question (generic MONDO:0018975 excluded; requires >=2 of selumetinib, PN, Schwann cell)
+        _valid_candidate(
+            question_id="Q_10000001",
+            status="ready",
+            question="Does selumetinib shrink plexiform neurofibromas via Schwann cell signaling in NF1?",
+            target_entities=[
+                {"name": "neurofibromatosis type 1", "curie": "MONDO:0018975", "label": "Disease"},
+                {"name": "selumetinib", "curie": "CHEBI:90227", "label": "Drug"},
+                {"name": "plexiform neurofibroma", "curie": "MONDO:0003304", "label": "Disease"},
+                {"name": "Schwann cell", "curie": "CL:0002573", "label": "Cell"},
+            ],
+        ),
+        # Grounded + ungrounded ready question (requires >=2: MONDO:0017827 + "adjuvant radiotherapy")
+        _valid_candidate(
+            question_id="Q_10000002",
+            status="ready",
+            question="Does adjuvant radiotherapy improve local control in spinal MPNST?",
+            target_entities=[
+                {"name": "malignant peripheral nerve sheath tumor", "curie": "MONDO:0017827", "label": "Disease"},
+                {"name": "adjuvant radiotherapy", "curie": None, "label": None},
+            ],
+        ),
+        # Single specific entity after excluding generic NF1 CURIEs (requires >=1: MONDO:0003304)
+        _valid_candidate(
+            question_id="Q_10000003",
+            status="ready",
+            question="What is the natural history of plexiform neurofibromas in NF1?",
+            target_entities=[
+                {"name": "neurofibromatosis type 1", "curie": "MONDO:0018975", "label": "Disease"},
+                {"name": "NF1", "curie": "NCBIGene:4763", "label": "Gene"},
+                {"name": "plexiform neurofibroma", "curie": "MONDO:0003304", "label": "Disease"},
+            ],
+        ),
+        # Non-ready row must be ignored and untouched
+        _valid_candidate(
+            question_id="Q_10000004",
+            status="raw",
+            question="Raw question should not be scored before Otto QC?",
+        ),
+    ]
+    qq.write_backlog_atomic(backlog, rows)
+
+    # Dry CLI run (no --write): prints JSON summary and does not mutate backlog
+    dry_proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "score-readiness",
+            "--backlog",
+            str(backlog),
+            "--claims-dir",
+            str(claims_dir),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    dry_out = json.loads(dry_proc.stdout)
+    assert dry_out["claims_scanned"] == 4
+    assert dry_out["ready_scored"] == 3
+    assert dry_out["written"] is False
+
+    by_id = {r["question_id"]: r for r in dry_out["results"]}
+    # Q_10000001 matches C0001 (CHEBI:90227 + MONDO:0003304 + CL:0002573) and C0004 (CHEBI:90227 + CL:0002573)
+    assert by_id["Q_10000001"]["corpus_claim_count"] == 2
+    assert by_id["Q_10000001"]["corpus_pmid_count"] == 2
+    assert "MONDO:0018975" not in by_id["Q_10000001"]["specific_curies"]
+    # Q_10000002 matches C0002 (MONDO:0017827 + case-insensitive "adjuvant radiotherapy")
+    assert by_id["Q_10000002"]["corpus_claim_count"] == 1
+    assert by_id["Q_10000002"]["corpus_pmid_count"] == 1
+    # Q_10000003 (1 specific entity MONDO:0003304) matches C0001 and C0003 across 2 PMIDs
+    assert by_id["Q_10000003"]["corpus_claim_count"] == 2
+    assert by_id["Q_10000003"]["corpus_pmid_count"] == 2
+    assert "Q_10000004" not in by_id
+
+    # Backlog unchanged without --write
+    before_write = qq.load_backlog(backlog)
+    assert "corpus_claim_count" not in before_write[0]
+
+    # CLI run with --write updates ready rows in-place and leaves raw row untouched
+    write_proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "score-readiness",
+            "--backlog",
+            str(backlog),
+            "--claims-dir",
+            str(claims_dir),
+            "--write",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    write_out = json.loads(write_proc.stdout)
+    assert write_out["written"] is True
+
+    persisted = {r["question_id"]: r for r in qq.load_backlog(backlog)}
+    assert persisted["Q_10000001"]["corpus_claim_count"] == 2
+    assert persisted["Q_10000001"]["corpus_pmid_count"] == 2
+    assert persisted["Q_10000002"]["corpus_claim_count"] == 1
+    assert persisted["Q_10000002"]["corpus_pmid_count"] == 1
+    assert persisted["Q_10000003"]["corpus_claim_count"] == 2
+    assert persisted["Q_10000003"]["corpus_pmid_count"] == 2
+    assert "corpus_claim_count" not in persisted["Q_10000004"]

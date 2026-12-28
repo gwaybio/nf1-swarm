@@ -16,6 +16,10 @@ Subcommands:
                      GitHub issues (`--label question,stan`), deduplicating
                      against open/closed `[QUESTION]` issues and accepted Assertions.
   - list-ready:      list open `[QUESTION]` GitHub issues ready for Stan.
+  - list-backlog:    list git-native entries from `questions/backlog.jsonl` by status.
+  - score-readiness: deterministically compute `corpus_claim_count` and
+                     `corpus_pmid_count` for `ready` backlog questions against
+                     `claims/accepted/*.json`.
 """
 from __future__ import annotations
 
@@ -42,6 +46,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BACKLOG_REL = Path("questions") / "backlog.jsonl"
 DEFAULT_SCHEMA_REL = Path("questions") / "schema.json"
 DEFAULT_ASSERTIONS_DIR_REL = Path("assertions") / "accepted"
+DEFAULT_CLAIMS_DIR_REL = Path("claims") / "accepted"
+GENERIC_NF1_CURIES = frozenset({"MONDO:0018975", "NCBIGene:4763"})
 DEFAULT_PUSH_LOCK_PATH = Path("/tmp/nf1_swarm_push.lock")
 DEFAULT_ISSUE_FETCH_LIMIT = 10000
 DEFAULT_ASSERTION_SIMILARITY = 0.55
@@ -815,6 +821,165 @@ def queue_questions(
     }
 
 
+def _extract_question_matchers(
+    rec: dict[str, Any],
+) -> tuple[frozenset[str], tuple[str, ...], int]:
+    """Return `(specific_curies, ungrounded_terms_lower, min_matches)` for a ready question.
+
+    Excludes generic NF1 CURIEs (`MONDO:0018975`, `NCBIGene:4763`) whenever at least
+    one other specific entity (grounded CURIE or ungrounded concept) is present.
+    """
+    raw_entities = rec.get("target_entities")
+    if not isinstance(raw_entities, list) or not raw_entities:
+        return frozenset(), (), 0
+
+    all_curies: set[str] = set()
+    specific_curies: set[str] = set()
+    ungrounded_terms: list[str] = []
+    seen_terms: set[str] = set()
+
+    for ent in raw_entities:
+        if not isinstance(ent, dict):
+            continue
+        curie_raw = ent.get("curie")
+        curie = curie_raw.strip() if isinstance(curie_raw, str) else ""
+        if curie:
+            all_curies.add(curie)
+            if curie not in GENERIC_NF1_CURIES:
+                specific_curies.add(curie)
+        else:
+            name_raw = ent.get("name")
+            name = name_raw.strip().lower() if isinstance(name_raw, str) else ""
+            if name and name not in seen_terms:
+                seen_terms.add(name)
+                ungrounded_terms.append(name)
+
+    if not specific_curies and not ungrounded_terms:
+        specific_curies = all_curies
+
+    total_specific = len(specific_curies) + len(ungrounded_terms)
+    if total_specific == 0:
+        return frozenset(), (), 0
+    min_matches = 2 if total_specific >= 2 else 1
+    return frozenset(specific_curies), tuple(ungrounded_terms), min_matches
+
+
+def _extract_claim_curies(claim: dict[str, Any]) -> set[str]:
+    """Collect all CURIE identifiers attached to an accepted claim."""
+    curies: set[str] = set()
+    triple = claim.get("semantic_triple")
+    if isinstance(triple, dict):
+        for field in ("subject_id", "object_id"):
+            val = triple.get(field)
+            if isinstance(val, str) and val.strip():
+                curies.add(val.strip())
+
+    related = claim.get("related_nodes")
+    if isinstance(related, list):
+        for node in related:
+            if isinstance(node, dict):
+                ident = node.get("identifier")
+                if isinstance(ident, str) and ident.strip():
+                    curies.add(ident.strip())
+
+    context = claim.get("context")
+    if isinstance(context, dict):
+        for key, val in context.items():
+            if isinstance(key, str) and key.endswith("_id") and isinstance(val, str) and val.strip():
+                curies.add(val.strip())
+
+    return curies
+
+
+def score_readiness(
+    *,
+    repo_root: Path = REPO_ROOT,
+    backlog_path: Path | None = None,
+    claims_dir: Path | None = None,
+    write: bool = False,
+) -> dict[str, Any]:
+    """Deterministically compute `corpus_claim_count` and `corpus_pmid_count` for `ready` rows."""
+    bpath = backlog_path or (repo_root / DEFAULT_BACKLOG_REL)
+    cdir = claims_dir or (repo_root / DEFAULT_CLAIMS_DIR_REL)
+    records = load_backlog(bpath)
+
+    ready_entries: list[tuple[dict[str, Any], frozenset[str], tuple[str, ...], int]] = []
+    any_ungrounded = False
+    for rec in records:
+        if rec.get("status") != "ready":
+            continue
+        curies, ungrounded, min_matches = _extract_question_matchers(rec)
+        if ungrounded:
+            any_ungrounded = True
+        ready_entries.append((rec, curies, ungrounded, min_matches))
+
+    claim_counts = [0] * len(ready_entries)
+    pmid_sets: list[set[str]] = [set() for _ in ready_entries]
+    claims_scanned = 0
+
+    if ready_entries and cdir.is_dir():
+        for claim_path in sorted(cdir.glob("*.json")):
+            try:
+                claim = json.loads(claim_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(claim, dict):
+                continue
+            claims_scanned += 1
+
+            claim_curies = _extract_claim_curies(claim)
+            text_lower = ""
+            if any_ungrounded:
+                ct = claim.get("claim_text") or ""
+                sq = claim.get("source_quote") or ""
+                text_lower = f"{ct}\n{sq}".lower()
+            pmid = normalize_pmid(claim.get("source_pmid"))
+
+            for idx, (_rec, q_curies, q_ungrounded, min_matches) in enumerate(ready_entries):
+                if min_matches == 0:
+                    continue
+                matches = len(q_curies & claim_curies) if q_curies else 0
+                if q_ungrounded:
+                    for term in q_ungrounded:
+                        if term in text_lower:
+                            matches += 1
+                if matches >= min_matches:
+                    claim_counts[idx] += 1
+                    if pmid:
+                        pmid_sets[idx].add(pmid)
+
+    results: list[dict[str, Any]] = []
+    for idx, (rec, q_curies, q_ungrounded, _min_matches) in enumerate(ready_entries):
+        cc = claim_counts[idx]
+        pc = len(pmid_sets[idx])
+        if write:
+            rec["corpus_claim_count"] = cc
+            rec["corpus_pmid_count"] = pc
+        results.append(
+            {
+                "question_id": rec.get("question_id"),
+                "question": rec.get("question"),
+                "corpus_claim_count": cc,
+                "corpus_pmid_count": pc,
+                "specific_curies": sorted(q_curies),
+                "ungrounded_terms": list(q_ungrounded),
+            }
+        )
+
+    if write and ready_entries:
+        write_backlog_atomic(bpath, records)
+
+    results.sort(key=lambda r: (-r["corpus_claim_count"], -r["corpus_pmid_count"], str(r["question_id"] or "")))
+    return {
+        "backlog_path": str(bpath),
+        "claims_dir": str(cdir),
+        "claims_scanned": claims_scanned,
+        "ready_scored": len(results),
+        "written": write,
+        "results": results,
+    }
+
+
 def list_ready_questions(
     issues: list[dict[str, Any]],
     *,
@@ -902,6 +1067,29 @@ def build_parser() -> argparse.ArgumentParser:
     p_bl.add_argument("--status", default="raw", choices=list(ALL_BACKLOG_STATUSES))
     p_bl.add_argument("--limit", type=int, default=25)
 
+    p_score = sub.add_parser(
+        "score-readiness",
+        help="Compute corpus_claim_count and corpus_pmid_count for ready backlog questions",
+    )
+    p_score.add_argument(
+        "--backlog",
+        dest="sub_backlog",
+        type=Path,
+        default=None,
+        help="Path to questions/backlog.jsonl (default: <repo-root>/questions/backlog.jsonl)",
+    )
+    p_score.add_argument(
+        "--claims-dir",
+        type=Path,
+        default=None,
+        help="Directory of accepted claim JSON files (default: <repo-root>/claims/accepted)",
+    )
+    p_score.add_argument(
+        "--write",
+        action="store_true",
+        help="Update corpus_claim_count and corpus_pmid_count in-place in backlog.jsonl",
+    )
+
     return parser
 
 
@@ -970,6 +1158,18 @@ def main(argv: list[str] | None = None) -> int:
         bpath = args.backlog or (repo_root / "questions" / "backlog.jsonl")
         rows = [r for r in load_backlog(bpath) if r.get("status") == args.status]
         print(json.dumps(rows[: args.limit], indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "score-readiness":
+        bpath = args.sub_backlog or args.backlog or (repo_root / DEFAULT_BACKLOG_REL)
+        cdir = args.claims_dir or (repo_root / DEFAULT_CLAIMS_DIR_REL)
+        res = score_readiness(
+            repo_root=repo_root,
+            backlog_path=bpath,
+            claims_dir=cdir,
+            write=args.write,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0
 
     parser.error(f"Unknown command: {args.command}")

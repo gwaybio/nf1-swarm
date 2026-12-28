@@ -116,7 +116,8 @@ Claims pass sequentially through a four-stage derivation and verification pipeli
 
 If accepted **Claims** are the genomic *exons* of the NF1 literature (atomic, paper-level facts), **Assertions** are the spliced *transcripts*: curated, question-level scientific answers synthesized across multiple accepted claims. Because cross-paper synthesis has different failure modes than single-paper extraction (cherry-picking, citing unverified claims, fabricating PMIDs, or hiding uncertainty behind arbitrary numeric scores), Assertions run through their own dedicated harness:
 
-- **Dual-channel question intake (`questions/` + `[QUESTION]` issues):** Bulk questions mined from paper Discussions (`H7b`) and constitutive Assertion waves are recorded git-natively in `questions/backlog.jsonl` (validated against `questions/schema.json`, **zero GitHub API calls**), while `[QUESTION]` GitHub issues (`.github/ISSUE_TEMPLATE/question.yml`) stay reserved for human PI, researcher, and `NF1-Craft` player queries.
+- **Dual-channel question intake (`questions/` + `[QUESTION]` issues):** Bulk questions mined from paper Discussions (`H7b`) and constitutive Assertion waves are recorded git-natively as `raw` rows in `questions/backlog.jsonl` (validated against `questions/schema.json`, **zero GitHub API calls** — see [questions/README.md](questions/README.md)), while `[QUESTION]` GitHub issues (`.github/ISSUE_TEMPLATE/question.yml`) stay reserved for human PI, researcher, and `NF1-Craft` player queries.
+- **Question QC, ontology grounding & readiness triage (Otto):** Before synthesis, **Otto** curates `raw` backlog rows (`raw → ready / merged / dropped`, zero deletions for full provenance) — grounding `target_entities` to canonical ontology CURIEs, merging near-duplicates while preserving `merged_sources`, de-compounding multi-part questions (`split_from`), and running deterministic corpus-readiness scoring (`scripts/question_queue.py score-readiness`) to populate `corpus_claim_count` and `corpus_pmid_count` ahead of Stan's full `H8` RRF synthesis.
 - **Grounded retrieval + adversarial synthesis (Stan, `H8`):** Starting strictly from `claims/accepted/C####+.json` pinned at a `corpus_commit` SHA (never pending, secondary, or rejected claims, and never citing other Assertions as evidence), **Stan** runs a mandatory primary grounded paper-diverse RRF search (`scripts/group_claims.py search`) plus a distinct adversarial `counter_search` looking for contradictory or null findings, then drafts a bounded conclusion, scope, uncertainty summary, and categorical verdict (`established`, `supported`, `conflicting`, `refuted`, or `insufficient` — numeric `confidence_score` fields are forbidden).
 - **Deterministic spine + premise audit (`H2`, `H9`):** `scientific-governance/claim-validation-harness/assertion_validator.py` (enforced via pre-commit and CI against PR-only `assertion_contract.yaml` and `assertions/schema.json`) mechanically verifies every cited `claim_id` against the pinned `corpus_commit`, blocks fabricated PMIDs, enforces verdict/study-count rules, and requires both search logs. Whenever a cited claim's underlying quote or numbers are disputed, **Archie** (`H9`) authenticates the premise directly against the raw source paper before synthesis proceeds.
 - **Independent PI curation & software-owned IDs (Agnes):** **Agnes** independently audits whether Stan's conclusion follows from the cited claims, checks scope and verdict calibration, and uses `scripts/reserve_assertion_id.py` to accept (`assertions/accepted/A####.json`), reject (`assertions/rejected/AR####.json`), or return the draft to Stan on the same `pending_<8hex>` ID with full `curation_history`. Accepted `verdict: insufficient` findings live in `assertions/accepted/` clearly labeled by verdict to document verified NF1 knowledge gaps.
@@ -160,7 +161,7 @@ flowchart TD
 |-------|------|
 | **Graude** | Orchestrator — owns GitHub issues as task board, routes work, tracks pipeline state |
 | **Dirk** | Reads primary literature, extracts falsifiable claims with verbatim quotes (FETA Stage 1) |
-| **Otto** | Grounds extracted entities and triples to canonical CURIEs via RTX-KG2 and ontologies (FETA Stage 2) |
+| **Otto** | Grounds extracted entities and triples to canonical CURIEs via RTX-KG2 and ontologies (FETA Stage 2); curates `questions/backlog.jsonl` (`raw → ready / merged / dropped`, CURIE grounding, dedup, and corpus-readiness triage) |
 | **Archie** | Independently fact-checks flagged claims against raw tables, figures, scans, and errata (SUPPORTED / CONTRADICTED / BLOCKED) |
 | **Stan** | Answers scientific questions from accepted claims as Assertions, with a scope and a verdict |
 | **Kim** | Deterministically builds and verifies the LadybugDB knowledge graph (`scripts/build_ladybug.py`) |
@@ -341,6 +342,7 @@ nf1-swarm/
 │   └── schema.json              # JSON Schema for all Assertions (PR-only)
 │
 ├── questions/
+│   ├── README.md                # Durable NF1 Open Questions resource, Otto QC lifecycle & score-readiness guide
 │   ├── backlog.jsonl            # Git-native queue of Discussion-mined (H7b) & wave questions (0 GitHub API calls)
 │   └── schema.json              # JSON Schema for question intake
 │
