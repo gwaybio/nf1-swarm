@@ -14,7 +14,28 @@
   "source_tier": "primary",
   "source_quote": "When we introduced variables with univariable P < 0.2 into subsequent multivariable logistic regression analysis, high expressions (≥75th percentile RNA) of TIM-3 (P = 0.044), BTLA (P = 0.006), and IL-2Rγ (P = 0.045) and molecular alterations in ERBB2 (P = 0.013), GNAS (P = 0.019), and NF1 (P = 0.045) significantly correlated with IL-2 expression (Table 1).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3558",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02478931",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,7 +44,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +62,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "UCSD_PREDICT (NCT02478931) cohort of 514 advanced/metastatic cancer patients (n = 20 with non-VUS NF1 alterations vs 494 without, per Table 3; Foundation Medicine 324-gene NGS on tumor tissue or blood-derived ctDNA, VUS excluded; OmniSeq RNA-seq on FFPE tissue relativized against n = 735 reference population, expressed = >=1st percentile RNA rank). Table 1 reports NF1 alterations univariable OR 2.23 (95% CI 0.74-6.78, P = 0.156) and multivariable 95% CI 1.03-10.20, P = 0.045, annotated 'NF1 alterations correlate with any IL-2 expression (VUS excluded)'. CAVEAT: Table 1 prints multivariable OR 2.23, but every row in Table 1 duplicates the univariable OR into the multivariable OR column (even when outside the multivariable 95% CI, e.g., PD-L2 and CTLA-4), indicating a likely typesetting error in the published multivariable OR column. In Table 3 univariable linear regression of 3-tier IL-2 expression (0 low / 1 moderate / 2 high), NF1 aberration was not significant (beta -0.10, 95% CI -0.42 to 0.23, P = 0.56). In Table 2 univariable Cox regression for overall survival (N = 489; n = 17 NF1-altered vs 472 without), NF1 alterations were not associated with OS (HR 1.00, 95% CI 0.53-1.87, P = 0.988). Authors state in Discussion that associations between IL-2 expression and genomic alterations are 'exploratory in nature and intended to be hypothesis-generating'."
+  "notes": "UCSD_PREDICT (NCT02478931) cohort of 514 advanced/metastatic cancer patients (n = 20 with non-VUS NF1 alterations vs 494 without, per Table 3; Foundation Medicine 324-gene NGS on tumor tissue or blood-derived ctDNA, VUS excluded; OmniSeq RNA-seq on FFPE tissue relativized against n = 735 reference population, expressed = >=1st percentile RNA rank). Table 1 reports NF1 alterations univariable OR 2.23 (95% CI 0.74-6.78, P = 0.156) and multivariable 95% CI 1.03-10.20, P = 0.045, annotated 'NF1 alterations correlate with any IL-2 expression (VUS excluded)'. CAVEAT: Table 1 prints multivariable OR 2.23, but every row in Table 1 duplicates the univariable OR into the multivariable OR column (even when outside the multivariable 95% CI, e.g., PD-L2 and CTLA-4), indicating a likely typesetting error in the published multivariable OR column. In Table 3 univariable linear regression of 3-tier IL-2 expression (0 low / 1 moderate / 2 high), NF1 aberration was not significant (beta -0.10, 95% CI -0.42 to 0.23, P = 0.56). In Table 2 univariable Cox regression for overall survival (N = 489; n = 17 NF1-altered vs 472 without), NF1 alterations were not associated with OS (HR 1.00, 95% CI 0.53-1.87, P = 0.988). Authors state in Discussion that associations between IL-2 expression and genomic alterations are 'exploratory in nature and intended to be hypothesis-generating'. Grounding (Otto, 2026-12-28, SRI Name Resolver + Node Normalizer via batch_ground_lookup.py; ECO verified via identifier_lookups.py): NF1=NCBIGene:4763 (Gene), IL2=NCBIGene:3558 (Gene), cancer/advanced solid tumors=MONDO:0004992 (Disease), UCSD_PREDICT=CLINICALTRIALS:NCT02478931 (ClinicalTrial), organism_id=NCBITaxon:9606 (Homo sapiens). tissue_id=null (mixed solid tumor tissue, no single UBERON term); assay_id=null (composite OmniSeq RNA-seq + Foundation Medicine 324-gene NGS). Claim-only (semantic_triple: null, DESIGN.md A7): no Biolink predicate in edge_constraints.yaml v2.2 fits a statistical correlation between somatic NF1 gene alterations and tumor IL2 mRNA expression. RTX-KG2 check (batch_ground_lookup.py, 2026-12-28): 0 edges for NCBIGene:4763|NCBIGene:3558 and 0 edges for NCBIGene:4763|MONDO:0004992."
 }
