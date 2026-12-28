@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "Xenograft experiments were undertaken in immunocompromised mice, and FMS‐1 cells in which DDC was knocked down with RNAi did not produce palpable tumors (Figure 2F).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Immunocompromised mouse xenograft experiment with human MPNST FMS-1 cells (n = 10, Figure 2F; Okayama University animal ethics approval OKU-2021331).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1644",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_IS33",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Immunocompromised mouse xenograft experiment with human MPNST FMS-1 cells (n = 10, Figure 2F; Okayama University animal ethics approval OKU-2021331). [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (DDC=NCBIGene:1644, MPNST=MONDO:0017827) and Cellosaurus API / identifier_lookups.py (FMS-1=CVCL_IS33, mouse=NCBITaxon:10090). Left semantic_triple null (claim-only): functional shRNA knockdown preventing xenograft tumor formation in vivo has no clean Biolink predicate in edge_constraints.yaml without conflating xenograft tumorigenicity with genetic disease association. RTX-KG2 check (2026-12-28): 0 existing edges for NCBIGene:1644|MONDO:0017827. tissue_id omitted (tumor identity belongs in MONDO).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,10 +44,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "FMS-1",
+  "cell_line_id": "CVCL_IS33",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "xenograft tumor formation assay; shRNA knockdown"
 }
