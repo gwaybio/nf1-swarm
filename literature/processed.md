@@ -4577,3 +4577,4 @@
 | Welby JP, Kim ST, Carr CM et al. (2019) AJNR Am J Neuroradiol | 31558499 | 2 | 2026-12-27 | 178859ce, a24afe47 |
 | Davis AA, Zuccoli G, Haredy MM et al. (2019) Glob Pediatr Health — retrospective case series of 5 patients with isolated sagittal synostosis (ISS) and molecularly confirmed Noonan syndrome (KRAS c.40G>A, BRAF c.735A>T, PTPN11 c.188A>G) or cardiofaciocutaneous syndrome (BRAF c.1741A>G, BRAF c.1497A>C) (PMC6540476 full text read; no ErratumIn; zero NF1 patients, NF1 biology, NF1 clinical outcomes, or primary NF1 references — neurofibromatosis type 1 mentioned only once in the opening abstract sentence listing RASopathies; out of scope, 0 NF1 claims) | 31192281 | 0 | 2026-12-27 | 0 claims |
 | Weitzel et al. (2019) Cancer | 31206626 | 1 | 2026-12-27 | cb220ec3 |
+| Uçaktürk et al. (2020) J Clin Res Pediatr Endocrinol | 31208160 | 2 | 2026-12-27 | pending_a1a958d0, pending_fa32ec1e |
