@@ -13,8 +13,24 @@
   "source_date": "2010-09-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Figure 1 caption; patient diagnosis anchored in Paragraph 1 ('She had type 1 neurofibromatosis (von Recklinghausen disease)').",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100775",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005121",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Figure 1 caption; patient diagnosis anchored in Paragraph 1 ('She had type 1 neurofibromatosis (von Recklinghausen disease)'). | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null — phenotype-causes-phenotype mechanism between dural ectasia and posterior vertebral scalloping has no Biolink edge in edge_constraints.yaml, where CAUSES is restricted to Mutation subjects). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0100775 (Dural ectasia), HP:0005121 (Posterior scalloping of vertebral bodies). Context: organism_id=NCBITaxon:9606, tissue_id left null (no single UBERON term spans lumbosacral spine), assay_id=OBI:0002985 (magnetic resonance imaging assay; T2-weighted spin-echo preserved in assay text). Sources: SRI Name Resolver + Node Normalizer (checked 2026-12-28); RTX-KG2c PloverDB checked 2026-12-28 (MONDO:0018975|HP:0005121: 0 matches).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lumbosacral spine",
-  "assay": "sagittal T2-weighted spin-echo magnetic resonance imaging"
+  "assay": "sagittal T2-weighted spin-echo magnetic resonance imaging",
+  "assay_id": "OBI:0002985"
 }

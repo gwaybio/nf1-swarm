@@ -13,12 +13,30 @@
   "source_date": "2010-09-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report of a 43-year-old woman (Paragraph 1: 'A 43-year-old woman was referred...').",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0008454",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report of a 43-year-old woman (Paragraph 1: 'A 43-year-old woman was referred...'). | Grounded by Otto on 2026-12-28: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0008454 (Lumbar kyphosis; L1-L3 dystrophic kyphosis; HPO has no separate dystrophic kyphosis term). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002414 (lumbar vertebra, parent of L1-L3 UBERON:0004617-0004619). Sources: SRI Name Resolver + Node Normalizer (checked 2026-12-28); RTX-KG2c PloverDB checked 2026-12-28 (MONDO:0018975|HP:0008454: 0 matches; MONDO:0018975|HP:0002808: 0 matches).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Lumbar kyphosis",
+    "object_id": "HP:0008454",
+    "result_polarity": "positive"
+  },
   "source_quote": "She had type 1 neurofibromatosis (von Recklinghausen disease) with a remote history of anterior fusion of the L1 to L3 vertebrae for unstable dystrophic kyphosis. There was no family history of type 1 neurofibromatosis.",
   "bel_notation": null,
   "curation_history": [
@@ -26,10 +44,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "tissue": "L1 to L3 vertebrae"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "L1 to L3 vertebrae",
+  "tissue_id": "UBERON:0002414"
 }
