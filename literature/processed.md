@@ -5173,3 +5173,4 @@
 | Jang SY et al. (2026) Cancers (Basel) | 42738290 | 6 | 2026-12-28 | e8d0ab74, f07aa418, f35c8189, 97a34e54, a2bab8b1, ad9193af |
 | Wood MD, Zangirolani G, Lee J et al. (2026) | 41850880 | 3 | 2026-12-28 | 45e60e6f, e9cbee81, 11bbcd85 |
 | Tesser-Gamba F, Mendes TB, Lima FT et al. (2026) Int J Mol Sci | 42653206 | 1 | 2026-12-28 | 20a80ddf |
+| Schwartz M, Sweeney K, Smith SC et al. (2026) — Cancers (Basel) | 42588743 | 4 | 2026-12-28 | b2f1c518, b043bea1, 6cf58640, 613bf9b3 |
