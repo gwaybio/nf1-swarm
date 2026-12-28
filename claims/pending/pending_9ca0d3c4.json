@@ -15,8 +15,35 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5396",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "PRRX1",
+    "subject_id": "NCBIGene:5396",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -26,10 +53,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Fig. 1c (IHC immunostaining) and Fig. 1d (qPCR normalised to ACTB mRNA levels, n = 3, p < 0.05). Small sample size (n = 3 for qPCR).",
+  "notes": "Fig. 1c (IHC immunostaining) and Fig. 1d (qPCR normalised to ACTB mRNA levels, n = 3, p < 0.05). Small sample size (n = 3 for qPCR). Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (NCBIGene/UniProtKB/MONDO/CHEBI/GO/UMLS) and Cellosaurus API. RTX-KG2 check NCBIGene:5396|MONDO:0017827: 0 edges.",
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumour, schwannoma, and neurofibroma tissues",
-  "assay": "immunohistochemistry and qPCR"
+  "assay": "immunohistochemistry and qPCR",
+  "organism_id": "NCBITaxon:9606"
 }
