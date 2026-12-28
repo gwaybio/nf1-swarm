@@ -15,7 +15,26 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001569",
+      "name": "acoustic neuroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009588",
+      "name": "Vestibular schwannoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +44,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Affymetrix Human Gene 1.0 ST microarray",
-  "notes": "Full text read from Europe PMC JATS XML (PMC3597452; Int J Oncol 2013 Mar;42(3):848-862; Epub 2013-01-24; PMID:23354516; DOI:10.3892/ijo.2013.1798; GEO GSE39645). PubMed XML erratum check on 2026-12-28: 0 CommentsCorrections, no ErratumIn. Cohort (Materials and methods > Sample and DNA/RNA preparation & Statistical array analysis): 31 frozen human vestibular schwannomas (28 sporadic, 3 NF2-associated; 17 female, 14 male; mean age 44.5+/-14.3 years) vs. 9 non-tumoral controls (Methods text explicitly enumerates 2 auricular nerves, 2 cervical nerves, 1 facial nerve, 1 vestibular nerve, 1 VIII cranial nerve, and 1 commercial normal human adult Schwann cell RNA [ScienCell #1705], while stating '40 samples (31 tumors and 9 nerve controls)' throughout); RMA normalization, ComBat batch correction across 2 batches, ANOVA/Welch's t-test in MeV. Quote location: Discussion > 'Vestibular schwannoma grouping; fact or artifact?' paragraph 2 (subheading 'Gene NF1.'). NF1 (1.88-fold, p=0.012) fell below the study's 2-fold cutoff for the 1,516 deregulated genes, was not Bonferroni-adjusted, and was not among the 48 genes validated by TaqMan Low Density Array qRT-PCR. Important exclusion / symbol-collision note: Results > Microarray analysis > WebGestalt and Discussion > 'Gene NF1' also report WebGestalt Transcription Factor Target (TFT) enrichment of 'neurofibromin 1 (NF1)' among the 1,465 deregulated genes and 400/411 downregulated genes; however, in WebGestalt/MSigDB C3 TFT analysis, 'NF1' denotes the Nuclear Factor I (NFI; NFIA/NFIB/NFIC/NFIX) transcription factor binding motif rather than neurofibromin 1 (NF1, a cytoplasmic RAS-GAP), so that confounded TFT enrichment claim was intentionally not extracted."
+  "assay_id": "OBI:0001463",
+  "notes": "Full text read from Europe PMC JATS XML (PMC3597452; Int J Oncol 2013 Mar;42(3):848-862; Epub 2013-01-24; PMID:23354516; DOI:10.3892/ijo.2013.1798; GEO GSE39645). PubMed XML erratum check on 2026-12-28: 0 CommentsCorrections, no ErratumIn. Cohort (Materials and methods > Sample and DNA/RNA preparation & Statistical array analysis): 31 frozen human vestibular schwannomas (28 sporadic, 3 NF2-associated; 17 female, 14 male; mean age 44.5+/-14.3 years) vs. 9 non-tumoral controls (Methods text explicitly enumerates 2 auricular nerves, 2 cervical nerves, 1 facial nerve, 1 vestibular nerve, 1 VIII cranial nerve, and 1 commercial normal human adult Schwann cell RNA [ScienCell #1705], while stating '40 samples (31 tumors and 9 nerve controls)' throughout); RMA normalization, ComBat batch correction across 2 batches, ANOVA/Welch's t-test in MeV. Quote location: Discussion > 'Vestibular schwannoma grouping; fact or artifact?' paragraph 2 (subheading 'Gene NF1.'). NF1 (1.88-fold, p=0.012) fell below the study's 2-fold cutoff for the 1,516 deregulated genes, was not Bonferroni-adjusted, and was not among the 48 genes validated by TaqMan Low Density Array qRT-PCR. Important exclusion / symbol-collision note: Results > Microarray analysis > WebGestalt and Discussion > 'Gene NF1' also report WebGestalt Transcription Factor Target (TFT) enrichment of 'neurofibromin 1 (NF1)' among the 1,465 deregulated genes and 400/411 downregulated genes; however, in WebGestalt/MSigDB C3 TFT analysis, 'NF1' denotes the Nuclear Factor I (NFI; NFIA/NFIB/NFIC/NFIX) transcription factor binding motif rather than neurofibromin 1 (NF1, a cytoplasmic RAS-GAP), so that confounded TFT enrichment claim was intentionally not extracted. [Otto grounding 2026-12-28: Resolved via batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer), EBI OLS4 (MONDO/HP/OBI), and identifier_lookups.py (ECO:0000180 = clinical study evidence). Entities: NCBIGene:4763 (NF1, Gene), MONDO:0001569 (acoustic neuroma; synonym vestibular schwannoma, Disease), HP:0009588 (Vestibular schwannoma, Phenotype). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001463 (transcription profiling by array assay). Left semantic_triple=null (claim-only per DESIGN.md A7) because this is a sub-threshold differential mRNA expression finding (1.88-fold, nominal p=0.012, below the study's 2-fold deregulation threshold and unvalidated by qRT-PCR) for which no edge_constraints.yaml v2.2 Biolink predicate fits cleanly without overstating association. RTX-KG2 edge check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0001569 and NCBIGene:4763|HP:0009588.]"
 }
