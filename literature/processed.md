@@ -4070,3 +4070,4 @@
 | Afshinnia et al. (2013) — Clin Kidney J | 23805377 | 2 | 2026-12-27 | ff8f3f32, 93c3d00a |
 | Bender LP, Meyer MR, Rosa RF et al. (2013) — Rev Paul Pediatr | 24473962 | 1 | 2026-12-27 | 05ecb34e |
 | Hassan et al. (2013) — BMJ Case Rep | 23975920 | 1 | 2026-12-27 | pending_8f0a787c |
+| Sangolli PM (2012) Indian Dermatol Online J | 23130265 | 2 | 2026-12-27 | 7ec9a6e4, 0d700f23 |
