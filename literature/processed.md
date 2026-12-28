@@ -5355,3 +5355,4 @@
 | Pleasant et al. (2025) Front Oncol | 40040729 | 1 | 2026-12-28 | pending_04352d20 |
 | Shahswar et al. (2025) Leukemia | 39779979 | 4 | 2026-12-28 | bbce327f, f327be69, cdb8e230, e6095784 |
 | Melli et al. (2025) Exp Ther Med | 39776888 | 1 | 2026-12-28 | pending_37b3c326 |
+| Zobeck M et al. (2025) JCO Precis Oncol | 39913888 | 5 | 2026-12-28 | 4900aec4, c4a1aeae, 502b18fe, 6caf371e, c901ce50 |
