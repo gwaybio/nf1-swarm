@@ -4456,3 +4456,4 @@
 | Shimizu K, Mitsuhara T, Takeda M et al. (2021) — NMC Case Rep J | 35079468 | 2 | 2026-12-27 | 6705b923, 93b620f5 |
 | Siddaway et al. (2022) Nat Commun | 35102191 | 12 | 2026-12-27 | d182f373, c93b4601, a70d2d4e, 7a387d0e, 3b1e4171, dbeb909e, 39d0eab8, 0446461a, 4f70e3f2, 7c7bc9df, e505e8f6, 176bcd4f |
 | Truong CY, Nguyen A, Braun T et al. (2022) JAAD Case Rep — non-NF1 dermatology quiz case report of congenital agminated/clustered juvenile xanthogranuloma (JXG) on the thigh in a 3-month-old infant (PMC8688937 full text read; no ErratumIn; zero NF1 patients, NF1 genetic testing, or primary NF1 biology/clinical outcomes; NF1 mentioned only once in Question 2 Answer A citing Fenot et al. 2014 [PMID:25037786] for JXG prevalence in NF1, with an NF1/NF2 swap typo in Abbreviations; out of scope, 0 NF1 claims) | 34977310 | 0 | 2026-12-27 | 0 claims |
+| Kumar et al. (2021) | 35068829 | 3 | 2026-12-27 | f78071f6, 455d9f4a, a1e72fc7 |
