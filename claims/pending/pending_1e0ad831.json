@@ -9,7 +9,28 @@
   "source_year": 1953,
   "source_date": "1953-04-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:9VU1KI44GP",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001068",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003109",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +42,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "bone",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002481",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "claim_type": "drug_response",
   "source_quote": "Whatever the cause of the phosphate leak in our patient, it certainly responded to vitamin D, The phosphate : creatinine clearance ratio was just within normal limits (0.2-0.3) after three months\u2019 therapy, and rose to 0.75-0.85 when vitamin D was withheld for six weeks.",
   "assay": "phosphate:creatinine clearance ratio",
-  "notes": "Single case report (n=1; p. 302, para 2 documents multiple neurofibromata; p. 303, Fig. 3 plots blood calcium, phosphate, and phosphate clearance:creatinine clearance ratio during vitamin-D therapy and withdrawal). Extracted from scanned PMC pages (PMC1918545)."
+  "notes": "Single case report (n=1; p. 302, para 2 documents multiple neurofibromata; p. 303, Fig. 3 plots blood calcium, phosphate, and phosphate clearance:creatinine clearance ratio during vitamin-D therapy and withdrawal). Extracted from scanned PMC pages (PMC1918545). Grounded 2026-12-28 via SRI Name Resolver / Node Normalizer and OLS4 (identifier_lookups.py): UNII:9VU1KI44GP (VITAMIN D; exact compound ergocalciferol vs cholecalciferol is unspecified in the 1953 source), MONDO:0018975 (neurofibromatosis type 1), MONDO:0001068 (osteomalacia), HP:0003109 (Hyperphosphaturia / renal phosphate leak), NCBITaxon:9606 (Homo sapiens), UBERON:0002481 (bone tissue). RTX-KG2 edge check (2026-12-28) for CHEBI:27300|HP:0003109 returned 0 matches. Left semantic_triple null (claim-only, DESIGN.md A7) because the claim reports a quantitative biochemical clearance response (phosphate:creatinine clearance ratio on therapy vs withdrawal) with an unspecified vitamin D formulation."
 }
