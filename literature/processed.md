@@ -4370,3 +4370,4 @@
 | Bouzid et al. (2023) Int J Surg Case Rep | 37105026 | 3 | 2026-12-27 | pending_aae2d6b2, pending_b4b55140, pending_31df7937 |
 | Behnam et al. (2023) | 37090400 | 7 | 2026-12-27 | 0c8722b9, 7e018e6c, d620c1a4, 509d4eb2, e806a6f7, 36223f59, d868eec0 |
 | Narro-Donate et al. (2023) | 37089745 | 3 | 2026-12-27 | b3144bdf, 9e44e956, 0629984f |
+| Hsu SC, Chang SY, Hwang YT et al. (2023) Sci Rep | 37095178 | 3 | 2026-12-27 | 7bc3d8a5, 477819ea, 33539156 |
