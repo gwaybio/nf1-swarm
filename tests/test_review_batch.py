@@ -78,6 +78,15 @@ def test_rey_reports_ids_to_retry(response, retry, valid):
     assert (problem is None) == valid
 
 
+def _stub_env(agent):
+    """Globals the exec'd workflow body needs; shared with the coverage test below."""
+    env = {"asyncio": asyncio, "agent": agent, "gate": gate, "REPO": GATE.parents[1], "QUEUE_CLI": "", "INCLUDE_ARCHIE": True,
+           "AUTO_QUEUE_QUESTIONS": False, "prefetch_paper_text": lambda _pmid: None,
+           "Path": Path, "log": lambda *_: None, "post_issue_comment": lambda *_: None}
+    env.update({f"{r}_{k}": "" for r in ("DIRK", "OTTO", "ARCHIE", "REY") for k in ("SCHEMA", "MODEL")})
+    return env
+
+
 def process_paper(rey, archie=None, otto_status="ok", dirk_status="ok"):
     """Run the real per-paper workflow function with stub agents and no side effects."""
     source = (GATE.parent / "workflows" / "claim_pipeline.py").read_text()
@@ -96,9 +105,7 @@ def process_paper(rey, archie=None, otto_status="ok", dirk_status="ok"):
             raise rey
         return {"summary": "", **rey}
 
-    env = {"asyncio": asyncio, "agent": agent, "gate": gate, "REPO": GATE.parents[1], "QUEUE_CLI": "", "INCLUDE_ARCHIE": True,
-           "Path": Path, "log": lambda *_: None, "post_issue_comment": lambda *_: None}
-    env.update({f"{r}_{k}": "" for r in ("DIRK", "OTTO", "ARCHIE", "REY") for k in ("SCHEMA", "MODEL")})
+    env = _stub_env(agent)
     exec(body, env)  # noqa: S102 - our own runner script, which cannot be imported
     item = {"issue_number": 0, "pmid": "1", "title": "", "paper_type": "", "local_pdf": "x"}
     return asyncio.run(env["process_one_paper"](item))
@@ -131,3 +138,23 @@ def test_workflow_retains_unverified_rey_response():
     result = process_paper({**MIXED, "dispositions": [A]})
     assert result["unverified_rey_response"]["dispositions"] == [A]
     assert "rey" not in result["stages"]
+
+
+def test_stub_env_covers_every_global_the_workflow_uses():
+    """`process_paper` execs the real function, so a new module-level constant in
+    claim_pipeline.py silently raises NameError inside its own except block and
+    surfaces as `error:NameError`. Name the missing global instead."""
+    import ast
+    import builtins
+
+    source = (GATE.parent / "workflows" / "claim_pipeline.py").read_text()
+    fn = ast.parse(source[source.index("async def process_one_paper"):source.index("# ── Main continuous")]).body[0]
+    assert isinstance(fn, ast.AsyncFunctionDef)
+    bound = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+    bound |= {a.arg for a in fn.args.args}
+    bound |= {f.name for f in ast.walk(fn) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))}
+    bound |= {h.name for h in ast.walk(fn) if isinstance(h, ast.ExceptHandler) and h.name}
+    used = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+
+    missing = sorted(used - bound - set(_stub_env(None)) - set(dir(builtins)))
+    assert missing == [], f"add to _stub_env(): {missing}"
