@@ -16,7 +16,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -31,7 +31,23 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008608",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -40,7 +56,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Retrospective nationwide cohort study at the National Retinoblastoma Treatment Center (Amsterdam) and Princess Máxima Center for Pediatric Oncology (Utrecht), Netherlands, including children aged <19 years with a newly diagnosed malignant or benign/borderline neoplasm (excluding HLH and LCH) between June 1, 2018, and December 31, 2019 (Methods, Study Design and Study Population; follow-up >=18 months). CPS was defined as a \"clinically and/or molecularly confirmed diagnosis (ie, pathogenic or likely pathogenic variant according to the American College of Medical Genetics and Genomics standards) as concluded by the clinical geneticist\" (Methods, Data Collection). Figure 1 displays per-syndrome tumor breakdown as an image without numeric text in the PMC XML, so NF1-specific tumor-type counts are not extracted here. In Results (Diagnostic Process of Identified CPSs), NF1 is also mentioned as an example of a syndrome with specific phenotypic features enabling clinical diagnosis before neoplasm development among the 29/71 pre-neoplasm CPS diagnoses."
+  "notes": "Retrospective nationwide cohort study at the National Retinoblastoma Treatment Center (Amsterdam) and Princess Máxima Center for Pediatric Oncology (Utrecht), Netherlands, including children aged <19 years with a newly diagnosed malignant or benign/borderline neoplasm (excluding HLH and LCH) between June 1, 2018, and December 31, 2019 (Methods, Study Design and Study Population; follow-up >=18 months). CPS was defined as a \"clinically and/or molecularly confirmed diagnosis (ie, pathogenic or likely pathogenic variant according to the American College of Medical Genetics and Genomics standards) as concluded by the clinical geneticist\" (Methods, Data Collection). Figure 1 displays per-syndrome tumor breakdown as an image without numeric text in the PMC XML, so NF1-specific tumor-type counts are not extracted here. In Results (Diagnostic Process of Identified CPSs), NF1 is also mentioned as an example of a syndrome with specific phenotypic features enabling clinical diagnosis before neoplasm development among the 29/71 pre-neoplasm CPS diagnoses. Grounding (otto, 2026-12-27; SRI Name Resolver + SRI Node Normalizer + nf1_core_cache + identifier_lookups.py; MONDO/HPO/NCBITaxon/ECO): MONDO:0018975 (neurofibromatosis type 1, Disease), HP:0002664 (Neoplasm, Phenotype; Node Normalizer canonical MONDO:0005070), MONDO:0008608 (Down syndrome, Disease), NCBITaxon:9606 (Homo sapiens), ECO:0000180 (clinical study evidence, verified). assay_id left null (composite clinical genetic assessment + targeted testing/WES has no single OBI term). Left semantic_triple: null (claim-only per DESIGN.md A7) because this is an epidemiological cohort-prevalence / comparative CPS diagnostic-yield observation (10/824 pediatric neoplasm patients with NF1, tying with Down syndrome) that no single Biolink predicate captures cleanly. RTX-KG2 edge check (MONDO:0018975|HP:0002664 and MONDO:0018975|MONDO:0005070): 0 matches returned."
 }
