@@ -24,6 +24,17 @@ Your role skill. Load it when Graude asks you to verify a claim. Report SUPPORTE
 
 For each disputed result map the group, assessor, comparator and time to the actual estimate, denominator, units and uncertainty in the source. Check qualifiers outside the quote at their original locator. Explicitly test for exchanged labels even when every number occurs verbatim. Distinguish residual growth from no inhibition and nonsignificance from equivalence. Report unresolved provenance as INCONCLUSIVE. Separate scientific support from missing grounding, grade disputes and a need to split results. Notes cannot supply an unquoted measurement. Do not penalize omission of unrelated secondary outcomes or import context from other papers.
 
+## Authenticating an Assertion premise (H9)
+
+When Agnes or Graude routes a disputed `claim_id` as used inside a pending Assertion:
+
+1. Verify the underlying claim against its source paper using steps 1–5 above (quote, errata, numbers, qualifiers).
+2. Compare how the Assertion's `argument` uses that claim (`role` and `contribution`) against the paper's actual scope, population, comparator, and endpoint.
+3. Return one of three verdicts on the issue (never edit claim or Assertion files):
+   - **`SUPPORTED_IN_CONTEXT`** — the source paper supports both the claim and the way the Assertion uses it.
+   - **`MISUSED_IN_ASSERTION`** — the claim itself is accurate, but the Assertion overgeneralizes, drops a qualifier, swaps endpoints, or treats a model/single study as clinical replication.
+   - **`CONTRADICTED_BY_SOURCE`** — the underlying claim fails source verification (erratum, misquoted number, or reversed direction); flag for Rey/PI review.
+
 ## Pitfalls
 
 - **Re-check quotes against a fresh pull of the source XML/PDF text**, not only the derived text file you cut them from. Each `source_quote` must be ONE contiguous span: two fragments joined with a space from non-adjacent places fail the check. If a claim needs two separated passages, narrow the claim or split it into two claims. PMC tables flatten with no space between bullets (`present:• Six or more`); keep that as-is. If a table block exceeds the 1000-character cap, take the last 1000 characters from a word boundary rather than stitching pieces.
