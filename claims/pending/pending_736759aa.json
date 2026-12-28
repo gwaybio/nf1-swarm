@@ -8,22 +8,45 @@
   "source_date": "2017-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003865",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acral lentiginous melanoma",
+    "object_id": "MONDO:0003865",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +65,6 @@
   "tissue": "primary acral lentiginous melanoma tumor",
   "assay": "integrated whole-exome sequencing and long-insert whole-genome sequencing CNV analysis",
   "source_quote": "Notably, relevant CNVs that were not previously observed in the analysis of all samples include PTEN (10q23.31) and NF1 (17q11.2) deletions in only the primary tumors and gain of MDM2 (MDM2 proto-oncogene; 12q15) in only metastases.",
-  "notes": "Consensus CNV analysis integrating exome and LIWG data across 38 ALMs from 34 patients (95% confidence interval; Results: 'Structural alterations in ALM', Supplemental Table S7).",
+  "notes": "Consensus CNV analysis integrating exome and LIWG data across 38 ALMs from 34 patients (95% confidence interval; Results: 'Structural alterations in ALM', Supplemental Table S7). Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (batch_ground_lookup.py, nf1_core_cache): NF1=NCBIGene:4763, acral lentiginous melanoma=MONDO:0003865, human=NCBITaxon:9606; tissue_id left null (tumor identity in MONDO); assay_id left null (composite WES+LIWGS CNV analysis). RTX-KG2 edge check (NCBIGene:4763|MONDO:0003865): 0 matches.",
   "pending_id": "736759aa"
 }
