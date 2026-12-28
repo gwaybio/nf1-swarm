@@ -4916,3 +4916,4 @@
 | Bell JM, Ritch AE, Donovan IA (1983) | 6408627 | 2 | 2026-12-28 | 9e06fed8, 6e1de9c3 |
 | Etches PC, Pickering D (1978) | 105133 | 1 | 2026-12-28 | 1dfd8f60 |
 | Lean JS (1980) Br J Ophthalmol | 6770889 | 1 | 2026-12-28 | pending_8e49a2ad |
+| Kennedy RE (1982) — Trans Am Ophthalmol Soc | 6820739 | 2 | 2026-12-28 | f9b9946f, bce80aa9 |
