@@ -5089,3 +5089,4 @@
 | Caulley L, Sawada M, Hinther K et al. (2017) PLoS One — GIS spatial analysis of period prevalence of 511 sporadic vestibular schwannoma cases in West Scotland (2000-2015; PMC5426599 full text read; no ErratumIn; NF2 explicitly excluded and zero mentions of NF1, Neurofibromatosis type 1, neurofibromin, or NF1 biology/clinical outcomes; 0 cited primary NF1 PMIDs among all 50 references; out of scope, 0 NF1 claims) | 28493872 | 0 | 2026-12-28 | 0 claims |
 | Shim J, Choi JH, Park MH et al. (2017) Oncotarget | 28903419 | 6 | 2026-12-28 | 74777f85, 7ee4d4a3, 1371844e, b109c0ab, fcd6c2f0, 9fab352f |
 | Fukushima et al. (2017) PLoS One | 28558056 | 13 | 2026-12-28 | bd58027a, abec5526, bb2f0549, ad674149, c95a8c86, 5895c417, eac460ca, f358b2e8, a757b4ba, 4eec0f06, b4393ac8, 3b1391cd, eb18a39f |
+| Liang WS, Hendricks W, Kiefer J et al. (2017) Genome Res | 28373299 | 6 | 2026-12-28 | 5246d502, 29031cec, 736759aa, eb492adf, e7a489ac, ff4556a4 |
