@@ -4147,3 +4147,4 @@
 | Stefano PC, Apa SN, Lanoël AM et al. (2016) — An Bras Dermatol | 27192529 | 3 | 2026-12-27 | pending_3c6da6ab, pending_0cf87cd9, pending_27484075 |
 | Ding DY, LaMartina J, Tai C, Pandya NK (2017) Hand (N Y) | 28403653 | 1 | 2026-12-27 | pending_6482442b |
 | Alaeddini J, Frater RW, Shirani J (2000) — Tex Heart Inst J | 10928514 | 4 | 2026-12-27 | 6301ea01, 7ff5df14, cc229430, 3a591524 |
+| Thavaraputta S et al. (2019) BMJ Case Rep | 30635305 | 5 | 2026-12-27 | c8ee2c5b, a5a885aa, 32902290, abd74efd, dcb0d6af |
