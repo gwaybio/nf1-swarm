@@ -4981,3 +4981,4 @@
 | Yu X, Huang J, Wang Z (2025) Neuro Oncol | 40448950 | 3 | 2026-12-28 | pending_10d5240a, pending_7ff8c457, pending_7ffb509f |
 | Shiozawa Y, Malcovati L, Gallì A et al. (2018) Nat Commun | 30194306 | 1 | 2026-12-28 | pending_dd428799 |
 | Zhang X, Pu Z, Ran C et al. (2025) — Front Cell Neurosci | 40842566 | 19 | 2026-12-28 | caa6ede7, 27788b7e, 473dc3d1, 5699d51b, e8fe44c7, 2ac7a4f2, 828fb91f, 7da78454, 362a3c24, f7af9acc, 9a7b58d8, e76f3df5, 175d2f11, 722aa48b, 2c3b0ae1, 464298cc, a8082ad9, 253ff1fb, 302d2c62 |
+| Grübel N, Antoniadis G, Uerschels AK et al. (2024) Cancers (Basel) | 39061237 | 7 | 2026-12-28 | b2407fcc, 25cd481e, 382e27ca, e3fbed37, 70b80e9e, f29c5867, 7a2a51f7 |
