@@ -4483,3 +4483,4 @@
 | Barbero et al. (2021) — J Cardiovasc Dev Dis | 34203668 | 3 | 2026-12-27 | 5e40f0e1, f30b7460, 3b186622 |
 | Alkhayyat et al. (2021) Ann Gastroenterol | 34475743 | 1 | 2026-12-27 | pending_433b6394 |
 | Krupa O, Fragola G, Hadden-Ford E et al. (2021) — Cell Rep | 34644582 | 16 | 2026-12-27 | 6c4bcea9, 88d97f33, 7b1a06ae, b4ce98ac, 7b2174a7, 5cc5fe6d, fb7591ee, 36336dbc, 447ad8b6, 597e4212, 33f655b7, 42474062, fe6c85f8, a089b90c, 29c511bb, 2f79908c |
+| Depping MK, Uhlenbusch N, Löwe B (2021) — BMJ Open | 34215596 | 3 | 2026-12-27 | pending_996ff086, pending_1617779a, pending_24fefcef |
