@@ -5279,3 +5279,4 @@
 | Tanabe et al. (2025) J Cancer Res Clin Oncol | 40931253 | 2 | 2026-12-28 | pending_fdafc434, pending_54b61848 |
 | Kyriazoglou et al. (2025) ESMO Open | 40939238 | 4 | 2026-12-28 | 2481938b, 1c448a1d, b56158a4, dc367c69 |
 | Liu DD, Gao D, Womack-Gambrel NL et al. (2025) | 40749669 | 7 | 2026-12-28 | d2c05e14, e18e3398, 79b7bcf2, 79f468c6, 0f247545, c8dd8b48, 534ac533 |
+| Cheng L et al. (2025) Acta Neuropathol Commun | 40849656 | 2 | 2026-12-28 | 4b6cbfac, 6cdc15fa |
