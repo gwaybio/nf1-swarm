@@ -5383,3 +5383,4 @@
 | Boßelmann et al. (2024) | 39616148 | 1 | 2026-12-28 | pending_994bb77f |
 | Öfverholm et al. (2024) | 39594770 | 3 | 2026-12-28 | 5493ea4f, b9b2a738, 6a7a4f14 |
 | Lee Y, Flores CC, Lefton M et al. (2024) | 39596296 | 1 | 2026-12-28 | pending_c6b099c9 |
+| Kommoss et al. (2024) | 39392508 | 1 | 2026-12-28 | pending_19a11bbe |
