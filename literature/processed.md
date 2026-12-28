@@ -5271,3 +5271,4 @@
 | Shim YS, Kim JH, Seo SS et al. (2025) Gynecol Oncol Rep | 40977829 | 2 | 2026-12-28 | pending_509b8f5a, pending_425ace67 |
 | Scollon et al. (2025) JCO Precis Oncol | 41166674 | 6 | 2026-12-28 | cccc48d9, 321ef779, 6e75d80e, 57ae7357, 089e6d96, 5dee05ad |
 | Kim YG, Ha C, Jang JH et al. (2025) — Eur J Hum Genet | 40702147 | 3 | 2026-12-28 | pending_a647261e, pending_9d840b8d, pending_99204de5 |
+| Son Y, Ryu JY (2025) | 41096794 | 3 | 2026-12-28 | 1b43b1aa, ef6cdbb5, b48fda91 |
