@@ -8,7 +8,33 @@
   "source_date": "2026-04-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0024883",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_3285",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0347",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,14 +45,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
-  "cell_type_id": null,
-  "tissue_id": null,
+  "cell_type_id": "CL:0000057",
+  "tissue_id": "UBERON:0002107",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -42,6 +73,6 @@
   "cell_type": "fibroblast",
   "tissue": "liver",
   "assay": "in vivo pooled CRISPR/Cas9 knockout screen (hLIHC-KO library) with sgRNA deep sequencing",
-  "notes": "Section 2.3-2.4, 4.6, 4.9 (Figure 2A, 2G): Immortalized human fibroblast cell lines (HFF-1 and IMR-90) transduced with pooled hLIHC-KO CRISPR/Cas9 library (4145 sgRNAs targeting 641 LIHC-associated genes) were subcutaneously injected into BALB/c nude mice (3-5 mice/group, 1-2 months). Recurrently enriched drivers were defined as genes among the top 20 sgRNAs per tumor and accounting for >1% of total sequencing reads per sample. Individual cell line breakdown for NF1 was not reported separately.",
+  "notes": "Section 2.3-2.4, 4.6, 4.9 (Figure 2A, 2G): Immortalized human fibroblast cell lines (HFF-1 and IMR-90) transduced with pooled hLIHC-KO CRISPR/Cas9 library (4145 sgRNAs targeting 641 LIHC-associated genes) were subcutaneously injected into BALB/c nude mice (3-5 mice/group, 1-2 months). Recurrently enriched drivers were defined as genes among the top 20 sgRNAs per tumor and accounting for >1% of total sequencing reads per sample. Individual cell line breakdown for NF1 was not reported separately. [Otto 2026-12-28] Grounded via SRI Name Resolver, SRI Node Normalizer, JAX HPO API, EBI OLS4 (CL, UBERON), and Cellosaurus API (HFF-1=CVCL_3285, IMR-90=CVCL_0347; cell_line_id left null because cell_line is null for pooled lines). Claim-only (semantic_triple: null): no Biolink predicate cleanly captures pooled CRISPR/Cas9 sgRNA clonal enrichment in xenograft hepatic metastases without over-generalizing. RTX-KG2 check (2026-12-28): 0 edges for NCBIGene:4763|MONDO:0005070, NCBIGene:4763|MONDO:0004992, and NCBIGene:4763|HP:0002664.",
   "pending_id": "ccf09a93"
 }
