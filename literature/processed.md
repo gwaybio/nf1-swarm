@@ -4327,3 +4327,4 @@
 | Faralli et al. (2024) Front Cell Neurosci | 38456063 | 4 | 2026-12-27 | d9b672bb, cd2011ac, d01c8d3a, 4de02544 |
 | Panesar H, Pelz G, Mansour D (2024) — J Surg Case Rep | 38487396 | 2 | 2026-12-27 | pending_510d0fb7, pending_92d2bdc9 |
 | Withayasuk et al. (2024) | 38396452 | 2 | 2026-12-27 | d314c108, 5ee77071 |
+| Ramírez-Melo et al. (2024) Front Oncol | 38414749 | 12 | 2026-12-27 | e0395d67, 8f6a48bf, 2bbfe71b, da26445a, 1694f025, de65dffc, 3be56029, 820cafbd, 41a34123, e520ed4c, 9c2145da, 251b9f73 |
