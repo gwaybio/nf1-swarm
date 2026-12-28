@@ -4277,3 +4277,4 @@
 | Fiore MR, Chalaszczyk A, Barcellini A et al. (2024) | 39429980 | 7 | 2026-12-27 | 5e3cf80a, 679e4af8, a54f338c, 021bc2ca, 06138631, dd113b65, 14d17487 |
 | Shah H et al. (2024) | 39385882 | 2 | 2026-12-27 | c569c68b, ff7eb15d |
 | Chand et al. (2024) | 39525348 | 4 | 2026-12-27 | fe4352ca, d6317c46, 540d9a9c, a8faf972 |
+| Liu B, Hu Z (2024) — Zhongguo Xiu Fu Chong Jian Wai Ke Za Zhi | 39433494 | 5 | 2026-12-27 | pending_02611716, pending_904cebda, pending_7012be73, pending_17294f5f, pending_67a9ef3c |
