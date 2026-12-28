@@ -12,9 +12,46 @@
   "source_date": "2022-05-21",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Eyelid Signet Ring Cell/Histiocytoid Carcinoma",
+    "object_id": "UMLS:C5985964"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5985964",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:999",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2064",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030731",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "With the consent of the patient, NGS was performed on histological samples of metastatic lymph nodes of the SRCHC resected by primary surgery. Formalin-fixed paraffin-embedded tissue from metastatic lymph nodes was used for genomic testing of 324 cancer-related genes using FoundationOne CDx. The biomarker findings were microsatellite status-stable and six mutations/megabase for tumor mutational burden. Gene mutations were found in cadherin 1 (CDH1, E243K), human epidermal growth factor receptor 2 (ERBB2, D769Y), neurofibromin (NF1, K1171), and tumor protein p53 (TP53, H193L).",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
@@ -23,14 +60,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "metastatic cervical lymph node (signet-ring cell/histiocytoid carcinoma of the eyelid)",
+  "tissue_id": "UBERON:0002429",
   "assay": "FoundationOne CDx targeted next-generation sequencing (324 cancer-related genes)",
+  "assay_id": "OBI:0000626",
   "variant": {
     "text": "3511A>T (K1171)",
     "reference_sequence": "not stated"
   },
-  "notes": "Single case report (n=1, 64-year-old male with synchronous double cancer of left eyelid SRCHC and papillary thyroid carcinoma; medical/family history unremarkable). Abstract describes the detected variants as \"somatic mutations\". Table 1 (\"Results of a next-generation sequencer (FoundationOne CDx)\") lists: \"NF1 | K1171 | 3511A>T | 10.7 | none\" (coding sequence effect 3511A>T, variant allele frequency 10.7%, no therapies with clinical benefit reported in this tumor type; paper writes \"K1171\" verbatim without a stop asterisk, and Table 1 caption contains the typo \"heurofibromin\")."
+  "notes": "Single case report (n=1, 64-year-old male with synchronous double cancer of left eyelid SRCHC and papillary thyroid carcinoma; medical/family history unremarkable). Abstract describes the detected variants as \"somatic mutations\". Table 1 (\"Results of a next-generation sequencer (FoundationOne CDx)\") lists: \"NF1 | K1171 | 3511A>T | 10.7 | none\" (coding sequence effect 3511A>T, variant allele frequency 10.7%, no therapies with clinical benefit reported in this tumor type; paper writes \"K1171\" verbatim without a stop asterisk, and Table 1 caption contains the typo \"heurofibromin\"). | Grounded by Otto (2026-12-27): semantic_triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) UMLS:C5985964 (Eyelid Signet Ring Cell/Histiocytoid Carcinoma; SRI canonical Disease CURIE as MONDO lacks eyelid SRCHC — closest MONDO terms are MONDO:0003876 eyelid carcinoma and MONDO:0005092 signet ring cell carcinoma). Additional HAS_OBJECT nodes: NCBIGene:999 (CDH1), NCBIGene:2064 (ERBB2), NCBIGene:7157 (TP53), HP:0030731 (Carcinoma; closest HPO parent term for genetic_association Phenotype coverage as HPO lacks an eyelid carcinoma/SRCHC term). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002429 (cervical lymph node), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). Variant 3511A>T (K1171) not normalized by scripts/variant_normalizer.py because paper does not state reference transcript sequence; Dirk's variant fields preserved verbatim. RTX-KG2c check (2026-12-27): 0 edges for NCBIGene:4763 -> UMLS:C5985964, UMLS:C5238498, MONDO:0003876, or MONDO:0005092. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (HP, OBI, UBERON, ECO via scripts/identifier_lookups.py), RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
