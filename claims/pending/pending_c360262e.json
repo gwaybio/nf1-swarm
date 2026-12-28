@@ -16,20 +16,39 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": null,
   "assay": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0016755",
+      "label": "Disease",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
-  "notes": "Retrospective review of 8 patients with solitary neurofibroma (January 2005 to June 2010) without personal or familial history of NF1. Fig. 1 caption specifies one case each: 'right sole in case No. 4' (Fig. 1A), 'left palm in case No. 7' (Fig. 1B), and 'lower lip in case No. 8' (Fig. 1C). Table 1 is an image in PMC3283839 and was not text-accessible.",
+  "notes": "Retrospective review of 8 patients with solitary neurofibroma (January 2005 to June 2010) without personal or familial history of NF1. Fig. 1 caption specifies one case each: 'right sole in case No. 4' (Fig. 1A), 'left palm in case No. 7' (Fig. 1B), and 'lower lip in case No. 8' (Fig. 1C). Table 1 is an image in PMC3283839 and was not text-accessible. Grounding (2026-12-27, SRI Name Resolver + SRI Node Normalizer + NF1 core cache + edge_constraints.yaml v2.2): solitary neurofibroma grounded to MONDO:0016755 (neurofibroma; no MONDO-specific term for solitary/circumscribed neurofibroma; UMLS:C0431123 returned as alternative); neurofibromatosis type 1 grounded to MONDO:0018975 (cohort exclusion); organism_id=NCBITaxon:9606 (Homo sapiens). Anatomical sites (sole, palm, lower lip) are multi-site locations and not in the HAS_OBJECT entity label set, so tissue/tissue_id remain null. Claim-only (semantic_triple: null, DESIGN.md A7): natural-history anatomical site observation with no fitting Biolink predicate. RTX-KG2 check (2026-12-27): MONDO:0018975|HP:0001067 returned 0 matches (empty response may reflect query/index coverage).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
