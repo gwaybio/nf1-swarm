@@ -5097,3 +5097,4 @@
 | Mukherjee N, Almeida A, Partyka KA et al. (2016) Oncotarget — preclinical melanoma study testing GSI-I plus ABT-737 in BRAF-mutant, NRAS-mutant, and Triple-WT (BRAF/NRAS/NF1 wild-type) melanoma cell lines and 9 relapsed patient samples (PMC5356684 full text read; no ErratumIn; zero NF1-mutant cell lines, zero NF1-mutant patient samples, and zero NF1/neurofibromin functional or clinical findings; NF1 mentioned only as background melanoma mutation frequency and in defining Triple-WT status; 1 cited primary NF1-relevant melanoma genomics PMID verified [26091043]; out of scope, 0 NF1 claims) | 27829238 | 0 | 2026-12-28 | 0 claims |
 | Koczkowska et al. (2017) | 27629806 | 2 | 2026-12-28 | 7f483710, 7772ee58 |
 | Heitkötter et al. (2017) | 28002805 | 3 | 2026-12-28 | 9421f257, 9fe9778f, c1ebee89 |
+| Huang et al. (2017) Oncotarget | 27852048 | 5 | 2026-12-28 | 3348e414, d4bac116, 1b1eccb8, 65b282f9, 64b6b024 |
