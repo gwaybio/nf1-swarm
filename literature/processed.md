@@ -4308,3 +4308,4 @@
 | Acem et al. (2024) — Neurooncol Adv | 38946881 | 12 | 2026-12-27 | 84d25ce0, 7310093e, 5e7d6905, 35869b01, 44d0635a, 6db3ea7b, fcde0e11, 37b816fb, 4ff1fb11, d3f0b417, 426f65c3, 22626575 |
 | Nasiroglu Imga N, Deniz MS, Tural Balsak BO et al. (2024) Kaohsiung J Med Sci — single-center retrospective cohort of 33 surgically excised pheochromocytomas (7 hereditary including NF1, VHL, MEN2A; 26 sporadic) | 38747189 | 1 | 2026-12-27 | pending_f7e922d8 |
 | Saini L, Mukherjee S, Gunasekaran PK et al. (2024) — J Neurosci Rural Pract | 38746526 | 4 | 2026-12-27 | 293a6b00, 53ff0d71, 2c5950e4, 83f3e78b |
+| Valeri AL, Alayli A, Gordon J et al. (2024) Surg Neurol Int | 38741995 | 4 | 2026-12-27 | 17022181, 06a6e4dd, c818e3b9, c5beab32 |
