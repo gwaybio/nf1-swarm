@@ -13,8 +13,24 @@
   "source_date": "2016-10-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1), French full text (PMC5325487), 'Patient et observation' section. No errata on PubMed.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001513",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1), French full text (PMC5325487), 'Patient et observation' section. No errata on PubMed. Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (MONDO:0018975 neurofibromatosis type 1; MONDO:0003304 plexiform neurofibroma [HP:0009732 normalizes to MONDO:0003304]; MONDO:0001513 pulsating exophthalmos) and EBI OLS4 / identifier_lookups (NCBITaxon:9606, UBERON:0001712; no exact OBI term for clinical examination). Claim-only (semantic_triple: null): clinical case observation of pulsatile exophthalmos in an NF1 patient with upper eyelid plexiform neurofibroma; HPO has no pulsatile exophthalmos term (HP:0000520 Proptosis omits pulsatility) and edge_constraints.yaml has no Disease->Disease predicate. RTX-KG2 check (2026-12-28): 0 edges for MONDO:0018975->MONDO:0001513, MONDO:0018975->MONDO:0003304, MONDO:0018975->HP:0009732, MONDO:0018975->HP:0000520.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "upper eyelid",
+  "tissue_id": "UBERON:0001712",
   "assay": "clinical examination"
 }
