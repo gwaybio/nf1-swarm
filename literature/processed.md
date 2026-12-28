@@ -4071,3 +4071,4 @@
 | Bender LP, Meyer MR, Rosa RF et al. (2013) — Rev Paul Pediatr | 24473962 | 1 | 2026-12-27 | 05ecb34e |
 | Hassan et al. (2013) — BMJ Case Rep | 23975920 | 1 | 2026-12-27 | pending_8f0a787c |
 | Sangolli PM (2012) Indian Dermatol Online J | 23130265 | 2 | 2026-12-27 | 7ec9a6e4, 0d700f23 |
+| Kamra et al. (2013) | 23653673 | 4 | 2026-12-27 | pending_47fd71ab, pending_4e7cedfa, pending_9608b29b, pending_18713b37 |
