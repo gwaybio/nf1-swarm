@@ -4407,3 +4407,4 @@
 | Mohammad et al. (2022) Clin Ophthalmol | 36071723 | 7 | 2026-12-27 | 28a1f6d1, 3cbfeca5, b34075c3, 6d390891, 8c0c3209, 66e4e94e, aaa0a3cb |
 | Tang AR, Haizel-Cobbina J, Paueksakon P et al. (2021) — J Neurosurg Case Lessons | 36061627 | 4 | 2026-12-27 | pending_09322027, pending_f44d7b9b, pending_788b9679, pending_1e092dbd |
 | Okamoto M, Ueda T, Fukui M et al. (2022) J Surg Case Rep — sporadic non-NF1 solitary giant neurofibroma of the left thigh in a 44-year-old woman (PMC9352345 full text read; no ErratumIn; explicitly not associated with NF1, with absence of café-au-lait spots, characteristic bone lesions, iris malformations, and family history; no NF1 genetic testing or primary NF1 biology/outcomes reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 35935466 | 0 | 2026-12-27 | 0 claims |
+| Jartarkar SR et al. (2022) — J Cutan Aesthet Surg | 35965910 | 3 | 2026-12-27 | fc533f7b, 22713a70, 9db085ff |
