@@ -12,8 +12,39 @@
   "source_year": 1989,
   "source_date": "1989-01-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract. Case 1 of two patients (n=2); opening sentence of abstract identifies \"two patients with renovascular hypertension in association with neurofibromatosis\" diagnosed by angiography, and the sixth sentence states \"In both patients, control of the hypertension was established.\" PMC full text XML is publisher-restricted (PMC2429166).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "name": "neurofibromatosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006947",
+      "name": "renovascular hypertension",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006945",
+      "name": "renal artery obstruction",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0008776",
+      "name": "Abnormal renal artery morphology",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033836",
+      "name": "Abnormal intrarenal artery morphology",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract. Case 1 of two patients (n=2); opening sentence of abstract identifies \"two patients with renovascular hypertension in association with neurofibromatosis\" diagnosed by angiography, and the sixth sentence states \"In both patients, control of the hypertension was established.\" PMC full text XML is publisher-restricted (PMC2429166). | Grounded by Otto (2026-12-28): claim-only (semantic_triple=null per DESIGN.md A7 — compound single-case clinical presentation combining right renal artery occlusion, intrarenal arterial lesions, and autotransplantation in renovascular hypertension associated with neurofibromatosis; no single Biolink predicate in edge_constraints.yaml v2.2 captures this multi-feature observation). Neurofibromatosis grounded to MONDO:0021061 (unspecified neurofibromatosis) because the abstract does not specify NF1 vs NF2. Entities (HAS_OBJECT): MONDO:0021061 (neurofibromatosis), MONDO:0006947 (renovascular hypertension), MONDO:0006945 (renal artery obstruction), HP:0008776 (Abnormal renal artery morphology), HP:0033836 (Abnormal intrarenal artery morphology). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001185 (right renal artery), assay_id=null (no OBI mapping for angiography; method text preserved); ECO:0000180 verified. RTX-KG2c check (2026-12-28): 0 matches for MONDO:0021061|MONDO:0006947, MONDO:0018975|MONDO:0006947, MONDO:0021061|HP:0008776. Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), ECO/UBERON/NCBI Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +57,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "right renal artery",
-  "assay": "angiography"
+  "tissue_id": "UBERON:0001185",
+  "assay": "angiography",
+  "assay_id": null
 }
