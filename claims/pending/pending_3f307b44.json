@@ -14,11 +14,39 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "IqgC",
+    "subject_id": "UniProtKB:Q54I64",
+    "predicate": "INHIBITS",
+    "object": "macropinocytosis",
+    "object_id": "GO:0044351",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q54I64",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0044351",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:W6K4Y2",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
@@ -29,9 +57,10 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "Dictyostelium discoideum",
+  "organism_id": "NCBITaxon:44689",
   "cell_line": "AX2",
   "genotype": "iqgC- (strain IW013) vs WT AX2 vs YFP-IqgC overexpressing AX2 (NF1-deficient / axeB- background)",
   "assay": "TRITC-dextran fluid-phase uptake (macropinocytosis) assay",
   "source_quote": "We determined an increase in the fluid-phase uptake of iqgC− cells compared with WT in the late phase of macropinocytosis whereas an opposite effect was observed in IqgC-overexpressing cells (Fig. 7A).",
-  "notes": "Results, \"IqgC Negatively Regulates the Fluid-Phase Uptake\", Fig. 7A (mean +/- SD, n = 3; difference between WT and iqgC- prominent after 60 min); additionally, single-cell analysis of 286 YFP-IqgC-transfected cells at 90 min showed negative correlation between YFP-IqgC level and TRITC-dextran uptake (Pearson r = -0.52, Fig. 7C)."
+  "notes": "Results, \"IqgC Negatively Regulates the Fluid-Phase Uptake\", Fig. 7A (mean +/- SD, n = 3; difference between WT and iqgC- prominent after 60 min); additionally, single-cell analysis of 286 YFP-IqgC-transfected cells at 90 min showed negative correlation between YFP-IqgC level and TRITC-dextran uptake (Pearson r = -0.52, Fig. 7C). | Grounded by Otto (2026-12-27): UniProtKB:Q54I64 (Dictyostelium discoideum IqgC) INHIBITS GO:0044351 (macropinocytosis), supported by bidirectional perturbation (iqgC deletion increases fluid-phase uptake, IqgC overexpression reduces it). Additional entity (HAS_OBJECT): UniProtKB:W6K4Y2 (Dictyostelium discoideum neurofibromin / axeB, NF1-deficient AX2 background). Context: organism_id=NCBITaxon:44689; cell_line_id/genotype_id/assay_id left null; evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB check (2026-12-27): 0 edges for UniProtKB:Q54I64|GO:0044351. Sources: SRI Name Resolver & Node Normalizer (2026-12-27), UniProtKB REST API (2026-12-27), edge_constraints.yaml v2.2, node_schemas.yaml v2.1."
 }
