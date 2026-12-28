@@ -5044,3 +5044,4 @@
 | Galzio et al. (2021) | 36131576 | 3 | 2026-12-28 | 36e9eac2, 5e78f59e, 3f4877ec |
 | Vathulya et al. (2021) — J Cutan Aesthet Surg | 34908789 | 4 | 2026-12-28 | 1a2e6239, 99dc2fbe, 977f71e0, 603f7058 |
 | Shi et al. (2021) — Clin Transl Med | 34047476 | 1 | 2026-12-28 | ab145852 |
+| Hashimoto et al. (2021) | 34218652 | 7 | 2026-12-28 | dbf84c0d, 5d1d25a1, f051ab2b, be77123a, 4b83261c, cf75036e, 3fa8c549 |
