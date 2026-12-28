@@ -9,11 +9,36 @@
   "source_year": 2021,
   "source_date": "2021-01-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72564",
+      "name": "Temozolomide",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "name": "pilocytic astrocytoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003235",
+      "name": "optic nerve glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "temozolomide",
+    "subject_id": "CHEBI:72564",
+    "predicate": "TREATS",
+    "object": "pilocytic astrocytoma",
+    "object_id": "MONDO:0016691"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,17 +46,24 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic nerve",
+  "tissue_id": "UBERON:0000941",
   "pending_id": "6acb6ab8",
   "claim_type": "drug_response",
   "claim_text": "Six cycles of adjuvant temozolomide (150-200 mg/m2 for 5 of 28 days) stabilized tumor growth for over 7 months after biopsy in an adult patient with progressive sporadic WHO grade I optic nerve pilocytic astrocytoma.",
   "source_quote": "Histopathology demonstrated WHO grade I pilocytic astrocytoma of the optic nerve. She underwent six cycles of adjuvant temozolomide (150–200 mg/m2 × 5/28 days), which stabilized tumor growth for over 7 months after biopsy (Fig. 1c).",
   "assay": "surveillance brain MRI",
   "variant": null,
-  "notes": "Single case report (n=1, 39-year-old woman) treated with adjuvant temozolomide after progression following empiric focal radiotherapy (50.4 Gy in 28 fractions). WES of the biopsy revealed somatic NF1 (p.Y1613X), FGFR1 (p.N546K), and PTPN11 (p.A72T) mutations (Genomic analysis). Chemotherapy was complicated by SARS-CoV-2 infection requiring hospitalization, followed by full recovery (Case description)."
+  "notes": "Single case report (n=1, 39-year-old woman) treated with adjuvant temozolomide after progression following empiric focal radiotherapy (50.4 Gy in 28 fractions). WES of the biopsy revealed somatic NF1 (p.Y1613X), FGFR1 (p.N546K), and PTPN11 (p.A72T) mutations (Genomic analysis). Chemotherapy was complicated by SARS-CoV-2 infection requiring hospitalization, followed by full recovery (Case description). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (live API, 2026-12-27), EBI OLS4 (UBERON:0000941 cranial nerve II / optic nerve; no exact OBI term for surveillance brain MRI), and identifier_lookups.py (ECO:0000180). RTX-KG2 edge checks (CHEBI:72564|MONDO:0016691; CHEBI:72564|MONDO:0003235): 0 matches."
 }

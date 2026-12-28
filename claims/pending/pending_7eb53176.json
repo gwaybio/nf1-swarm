@@ -9,11 +9,48 @@
   "source_year": 2021,
   "source_date": "2021-01-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2260",
+      "name": "FGFR1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "name": "pilocytic astrocytoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003235",
+      "name": "optic nerve glioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "name": "PTPN11",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "FGFR1",
+    "subject_id": "NCBIGene:2260",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pilocytic astrocytoma",
+    "object_id": "MONDO:0016691"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,12 +58,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic nerve",
+  "tissue_id": "UBERON:0000941",
   "pending_id": "7eb53176",
   "claim_type": "genetic_association",
   "claim_text": "Whole-exome sequencing of an aggressive sporadic adult WHO grade I optic nerve pilocytic astrocytoma identified a somatic activating missense mutation in FGFR1 (NM_023110:c.C1638G:p.N546K) co-occurring with somatic NF1 (p.Y1613X) and PTPN11 (p.A72T) mutations.",
@@ -36,5 +80,5 @@
     "text": "c.C1638G:p.N546K",
     "reference_sequence": "NM_023110"
   },
-  "notes": "Single case report (n=1, 39-year-old woman with sporadic WHO grade I left optic nerve pilocytic astrocytoma). Table 1 classifies FGFR1 c.C1638G / p.N546K (chr 8) as Missense. WES mean coverage was 300x for tumor and 133x for matched blood (Methods); BRAF/KIAA1549 fusion was absent by FISH (Genomic analysis)."
+  "notes": "Single case report (n=1, 39-year-old woman with sporadic WHO grade I left optic nerve pilocytic astrocytoma). Table 1 classifies FGFR1 c.C1638G / p.N546K (chr 8) as Missense. WES mean coverage was 300x for tumor and 133x for matched blood (Methods); BRAF/KIAA1549 fusion was absent by FISH (Genomic analysis). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (live API, 2026-12-27), EBI OLS4 (UBERON:0000941 cranial nerve II / optic nerve; no exact OBI term for whole-exome sequencing), and identifier_lookups.py (ECO:0000180). variant_normalizer.py could not normalize unversioned NM_023110 / legacy c.C1638G syntax; variant preserved verbatim. RTX-KG2 edge check (NCBIGene:2260|MONDO:0016691): 0 matches."
 }
