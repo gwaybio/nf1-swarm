@@ -4450,3 +4450,4 @@
 | Kamada et al. (2022) J Vasc Surg Cases Innov Tech | 35243189 | 4 | 2026-12-27 | pending_d5211d93, pending_c2190576, pending_3ddfd18a, pending_0fd5f90d |
 | Kalagiri et al. (2022) Cureus | 35186543 | 3 | 2026-12-27 | 51450473, 5c75f87d, dda5c589 |
 | Koutsoumparis AE, Patsiarika A, Tsingotjidou A et al. (2022) Biomolecules | 35204719 | 3 | 2026-12-27 | 668332fa, 58f84df9, fd802320 |
+| Shi et al. (2022) Mol Cancer | 35130920 | 4 | 2026-12-27 | b2ae0d64, 2a2d07d9, dc0cd2c4, f517c495 |
