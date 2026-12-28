@@ -4891,3 +4891,4 @@
 | Maraia et al. (1993) Mol Cell Biol | 7686619 | 1 | 2026-12-28 | pending_6b5bb4af |
 | Stone et al. (1993) Mol Cell Biol | 8246952 | 4 | 2026-12-28 | pending_4a77942b, pending_a22a80e7, pending_93644ec4, pending_5d539f7d |
 | Maekawa et al. (1994) Mol Cell Biol | 7935405 | 5 | 2026-12-28 | pending_fdd2af8b, pending_6a5f8d8f, pending_8b1d273d, pending_ac2a9909, pending_4179747c |
+| Huang DC, Marshall CJ, Hancock JF (1993) Mol Cell Biol | 8455619 | 1 | 2026-12-28 | pending_48cf407e |
