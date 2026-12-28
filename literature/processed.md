@@ -5146,3 +5146,4 @@
 | Draper et al. (1996) | 8679450 | 3 | 2026-12-28 | 5af478ca, 6df3217c, 8ee4c789 |
 | Cho JH, Gong GY, Yu ES et al. (1992) J Korean Med Sci — cytogenetic analysis of 4 meningioma cases (3 sporadic, 1 male patient with neurofibromatosis type 2 [NF2] showing monosomy 22 [45,XY,-22]; PMC3053815 is PDF-only without XML full text; no ErratumIn; MeSH/keywords/abstract exclusively meningioma and NF2, zero NF1 patients, models, biology, or clinical outcomes; out of scope, 0 NF1 claims) | 1524729 | 0 | 2026-12-28 | 0 claims |
 | Carlsen NL (1986) Br J Cancer | 3099820 | 1 | 2026-12-28 | 9f126ad7 |
+| Li XJ, Wang DY, Zhu Y et al. (1999) — Jpn J Cancer Res | 10470286 | 6 | 2026-12-28 | 873c9567, 5e0a9cf2, 81a8e5c0, e3b98f7f, 120915c0, f8590931 |
