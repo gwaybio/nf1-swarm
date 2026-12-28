@@ -4136,3 +4136,4 @@
 | Tanaka et al. (1989) Mol Cell Biol | 2540426 | 9 | 2026-12-27 | 122bffdd, 34c52137, 4f010a0f, 56bf1262, e4e5882a, d0d89d1f, abbed62b, d6640235, 8a5b13da |
 | Arif et al. (2021) — Am J Case Rep | 33452231 | 8 | 2026-12-27 | afa21c30, 058fda13, cb7de796, e562fc82, b6ea141d, 6536860c, 7eaa9147, 2f4e88cc |
 | Omar et al. (2020) Case Rep Oncol Med | 31984144 | 4 | 2026-12-27 | pending_b91a243b, pending_5efbaf40, pending_0a526ed5, pending_73a9c0a4 |
+| Chong et al. (2017) | 29326771 | 4 | 2026-12-27 | pending_9b09a0e5, pending_504c1554, pending_adf62dd9, pending_1160ced9 |
