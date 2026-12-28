@@ -4416,3 +4416,4 @@
 | Matthews et al. (2022) J Med Genet | 35858754 | 8 | 2026-12-27 | 41d7dded, 3eabef24, 33801fbb, 50d2af33, 6f772a91, 36a36170, 57c5ba35, 9d481920 |
 | Komatsu et al. (2022) — J Surg Case Rep | 35919699 | 6 | 2026-12-27 | d96803c1, 86cf4492, 3b825800, d48d1561, 169e2293, 7bf23c4a |
 | Legoupil S, Bessis D, Picard F et al. (2022) Orphanet J Rare Dis — prospective cross-sectional multicentric study of dermatologic manifestations in 21 children with neurofibromatosis type 2 (NF2) fulfilling Manchester criteria or carrying pathogenic NF2 variants (PMC9210598 full text read; no ErratumIn; zero NF1 patients, NF1 genetic testing, or primary NF1 biology/clinical outcomes; neurofibromatosis type 1 mentioned only once in Discussion noting CALMs are a diagnostic criterion of NF1; out of scope, 0 NF1 claims) | 35729665 | 0 | 2026-12-27 | 0 claims |
+| Portale et al. (2022) | 35918081 | 1 | 2026-12-27 | pending_e910e331 |
