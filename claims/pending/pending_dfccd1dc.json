@@ -8,8 +8,35 @@
   "source_date": "2023-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:137033613",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006189",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "JHU395",
+    "subject_id": "PUBCHEM.COMPOUND:137033613",
+    "predicate": "INHIBITS",
+    "object": "'de novo' IMP biosynthetic process",
+    "object_id": "GO:0006189"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,11 +46,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +75,5 @@
   "organism": "human",
   "cell_line": "sNF96.2",
   "assay": "U-14C-glycine radiolabel incorporation to DNA and RNA",
-  "notes": "Fig. 1D legend: 'Effect of JHU395 (10 μmol/L for 6 hours) on 14C-glycine label incorporation to DNA and RNA of sNF96.2 cells compared to vehicle. Data graphed as mean ± SD. ** indicates 0.001 ≤ P < 0.01 by t test.' Biological triplicates, representative of at least two independent experiments."
+  "notes": "Fig. 1D legend: 'Effect of JHU395 (10 μmol/L for 6 hours) on 14C-glycine label incorporation to DNA and RNA of sNF96.2 cells compared to vehicle. Data graphed as mean ± SD. ** indicates 0.001 ≤ P < 0.01 by t test.' Biological triplicates, representative of at least two independent experiments. | Grounded by Otto (2026-12-28): triple JHU395 (PUBCHEM.COMPOUND:137033613) INHIBITS GO:0006189 ('de novo' IMP biosynthetic process / de novo purine synthesis). Context: NCBITaxon:9606, CVCL_K281, assay_id=null. Sources (2026-12-28): SRI Name Resolver & Node Normalizer (Babel/Biolink v4.4.x; edge_constraints.yaml v2.2; node_schemas.yaml v2.1), PubChem REST API, Cellosaurus API (sNF96.2=CVCL_K281; JH-2-002 and JH-2-031 not in Cellosaurus), EBI OLS4 (OBI/ECO), and RTX-KG2c PloverDB (0 existing edges for PUBCHEM.COMPOUND:137033613 [JHU395; equiv MESH:C000720756/UMLS:C5565549] -> MONDO:0017827 or GO:0006189, PUBCHEM.COMPOUND:170903638 [Pro-905; CAS 2762209-68-5] -> MONDO:0017827, and CHEBI:2208 [6-mercaptopurine] -> MONDO:0017827)."
 }

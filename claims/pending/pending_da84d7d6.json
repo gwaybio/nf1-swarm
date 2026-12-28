@@ -8,8 +8,35 @@
   "source_date": "2023-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:170903638",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:2208",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "Pro-905",
+    "subject_id": "PUBCHEM.COMPOUND:170903638",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,11 +46,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +75,5 @@
   "organism": "human",
   "cell_line": "sNF96.2",
   "assay": "crystal violet colony formation assay",
-  "notes": "Fig. 3D-E legend: concentrations 30, 10, 3, and 1 uM Pro-905 vs DMSO; Fig. 3E compares Pro-905 (10 uM), 6-MP (10 uM), and DMSO (* 0.01 <= P < 0.05, ** 0.001 <= P < 0.01 by one-way ANOVA with Dunnett multiple comparisons test). Note paper typo 'MPSNT' preserved verbatim in source_quote."
+  "notes": "Fig. 3D-E legend: concentrations 30, 10, 3, and 1 uM Pro-905 vs DMSO; Fig. 3E compares Pro-905 (10 uM), 6-MP (10 uM), and DMSO (* 0.01 <= P < 0.05, ** 0.001 <= P < 0.01 by one-way ANOVA with Dunnett multiple comparisons test). Note paper typo 'MPSNT' preserved verbatim in source_quote. | Grounded by Otto (2026-12-28): triple Pro-905 (PUBCHEM.COMPOUND:170903638) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (MPNST; dose-dependent colony formation inhibition in sNF96.2, comparable to 6-mercaptopurine CHEBI:2208). Context: NCBITaxon:9606, CVCL_K281, assay_id=null. Sources (2026-12-28): SRI Name Resolver & Node Normalizer (Babel/Biolink v4.4.x; edge_constraints.yaml v2.2; node_schemas.yaml v2.1), PubChem REST API, Cellosaurus API (sNF96.2=CVCL_K281; JH-2-002 and JH-2-031 not in Cellosaurus), EBI OLS4 (OBI/ECO), and RTX-KG2c PloverDB (0 existing edges for PUBCHEM.COMPOUND:137033613 [JHU395; equiv MESH:C000720756/UMLS:C5565549] -> MONDO:0017827 or GO:0006189, PUBCHEM.COMPOUND:170903638 [Pro-905; CAS 2762209-68-5] -> MONDO:0017827, and CHEBI:2208 [6-mercaptopurine] -> MONDO:0017827)."
 }

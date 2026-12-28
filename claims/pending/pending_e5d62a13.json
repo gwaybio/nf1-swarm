@@ -8,7 +8,28 @@
   "source_date": "2023-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:137033613",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:18272",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O15067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,10 +40,15 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
@@ -31,7 +57,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000470",
   "variant": null,
   "pending_id": "e5d62a13",
   "claim_text": "In human JH-2-002 MPNST cells, 24-hour treatment with 10 uM JHU395 increases levels of the PFAS substrate formylglycinamide ribonucleotide (FGAR) more than 100-fold as measured by quantitative LC-MS.",
@@ -43,5 +69,5 @@
   "organism": "human",
   "cell_line": "JH-2-002",
   "assay": "quantitative LC-MS metabolomics",
-  "notes": "Fig. 1B legend: 'Quantitative measurement of formylglycinamide ribonucleotide (FGAR) over 24 hours in sNF96.2 and JH-2–002 cells following treatment with JHU395 (10 μmol/L). *** indicates 0.0001 ≤ P < 0.001; **** indicates P < 0.0001 by one-way ANOVA with Dunnett multiple comparisons test.'"
+  "notes": "Fig. 1B legend: 'Quantitative measurement of formylglycinamide ribonucleotide (FGAR) over 24 hours in sNF96.2 and JH-2–002 cells following treatment with JHU395 (10 μmol/L). *** indicates 0.0001 ≤ P < 0.001; **** indicates P < 0.0001 by one-way ANOVA with Dunnett multiple comparisons test.' | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — drug-induced metabolite abundance elevation of FGAR >100-fold). Entities: JHU395 (PUBCHEM.COMPOUND:137033613), FGAR (CHEBI:18272), PFAS (UniProtKB:O15067), MPNST (MONDO:0017827). Context: NCBITaxon:9606, cell_line_id=null (JH-2-002 not in Cellosaurus), OBI:0000470. Sources (2026-12-28): SRI Name Resolver & Node Normalizer (Babel/Biolink v4.4.x; edge_constraints.yaml v2.2; node_schemas.yaml v2.1), PubChem REST API, Cellosaurus API (sNF96.2=CVCL_K281; JH-2-002 and JH-2-031 not in Cellosaurus), EBI OLS4 (OBI/ECO), and RTX-KG2c PloverDB (0 existing edges for PUBCHEM.COMPOUND:137033613 [JHU395; equiv MESH:C000720756/UMLS:C5565549] -> MONDO:0017827 or GO:0006189, PUBCHEM.COMPOUND:170903638 [Pro-905; CAS 2762209-68-5] -> MONDO:0017827, and CHEBI:2208 [6-mercaptopurine] -> MONDO:0017827)."
 }
