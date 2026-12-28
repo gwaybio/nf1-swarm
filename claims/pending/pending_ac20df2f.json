@@ -7,7 +7,23 @@
   "source_year": 2024,
   "source_date": "2024-06-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P43431",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P43432",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "Mus musculus",
@@ -34,5 +55,7 @@
   "construct": "C002 (Δγ134.5, IRS1, mIL-12 oHSV) vs M002 (Δγ134.5, mIL-12 oHSV)",
   "assay": "mouse IL-12 (p70) ELISA on tumor homogenates",
   "source_quote": "In summary, only C002 treatment produced measurable IL-12 levels above background, persisting up to 4 days post-treatment. Conversely, M002 did not produce detectable IL-12 protein above background levels despite equivalent viral recovery.",
-  "notes": "Figure 2D legend: Day 1 PBS (n=8), C134 (n=8), M002 (n=8), C002 (n=10); Day 4 n=8/group. Figure 2C confirms all oHSV treatments produced similar viral DNA levels at Day 1 and Day 4 by TaqMan qPCR."
+  "notes": "Figure 2D legend: Day 1 PBS (n=8), C134 (n=8), M002 (n=8), C002 (n=10); Day 4 n=8/group. Figure 2C confirms all oHSV treatments produced similar viral DNA levels at Day 1 and Day 4 by TaqMan qPCR. | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null, DESIGN.md A7) — comparative intratumoral IL-12 (p70) protein expression between experimental constructs C002 and M002 (no canonical Drug CURIEs) in B109 MPNST tumors. Entities: MONDO:0017827 (MPNST), UniProtKB:P43431 (mouse IL-12A/p35, NCBIGene:16159), UniProtKB:P43432 (mouse IL-12B/p40, NCBIGene:16160). Context: organism_id=NCBITaxon:10090, cell_line_id null (B109 absent from Cellosaurus), tissue_id null (tumor in MONDO:0017827), assay_id=OBI:0000661 (ELISA); ECO:0000179 verified. RTX-KG2c: IL12A/IL12B -> MONDO:0017827 has 0 edges. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO, CL, OBI, GO, NCIT, ECO); Cellosaurus API; UniProtKB Swiss-Prot; scripts/batch_ground_lookup.py; scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000661"
 }

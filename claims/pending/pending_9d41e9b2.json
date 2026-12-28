@@ -7,7 +7,28 @@
   "source_year": 2024,
   "source_date": "2024-06-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C5206709",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16159",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16160",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "Mus musculus",
@@ -34,5 +60,6 @@
   "construct": "M002 (Δγ134.5, mIL-12 oHSV) and C134 (Δγ134.5, IRS1 oHSV)",
   "assay": "biweekly caliper tumor volume measurement",
   "source_quote": "Contrary to our expectations, neither M002 nor C134 provided therapeutic benefit when compared to saline control treatment in this murine MPNST tumor model ( Figure 2B ).",
-  "notes": "Methods (Animal tumor studies): C57BL/6 mice with B109 flank tumors; PBS (n=5), C134 (n=4), M002 (n=8); single ITu dose 3x10^7 PFU. Contrasts with in vitro B109 permissivity."
+  "notes": "Methods (Animal tumor studies): C57BL/6 mice with B109 flank tumors; PBS (n=5), C134 (n=4), M002 (n=8); single ITu dose 3x10^7 PFU. Contrasts with in vitro B109 permissivity. | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null, DESIGN.md A7) — joint null in vivo efficacy finding for M002 (no canonical Drug CURIE) and C134 (UMLS:C5206709) in B109 MPNST flank tumors; left claim-only rather than encoding a partial single-agent triple. Entities: MONDO:0017827 (MPNST), UMLS:C5206709 (Oncolytic HSV-1 C134, NCIT:C162635), NCBIGene:16159 (mouse Il12a), NCBIGene:16160 (mouse Il12b). Context: organism_id=NCBITaxon:10090, cell_line_id null (B109 absent from Cellosaurus), tissue_id null (tumor identity in MONDO:0017827), assay_id null; ECO:0000179 verified. RTX-KG2c: UMLS:C5206709 -> MONDO:0017827 has 0 edges. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO, CL, OBI, GO, NCIT, ECO); Cellosaurus API; UniProtKB Swiss-Prot; scripts/batch_ground_lookup.py; scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090"
 }

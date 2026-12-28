@@ -7,7 +7,33 @@
   "source_year": 2024,
   "source_date": "2024-06-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12519",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12524",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P06804",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:13733",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "Mus musculus",
@@ -35,5 +66,8 @@
   "construct": "C002 (Δγ134.5, IRS1, mIL-12 oHSV) vs M002 (Δγ134.5, mIL-12 oHSV)",
   "assay": "spectral flow cytometry MFI and intracellular cytokine staining",
   "source_quote": "Finally, there was a significant upregulation of all three molecules (MHCII, CD80, &CD86) in F4/80(+) macrophages from C002-treated tumors compared to M002-treated tumors ( Figure 5D ). These macrophages also produced greater TNF-α after C002-treatment compared to M002-treated tumors ( Supplementary Figure 4I ).",
-  "notes": "Figure 5D & Supplementary Figure 4I: n=8/group, harvested at Day 11 post-initial treatment; Mann-Whitney test."
+  "notes": "Figure 5D & Supplementary Figure 4I: n=8/group, harvested at Day 11 post-initial treatment; Mann-Whitney test. | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null, DESIGN.md A7) — comparative MHC-II, CD80, CD86, and TNF-alpha upregulation in F4/80+ TAMs in 67C-4 MPNST tumors after C002 vs M002 (no canonical Drug CURIEs). Entities: MONDO:0017827 (MPNST), NCBIGene:12519 (mouse Cd80), NCBIGene:12524 (mouse Cd86), UniProtKB:P06804 (mouse TNF-alpha, NCBIGene:21926), NCBIGene:13733 (mouse Adgre1 / F4/80); MHC-II is a multi-gene complex. Context: organism_id=NCBITaxon:10090, cell_line_id null (67C-4), cell_type_id=CL:0000235 (macrophage), tissue_id null (tumor in MONDO:0017827), assay_id=OBI:0000916 (flow cytometry assay); ECO:0000179 verified. RTX-KG2c: TNF -> MONDO:0017827 has 0 edges. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO, CL, OBI, GO, NCIT, ECO); Cellosaurus API; UniProtKB Swiss-Prot; scripts/batch_ground_lookup.py; scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000235",
+  "assay_id": "OBI:0000916"
 }

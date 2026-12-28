@@ -7,7 +7,23 @@
   "source_year": 2024,
   "source_date": "2024-06-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12504",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "Mus musculus",
@@ -35,5 +56,7 @@
   "construct": "C002 (Δγ134.5, IRS1, mIL-12 oHSV)",
   "assay": "spectral flow cytometry",
   "source_quote": "The results showed both increased frequency and absolute counts of Ly6C(+)CD4(+) T cells in C002-treated tumors ( Figures 6E, F ).",
-  "notes": "Figures 6E, F: n=8/group, harvested at Day 11 post-initial treatment; Kruskal-Wallis with Dunn's post-hoc test."
+  "notes": "Figures 6E, F: n=8/group, harvested at Day 11 post-initial treatment; Kruskal-Wallis with Dunn's post-hoc test. | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null, DESIGN.md A7) — increased intratumoral Ly6C+CD4+ T-cell frequency and counts in 67C-4 MPNST tumors after C002 (no canonical Drug CURIE). Entities: MONDO:0017827 (MPNST), NCBIGene:17067 (mouse Ly6c1), NCBIGene:12504 (mouse Cd4). Context: organism_id=NCBITaxon:10090, cell_line_id null (67C-4), cell_type_id null (Ly6C+ CD4+ T cell subset lacks an exact CL term; broader parent CL:0000624), tissue_id null (tumor in MONDO:0017827), assay_id=OBI:0000916 (flow cytometry assay); ECO:0000179 verified. RTX-KG2c: no triple edge applicable. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO, CL, OBI, GO, NCIT, ECO); Cellosaurus API; UniProtKB Swiss-Prot; scripts/batch_ground_lookup.py; scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000916"
 }
