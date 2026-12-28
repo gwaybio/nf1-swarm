@@ -4733,3 +4733,4 @@
 | Jensen AD et al. (2015) Radiat Oncol | 25943106 | 6 | 2026-12-28 | 39631e5c, 051600e5, bc9fa042, 39c4ddb4, bf0ebe62, cdc465ac |
 | Jia WX et al. (2015) — Ther Clin Risk Manag | 25960657 | 3 | 2026-12-28 | 119b6370, e71c67a7, 60c307b9 |
 | Spatola et al. (2015) BMC Neurol | 25884655 | 3 | 2026-12-28 | 601febe1, 84e2fb44, 21e9dda0 |
+| Kumar S, Khanna S, Roy A et al. (2015) Int J Surg Case Rep | 26070185 | 6 | 2026-12-28 | 9ee11300, 0c2904fe, ca768be8, b5867a7a, a1467ce7, 4c7b0068 |
