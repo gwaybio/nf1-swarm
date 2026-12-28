@@ -4871,3 +4871,4 @@
 | Hong SJ, Gokulrangan G, Schöneich C (2007) — Exp Gerontol | 17481840 | 1 | 2026-12-28 | pending_540729da |
 | Jeng TC et al. (2005) — Malays J Med Sci | 22605960 | 2 | 2026-12-28 | bde244fa, 9601da85 |
 | Che Z, Nam W, Park WS et al. (2006) — Yonsei Med J | 16642559 | 8 | 2026-12-28 | pending_a7ab43d4, pending_96233cc3, pending_8d7a6f34, pending_9efe4498, pending_94032049, pending_ad3d369a, pending_8450dafe, pending_710ceae4 |
+| Hu SW, Hwang SL, Lin WC et al. (2006) — Kaohsiung J Med Sci | 17098683 | 3 | 2026-12-28 | 3670c141, 4dfa09fd, 48368b3e |
