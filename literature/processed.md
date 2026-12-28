@@ -4075,3 +4075,4 @@
 | Ceponiene et al. (2013) BMJ Case Rep | 23975924 | 1 | 2026-12-27 | ffc2d93a |
 | Gold et al. (2013) BMJ Case Rep | 23661665 | 4 | 2026-12-27 | pending_290ea44b, pending_161116b0, pending_74160acd, pending_ce59fbf6 |
 | Gold et al. (2013) BMJ Case Rep | 23625679 | 3 | 2026-12-27 | pending_2be0c42f, pending_a481cf52, pending_2e4f1ac0 |
+| Desai et al. (2012) Case Rep Anesthesiol | 22649742 | 3 | 2026-12-27 | 1577ec95, d1e6b4f5, 20f20714 |
