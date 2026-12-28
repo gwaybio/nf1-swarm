@@ -5050,3 +5050,4 @@
 | Sahni MK et al. (2020) Indian Dermatol Online J | 33235859 | 1 | 2026-12-28 | pending_0f2e0b2c |
 | Kuberappa RG, Kumar V (2020) | 35345146 | 2 | 2026-12-28 | 77c1c2c3, 35d1eca5 |
 | Conway et al. (2020) Nat Genet | 33230298 | 9 | 2026-12-28 | bc634195, c39ba683, 195bb037, b9318e46, b98b36be, 54c5303b, 311f91be, a9c052f8, 002a842c |
+| Li & Cai (2020), Aging (Albany NY) | 32858528 | 3 | 2026-12-28 | d88c183f, efce2c28, 4986ed00 |
