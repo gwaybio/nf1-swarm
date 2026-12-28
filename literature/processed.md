@@ -5214,3 +5214,4 @@
 | Rounis et al. (2026) NPJ Precis Oncol | 41840019 | 5 | 2026-12-28 | pending_c9da2d1e, pending_354d4982, pending_e6bf28ba, pending_ac2ccf64, pending_bb4a8f1c |
 | Martinez-Enriquez et al. (2025) Front Oncol | 41889691 | 1 | 2026-12-28 | pending_44245a43 |
 | Hsu TT, Chen CP, Lin MH et al. (2026) — Mol Psychiatry | 41266875 | 10 | 2026-12-28 | pending_3e2668ac, pending_cccabc0b, pending_6ff21d3b, pending_134d47ad, pending_f6d15ede, pending_1559f6a7, pending_b82dc26d, pending_08a36aeb, pending_0f2edb6b, pending_984c1df7 |
+| Tomassoni-Ardori F, Reilly KM, Barrick C et al. (2026) Cancer Res Commun — BRAF V600E c-Kit+ ICC mouse model of GIST; out of scope, 0 NF1 claims | 41697759 | 0 | 2026-12-28 | 0 claims |
