@@ -4259,3 +4259,4 @@
 | Bary A, Keerthi MSS, Krishnan CK et al. (2026) — Indian J Orthop | 41909000 | 6 | 2026-12-27 | pending_ac3e219b, pending_70dc6eb7, pending_e0569464, pending_296e84af, pending_5eece4ff, pending_76aa793a |
 | Tsegaye H, Tigabu A (2025) | 39811049 | 3 | 2026-12-27 | pending_cc648fbd, pending_0d874421, pending_2b93a241 |
 | Ampntin KC, Tasis N, Arnaouti M et al. (2024) Cureus — sporadic non-NF1 small bowel MPNST case report in a 78-year-old woman (PMC11700302 full text read; no ErratumIn; patient explicitly had no history, symptoms, or family history of NF1; 86-fusion sarcoma panel negative and no NF1 genetic testing or primary NF1 biology/outcomes reported; NF1 mentioned only in passing background/discussion citing prior literature; out of scope, 0 NF1 claims) | 39759655 | 0 | 2026-12-27 | 0 claims |
+| Skórka et al. (2024) — Life (Basel) | 39768355 | 4 | 2026-12-27 | pending_5c67aa08, pending_7f382559, pending_b0d7480d, pending_79470fea |
