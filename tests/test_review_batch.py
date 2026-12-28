@@ -92,6 +92,7 @@ def process_paper(
     auto_queue_questions=False,
     open_questions=None,
     captured_prompts=None,
+    captured_comments=None,
 ):
     """Run the real importable per-paper workflow function with stub agents and no side effects."""
     async def agent(prompt, role, **_kwargs):
@@ -123,7 +124,14 @@ def process_paper(
         auto_queue_questions=auto_queue_questions,
     )
     item = {"issue_number": 0, "pmid": "1", "title": "", "paper_type": "", "local_pdf": "x"}
-    return asyncio.run(process_one_paper(item, cfg=cfg, agent=agent, gate=gate))
+
+    def _capture_comment(issue_num, agent_name, body):
+        if captured_comments is not None:
+            captured_comments[agent_name] = body
+
+    return asyncio.run(
+        process_one_paper(item, cfg=cfg, agent=agent, gate=gate, post_issue_comment=_capture_comment)
+    )
 
 
 PARTIAL_ARCHIE = {"status": "blocked", "supported_ids": ["A"], "contradicted_ids": [], "blocked_ids": ["B"], "summary": ""}
@@ -156,16 +164,31 @@ def test_workflow_retains_unverified_rey_response():
 
 
 def test_workflow_auto_queue_questions_opt_in():
-    """Enabling auto_queue_questions adds Discussion-mining prompt instructions and preserves results."""
+    """Enabling auto_queue_questions adds Discussion-mining prompt instructions, preserves results, and appends Dirk footer."""
     prompts_off: dict[str, str] = {}
-    res_off = process_paper(OK, auto_queue_questions=False, captured_prompts=prompts_off)
+    comments_off: dict[str, str] = {}
+    res_off = process_paper(
+        OK,
+        auto_queue_questions=False,
+        captured_prompts=prompts_off,
+        captured_comments=comments_off,
+    )
     assert res_off["final_status"] == "completed_through_rey"
     assert "open_questions" not in prompts_off["Dirk"]
     assert res_off["open_questions"] == []
+    assert "Discussion questions mined:" not in comments_off["Dirk"]
 
     prompts_on: dict[str, str] = {}
+    comments_on: dict[str, str] = {}
     mined = [{"question": "Does MEK inhibition prevent optic glioma progression?", "discussion_quote": "Future trials...", "source_year": 2024}]
-    res_on = process_paper(OK, auto_queue_questions=True, open_questions=mined, captured_prompts=prompts_on)
+    res_on = process_paper(
+        OK,
+        auto_queue_questions=True,
+        open_questions=mined,
+        captured_prompts=prompts_on,
+        captured_comments=comments_on,
+    )
     assert res_on["final_status"] == "completed_through_rey"
     assert "open_questions" in prompts_on["Dirk"]
     assert res_on["open_questions"] == mined
+    assert "Discussion questions mined: 1 -> questions/backlog.jsonl" in comments_on["Dirk"]

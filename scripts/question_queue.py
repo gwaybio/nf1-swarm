@@ -9,8 +9,11 @@ synchronously into `claim_pipeline.py`.
 Subcommands:
   - record-mined:    validate candidate questions against `questions/schema.json`,
                      deduplicate against `questions/backlog.jsonl` and accepted
-                     Assertions (`assertions/accepted/A*.json`), and append unique
-                     candidates to `questions/backlog.jsonl`.
+                     Assertions (`assertions/accepted/A*.json`), append unique
+                     candidates to `questions/backlog.jsonl`, and upsert the
+                     paper's provenance row in `questions/mined_papers.csv`.
+  - list-unmined-oa: list open-access PMIDs from `literature/paper_access.csv`
+                     not yet recorded in `questions/mined_papers.csv` (0 GitHub API calls).
   - queue-questions: promote `candidate` entries from `questions/backlog.jsonl`
                      (or an explicit `--questions` JSON file) to `[QUESTION]`
                      GitHub issues (`--label question,stan`), deduplicating
@@ -24,6 +27,7 @@ Subcommands:
 from __future__ import annotations
 
 import argparse
+import csv
 import fcntl
 import hashlib
 import json
@@ -44,9 +48,13 @@ from jsonschema import Draft7Validator
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BACKLOG_REL = Path("questions") / "backlog.jsonl"
+DEFAULT_LEDGER_REL = Path("questions") / "mined_papers.csv"
+DEFAULT_PAPER_ACCESS_REL = Path("literature") / "paper_access.csv"
 DEFAULT_SCHEMA_REL = Path("questions") / "schema.json"
 DEFAULT_ASSERTIONS_DIR_REL = Path("assertions") / "accepted"
 DEFAULT_CLAIMS_DIR_REL = Path("claims") / "accepted"
+MINED_LEDGER_FIELDS = ("pmid", "source_issue", "mined_date", "question_count", "question_ids", "status")
+MINED_PAPER_STATUSES = ("mined", "no_questions", "no_discussion", "no_full_text")
 GENERIC_NF1_CURIES = frozenset({"MONDO:0018975", "NCBIGene:4763"})
 DEFAULT_PUSH_LOCK_PATH = Path("/tmp/nf1_swarm_push.lock")
 DEFAULT_ISSUE_FETCH_LIMIT = 10000
@@ -132,6 +140,21 @@ def normalize_pmid(raw: str | None) -> str | None:
     return s
 
 
+def normalize_pmid_digits(raw: str | None) -> str | None:
+    """Normalize a PMID string to bare numeric digits (e.g. `43011762`); return None if blank."""
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if not s:
+        return None
+    m = _PMID_DIGITS_RE.match(s)
+    if m:
+        return m.group(1)
+    if s.upper().startswith("PMID:"):
+        s = s[5:].strip()
+    return s or None
+
+
 def make_question_id(question: str, source_pmid: str | None = None) -> str:
     """Return a deterministic `Q_<8hex>` identifier for a candidate question."""
     key = f"{normalize_question(question)}|{normalize_pmid(source_pmid) or ''}"
@@ -207,6 +230,156 @@ def append_backlog(backlog_path: Path, records: list[dict[str, Any]]) -> None:
     with backlog_path.open("a", encoding="utf-8") as fh:
         for rec in records:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def load_mined_ledger(ledger_path: Path) -> list[dict[str, str]]:
+    """Read existing rows from `questions/mined_papers.csv` (empty list if absent)."""
+    if not ledger_path.is_file():
+        return []
+    rows: list[dict[str, str]] = []
+    with ledger_path.open("r", encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        for raw in reader:
+            if not raw:
+                continue
+            pmid = normalize_pmid_digits(raw.get("pmid"))
+            if not pmid:
+                continue
+            rows.append(
+                {
+                    "pmid": pmid,
+                    "source_issue": str(raw.get("source_issue") or "").strip(),
+                    "mined_date": str(raw.get("mined_date") or "").strip(),
+                    "question_count": str(raw.get("question_count") or "0").strip(),
+                    "question_ids": str(raw.get("question_ids") or "").strip(),
+                    "status": str(raw.get("status") or "").strip(),
+                }
+            )
+    return rows
+
+
+def write_mined_ledger_atomic(ledger_path: Path, rows: list[dict[str, str]]) -> None:
+    """Atomically write `questions/mined_papers.csv` with Unix LF line endings."""
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".mined_papers_", suffix=".csv", dir=str(ledger_path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as fh:
+            writer = csv.DictWriter(fh, fieldnames=MINED_LEDGER_FIELDS, lineterminator="\n")
+            writer.writeheader()
+            for row in rows:
+                writer.writerow({k: str(row.get(k, "")) for k in MINED_LEDGER_FIELDS})
+        os.replace(tmp_name, ledger_path)
+    except Exception:
+        Path(tmp_name).unlink(missing_ok=True)
+        raise
+
+
+def upsert_mined_paper(
+    ledger_path: Path,
+    *,
+    pmid: str,
+    source_issue: int | str | None = None,
+    mined_date: str | None = None,
+    question_ids: list[str] | None = None,
+    status: str | None = None,
+) -> dict[str, str]:
+    """Insert or update a paper row in `questions/mined_papers.csv` (deduped by numeric PMID).
+
+    When the PMID already exists, merges `question_ids` as an order-preserving union.
+    """
+    norm_pmid = normalize_pmid_digits(pmid)
+    if not norm_pmid:
+        raise ValueError(f"Invalid PMID for mined ledger: {pmid!r}")
+    if status is not None and status not in MINED_PAPER_STATUSES:
+        raise ValueError(f"Invalid mined paper status {status!r}; expected one of {MINED_PAPER_STATUSES}")
+
+    rows = load_mined_ledger(ledger_path)
+    new_ids = [str(qid).strip() for qid in (question_ids or []) if str(qid).strip()]
+    issue_str = "" if source_issue is None else str(source_issue).strip()
+    date_str = mined_date or date.today().isoformat()
+
+    existing_idx: int | None = None
+    for idx, row in enumerate(rows):
+        if normalize_pmid_digits(row.get("pmid")) == norm_pmid:
+            existing_idx = idx
+            break
+
+    if existing_idx is not None:
+        prev = rows[existing_idx]
+        prev_ids = [q.strip() for q in prev.get("question_ids", "").split(";") if q.strip()]
+        merged_ids: list[str] = []
+        seen: set[str] = set()
+        for qid in [*prev_ids, *new_ids]:
+            if qid not in seen:
+                seen.add(qid)
+                merged_ids.append(qid)
+        final_issue = issue_str or prev.get("source_issue", "")
+        if status is not None:
+            final_status = status
+        elif merged_ids:
+            final_status = "mined"
+        else:
+            final_status = prev.get("status") or "no_questions"
+        updated = {
+            "pmid": norm_pmid,
+            "source_issue": final_issue,
+            "mined_date": date_str,
+            "question_count": str(len(merged_ids)),
+            "question_ids": ";".join(merged_ids),
+            "status": final_status,
+        }
+        rows[existing_idx] = updated
+    else:
+        merged_ids = list(dict.fromkeys(new_ids))
+        final_status = status if status is not None else ("mined" if merged_ids else "no_questions")
+        updated = {
+            "pmid": norm_pmid,
+            "source_issue": issue_str,
+            "mined_date": date_str,
+            "question_count": str(len(merged_ids)),
+            "question_ids": ";".join(merged_ids),
+            "status": final_status,
+        }
+        rows.append(updated)
+
+    write_mined_ledger_atomic(ledger_path, rows)
+    return updated
+
+
+def list_unmined_oa_papers(
+    *,
+    repo_root: Path = REPO_ROOT,
+    paper_access_path: Path | None = None,
+    ledger_path: Path | None = None,
+    limit: int = 50,
+) -> list[dict[str, Any]]:
+    """Return open-access PMIDs from `literature/paper_access.csv` not yet in `questions/mined_papers.csv`.
+
+    Zero GitHub API calls. Sorted newest/highest numeric PMID first.
+    """
+    access_path = paper_access_path or (repo_root / DEFAULT_PAPER_ACCESS_REL)
+    lpath = ledger_path or (repo_root / DEFAULT_LEDGER_REL)
+    if not access_path.is_file():
+        return []
+
+    mined_pmids = {r["pmid"] for r in load_mined_ledger(lpath)}
+    candidates: list[str] = []
+    seen: set[str] = set()
+
+    with access_path.open("r", encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        for row in reader:
+            status = (row.get("access_status") or "").strip().lower()
+            if status != "open_access":
+                continue
+            pmid = normalize_pmid_digits(row.get("pmid"))
+            if not pmid or pmid in mined_pmids or pmid in seen:
+                continue
+            seen.add(pmid)
+            candidates.append(pmid)
+
+    candidates.sort(key=lambda p: (int(p) if p.isdigit() else -1, p), reverse=True)
+    return [{"pmid": p, "source_issue": None} for p in candidates[: max(0, limit)]]
 
 
 def load_accepted_assertions(repo_root: Path) -> list[dict[str, Any]]:
@@ -301,17 +474,29 @@ def record_mined_questions(
     *,
     repo_root: Path = REPO_ROOT,
     backlog_path: Path | None = None,
+    ledger_path: Path | None = None,
     schema_path: Path | None = None,
     default_source_pmid: str | None = None,
     default_source_year: int | None = None,
     default_source_issue: int | None = None,
     default_trigger: str = "paper_discussion",
+    paper_status: str | None = None,
     assertion_similarity: float = DEFAULT_ASSERTION_SIMILARITY,
     dry_run: bool = False,
     today_iso: str | None = None,
 ) -> dict[str, Any]:
-    """Validate, deduplicate, and append mined candidate questions to `questions/backlog.jsonl`."""
+    """Validate, deduplicate, and append mined candidate questions to `questions/backlog.jsonl`,
+    and upsert the paper provenance row(s) in `questions/mined_papers.csv`."""
+    if paper_status is not None and paper_status not in MINED_PAPER_STATUSES:
+        raise ValueError(f"Invalid paper_status {paper_status!r}; expected one of {MINED_PAPER_STATUSES}")
+
     bpath = backlog_path or (repo_root / DEFAULT_BACKLOG_REL)
+    if ledger_path is not None:
+        lpath = ledger_path
+    elif backlog_path is not None:
+        lpath = backlog_path.parent / "mined_papers.csv"
+    else:
+        lpath = repo_root / DEFAULT_LEDGER_REL
     spath = schema_path or (repo_root / DEFAULT_SCHEMA_REL)
     validator = load_schema_validator(spath)
     existing = load_backlog(bpath)
@@ -386,12 +571,43 @@ def record_mined_questions(
     if not dry_run and recorded:
         append_backlog(bpath, recorded)
 
+    pmid_qids: dict[str, list[str]] = {}
+    pmid_issues: dict[str, int | str | None] = {}
+    for rec in recorded:
+        p_digits = normalize_pmid_digits(rec.get("source_pmid"))
+        if p_digits:
+            pmid_qids.setdefault(p_digits, []).append(rec["question_id"])
+            if rec.get("source_issue") is not None:
+                pmid_issues[p_digits] = rec["source_issue"]
+
+    default_digits = normalize_pmid_digits(default_source_pmid)
+    if default_digits:
+        pmid_qids.setdefault(default_digits, [])
+        if default_source_issue is not None and default_digits not in pmid_issues:
+            pmid_issues[default_digits] = default_source_issue
+
+    ledger_updates: list[dict[str, str]] = []
+    if not dry_run:
+        for p_digits, qids in pmid_qids.items():
+            row_status = paper_status if paper_status is not None else ("mined" if qids else "no_questions")
+            updated = upsert_mined_paper(
+                lpath,
+                pmid=p_digits,
+                source_issue=pmid_issues.get(p_digits, default_source_issue),
+                mined_date=today_iso,
+                question_ids=qids,
+                status=row_status,
+            )
+            ledger_updates.append(updated)
+
     return {
         "checked": len(candidates),
         "recorded": recorded,
         "duplicates": duplicates,
         "invalid": invalid,
         "backlog_path": str(bpath),
+        "ledger_path": str(lpath),
+        "ledger_updates": ledger_updates,
         "dry_run": dry_run,
     }
 
@@ -432,11 +648,13 @@ def record_mined_and_push(
     *,
     repo_root: Path = REPO_ROOT,
     backlog_rel_path: Path = DEFAULT_BACKLOG_REL,
+    ledger_rel_path: Path = DEFAULT_LEDGER_REL,
     schema_rel_path: Path = DEFAULT_SCHEMA_REL,
     default_source_pmid: str | None = None,
     default_source_year: int | None = None,
     default_source_issue: int | None = None,
     default_trigger: str = "paper_discussion",
+    paper_status: str | None = None,
     assertion_similarity: float = DEFAULT_ASSERTION_SIMILARITY,
     dry_run: bool = False,
     today_iso: str | None = None,
@@ -447,7 +665,7 @@ def record_mined_and_push(
     bot_name: str | None = None,
     bot_email: str | None = None,
 ) -> dict[str, Any]:
-    """Append & dedup mined questions in a temporary detached worktree at `<remote>/<target_branch>` and push.
+    """Append & dedup mined questions and upsert `questions/mined_papers.csv` in a temporary detached worktree at `<remote>/<target_branch>` and push.
 
     Acquires an exclusive flock on `lock_path` (default `/tmp/nf1_swarm_push.lock`) so concurrent
     pipeline workers never dirty the shared checkout or collide on `main`.
@@ -480,28 +698,48 @@ def record_mined_and_push(
                     candidates,
                     repo_root=wt_dir,
                     backlog_path=wt_dir / backlog_rel_path,
+                    ledger_path=wt_dir / ledger_rel_path,
                     schema_path=wt_dir / schema_rel_path,
                     default_source_pmid=default_source_pmid,
                     default_source_year=default_source_year,
                     default_source_issue=default_source_issue,
                     default_trigger=default_trigger,
+                    paper_status=paper_status,
                     assertion_similarity=assertion_similarity,
                     dry_run=dry_run,
                     today_iso=today_iso,
                 )
-                if dry_run or not res["recorded"]:
+                if dry_run or (not res["recorded"] and not res["ledger_updates"]):
                     res["pushed"] = False
                     res["pushed_sha"] = None
                     res["backlog_path"] = str(backlog_rel_path)
+                    res["ledger_path"] = str(ledger_rel_path)
                     return res
 
-                _git(wt_dir, "add", str(backlog_rel_path))
+                paths_to_stage: list[str] = []
+                if (wt_dir / backlog_rel_path).exists():
+                    paths_to_stage.append(str(backlog_rel_path))
+                if (wt_dir / ledger_rel_path).exists():
+                    paths_to_stage.append(str(ledger_rel_path))
+                if paths_to_stage:
+                    _git(wt_dir, "add", *paths_to_stage)
+
+                diff_check = _git(wt_dir, "diff", "--cached", "--quiet", check=False)
+                if diff_check.returncode == 0:
+                    res["pushed"] = False
+                    res["pushed_sha"] = None
+                    res["backlog_path"] = str(backlog_rel_path)
+                    res["ledger_path"] = str(ledger_rel_path)
+                    return res
+
                 pmid_part = f" from {normalize_pmid(default_source_pmid)}" if default_source_pmid else ""
                 issue_part = f" (#{default_source_issue})" if default_source_issue is not None else ""
-                msg = (
-                    f"chore(questions): record {len(res['recorded'])} mined question(s){pmid_part}{issue_part}\n\n"
-                    "Co-authored-by: Gregory Way <gregory.way@gmail.com>"
-                )
+                if res["recorded"]:
+                    subject = f"chore(questions): record {len(res['recorded'])} mined question(s){pmid_part}{issue_part}"
+                else:
+                    st_label = paper_status or (res["ledger_updates"][0]["status"] if res["ledger_updates"] else "no_questions")
+                    subject = f"chore(questions): log mined paper status ({st_label}){pmid_part}{issue_part}"
+                msg = f"{subject}\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>"
                 _git(wt_dir, "commit", "-m", msg, env=commit_env)
                 push = _git(wt_dir, "push", remote, f"HEAD:refs/heads/{target_branch}", check=False, env=commit_env)
                 if push.returncode == 0:
@@ -509,6 +747,7 @@ def record_mined_and_push(
                     res["pushed"] = True
                     res["pushed_sha"] = pushed_sha
                     res["backlog_path"] = str(backlog_rel_path)
+                    res["ledger_path"] = str(ledger_rel_path)
                     return res
 
                 last_err = (push.stderr or push.stdout).strip()
@@ -1028,7 +1267,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_rec = sub.add_parser("record-mined", help="Validate, dedup, and append candidate questions to backlog.jsonl")
-    p_rec.add_argument("--input", required=True, help="Path to JSON file of candidate dicts (or '-' for stdin)")
+    p_rec.add_argument(
+        "--input",
+        default=None,
+        help="Path to JSON file of candidate dicts (or '-' for stdin); optional when logging a zero-question paper status",
+    )
     p_rec.add_argument("--source-pmid", default=None, help="Default source PMID if omitted on candidate items")
     p_rec.add_argument("--source-year", type=int, default=None, help="Default source year if omitted on candidate items")
     p_rec.add_argument(
@@ -1042,13 +1285,34 @@ def build_parser() -> argparse.ArgumentParser:
         default="paper_discussion",
         choices=["paper_discussion", "corpus_disagreement", "asked_pi", "asked_user"],
     )
+    p_rec.add_argument(
+        "--status",
+        dest="paper_status",
+        default=None,
+        choices=list(MINED_PAPER_STATUSES),
+        help="Mined-paper ledger status (defaults to 'mined' if >=1 question recorded, else 'no_questions')",
+    )
+    p_rec.add_argument(
+        "--ledger",
+        type=Path,
+        default=None,
+        help="Path to mined-papers ledger CSV (default: questions/mined_papers.csv)",
+    )
     p_rec.add_argument("--assertion-similarity", type=float, default=DEFAULT_ASSERTION_SIMILARITY)
     p_rec.add_argument(
         "--push",
         action="store_true",
-        help="Append/dedup in an isolated detached worktree at origin/main, commit, and push to main",
+        help="Append/dedup in an isolated detached worktree at origin/main, commit backlog + ledger, and push to main",
     )
     p_rec.add_argument("--dry-run", action="store_true")
+
+    p_unmined = sub.add_parser(
+        "list-unmined-oa",
+        help="List open-access PMIDs from literature/paper_access.csv not yet in questions/mined_papers.csv (0 GitHub API calls)",
+    )
+    p_unmined.add_argument("--limit", type=int, default=50)
+    p_unmined.add_argument("--paper-access", type=Path, default=None)
+    p_unmined.add_argument("--ledger", type=Path, default=None)
 
     p_q = sub.add_parser("queue-questions", help="Promote candidate questions to [QUESTION] GitHub issues")
     p_q.add_argument("--questions", type=Path, default=None, help="Optional JSON file of candidate questions")
@@ -1099,15 +1363,26 @@ def main(argv: list[str] | None = None) -> int:
     repo_root: Path = args.repo_root.resolve()
 
     if args.command == "record-mined":
-        candidates = _load_json_input(args.input)
+        if args.input is None and not args.source_pmid:
+            parser.error("record-mined requires --input or --source-pmid")
+        candidates = _load_json_input(args.input) if args.input is not None else []
         if args.push:
+            ledger_rel = DEFAULT_LEDGER_REL
+            if args.ledger is not None:
+                ledger_rel = (
+                    args.ledger.resolve().relative_to(repo_root)
+                    if args.ledger.is_absolute()
+                    else args.ledger
+                )
             res = record_mined_and_push(
                 candidates,
                 repo_root=repo_root,
+                ledger_rel_path=ledger_rel,
                 default_source_pmid=args.source_pmid,
                 default_source_year=args.source_year,
                 default_source_issue=args.source_issue,
                 default_trigger=args.trigger,
+                paper_status=args.paper_status,
                 assertion_similarity=args.assertion_similarity,
                 dry_run=args.dry_run,
             )
@@ -1116,14 +1391,26 @@ def main(argv: list[str] | None = None) -> int:
                 candidates,
                 repo_root=repo_root,
                 backlog_path=args.backlog,
+                ledger_path=args.ledger,
                 schema_path=args.schema,
                 default_source_pmid=args.source_pmid,
                 default_source_year=args.source_year,
                 default_source_issue=args.source_issue,
                 default_trigger=args.trigger,
+                paper_status=args.paper_status,
                 assertion_similarity=args.assertion_similarity,
                 dry_run=args.dry_run,
             )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "list-unmined-oa":
+        res = list_unmined_oa_papers(
+            repo_root=repo_root,
+            paper_access_path=args.paper_access,
+            ledger_path=args.ledger,
+            limit=args.limit,
+        )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0
 

@@ -817,3 +817,247 @@ def test_score_readiness_cli_and_matching_rules(tmp_path):
     assert persisted["Q_10000003"]["corpus_claim_count"] == 2
     assert persisted["Q_10000003"]["corpus_pmid_count"] == 2
     assert "corpus_claim_count" not in persisted["Q_10000004"]
+
+
+def test_mined_papers_ledger_upsert_idempotent_and_statuses(tmp_path):
+    backlog = tmp_path / "backlog.jsonl"
+    ledger = tmp_path / "mined_papers.csv"
+
+    # 1. Record first question for PMID:44000001 -> status='mined', count=1
+    q1 = "Does intermittent selumetinib dosing preserve plexiform neurofibroma regression in NF1?"
+    res1 = qq.record_mined_questions(
+        [{"question": q1, "discussion_quote": "Intermittent dosing requires prospective study.", "source_year": 2026}],
+        repo_root=REPO,
+        backlog_path=backlog,
+        ledger_path=ledger,
+        default_source_pmid="PMID:44000001",
+        default_source_issue=9950,
+        today_iso="2026-12-28",
+    )
+    assert len(res1["recorded"]) == 1
+    qid1 = res1["recorded"][0]["question_id"]
+    rows = qq.load_mined_ledger(ledger)
+    assert len(rows) == 1
+    assert rows[0] == {
+        "pmid": "44000001",
+        "source_issue": "9950",
+        "mined_date": "2026-12-28",
+        "question_count": "1",
+        "question_ids": qid1,
+        "status": "mined",
+    }
+
+    # 2. Re-run with a second question for same numeric PMID (no "PMID:" prefix) -> deduped row, union of IDs
+    q2 = "Does mirdametinib reduce neuropathic pain in adult NF1 plexiform neurofibroma patients?"
+    res2 = qq.record_mined_questions(
+        [{"question": q2, "discussion_quote": "Neuropathic pain outcomes remain understudied.", "source_year": 2026}],
+        repo_root=REPO,
+        backlog_path=backlog,
+        ledger_path=ledger,
+        default_source_pmid="44000001",
+        today_iso="2026-12-29",
+    )
+    assert len(res2["recorded"]) == 1
+    qid2 = res2["recorded"][0]["question_id"]
+    rows2 = qq.load_mined_ledger(ledger)
+    assert len(rows2) == 1
+    assert rows2[0]["pmid"] == "44000001"
+    assert rows2[0]["source_issue"] == "9950"
+    assert rows2[0]["question_count"] == "2"
+    assert rows2[0]["question_ids"] == f"{qid1};{qid2}"
+    assert rows2[0]["status"] == "mined"
+
+    # 3. Record 0 questions -> defaults to status='no_questions'
+    res_zero = qq.record_mined_questions(
+        [],
+        repo_root=REPO,
+        backlog_path=backlog,
+        ledger_path=ledger,
+        default_source_pmid="PMID:44000002",
+        today_iso="2026-12-29",
+    )
+    assert res_zero["recorded"] == []
+    assert len(res_zero["ledger_updates"]) == 1
+    assert res_zero["ledger_updates"][0]["status"] == "no_questions"
+    assert res_zero["ledger_updates"][0]["question_count"] == "0"
+    assert res_zero["ledger_updates"][0]["question_ids"] == ""
+
+    # 4. Explicit no_discussion & no_full_text statuses
+    qq.record_mined_questions(
+        [],
+        repo_root=REPO,
+        backlog_path=backlog,
+        ledger_path=ledger,
+        default_source_pmid="44000003",
+        paper_status="no_discussion",
+        today_iso="2026-12-29",
+    )
+    qq.record_mined_questions(
+        [],
+        repo_root=REPO,
+        backlog_path=backlog,
+        ledger_path=ledger,
+        default_source_pmid="44000004",
+        paper_status="no_full_text",
+        today_iso="2026-12-29",
+    )
+    by_pmid = {r["pmid"]: r for r in qq.load_mined_ledger(ledger)}
+    assert by_pmid["44000002"]["status"] == "no_questions"
+    assert by_pmid["44000003"]["status"] == "no_discussion"
+    assert by_pmid["44000004"]["status"] == "no_full_text"
+
+
+def test_record_mined_and_push_commits_backlog_and_ledger_together(tmp_path):
+    bare = tmp_path / "origin.git"
+    repo = tmp_path / "checkout"
+    lock_file = tmp_path / "push.lock"
+
+    subprocess.run(["git", "init", "--bare", "-b", "main", str(bare)], check=True, capture_output=True)
+    subprocess.run(["git", "init", "-b", "main", str(repo)], check=True, capture_output=True)
+    subprocess.run(["git", "remote", "add", "origin", str(bare)], cwd=repo, check=True, capture_output=True)
+
+    (repo / "questions").mkdir(parents=True)
+    (repo / "questions" / "schema.json").write_text(
+        (REPO / "questions" / "schema.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    init_env = {
+        "PATH": subprocess.os.environ.get("PATH", ""),
+        "GIT_AUTHOR_NAME": "Emily (nf1-swarm)",
+        "GIT_AUTHOR_EMAIL": "emily@nf1-swarm.bot",
+        "GIT_COMMITTER_NAME": "Emily (nf1-swarm)",
+        "GIT_COMMITTER_EMAIL": "emily@nf1-swarm.bot",
+    }
+    subprocess.run(["git", "add", "questions/schema.json"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "commit", "-m", "chore: seed schema\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>"],
+        cwd=repo,
+        env=init_env,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(["git", "push", "-u", "origin", "main"], cwd=repo, check=True, capture_output=True)
+
+    # 1. Push with 1 question -> both backlog.jsonl and mined_papers.csv committed together
+    res = qq.record_mined_and_push(
+        [
+            {
+                "question": "Does cabozantinib prevent plexiform neurofibroma regrowth after selumetinib withdrawal?",
+                "discussion_quote": "Post-withdrawal regrowth prevention with cabozantinib remains untested.",
+                "source_year": 2026,
+            }
+        ],
+        repo_root=repo,
+        default_source_pmid="PMID:45000001",
+        default_source_issue=9960,
+        today_iso="2026-12-28",
+        lock_path=lock_file,
+        bot_name="Emily (nf1-swarm)",
+        bot_email="emily@nf1-swarm.bot",
+    )
+    assert res["pushed"] is True
+    changed_files = subprocess.run(
+        ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "refs/heads/main"],
+        cwd=bare,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.splitlines()
+    assert set(changed_files) == {"questions/backlog.jsonl", "questions/mined_papers.csv"}
+
+    # 2. Push with 0 questions and status='no_discussion' -> commits ledger row cleanly
+    res2 = qq.record_mined_and_push(
+        [],
+        repo_root=repo,
+        default_source_pmid="45000002",
+        paper_status="no_discussion",
+        today_iso="2026-12-28",
+        lock_path=lock_file,
+        bot_name="Emily (nf1-swarm)",
+        bot_email="emily@nf1-swarm.bot",
+    )
+    assert res2["pushed"] is True
+    ledger_blob = subprocess.run(
+        ["git", "show", "refs/heads/main:questions/mined_papers.csv"],
+        cwd=bare,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "45000001,9960,2026-12-28,1," in ledger_blob
+    assert "45000002,,2026-12-28,0,,no_discussion" in ledger_blob
+
+
+def test_list_unmined_oa_cli_and_dedup(tmp_path):
+    access_csv = tmp_path / "paper_access.csv"
+    ledger_csv = tmp_path / "mined_papers.csv"
+
+    access_csv.write_text(
+        "pmid,access_status,pmcid\n"
+        "10000001,open_access,PMC1\n"
+        "20000002,paywalled,\n"
+        "30000003,open_access,PMC3\n"
+        "40000004,open_access,PMC4\n"
+        "40000004,open_access,PMC4\n"
+        "50000005,open_access,PMC5\n",
+        encoding="utf-8",
+    )
+    ledger_csv.write_text(
+        "pmid,source_issue,mined_date,question_count,question_ids,status\n"
+        "50000005,9999,2026-12-28,1,Q_11111111,mined\n",
+        encoding="utf-8",
+    )
+
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "list-unmined-oa",
+            "--paper-access",
+            str(access_csv),
+            "--ledger",
+            str(ledger_csv),
+            "--limit",
+            "2",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    out = json.loads(proc.stdout)
+    assert out == [
+        {"pmid": "40000004", "source_issue": None},
+        {"pmid": "30000003", "source_issue": None},
+    ]
+
+
+def test_repo_mined_papers_csv_matches_backlog_pmids():
+    ledger_path = REPO / "questions" / "mined_papers.csv"
+    backlog_path = REPO / "questions" / "backlog.jsonl"
+    assert ledger_path.is_file()
+
+    rows = qq.load_mined_ledger(ledger_path)
+    pmids = [r["pmid"] for r in rows]
+    assert len(pmids) == len(set(pmids)), "Duplicate PMIDs in questions/mined_papers.csv"
+    for r in rows:
+        assert r["status"] in qq.MINED_PAPER_STATUSES
+        qids = [q for q in r["question_ids"].split(";") if q]
+        assert int(r["question_count"]) == len(qids)
+
+    backlog_pmids = {
+        qq.normalize_pmid_digits(rec.get("source_pmid"))
+        for rec in qq.load_backlog(backlog_path)
+        if rec.get("source_pmid")
+    }
+    assert backlog_pmids.issubset(set(pmids))
+
+
+def test_mine_closed_discussions_workflow_syntax_and_zero_github_api():
+    wf_path = REPO / "scripts" / "workflows" / "mine_closed_discussions.py"
+    source = wf_path.read_text(encoding="utf-8")
+    compile(source, str(wf_path), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+    assert "list-unmined-oa" in source
+    assert "record-mined" in source
+    assert "PaperFetcher" in source
+    assert "is_verbatim_quote" in source
+    assert "gh issue" not in source

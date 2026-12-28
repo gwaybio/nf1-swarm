@@ -129,7 +129,13 @@ Do NOT run `gh issue comment` (the workflow posts `[Dirk] STATUS:` automatically
         result["stages"]["dirk"] = dirk_out
         result["cited_primary_pmids"] = dirk_out.get("cited_primary_pmids", [])
         result["open_questions"] = dirk_out.get("open_questions") or []
-        await asyncio.to_thread(post_issue_comment, issue_num, "Dirk", dirk_out.get("summary", ""))
+        dirk_summary = dirk_out.get("summary", "")
+        if cfg.auto_queue_questions and result["open_questions"]:
+            dirk_summary = (
+                f"{dirk_summary}\nDiscussion questions mined: "
+                f"{len(result['open_questions'])} -> questions/backlog.jsonl"
+            )
+        await asyncio.to_thread(post_issue_comment, issue_num, "Dirk", dirk_summary)
 
         # Unsettled until a stage proves otherwise, so every early exit reports the IDs to retry.
         primary_ids = dirk_out.get("primary_pending_ids", [])
