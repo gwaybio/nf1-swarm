@@ -4696,3 +4696,4 @@
 | Smith WA et al. (2016) Indian Dermatol Online J | 27990385 | 2 | 2026-12-28 | 9be71b50, cab45fc8 |
 | Belaid IA et al. (2016) Pan Afr Med J | 28292067 | 3 | 2026-12-28 | pending_2b33bda3, pending_d62b73c2, pending_f0af79d3 |
 | Chen L et al. (2017) PNAS | 28251929 | 3 | 2026-12-28 | b64ec4ee, 183c64e9, c85eb792 |
+| Sieg et al. (2016) Cureus | 27917325 | 3 | 2026-12-28 | pending_ffde8b92, pending_939787e3, pending_77ecf455 |
