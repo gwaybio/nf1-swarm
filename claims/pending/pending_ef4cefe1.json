@@ -13,12 +13,34 @@
   "source_date": "2018-03-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results ('Measurement of uptake by high-throughput flow cytometry'), Table 1 and Figure S2J (n=3). Table 1 reports IC50 0.03 uM and maximum inhibition at 0.1 uM for EHT1864.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:232411",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0044351",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:W6K4Y2",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results ('Measurement of uptake by high-throughput flow cytometry'), Table 1 and Figure S2J (n=3). Table 1 reports IC50 0.03 uM and maximum inhibition at 0.1 uM for EHT1864. | Grounded by Otto (2026-12-27): semantic_triple CHEBI:232411 INHIBITS GO:0044351 (biolink:affects + causes/activity/decreased; Drug -> Pathway per edge_constraints.yaml v2.2). Entities: CHEBI:232411 (HAS_SUBJECT; EHT 1864), GO:0044351 (HAS_OBJECT; macropinocytosis), UniProtKB:W6K4Y2 (HAS_OBJECT; Dictyostelium discoideum neurofibromin / axeB; archived to UniParc:UPI0003EC98AF, no NCBIGene ID as axeB is deleted in AX4 reference genome). Context: organism_id=NCBITaxon:44689 (Dictyostelium discoideum); cell_line_id, genotype_id, assay_id left null (non-Cellosaurus strain Ax2, non-MGI organism, no exact OBI term); evidence_type=ECO:0000178 verified. RTX-KG2c check (2026-12-27): 0 existing edges for CHEBI:232411 -> GO:0044351. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27), RTX-KG2c (checked 2026-12-27), edge_constraints.yaml v2.2, node_schemas.yaml v2.1, claim_contract.yaml v3.0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "EHT 1864",
+    "subject_id": "CHEBI:232411",
+    "predicate": "INHIBITS",
+    "object": "macropinocytosis",
+    "object_id": "GO:0044351"
+  },
   "source_quote": "We found the Rac inhibitor EHT1864 (Shutes et al., 2007) is a potent inhibitor of fluid uptake (Figure S2J).",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +48,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Dictyostelium discoideum",
+  "organism_id": "NCBITaxon:44689",
   "cell_line": "Ax2",
   "genotype": "NF1-deleted",
   "assay": "TRITC-dextran high-throughput flow cytometry (1-hour acute inhibitor treatment in HL5)"
