@@ -8,7 +8,20 @@
   "source_date": "2022-01-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "PUBCHEM.COMPOUND:126618",
+      "label": "Drug",
+      "name": "UDP-4 (2-(3-ethylureido)-6-methylpyridine)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,21 +33,26 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "mesenchymal stem cells from the dental apical papilla (SCAP)",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000134",
   "tissue": "dental apical papilla",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001763",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "RT-PCR (NF1 NM_001042492.2 exon-exon junction primers, GAPDH internal control, ImageJ 1.49 densitometry)",
-  "assay_id": null,
+  "assay_id": "OBI:0001170",
   "variant": null,
   "source_quote": "Untreated SCAP express ENO2 and NF-1 at a basal level. A significant increase in the expression of both of these markers was reported, following the treatment with ATRA or UDP-4 (Figure 5A,B).",
   "pending_id": "fd802320",
@@ -43,5 +61,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000178",
   "knowledge_level": "statistical_association",
-  "notes": "Primary human SCAP from 3 healthy donors aged 16-18 years, passage 2-4 (Section 2.1). Section 2.2 defines \"UDP-4 (2-(3-ethylureido)-6-methylpyridine)\". Figure 5 caption specifies concentration and timepoint: \"SCAP treated with ATRA (1 uM) or UDP-4 (1 mM)\" and \"(B) NF1 expression was significantly upregulated after 96 h of treatment with ATRA or UDP-4\" (Figure 5B; independent-sample t-test in OriginPro with Bonferroni correction, alpha = 0.05, Section 2.5). Exact fold-change and p-value are plotted graphically in Figure 5B and not tabulated in text."
+  "notes": "Primary human SCAP from 3 healthy donors aged 16-18 years, passage 2-4 (Section 2.1). Section 2.2 defines \"UDP-4 (2-(3-ethylureido)-6-methylpyridine)\". Figure 5 caption specifies concentration and timepoint: \"SCAP treated with ATRA (1 uM) or UDP-4 (1 mM)\" and \"(B) NF1 expression was significantly upregulated after 96 h of treatment with ATRA or UDP-4\" (Figure 5B; independent-sample t-test in OriginPro with Bonferroni correction, alpha = 0.05, Section 2.5). Exact fold-change and p-value are plotted graphically in Figure 5B and not tabulated in text. Grounding (2026-12-27): UDP-4 (2-(3-ethylureido)-6-methylpyridine) -> PUBCHEM.COMPOUND:126618 (PubChem PUG REST + SRI Node Normalizer; equivalents CHEMBL.COMPOUND:CHEMBL1977341, MESH:C102877, CAS:141766-10-1); NF1 -> NCBIGene:4763 (SRI Node Normalizer / nf1_core_cache); context -> NCBITaxon:9606, CL:0000134 (EBI OLS4), UBERON:0001763 (EBI OLS4), OBI:0001170 (EBI OLS4); ECO:0000178 verified. RTX-KG2 edge check (PUBCHEM.COMPOUND:126618 -> NCBIGene:4763): 0 existing edges. Claim-only (semantic_triple: null per DESIGN.md A7): Drug -> Gene mRNA expression upregulation has no matching Biolink predicate in edge_constraints.yaml v2.2."
 }
