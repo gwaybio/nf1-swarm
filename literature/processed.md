@@ -4531,3 +4531,4 @@
 | Vairy S, Le Teuff G, Bautista F et al. (2020) — Neurooncol Adv | 32666050 | 8 | 2026-12-27 | 4c91ee0c, ffdcc12d, 55b04d80, e77e5f27, e133e3fa, b1ad6be9, 7439ea3d, 12bcf923 |
 | Hu et al. (2020) — NF1 with parapharyngeal space invasion | 32842214 | 2 | 2026-12-27 | 6d10020e, aee5f524 |
 | Cheng J, Zhao H, Chen N et al. (2020) BMC Genomics | 32727368 | 2 | 2026-12-27 | pending_c0089b7d, pending_8834093d |
+| Kang et al. (2021) | 32683805 | 24 | 2026-12-27 | a2c578fd, 6f6e3bbb, c40f63ca, cd378968, 9411adf7, 1b4a931c, d9a0d0be, fb321223, 2ee5a554, 11adb194, 352fb984, a3f6f2cd, 1fc70375, fa6b5d4c, be1278f8, 9d049dbc, 5a2177ce, 0cbb6883, d9fa824b, 1e7b0506, 2b88676a, 723470c4, 8bf82d22, 657d2b15 |
