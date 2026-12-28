@@ -10,7 +10,28 @@
   "source_year": 2026,
   "source_date": "2026-03-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4886",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4887",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4889",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +59,9 @@
   "knowledge_level": "observation",
   "source_quote": "Indeed, Y1, Y2 and Y5 mRNA were downregulated in the follicular phase and overexpressed in the luteal phase, suggesting that changes in the hippocampal NPY system may be estrous cycle-dependent (Y1—Female Nf1+/- follicular phase: 0.558 ± 0.065, Female Nf1+/- luteal phase: 1.343 ± 0.228, p = 0.0013, Fig. 3C; Y2—Female Nf1+/- follicular phase: 0.482 ± 0.010, Female Nf1+/- luteal phase: 1.800 ± 0.365, p < 0.0001, Fig. 3D; Y5—Female Nf1+/- follicular phase: 0.696 ± 0.053, Female Nf1+/- luteal phase: 1.437 ± 0.168, p = 0.0002, Fig. 3E).",
   "tissue": "hippocampus",
-  "notes": "Estrous cycle subgroup analysis in PND 60 female mice (n = 3-6 per group, Fig. 3C-E); WT females showed no differences between follicular and luteal phases."
+  "notes": "Estrous cycle subgroup analysis in PND 60 female mice (n = 3-6 per group, Fig. 3C-E); WT females showed no differences between follicular and luteal phases. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — estrous-cycle-dependent hippocampal NPY1R/NPY2R/NPY5R mRNA expression in female Nf1+/- mice; no Biolink predicate in edge_constraints.yaml v2.2 models estrous-phase-dependent mRNA expression). Entities: NCBIGene:4763 (NF1), NCBIGene:4886 (NPY1R), NCBIGene:4887 (NPY2R), NCBIGene:4889 (NPY5R). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0002421, genotype_id=null (specific MGI allele not stated for Nf1+/-), assay_id=OBI:0001361, ECO:0000179 verified. RTX-KG2: 0 edges for NCBIGene:4763 with NCBIGene:4886, NCBIGene:4887, NCBIGene:4889. Note for Rey: bundles three genes (Y1, Y2, Y5) in one estrous-phase claim. Sources (2026-12-28): SRI Name Resolver & Node Normalizer via batch_ground_lookup.py (human canonical NCBIGene orthologs for Mus musculus Nf1+/- study; edge_constraints.yaml v2.2), EBI OLS4 (UBERON, OBI, NCBITaxon, ECO via identifier_lookups.py), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002421",
+  "genotype_id": null,
+  "assay_id": "OBI:0001361"
 }
