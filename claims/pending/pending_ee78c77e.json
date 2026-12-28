@@ -11,8 +11,24 @@
   "source_year": 2026,
   "source_date": "2026-03-07",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Method context (Section 2.1, Methods 4.1, Figure 1a): PPI network of 63 unique hereditary-cancer-associated genes merged from 26- and 59-gene panels analyzed using STRING v10.5 and Cytoscape v3.10.4. Exact edge count for NF1 is not stated in text (shown visually in Figure 1a/1c).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015356",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Method context (Section 2.1, Methods 4.1, Figure 1a): PPI network of 63 unique hereditary-cancer-associated genes merged from 26- and 59-gene panels analyzed using STRING v10.5 and Cytoscape v3.10.4. Exact edge count for NF1 is not stated in text (shown visually in Figure 1a/1c). Grounding (Otto, 2026-12-28): Resolved via batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer) and identifier_lookups.py: NF1 -> NCBIGene:4763 (Gene), Neurofibromin -> UniProtKB:P21359 (Protein; included for PPI network context), hereditary neoplastic syndrome -> MONDO:0015356 (Disease), human -> NCBITaxon:9606; ECO:0007672 (computational evidence) verified. Claim-only (semantic_triple: null, DESIGN.md A7) because PPI network hub connectivity within a 63-gene panel has no fitting Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 edge check (NCBIGene:4763 | MONDO:0015356): 0 matches returned (2026-12-28).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,10 +41,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "STRING v10.5 and Cytoscape v3.10.4 protein-protein interaction network analysis"
 }
