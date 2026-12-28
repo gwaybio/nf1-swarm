@@ -4813,3 +4813,4 @@
 | Liu-Chittenden et al. (2012) Genes Dev | 22677547 | 0 | 2026-12-28 | 0 claims |
 | Gupta AB, Wee LE, Zhou YT et al. (2012) — PLoS One | 22479462 | 4 | 2026-12-28 | c14dcb99, 8fdb7024, cf69427b, a9e5baa8 |
 | Chen et al. (2012) | 22943010 | 2 | 2026-12-28 | e6096ba1, fd78364c |
+| Wilson SM et al. (2012) J Biol Chem | 22891239 | 4 | 2026-12-28 | 46e04e9f, 6690864f, b233e79d, 9b65bec3 |
