@@ -24,6 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_README = REPO_ROOT / "README.md"
 DEFAULT_TEMPLATE = REPO_ROOT / "site" / "template.html"
 DEFAULT_LANDING_TEMPLATE = REPO_ROOT / "site" / "landing.html"
+DEFAULT_GAME_TEMPLATE = REPO_ROOT / "site" / "game.html"
 DEFAULT_ASSETS = REPO_ROOT / "site" / "assets"
 DEFAULT_OUTPUT = REPO_ROOT / "_site"
 DEFAULT_REPO = "gwaybio/nf1-swarm"
@@ -866,6 +867,7 @@ def build_site(
     readme_path: Path = DEFAULT_README,
     template_path: Path = DEFAULT_TEMPLATE,
     landing_template_path: Path | None = DEFAULT_LANDING_TEMPLATE,
+    game_template_path: Path | None = DEFAULT_GAME_TEMPLATE,
     assets_dir: Path = DEFAULT_ASSETS,
     output_dir: Path = DEFAULT_OUTPUT,
     repo: str = DEFAULT_REPO,
@@ -961,6 +963,11 @@ def build_site(
             landing_html = landing_html.replace(placeholder, value)
         index_path.write_text(landing_html, encoding="utf-8")
         nerd_path.write_text(rendered_html, encoding="utf-8")
+        if game_template_path is not None and Path(game_template_path).is_file():
+            game_html = Path(game_template_path).read_text(encoding="utf-8")
+            for placeholder, value in landing_replacements.items():
+                game_html = game_html.replace(placeholder, value)
+            (output_dir / "game.html").write_text(game_html, encoding="utf-8")
     else:
         index_path.write_text(rendered_html, encoding="utf-8")
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")

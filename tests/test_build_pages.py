@@ -43,9 +43,21 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "}}" not in landing_html
     assert "tailwindcss" not in landing_html
     assert 'href="nerd.html"' in landing_html
+    assert 'href="game.html"' in landing_html
     assert "https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q" in landing_html
     assert "8-BIT DEMO CARTRIDGE" in landing_html
     assert "data:image/svg+xml," in landing_html
+
+    # Playable NF1-Craft mini-game (game.html) checks
+    game_path = out / "game.html"
+    assert game_path.is_file()
+    game_html = game_path.read_text(encoding="utf-8")
+    assert "{{" not in game_html
+    assert "}}" not in game_html
+    assert 'href="./"' in game_html
+    assert 'id="creditName"' in game_html
+    assert 'id="creditCreds"' in game_html
+    assert "Thank you for your service" in game_html
 
     # Nerdier README-mirror page (nerd.html) checks
     html_text = nerd_path.read_text(encoding="utf-8")

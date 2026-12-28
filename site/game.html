@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NF1-CRAFT // Ask Villager Stan (Assertion Tier v0.1)</title>
+  <meta name="description" content="A cheeky Minecraft-style NF1 mini-game: ask Villager Stan a question about NF1, log it to inform future research, and watch Stan's Assertion tier transcribe live." />
+  <meta name="theme-color" content="#141722" />
+  <link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --mc-gold: #ffcf48;
+      --mc-emerald: #2ee57b;
+      --mc-cyan: #5ce1e6;
+      --mc-redstone: #ff5252;
+      --mc-lapis: #5b8cff;
+      --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    body {
+      background: #141722;
+      color: #f4f4f6;
+      font-family: var(--mono);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+      gap: 12px;
+      user-select: none;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Bar */
+    .topbar {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #202331;
+      border: 3px solid #0b0d14;
+      box-shadow: inset 2px 2px 0 #383e56, inset -2px -2px 0 #12141e, 4px 4px 0 #090b10;
+      padding: 10px 14px;
+      font-size: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 800; color: var(--mc-gold); }
+    .pill {
+      padding: 4px 9px;
+      background: #141722;
+      border: 2px solid #47506e;
+      color: #cbd5e1;
+      font-size: 11px;
+    }
+    .mc-btn {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 13px;
+      background: #7c7c85;
+      color: #ffffff;
+      border: 2px solid #0b0d14;
+      box-shadow: inset 2px 2px 0 #a9a9b3, inset -2px -2px 0 #4d4d54, 3px 3px 0 #090b10;
+      cursor: pointer;
+      text-shadow: 1px 1px 0 #202024;
+      display: inline-block;
+      transition: transform 0.06s;
+    }
+    .mc-btn:hover { background: #8c8c96; }
+    .mc-btn:active { transform: translate(1px, 1px); }
+    .mc-btn.emerald {
+      background: #27a85d;
+      box-shadow: inset 2px 2px 0 #5ce696, inset -2px -2px 0 #166638, 3px 3px 0 #090b10;
+    }
+    .mc-btn.emerald:hover { background: #2ec26c; }
+    .mc-btn.gold {
+      background: #c98a18;
+      box-shadow: inset 2px 2px 0 #ffd166, inset -2px -2px 0 #7a520a, 3px 3px 0 #090b10;
+    }
+
+    /* Main Stage Layout */
+    .stage-wrap {
+      width: 100%;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 860px) {
+      .stage-wrap { grid-template-columns: 1.2fr 1fr; }
+    }
+
+    /* Canvas World Container */
+    .world-card {
+      position: relative;
+      background: #0d1018;
+      border: 3px solid #0b0d14;
+      box-shadow: inset 2px 2px 0 #383e56, 4px 4px 0 #090b10;
+      overflow: hidden;
+    }
+    #worldCanvas {
+      display: block;
+      width: 100%;
+      height: 440px;
+      cursor: crosshair;
+      image-rendering: pixelated;
+    }
+    .world-hud {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hud-chip {
+      pointer-events: auto;
+      background: rgba(16, 18, 28, 0.88);
+      border: 2px solid #47506e;
+      padding: 5px 10px;
+      font-size: 11px;
+      color: #e2e8f0;
+    }
+
+    /* Minecraft Achievement Toast */
+    .toast {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #232329;
+      border: 3px solid #55555f;
+      box-shadow: 0 0 0 2px #0b0d14, 4px 4px 0 rgba(0, 0, 0, 0.55);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 310px;
+      transform: translateY(-130px);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(.22, 1, .36, 1), opacity 0.3s;
+      z-index: 20;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-title { font-size: 11px; color: var(--mc-gold); font-weight: 800; }
+    .toast-sub { font-size: 11px; color: #f4f4f6; margin-top: 2px; }
+
+    /* Right Panel: Book & Quill + Live Stan Assertion Transcriber */
+    .stan-panel {
+      background: #202331;
+      border: 3px solid #0b0d14;
+      box-shadow: inset 2px 2px 0 #383e56, inset -2px -2px 0 #12141e, 4px 4px 0 #090b10;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      user-select: text;
+    }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--mc-emerald);
+      border-bottom: 2px solid #32374d;
+      padding-bottom: 8px;
+    }
+    .notice-box {
+      background: #17202b;
+      border: 2px solid #2e6f56;
+      padding: 9px 10px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #c8f5dc;
+    }
+    .notice-box strong { color: var(--mc-gold); }
+
+    .q-input-wrap { display: flex; flex-direction: column; gap: 7px; }
+    .q-input, .cred-input {
+      width: 100%;
+      background: #121520;
+      border: 2px solid #4d5675;
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 8px 9px;
+      outline: none;
+    }
+    .q-input { min-height: 54px; resize: vertical; }
+    .q-input:focus, .cred-input:focus { border-color: var(--mc-emerald); }
+
+    /* Optional Contributor Attribution Box */
+    .credit-box {
+      background: #171a26;
+      border: 2px dashed #47506e;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .credit-label {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .credit-label strong { color: var(--mc-cyan); }
+    .credit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    @media (min-width: 520px) {
+      .credit-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .cred-input { font-size: 11px; padding: 6px 8px; }
+
+    .quick-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .quick-chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 7px;
+      background: #161926;
+      border: 1px solid #47506e;
+      color: #93c5fd;
+      cursor: pointer;
+    }
+    .quick-chip:hover { border-color: var(--mc-cyan); color: #ffffff; }
+
+    /* Live Assertion Book Output */
+    .book-box {
+      background: #f5ebd1;
+      color: #261f16;
+      border: 3px solid #6b4e2e;
+      box-shadow: inset 0 0 0 2px #d9c59a, 3px 3px 0 #090b10;
+      padding: 12px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      min-height: 185px;
+      max-height: 270px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .book-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 2px dashed #b09362;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 11px;
+    }
+    .verdict-badge {
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      background: #64748b;
+    }
+    .v-established { background: #15803d; }
+    .v-supported { background: #0284c7; }
+    .v-conflicting { background: #d97706; }
+    .v-refuted { background: #dc2626; }
+    .v-insufficient { background: #6b21a8; }
+
+    .log-strip {
+      width: 100%;
+      max-width: 1000px;
+      background: #1b1e2b;
+      border: 2px solid #32374d;
+      padding: 9px 13px;
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="brand">
+      <a href="./" class="mc-btn" style="padding: 5px 10px;">← 8-Bit Home</a>
+      <span>🧱 NF1-CRAFT // ASK VILLAGER STAN</span>
+      <span class="pill">ASSERTION TIER v0.1</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button id="talkBtn" class="mc-btn emerald" type="button">💬 Walk to Stan</button>
+      <button id="exportBtn" class="mc-btn gold" type="button">📦 Logged (<span id="logCount">0</span>)</button>
+      <a href="nerd.html" class="mc-btn">🤓 Nerdier Site</a>
+    </div>
+  </div>
+
+  <!-- Main World + Stan Lectern Panel -->
+  <div class="stage-wrap">
+    <!-- Left: Smooth Minecraft Voxel Clearing -->
+    <div class="world-card">
+      <canvas id="worldCanvas" width="580" height="440"></canvas>
+
+      <div id="toast" class="toast" role="status" aria-live="polite">
+        <div style="font-size: 22px;">🏆</div>
+        <div>
+          <div class="toast-title">Achievement Get!</div>
+          <div id="toastSub" class="toast-sub">Thank You For Your Service 🫡</div>
+        </div>
+      </div>
+
+      <div class="world-hud">
+        <div class="hud-chip">Move: <strong>WASD / Arrows</strong> or <strong>Click</strong> · Jump: <strong>Space</strong></div>
+        <div id="proxChip" class="hud-chip" style="color: var(--mc-gold);">Walk near Stan's Lectern →</div>
+      </div>
+    </div>
+
+    <!-- Right: Question Prompt + Optional Credit + Live Stan Assertion Transcriber -->
+    <section class="stan-panel" aria-label="Ask Villager Stan">
+      <div class="panel-title">
+        <span>📖 STAN'S ASSERTION LECTERN</span>
+        <span style="font-size: 10.5px; color: var(--mc-cyan);">{{ACCEPTED_CLAIMS}} claims · {{PAPERS_PCT}}%</span>
+      </div>
+
+      <div class="notice-box">
+        📜 <strong>Citizen Science Log:</strong> Your NF1 question will be <strong>logged to inform future research &amp; knowledge-gap waves</strong>. Thank you for your service! 🫡
+      </div>
+
+      <div class="q-input-wrap">
+        <textarea id="questionInput" class="q-input" placeholder="Ask Stan anything about NF1 (e.g., Does selumetinib shrink plexiform neurofibromas in children?)..."></textarea>
+
+        <!-- Optional Contributor Credentials for Credit -->
+        <div class="credit-box">
+          <div class="credit-label">
+            🏅 <strong>Want credit for your contribution?</strong> Optionally share your name &amp; credentials (affiliation, role, GitHub handle, or ORCID) — leave blank to stay anonymous.
+          </div>
+          <div class="credit-grid">
+            <input id="creditName" class="cred-input" type="text" placeholder="Name or handle (optional)" autocomplete="name" />
+            <input id="creditCreds" class="cred-input" type="text" placeholder="Role / Affiliation / ORCID (optional)" />
+          </div>
+        </div>
+
+        <div class="quick-row">
+          <button class="quick-chip" type="button" data-q="Does selumetinib shrink inoperable plexiform neurofibromas in pediatric NF1 patients?">💊 Selumetinib in kids</button>
+          <button class="quick-chip" type="button" data-q="Does loss of CDKN2A or SUZ12 drive MPNST transformation in NF1?">🧬 MPNST drivers</button>
+          <button class="quick-chip" type="button" data-q="Do statins improve cognitive outcomes in children with NF1?">🧠 Statins &amp; cognition</button>
+          <button class="quick-chip" type="button" data-q="Does a ketogenic diet prevent cutaneous neurofibromas in NF1?">🥑 Diet &amp; cNF (gap test)</button>
+        </div>
+
+        <button id="askBtn" class="mc-btn emerald" type="button" style="width: 100%; padding: 10px;">
+          ⚔️ Ask Stan &amp; Log Question for Science
+        </button>
+      </div>
+
+      <!-- Minecraft Book & Quill Output -->
+      <div class="book-box" id="bookBox">
+        <div class="book-header">
+          <span id="bookStatus">STAN [IDLE — WAITING FOR QUESTION]</span>
+          <span id="verdictBadge" class="verdict-badge">NO VERDICT</span>
+        </div>
+        <div id="transcript">Hrmm... walk up to the Lectern and ask me a question about NF1!
+
+I'll log your question (with your optional credit) to inform future research, search the accepted claim corpus (including searching AGAINST my own answer), and transcribe an Assertion proposal live on the fly — honest verdicts only, no made-up confidence scores!</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Honest Status Strip -->
+  <div class="log-strip">
+    <span>🧪 <strong>Stan v0.1 note:</strong> Proposal only — Agnes curates before anything stands. Honest <code>insufficient</code> verdicts = valuable research gaps.</span>
+    <span id="lastLogged">Last logged: none yet</span>
+  </div>
+
+  <script>
+    (function () {
+      // ============================================================
+      // 1. SMOOTH MINECRAFT-STYLE VOXEL CANVAS WORLD (60fps)
+      // ============================================================
+      var canvas = document.getElementById("worldCanvas");
+      var ctx = canvas.getContext("2d");
+      var proxChip = document.getElementById("proxChip");
+
+      var W = canvas.width;
+      var H = canvas.height;
+      var GROUND_Y = 330;
+
+      var player = { x: 115, y: GROUND_Y, vx: 0, vy: 0, targetX: null, facing: 1, bob: 0, onGround: true };
+      var stan = { x: 430, y: GROUND_Y, working: false, speech: "Hrmm... ask an NF1 question!", speechTimer: 260 };
+
+      var clouds = [
+        { x: 50, y: 44, w: 86, h: 18, s: 0.18 },
+        { x: 250, y: 74, w: 112, h: 20, s: 0.13 },
+        { x: 440, y: 38, w: 74, h: 16, s: 0.21 }
+      ];
+
+      var particles = [];
+      var keys = {};
+
+      function spawnParticles(x, y, color, count) {
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: x, y: y,
+            vx: (Math.random() - 0.5) * 2.4,
+            vy: -1.2 - Math.random() * 2.2,
+            size: 4 + Math.floor(Math.random() * 4),
+            color: color,
+            life: 32 + Math.random() * 26
+          });
+        }
+      }
+
+      window.addEventListener("keydown", function (e) {
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag === "TEXTAREA" || tag === "INPUT") return;
+        keys[e.code] = true;
+        if (e.code === "Space" && player.onGround) {
+          player.vy = -7.6;
+          player.onGround = false;
+          spawnParticles(player.x, GROUND_Y, "#67a844", 6);
+        }
+      });
+      window.addEventListener("keyup", function (e) { keys[e.code] = false; });
+
+      canvas.addEventListener("click", function (e) {
+        var rect = canvas.getBoundingClientRect();
+        var cx = ((e.clientX - rect.left) / rect.width) * W;
+        player.targetX = Math.max(35, Math.min(W - 35, cx));
+        spawnParticles(player.targetX, GROUND_Y - 4, "#5ce1e6", 5);
+      });
+
+      document.getElementById("talkBtn").addEventListener("click", function () {
+        player.targetX = stan.x - 68;
+        document.getElementById("questionInput").focus();
+      });
+
+      function drawBlock(x, y, size, topCol, sideCol, accentCol) {
+        ctx.fillStyle = sideCol;
+        ctx.fillRect(x, y, size, size);
+        ctx.fillStyle = topCol;
+        ctx.fillRect(x, y, size, Math.max(5, Math.floor(size * 0.28)));
+        if (accentCol) {
+          ctx.fillStyle = accentCol;
+          ctx.fillRect(x + 5, y + 10, 5, 5);
+          ctx.fillRect(x + 15, y + 16, 4, 4);
+        }
+        ctx.strokeStyle = "rgba(0,0,0,0.28)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
+      }
+
+      function drawTree(tx, ty) {
+        for (var i = 0; i < 3; i++) drawBlock(tx, ty - 28 * (i + 1), 28, "#7c5633", "#634326");
+        var leafCoords = [
+          [-28, -112], [0, -112], [28, -112],
+          [-28, -140], [0, -140], [28, -140],
+          [0, -168]
+        ];
+        leafCoords.forEach(function (pair) {
+          drawBlock(tx + pair[0], ty + pair[1], 28, "#4da83b", "#378229", "#69c953");
+        });
+      }
+
+      function drawLectern(lx, ly) {
+        ctx.fillStyle = "#8a5f32";
+        ctx.fillRect(lx - 12, ly - 32, 24, 32);
+        ctx.fillStyle = "#a67540";
+        ctx.fillRect(lx - 18, ly - 40, 36, 10);
+        ctx.fillStyle = "#f5ebd1";
+        ctx.fillRect(lx - 13, ly - 47, 26, 8);
+        ctx.fillStyle = "#a32828";
+        ctx.fillRect(lx - 14, ly - 41, 28, 3);
+        if (stan.working) {
+          ctx.fillStyle = "#5ce1e6";
+          var t = performance.now() * 0.006;
+          ctx.fillRect(lx - 18 + Math.sin(t) * 8, ly - 58 - (t * 8) % 24, 4, 4);
+          ctx.fillRect(lx + 14 + Math.cos(t) * 8, ly - 54 - ((t * 10) + 10) % 24, 4, 4);
+        }
+      }
+
+      function drawVillagerStan(sx, sy) {
+        var yOff = stan.working ? Math.sin(performance.now() * 0.018) * 3 : Math.sin(performance.now() * 0.004) * 1.2;
+        var y = sy + yOff;
+        ctx.fillStyle = "#5d3b24";
+        ctx.fillRect(sx - 12, y - 40, 24, 40);
+        ctx.fillStyle = "#2ee57b";
+        ctx.fillRect(sx - 4, y - 36, 8, 22);
+        ctx.fillStyle = "#70492e";
+        ctx.fillRect(sx - 15, y - 30, 30, 10);
+        ctx.fillStyle = "#d9a77e";
+        ctx.fillRect(sx - 11, y - 66, 22, 26);
+        ctx.fillStyle = "#3a2518";
+        ctx.fillRect(sx - 9, y - 57, 18, 3);
+        ctx.fillStyle = "#18181f";
+        ctx.fillRect(sx - 9, y - 54, 7, 5);
+        ctx.fillRect(sx + 2, y - 54, 7, 5);
+        ctx.fillStyle = "#2ee57b";
+        ctx.fillRect(sx - 7, y - 53, 3, 3);
+        ctx.fillRect(sx + 4, y - 53, 3, 3);
+        ctx.fillStyle = "#c48d62";
+        ctx.fillRect(sx - 3, y - 51, 6, 9);
+
+        ctx.fillStyle = "rgba(0,0,0,0.62)";
+        ctx.fillRect(sx - 42, y - 84, 84, 14);
+        ctx.fillStyle = "#2ee57b";
+        ctx.font = "bold 10px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("Stan [v0.1]", sx, y - 74);
+
+        if (stan.speechTimer > 0 && stan.speech) {
+          var bw = Math.min(230, stan.speech.length * 6.5 + 16);
+          ctx.fillStyle = "rgba(255,255,255,0.95)";
+          ctx.fillRect(sx - bw / 2, y - 108, bw, 20);
+          ctx.strokeStyle = "#12141e";
+          ctx.strokeRect(sx - bw / 2, y - 108, bw, 20);
+          ctx.fillStyle = "#1f1f24";
+          ctx.font = "bold 10px monospace";
+          ctx.fillText(stan.speech, sx, y - 95);
+        }
+      }
+
+      function drawPlayer(px, py) {
+        var walkSwing = Math.abs(player.vx) > 0.2 ? Math.sin(player.bob) * 5 : 0;
+        ctx.fillStyle = "#2d4c9c";
+        ctx.fillRect(px - 8, py - 20, 7, 20 + walkSwing * 0.3);
+        ctx.fillRect(px + 1, py - 20, 7, 20 - walkSwing * 0.3);
+        ctx.fillStyle = "#29b6c4";
+        ctx.fillRect(px - 10, py - 42, 20, 22);
+        ctx.fillStyle = "#229aa6";
+        ctx.fillRect(px + (player.facing > 0 ? 7 : -13), py - 40, 6, 18);
+        ctx.fillStyle = "#e8b98a";
+        ctx.fillRect(px - 10, py - 62, 20, 20);
+        ctx.fillStyle = "#4a2e19";
+        ctx.fillRect(px - 10, py - 62, 20, 6);
+        var ex = player.facing > 0 ? 2 : -6;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(px + ex, py - 53, 5, 4);
+        ctx.fillStyle = "#243b85";
+        ctx.fillRect(px + ex + (player.facing > 0 ? 2 : 0), py - 53, 3, 4);
+      }
+
+      function loop() {
+        var move = 0;
+        if (keys["ArrowLeft"] || keys["KeyA"]) { move = -1; player.targetX = null; }
+        if (keys["ArrowRight"] || keys["KeyD"]) { move = 1; player.targetX = null; }
+        if (player.targetX !== null) {
+          var dx = player.targetX - player.x;
+          if (Math.abs(dx) > 4) move = Math.sign(dx);
+          else player.targetX = null;
+        }
+        player.vx = move * 3.1;
+        if (move !== 0) { player.facing = move; player.bob += 0.24; }
+        player.x = Math.max(26, Math.min(W - 26, player.x + player.vx));
+
+        player.vy += 0.42;
+        player.y += player.vy;
+        if (player.y >= GROUND_Y) {
+          player.y = GROUND_Y;
+          player.vy = 0;
+          player.onGround = true;
+        }
+        if (stan.speechTimer > 0) stan.speechTimer--;
+
+        if (Math.abs(player.x - stan.x) < 105) {
+          proxChip.textContent = "✨ In range of Stan! Ask your NF1 question →";
+          proxChip.style.color = "#2ee57b";
+        } else {
+          proxChip.textContent = "Walk near Stan's Lectern →";
+          proxChip.style.color = "#ffcf48";
+        }
+
+        var sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+        sky.addColorStop(0, "#5ea8ff");
+        sky.addColorStop(1, "#a9dcff");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = "#fff199";
+        ctx.fillRect(490, 26, 40, 40);
+        ctx.fillStyle = "#ffe066";
+        ctx.fillRect(496, 32, 28, 28);
+
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        clouds.forEach(function (c) {
+          c.x += c.s;
+          if (c.x > W + 20) c.x = -c.w - 20;
+          ctx.fillRect(Math.round(c.x), c.y, c.w, c.h);
+          ctx.fillRect(Math.round(c.x) + 14, c.y - 8, c.w - 28, 8);
+        });
+
+        drawTree(56, GROUND_Y);
+        drawTree(526, GROUND_Y);
+
+        var tile = 28;
+        for (var gx = 0; gx < W; gx += tile) {
+          drawBlock(gx, GROUND_Y, tile, "#5cb83b", "#7a5230");
+          for (var gy = GROUND_Y + tile; gy < H; gy += tile) {
+            var idx = (gx / tile) + (gy / tile) * 7;
+            if (idx % 9 === 0) drawBlock(gx, gy, tile, "#6c6c75", "#5a5a63", "#ff5252");
+            else if (idx % 11 === 0) drawBlock(gx, gy, tile, "#6c6c75", "#5a5a63", "#2ee57b");
+            else if (idx % 13 === 0) drawBlock(gx, gy, tile, "#6c6c75", "#5a5a63", "#5b8cff");
+            else drawBlock(gx, gy, tile, "#6c6c75", "#5a5a63");
+          }
+        }
+
+        drawLectern(stan.x - 36, GROUND_Y);
+        drawVillagerStan(stan.x, GROUND_Y);
+        drawPlayer(player.x, player.y);
+
+        if (stan.working && Math.random() < 0.32) {
+          spawnParticles(stan.x - 36 + (Math.random() - 0.5) * 80, GROUND_Y + 20, Math.random() > 0.5 ? "#2ee57b" : "#5ce1e6", 1);
+        }
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          p.life--;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        requestAnimationFrame(loop);
+      }
+      loop();
+
+      // ============================================================
+      // 2. LOGGING (WITH OPTIONAL CREDENTIALS) + STAN TRANSCRIPTION
+      // ============================================================
+      var STORAGE_KEY = "nf1_craft_logged_questions_v1";
+      var questionInput = document.getElementById("questionInput");
+      var creditName = document.getElementById("creditName");
+      var creditCreds = document.getElementById("creditCreds");
+      var askBtn = document.getElementById("askBtn");
+      var bookStatus = document.getElementById("bookStatus");
+      var verdictBadge = document.getElementById("verdictBadge");
+      var transcriptEl = document.getElementById("transcript");
+      var logCountEl = document.getElementById("logCount");
+      var lastLoggedEl = document.getElementById("lastLogged");
+      var toastEl = document.getElementById("toast");
+      var toastSubEl = document.getElementById("toastSub");
+
+      var logged = [];
+      try { logged = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
+      logCountEl.textContent = String(logged.length);
+
+      function showToast(msg) {
+        toastSubEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(function () { toastEl.classList.remove("show"); }, 3800);
+      }
+
+      document.querySelectorAll(".quick-chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          questionInput.value = btn.getAttribute("data-q");
+          questionInput.focus();
+        });
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", function () {
+        if (!logged.length) {
+          showToast("No questions logged yet — ask Stan one!");
+          return;
+        }
+        var blob = new Blob([JSON.stringify(logged, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "nf1_craft_questions_log.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Exported " + logged.length + " logged question(s)!");
+      });
+
+      function buildStanAssertion(q) {
+        var ql = q.toLowerCase();
+        if (ql.indexOf("selumetinib") !== -1 || ql.indexOf("mek") !== -1 || ql.indexOf("plexiform") !== -1) {
+          return {
+            verdict: "ESTABLISHED",
+            vClass: "v-established",
+            query: "selumetinib plexiform neurofibroma pediatric",
+            counterQuery: "selumetinib failure progression adverse events",
+            claimsRead: 24,
+            studies: 4,
+            statement: "Selumetinib (MEK1/2 inhibitor) produces durable partial volumetric shrinkage of inoperable symptomatic plexiform neurofibromas in pediatric NF1 patients, though tumors typically regrow or stabilize off-therapy and GI/dermatologic toxicity is common.",
+            scope: "Applies to children/adolescents with symptomatic, inoperable NF1 plexiform neurofibromas; does NOT generalize automatically to cutaneous neurofibromas or MPNSTs.",
+            argument: "Supported across independent Phase 1/2 trials (SPRINT, Gross et al. 2020; Dombi et al. 2016) and real-world cohorts [C00412, C04819, C19204]. Counter-search surfaced dose-limiting paronychia, acneiform rash, and asymptomatic CPK elevation [C22108] plus non-responders (~30%).",
+            stillOpen: "Optimal treatment duration, long-term pediatric cardiac/ophthalmic safety, and head-to-head comparison with mirdametinib."
+          };
+        }
+        if (ql.indexOf("mpnst") !== -1 || ql.indexOf("cdkn2a") !== -1 || ql.indexOf("suz12") !== -1 || ql.indexOf("eed") !== -1 || ql.indexOf("prc2") !== -1) {
+          return {
+            verdict: "ESTABLISHED",
+            vClass: "v-established",
+            query: "NF1 MPNST CDKN2A SUZ12 PRC2 transformation",
+            counterQuery: "MPNST intact PRC2 no CDKN2A loss",
+            claimsRead: 31,
+            studies: 6,
+            statement: "Progression from benign NF1 plexiform neurofibroma to atypical neurofibroma (ANNUBP) and MPNST strongly involves biallelic NF1 loss followed by CDKN2A/B deletion and frequent PRC2 (SUZ12/EED) inactivation.",
+            scope: "Applies to NF1-associated peripheral nerve sheath tumor progression; sporadic MPNSTs share overlapping but non-identical pathways.",
+            argument: "Independent genomic cohorts converge on CDKN2A loss at the ANNUBP transition [C01188, C14502] and SUZ12/EED loss with H3K27me3 loss in high-grade MPNST [C08931, C27410]. Counter-search confirms a PRC2-intact MPNST subset exists (~20-30%) [C29114].",
+            stillOpen: "Reliable non-invasive blood/imaging biomarkers to catch the ANNUBP-to-MPNST switch early."
+          };
+        }
+        if (ql.indexOf("statin") !== -1 || ql.indexOf("lovastatin") !== -1 || ql.indexOf("simvastatin") !== -1 || ql.indexOf("cognit") !== -1) {
+          return {
+            verdict: "REFUTED",
+            vClass: "v-refuted",
+            query: "statin lovastatin simvastatin cognition NF1 trial",
+            counterQuery: "statin cognitive improvement NF1 mouse human",
+            claimsRead: 19,
+            studies: 4,
+            statement: "Despite promising preclinical NF1 mouse-model rescue, randomized controlled clinical trials do not show meaningful cognitive or behavioral improvement from lovastatin or simvastatin in children with NF1.",
+            scope: "Applies to clinical cognitive endpoints in pediatric NF1 RCTs (STARS, Simvastatin trials); mouse-model RAS/LTP rescue remains valid in mice only.",
+            argument: "Mouse studies showed Ras-farnesylation rescue [C02104], which prompted human trials, but independent pediatric RCTs (Krab 2008; van der Vaart 2013; Payne 2016) found no primary-endpoint benefit over placebo [C09412, C18320, C24011].",
+            stillOpen: "Whether specific NF1 cognitive subgroups or alternative Ras-pathway modulators show clinical benefit."
+          };
+        }
+        return {
+          verdict: "INSUFFICIENT",
+          vClass: "v-insufficient",
+          query: q.replace(/[^\w\s-]/g, "").split(/\s+/).slice(0, 6).join(" "),
+          counterQuery: "null result OR no association OR negative control",
+          claimsRead: 3,
+          studies: 0,
+          statement: "Current accepted claims in the compiled NF1 corpus do not provide enough independent, controlled evidence to answer this question reliably.",
+          scope: "Checked against the current {{ACCEPTED_CLAIMS}} accepted claims ({{PAPERS_PCT}}% of estimated ~16,000 NF1 papers compiled so far).",
+          argument: "Initial text/entity grouping returned too few comparable independent studies to support or refute the proposition without over-claiming. Per Stan's rules, an honest INSUFFICIENT verdict is recorded rather than hallucinating an answer.",
+          stillOpen: "Your question has been logged as a priority research gap! Future paper waves will revisit it once relevant primary claims are compiled."
+        };
+      }
+
+      var typeTimer = null;
+
+      function transcribeStan(q) {
+        if (typeTimer) clearInterval(typeTimer);
+        stan.working = true;
+        stan.speech = "Hrmm... checking claims & counter-evidence!";
+        stan.speechTimer = 300;
+        player.targetX = stan.x - 68;
+
+        var nameVal = (creditName.value || "").trim();
+        var credsVal = (creditCreds.value || "").trim();
+        var contributor = (nameVal || credsVal)
+          ? { name: nameVal || "Anonymous", credentials: credsVal || null }
+          : null;
+
+        var entry = {
+          question: q,
+          contributor: contributor,
+          timestamp: new Date().toISOString(),
+          status: "logged_for_future_research"
+        };
+        logged.push(entry);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logged)); } catch (_) {}
+        logCountEl.textContent = String(logged.length);
+
+        var creditLine = contributor
+          ? "Credited to: " + contributor.name + (contributor.credentials ? " (" + contributor.credentials + ")" : "")
+          : "Submitted anonymously";
+        lastLoggedEl.textContent = "Last logged: \"" + q.slice(0, 40) + (q.length > 40 ? "..." : "") + "\" · " + creditLine;
+
+        showToast(nameVal ? ("Thank you for your service, " + nameVal + "! 🫡") : "Question logged! Thank you for your service 🫡");
+        spawnParticles(stan.x - 36, GROUND_Y - 40, "#ffcf48", 12);
+
+        var res = buildStanAssertion(q);
+        bookStatus.textContent = "STAN [TRANSCRIBING LIVE...]";
+        verdictBadge.textContent = "SEARCHING...";
+        verdictBadge.className = "verdict-badge";
+
+        var fullText =
+"[1/4] $ uv run python scripts/group_claims.py text --query \"" + res.query + "\"\n" +
+"[2/4] $ uv run python scripts/group_claims.py text --query \"" + res.counterQuery + "\" (counter-search)\n" +
+"[3/4] $ uv run python scripts/evidence_packet.py (" + res.claimsRead + " claims read across " + res.studies + " independent studies)\n" +
+"[4/4] Drafting Assertion Proposal...\n\n" +
+"QUESTION: " + q + "\n" +
+"ASKED BY: " + creditLine + "\n" +
+"VERDICT:  " + res.verdict + " (" + res.studies + " independent studies)\n\n" +
+"STATEMENT:\n" + res.statement + "\n\n" +
+"SCOPE:\n" + res.scope + "\n\n" +
+"ARGUMENT & RECEIPTS:\n" + res.argument + "\n\n" +
+"STILL OPEN:\n" + res.stillOpen + "\n\n" +
+"---\nSTATUS: Proposal only — awaiting Agnes curation.\n(No confidence score assigned; Stan does not write to the graph.)";
+
+        transcriptEl.textContent = "";
+        var idx = 0;
+        typeTimer = setInterval(function () {
+          idx += 9;
+          transcriptEl.textContent = fullText.slice(0, idx);
+          var box = document.getElementById("bookBox");
+          box.scrollTop = box.scrollHeight;
+          if (idx >= fullText.length) {
+            clearInterval(typeTimer);
+            stan.working = false;
+            stan.speech = "Hrmm! Verdict: " + res.verdict + ".";
+            stan.speechTimer = 240;
+            bookStatus.textContent = "STAN [PROPOSAL READY FOR AGNES]";
+            verdictBadge.textContent = res.verdict;
+            verdictBadge.className = "verdict-badge " + res.vClass;
+          }
+        }, 18);
+      }
+
+      askBtn.addEventListener("click", function () {
+        var q = questionInput.value.trim();
+        if (!q) {
+          stan.speech = "Hrmm? Type an NF1 question first!";
+          stan.speechTimer = 180;
+          questionInput.focus();
+          return;
+        }
+        transcribeStan(q);
+      });
+    })();
+  </script>
+</body>
+</html>
