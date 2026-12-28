@@ -7,7 +7,18 @@
   "source_year": 2025,
   "source_date": "2025-10-30",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03155620",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +59,5 @@
   "knowledge_level": "observation",
   "assay": "Oncomine AmpliSeq cancer gene panel",
   "source_quote": "NF1 | 32 | 18 (56) | 8 (25) | 4 (50) | 7 (88)",
-  "notes": "Table 3 ('Characteristics of Tumor and Germline Cancer Predisposition Gene Variants Detected in Pediatric MATCH Patients'), columns: 'Gene | Tumor Variants Detected, No. | Tumor Variants Met ESMO Criteria for Germline Analysis, No. (%) | Germline Variants Detected, No. (%) | Germline Variants with Tumor LOH, No. (%) | Germline Variants Recommended by ESMO Criteria, No. (%)'. LOH definition from Methods (Variant Analysis): 'Tumor loss of heterozygosity (LOH) was defined as an increase in tumor VAF of 0.20 compared with the germline report.' Excludes one germline-only NF1 variant not reported in the matched tumor sample."
+  "notes": "Table 3 ('Characteristics of Tumor and Germline Cancer Predisposition Gene Variants Detected in Pediatric MATCH Patients'), columns: 'Gene | Tumor Variants Detected, No. | Tumor Variants Met ESMO Criteria for Germline Analysis, No. (%) | Germline Variants Detected, No. (%) | Germline Variants with Tumor LOH, No. (%) | Germline Variants Recommended by ESMO Criteria, No. (%)'. LOH definition from Methods (Variant Analysis): 'Tumor loss of heterozygosity (LOH) was defined as an increase in tumor VAF of 0.20 compared with the germline report.' Excludes one germline-only NF1 variant not reported in the matched tumor sample. [Otto 2026-12-28] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (2026-12-28): NF1 -> NCBIGene:4763 (Gene), Pediatric MATCH -> CLINICALTRIALS:NCT03155620 (ClinicalTrial), human -> NCBITaxon:9606. assay_id left null (no exact OBI term for Oncomine AmpliSeq panel). Claim-only (semantic_triple: null): cohort observation of tumor LOH frequency among germline+tumor NF1 variants; no Biolink predicate fits cleanly."
 }
