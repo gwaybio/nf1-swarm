@@ -4998,3 +4998,4 @@
 | Lin X, Chang X, Zhang Y et al. (2024) — NPJ Syst Biol Appl | 39521772 | 4 | 2026-12-28 | ee335b36, 2f2e4ec0, dcc0a33b, 856c2767 |
 | Wu CC, Miwa Y, Nakata M et al. (2024) J Vet Med Sci — veterinary retrospective series of 14 pet domestic rabbits (Oryctolagus cuniculus) with sporadic subcutaneous MPNSTs treated surgically (PMC10849850 full text read; no ErratumIn; zero mentions of NF1, neurofibromatosis, neurofibromin, or NF1 genetic testing/biology; immunohistochemistry not performed; 0 NF1 references among all 15 veterinary oncology references; out of scope, 0 NF1 claims) | 37952973 | 0 | 2026-12-28 | 0 claims |
 | Xi et al. (2024) | 38872723 | 5 | 2026-12-28 | pending_7c6af7d8, pending_35a69331, pending_94e8429c, pending_daedcd41, pending_2374ac69 |
+| Rosenberger LH, Riedel RF, Diego EJ et al. (2024) — Oncologist | 39191445 | 2 | 2026-12-28 | pending_b075b8fa, pending_decaae8f |
