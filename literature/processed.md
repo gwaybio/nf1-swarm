@@ -5258,3 +5258,4 @@
 | Hallberg et al. (2025) | 40981433 | 6 | 2026-12-28 | b995263a, 74999eef, e222bcb0, 3e291997, 85a4d28e, be95d6ca |
 | Zimmermann et al. (2025) | 41300834 | 3 | 2026-12-28 | ae818bfb, 143e5b43, ea256129 |
 | Lee JK, Jang JH, Kim DR et al. (2025) | 41275043 | 1 | 2026-12-28 | pending_1c8ac7d3 |
+| Lin F et al. (2025) — Genes Chromosomes Cancer | 41273219 | 1 | 2026-12-28 | pending_6dc3b0c1 |
