@@ -8,7 +8,28 @@
   "source_date": "2025-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:238",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Another patient affected by gastric cancer, harbored seven different resistance alterations, including four NF1 mutations, two TP53 mutations as well as one ALK mutation.",
-  "notes": "Results ('Mutations associated with drug resistance'). Single-patient observation within a 74-patient metastatic solid cancer cohort profiled by targeted NGS of plasma ctDNA and/or FFPE tissue; specific specimen type and HGVS variant strings for this patient are not reported in text (Table 4 is an image: 41598_2025_88094_Tab4_HTML.jpg). Resistance annotation used Golden Helix VarSeq implementing AMP guidelines."
+  "notes": "Results ('Mutations associated with drug resistance'). Single-patient observation within a 74-patient metastatic solid cancer cohort profiled by targeted NGS of plasma ctDNA and/or FFPE tissue; specific specimen type and HGVS variant strings for this patient are not reported in text (Table 4 is an image: 41598_2025_88094_Tab4_HTML.jpg). Resistance annotation used Golden Helix VarSeq implementing AMP guidelines. Grounding (otto, 2026-12-28, SRI Name Resolver + Node Normalizer + nf1_core_cache): NF1=NCBIGene:4763, TP53=NCBIGene:7157, ALK=NCBIGene:238, gastric cancer=MONDO:0001056, human=NCBITaxon:9606; ECO:0000180 verified; assay_id left null. Claim-only (semantic_triple: null): no Biolink predicate in edge_constraints.yaml captures single-patient multi-gene somatic mutation co-occurrence. RTX-KG2 check (NCBIGene:4763|MONDO:0001056): 0 matches."
 }

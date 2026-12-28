@@ -8,7 +8,23 @@
   "source_date": "2025-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0024880",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The study findings indicate that resistance was particularly frequent in the KRAS gene (7 mutations), followed by NF1 (5 mutations), NRAS (3 mutations), ALK (3 mutations), EGFR (2 mutations), TP53 (2 mutations), and BRAF (2 mutations).",
-  "notes": "Results ('Mutations associated with drug resistance'). Preceding sentence cites 'Table 3' as a paper typo for Table 4 ('Acquired resistance mutations in patients with different cancers'), which is embedded as an image (41598_2025_88094_Tab4_HTML.jpg) and inaccessible as text. Derived from 76 mutation-positive samples out of 85 total samples from 74 metastatic cancer patients; 15% (11 patients) harbored resistance-associated mutations. Variants were annotated using Golden Helix VarSeq implementing AMP guidelines (Methods 'Data analysis')."
+  "notes": "Results ('Mutations associated with drug resistance'). Preceding sentence cites 'Table 3' as a paper typo for Table 4 ('Acquired resistance mutations in patients with different cancers'), which is embedded as an image (41598_2025_88094_Tab4_HTML.jpg) and inaccessible as text. Derived from 76 mutation-positive samples out of 85 total samples from 74 metastatic cancer patients; 15% (11 patients) harbored resistance-associated mutations. Variants were annotated using Golden Helix VarSeq implementing AMP guidelines (Methods 'Data analysis'). Grounding (otto, 2026-12-28, SRI Name Resolver + Node Normalizer + nf1_core_cache): NF1=NCBIGene:4763, KRAS=NCBIGene:3845, metastatic malignant neoplasm=MONDO:0024880, human=NCBITaxon:9606; ECO:0000180 verified; assay_id left null. Claim-only (semantic_triple: null): no Biolink predicate in edge_constraints.yaml fits gene-level targeted-therapy resistance ranking/frequency (generic drug class). RTX-KG2 check (NCBIGene:4763|MONDO:0004992): 0 matches."
 }
