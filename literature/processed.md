@@ -5025,3 +5025,4 @@
 | Clayton A, DeFelice M, Zalmanek B et al. (2022) Database (Oxford) — software and database resource paper describing the NF Research Tools Database (tools.nf.synapse.org), a Synapse/schematic-backed open-access catalog of NF1-relevant animal models, cell lines, antibodies, genetic reagents, and biobanks (PMC9218993 full text read; no ErratumIn; purely software/data-model/UI description with zero primary NF1 biological or clinical findings; 0 cited primary NF1 biology/clinical PMIDs among all 14 references; out of scope, 0 NF1 claims) | 35735230 | 0 | 2026-12-28 | 0 claims |
 | Nazzi et al. (2022) — Front Oncol | 36698394 | 6 | 2026-12-28 | pending_32c75760, pending_e77665c2, pending_18397f54, pending_f74e7500, pending_a9778e21, pending_d33dc20e |
 | Zhuang et al. (2022) | 36683651 | 3 | 2026-12-28 | dc71e372, cc59f389, 557269fd |
+| Urla et al. (2023) | 36131157 | 4 | 2026-12-28 | 84f8af3e, 43673b8d, 7e920815, da87745e |
