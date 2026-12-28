@@ -8,7 +8,33 @@
   "source_date": "2022-02-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3192",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27899",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004986",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0554",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,13 +45,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "T24",
+  "cell_line_id": "CVCL_0554",
   "cell_type": "bladder urothelial carcinoma cell",
   "tissue": "bladder",
+  "tissue_id": "UBERON:0001255",
   "genotype": null,
   "variant": null,
   "pending_id": "2a2d07d9",
@@ -37,5 +71,5 @@
   "source_quote": "Knockout of HNRNPU significantly increased the effect of cisplatin on the inhibition of cell proliferation, invasion, and migration, while knockdown of NF1 abrogated the effect of HNRNPU knockout, as indicated by the CCK-8 assay, transwell assay, and wound healing assay (Fig. 8A-C, Supplementary Fig. 6A-B).",
   "construct": "sgHNRNPU-04325; NF1 knockdown lentivirus",
   "assay": "CCK-8 assay, transwell assay, and wound healing assay",
-  "notes": "Results (Fig. 8A-C, Supplementary Fig. 6A-B). T24 cells were transfected with sgHNRNPU with or without NF1 knockdown lentivirus and treated with or without cisplatin; mean +/- SD from three independent experiments (*p < 0.05, **p < 0.01, ***p < 0.001 in Fig. 8 caption). Exact numeric values and Supplementary Fig. 6 panels are in figures/supplement only."
+  "notes": "Results (Fig. 8A-C, Supplementary Fig. 6A-B). T24 cells were transfected with sgHNRNPU with or without NF1 knockdown lentivirus and treated with or without cisplatin; mean +/- SD from three independent experiments (*p < 0.05, **p < 0.01, ***p < 0.001 in Fig. 8 caption). Exact numeric values and Supplementary Fig. 6 panels are in figures/supplement only. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (2026-12-27), Cellosaurus API (CVCL_0554), and EBI OLS4 (MONDO:0004986 urinary bladder carcinoma, UBERON:0001255 urinary bladder, NCBITaxon:9606 Homo sapiens): NF1=NCBIGene:4763, HNRNPU=NCBIGene:3192, cisplatin=CHEBI:27899, T24=CVCL_0554. cell_type_id left null (tumor identity captured in MONDO:0004986). semantic_triple left null (claim-only): genetic epistasis modifying cisplatin sensitivity (proliferation, invasion, migration) has no clean Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check: NCBIGene:3192<->NCBIGene:4763, CHEBI:27899->NCBIGene:4763, CHEBI:27899->NCBIGene:3192, and CHEBI:27899->MONDO:0004986 returned 0 edges."
 }

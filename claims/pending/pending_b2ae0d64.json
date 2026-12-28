@@ -8,7 +8,28 @@
   "source_date": "2022-02-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3192",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004986",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0554",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,13 +40,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "T24",
+  "cell_line_id": "CVCL_0554",
   "cell_type": "bladder urothelial carcinoma cell",
   "tissue": "bladder",
+  "tissue_id": "UBERON:0001255",
   "genotype": null,
   "variant": null,
   "pending_id": "b2ae0d64",
@@ -37,5 +66,5 @@
   "source_quote": "In the present study, we found that HNRNPU knockout induced upregulation of NF1, and knockdown of NF1 reversed the effect of HNRNPU knockout on enhancing chemosensitivity, indicating that the effect of HNRNPU was mediated by regulating NF1 expression.",
   "construct": "sgHNRNPU-04325 (CRISPR-Cas9 knockout)",
   "assay": "ATAC-sequencing, Affymetrix microarray, and RT-qPCR",
-  "notes": "Results (section 'HNRNPU regulate cisplatin resistance by regulating NF1', Supplementary Fig. 5) state that NF1 was among 9 of 25 downstream genes showing the same trend in qRT-PCR, ATAC-seq, and microarray after HNRNPU knockout in T24 cells; Discussion explicitly specifies 'HNRNPU knockout induced upregulation of NF1'. Exact fold change and Supplementary Fig. 5 data are not in the main text; strength set to 2."
+  "notes": "Results (section 'HNRNPU regulate cisplatin resistance by regulating NF1', Supplementary Fig. 5) state that NF1 was among 9 of 25 downstream genes showing the same trend in qRT-PCR, ATAC-seq, and microarray after HNRNPU knockout in T24 cells; Discussion explicitly specifies 'HNRNPU knockout induced upregulation of NF1'. Exact fold change and Supplementary Fig. 5 data are not in the main text; strength set to 2. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (2026-12-27), Cellosaurus API (CVCL_0554), and EBI OLS4 (MONDO:0004986 urinary bladder carcinoma, UBERON:0001255 urinary bladder, NCBITaxon:9606 Homo sapiens): HNRNPU=NCBIGene:3192, NF1=NCBIGene:4763, T24=CVCL_0554. cell_type_id left null (tumor identity captured in MONDO:0004986). semantic_triple left null (claim-only): HNRNPU gene knockout inducing NF1 expression upregulation is not cleanly represented by edge_constraints.yaml v2.2 predicates (INHIBITS requires Protein->Protein/Pathway activity decreased). RTX-KG2 check: NCBIGene:3192<->NCBIGene:4763 returned 0 edges."
 }
