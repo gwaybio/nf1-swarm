@@ -4166,3 +4166,4 @@
 | Lawrence et al. (2014) Nature | 24390350 | 1 | 2026-12-27 | f5e6d40d |
 | Zhang et al. (2008) Curr Biol | 18948008 | 8 | 2026-12-27 | 43ddc909, 24869381, d9a5de7d, ede59d28, d7b87516, 8a0a5d1c, 244e2ee8, 451d229d |
 | Al Momani LA et al. (2018) | 30148007 | 3 | 2026-12-27 | pending_cbfd0aad, pending_000bf800, pending_a09d5b60 |
+| Alshikho et al. (2016) Am J Case Rep — Zollinger-Ellison syndrome associated with NF1 | 27292293 | 2 | 2026-12-27 | pending_7bb958d6, pending_dbedd6fa |
