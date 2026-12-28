@@ -18,17 +18,43 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P16220",
+      "name": "CREB1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "glioblastoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "T98G",
+  "cell_line_id": "CVCL_0556",
   "cell_type": "glioblastoma cell",
   "assay": "dual luciferase reporter assay",
-  "notes": "Results section 'CREB inhibits the migration of glioma cells and regulates the transcription of NF1' (Fig. S6). Fig. S6 legend: 'The promoter region containing a wild type (TGACGTCA) or mutated CRE (TGCGTACA) was inserted upstream of the luciferase cassette. The luciferase reporter constructs were co-transfected with the CREB expression plasmid or control vector, and the normalized luciferase activity was determined 48 h later (mean ± SD, n = 4). *, P<0.05, two-tailed unpaired Student's t test.'",
+  "notes": "Results section 'CREB inhibits the migration of glioma cells and regulates the transcription of NF1' (Fig. S6). Fig. S6 legend: 'The promoter region containing a wild type (TGACGTCA) or mutated CRE (TGCGTACA) was inserted upstream of the luciferase cassette. The luciferase reporter constructs were co-transfected with the CREB expression plasmid or control vector, and the normalized luciferase activity was determined 48 h later (mean ± SD, n = 4). *, P<0.05, two-tailed unpaired Student's t test.' Grounding (2026-12-28, SRI Name Resolver + SRI Node Normalizer + Cellosaurus/NCBI Taxonomy via identifier_lookups.py): CREB1=UniProtKB:P16220 (NCBIGene:1385), NF1=NCBIGene:4763, glioblastoma=MONDO:0018177, human=NCBITaxon:9606, T98G=CVCL_0556; cell_type_id left null (tumor identity in MONDO); assay_id left null (no exact OBI term for dual luciferase reporter assay). Claim-only (semantic_triple: null, DESIGN.md A7): CRE-dependent NF1 promoter transcriptional activation assay has no expression/transcription predicate in edge_constraints.yaml (ACTIVATES requires Protein -> Protein/Pathway activity). RTX-KG2 check (2026-12-28): 0 edges returned for NCBIGene:1385|NCBIGene:4763 and UniProtKB:P16220|UniProtKB:P21359.",
   "construct": "NF1 proximal promoter luciferase reporter with wild-type CRE (TGACGTCA) or mutated CRE (TGCGTACA)"
 }

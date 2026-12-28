@@ -18,16 +18,49 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "neurofibromin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:407046",
+      "name": "MIR9-1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406958",
+      "name": "MIR182",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "glioblastoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "U251",
+  "cell_line_id": "CVCL_0021",
   "cell_type": "glioblastoma cell",
   "assay": "western blotting",
-  "notes": "Results section 'MiR-9 promotes migration through repression of NF1' (Fig. 4C). Fig. 4C legend: 'MiR-9, miR-182 and miR-23a were knocked-down in T98G and U251 cells by transfection with miRNA antagomirs, and NF1 protein level was determined by western blotting and quantified by densitometric measurement (mean ± SD, n = 3).' Split by cell line (T98G vs U251) per DESIGN.md A5."
+  "assay_id": "OBI:0000854",
+  "notes": "Results section 'MiR-9 promotes migration through repression of NF1' (Fig. 4C). Fig. 4C legend: 'MiR-9, miR-182 and miR-23a were knocked-down in T98G and U251 cells by transfection with miRNA antagomirs, and NF1 protein level was determined by western blotting and quantified by densitometric measurement (mean ± SD, n = 3).' Split by cell line (T98G vs U251) per DESIGN.md A5. Grounding (2026-12-28, SRI Name Resolver + SRI Node Normalizer + EBI OLS4 OBI + Cellosaurus/NCBI Taxonomy via identifier_lookups.py): neurofibromin=UniProtKB:P21359 (NF1 gene NCBIGene:4763), MIR9-1=NCBIGene:407046 (note: mature miR-9 is encoded by human paralogs MIR9-1/MIR9-2/MIR9-3; grounded to MIR9-1 as the regulated locus in this study), MIR182=NCBIGene:406958, glioblastoma=MONDO:0018177, human=NCBITaxon:9606, U251=CVCL_0021, western blotting=OBI:0000854; cell_type_id left null (tumor identity in MONDO). Claim-only (semantic_triple: null, DESIGN.md A7): miRNA knockdown regulation of endogenous protein abundance (with negative contrast for miR-182) has no Biolink predicate in edge_constraints.yaml. RTX-KG2 check (2026-12-28): 0 edges returned for NCBIGene:407046|NCBIGene:4763 and NCBIGene:406958|NCBIGene:4763."
 }
