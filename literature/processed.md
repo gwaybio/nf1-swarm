@@ -4112,3 +4112,4 @@
 | Xia et al. (2021) — Medicine (Baltimore) | 34128847 | 1 | 2026-12-27 | pending_410d13b0 |
 | Katsenos et al. (2009) | 19262016 | 4 | 2026-12-27 | 6745e1f6, d2a7be6e, a3416c6b, 9cfc3f17 |
 | Dougherty MJ, Santi M, Brose MS et al. (2010) Neuro Oncol — Illumina 610K SNP array, BRAF/KIAA1549-BRAF, IDH1, KRAS, TP53, and phospho-ERK IHC profiling of 33 sporadic pediatric low-grade gliomas (GG, DIG, DNT, PXA, and evolving AT/RTs) plus 10 primary AT/RTs (PMC2940652 full text HTML read; no ErratumIn; no NF1 patients or NF1 gene/protein analysis; NF1 mentioned only in 3 passing background/discussion remarks comparing RASopathies; auto-queued from issue #8090; out of scope, 0 NF1 claims) | 20156809 | 0 | 2026-12-27 | 0 claims |
+| Calvisi et al. (2011) J Hepatol | 21067840 | 4 | 2026-12-27 | pending_abd15cf8, pending_bad0d69c, pending_ddb59630, pending_c216b405 |
