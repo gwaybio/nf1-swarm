@@ -4860,3 +4860,4 @@
 | Lemire EG (2007) J Med Case Rep — non-NF1 case report of congenital anterolateral tibial bowing and polydactyly (CATBP) in a 15-month-old boy with ipsilateral hallux duplication and radial deviation of the left index finger (PMC1948010 full text read; no ErratumIn; zero NF1 patients, NF1 genetic testing, NF1 biology, or primary NF1 clinical outcomes; NF1 mentioned only in background/differential diagnosis as absent; 0 primary NF1 references among all 7 references [only 2 NF1 reviews: PMID:2112186 and Friedman 2007 GeneReviews]; out of scope, 0 NF1 claims) | 17645795 | 0 | 2026-12-28 | 0 claims |
 | Wang et al. (1999) Sarcoma | 18521276 | 4 | 2026-12-28 | pending_6b1f315c, pending_58990dde, pending_19565a6e, pending_a82aea3b |
 | Shaktawat & Golka (2007) | 18067673 | 3 | 2026-12-28 | e910ba80, 7f733810, 99ab8491 |
+| Kurella et al. (2009) J Biol Chem | 19321438 | 1 | 2026-12-28 | 4320a7b4 |
