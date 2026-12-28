@@ -4767,3 +4767,4 @@
 | Lockett S, Verma C, Brafman A et al. (2014) Cytometry A | 24515854 | 8 | 2026-12-28 | 830bf7ff, 2e985a64, d46f84bb, b459a237, abc46029, a47a7922, b8b6d005, 34caeb3b |
 | Plotkin SR, Albers AC, Babovic-Vuksanovic D et al. (2014) Am J Med Genet A — 2013 International NF Conference update | 25255738 | 11 | 2026-12-28 | 08234394, c7c8d802, df659c64, efc10909, 47456f1f, e15edaca, 36efdc20, 586ddacf, 4683a656, ac4459d0, 780cee91 |
 | Daoudi C, Daoudi R (2014) — Pan Afr Med J | 25815094 | 3 | 2026-12-28 | ab88cabc, c7bc43f7, 56f8c73d |
+| Metwalley KA, Farghaly HS (2013) | 24497716 | 2 | 2026-12-28 | pending_85300c6d, pending_95c8d8cc |
