@@ -4648,3 +4648,4 @@
 | Suramya S et al. (2013) J Clin Diagn Res | 24179954 | 2 | 2026-12-27 | e254f638, a5302ffe |
 | Lowery MA, Ptashkin R, Jordan E et al. (2018) Clin Cancer Res — prospective MSK-IMPACT targeted sequencing study of 195 intrahepatic and extrahepatic cholangiocarcinoma patients (PMC6642361 full text read; no ErratumIn; zero mention of NF1, neurofibromin, or neurofibromatosis type 1 in abstract, full text, PMC XML, or PubMed references; auto-queued from cholangiocarcinoma profiling paper issue #9244 [PMID:32256810]; out of scope, 0 NF1 claims) | 29848569 | 0 | 2026-12-27 | 0 claims |
 | Mustapar et al. (2020) Asian Pac J Cancer Prev | 32212796 | 5 | 2026-12-27 | 8e188b66, f64a7588, e9c77869, 43ccb1c7, b69a77bc |
+| Gatti et al. (2021) — Front Pediatr | 34765575 | 3 | 2026-12-27 | 71cc028e, fe6f3135, 52edff57 |
