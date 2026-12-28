@@ -472,15 +472,50 @@ def _extract_query_entities(c, query, explicit_entities=(), root=ROOT):
 
     q_lower = (query or "").lower()
     if q_lower:
+        consumed = [False] * len(q_lower)
         for name, curie in _load_entity_names(root):
             if curie in seen or curie not in c.by_entity:
                 continue
             if len(c.by_entity[curie]) > HUB_CLAIMS:
                 continue
-            if name in q_lower and re.search(rf"(?<![a-z0-9]){re.escape(name)}(?![a-z0-9])", q_lower):
+            if name not in q_lower:
+                continue
+            pat = re.compile(rf"(?<![a-z0-9]){re.escape(name)}(?![a-z0-9])")
+            matched_span = None
+            for m in pat.finditer(q_lower):
+                if not any(consumed[m.start():m.end()]):
+                    matched_span = (m.start(), m.end())
+                    break
+            if matched_span is not None:
+                for pos in range(matched_span[0], matched_span[1]):
+                    consumed[pos] = True
                 _add(curie)
 
     return found
+
+
+def _text_bm25f(c, query, title_boost=3.0):
+    """BM25F over claim_text (1x) + source_title (title_boost x) for scientific precision."""
+    wanted = set(tokens(query))
+    if not wanted:
+        return []
+    scores = defaultdict(float)
+    docs = {}
+    for x, r in c.records.items():
+        ct = Counter(tokens(r.get("claim_text")))
+        tt = Counter(tokens(r.get("source_title")))
+        combined = Counter(ct)
+        for term, cnt in tt.items():
+            combined[term] += int(round(cnt * title_boost))
+        docs[x] = combined
+    mean = sum(d.total() for d in docs.values()) / max(1, len(docs))
+    df = Counter(t for d in docs.values() for t in d if t in wanted)
+    for term, n in df.items():
+        idf = math.log((len(docs) - n + 0.5) / (n + 0.5) + 1)
+        for x, d in docs.items():
+            if tf := d[term]:
+                scores[x] += idf * tf * 2.5 / (tf + 1.5 * (0.25 + 0.75 * d.total() / mean))
+    return [(x, f"score {s:.2f}") for x, s in sorted(scores.items(), key=lambda kv: (-round(kv[1], 6), number(kv[0])))]
 
 
 def _entity_and_sibling_signal(c, query_entities, lex_rank=None):
@@ -554,8 +589,8 @@ def search(c, query, commit, explicit_entities=(), lexical_top=200, root=ROOT):
     (via --entity or entity_names.csv) seed PPR, boost matching claims and same-paper siblings,
     and surface ungrounded siblings as `grounding_gaps`.
     """
-    # Signal 1: Lexical (BM25)
-    lex = text(c, query)   # [(claim_id, "score N.NN"), ...]
+    # Signal 1: Title-weighted Lexical (BM25F, 3x title boost)
+    lex = _text_bm25f(c, query, title_boost=3.0)   # [(claim_id, "score N.NN"), ...]
 
     # Signal 2 & 3: Semantic + Graph (needs index)
     idx = _build_search_index(c, commit)
