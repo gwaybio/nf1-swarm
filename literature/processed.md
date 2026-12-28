@@ -4979,3 +4979,4 @@
 | Štulík J, Rybárová M, Hladík P et al. (2025) Brain Spine — retrospective surgical series of 25 patients undergoing non-instrumented partial en bloc sacrectomy for heterogeneous sacral tumors (PMC11999580 full text read; no ErratumIn; zero mentions of NF1 or neurofibromatosis; 4/25 patients had MPNST with unstated NF1 status and no MPNST-specific subgroup analysis or prose conclusions; 0 primary NF1 references among all 33 references; out of scope, 0 NF1 claims) | 40235470 | 0 | 2026-12-28 | 0 claims |
 | Vincitorio F et al. (2025) — Neurol Int | 41002920 | 5 | 2026-12-28 | e088eb09, d81ab53f, 0c349d63, 4efb7685, ec638721 |
 | Yu X, Huang J, Wang Z (2025) Neuro Oncol | 40448950 | 3 | 2026-12-28 | pending_10d5240a, pending_7ff8c457, pending_7ffb509f |
+| Shiozawa Y, Malcovati L, Gallì A et al. (2018) Nat Commun | 30194306 | 1 | 2026-12-28 | pending_dd428799 |
