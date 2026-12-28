@@ -8,7 +8,28 @@
   "source_date": "2018-02-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C1335161",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100244",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100615",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,7 +59,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001271",
   "variant": null,
   "pending_id": "8caf046b",
   "claim_text": "In a pediatric ovarian fibrosarcoma harboring a monoallelic somatic NF1 mutation with no detected second-allele alteration, expression of the main NF1 isoform (ENST00000356175.7_NF1-002) was significantly downregulated (fold change 0.045, PPEE = 0) compared with 10 normal human fibroblast RNA-seq controls.",
@@ -43,5 +69,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "We could not find a second alteration in the remaining allele of this gene. Nevertheless, the expression levels of its main isoform, ENST00000356175.7_NF1-002 were significatively downregulated (Fold change: 0.045, PPEE = 0).",
   "assay": "RNA-seq (RSEM and EBSeq differential expression analysis)",
-  "notes": "Single-patient tumor sample (n=1, 9-year-old girl with DICER1 syndrome and ovarian fibrosarcoma) compared against 10 normal human fibroblast RNA-seq samples. Method context (Methods, Transcriptome analyses): \"RNASeq data from 10 normal human fibroblasts samples (GEO dataset GSE51518 from the NCBI) together with the ovarian fibrosarcoma data and used RSEM and the R package EBSeq to normalize, quantitate and compare the expression data.\" PPEE = Posterior Probability of Equal Expression (0 indicates PPDE = 1). Note also that Discussion states \"The first two [DICER1, NF1] presented mutations, whereas the latter two [NF1, MYC] were altered by structural changes\", though NF1 is not listed in Table 2 (CNV) and Results explicitly reports no second-allele alteration."
+  "notes": "Single-patient tumor sample (n=1, 9-year-old girl with DICER1 syndrome and ovarian fibrosarcoma) compared against 10 normal human fibroblast RNA-seq samples. Method context (Methods, Transcriptome analyses): \"RNASeq data from 10 normal human fibroblasts samples (GEO dataset GSE51518 from the NCBI) together with the ovarian fibrosarcoma data and used RSEM and the R package EBSeq to normalize, quantitate and compare the expression data.\" PPEE = Posterior Probability of Equal Expression (0 indicates PPDE = 1). Note also that Discussion states \"The first two [DICER1, NF1] presented mutations, whereas the latter two [NF1, MYC] were altered by structural changes\", though NF1 is not listed in Table 2 (CNV) and Results explicitly reports no second-allele alteration. Grounding (2026-12-28, Otto): Claim-only (semantic_triple: null) because no Biolink predicate in edge_constraints.yaml cleanly encodes mRNA isoform differential downregulation (ENST00000356175.7_NF1-002) in tumor vs normal controls. SRI Name Resolver + Node Normalizer (queried 2026-12-28) resolved NF1 -> NCBIGene:4763, ovarian fibrosarcoma -> UMLS:C1335161 (fibrosarcoma of ovary; no specific MONDO term), human -> NCBITaxon:9606. OLS4 HPO (2026-12-09) resolved Fibrosarcoma -> HP:0100244 and Ovarian neoplasm -> HP:0100615; OLS4 OBI (2026-11-03) resolved RNA-seq -> OBI:0001271 (transcription profiling by RNA sequencing assay). ECO:0000180 (clinical study evidence) confirmed. tissue_id left null (tumor identity belongs in Disease/Phenotype, not UBERON). RTX-KG2 (queried 2026-12-28): 0 edges for NCBIGene:4763|UMLS:C1335161 and NCBIGene:4763|MONDO:0005164."
 }
