@@ -8,7 +8,18 @@
   "source_year": 2025,
   "source_date": "2025-11-10",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0850335",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "pending_id": "7cdb5240",
   "claim_text": "In a retrospective cohort of 100 IDH-wildtype glioblastoma patients evaluated by pre-radiotherapy MRI after surgical resection, pathogenic or suspected pathogenic NF1 alterations showed no statistically significant association with rapid early progression (REP).",
   "claim_type": "clinical_outcome",
@@ -32,5 +50,5 @@
   "knowledge_level": "statistical_association",
   "assay": "next-generation sequencing (FoundationOneCDx or Caris MI Tumor Seek Hybrid); pre-RT T1-weighted contrast-enhanced MRI",
   "source_quote": "There was no significant association between REP and alterations in TERT promoter, PTEN, TP53, CDKN2A/2B, NF1, MTAP, and PIK3CA (Table 2).",
-  "notes": "Single-center retrospective cohort (n=100 IDH-wildtype glioblastoma patients: REP n=45, non-REP n=55). Table 2 reports 'NF1(N = 16)': 6 (38%) in REP vs. 10 (62%) in Non-REP, univariate linear regression p=0.511, multivariate linear regression p=0.894 (Methods state chi-square for categorical univariate tests; second multivariate model including age, sex, race, surgical extent, and KPS also showed no significance for NF1). REP defined as increased nodular enhancement at the resection cavity or a distant site on pre-RT T1-weighted contrast-enhanced MRI. Non-significance does not establish equivalence; Discussion notes small subgroup sizes increase potential for type II error."
+  "notes": "Single-center retrospective cohort (n=100 IDH-wildtype glioblastoma patients: REP n=45, non-REP n=55). Table 2 reports 'NF1(N = 16)': 6 (38%) in REP vs. 10 (62%) in Non-REP, univariate linear regression p=0.511, multivariate linear regression p=0.894 (Methods state chi-square for categorical univariate tests; second multivariate model including age, sex, race, surgical extent, and KPS also showed no significance for NF1). REP defined as increased nodular enhancement at the resection cavity or a distant site on pre-RT T1-weighted contrast-enhanced MRI. Non-significance does not establish equivalence; Discussion notes small subgroup sizes increase potential for type II error. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28): NF1 -> NCBIGene:4763 (Gene), IDH-wildtype glioblastoma -> MONDO:0850335 (Disease), human -> NCBITaxon:9606, brain -> UBERON:0000955. Left semantic_triple: null (claim-only, DESIGN.md A7) because the claim reports a null statistical association with a measured clinical imaging outcome (rapid early progression). RTX-KG2 edge check (NCBIGene:4763|MONDO:0850335 and NCBIGene:4763|MONDO:0018177): 0 matches returned."
 }
