@@ -4445,3 +4445,4 @@
 | Mohd Ramli et al. (2021) | 35262048 | 3 | 2026-12-27 | cf4bbc44, 42a6b47c, 45737feb |
 | Greenblatt et al. (2022) | 35325978 | 9 | 2026-12-27 | f0958090, cc549e6d, 4584a2ae, 84848a7b, 51a54529, 99aedbd0, d07dda6b, c33c0983, 84dbd2b9 |
 | Hol JA, Kuiper RP, van Dijk F et al. (2022) — J Clin Oncol | 35230882 | 1 | 2026-12-27 | pending_9c995e14 |
+| Izumoto S, Abe T, Koroki T et al. (2022) Am J Case Rep — idiopathic non-NF1 case report of spontaneous rupture of the right 9th intercostal artery with anterior paravertebral hematoma in a 48-year-old male managed by TAE (PMC8861978 full text read; no ErratumIn; no underlying disease, physical/CT/angiographical findings showed no neurofibromatosis, and no NF1 genetic testing was performed; NF1 mentioned only in background/discussion citing prior NF1 intercostal/hemothorax case reports [PMID:12447192, PMID:22419191, PMID:16408472]; out of scope, 0 NF1 claims) | 35169112 | 0 | 2026-12-27 | 0 claims |
