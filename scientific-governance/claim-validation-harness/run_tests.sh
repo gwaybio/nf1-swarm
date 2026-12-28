@@ -19,6 +19,7 @@ run_step() {
 }
 
 run_step "Claim validator"       uv run python scientific-governance/claim-validation-harness/claim_validator.py
+run_step "Assertion validator"   uv run python scientific-governance/claim-validation-harness/assertion_validator.py
 run_step "Graph assertions"      uv run python scientific-governance/claim-validation-harness/approval_checker.py
 
 echo "========================================"
