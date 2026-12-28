@@ -15,7 +15,7 @@ Invoke from Antigravity via `run_workflow`:
             "queue_oa_only": False,       # False -> open [DIRK] issues for both OA and paywalled cited primaries
             "primary_only": False,        # set True to skip review/guideline issues
             "auto_queue_cited": True,     # dedup & open [DIRK] issues for newly cited primaries
-            "auto_queue_questions": False, # optional H7b: record Discussion open_questions & open [QUESTION] issues
+            "auto_queue_questions": False, # optional H7b: record Discussion open_questions into git-native questions/backlog.jsonl (0 GitHub API calls)
             "max_new_issues_per_paper": 20,
             "include_archie": True,       # auto-verify flagged errata / quote disputes
             "model_config": "",           # optional YAML path (defaults to scripts/workflows/stage_models.yaml)
@@ -641,6 +641,7 @@ def maybe_auto_queue(r: dict) -> None:
 
 
 def maybe_auto_queue_questions(r: dict) -> None:
+    """Record Discussion-mined open_questions git-natively into questions/backlog.jsonl (0 GitHub API calls)."""
     if not (AUTO_QUEUE_QUESTIONS and r.get("open_questions")):
         return
     with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
@@ -655,18 +656,13 @@ def maybe_auto_queue_questions(r: dict) -> None:
         recorded = rec_res.get("recorded", []) if isinstance(rec_res, dict) else []
         if not recorded:
             return
-        q_args = ["queue-questions", "--max-new", str(MAX_NEW_QUESTIONS_PER_PAPER)]
-        if _ISSUES_CACHE_PATH is not None and _ISSUES_CACHE_PATH.is_file():
-            q_args.extend(["--issues-json", str(_ISSUES_CACHE_PATH)])
-        q_res = run_question_queue_cli(*q_args)
-        created = q_res.get("created", []) if isinstance(q_res, dict) else []
-        total_queued_questions.extend(created)
+        total_queued_questions.extend(recorded)
         log(
-            f"  Auto-queue questions from #{r['issue_number']}: "
-            f"{len(recorded)} recorded, {len(created)} [QUESTION] issues opened"
+            f"  Recorded {len(recorded)} mined question(s) from #{r['issue_number']} "
+            f"into questions/backlog.jsonl (git-native, 0 GitHub issues opened)"
         )
     except Exception as exc:
-        log(f"  WARNING: Auto-queue questions from #{r['issue_number']} failed (continuing): {exc}")
+        log(f"  WARNING: Recording mined questions from #{r['issue_number']} failed (continuing): {exc}")
     finally:
         Path(q_input_path).unlink(missing_ok=True)
 

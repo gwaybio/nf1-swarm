@@ -739,6 +739,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_list.add_argument("--limit", type=int, default=25)
     p_list.add_argument("--issues-json", type=Path, default=None, help="Cached GitHub issues JSON for offline/testing")
 
+    p_bl = sub.add_parser("list-backlog", help="List git-native candidate questions from questions/backlog.jsonl (0 GitHub API calls)")
+    p_bl.add_argument("--status", default="candidate", choices=["candidate", "queued", "duplicate", "rejected"])
+    p_bl.add_argument("--limit", type=int, default=25)
+
     return parser
 
 
@@ -788,6 +792,12 @@ def main(argv: list[str] | None = None) -> int:
         )
         res = list_ready_questions(issues, limit=args.limit)
         print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "list-backlog":
+        bpath = args.backlog or (repo_root / "questions" / "backlog.jsonl")
+        rows = [r for r in load_backlog(bpath) if r.get("status") == args.status]
+        print(json.dumps(rows[: args.limit], indent=2, ensure_ascii=False))
         return 0
 
     parser.error(f"Unknown command: {args.command}")
