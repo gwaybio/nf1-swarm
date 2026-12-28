@@ -5009,3 +5009,4 @@
 | Cero et al. (2025) | 39511408 | 17 | 2026-12-28 | 44f79937, d4c8c421, 3bc403da, 5df8b2b0, f9cedd0f, d7745a9f, e1ff62d2, 78a2118c, 7115b38c, 7715a640, 4714e235, 3aadfe23, 3f88d565, e7228666, ea42e57f, f73a6635, 83d12da5 |
 | Agrawal A et al. (2024) — Indian Dermatol Online J | 38283024 | 4 | 2026-12-28 | a0b75870, 06c54ddc, 119477f2, 9995cc57 |
 | Gampala S, Moon HR, Wireman R et al. (2024) | 38311014 | 9 | 2026-12-28 | 04195d4a, 4fedd336, 781bad86, 881e1013, 63d8bc42, 190d5e40, 666adbfd, ff431a32, ac036705 |
+| Paudel SN, Hutzen BJ, Miller KE et al. (2024) — Front Immunol | 39044819 | 24 | 2026-12-28 | 9ddef66d, 634931c0, 9e965bf7, 12ab3665, ed0fc475, d6bf7493, 96d9e567, 1c639d0a, f6706542, dd640707, 97aa9848, dfe9a550, aef4dcc7, 81faae4b, b553e458, 279f371e, 63364902, 3ac2fb28, 3dbd9dba, 031059cd, 621af0a6, fd41de49, feb24bcb, 0e9da049 |
