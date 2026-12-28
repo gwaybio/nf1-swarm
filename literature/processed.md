@@ -5380,3 +5380,4 @@
 | Zhang G, Mao S, Yuan G et al. (2024) | 39697733 | 2 | 2026-12-28 | pending_54330d72, pending_3bb09bc6 |
 | Nagy P, Papp J, Grolmusz VK et al. (2024) | 39684258 | 1 | 2026-12-28 | a363a352 |
 | Wang C, Chen J, Wang Y et al. (2024) — iScience | 39493880 | 8 | 2026-12-28 | pending_2ddf60a1, pending_38581771, pending_4104cea4, pending_4a3e7593, pending_6f0d891e, pending_8986ed4e, pending_8c998555, pending_e0a67916 |
+| Boßelmann et al. (2024) | 39616148 | 1 | 2026-12-28 | pending_994bb77f |
