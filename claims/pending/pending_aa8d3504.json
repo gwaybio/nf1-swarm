@@ -8,7 +8,58 @@
   "source_date": "2024-12-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90851",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:52CMI0WC3Y",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006468",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005162",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031369",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0043905",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005292",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03181100",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +70,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "thyroid",
+  "tissue_id": "UBERON:0002046",
   "pending_id": "aa8d3504",
   "claim_text": "In phase 2 nonrandomized trial NCT03181100, notable adverse events in patients with RAS- or NF1/2-mutated anaplastic thyroid carcinoma treated with cobimetinib plus atezolizumab (cohort 2, n = 21) included grade 3 left ventricular dysfunction/decreased ejection fraction (2 cases), grade 2 colonic perforation (1 case), grade 2 pneumonitis (1 case), and grade 1 colitis (1 case).",
   "claim_type": "drug_response",
@@ -32,5 +90,5 @@
   "knowledge_level": "observation",
   "assay": "NCI CTCAE version 4.0",
   "source_quote": "There was also a grade 2 colonic perforation in cohort 2. Other notable serious adverse events included colitis (1 grade 3 in cohort 1 and 1 grade 1 in cohort 2), papilledema due to optic nerve neuritis (1 case of grade 3 in cohort 1), retinopathy (grade 1; 1 case in cohort 1), left ventricular dysfunction/decreased ejection fraction (2 cases of grade 3 in cohort 2), pneumonitis (1 case of each: grade 2 in cohort 2 and grade 1 in cohort 4), pancreatitis (2 grade 2 cases in cohort 1), and esophageal perforation (1 grade 2 case in cohort 3).",
-  "notes": "NCT03181100 Adverse Events section; grading anchored in Methods (\"Adverse events were graded per National Cancer Institute Common Terminology Criteria for Adverse Events 2 (NCI CTCAE; version 4.0)\"). Cohort 2 (n = 21) pools RAS- and NF1/2-mutated ATC patients. Full list of most common adverse events is in eTable 1 in Supplement 2 (not included in PMC text)."
+  "notes": "NCT03181100 Adverse Events section; grading anchored in Methods (\"Adverse events were graded per National Cancer Institute Common Terminology Criteria for Adverse Events 2 (NCI CTCAE; version 4.0)\"). Cohort 2 (n = 21) pools RAS- and NF1/2-mutated ATC patients. Full list of most common adverse events is in eTable 1 in Supplement 2 (not included in PMC text). Grounding (Otto, 2026-12-28): entities resolved via SRI Name Resolver + Node Normalizer (CHEBI:90851 cobimetinib, UNII:52CMI0WC3Y atezolizumab, MONDO:0006468 anaplastic thyroid carcinoma, NCBIGene:4763 NF1, NCBIGene:4771 NF2, HP:0005162 Abnormal left ventricular function, HP:0031369 Colon perforation, MONDO:0043905 pneumonitis, MONDO:0005292 colitis, CLINICALTRIALS:NCT03181100; context NCBITaxon:9606, UBERON:0002046; assay_id left unset for NCI CTCAE version 4.0). semantic_triple left null (claim-only per DESIGN.md A7 and edge_constraints.yaml HAS_ADVERSE_EVENT rule: multi-AE summary safety profile for a two-drug combination regimen). RTX-KG2 edge checks (2026-12-28): CHEBI:90851|MONDO:0006468, UNII:52CMI0WC3Y|MONDO:0006468, and NCBIGene:4763|MONDO:0006468 returned 0 matches."
 }

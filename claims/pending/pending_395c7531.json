@@ -8,7 +8,53 @@
   "source_date": "2024-12-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90851",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:2S9ZZM9Q9V",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:52CMI0WC3Y",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006468",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03181100",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +65,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "thyroid",
+  "tissue_id": "UBERON:0002046",
   "pending_id": "395c7531",
   "claim_text": "In phase 2 nonrandomized trial NCT03181100, genetically-matched targeted therapy (vemurafenib/cobimetinib for BRAF V600E, cobimetinib for RAS or NF1/2, or bevacizumab for non-BRAF/RAS/NF) plus atezolizumab yielded a median overall survival of 18.23 months (95% CI, 7.79-43.24; median follow-up 18.97 months) across 42 evaluable patients with anaplastic thyroid carcinoma (cohorts 1 to 3).",
   "claim_type": "clinical_outcome",
@@ -32,5 +85,5 @@
   "knowledge_level": "observation",
   "assay": "Kaplan-Meier survival analysis",
   "source_quote": "The median OS for patients with ATC in cohorts 1 to 3 (primary end point) was 18.23 months (95% CI, 7.79-43.24), with a median follow-up time of 18.97 months (95% CI, 0.43-72.11).",
-  "notes": "Primary endpoint of NCT03181100 (compared against historical median OS of 5 months; cohort 1 n = 18 BRAF V600E, cohort 2 n = 21 RAS or NF1/2, cohort 3 n = 3 non-BRAF/RAS/NF). Results text and Table 2 report median OS of 18.23 months (95% CI, 7.79-43.24), whereas Abstract and Discussion report 19 months with the same 95% CI; the Results/Table 2 value is used here."
+  "notes": "Primary endpoint of NCT03181100 (compared against historical median OS of 5 months; cohort 1 n = 18 BRAF V600E, cohort 2 n = 21 RAS or NF1/2, cohort 3 n = 3 non-BRAF/RAS/NF). Results text and Table 2 report median OS of 18.23 months (95% CI, 7.79-43.24), whereas Abstract and Discussion report 19 months with the same 95% CI; the Results/Table 2 value is used here. Grounding (Otto, 2026-12-28): entities resolved via SRI Name Resolver + Node Normalizer (CHEBI:63637 vemurafenib, CHEBI:90851 cobimetinib, UNII:2S9ZZM9Q9V bevacizumab, UNII:52CMI0WC3Y atezolizumab, MONDO:0006468 anaplastic thyroid carcinoma, NCBIGene:673 BRAF, NCBIGene:4763 NF1, NCBIGene:4771 NF2, CLINICALTRIALS:NCT03181100; RAS refers to the RAS gene family and is not expanded to individual paralogs here; context NCBITaxon:9606, UBERON:0002046; assay_id left unset for Kaplan-Meier survival analysis). semantic_triple left null (claim-only per DESIGN.md A7: measured multi-cohort primary-endpoint OS outcome across genetically-matched combination regimens). RTX-KG2 edge checks (2026-12-28): CHEBI:63637|MONDO:0006468, CHEBI:90851|MONDO:0006468, UNII:2S9ZZM9Q9V|MONDO:0006468, UNII:52CMI0WC3Y|MONDO:0006468, and NCBIGene:4763|MONDO:0006468 all returned 0 matches."
 }
