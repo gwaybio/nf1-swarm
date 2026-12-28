@@ -8,7 +8,23 @@
   "source_date": "2025-12-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001442",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100543",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +35,20 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "whole exome sequencing (WES)",
+  "assay_id": "OBI:0002118",
   "pending_id": "7d7bc362",
   "claim_text": "In aggregate peripheral blood whole-exome sequencing data from 125,748 individuals in gnomAD v2.1.1, NF1 is among the five myeloid clonal hematopoiesis of indeterminate potential (M-CHIP) genes with the highest cumulative allele count of somatic mosaicism (SM) variants.",
   "claim_type": "genetic_association",
@@ -32,5 +56,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "To assess the frequency of SM and CH across genes, we summed AC to determine the total occurrences of variants within each gene, enabling comparative analyses across genes. Among M-CHIP genes, the genes with the most SM variants were DNMT3A, CUX1, SF3B1, NF1, and TP53; the genes with the most CH variants were DNMT3A, JAK2, MFSD11, SF3B1, and PDS5B (Table S4).",
-  "notes": "Results (\"Somatic mosaicism and clonal hematopoiesis variants\", Table S4): gnomAD v2.1.1 peripheral blood WES (n = 125,748; GRCh37 lifted over to GRCh38); SM variants defined by allele balance skewing (one-sided Mann-Whitney FDR q < 0.05, Hedges g >= 0.8); cumulative variant allele count (AC) summed per gene within curated M-CHIP regions; authors state results were consistent in the non-cancer subset. Exact per-gene counts are in Supplementary Table S4 (not embedded in PMC full text)."
+  "notes": "Results (\"Somatic mosaicism and clonal hematopoiesis variants\", Table S4): gnomAD v2.1.1 peripheral blood WES (n = 125,748; GRCh37 lifted over to GRCh38); SM variants defined by allele balance skewing (one-sided Mann-Whitney FDR q < 0.05, Hedges g >= 0.8); cumulative variant allele count (AC) summed per gene within curated M-CHIP regions; authors state results were consistent in the non-cancer subset. Exact per-gene counts are in Supplementary Table S4 (not embedded in PMC full text). Grounding (Otto, 2026-12-28; SRI Name Resolver/Node Normalizer & EBI OLS4): NCBIGene:4763 (NF1), HP:0001442 (Typified by somatic mosaicism), MONDO:0100543 (clonal hematopoiesis of indeterminate potential), NCBITaxon:9606 (Homo sapiens), UBERON:0000178 (blood), OBI:0002118 (exome sequencing assay), ECO:0000180 (clinical study evidence). RTX-KG2 (2026-12-28): 0 existing edges for NCBIGene:4763|MONDO:0100543 and NCBIGene:4763|HP:0001442. Left claim-only (semantic_triple: null) because this is a comparative ranking of cumulative somatic mosaicism variant counts across curated M-CHIP genes (paper distinguishes SM from CH variants) with no clean Biolink predicate."
 }
