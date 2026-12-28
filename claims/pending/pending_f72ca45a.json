@@ -8,7 +8,28 @@
   "source_date": "2008-05-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17314",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:4027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005070",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "genotype": "Nf1+/-, Mgmt-/- (C57BL/6)",
   "assay": "15-month cyclophosphamide-induced tumorigenesis necropsy assay",
   "source_quote": "Interestingly, the tumour incidence following CP in Nf1+/−, Mgmt−/− mice (2.9%) was significantly lower than Nf1+/−, Mgmt+/+ mice (18.9%, P < 0.03). This statistically significant difference suggests that the lack of Mgmt has an attenuating influence on the Nf1+/− genotype's propensity to developing CP treatment-induced tumours.",
-  "notes": "Results (Tumour incidence), Fig. 2B, and Abstract: mice received 6 weekly i.p. injections of 250 mg/kg CP starting at 8-10 weeks of age and were followed >=15 months. At necropsy, 1/35 (2.9%, rounded to 3% in Abstract) Nf1+/-, Mgmt-/- mice developed tumors vs 7/37 (18.9%, rounded to 19% in Abstract; P = 0.03 in Abstract, P < 0.03 in Results/Fig. 2B) Nf1+/-, Mgmt+/+ mice."
+  "notes": "Results (Tumour incidence), Fig. 2B, and Abstract: mice received 6 weekly i.p. injections of 250 mg/kg CP starting at 8-10 weeks of age and were followed >=15 months. At necropsy, 1/35 (2.9%, rounded to 3% in Abstract) Nf1+/-, Mgmt-/- mice developed tumors vs 7/37 (18.9%, rounded to 19% in Abstract; P = 0.03 in Abstract, P < 0.03 in Results/Fig. 2B) Nf1+/-, Mgmt+/+ mice. | Grounded by Otto (2026-12-28, claim-only: semantic_triple=null per DESIGN.md A7 — three-way gene-gene-drug modifier interaction in which Mgmt deficiency attenuates cyclophosphamide-induced tumor incidence in Nf1+/- mice; no Biolink predicate in edge_constraints.yaml cleanly captures a genetic modifier of drug-induced tumorigenesis). Entities: NCBIGene:17314 (mouse Mgmt; human ortholog NCBIGene:4255), NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763), CHEBI:4027 (cyclophosphamide), MONDO:0005070 (neoplasm). Context: NCBITaxon:10090 (Mus musculus); genotype_id null (compound Nf1+/-, Mgmt-/- genotype without MGI allele accessions in text); assay_id null. RTX-KG2c: 0 edges for CHEBI:4027 -> MONDO:0005070 and 0 for NCBIGene:4255 -> MONDO:0005070. Sources: SRI Name Resolver / Node Normalizer & RTX-KG2c PloverDB via batch_ground_lookup.py (2026-12-28); ECO:0000179 verified via identifier_lookups.py (2026-12-28)."
 }
