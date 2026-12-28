@@ -4062,3 +4062,4 @@
 | Montemurro et al. (2014) Evid Based Spine Care J | 25364327 | 3 | 2026-12-27 | 5596b492, 34b54e2a, 545d9a4b |
 | Dailey AT (2014) Evid Based Spine Care J — Commentary on C2 neurofibroma resection hydrocephalus | 25278888 | 2 | 2026-12-27 | ccad32f5, ce884da2 |
 | Saijo H, Hayashida K, Morooka S et al. (2014) Case Rep Dermatol | 24707252 | 6 | 2026-12-27 | 5e6bb823, 89da1b9f, 88934654, b2290375, d79ea254, 3c7d47e8 |
+| Zhao J, Ennion SJ (2006) BMC Mol Biol — Sp1/3 and Nuclear Factor 1 (NF-1/NFI) transcription factor mediation of human P2X1 gene basal transcription in MEG-01 megakaryoblastic cells (PMC1464135 full text read; no ErratumIn; 'NF-1' refers exclusively to the Nuclear Factor I transcription factor family, not neurofibromin/Neurofibromatosis type 1; NCBI MeSH mis-indexed as Neurofibromin 1; homonym false positive, out of scope, 0 NF1 claims) | 16529657 | 0 | 2026-12-27 | 0 claims |
