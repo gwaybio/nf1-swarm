@@ -5381,3 +5381,4 @@
 | Nagy P, Papp J, Grolmusz VK et al. (2024) | 39684258 | 1 | 2026-12-28 | a363a352 |
 | Wang C, Chen J, Wang Y et al. (2024) — iScience | 39493880 | 8 | 2026-12-28 | pending_2ddf60a1, pending_38581771, pending_4104cea4, pending_4a3e7593, pending_6f0d891e, pending_8986ed4e, pending_8c998555, pending_e0a67916 |
 | Boßelmann et al. (2024) | 39616148 | 1 | 2026-12-28 | pending_994bb77f |
+| Öfverholm et al. (2024) | 39594770 | 3 | 2026-12-28 | 5493ea4f, b9b2a738, 6a7a4f14 |
