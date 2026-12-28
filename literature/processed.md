@@ -4306,3 +4306,4 @@
 | Cruz AS, Sa RP, Torres R et al. (2024) | 38841026 | 4 | 2026-12-27 | a23ba97e, 43792dfc, 1382e242, 04bbb064 |
 | Boulter et al. (2024) Childs Nerv Syst | 38753003 | 5 | 2026-12-27 | 18ad8179, 73c14360, 6aabfe1a, 774f0e0a, f8015432 |
 | Acem et al. (2024) — Neurooncol Adv | 38946881 | 12 | 2026-12-27 | 84d25ce0, 7310093e, 5e7d6905, 35869b01, 44d0635a, 6db3ea7b, fcde0e11, 37b816fb, 4ff1fb11, d3f0b417, 426f65c3, 22626575 |
+| Nasiroglu Imga N, Deniz MS, Tural Balsak BO et al. (2024) Kaohsiung J Med Sci — single-center retrospective cohort of 33 surgically excised pheochromocytomas (7 hereditary including NF1, VHL, MEN2A; 26 sporadic) | 38747189 | 1 | 2026-12-27 | pending_f7e922d8 |
