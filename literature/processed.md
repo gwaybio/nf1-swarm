@@ -4435,3 +4435,4 @@
 | Yalikun et al. (2022) Front Surg | 35656087 | 7 | 2026-12-27 | 7795580c, 42cf3914, 7e0f7166, 3b2b443d, ac228ae4, c8d8e630, edb49dba |
 | Leggett LR, Alexis F, Agarwal N et al. (2022) Cureus | 35475080 | 3 | 2026-12-27 | 8608367a, 7176b647, dfe1a853 |
 | Allen et al. (2022) | 35455544 | 5 | 2026-12-27 | c8a1a6dd, 84b0eded, 685dc3a9, ede6cf65, b93bd945 |
+| Zipfel et al. (2022) Children (Basel) — Pre-chiasmatic intraorbital optic nerve glioma resection | 35455503 | 8 | 2026-12-27 | 9fff8389, f5033adf, cb0af646, 1177a430, 50761810, f82b37ce, 275624b4, 243d3fb2 |
