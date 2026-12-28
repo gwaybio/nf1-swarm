@@ -4555,3 +4555,4 @@
 | Leite C et al. (2020) — J Surg Case Rep | 32153765 | 3 | 2026-12-27 | e65cccab, 6a1a38fb, d2b0a5b3 |
 | Flem-Karlsen K, Nyakas M, Farstad IN et al. (2020) PLoS One — primary study of soluble AXL (sAXL) as a biomarker of disease progression and survival in stage III/IV melanoma patients and BRAF/NRAS-mutated melanoma cell lines (PMC6952099 full text read; no ErratumIn; zero NF1 patients, NF1-mutant cell lines, NF1 experiments, NF1 clinical outcomes, or NF1 references — neurofibromatosis type 1 appears only once in passing in an Abstract background sentence without citation; out of scope, 0 NF1 claims) | 31917795 | 0 | 2026-12-27 | 0 claims |
 | Luo et al. (2020) Oncol Lett | 31966042 | 2 | 2026-12-27 | a45e0f85, 919813d1 |
+| Chew PR, Toh VV, Kotwal A (2019) — JPRAS Open | 32158881 | 5 | 2026-12-27 | ce65679c, 8b86ff43, 19fae280, 64d504a1, b9f05aa3 |
