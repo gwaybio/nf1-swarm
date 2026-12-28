@@ -4348,3 +4348,4 @@
 | Kc M et al. (2023) | 37716061 | 4 | 2026-12-27 | cd3530c2, c3c2a91f, ac76b86c, 114598c7 |
 | Keng VW, Chiu AP, To JC et al. (2023) Heliyon — Sleeping Beauty transposon-delivered CRISPR/Cas9 in vivo loss-of-function screen in mice identifying NF2 (neurofibromin 2 / merlin) as a cooperating tumor suppressor gene in canonical WNT/CTNNB1-driven hepatocellular carcinoma (PMC10412851 full text read; no ErratumIn; exclusively about NF2/neurofibromin 2 with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, full text, tables, or 62 references; out of scope, 0 NF1 claims) | 37576222 | 0 | 2026-12-27 | 0 claims |
 | Turner-Ivey B, Longo JF, Jenkins DP et al. (2023) — J Vis Exp | 37677047 | 1 | 2026-12-27 | pending_e5c39c42 |
+| Mohapatra I, Samantaray SR (2023) Cureus | 37602003 | 7 | 2026-12-27 | 2677eca8, 9eb98c1b, ad846c86, 74b1b08c, 56109e1f, f0e0b742, 3663f9b2 |
