@@ -4344,3 +4344,4 @@
 | Paixao F, Ribeiro L, Costa A et al. (2023) Cureus | 37927732 | 3 | 2026-12-27 | e4c6243d, 53880152, fe865b1d |
 | Yu SH, Kim SS, Lee H et al. (2023) — Diagnostics (Basel) | 37892022 | 2 | 2026-12-27 | b693f01e, d835763f |
 | Siripongvutikorn Y, Noura S, Nakata K et al. (2024) | 38187178 | 3 | 2026-12-27 | 874b075b, d83bb092, 2a965c3c |
+| Levine JM, Manivel J, Luna J (2023) — Clin Case Rep | 37881198 | 1 | 2026-12-27 | pending_ffd45703 |
