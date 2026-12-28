@@ -8,23 +8,50 @@
   "source_date": "2024-05-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "UNII:EY1WA413UL",
+      "label": "Drug",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0017827",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CVCL_1Y70",
+      "label": "CellLine",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "avasopasem manganese",
+    "subject_id": "UNII:EY1WA413UL",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_1Y70",
   "cell_type_id": null,
   "tissue": null,
   "tissue_id": null,
@@ -43,5 +70,5 @@
   "cell_line": "S462",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "assay": "colony formation assay",
-  "notes": "Methods 2.1, 2.5, 2.6, and Figure 1A: S462 MPNST cells were treated with 5 µM avasopasem manganese (AVA) for 24 h prior to 2 Gy 137Cs ionizing radiation (RT), with 5 µM AVA also added to cloning dishes (n = 3; one-way/two-way ANOVA with Tukey multiple comparison test). In normal dermal fibroblasts (NDFs) under the same assay, no significant difference was observed between RT alone and RT + AVA (p = 0.982; Results 3.1)."
+  "notes": "Methods 2.1, 2.5, 2.6, and Figure 1A: S462 MPNST cells were treated with 5 µM avasopasem manganese (AVA) for 24 h prior to 2 Gy 137Cs ionizing radiation (RT), with 5 µM AVA also added to cloning dishes (n = 3; one-way/two-way ANOVA with Tukey multiple comparison test). In normal dermal fibroblasts (NDFs) under the same assay, no significant difference was observed between RT alone and RT + AVA (p = 0.982; Results 3.1). | Grounded by Otto (2026-12-28): UNII:EY1WA413UL (Avasopasem manganese; also CHEMBL.COMPOUND:CHEMBL4297957, UMLS:C3815568 [GC4419]) BENEFICIAL_IN_MODELS_OF (biolink:beneficial_in_models_for) MONDO:0017827 (malignant peripheral nerve sheath tumor; radiosensitization in combination with 2 Gy RT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_1Y70 (S462), cell_type_id=null (tumor identity captured in MONDO:0017827), assay_id=null, evidence_type=ECO:0000178 (in vivo assay evidence; living cells in culture) verified. RTX-KG2c check (2026-12-28): 0 edges for UNII:EY1WA413UL -> MONDO:0017827 and 0 edges for CHEMBL.COMPOUND:CHEMBL4297957 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-28), EBI OLS4 (MONDO, ECO; accessed 2026-12-28), Cellosaurus API (accessed 2026-12-28), NCBI Taxonomy, RTX-KG2c PloverDB."
 }
