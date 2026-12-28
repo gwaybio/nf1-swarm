@@ -4741,3 +4741,4 @@
 | Warhekar et al. (2015) J Clin Diagn Res | 26023657 | 1 | 2026-12-28 | pending_3e941291 |
 | Maharaj et al. (2014) West Indian Med J | 25867571 | 1 | 2026-12-28 | pending_8fa3af8e |
 | Slaibi et al. (2014) Radiol Bras | 25741110 | 4 | 2026-12-28 | pending_bc697dd0, pending_238ffb7b, pending_22549ca6, pending_b0bfe06d |
+| Arnautovic A, Billups C, Broniscer A et al. (2015) — Childs Nerv Syst | 25742877 | 6 | 2026-12-28 | 5d340d62, 1eed9bb5, fdb4a52f, f31a4b74, 1bec2c3c, e7bb7098 |
