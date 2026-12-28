@@ -7,7 +7,18 @@
   "source_year": 2018,
   "source_date": "2018-10-11",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P26441",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,18 +30,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10116",
   "cell_line": null,
   "cell_line_id": null,
-  "cell_type_id": null,
+  "cell_type_id": "CL:0002573",
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002174",
   "variant": null,
   "pending_id": "c09eafb2",
   "claim_text": "Treatment of rat induced tumorigenic Schwann cells (iSCs) in vitro with 100 ng/ml ciliary neurotrophic factor (CNTF) reduces the percentage of Ki67+ proliferating cells by up to sixfold compared to untreated control (0 ng/ml) after 3 days (One-way ANOVA with Tukey's posthoc test, n = 3, p < 0.05).",
@@ -42,5 +58,5 @@
   "organism": "Rattus norvegicus",
   "cell_type": "Schwann cell",
   "assay": "immunocytochemistry",
-  "notes": "Rat iSCs plated at 10,000 cells/mL in 96-well plates were treated with 0, 10, or 100 ng/ml recombinant CNTF (Peprotech) for 3 days before Ki67/Nestin/Hoechst immunocytochemistry across 3 independent replicate days (Materials and Methods: 'In vitro Treatments, Immunocytochemistry and Imaging'; Figure 4C-D)."
+  "notes": "Rat iSCs plated at 10,000 cells/mL in 96-well plates were treated with 0, 10, or 100 ng/ml recombinant CNTF (Peprotech) for 3 days before Ki67/Nestin/Hoechst immunocytochemistry across 3 independent replicate days (Materials and Methods: 'In vitro Treatments, Immunocytochemistry and Imaging'; Figure 4C-D). [Otto 2026-12-28] Claim-only (semantic_triple: null): recombinant CNTF reduces Ki67+ proliferation percentage in rat iSCs in vitro (DESIGN.md A7); Ki67 is a proliferation marker rather than a direct biochemical target of CNTF activity inhibition, so INHIBITS (Protein -> Protein activity) does not fit cleanly. Grounded via SRI Name Resolver + Node Normalizer (2026-12-28): CNTF (UniProtKB:P26441 -> NCBIGene:1270), MKI67/Ki67 (UniProtKB:P46013 -> NCBIGene:4288). RTX-KG2 check (2026-12-28): 0 edges for NCBIGene:1270|NCBIGene:4288 and UniProtKB:P26441|UniProtKB:P46013. Context verified via EBI OLS4 / identifier_lookups.py (2026-12-28): NCBITaxon:10116, CL:0002573, OBI:0002174."
 }
