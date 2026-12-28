@@ -5352,3 +5352,4 @@
 | Hebert JD et al. (2025) Mol Biol Evol | 39907430 | 3 | 2026-12-28 | 96204271, ae7bbe1f, c543fb97 |
 | Li L, Liu S, Guo Z et al. (2025) Bioengineering (Basel) | 40150683 | 1 | 2026-12-28 | pending_6cd03671 |
 | Ali RH, Almanabri M, Ali NY et al. (2025) | 38195220 | 3 | 2026-12-28 | 30bfc450, ec7410bb, d66f73aa |
+| Pleasant et al. (2025) Front Oncol | 40040729 | 1 | 2026-12-28 | pending_04352d20 |
