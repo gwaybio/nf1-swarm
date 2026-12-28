@@ -4128,3 +4128,4 @@
 | Zhukova N, Rajagopal R, Lam A et al. (2019) — Cancer Med | 30569607 | 5 | 2026-12-27 | pending_24d9ed3e, pending_4abb465b, pending_4643844d, pending_26d82e04, pending_d03545ab |
 | Li et al. (2021) J Natl Cancer Inst | 33372952 | 2 | 2026-12-27 | 24898cef, 4ce1831c |
 | Marinović M, Mijanović L, Šoštar M et al. (2019) Proc Natl Acad Sci U S A | 30622175 | 12 | 2026-12-27 | pending_268e2cad, pending_0b463812, pending_8d4cb4fa, pending_8954175e, pending_a84ebad6, pending_34da17da, pending_3f307b44, pending_64c86717, pending_38b6cc40, pending_300e96ff, pending_fcc9a41d, pending_2a647b93 |
+| Tanaka et al. (1991) PNAS | 1988946 | 4 | 2026-12-27 | pending_3a2b7da6, pending_3260a97e, pending_c44b2d24, pending_5d0dcb6b |
