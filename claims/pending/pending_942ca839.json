@@ -13,19 +13,45 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovary",
+  "tissue_id": "UBERON:0000992",
   "assay": "surgical resection and histopathological examination",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibrosarcoma",
+    "object_id": "HP:0100697"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "name": "Neurofibrosarcoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Extracted from scanned full text (PMC1821777, pp. 488-490). Patient: 38-year-old woman (Mrs. A.G.) with patchy cafe-au-lait pigmentation, thousands of cutaneous nodules, and maternal history of similar skin lumps (p. 488). Pathological diagnosis by Dr. M. O. Klotz (p. 489): 'Diagnosis.—(1) Neuro-fibrosarcoma of ovary (right). (2) Neuro-fibroma of broad ligament (left). (3) Acute peri-appendicitis.' The right ovarian tumor was orange-sized, adhered to small bowel and appendix, and invaded the sigmoid colon intra- and extra-luminally (p. 489); chest X-ray showed no metastases (p. 489). Single case report (n=1).",
+  "notes": "Extracted from scanned full text (PMC1821777, pp. 488-490). Patient: 38-year-old woman (Mrs. A.G.) with patchy cafe-au-lait pigmentation, thousands of cutaneous nodules, and maternal history of similar skin lumps (p. 488). Pathological diagnosis by Dr. M. O. Klotz (p. 489): 'Diagnosis.—(1) Neuro-fibrosarcoma of ovary (right). (2) Neuro-fibroma of broad ligament (left). (3) Acute peri-appendicitis.' The right ovarian tumor was orange-sized, adhered to small bowel and appendix, and invaded the sigmoid colon intra- and extra-luminally (p. 489); chest X-ray showed no metastases (p. 489). Single case report (n=1). Grounding (Otto, 2026-12-28): Grounded via SRI Name Resolver / Node Normalizer (queried 2026-12-28), nf1_core_cache, MONDO, HPO, UBERON, NCBITaxon, and ECO (ECO:0000180 verified via identifier_lookups.py). Von Recklinghausen's disease grounded to MONDO:0018975 (neurofibromatosis type 1); neurofibrosarcoma grounded to HP:0100697 (Neurofibrosarcoma; normalizes to MONDO:0002675 in SRI Node Normalizer) as HAS_PHENOTYPE object since no ovarian-specific neurofibrosarcoma term exists in HPO/MONDO and ovarian site is captured by tissue_id UBERON:0000992. RTX-KG2 check (2026-12-28): 0 edges returned for MONDO:0018975|HP:0100697 and MONDO:0018975|MONDO:0002675.",
   "claim_id": null,
   "pending_id": "942ca839"
 }
