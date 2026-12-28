@@ -4838,3 +4838,4 @@
 | Ohtake S et al. (2010) J Med Case Rep | 20825631 | 3 | 2026-12-28 | f6e65875, baa5b534, be36f538 |
 | Paul M, John S, Menon MC et al. (2010) J Med Case Rep — case report of post-cesarean emphysematous gastritis with concomitant portal venous air successfully managed medically in a 25-year-old woman with incidental NF1 (PMC2881009 full text read; no ErratumIn; authors explicitly state no reported association of emphysematous gastritis with neurofibromatosis and attribute the event to recent pelvic surgery; 0 NF1 references among all 15 citations; out of scope, 0 NF1 claims) | 20482823 | 0 | 2026-12-28 | 0 claims |
 | Eisenhofer et al. (2011) | 21147885 | 4 | 2026-12-28 | 5b8756cd, 02cddcab, 6f792a58, fd1571e9 |
+| Emrecan B, Onem G, Susam I (2010) Tex Heart Inst J | 20548826 | 2 | 2026-12-28 | pending_381c7ad4, pending_d1510a89 |
