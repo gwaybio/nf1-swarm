@@ -5302,3 +5302,4 @@
 | Miguchi et al. (2011) World J Surg Oncol | 21418642 | 5 | 2026-12-28 | 6284c4f8, bab533a8, aad875ab, 7d898d24, e030ea51 |
 | Park et al. (2013) | 23634272 | 2 | 2026-12-28 | 693e143e, 07497142 |
 | Grossi et al. (2014) Acta Vet Scand | 25492402 | 10 | 2026-12-28 | 11446620, cd70b965, f6e429f0, 0106b2f0, 600a839f, ee8cf7c7, a84623fb, 6ec4dae5, e65bef71, 4f6936be |
+| Ju et al. (2023) Cell Death Dis | 37626035 | 13 | 2026-12-28 | 6aab22d4, a95621d8, 314f9271, 124038c7, db39bf2f, 65214e0a, 942fd44d, c4d30791, f013b2a2, c3ada9da, 3522a3a4, ba6bffdd, 4c4dc96d |
