@@ -4058,3 +4058,4 @@
 | Sharma et al. (2015) J Pediatr Neurosci | 26167228 | 1 | 2026-12-27 | 6b934f65 |
 | Waheed W, Nathan MH, Allen GB et al. (2015) — BMJ Case Rep | 26531733 | 2 | 2026-12-27 | 2177ac78, 4dde0ef4 |
 | Hiesgen J, Variava E (2015) — South Afr J HIV Med | 29568575 | 1 | 2026-12-27 | 3700369a |
+| Kar et al. (2015) — Becker's nevus with neurofibromatosis type 1 | 25745321 | 2 | 2026-12-27 | pending_1724ab26, pending_fa02c95b |
