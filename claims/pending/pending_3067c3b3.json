@@ -12,12 +12,29 @@
   "source_year": 2021,
   "source_date": "2021-04-07",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract (PMC8030684 XML download is restricted by the publisher and PMC HTML is gated by reCAPTCHA). Single clinical case report (n=1, 41-year-old patient).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract (PMC8030684 XML download is restricted by the publisher and PMC HTML is gated by reCAPTCHA). Single clinical case report (n=1, 41-year-old patient). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer / nf1_core_cache -> MONDO:0018975 (neurofibromatosis type 1, Disease), HP:0001067 (Neurofibroma, Phenotype; normalizes to MONDO:0016755 in SRI Node Normalizer, retained HP:0001067 as Phenotype object for HAS_PHENOTYPE per edge_constraints.yaml v2.2); EBI OLS4 / identifier_lookups.py -> NCBITaxon:9606 (Homo sapiens), UBERON:0003216 (hard palate), OBI:0002650 (biopsy; closest OBI parent for incisional biopsy), ECO:0000180 (clinical study evidence); RTX-KG2 (batch_ground_lookup.py, 2026-12-27): 0 matches for MONDO:0018975|HP:0001067 and MONDO:0018975|MONDO:0016755.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "source_tier": "primary",
   "source_quote": "A 41-year-old patient presented with a slowly enlarging soft tissue mass on the hard palate. An incisional biopsy was performed, which confirmed the diagnosis of a neurofibroma associated with NF1.",
   "bel_notation": null,
@@ -26,11 +43,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "hard palate",
-  "assay": "incisional biopsy"
+  "tissue_id": "UBERON:0003216",
+  "assay": "incisional biopsy",
+  "assay_id": "OBI:0002650"
 }
