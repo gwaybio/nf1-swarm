@@ -8,23 +8,48 @@
   "source_date": "2025-03-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004971",
+      "name": "adenoid cystic carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "adenoid cystic carcinoma",
+    "object_id": "MONDO:0004971",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +68,5 @@
   "source_quote": "Mutational analysis was performed by NGS in 31/88 (35%) AdCCs. Mutations in genes with established roles in oncogenesis were identified in 21/31 tumors (68%), including BCOR (4/21; 19%), NOTCH1 (3/21; 14%), EP300 (3/21; 14%), SMARCA4 (2/21; 9%), RUNX1 (2/21; 9%), KDM6A (2/21; 9%), SPEN (2/21; 9%), and RIT1, MGA, RB1, PHF6, PTEN, CREBBP, DDX41, CHD2, ROS1, TAF1, CCD1, NF1, PALB2, AVCR1B, ARID1A, PPM1D, LZTR1, GEN1, PDGFRA, each in 1 case (1/21; 5%).",
   "tissue": "sinonasal tract",
   "variant": null,
-  "notes": "Results section (Mutational analysis) and Methods: DNA and RNA libraries prepared with TruSight Oncology 500 Kit (Illumina) and sequenced on NovaSeq 6000; custom filter retained coding nonsynonymous variants with read depth >50 and excluded ClinVar benign variants and visual artefacts. Authors note in Discussion that none of the mutations had a high recurrence rate in sinonasal AdCC. No ErratumIn on PubMed as of 2026-12-28."
+  "notes": "Results section (Mutational analysis) and Methods: DNA and RNA libraries prepared with TruSight Oncology 500 Kit (Illumina) and sequenced on NovaSeq 6000; custom filter retained coding nonsynonymous variants with read depth >50 and excluded ClinVar benign variants and visual artefacts. Authors note in Discussion that none of the mutations had a high recurrence rate in sinonasal AdCC. No ErratumIn on PubMed as of 2026-12-28. Grounded 2026-12-28 via SRI Name Resolver / Node Normalizer and EBI OLS4 (2026-12-28): NF1 -> NCBIGene:4763 (NCBITaxon:9606), adenoid cystic carcinoma -> MONDO:0004971 (no specific MONDO term for sinonasal adenoid cystic carcinoma; anatomic site preserved in tissue='sinonasal tract', tissue_id left null as no exact UBERON term for sinonasal tract), human -> NCBITaxon:9606, assay_id left null (no exact OBI term for TruSight Oncology 500 targeted NGS panel). RTX-KG2 check (2026-12-28): 0 edges between NCBIGene:4763 and MONDO:0004971."
 }
