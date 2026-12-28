@@ -5267,3 +5267,4 @@
 | Zhai et al. (2025) | 41228249 | 10 | 2026-12-28 | pending_832820b7, pending_dde74785, pending_55007706, pending_8704c5b6, pending_ee7976dc, pending_29a3d297, pending_1a0be26c, pending_ef54e5d3, pending_25561c60, pending_b897ca96 |
 | Fernández-Gajardo et al. (2025) | 41044136 | 2 | 2026-12-28 | 7b80d72c, d7b25164 |
 | Ekinci et al. (2025) | 41142596 | 2 | 2026-12-28 | pending_72652aab, pending_79969cc3 |
+| Hu K, Liu CJ, Qin Z et al. (2025) | 41051921 | 6 | 2026-12-28 | 3867a1fe, 1cffb9c4, dab681b6, ea424c52, 6fee5ba5, 247842df |
