@@ -4714,3 +4714,4 @@
 | Wood MD, Reis GF, Reuss DE et al. (2016) | 27539476 | 1 | 2026-12-28 | pending_5017aaf1 |
 | John et al. (2016) | 27437259 | 3 | 2026-12-28 | 26696dd6, a725c4b7, 85da93e6 |
 | Takeuchi et al. (2016) BMC Musculoskelet Disord | 27113721 | 1 | 2026-12-28 | pending_7c8bebe7 |
+| Kluwe L (2016) — Eur J Hum Genet | 27273132 | 3 | 2026-12-28 | 860bede6, 0124ee83, cfb57fb4 |
