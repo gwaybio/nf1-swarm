@@ -4592,3 +4592,4 @@
 | Eyal O, Berkenstadt M, Reznik-Wolf H et al. (2019) Mol Genet Genomic Med | 30693677 | 1 | 2026-12-27 | a5392b3c |
 | Schaefer et al. (2019) | 30864974 | 11 | 2026-12-27 | ec66e146, e0ecedce, 0a1edd86, 009316b7, 805fb2e4, f2918610, 80f9187a, ac060332, 34130295, 3258e0c4, 5cdedca9 |
 | Blay JY, Honoré C, Stoeckle E et al. (2019) Ann Oncol | 31081028 | 5 | 2026-12-27 | 9bcf84b4, 8ef69f52, 481ec2ce, 5706b10b, dbcac218 |
+| Tudzarova-Gjorgova et al. (2019) | 30834007 | 6 | 2026-12-27 | 62e8bed8, 9437b763, 759b1211, bd45f350, 74e03d0f, 45d1e642 |
