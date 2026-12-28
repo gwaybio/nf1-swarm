@@ -5087,3 +5087,4 @@
 | Ikeda et al. (2018) Cancer Sci | 29121415 | 2 | 2026-12-28 | pending_5abff8f7, pending_06c239f7 |
 | Singh et al. (2017) | 31198267 | 3 | 2026-12-28 | pending_76d26e9a, pending_7e8fc767, pending_a0730fec |
 | Caulley L, Sawada M, Hinther K et al. (2017) PLoS One — GIS spatial analysis of period prevalence of 511 sporadic vestibular schwannoma cases in West Scotland (2000-2015; PMC5426599 full text read; no ErratumIn; NF2 explicitly excluded and zero mentions of NF1, Neurofibromatosis type 1, neurofibromin, or NF1 biology/clinical outcomes; 0 cited primary NF1 PMIDs among all 50 references; out of scope, 0 NF1 claims) | 28493872 | 0 | 2026-12-28 | 0 claims |
+| Shim J, Choi JH, Park MH et al. (2017) Oncotarget | 28903419 | 6 | 2026-12-28 | 74777f85, 7ee4d4a3, 1371844e, b109c0ab, fcd6c2f0, 9fab352f |
