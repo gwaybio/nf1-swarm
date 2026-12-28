@@ -8,7 +8,18 @@
   "source_date": "2025-10-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020311",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,22 +30,27 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "bone marrow",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002371",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "next-generation sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
   "pending_id": "fc776d7c",
   "claim_text": "In chronic myelomonocytic leukemia (CMML), somatic NF1 mutations occur more frequently as subclonal events (64% of cases) rather than dominant clones.",
@@ -43,5 +59,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Overall, CBL, KRAS, and NRAS mutations were more frequently observed as dominant clones (65%, 63%, and 63% of cases, respectively; Figure 2D), while BRAF, NF1, and PTPN11 mutations were more frequently subclonal events (75%, 64%, and 59% of cases, respectively).",
-  "notes": "Clonal dominance evaluated in 246 RASMT CMML patients harboring >=2 unique somatic mutations using Pearson goodness-of-fit tests on VAF distributions (Materials and methods; Results, Figure 2D)."
+  "notes": "Clonal dominance evaluated in 246 RASMT CMML patients harboring >=2 unique somatic mutations using Pearson goodness-of-fit tests on VAF distributions (Materials and methods; Results, Figure 2D). Grounding (Otto, 2026-12-28): NF1 (NCBIGene:4763) and chronic myelomonocytic leukemia (MONDO:0020311) resolved via SRI Name Resolver/Node Normalizer (nf1_core_cache + live API); context IDs verified via EBI OLS4/identifier_lookups.py (NCBITaxon:9606, UBERON:0002371, OBI:0000626). Kept claim-only (semantic_triple: null, DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml captures subclonal vs dominant clonal hierarchy; RTX-KG2 edge check (NCBIGene:4763|MONDO:0020311) returned 0 matches."
 }
