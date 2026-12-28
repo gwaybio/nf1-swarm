@@ -7,7 +7,23 @@
   "source_year": 2024,
   "source_date": "2024-10-18",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:46557",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +34,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tibia",
+  "tissue_id": "UBERON:0000979",
   "pending_id": "d6317c46",
   "claim_text": "In a 4-year-old girl with bilateral congenital pseudoarthrosis of the tibia (CPT) and NF1, first-stage right-sided '4-in-1 osteosynthesis' with perioperative zoledronic acid achieved radiographic callus formation uniting all four tibia-fibula bone ends (cross-union) at 3 and 5 months post-surgery with return to ambulation.",
   "claim_type": "clinical_outcome",
@@ -31,5 +54,5 @@
   "source_tier": "primary",
   "source_quote": "The latest radiograph was obtained at 3 months and at 5months after surgery and showed a good amount of callus formation and uniting all 4 bone ends (Fig. 4 A, B, and C). The patient is currently ambulatory and being followed up for long-term outcomes.",
   "knowledge_level": "observation",
-  "notes": "Single case report (Section 2, Case report, same paragraph): 4-year-old girl with 'bilateral congenital pseudoarthrosis of the tibia (CPT) with NF-1' managed with stage 1 right-leg '4 IN 1 OSTEOSYNTHESIS' (complete resection of fibrous hamartoma and sclerotic bone ends, retrograde tibial K-wire, 2.8 mm recon plate, iliac inner-table periosteal sleeve, iliac crest and contralateral distal femur bone grafts, above-knee cast for 3 months then clamshell splint) plus zoledronic acid injected 6 weeks pre-surgery and 3 months post-surgery. Short-term 5-month follow-up only (authors note longer follow-up to skeletal maturity is preferable); left leg not yet operated. Note typo '5months' in source text. Errata PMID:41834795 and PMID:42040655 concern missing journal statements only."
+  "notes": "Single case report (Section 2, Case report, same paragraph): 4-year-old girl with 'bilateral congenital pseudoarthrosis of the tibia (CPT) with NF-1' managed with stage 1 right-leg '4 IN 1 OSTEOSYNTHESIS' (complete resection of fibrous hamartoma and sclerotic bone ends, retrograde tibial K-wire, 2.8 mm recon plate, iliac inner-table periosteal sleeve, iliac crest and contralateral distal femur bone grafts, above-knee cast for 3 months then clamshell splint) plus zoledronic acid injected 6 weeks pre-surgery and 3 months post-surgery. Short-term 5-month follow-up only (authors note longer follow-up to skeletal maturity is preferable); left leg not yet operated. Note typo '5months' in source text. Errata PMID:41834795 and PMID:42040655 concern missing journal statements only. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- measured surgical + perioperative adjunct clinical/radiographic outcome [cross-union callus formation at 3 and 5 months and return to ambulation after '4-in-1 osteosynthesis' with perioperative zoledronic acid]; no Biolink predicate in edge_constraints.yaml v2.2 models combined surgical + drug clinical outcomes, and TREATS from zoledronic acid alone would misrepresent the primary surgical intervention). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0009736 (Tibial pseudarthrosis; MONDO:0017462 disease-level CPT), CHEBI:46557 (Zoledronic acid). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000979 (tibia), ECO:0000180 (clinical study evidence) verified. RTX-KG2c (PloverDB): MONDO:0018975|HP:0009736 returned 0 direct edges. Sources (accessed 2026-12-27): SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, scripts/batch_ground_lookup.py, scripts/identifier_lookups.py, edge_constraints.yaml v2.2."
 }
