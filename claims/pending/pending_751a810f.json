@@ -14,9 +14,26 @@
   "source_tier": "primary",
   "source_quote": "Histologic examination of skin biopsies taken from lesions revealed a proliferation of fusiform cells in a loose fibrous stroma, consistent with neurofibroma (Figure 5).",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mosaic neurofibromatosis type 1",
+    "subject_id": "MONDO:0859763",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +42,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "histologic examination of skin biopsy",
-  "notes": "H&E staining (X400, Figure 5) of skin biopsies from facial lesions of father and son with hereditary bilateral segmental neurofibromatosis (Case Report)."
+  "notes": "H&E staining (X400, Figure 5) of skin biopsies from facial lesions of father and son with hereditary bilateral segmental neurofibromatosis (Case Report). | Grounded by Otto (2026-12-28): triple MONDO:0859763 (Disease: mosaic neurofibromatosis type 1 / segmental neurofibromatosis) -[HAS_PHENOTYPE / biolink:has_phenotype]-> HP:0001067 (Phenotype: Neurofibroma; NF1 core cache canonical HPO CURIE for cutaneous neurofibroma, normalizes to MONDO:0016755 in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002097 (skin of body); assay_id left null (no exact OBI term); evidence_type=ECO:0000180 verified. RTX-KG2c: MONDO:0859763 <-> HP:0001067 (0 edges), MONDO:0859763 <-> MONDO:0016755 (0 edges), MONDO:0018975 <-> HP:0001067 (0 edges). Sources (accessed 2026-12-28): SRI Name Resolver, SRI Node Normalizer, NF1 core cache, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }
