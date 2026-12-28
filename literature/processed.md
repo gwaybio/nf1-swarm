@@ -5329,3 +5329,4 @@
 | Hinić et al. (2025) Eur J Hum Genet | 39979679 | 1 | 2026-12-28 | 587e5a69 |
 | Ciardiello D, Boscolo Bielo L, Napolitano S et al. (2025) — ESMO Open | 40107157 | 1 | 2026-12-28 | pending_aa5665a0 |
 | Liang Y, Maeda O, Nishida K et al. (2025) | 39888082 | 1 | 2026-12-28 | ce16f25c |
+| Veith et al. (2025) | 40191916 | 3 | 2026-12-28 | pending_29e517b2, pending_024504fc, pending_8f9d7d0b |
