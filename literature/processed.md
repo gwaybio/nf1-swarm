@@ -4137,3 +4137,4 @@
 | Arif et al. (2021) — Am J Case Rep | 33452231 | 8 | 2026-12-27 | afa21c30, 058fda13, cb7de796, e562fc82, b6ea141d, 6536860c, 7eaa9147, 2f4e88cc |
 | Omar et al. (2020) Case Rep Oncol Med | 31984144 | 4 | 2026-12-27 | pending_b91a243b, pending_5efbaf40, pending_0a526ed5, pending_73a9c0a4 |
 | Chong et al. (2017) | 29326771 | 4 | 2026-12-27 | pending_9b09a0e5, pending_504c1554, pending_adf62dd9, pending_1160ced9 |
+| Chung et al. (2021) Malays Orthop J | 34966502 | 6 | 2026-12-27 | a33bfb9f, 5d805ed6, 7b29059d, c7d1718f, 2552e309, ddf02faf |
