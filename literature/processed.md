@@ -4677,3 +4677,4 @@
 | Zhou H, Sun D, Liu Y et al. (2020) — Int J Clin Exp Pathol (out of scope: KIT-mutant multiple GISTs, non-NF1) | 32782703 | 0 | 2026-12-28 | 0 claims |
 | Abaloun Y, Ajhoun Y (2017) Pan Afr Med J | 28979620 | 1 | 2026-12-28 | pending_c43b3a21 |
 | Işikay S (2013) BMJ Case Rep | 24311430 | 4 | 2026-12-28 | a70c055f, ff9be1a2, 5e60f150, 11eab7d1 |
+| Wu JY, Sheu LF, Yao CY (2016) Tzu Chi Med J — sporadic non-NF1 case report of an insidious chest wall malignant triton tumor (MTT) with late flare-up in a 76-year-old man explicitly without NF1 (no skin lesions or family history of neurofibromatosis; PMC5442918 full text read; no ErratumIn; zero NF1 patients, NF1 genetic testing, NF1 biology, or primary NF1 clinical outcomes reported; NF1 mentioned only in background/Discussion citing prior MTT literature including primary NF1 case report PMID:1510224; out of scope, 0 NF1 claims) | 28757738 | 0 | 2026-12-28 | 0 claims |
