@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "a9e0df44",
+  "claim_id": "C39031",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "Oral TNG908 (120 mg/kg twice daily) significantly reduced tumor growth to 19% of vehicle control in female Foxn1nu/Foxn1nu mice bearing subcutaneous NF1-mutated, MTAP-null human MPNST WU-356 PDX tumors.",
+  "claim_text": "Oral TNG908 dose-dependently reduced symmetric dimethyl arginine (SDMA)-modified protein levels in terminal NF1-mutated, MTAP-null human MPNST PDX tumors in mice, indicating on-target PRMT5 inhibition in vivo.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
@@ -12,14 +12,14 @@
   "source_year": 2025,
   "source_date": "2025-11-14",
   "source_tier": "primary",
-  "source_quote": "TNG908 dosed at 120 mg/kg twice per day significantly reduced tumor growth to 19% of control in the WU-356 PDX model (Fig. 5A).",
-  "status": "pending",
+  "source_quote": "In addition, both TNG462 and TNG908 dose-dependently reduced SDMA levels in MPNST PDX tumors, indicating that the action of these compounds was on-target (Fig. 5G and H).",
+  "status": "accepted",
   "semantic_triple": {
     "subject": "TNG908",
     "subject_id": "UMLS:C5706366",
-    "predicate": "BENEFICIAL_IN_MODELS_OF",
-    "object": "malignant peripheral nerve sheath tumor",
-    "object_id": "MONDO:0017827"
+    "predicate": "INHIBITS",
+    "object": "PRMT5",
+    "object_id": "UniProtKB:O14744"
   },
   "bel_notation": null,
   "related_nodes": [
@@ -27,6 +27,11 @@
       "label": "Drug",
       "identifier": "UMLS:C5706366",
       "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O14744",
+      "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Disease",
@@ -53,10 +58,10 @@
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
-  "knowledge_level": "statistical_association",
+  "knowledge_level": "observation",
   "organism": "Mus musculus",
   "organism_id": "NCBITaxon:10090",
-  "cell_line": "WU-356",
+  "cell_line": "WU-356, WU-386",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
@@ -65,10 +70,10 @@
   "genotype": "Foxn1nu/Foxn1nu",
   "genotype_id": "MGI:1856108",
   "construct": null,
-  "assay": "patient-derived xenograft tumor volume measurement",
+  "assay": "immunoblotting",
   "assay_id": null,
   "variant": null,
-  "notes": "Methods (In vivo pharmacology) and Fig. 5A: female nude mice (6-7 per group) implanted subcutaneously with WU-356 PDX (NF1-mutated, MTAP-null); dosed BID by oral gavage for 3-6 weeks starting at 50-150 mm3; Fisher LSD mixed-effects analysis; well-tolerated without weight loss (Supplementary Fig. S6). Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (NCBIGene, UniProtKB, MONDO, DrugBank, UMLS, UNII, ChEBI, GO, NCBITaxon, MGI). Note: MONDO:0017827 verified as malignant peripheral nerve sheath tumor via Node Normalizer. RTX-KG2 check: 0 edges for UMLS:C5706366 (equiv. DRUGBANK:DB17411)|MONDO:0017827. WU-356 PDX lacks Cellosaurus ID.",
+  "notes": "Fig. 5G-H: immunoblotting of terminal tumors collected 16 h (WU-386) or 8 h (WU-356) after the last dose; authors note SDMA reductions between TNG908 and TNG462 were not directly comparable because they were assayed on separate blots from different PDX models. Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (NCBIGene, UniProtKB, MONDO, DrugBank, UMLS, UNII, ChEBI, GO, NCBITaxon, MGI). Note: MONDO:0017827 verified as malignant peripheral nerve sheath tumor via Node Normalizer. RTX-KG2 check: 0 edges for UMLS:C5706366 (equiv. DRUGBANK:DB17411)|NCBIGene:10419.",
   "curation_history": [
     {
       "event": "extracted",
@@ -79,6 +84,11 @@
       "event": "grounded",
       "date": "2026-12-28",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-28",
+      "agent": "rey"
     }
   ]
 }
