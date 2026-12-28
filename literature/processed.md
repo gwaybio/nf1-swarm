@@ -4961,3 +4961,4 @@
 | Al-Mistarehi AH et al. (2025) Cancers (Basel) | 40563647 | 8 | 2026-12-28 | 2fd18113, e81f9ea7, 76e413de, 54eebea8, 84521e85, c24467ec, e606823b, aabbd36d |
 | Wang HM, Hsu YC, Lee KW et al. (2006) — Kaohsiung J Med Sci | 17000448 | 2 | 2026-12-28 | 4d602bc8, c68cab09 |
 | Baldo et al. 2026 (BMC Pediatr) | 42260435 | 9 | 2026-12-28 | 12129965, 543cefac, 0e08da76, e9052805, 3158f68c, 2aee80b3, a0c04eb4, 18ef13c2, 57c99073 |
+| Basurto-Lozada P, Vázquez-Cruz ME, Molina-Aguilar C et al. (2026) — Nature | 41708869 | 5 | 2026-12-28 | 8d5bd1ac, 12ac3d2e, 95b39d8a, 245128e0, 6b908a74 |
