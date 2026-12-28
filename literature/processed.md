@@ -4368,3 +4368,4 @@
 | Echeverry-Quiceno et al. (2023) | 37106005 | 4 | 2026-12-27 | 6539b248, 90041df8, 9025a026, ce51131a |
 | Ramanzini et al. (2023) | 37287651 | 2 | 2026-12-27 | 8dab721f, e9506ae6 |
 | Bouzid et al. (2023) Int J Surg Case Rep | 37105026 | 3 | 2026-12-27 | pending_aae2d6b2, pending_b4b55140, pending_31df7937 |
+| Behnam et al. (2023) | 37090400 | 7 | 2026-12-27 | 0c8722b9, 7e018e6c, d620c1a4, 509d4eb2, e806a6f7, 36223f59, d868eec0 |
