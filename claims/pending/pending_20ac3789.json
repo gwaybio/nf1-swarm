@@ -17,10 +17,27 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "phenome-wide association study (PheWAS) and electronic health record comorbidity analysis",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0024292",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002516",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +46,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "PheWAS tested 66 ExWAS-derived unique variants and gene burdens across 187 EHR-derived phenotypes in the Genes & Health cohort (FDR < 0.05, Benjamini-Hochberg, corresponding to P = 1.0 x 10^-3; Results, \"Pleiotropy and functional context\", Fig. 5a). Evidence strength capped at 2 because the main text hedges with \"likely driven by LoF variants in the NF1 gene\" and exact NF1-specific PheWAS statistics are in Supplementary Data 12 (inaccessible in PMC full text)."
+  "notes": "PheWAS tested 66 ExWAS-derived unique variants and gene burdens across 187 EHR-derived phenotypes in the Genes & Health cohort (FDR < 0.05, Benjamini-Hochberg, corresponding to P = 1.0 x 10^-3; Results, \"Pleiotropy and functional context\", Fig. 5a). Evidence strength capped at 2 because the main text hedges with \"likely driven by LoF variants in the NF1 gene\" and exact NF1-specific PheWAS statistics are in Supplementary Data 12 (inaccessible in PMC full text). | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null per DESIGN.md A7 — three-entity comorbidity/mediation finding linking gastrointestinal polyps and digestive cancers as likely driven by NF1 LoF variants; no single binary Biolink predicate in edge_constraints.yaml v2.2 captures a gene-driven comorbidity between two conditions). Entities: NCBIGene:4763 (NF1, Gene), MONDO:0024292 (gastrointestinal polyp, Disease), MONDO:0002516 (digestive system cancer, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (composite PheWAS + EHR comorbidity analysis). ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2 check via scripts/batch_ground_lookup.py (2026-12-28): 0 matches returned for NCBIGene:4763 -> MONDO:0004992 (empty response may reflect endpoint unavailability rather than absence). Sources: SRI Name Resolver + SRI Node Normalizer (via scripts/batch_ground_lookup.py, checked 2026-12-28); ECO/NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-28); edge_constraints.yaml v2.2."
 }
