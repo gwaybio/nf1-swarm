@@ -4526,3 +4526,4 @@
 | Bixel et al. (2020) Clin Case Rep | 33088508 | 5 | 2026-12-27 | e25e8493, bfc7e235, 8545da54, 79b900f4, 0972f8a8 |
 | Constantini S, Schuhmann MU (2020) Childs Nerv Syst — 2-page Preface/editorial introducing the Special Annual Issue on pediatric phacomatoses (PMC7356125 full text read; no ErratumIn; no references, no primary data, no consensus recommendations, and no falsifiable NF1-specific biological or clinical claims; mentions NF1 only in passing alongside NF2, TSC, Sturge-Weber, VHL, and NCM as surgical pediatric phacomatoses; out of scope, 0 NF1 claims) | 32661640 | 0 | 2026-12-27 | 0 claims |
 | Kato et al. (2020) — Ann Thorac Cardiovasc Surg | 32741884 | 3 | 2026-12-27 | 7c7938b5, 4a62f592, 6d8026e0 |
+| Chun et al. (2020) Sci Rep | 32733046 | 10 | 2026-12-27 | 931b83bf, f49bfeb6, 862c5f93, 5ede62ed, 33efb9fb, e6e1c92f, 65088221, fa57929f, 2bce16b5, e012273f |
