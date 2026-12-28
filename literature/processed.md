@@ -5019,3 +5019,4 @@
 | Deuri D, Hulmani M (2023) Indian J Dermatol | 38099114 | 2 | 2026-12-28 | 7ca05fb8, 0236040f |
 | Healthcare Engineering JO (2023) J Healthc Eng — Retraction Notice to 'Mathematical Modeling and Nail Placement Accuracy Analysis of NF-1 Neurofibromatosis Scoliosis' (retracting PMID:35140902, DOI:10.1155/2022/4229377; PublicationType=Retraction Notice; PMC10356529 & PubMed XML verified; retracted article PMID:35140902 not present in claims/ or processed.md; no extractable NF1 findings, 0 claims) | 37476747 | 0 | 2026-12-28 | 0 claims |
 | Miao Y et al. (2023) Skin Res Technol | 37753674 | 2 | 2026-12-28 | c3dbd6f7, f7d6456d |
+| Ohno et al. (2023) | 37486899 | 8 | 2026-12-28 | 8a1b8ff0, 872be37d, daa9ac54, 6757f9fb, f271419f, addf410a, e161e303, 8cbd6c2c |
