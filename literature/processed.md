@@ -5293,3 +5293,4 @@
 | Belyaev A, Usachev D, Shimansky V et al. (2018) Asian J Neurosurg — single-patient case report of spontaneous malignant transformation of a sporadic vestibular schwannoma into an intracranial MPNST without prior radiation in a 29-year-old woman explicitly without signs or stigmata of neurofibromatosis / von Recklinghausen disease (PMC6159085 full text read; no ErratumIn; zero NF1 patients, NF1 genetic testing, NF1 biology, or primary NF1 clinical outcomes; NF1 mentioned only to exclude neurofibromatosis and in one general Discussion background sentence; 3 cited primary NF1/MPNST PMIDs verified [3922610, 9788415, 19065105]; out of scope, 0 NF1 claims) | 30283553 | 0 | 2026-12-28 | 0 claims |
 | Kizub et al. (2025) Oncologist | 40613751 | 1 | 2026-12-28 | pending_0e3c984a |
 | Amerizadeh et al. (2025) | 40729072 | 1 | 2026-12-28 | pending_7cb97d12 |
+| Rodriguez-Hernandez et al. (2025) Clin Cancer Res | 40260637 | 2 | 2026-12-28 | 5799e67f, 54fdb2c8 |
