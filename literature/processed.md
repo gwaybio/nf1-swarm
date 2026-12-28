@@ -4441,3 +4441,4 @@
 | Liu et al. (2022) | 35346302 | 3 | 2026-12-27 | 14d7f741, 51d129bf, 3c2669a2 |
 | Alteerah IA, Azzuz RH, Moftah MA et al. (2022) Cureus — sporadic non-NF1 case report of primary pleomorphic omental rhabdomyosarcoma in a 50-year-old female with prior ovarian papillary serous cystadenocarcinoma (PMC8873375 full text read; no ErratumIn; zero NF1 diagnosis, NF1 genetic testing, or primary NF1 biology/clinical outcomes reported; neurofibromatosis type 1 mentioned only once in an uncited abstract background sentence listing genetic syndromes associated with RMS; out of scope, 0 NF1 claims) | 35228935 | 0 | 2026-12-27 | 0 claims |
 | Mao et al. (2022) BMC Musculoskelet Disord | 35443648 | 7 | 2026-12-27 | pending_5fef02bd, pending_b9c8a4c1, pending_613b9034, pending_c8882a44, pending_a24eea3c, pending_fe69bd19, pending_9746e3bf |
+| Devic et al. (2022) Eur Radiol Exp | 35301607 | 3 | 2026-12-27 | pending_a55a928e, pending_db1b5de9, pending_94c36a16 |
