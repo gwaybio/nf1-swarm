@@ -4293,3 +4293,4 @@
 | Moghrabi et al. (2024) Asia Ocean J Nucl Med Biol | 39050237 | 4 | 2026-12-27 | fc81d6eb, e9bd1e8b, 827d468d, a1b4ff00 |
 | Amri et al. (2024) | 39015197 | 2 | 2026-12-27 | f6735564, 430d2a09 |
 | Puttur et al. (2024) | 39022466 | 3 | 2026-12-27 | acf5a6d9, 8f931a28, 63d43d00 |
+| Majitha CS, Pillai S, Shetty S et al. (2024) | 39130315 | 3 | 2026-12-27 | 4703c99a, 54403e43, 3c33bf41 |
