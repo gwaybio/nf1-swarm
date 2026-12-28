@@ -4518,3 +4518,4 @@
 | Tsukamoto et al. (2020) Case Rep Pulmonol | 33376616 | 5 | 2026-12-27 | b4e43bdc, 02b0cf53, a9d9f1aa, f99d15b7, 7158999f |
 | Shen L, Lin D, Cheng L et al. (2020) Front Oncol — review of DNA methylation and genetic mutations in meningioma prognosis (PMC7498674 full text read; no ErratumIn; 100% meningioma/NF2 review with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 in text or references; queued due to abstract phrasing 'neurofibromin 2 (NF2)'; out of scope, 0 NF1 claims) | 33014773 | 0 | 2026-12-27 | 0 claims |
 | Hong CS, Fliney G, Fisayo A et al. (2021) Brain Tumor Pathol | 33098465 | 5 | 2026-12-27 | 1ad1ddc7, 7eb53176, b55f6787, db05a858, 6acb6ab8 |
+| Kim JW, Jung JH, Baek HJ et al. (2020) | 33118343 | 1 | 2026-12-27 | pending_15d43f58 |
