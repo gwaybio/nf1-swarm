@@ -4132,3 +4132,4 @@
 | Chong et al. (2013) Neuro Oncol | 23295772 | 6 | 2026-12-27 | pending_56312db2, pending_cde4782e, pending_5078bae6, pending_4ae26985, pending_06d3c64d, pending_12bf1df2 |
 | Mitts MR, Bradshaw-Rouse J, Heideman W (1991) — Mol Cell Biol | 1875942 | 4 | 2026-12-27 | c91fb02c, be0969a6, 3b82bf86, 77d88f65 |
 | Hyun JI et al. (2017) Korean J Intern Med | 26951918 | 2 | 2026-12-27 | e369bc72, 9cf4022e |
+| Cappella et al. (2008) J Orthop Traumatol | 19384614 | 4 | 2026-12-27 | pending_8eec336a, pending_bfc340af, pending_de08b39d, pending_16f38cca |
