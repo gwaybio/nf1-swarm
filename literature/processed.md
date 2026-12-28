@@ -4899,3 +4899,4 @@
 | WHO/NNFF (1992) Bull World Health Organ | 1600579 | 2 | 2026-12-28 | a74ac3ae, 8acce2eb |
 | Rouleau GA, Seizinger BR, Wertelecki W et al. (1990) Am J Hum Genet — NF2 chromosome 22 linkage/deletion mapping; out of scope, 0 NF1 claims | 2105641 | 0 | 2026-12-28 | 0 claims |
 | Good WV, Erodsky MC, Edwards MS, Hoyt WF (1991) Br J Ophthalmol — 1-page NF2 case report of bilateral retinal hamartomas in a child with neurofibromatosis type 2 (PMC1042307 scanned PDF, publisher-restricted XML, Europe PMC 500; PubMed abstract, MeSH, PMC HTML metadata, and PubMed references checked; no ErratumIn; indexed under MeSH Neurofibromatosis 1 + Neuroma, Acoustic prior to 1992 NF2 MeSH heading; zero NF1 patients or primary NF1 claims; 1 cited primary NF1 PMID verified [411462]; out of scope, 0 NF1 claims) | 1901496 | 0 | 2026-12-28 | 0 claims |
+| Mikol et al. (1990) J Cell Biol | 2277079 | 4 | 2026-12-28 | a2a30c8e, de0ddc9d, e28ad14d, b0db958b |
