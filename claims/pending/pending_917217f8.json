@@ -13,12 +13,43 @@
   "source_date": "2020-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results section ‘NF1-mediated suppression of RAS/ERK signaling maintains AIS’, Fig. 4d–i (doxycycline at 6 dpt with or without 40 nM 4-OHT for 13 days; n = 3 experiments, **P < 0.01 and ****P < 0.0001 by one-way ANOVA vs untreated control). Fig. 4d also confirms inducible NF1-GRD reduces active RAS after 3 days of doxycycline.",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "name": "ERK1 and ERK2 cascade",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0090398",
+      "name": "cellular senescence",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:207",
+      "name": "AKT1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results section ‘NF1-mediated suppression of RAS/ERK signaling maintains AIS’, Fig. 4d–i (doxycycline at 6 dpt with or without 40 nM 4-OHT for 13 days; n = 3 experiments, **P < 0.01 and ****P < 0.0001 by one-way ANOVA vs untreated control). Fig. 4d also confirms inducible NF1-GRD reduces active RAS after 3 days of doxycycline. Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer, Cellosaurus (CVCL_6573), and EBI OLS4 (CL, UBERON); ECO:0000178 verified against claim_contract.yaml v3.0. Semantic triple UniProtKB:P21359 INHIBITS GO:0070371 captures NF1-GRD restoration of ERK cascade suppression (Protein -> Pathway per edge_constraints.yaml v2.2). RTX-KG2 check (UniProtKB:P21359|GO:0070371, NCBIGene:4763|GO:0070371): 0 matches (or empty endpoint response).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "source_quote": "While NF1 depletion caused AIS escape, cells with NF1 knockdown and simultaneous NF1-GRD induction remained senescent (Fig. 4g–i), indicating on-target shRNA specificity and AIS maintenance by restoring NF1-mediated suppression of RAS/ERK signaling.",
   "bel_notation": null,
   "curation_history": [
@@ -26,14 +57,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "BJ-TERT",
+  "cell_line_id": "CVCL_6573",
   "cell_type": "foreskin fibroblast",
+  "cell_type_id": "CL:1001608",
   "tissue": "foreskin",
+  "tissue_id": "UBERON:0001332",
   "construct": "pBabe-puro-HA-myrAKT1; REBIR doxycycline-inducible NF1 shRNA #2; 4-OHT-inducible ER-FLAG-NF1-GRD",
   "assay": "Western immunoblotting, SA-beta-Gal staining, and EdU labeling"
 }
