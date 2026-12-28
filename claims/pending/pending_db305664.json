@@ -8,7 +8,28 @@
   "source_date": "2024-12-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:79728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006486",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0494165",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +60,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "next-generation sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
   "pending_id": "db305664",
   "claim_text": "An adolescent or young adult female uveal melanoma patient carrying pathogenic germline mutations in both NF1 and PALB2 developed distant liver metastasis from uveal melanoma 9 years (112 months) after diagnosis.",
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The second patient was found to have 2 pathogenic germline mutations in NF1 and PALB2 genes. This patient developed distant metastasis in the liver from UM 9 years (112 months) after her UM diagnosis.",
-  "notes": "Single patient from the NGS-tested subset (n=13 of 247 AYA uveal melanoma patients aged 13-45 treated with proton beam radiation therapy; Results: Other Primary Cancers). The immediately following sentence reports: \"She was alive at the time of the last follow-up, 9 months after metastatic UM diagnosis, and did not have any evidence of OPCs at the time of the last available follow-up.\" Causal attribution to NF1 alone is confounded by the co-occurring pathogenic germline PALB2 mutation; specific HGVS variants were not reported."
+  "notes": "Single patient from the NGS-tested subset (n=13 of 247 AYA uveal melanoma patients aged 13-45 treated with proton beam radiation therapy; Results: Other Primary Cancers). The immediately following sentence reports: \"She was alive at the time of the last follow-up, 9 months after metastatic UM diagnosis, and did not have any evidence of OPCs at the time of the last available follow-up.\" Causal attribution to NF1 alone is confounded by the co-occurring pathogenic germline PALB2 mutation; specific HGVS variants were not reported. [Otto 2026-12-28] Claim-only (semantic_triple: null per DESIGN.md A7): single-patient clinical outcome / natural-history observation of distant liver metastasis 9 years post-diagnosis confounded by dual NF1 + PALB2 germline mutations; no Biolink predicate fits cleanly. Grounded via SRI Name Resolver + Node Normalizer (accessed 2026-12-28), nf1_core_cache, and identifier_lookups.py (NCBITaxon:9606 = Homo sapiens; OBI:0000626 = DNA sequencing assay; ECO:0000180 = clinical study evidence). Entities: NF1 (NCBIGene:4763), PALB2 (NCBIGene:79728), uveal melanoma (MONDO:0006486), liver metastasis (UMLS:C0494165 = Metastatic malignant neoplasm to liver). RTX-KG2 edge checks (NCBIGene:4763 | MONDO:0006486; NCBIGene:79728 | MONDO:0006486): 0 existing edges."
 }
