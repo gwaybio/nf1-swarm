@@ -14,7 +14,18 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Furthermore, we observed a significant downregulation of NF1 and LZTR1, two negative regulators of the Ras-MAPK pathway, in kidney tissues of patients with LN compared with healthy controls (p=0.00002 and 0.013, respectively; figure 4C-D).",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005556",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +36,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "kidney",
+  "tissue_id": "UBERON:0002113",
   "assay": "Nephroseq kidney gene expression dataset analysis (two-tailed t-test)",
-  "notes": "Results (Activation of Ras-MAPK pathway in kidney of patients with LN) and Figure 4C-D legend: differential gene expression analyzed using Nephroseq datasets \"Ju CKD Glom (C) and ERCB Lupus Glom (D)\" comparing patients with lupus nephritis (LN) versus \"healthy living donors\" / \"healthy controls\"; statistical test per Methods is \"two-tailed t-test\". Sample sizes, exact fold-change for NF1, and whether p=0.00002 is from Ju CKD Glom, ERCB Lupus Glom, or both are not stated in text (shown in Figure 4C-D). Limitations note kidney expression datasets were \"primarily obtained from the European-American population\". No NF1 mutations were reported in the five sequenced SLE/LN patients (variants were in NRAS, ARAF, KRAS, PTPN11)."
+  "notes": "Results (Activation of Ras-MAPK pathway in kidney of patients with LN) and Figure 4C-D legend: differential gene expression analyzed using Nephroseq datasets \"Ju CKD Glom (C) and ERCB Lupus Glom (D)\" comparing patients with lupus nephritis (LN) versus \"healthy living donors\" / \"healthy controls\"; statistical test per Methods is \"two-tailed t-test\". Sample sizes, exact fold-change for NF1, and whether p=0.00002 is from Ju CKD Glom, ERCB Lupus Glom, or both are not stated in text (shown in Figure 4C-D). Limitations note kidney expression datasets were \"primarily obtained from the European-American population\". No NF1 mutations were reported in the five sequenced SLE/LN patients (variants were in NRAS, ARAF, KRAS, PTPN11). [Otto grounding 2026-12-28: Claim-only (semantic_triple: null per DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml v2.2 cleanly models tissue-specific differential gene expression downregulation in disease vs healthy controls. Grounded via SRI Name Resolver + SRI Node Normalizer (accessed 2026-12-28), NF1 core cache, and scripts/identifier_lookups.py (edge_constraints.yaml v2.2; claim_contract.yaml v3.0): NCBIGene:4763 (NF1, Gene), MONDO:0005556 (lupus nephritis, Disease), NCBITaxon:9606 (Homo sapiens), UBERON:0002113 (kidney), ECO:0000180 (clinical study evidence); Nephroseq secondary dataset analysis assay left without OBI assay_id. RTX-KG2 edge check NCBIGene:4763|MONDO:0005556: 0 matches.]"
 }
