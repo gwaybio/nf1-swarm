@@ -17,22 +17,66 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "plasma",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001969",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "FoundationOne Liquid CDx (F1L CDx) liquid biopsy comprehensive genomic profiling",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "colorectal cancer",
+    "object_id": "MONDO:0005575",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005575",
+      "name": "colorectal cancer",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:PQX0D8J21J",
+      "name": "cetuximab",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT05312398",
+      "name": "CAPRI-2 GOIM (NCT05312398)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "name": "KRAS",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,7 +85,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Cohort and assay context: prospective single-arm phase II CAPRI-2 GOIM trial (NCT05312398) enrolling RAS/BRAF WT, microsatellite stable (MSS) mCRC patients treated with first-line FOLFIRI plus cetuximab (Methods, Study design and treatment). At progressive disease (PD), 108/133 (81.2%) patients underwent post-treatment plasma LBx-CGP via FoundationOne Liquid (F1L) CDx, with 106 informative cases and 2 failures (1.8%) (Results, Emergence and clearance of anti-EGFR drugs resistance molecular pathogenic variants at progressive disease). Note: 9/106 equals 8.49% (reported as 8.4% in the paper). The paper does not report NF1-specific baseline prevalence, whether NF1 PVs were newly acquired vs pre-existing, or NF1-specific ORR/PFS separately from the 13-gene negative hyper-selection panel (RAS/BRAF/EGFR/PIK3CA/MAP2K1/MET/RET/ALK/ROS1/NTRK/NF1/FGFR mutations and HER2 amplification); Figure 4C reported statistically significant post-progression enrichment only for KRAS (P < 0.001, q = 0.002) and EGFR ECD (P = 0.01, q = 0.22)."
+  "notes": "Cohort and assay context: prospective single-arm phase II CAPRI-2 GOIM trial (NCT05312398) enrolling RAS/BRAF WT, microsatellite stable (MSS) mCRC patients treated with first-line FOLFIRI plus cetuximab (Methods, Study design and treatment). At progressive disease (PD), 108/133 (81.2%) patients underwent post-treatment plasma LBx-CGP via FoundationOne Liquid (F1L) CDx, with 106 informative cases and 2 failures (1.8%) (Results, Emergence and clearance of anti-EGFR drugs resistance molecular pathogenic variants at progressive disease). Note: 9/106 equals 8.49% (reported as 8.4% in the paper). The paper does not report NF1-specific baseline prevalence, whether NF1 PVs were newly acquired vs pre-existing, or NF1-specific ORR/PFS separately from the 13-gene negative hyper-selection panel (RAS/BRAF/EGFR/PIK3CA/MAP2K1/MET/RET/ALK/ROS1/NTRK/NF1/FGFR mutations and HER2 amplification); Figure 4C reported statistically significant post-progression enrichment only for KRAS (P < 0.001, q = 0.002) and EGFR ECD (P = 0.01, q = 0.22). [Otto grounding 2026-12-28]: Grounded via SRI Name Resolver + Node Normalizer, EBI OLS4 (MONDO/UBERON), and nf1_core_cache (NCBIGene:4763 NF1, MONDO:0005575 colorectal cancer for mCRC, UNII:PQX0D8J21J cetuximab, CLINICALTRIALS:NCT05312398 CAPRI-2 GOIM, NCBIGene:3845 KRAS, NCBIGene:673 BRAF; context NCBITaxon:9606 Homo sapiens, UBERON:0001969 blood plasma; assay_id left null as FoundationOne Liquid CDx lacks an exact OBI term; FOLFIRI multi-drug regimen retained in text). RTX-KG2 edge check NCBIGene:4763|MONDO:0005575 returned 0 existing edges."
 }
