@@ -4434,3 +4434,4 @@
 | Song L, Jiang Z, Cui J et al. (2022) Front Surg — sporadic non-NF1 solitary pancreatic neurofibroma case report in a 35-year-old male imaged with CEUS and MRI (PMC9022114 full text read; no ErratumIn; patient explicitly had no family history of NF1, no café-au-lait spots or subcutaneous nodules, and was ruled out for NF1; no NF1 genetic testing or primary NF1 biology/clinical outcomes reported; NF1 mentioned only in background/discussion and Table 1 of prior pancreatic neurofibroma cases; out of scope, 0 NF1 claims) | 35465421 | 0 | 2026-12-27 | 0 claims |
 | Yalikun et al. (2022) Front Surg | 35656087 | 7 | 2026-12-27 | 7795580c, 42cf3914, 7e0f7166, 3b2b443d, ac228ae4, c8d8e630, edb49dba |
 | Leggett LR, Alexis F, Agarwal N et al. (2022) Cureus | 35475080 | 3 | 2026-12-27 | 8608367a, 7176b647, dfe1a853 |
+| Allen et al. (2022) | 35455544 | 5 | 2026-12-27 | c8a1a6dd, 84b0eded, 685dc3a9, ede6cf65, b93bd945 |
