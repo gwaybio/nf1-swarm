@@ -4552,3 +4552,4 @@
 | Coleman DM et al. (2020) J Vasc Surg | 32276020 | 7 | 2026-12-27 | f062e3c9, ea40cefb, 78b4684d, 47489b75, 66b62339, f0c13471, 8b028d7b |
 | Jacobson et al. (2020) BMJ Case Rep | 32269049 | 1 | 2026-12-27 | c8fd3c6c |
 | Pattwell SS et al. (2020) Case Rep Pathol | 32082673 | 4 | 2026-12-27 | dda5a8ea, 9299efc1, 8c5f6f02, 48c36d67 |
+| Leite C et al. (2020) — J Surg Case Rep | 32153765 | 3 | 2026-12-27 | e65cccab, 6a1a38fb, d2b0a5b3 |
