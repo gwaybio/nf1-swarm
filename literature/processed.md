@@ -4226,3 +4226,4 @@
 | Ahmed S, Fernandez Olivera M, Hulsman L et al. (2025) — Plast Reconstr Surg Glob Open | 40406628 | 4 | 2026-12-27 | pending_35999efb, pending_d6ded303, pending_fef55907, pending_97900fa1 |
 | Athar ZM, Arshad M, Davis G et al. (2025) | 40351908 | 3 | 2026-12-27 | a0be7eee, 213d7f03, e401e769 |
 | Washington CC, M De Leon K, Cooley Coleman JA et al. (2025) J Community Genet — abstract-only (PMC12401793 publisher XML restricted) | 40448891 | 2 | 2026-12-27 | 59fb3921, 5f680cd4 |
+| Ramineni et al. (2025) Int J Surg Pathol | 40405809 | 6 | 2026-12-27 | pending_2c6dc974, pending_be124189, pending_dcc85d19, pending_1d652f9b, pending_5c239d0e, pending_43205ca1 |
