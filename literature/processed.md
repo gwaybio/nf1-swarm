@@ -4479,3 +4479,4 @@
 | Valencic E, Da Lozzo P, Tornese G et al. (2021) — Front Pediatr | 34485194 | 7 | 2026-12-27 | pending_988f25fa, pending_3d29eb96, pending_9d746450, pending_c9f08231, pending_33f80f44, pending_d5230c76, pending_0b08c8c3 |
 | Liu Y, Yang G, Zhu G et al. (2021) | 34446041 | 5 | 2026-12-27 | 3550a48c, 93525174, 5f957392, e5ee15fe, 07b390c1 |
 | Gorbounova I et al. (2021) — JPGN Rep | 37205972 | 3 | 2026-12-27 | 1796ad90, c706c777, a4973a03 |
+| Davidson A, Beddoes P, Patel J et al. (2021) | 34651129 | 1 | 2026-12-27 | pending_c22e73e2 |
