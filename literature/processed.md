@@ -4176,3 +4176,4 @@
 | Kapur BM, Sarin SK, Anand CS et al. (1983) | 6417636 | 1 | 2026-12-27 | b9099e1b |
 | Eljack et al. (2010) | 20505022 | 4 | 2026-12-27 | pending_572c1c06, pending_e40734db, pending_b4763a9d, pending_c41e252d |
 | Kohanbash 2026 (Res Sq; non-NF1 RASopathy cohort) | 41646294 | 0 | 2026-12-27 | 0 claims |
+| Malaeb et al. (2026) Ann Hematol | 41636903 | 3 | 2026-12-27 | pending_e6f2777d, pending_960a9e4d, pending_8ac17ca0 |
