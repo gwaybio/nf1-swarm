@@ -5268,3 +5268,4 @@
 | Fernández-Gajardo et al. (2025) | 41044136 | 2 | 2026-12-28 | 7b80d72c, d7b25164 |
 | Ekinci et al. (2025) | 41142596 | 2 | 2026-12-28 | pending_72652aab, pending_79969cc3 |
 | Hu K, Liu CJ, Qin Z et al. (2025) | 41051921 | 6 | 2026-12-28 | 3867a1fe, 1cffb9c4, dab681b6, ea424c52, 6fee5ba5, 247842df |
+| Shim YS, Kim JH, Seo SS et al. (2025) Gynecol Oncol Rep | 40977829 | 2 | 2026-12-28 | pending_509b8f5a, pending_425ace67 |
