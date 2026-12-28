@@ -19,11 +19,11 @@ Two different things happen here, and we design them separately.
 
 | | Claim | Graph |
 |---|---|---|
-| What it is | One finding from one paper, as a validated JSON file in `claims/` | Derived property graph of entities and relationships (LadybugDB primary, Neo4j secondary mirror) |
+| What it is | One finding from one paper, as a validated JSON file in `claims/` | Derived property graph of entities and relationships (embedded LadybugDB, `knowledge-graph/nf1_kg.lbug`) |
 | Job | Hold everything needed to check the finding: verbatim quote, evidence type, context, who handled it, when | Make accepted knowledge traversable and fast to query |
 | Shape | Expressive: free text, quotes, findings that do not fit a triple | Strict: every edge joins grounded, typed entities |
 | Written by | Dirk extracts; Otto grounds; Archie verifies; Rey curates | Kim, only from accepted claims |
-| Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, `scripts/build_ladybug.py` & `scripts/build_graph.py` (migrations 001–013 frozen) |
+| Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, `scripts/build_ladybug.py` (migrations 001–013 frozen) |
 | State of design | **Decided** (Part A) | **Decided** (Part B: G1–G6, G9, B6; builder implemented 2026-12-11; G7–G8 open) |
 
 A claim moves Dirk → Otto → Rey → Kim, with Archie verifying when needed. Separately, Stan answers scientific questions from accepted claims as Assertions, each with a scope and a verdict; Agnes judges and accepts them. How Assertions are stored is open (#5650).
@@ -265,20 +265,18 @@ This work is done in PR #187 (issue #186), in four steps and a set of claim judg
 
 # Part B — The Graph
 
-Core graph decisions (`G1`–`G6`, `G9`, `B6`) are settled and implemented in `scripts/build_graph.py`; remaining open items (`G7`, `G8`) are marked below.
+Core graph decisions (`G1`–`G6`, `G9`, `B6`) are settled and implemented in `scripts/build_ladybug.py`; remaining open items (`G7`, `G8`) are marked below.
 The sections below describe what exists, then the questions that remain.
 
-## B1. Database — Decided
+## B1. Database — Decided (ADR: Neo4j retired in favor of LadybugDB, 2026-12-28)
 
-Two derived property graphs are built deterministically from `knowledge-graph/seeds/` and `claims/accepted/*.json` via the shared `load_inputs()` / `make_plan()` pipeline:
+**Decision:** Neo4j Community 5.x (`bolt://localhost:7687`) has been retired. Embedded **LadybugDB** (`knowledge-graph/nf1_kg.lbug`) is the sole compiled knowledge graph backend, rebuilt deterministically from `knowledge-graph/seeds/` and `claims/accepted/*.json` via `scripts/build_ladybug.py`.
 
-- **Primary — LadybugDB** (`knowledge-graph/nf1_kg.lbug`, embedded Cypher graph built by `scripts/build_ladybug.py`, ~36s with `--fts`, ~37s `--check`).
-- **Secondary mirror — Neo4j Community 5.x** (`bolt://localhost:7687`, Cypher, built by `scripts/build_graph.py`).
-
-The property graph model maps cleanly to biological entities and relationships, and both databases are agent-queryable via MCP.
-Only Kim writes to the live graphs.
-
-Constraints (carried over): Neo4j constraints and indexes live in `knowledge-graph/schema/`; both graphs are rebuilt deterministically from seeds and accepted claims (migrations 001–013 are frozen; G9); no new node label or edge type without a GitHub issue and Rey's approval.
+**Rationale:**
+- Zero Docker containers, zero JVM daemon, and zero database credentials (`NEO4J_PASSWORD` eliminated).
+- Fast deterministic full rebuilds (~35–40s with `--fts` BM25 full-text search index and all 14 verification checks; atomic swap into `knowledge-graph/nf1_kg.lbug`).
+- Full Cypher compatibility with our per-label node tables and `REL TABLE GROUP` edge schema (`node_schemas.yaml`, `edge_constraints.yaml`), queryable by agents via `scripts/mcp_oracle.py` and directly in Python.
+- Only Kim rebuilds the live graph; migrations 001–013 in `knowledge-graph/migrations/` remain frozen historical records (G9). No new node label or edge type without a GitHub issue and Rey's approval.
 
 ## B2. What exists today — under review
 
@@ -299,7 +297,7 @@ The `ABOUT` edge is retired.
 `knowledge-graph/seeds/` creates about 41 nodes and 17 relationships with no claim behind them: ontology scaffolding plus the two FDA approvals (selumetinib 2020-04-10, mirdametinib 2025-02-11), which were decided in #157 to stay as seed facts.
 
 **Context.**
-`scripts/build_graph.py` copies context fields from the claim file onto the `Claim` node (`G2b`, `node_schemas.yaml` v2.1); summary edges do not carry context.
+`scripts/build_ladybug.py` copies context fields from the claim file onto the `Claim` node (`G2b`, `node_schemas.yaml` v2.1); summary edges do not carry context.
 
 ## B3. Epistemic states — Proposed (earlier thinking)
 
@@ -342,7 +340,7 @@ Evidence type, strength, context and history are properties of the claim, never 
 3. A claim with a triple produces one edge, typed by its predicate, between the subject and object nodes.
    Claims with the same subject, predicate, object and polarity share that edge.
    The edge lists its `claim_ids`, and any summary value on it (such as a claim count) is recomputed from the claims.
-   Neo4j cannot link a node to a relationship, so the list is how an edge points to its evidence.
+   Property graphs cannot link a node to a relationship, so the list is how an edge points to its evidence.
 4. Context stays on the claim, not the edge.
    Claims from different organisms or assays share an edge, and a query that cares about context filters the claims.
 5. A claim without a triple produces no edge and is linked only to its entities (G4).
@@ -410,7 +408,7 @@ Biolink's knowledge levels have no strict order, so no merge rule is written bef
 Qualified predicates (predicate plus aspect and direction instead of a new predicate per case), the original wording of the source predicate, deprecation and replacement of nodes when terms merge or genes are renamed, and the schema version stored in the graph (RTX-KG2 does this).
 
 **G8. Graph versus lookup database.**
-The derived graphs (LadybugDB primary, Neo4j secondary) hold claims and entities; a SQLite lookup holds papers only.
+The derived graph (embedded LadybugDB, `knowledge-graph/nf1_kg.lbug`) holds claims and entities; a SQLite lookup holds papers only.
 The line between them is implicit (#174).
 
 **G9. Can the graph be rebuilt from the claim files? — Decided (2026-12-10), built (2026-12-11).**
@@ -418,7 +416,7 @@ Yes: the graph must be buildable from the claim files (with the seeds), so the c
 The migrations stay as the record of how the graph was built, and matter less once the build process is established.
 As new knowledge arrives the graph is rebuilt, and each build is a version, so the history of the graph is kept.
 This is the RTX-KG2 convention, where each build is versioned and regenerated.
-Verified: two builds from an empty database are identical, `build_graph.py --check` reports whether the running graph equals a fresh build, and the live graph was replaced by the first build on 2026-12-11.
+Verified: two builds from an empty database are identical, `build_ladybug.py --check` reports whether the existing `.lbug` file equals a fresh build, and the live graph was first built deterministically on 2026-12-11 (and standardized solely on LadybugDB on 2026-12-28).
 A new accepted claim reaches the graph at the next rebuild; there is no incremental writer.
 A version is a git tag on the claim files and the builder, with the build deterministic, so a version is rebuilt from the tag; this borrows the RTX-KG2 convention of versioned builds.
 When to tag is not decided yet: the project is in alpha, and versioning is done simply when the time is right, with no trigger or harness now.
@@ -530,5 +528,5 @@ The specifications:
 ## Schema versioning
 
 Numbered Cypher migrations `001`–`013` in `knowledge-graph/migrations/` are frozen historical records and are never replayed (`G9`, `knowledge-graph/migrations/README.md`).
-Current Neo4j constraints and indexes live in `knowledge-graph/schema/*.cypher` (idempotent `IF NOT EXISTS`).
-`scripts/build_graph.py --apply --schema` applies `knowledge-graph/schema/*.cypher` and deterministically rebuilds the graph from `knowledge-graph/seeds/` and `claims/accepted/*.json`.
+LadybugDB node and relationship tables are generated directly from `scientific-governance/scientific-claim-rules/node_schemas.yaml` and `edge_constraints.yaml` on every build.
+`uv run --extra ladybug python scripts/build_ladybug.py --fts` deterministically rebuilds `knowledge-graph/nf1_kg.lbug` from `knowledge-graph/seeds/` and `claims/accepted/*.json`, runs all 14 verification checks, builds the BM25 FTS index, and atomically swaps the file into place.

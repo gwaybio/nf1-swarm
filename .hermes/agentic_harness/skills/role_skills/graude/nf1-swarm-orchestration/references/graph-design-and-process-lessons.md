@@ -16,8 +16,8 @@
 - Before relaying an agent's graph 'consistency fix', ask what it does to the temporal arc of knowledge: a fix that moved the only record of an approval to 'in trials' was a regression of knowledge.
 
 ## Applying changes to the live graph
-- The graph is rebuilt in full from the seeds and `claims/accepted` by `scripts/build_graph.py` (DESIGN.md G9); migrations 001 to 013 are the frozen record and nothing replays them. A rebuild keeps only the two Counter nodes. Rehearse on a scratch instance first, then a live dry run, then the apply, each with Gregory's go; schema first (`--schema-only`), because the old name constraints block the build. Rehearsals on a scratch instance miss old constraints: load the export with them.
-- The claim file is the source; an edit reaches the graph at the next rebuild, and `build_graph.py --check` reports whether the running graph equals a fresh build.
+- The graph (`nf1_kg.lbug`, gitignored default output) is rebuilt in full from the seeds and `claims/accepted` by `scripts/build_ladybug.py --fts` (DESIGN.md G9); migrations 001 to 013 are the frozen record and nothing replays them. Rehearse schema changes with `--output /tmp/nf1_preview.lbug` first and send the report to Gregory before updating the live `.lbug` file.
+- The claim file is the source; an edit reaches the graph at the next rebuild, and `scripts/build_ladybug.py --check` reports whether the existing `.lbug` file equals a fresh build.
 - A yeast gene is a valid Gene node: node_schemas.yaml v2.0 keys Gene on its NCBIGene `id` and `hgnc_id` is optional. Organism-tagged nodes are a tracked low-priority issue.
 
 ## Git / process pitfalls

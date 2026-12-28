@@ -2,11 +2,11 @@
 
 ## Architectural decision (settled)
 
-**Neo4j = claims only. SQLite = paper tracking only.**
+**LadybugDB = claims only. SQLite = paper tracking only.**
 
-Neo4j stays strictly focused on the knowledge graph — Claims, entities, typed edges. No Paper nodes in Neo4j.
+LadybugDB stays strictly focused on the knowledge graph — Claims, entities, typed edges. No Paper nodes in LadybugDB.
 
-Rationale: paper tracking is pipeline provenance, not scientific knowledge. Mixing it into Neo4j conflates two distinct concerns. SQLite is always available (no daemon dependency), zero-latency, grep-able from shell, and simple to maintain.
+Rationale: paper tracking is pipeline provenance, not scientific knowledge. Mixing it into the knowledge graph conflates two distinct concerns. SQLite is always available (no daemon dependency), zero-latency, grep-able from shell, and simple to maintain.
 
 `claims/provenance.csv` is deprecated once the SQLite papers table is seeded — the PMID→claim relationship already lives in each claim JSON's `source_pmid` field and is queryable via `grep -l '"source_pmid": "32187457"' claims/accepted/*.json`.
 
@@ -26,7 +26,7 @@ CREATE TABLE papers (
 );
 ```
 
-No `claims` table — claim deduplication is handled by Neo4j natively via CURIE identity on entity nodes.
+No `claims` table — claim deduplication is handled by LadybugDB natively via CURIE identity on entity nodes.
 
 ## Agent query interface
 
@@ -70,7 +70,7 @@ No scheduled job maintains `reading_queue.json`, and the file does not exist in 
 - #65: `source_quote` field on claims schema — Emily, scientific governance (PR); PR #72 open
 - #80: Tier 3 semantic validation (SRI Node Normalizer at Kim's write time) — Emily, queued
 - #81: CI focused validation (changed claims only) — Emily, queued
-- #82: Provenance integrity check (Neo4j vs JSON diff, daily-health.yml) — Emily, queued
+- #82: Provenance integrity check (LadybugDB vs JSON diff, daily-health.yml) — Emily, queued
 
 ## Status dashboard
 

@@ -14,18 +14,18 @@ Known-good knowledge graph states for approval testing.
 Order matters.
 `--check` compares the live graph with the **latest approved snapshot**, so it must run *before* a new snapshot is captured: once a new assertion has been captured into the latest snapshot, `--check` reports it as `PASS` instead of `NEW` and the review signal is lost.
 
-Both `NEO4J_URI` and `NEO4J_PASSWORD` are required in the environment (neither has a default).
+By default, `approval_checker.py` opens `knowledge-graph/nf1_kg.lbug` (or `$NF1_LADYBUG_PATH` / `--db <PATH>`) in read-only mode — no database daemon or credentials are required.
 
 ```bash
 CHECKER=scientific-governance/claim-validation-harness/approval_checker.py
 SNAPDIR=scientific-governance/approved-graph-snapshots
 
-# 1. Check the live graph against the latest approved snapshot.
+# 1. Check the compiled LadybugDB graph against the latest approved snapshot.
 #    NEW lines = assertions not yet approved; FAIL lines = regressions.
-NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python $CHECKER --check
+uv run --extra ladybug python $CHECKER --check
 
 # 2. Capture a CANDIDATE outside the approved directory (never straight over an approved snapshot).
-NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python $CHECKER --capture --output "$TMPDIR/candidate.json"
+uv run --extra ladybug python $CHECKER --capture --output "$TMPDIR/candidate.json"
 
 # 3. Produce the diff a human reviews (--check does not produce a graph diff).
 latest=$(ls $SNAPDIR/snapshot_*.json | sort | tail -1)
@@ -41,5 +41,5 @@ Use `--output`, not shell redirection.
 `--capture > snapshot.json` truncates an existing snapshot before the checker even starts, so a failed capture would destroy it.
 `--output` writes a temp file in the same directory as the snapshot, validates it as JSON, and only then atomically replaces the target; if anything fails, the existing snapshot is left untouched.
 
-`--capture` exits non-zero (code 2) with an error on stderr when Neo4j is not running.
-`--check` and the default mode still skip successfully in that case so CI without Neo4j stays green.
+`--capture` exits non-zero (code 2) with an error on stderr when the LadybugDB file is missing or `ladybug` is unavailable.
+`--check` and the default mode still skip successfully in that case so environments without a built `.lbug` file stay green.

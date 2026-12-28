@@ -155,17 +155,16 @@ def _rebuild() -> None:
 ```
 
 ## TYPE_CHECKING guard for optional or runtime-unavailable imports
-When a dependency is optional but only needed for type annotations, `try/except ImportError` with `ClassName = None` causes Pyright errors. Use `TYPE_CHECKING` with `from __future__ import annotations`:
+When an optional dependency (such as `--extra mcp` or `--extra docs`) is only needed for type annotations, `try/except ImportError` with `ClassName = None` causes Pyright errors. Use `TYPE_CHECKING` with `from __future__ import annotations`:
 ```python
 from __future__ import annotations
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-    from neo4j import Session  # only imported by type checker, never at runtime
+    from mcp.server.fastmcp import FastMCP  # only imported by type checker, never at runtime
 
-def accept_claim(pending_id: str, session: Session) -> str:
+def register_tools(server: FastMCP) -> None:
     ...
 ```
-Also guard against None returns: `neo4j.Result.single()` returns `Optional[Record]`. Subscripting directly crashes; always check and raise a clear error.
 
 ## String-keyed caches: use full-text keys, not truncated prefixes
 Truncating a cache key to N characters causes silent collisions when two distinct inputs share an N-character prefix:

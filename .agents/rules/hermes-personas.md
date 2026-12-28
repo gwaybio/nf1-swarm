@@ -18,7 +18,7 @@ This repository's canonical agent definitions live in `.hermes/` and `AGENTS.md`
 | `stan` | Assertions from accepted claims | `.hermes/profiles/stan/SOUL.md` | `nf1-assess-evidence` |
 | `rey` | PI-level claim curation | `.hermes/profiles/rey/SOUL.md` | `nf1-curate-claims` |
 | `agnes` | Assertion curation (design stage) | `.hermes/profiles/agnes/SOUL.md` | `nf1-curate-assertions` |
-| `kim` | Neo4j knowledge graph migrations & writes | `.hermes/profiles/kim/SOUL.md` | `nf1-graph-migrations` |
+| `kim` | LadybugDB knowledge graph migrations & writes | `.hermes/profiles/kim/SOUL.md` | `nf1-graph-migrations` |
 | `emily` | Scientific infra, validators, seeds | `.hermes/profiles/emily/SOUL.md` | `git-commit-and-ci-editing` |
 | `milo` | GitHub / DevOps / agentic harness | `.hermes/profiles/milo/SOUL.md` | `nf1-swarm-operations` |
 
@@ -35,7 +35,7 @@ When the user asks you to act as one of these agents (e.g., "run as Dirk"):
 
 ## Orchestrating the Swarm (Graude in Antigravity)
 
-Durable swarm state lives in git, GitHub issues/PRs, `claims/`, SQLite, and Neo4j—not inside Hermes—so Antigravity can run Graude's full routing loop (`Dirk -> Otto -> [Archie] -> Rey -> Kim -> [Stan]`) using Antigravity's native dispatch primitives in place of Hermes `message_agent`:
+Durable swarm state lives in git, GitHub issues/PRs, `claims/`, `assertions/`, SQLite, and LadybugDB—not inside Hermes—so Antigravity can run Graude's full routing loop (`Dirk -> Otto -> [Archie] -> Rey -> Kim -> [Stan]`) using Antigravity's native dispatch primitives in place of Hermes `message_agent`:
 
 - **Interactive team (`/swarm`):** The coordinator runs as `graude` (read `.hermes/profiles/graude/SOUL.md` and load `nf1-swarm-orchestration`) and spawns specialists by persona name (`dirk`, `otto`, `archie`, `stan`, `rey`, `kim`, `emily`, `milo`).
 - **Lightweight delegation (no `/swarm`):** Acting as `graude`, use `define_subagent` / `invoke_subagent` and `send_message` to dispatch isolated specialists.

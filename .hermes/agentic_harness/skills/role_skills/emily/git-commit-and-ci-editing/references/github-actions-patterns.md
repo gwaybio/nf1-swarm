@@ -4,8 +4,8 @@
 
 A shared top-level `concurrency: group: ci-${{ github.ref }}` with
 `cancel-in-progress: true` cancels ALL jobs on a new push. If one job is fast
-(~30s) and another is slow (~90s — e.g. Docker image pull), rapid pushes always
-cancel the slow job.
+(~30s) and another is slower (~3m — e.g. full-corpus graph build & check), rapid
+pushes always cancel the slower job.
 
 Fix: **remove the top-level concurrency block** and add per-job `concurrency:`
 under each job's `runs-on:` line:
@@ -17,37 +17,7 @@ jobs:
     concurrency:
       group: ci-validate-${{ github.ref }}
       cancel-in-progress: true
-
-  graph-health:
-    runs-on: ubuntu-latest
-    concurrency:
-      group: ci-graph-${{ github.ref }}
-      cancel-in-progress: true
 ```
-
-## Caching a Docker image across runs
-
-Pulling fresh each run adds ~60–120s. Cache as a tar file; place immediately
-after the step that sets the image tag in `$GITHUB_ENV`:
-
-```yaml
-- name: Cache Neo4j Docker image
-  uses: actions/cache@v4
-  with:
-    path: /tmp/neo4j-image.tar
-    key: neo4j-${{ env.NEO4J_VERSION }}-community
-
-- name: Load or pull Neo4j image
-  run: |
-    if [ -f /tmp/neo4j-image.tar ]; then
-      docker load -i /tmp/neo4j-image.tar
-    else
-      docker pull neo4j:${{ env.NEO4J_VERSION }}-community
-      docker save neo4j:${{ env.NEO4J_VERSION }}-community -o /tmp/neo4j-image.tar
-    fi
-```
-
-Version in cache key ensures a version bump invalidates the cache automatically.
 
 ## Permissions for jobs that commit and push
 
