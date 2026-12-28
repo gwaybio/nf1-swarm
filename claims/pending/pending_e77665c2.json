@@ -7,7 +7,33 @@
   "source_year": 2023,
   "source_date": "2023-01-09",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:93X55PE38X",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +45,22 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral nerve",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001021",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +74,5 @@
   "knowledge_level": "observation",
   "source_quote": "142 patients were included (42 syndromic and 100 sporadic); schwannoma was the predominant histology, followed by neurofibroma (17 neurofibroma e 12 plexiform neurofibroma) and MPNST. Bright fluorescence was present in all cases of schwannomas and neurofibromas, although with a less homogeneous pattern, whereas it was significantly less evident for malignant PNST; perineurioma and hybrid nerve sheath tumors were characterized by a faint fluorescence enhancement.",
   "assay": "intraoperative sodium fluorescein fluorescence visualization (1 mg/kg i.v., YELLOW 560 filter)",
-  "notes": "Methods (Surgical protocol): 1 mg/kg i.v. sodium fluorescein injected immediately after anesthesia induction; subjective surgeon grading under YELLOW 560 filter (Pentero 900). Table 1: 10/17 neurofibromas and 8/12 plexiform neurofibromas were NF1-associated."
+  "notes": "Methods (Surgical protocol): 1 mg/kg i.v. sodium fluorescein injected immediately after anesthesia induction; subjective surgeon grading under YELLOW 560 filter (Pentero 900). Table 1: 10/17 neurofibromas and 8/12 plexiform neurofibromas were NF1-associated. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — intraoperative fluorescence visualization observation; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): UNII:93X55PE38X (FLUORESCEIN SODIUM; parent free acid CHEBI:31624), MONDO:0016755 (neurofibroma), MONDO:0003304 (plexiform neurofibroma), MONDO:0002546 (schwannoma), MONDO:0002547 (nerve sheath neoplasm). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve), assay_id=null (no OBI term for YELLOW 560 SF fluorescence visualization), ECO:0000180 verified. RTX-KG2c check (2026-12-28): 0 existing edges for UNII:93X55PE38X or CHEBI:31624 with MONDO:0016755, MONDO:0003304, or MONDO:0002546. Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py (NCBITaxon, UBERON, ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, RTX-KG2c PloverDB."
 }
