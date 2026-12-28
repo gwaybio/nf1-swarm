@@ -5093,3 +5093,4 @@
 | Schaefer et al. (2017) Nat Commun | 28270683 | 8 | 2026-12-28 | 504aaa7a, 9aba18b0, 7e71367e, c0d72754, 782a09bf, 10f5eaf2, cea15320, d62e10a0 |
 | Fell SM, Li S, Wallis K et al. (2017) — Genes Dev | 28637693 | 3 | 2026-12-28 | 46877367, 37744dde, 8f3c97b4 |
 | Choudhary et al. (2017) — Plexiform Neurofibroma Overlying Giant Cafe-au-lait Macule | 28405569 | 2 | 2026-12-28 | dacd2437, badf2fc7 |
+| Traoré B, Fofana Y (2017) — Pan Afr Med J | 28491213 | 2 | 2026-12-28 | pending_fd466769, pending_89d43740 |
