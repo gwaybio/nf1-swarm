@@ -4184,3 +4184,4 @@
 | Hashem AM, Phuyal D (2026) — Plast Reconstr Surg Glob Open | 41497539 | 2 | 2026-12-27 | pending_12a82f00, pending_b95e4934 |
 | Maleknia et al. (2025) Surg Neurol Int | 41625089 | 5 | 2026-12-27 | 77bf1aea, 15d5d057, d18f02d2, b3360dc5, 4753ae82 |
 | Dietz et al. (2025) J Spine Surg | 41509831 | 1 | 2026-12-27 | eb2b3950 |
+| Bekiesińska-Figatowska et al. (2025) — Pol J Radiol | 41584556 | 4 | 2026-12-27 | 32b3d97d, a32e0b6f, b27ac8de, 838e72ab |
