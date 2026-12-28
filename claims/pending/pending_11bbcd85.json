@@ -8,7 +8,33 @@
   "source_date": "2026-03-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016681",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0850335",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "semantic_triple": null,
@@ -18,17 +44,22 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -45,5 +76,5 @@
   "independence_flags": [
     "pooled_multi_cohort_includes_OHSU_TCGA_PMID_39476147_PMID_39560080"
   ],
-  "notes": "Combined cohort of 90 gliosarcomas vs 409 IDH-wildtype non-sarcomatous glioblastomas across OHSU, Chen et al. (PMID:39476147), Lucas et al. (PMID:39560080), and TCGA (Results, 'Gliosarcoma is enriched for EGFR-unaltered tumors with NF1 and PTEN alterations', Table 1). The paper additionally reports 33.3% sensitivity, 98.8% specificity, 40.0% PPV, and 86.8% NPV for this constellation in GSC (note: from 30/90 and 15/409, direct 2x2 specificity would be 96.3% and PPV 66.7%, while NPV matches 86.8%)."
+  "notes": "Combined cohort of 90 gliosarcomas vs 409 IDH-wildtype non-sarcomatous glioblastomas across OHSU, Chen et al. (PMID:39476147), Lucas et al. (PMID:39560080), and TCGA (Results, 'Gliosarcoma is enriched for EGFR-unaltered tumors with NF1 and PTEN alterations', Table 1). The paper additionally reports 33.3% sensitivity, 98.8% specificity, 40.0% PPV, and 86.8% NPV for this constellation in GSC (note: from 30/90 and 15/409, direct 2x2 specificity would be 96.3% and PPV 66.7%, while NPV matches 86.8%). [Otto 2026-12-28] Grounded via SRI Name Resolver / Node Normalizer (accessed 2026-12-28; edge_constraints.yaml v2.2): NF1=NCBIGene:4763, PTEN=NCBIGene:5728, EGFR=NCBIGene:1956, gliosarcoma=MONDO:0016681, IDH-wildtype glioblastoma=MONDO:0850335, Homo sapiens=NCBITaxon:9606, brain=UBERON:0000955, ECO:0000180 (clinical study evidence). Claim-only (semantic_triple: null per DESIGN.md A7) because the subject is a composite three-gene molecular constellation (combined NF1 and PTEN alterations in an EGFR-unaltered tumor) compared across gliosarcoma and glioblastoma; no single Biolink predicate captures this composite multi-gene pattern. RTX-KG2 edge check (2026-12-28): NCBIGene:4763 -> MONDO:0016681 (0 edges); NCBIGene:5728 -> MONDO:0016681 (0 edges); NCBIGene:1956 -> MONDO:0016681 (0 edges)."
 }
