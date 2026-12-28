@@ -14,34 +14,56 @@
   "source_tier": "primary",
   "source_quote": "The most frequent glioma-associated variants included TP53 (n = 65), NF1 (n = 35), PDGFRA (n = 28), and EGFR (n = 18; Supplementary Fig. S4A).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant glioma",
+    "object_id": "MONDO:0100342"
+  },
   "bel_notation": null,
-  "notes": "Context anchored from Results (Somatic mutational landscape of TYA HGG subgroups): \"WES data were available in 107/207 cases (Fig. 4; Supplementary Table S4).\" Cohort defined in Materials and Methods (Cases): \"Patients were selected according to age (>=13 to <=30 years old) and diagnosis [IDH/H3 wild-type (WT) glioma, WHO grade 2, 3, or 4].\" Aligned to hg19; matched germline DNA available for 27/107 WES cases.",
+  "notes": "Context anchored from Results (Somatic mutational landscape of TYA HGG subgroups): \"WES data were available in 107/207 cases (Fig. 4; Supplementary Table S4).\" Cohort defined in Materials and Methods (Cases): \"Patients were selected according to age (>=13 to <=30 years old) and diagnosis [IDH/H3 wild-type (WT) glioma, WHO grade 2, 3, or 4].\" Aligned to hg19; matched germline DNA available for 27/107 WES cases. | Grounded by Otto on 2026-12-28: NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0100342 (malignant glioma, exact MONDO synonym high-grade glioma; cohort spans both pediatric-type and adult-type TYA IDH-/H3-wildtype HGG subgroups). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001017, assay_id=OBI:0002118 (exome sequencing assay). RTX-KG2c check (2026-12-28): 0 edges for NCBIGene:4763 -> MONDO:0100342. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-28), EBI OLS4 (MONDO, UBERON, OBI, ECO) & NCBI Taxonomy (via identifier_lookups.py, 2026-12-28).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "central nervous system",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001017",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "whole-exome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
