@@ -4233,3 +4233,4 @@
 | Ali et al. (2024) | 40322141 | 3 | 2026-12-27 | 2965c465, d54d3db9, b41ee624 |
 | Manji GA, Stanton LJ, Hirbe AC et al. (2025) — JCO Oncol Adv | 40330144 | 9 | 2026-12-27 | pending_acc75027, pending_39f846fc, pending_c0d73bf0, pending_de7cb08a, pending_5d463221, pending_102072a7, pending_4593fea8, pending_bcad5b71, pending_5f375991 |
 | Hernández-Castañeda Y et al. (2025) | 40273417 | 2 | 2026-12-27 | 72969549, 7d7c8abc |
+| Klußmann M, Matijass M, Neundorf I (2025) Chembiochem | 40270247 | 2 | 2026-12-27 | 07891895, 052d472e |
