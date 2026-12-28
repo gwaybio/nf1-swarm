@@ -14,8 +14,34 @@
   "source_tier": "primary",
   "source_quote": "L'exploration chirurgicale note la présence d'une petite formation pédiculée de 4cm de diamètre sur la paroi externe du grêle à 2.5 m de l'angle de Treitz (D). Une résection grêlique emportant la tumeur est réalisée. L’étude histologique est en faveur de GIST. Le diagnostic d'une maladie de VRH est retenu devant les constats dermatologiques et l'atteinte familiale.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "HP:0100723",
+      "label": "Phenotype",
+      "name": "Gastrointestinal stroma tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0011719",
+      "label": "Disease",
+      "name": "gastrointestinal stromal tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,23 +51,28 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "small bowel",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002108",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "surgical exploration and histological examination",
   "assay_id": null,
   "variant": null,
-  "notes": "Single case report (French 'Image en medicine', n=1; PMC4236837). Earlier in the same paragraph, the patient is described as a 33-year-old male ('patient de 33 ans') presenting 1 week before admission with abdominal pain and subocclusive syndrome, with abdominal CT favoring GIST ('Une TDM réalisée est en faveur d'une GIST')."
+  "notes": "Single case report (French 'Image en medicine', n=1; PMC4236837). Earlier in the same paragraph, the patient is described as a 33-year-old male ('patient de 33 ans') presenting 1 week before admission with abdominal pain and subocclusive syndrome, with abdominal CT favoring GIST ('Une TDM réalisée est en faveur d'une GIST'). | Grounded by Otto on 2026-12-28: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE [biolink:has_phenotype] HP:0100723 (Gastrointestinal stroma tumor; SRI Node Normalizer maps HP:0100723 to canonical MONDO:0011719, both included in related_nodes for Disease and Phenotype coverage). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002108 (small intestine); assay_id left null (composite surgical exploration and histological examination). RTX-KG2c check (2026-12-28): 0 edges for MONDO:0018975|HP:0100723 and 0 edges for MONDO:0018975|MONDO:0011719. Grounding sources: scripts/batch_ground_lookup.py (SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB, local nf1_core_cache) queried 2026-12-28."
 }
