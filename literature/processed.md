@@ -4606,3 +4606,4 @@
 | Kok et al. (2019), JAMA Oncol | 30920605 | 4 | 2026-12-27 | 8d7afc04, 9e108752, e5aa5bc9, ca1f2535 |
 | Giudice et al. (2018) | 30271432 | 4 | 2026-12-27 | af5dd472, ce716a76, e2d80f43, c474af18 |
 | Qiao J, Xiao L, Xu L et al. (2018) BMC Musculoskelet Disord | 30068340 | 2 | 2026-12-27 | 2da799b9, ba9770c3 |
+| Guo X et al. (2018) J Vis Exp | 30199013 | 1 | 2026-12-27 | 8eda238a |
