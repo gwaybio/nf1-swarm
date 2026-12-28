@@ -5131,3 +5131,4 @@
 | Hinman et al. (2013) Nucleic Acids Res | 23525460 | 12 | 2026-12-28 | 4ab1e833, b06712c6, a833f0cf, 63062b39, 93413c68, 874e8cac, 47f61bb8, c232233f, 8b78a5dd, a0d51ed1, 9b76f234, a7daa511 |
 | Ali QE, Amir SH, Shafi M et al. (2013) Indian J Anaesth | 23716788 | 3 | 2026-12-28 | 290f8639, 678b854f, d7c4c4f2 |
 | Erkan EP, Breakefield XO, Saydam O (2011) Oncotarget — review/perspective on miRNA signature of NF2-related benign vestibular schwannomas and meningiomas (miR-7 targeting EGFR/Pak1/Ack1; upregulation of let-7d, miR-451, miR-23b, miR-29; PMC3260820 full text read; no ErratumIn; exclusively NF2/merlin schwannomas and meningiomas, zero mentions of NF1, neurofibromin, or neurofibromatosis type 1 anywhere in text or all 48 references; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 21454924 | 0 | 2026-12-28 | 0 claims |
+| Go et al. (2012) J Korean Neurosurg Soc | 23091673 | 5 | 2026-12-28 | 5dc56622, d578f50c, 2b2860f4, f61b78cd, 2d3c6ea3 |
