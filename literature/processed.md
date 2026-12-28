@@ -4924,3 +4924,4 @@
 | Telfer SV (1951) Glasgow Med J — biochemical changes in Recklinghausen's disease of the skeleton (osteitis fibrosa cystica / primary hyperparathyroidism; PMC5973128 full text read; no ErratumIn; NLM automated MeSH erroneously indexed under Neurofibromatosis 1 due to 'Recklinghausen's disease' homonym; zero NF1 patients, biology, or clinical data; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 14823408 | 0 | 2026-12-28 | 0 claims |
 | Anonymous (1966) Recognition of neurofibromatosis (Br Med J) | 4958466 | 3 | 2026-12-28 | pending_0e40b620, pending_7916e085, pending_efca10d0 |
 | Price LA (1967) Proc R Soc Med | 4962307 | 5 | 2026-12-28 | 545cfc4e, 1e852f1e, ba167b38, 7f761152, 3e7bcdb5 |
+| Langmaid & Daws (1958) J Neurol Neurosurg Psychiatry | 13514496 | 5 | 2026-12-28 | 295da3bf, d81914a0, ca8fa9fa, 04e34edc, dc685541 |
