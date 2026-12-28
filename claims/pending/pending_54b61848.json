@@ -10,7 +10,18 @@
   "source_year": 2025,
   "source_date": "2025-09-10",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005575",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +32,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,5 +58,5 @@
   "claim_text": "In a single-institution prospective observational cohort of 100 patients with advanced colorectal cancer undergoing comprehensive genomic profiling, NF1 alterations were not statistically significantly associated with overall survival after expert panel discussion in multivariate Cox regression adjusting for age, sex, TP53, SMAD4, and PTEN alterations (HR 1.16, 95% CI 0.36-3.78, P = 0.81).",
   "source_quote": "Table 5Multivaliate analysis of OS after EPHR (95% CI)P-valueAge  < 641 65 ≤0.69 (0.43–1.11)0.13Sex Female1 Male1.28 (0.80–2.05)0.29Genetic alterations TP531.95 (0.91–4.18)0.09 SMAD41.50 (0.76–2.95)0.25 PTEN0.77 (0.18–3.29)0.72 NF11.16 (0.36–3.78)0.81",
   "assay": "comprehensive genomic profiling (FoundationOne CDx, OncoGuide NCC Oncopanel, FoundationOne Liquid CDx, GenMineTOP); multivariate Cox proportional hazards regression",
-  "notes": "Multivariate Cox proportional hazards regression of OS after expert panel (EP) discussion in N=100 patients with advanced CRC (Results, para 4; Table 5, \"Multivaliate analysis of OS after EP\", adjusting for age <64 vs >=65, sex, TP53, SMAD4, PTEN, and NF1). Exact number of NF1-altered cases is not stated in the main text. Non-significance does not establish equivalence or absence of an effect; in univariate analysis NF1 had HR 14.8 (95% CI 3.96-55.1)."
+  "notes": "Multivariate Cox proportional hazards regression of OS after expert panel (EP) discussion in N=100 patients with advanced CRC (Results, para 4; Table 5, \"Multivaliate analysis of OS after EP\", adjusting for age <64 vs >=65, sex, TP53, SMAD4, PTEN, and NF1). Exact number of NF1-altered cases is not stated in the main text. Non-significance does not establish equivalence or absence of an effect; in univariate analysis NF1 had HR 14.8 (95% CI 3.96-55.1). [Otto grounding 2026-12-28: Grounded NF1 -> NCBIGene:4763 (Gene), colorectal cancer -> MONDO:0005575 (Disease), human -> NCBITaxon:9606 via SRI Name Resolver / SRI Node Normalizer (queried 2026-12-28) and ECO:0000180 (clinical study evidence) via identifier_lookups.py. Claim-only (semantic_triple: null) per DESIGN.md A7 because overall survival HR is a measured clinical outcome and a null statistical finding (P=0.81). Adjustment covariates (TP53, SMAD4, PTEN) omitted from related_nodes as non-focal model covariates. RTX-KG2 check (NCBIGene:4763|MONDO:0005575, queried 2026-12-28): 0 existing edges.]"
 }
