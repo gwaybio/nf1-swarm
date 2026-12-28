@@ -4154,3 +4154,4 @@
 | Ahn et al. (2016) — Case Rep Gastroenterol | 27920660 | 4 | 2026-12-27 | 3b73eacd, 57335410, 5d7c997c, 050e5de3 |
 | Mishra PK et al. (2015) J Clin Diagn Res | 25738048 | 2 | 2026-12-27 | be3f2296, be502bfe |
 | Kim DW et al. (2017) J Thorac Dis | 29221333 | 2 | 2026-12-27 | f1a3bd19, 25582c15 |
+| Kim CH (2013) | 23730615 | 4 | 2026-12-27 | 619f76e6, 9585b0b9, f709f1ee, 286e705f |
