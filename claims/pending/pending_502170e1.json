@@ -14,9 +14,26 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Molecular analysis showed only a NF1 mutation p. Y2285Tfs*5, with a low tumour mutational burden (1.0 Mutations/Mb).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant adrenal gland pheochromocytoma",
+    "object_id": "MONDO:0006288"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006288",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,18 +42,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "adrenal gland",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002369",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +68,5 @@
     "text": "p. Y2285Tfs*5",
     "reference_sequence": "not stated"
   },
-  "notes": "Case report (n=1, PMC12345389). Case Presentation (Clinical histology): '53-year-old woman' with 'no known underlying conditions'; (Histopathology): '12.3 cm yellow to red, solid adrenal tumour' with 'overall features were consistent with a phaeochromocytoma with high-risk features for metastasis', 'preserved SDHB and INI expression', 'Serum and urine catecholamines were negative', and 'modified GAPP (M-GAPP) Score of the lesions was high risk 9/10'. Subsequent clinical course included lung metastasis (wedge resection), imaging-detected metastases to lymph nodes, liver, spleen, spine, and pelvis, and ascitic fluid involvement; patient died 1 week after ascitic fluid drainage. Germline vs. somatic status of NF1 p. Y2285Tfs*5 and sequencing platform/reference sequence were not reported."
+  "notes": "Case report (n=1, PMC12345389). Case Presentation (Clinical histology): '53-year-old woman' with 'no known underlying conditions'; (Histopathology): '12.3 cm yellow to red, solid adrenal tumour' with 'overall features were consistent with a phaeochromocytoma with high-risk features for metastasis', 'preserved SDHB and INI expression', 'Serum and urine catecholamines were negative', and 'modified GAPP (M-GAPP) Score of the lesions was high risk 9/10'. Subsequent clinical course included lung metastasis (wedge resection), imaging-detected metastases to lymph nodes, liver, spleen, spine, and pelvis, and ascitic fluid involvement; patient died 1 week after ascitic fluid drainage. Germline vs. somatic status of NF1 p. Y2285Tfs*5 and sequencing platform/reference sequence were not reported. [Otto 2026-12-28] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (batch_ground_lookup.py, edge_constraints.yaml v2.2): NF1=NCBIGene:4763 (Gene), malignant adrenal gland pheochromocytoma=MONDO:0006288 (Disease), organism=NCBITaxon:9606, tissue=UBERON:0002369, evidence_type=ECO:0000180 (clinical study evidence, verified via identifier_lookups.py); assay ('molecular analysis') left unmapped (no specific OBI term). Variant p. Y2285Tfs*5 could not be normalized via variant_normalizer.py because no reference sequence was reported in the paper (position 2285 is downstream of c.4110 where NM_000267 and MANE Select NM_001042492.3 diverge). RTX-KG2 edge check (batch_ground_lookup.py): 0 matches returned for NCBIGene:4763|MONDO:0006288 and NCBIGene:4763|MONDO:0004975 (empty result may reflect absence or lookup limitation)."
 }
