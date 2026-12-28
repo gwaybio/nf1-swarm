@@ -5080,3 +5080,4 @@
 | Cannon A et al. (2018) Neurology | 29987133 | 7 | 2026-12-28 | de2a28f7, 3fb25c6b, 70ce9ad2, 4349944f, 8bedc4f6, 3b0195ad, 6dc14da0 |
 | Macpherson RE, Pratap S, Tyrrell H et al. (2018) Clin Sarcoma Res | 30116519 | 2 | 2026-12-28 | 986da4a7, c08a684a |
 | Melendez-Zajgla J, Mercado-Celis GE, Gaytan-Cervantes J et al. (2018) | 29459759 | 2 | 2026-12-28 | c1f019c4, 8caf046b |
+| Sumiyoshi et al. (2018) | 29575648 | 9 | 2026-12-28 | e7798901, 254afb10, 516dcb4a, 69b35e28, eb7b7e73, 80851dc1, bb63b0ff, 3ca9baa5, 1182da78 |
