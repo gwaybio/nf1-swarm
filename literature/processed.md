@@ -4133,3 +4133,4 @@
 | Mitts MR, Bradshaw-Rouse J, Heideman W (1991) — Mol Cell Biol | 1875942 | 4 | 2026-12-27 | c91fb02c, be0969a6, 3b82bf86, 77d88f65 |
 | Hyun JI et al. (2017) Korean J Intern Med | 26951918 | 2 | 2026-12-27 | e369bc72, 9cf4022e |
 | Cappella et al. (2008) J Orthop Traumatol | 19384614 | 4 | 2026-12-27 | pending_8eec336a, pending_bfc340af, pending_de08b39d, pending_16f38cca |
+| Tanaka et al. (1989) Mol Cell Biol | 2540426 | 9 | 2026-12-27 | 122bffdd, 34c52137, 4f010a0f, 56bf1262, e4e5882a, d0d89d1f, abbed62b, d6640235, 8a5b13da |
