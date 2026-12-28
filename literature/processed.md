@@ -4443,3 +4443,4 @@
 | Mao et al. (2022) BMC Musculoskelet Disord | 35443648 | 7 | 2026-12-27 | pending_5fef02bd, pending_b9c8a4c1, pending_613b9034, pending_c8882a44, pending_a24eea3c, pending_fe69bd19, pending_9746e3bf |
 | Devic et al. (2022) Eur Radiol Exp | 35301607 | 3 | 2026-12-27 | pending_a55a928e, pending_db1b5de9, pending_94c36a16 |
 | Mohd Ramli et al. (2021) | 35262048 | 3 | 2026-12-27 | cf4bbc44, 42a6b47c, 45737feb |
+| Greenblatt et al. (2022) | 35325978 | 9 | 2026-12-27 | f0958090, cc549e6d, 4584a2ae, 84848a7b, 51a54529, 99aedbd0, d07dda6b, c33c0983, 84dbd2b9 |
