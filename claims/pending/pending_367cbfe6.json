@@ -8,7 +8,28 @@
   "source_date": "2025-10-15",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16002",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,10 +56,13 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Differential expression analysis showed upregulation of multiple oncogenes on the Chr7 amplicon in mBT0309 compared to mBT0528, mBT1116, and WT NSCs (Figures 2D and 3B, Figure S3A and B, and Table S5). Interestingly, Igf2 was identified as the most upregulated gene in mBT0309 (Figure 3B).",
   "organism": "Mus musculus (C57BL/6J)",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "mBT0309",
   "cell_type": "brain tumor stem cell",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "genotype": "Trp53+/-/Nf1+/- (Trp53 and Nf1 LOH)",
   "assay": "RNA-sequencing (DESeq2 differential expression)",
-  "notes": "Bulk RNA-seq aligned to mm39 with Rsubread and analyzed with DESeq2 (n=3 per line, fold change >= |2|, q < 0.05; Figure 3A-B, Table S5)."
+  "assay_id": "OBI:0001271",
+  "notes": "Bulk RNA-seq aligned to mm39 with Rsubread and analyzed with DESeq2 (n=3 per line, fold change >= |2|, q < 0.05; Figure 3A-B, Table S5). [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer, NCBI Taxonomy, and EBI OLS4 (UBERON, OBI): mouse Igf2=NCBIGene:16002, Nf1=NCBIGene:18015, Trp53=NCBIGene:22059, brain neoplasm=MONDO:0021211, Mus musculus=NCBITaxon:10090, brain=UBERON:0000955, RNA-seq=OBI:0001271; mBT0309 lacks Cellosaurus accession; semantic_triple left null (claim-only differential expression finding). RTX-KG2 checked (NCBIGene:16002/3481|MONDO:0018177): 0 edges returned."
 }
