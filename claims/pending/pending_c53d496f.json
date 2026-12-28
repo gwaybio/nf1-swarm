@@ -21,16 +21,44 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +71,5 @@
   "assay": "targeted DNA next-generation sequencing (customized QiaSeq panel) and clinical imaging assessment (CT/MRI every 3 months)",
   "assay_id": null,
   "variant": null,
-  "notes": "Single pediatric patient (1 of 2 plexiform neurofibroma patients with Tier IA NF1 aberrations in the 304-patient extracranial solid tumor cohort; Table 3: \"Plexiform neurofibroma | 1 | 4.75%\" among 21 targeted therapy recipients). Exact selumetinib dose, duration, and NF1 variant HGVS were not specified in text or tables (Figure 1 graphic not machine-readable)."
+  "notes": "Single pediatric patient (1 of 2 plexiform neurofibroma patients with Tier IA NF1 aberrations in the 304-patient extracranial solid tumor cohort; Table 3: \"Plexiform neurofibroma | 1 | 4.75%\" among 21 targeted therapy recipients). Exact selumetinib dose, duration, and NF1 variant HGVS were not specified in text or tables (Figure 1 graphic not machine-readable). | Grounding (Otto, 2026-12-28, SRI Name Resolver + SRI Node Normalizer + NF1 core cache): selumetinib -> CHEBI:90227 (biolink:SmallMolecule), plexiform neurofibroma -> MONDO:0003304 (biolink:Disease; HP:0009732 normalizes to MONDO:0003304), NF1 -> NCBIGene:4763 (biolink:Gene), human -> NCBITaxon:9606. tissue_id left null (tumor identity belongs in MONDO, not UBERON). evidence_type ECO:0000180 verified (clinical study evidence). RTX-KG2 check (CHEBI:90227 | MONDO:0003304): 0 matches returned."
 }

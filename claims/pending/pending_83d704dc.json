@@ -21,16 +21,39 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +66,5 @@
   "assay": "targeted DNA next-generation sequencing (customized QiaSeq panel, Illumina MiSeq, >1000x coverage)",
   "assay_id": null,
   "variant": null,
-  "notes": "Cohort context: 2/2 plexiform neurofibroma cases among 304 pediatric extracranial solid tumor patients (median age 4.2 years, range 0-17.6; Table 1 footnote: \"plexiform neurofibroma (n = 2)\", Table 2: Tier IA in 2 benign tumors). Assay: customized QiaSeq targeted DNA NGS panel on FFPE tumor DNA (>1000x mean depth, VAF >5%; AMP/ASCO/CAP classification). Specific NF1 variant HGVS notations were not reported in the text or tables."
+  "notes": "Cohort context: 2/2 plexiform neurofibroma cases among 304 pediatric extracranial solid tumor patients (median age 4.2 years, range 0-17.6; Table 1 footnote: \"plexiform neurofibroma (n = 2)\", Table 2: Tier IA in 2 benign tumors). Assay: customized QiaSeq targeted DNA NGS panel on FFPE tumor DNA (>1000x mean depth, VAF >5%; AMP/ASCO/CAP classification). Specific NF1 variant HGVS notations were not reported in the text or tables. | Grounding (Otto, 2026-12-28, SRI Name Resolver + SRI Node Normalizer + NF1 core cache): NF1 -> NCBIGene:4763 (biolink:Gene), plexiform neurofibroma -> MONDO:0003304 (biolink:Disease; HP:0009732 normalizes to MONDO:0003304), human -> NCBITaxon:9606. tissue_id left null (tumor identity belongs in MONDO, not UBERON). evidence_type ECO:0000180 verified (clinical study evidence). RTX-KG2 check (NCBIGene:4763 | MONDO:0003304): 0 matches returned."
 }
