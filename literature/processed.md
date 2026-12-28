@@ -4890,3 +4890,4 @@
 | Martin DS, Stith J, Awwad EE et al. (1995) AJNR Am J Neuroradiol — MR in neurofibromatosis of the larynx (abstract-only; PMC8337676 XML publisher-restricted, AJNR 403 Cloudflare, EuropePMC 500) | 7793373 | 1 | 2026-12-28 | 5f5f7a0a |
 | Maraia et al. (1993) Mol Cell Biol | 7686619 | 1 | 2026-12-28 | pending_6b5bb4af |
 | Stone et al. (1993) Mol Cell Biol | 8246952 | 4 | 2026-12-28 | pending_4a77942b, pending_a22a80e7, pending_93644ec4, pending_5d539f7d |
+| Maekawa et al. (1994) Mol Cell Biol | 7935405 | 5 | 2026-12-28 | pending_fdd2af8b, pending_6a5f8d8f, pending_8b1d273d, pending_ac2a9909, pending_4179747c |
