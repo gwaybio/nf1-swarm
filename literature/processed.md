@@ -4223,3 +4223,4 @@
 | Chen T et al. (2025) — Clin Cosmet Investig Dermatol | 40463710 | 6 | 2026-12-27 | 061941ac, 2845aabb, 53c1bb61, 2e3307bd, 83abdaeb, 62152b3a |
 | Shern J et al. (2025) Res Sq | 40585258 | 18 | 2026-12-27 | pending_8e4e8333, pending_f5c3e825, pending_1ea994b0, pending_83a07d4e, pending_399dbc1e, pending_337ae0b7, pending_ae10a2cb, pending_3111ab58, pending_c47aeac4, pending_9d8c34b1, pending_4f4854f8, pending_e6b4ffd4, pending_b1fe945b, pending_cad9568a, pending_44b14ad2, pending_a60b5b1e, pending_0f505171, pending_243e4a08 |
 | Ouyang X, Li Y, Li X et al. (2025) | 40438280 | 5 | 2026-12-27 | 69940308, 93020280, 7a78a145, 3a1bbd14, 52d4f1d2 |
+| Ahmed S, Fernandez Olivera M, Hulsman L et al. (2025) — Plast Reconstr Surg Glob Open | 40406628 | 4 | 2026-12-27 | pending_35999efb, pending_d6ded303, pending_fef55907, pending_97900fa1 |
