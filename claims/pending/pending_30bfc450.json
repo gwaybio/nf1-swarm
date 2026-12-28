@@ -8,7 +8,28 @@
   "source_date": "2025-02-18",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Oncomine Comprehensive Assay v3 targeted next-generation sequencing (Ion Torrent S5 XL)",
   "claim_text": "In a retrospective single-institution cohort of 40 MAPK-altered gliomas, a young adult midline low-grade glioma with pilocytic astrocytoma histological phenotype (case #18) co-harboured H3 K27M, BRAF, and NF1 mutations.",
   "claim_type": "genetic_association",
@@ -31,6 +58,7 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "Paradoxically, two LGG displaying PA histological phenotype showed an H3 K27M mutation in association with a MAPK gene alteration (figure 2). Both occurred in young adults in midline locations and co-harboured more than one mutation: K27M/BRAF/NF1 (case #18) and K27M/FGFR1/NF1 (case #37) (figure 4).",
   "tissue": "thalamus",
-  "notes": "From Kuwait single-institution retrospective cohort (2018-2023, n=272 sequenced gliomas, 40 MAPK-altered; Methods: 'Oncomine Comprehensive Assay v3 (OCAv3)'). Figure 4A-C and Table 3 (case #18) specify left thalamus location, BRAF V600E mutation, adjuvant RT and temozolomide, and 11.2 months follow-up (lost to follow-up); the specific NF1 variant is not stated in text or tables.",
+  "tissue_id": "UBERON:0001897",
+  "notes": "From Kuwait single-institution retrospective cohort (2018-2023, n=272 sequenced gliomas, 40 MAPK-altered; Methods: 'Oncomine Comprehensive Assay v3 (OCAv3)'). Figure 4A-C and Table 3 (case #18) specify left thalamus location, BRAF V600E mutation, adjuvant RT and temozolomide, and 11.2 months follow-up (lost to follow-up); the specific NF1 variant is not stated in text or tables. [Otto 2026-12-28] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (NCBIGene:4763, NCBIGene:673, MONDO:0021637, MONDO:0016691, NCBITaxon:9606, UBERON:0001897; ECO:0000180 verified). Kept claim-only (semantic_triple: null, DESIGN.md A7) because no Biolink predicate cleanly captures a single-case 3-gene co-mutation observation (H3 K27M/BRAF/NF1). H3 K27M is not mapped to a specific H3 gene CURIE (e.g., H3-3A vs H3C2) as the histone H3 gene is not specified. RTX-KG2 queries for NCBIGene:4763|MONDO:0016691 and NCBIGene:4763|MONDO:0021637 returned 0 matches (may reflect empty/unavailable endpoint response).",
   "pending_id": "30bfc450"
 }
