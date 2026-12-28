@@ -5221,3 +5221,4 @@
 | Kang et al. (2026) J Korean Med Sci | 41807027 | 4 | 2026-12-28 | 490315f8, 787a24fa, 9fbb2862, 561b9c7b |
 | Ekinci et al. (2026) | 41898157 | 2 | 2026-12-28 | 39ace865, e2106d6f |
 | Yatawara L, Hewavithana B, Ramanayake AP et al. (2026) — Breast Cancer (Auckl) | 41783385 | 2 | 2026-12-28 | c11b6be8, 12ac966e |
+| Martins et al. (2026) Sci Rep | 41781451 | 17 | 2026-12-28 | 6080402f, 28583dc0, 137e251b, c2431461, af8e13c8, dfae4c8d, ec54fd09, 6a3b41d8, b18b16bb, 56f64d4e, a42df24e, 5c1f30f3, 471a861a, 83991174, cf929780, 8ff273e0, fe2e97fb |
