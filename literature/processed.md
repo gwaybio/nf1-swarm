@@ -5374,3 +5374,4 @@
 | Li XY, Wang PY, Wang QJ et al. (2024) — JOR Spine | 39713086 | 1 | 2026-12-28 | pending_0403f9ab |
 | Bansal R, Adeyelu T, Elliott A et al. (2024) — JCO Precis Oncol | 39637336 | 3 | 2026-12-28 | 31981df6, f3426ab9, 6b8a5f8a |
 | Cokpinar et al. (2024) — J Clin Med | 39685930 | 5 | 2026-12-28 | pending_6e683da6, pending_1e9bf074, pending_27efcf9a, pending_33690964, pending_33a6e6ea |
+| Lider-Burciulescu et al. (2024) | 39673085 | 4 | 2026-12-28 | pending_38a8b2a5, pending_8b068862, pending_ac64d494, pending_b2e0b8e1 |
