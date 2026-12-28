@@ -13,12 +13,35 @@
   "source_tier": "primary",
   "source_quote": "Finally, exonic SNVs and indels likely to be pathogenic were included in the analysis. The most prevalent mutations were found in phosphatase and tensin homolog (PTEN, 23%), TP53 (17%), EGFR (14%), NF1 (9%) and lysine methyltransferase 2D (KMT2D, 8%).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012174",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glioblastoma tumor",
   "assay": "170-gene targeted DNA panel sequencing",
   "curation_history": [
@@ -26,7 +49,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "EORTC-26101 randomized phase II/III trial biomarker cohort (n = 380 of 596 patients; secondary endpoint without biomarker power calculation). Results section 'Prognostic effect of recurrent mutations in glioma' states 'in the full EORTC-26101 biomarker cohort (n = 380)' and Methods 'DNA panel sequencing' states 'panel consisting of 170 genes recurrently altered in brain tumors' from FFPE tissue (64.5% primary tumor, 0.5% reoperation, 35.0% undocumented; Table 1)."
+  "notes": "EORTC-26101 randomized phase II/III trial biomarker cohort (n = 380 of 596 patients; secondary endpoint without biomarker power calculation). Results section 'Prognostic effect of recurrent mutations in glioma' states 'in the full EORTC-26101 biomarker cohort (n = 380)' and Methods 'DNA panel sequencing' states 'panel consisting of 170 genes recurrently altered in brain tumors' from FFPE tissue (64.5% primary tumor, 0.5% reoperation, 35.0% undocumented; Table 1). Grounding (2026-12-27, Otto): SRI Name Resolver + Node Normalizer (nf1_core_cache/live API): NF1=NCBIGene:4763, glioblastoma=MONDO:0018177 (HPO HP:0012174 included for Phenotype), Homo sapiens=NCBITaxon:9606; tissue_id/assay_id left unset (tumor identity in MONDO; composite panel text preserved); no NCT registration quoted so ClinicalTrial node omitted. RTX-KG2 check (NCBIGene:4763|MONDO:0018177, NCBIGene:4763|HP:0012174): 0 matches returned."
 }

@@ -13,12 +13,40 @@
   "source_tier": "primary",
   "source_quote": "However, RTK1 tumors had more tumor protein (TP)53 mutations compared with RTK2 tumors (24% vs. 9%; P = 0.0094; Supplementary Fig. S3B and S3C) and neurofibromin (NF)1 mutations were the most frequent mutations in MES tumors, but rare in RTK1 (21% vs. 4%; P = 0.0015; Supplementary Fig. S3B and S3D).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000459",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012174",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mesenchymal glioblastoma",
+    "object_id": "MONDO:0000459"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glioblastoma tumor",
   "assay": "170-gene targeted DNA panel sequencing and Illumina Infinium HumanMethylation450 array",
   "curation_history": [
@@ -26,7 +54,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Results section 'Prognostic value of methylation classes and MGMT promoter methylation'; methylation classes assigned by Heidelberg classifier v12.5 in the EORTC-26101 biomarker cohort (n = 380; RTK1 n = 89, RTK2 n = 140, MES n = 66). Supplementary Fig. S3B and S3D not separately accessible in PMC XML."
+  "notes": "Results section 'Prognostic value of methylation classes and MGMT promoter methylation'; methylation classes assigned by Heidelberg classifier v12.5 in the EORTC-26101 biomarker cohort (n = 380; RTK1 n = 89, RTK2 n = 140, MES n = 66). Supplementary Fig. S3B and S3D not separately accessible in PMC XML. Grounding (2026-12-27, Otto): SRI Name Resolver + Node Normalizer (nf1_core_cache/live API): NF1=NCBIGene:4763, mesenchymal glioblastoma=MONDO:0000459, glioblastoma=MONDO:0018177 (HPO HP:0012174 included for Phenotype), Homo sapiens=NCBITaxon:9606; tissue_id/assay_id left unset (tumor identity in MONDO; composite assay text preserved); no MONDO term for Heidelberg RTK1 comparator subclass. RTX-KG2 check (NCBIGene:4763|MONDO:0000459, NCBIGene:4763|MONDO:0018177): 0 matches returned."
 }
