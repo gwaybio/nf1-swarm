@@ -9,9 +9,31 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "nf2b",
+    "subject_id": "NCBIGene:405887",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:405887",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:195819",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "44b5ffd7",
@@ -32,6 +59,7 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "Kaplan-Meier tumor-free survival analysis; histology",
   "source_quote": "To test if this could synergize with the rp or tp53M214K mutations, we intercrossed these lines. In both cases, double heterozygotes developed MPNSTs faster than any of the sibling single heterozygotes, affirming nf2 as a valid MPNST driver (Figure 4A, B).",
-  "notes": "Results ('Chromosome arm-level candidates can be functionally validated') & Figure 4A: rpL36a+/- x nf2b+/- cross (allele rpl36ahi10). Note paper discrepancy: Results, Figure 4, and Discussion specify nf2b (stating 'No nf2a mutant currently exists'), whereas Materials and Methods erroneously writes 'nf2ahi3332'.",
-  "independence_flags": []
+  "notes": "Results ('Chromosome arm-level candidates can be functionally validated') & Figure 4A: rpL36a+/- x nf2b+/- cross (allele rpl36ahi10). Note paper discrepancy: Results, Figure 4, and Discussion specify nf2b (stating 'No nf2a mutant currently exists'), whereas Materials and Methods erroneously writes 'nf2ahi3332'. Grounding (2026-12-28): SRI Name Resolver + Node Normalizer: NCBIGene:405887 (Danio rerio nf2b), NCBIGene:195819 (Danio rerio rpl36a), MONDO:0017827 (MPNST), NCBITaxon:7955 (Danio rerio); RTX-KG2 check for NCBIGene:405887 -> MONDO:0017827 returned 0 matches; tissue is tumor identity (MONDO), not UBERON.",
+  "independence_flags": [],
+  "organism_id": "NCBITaxon:7955"
 }

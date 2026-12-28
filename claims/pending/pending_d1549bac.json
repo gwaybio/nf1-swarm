@@ -11,7 +11,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "d1549bac",
@@ -32,8 +53,9 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "array comparative genomic hybridization (aCGH); circular binary segmentation",
   "source_quote": "Samples displaying CNA patterns indicative of chromothripsis were also present in the human dataset in 44 instances (8.3% of chromosomes amongst all samples). Select examples in which the copy number toggles between two or three states along the length of the chromosome are shown in Figure S3F.",
-  "notes": "Results ('Human MPNSTs also contain recurrent CNAs') & Methods: re-analysis of 23 human NF1-associated MPNST aCGH profiles from Beert et al. 2011 (PMID:21987445, ArrayExpress E-MEXP-3052); 13 recurrent focal gains and 7 recurrent focal losses were also identified.",
+  "notes": "Results ('Human MPNSTs also contain recurrent CNAs') & Methods: re-analysis of 23 human NF1-associated MPNST aCGH profiles from Beert et al. 2011 (PMID:21987445, ArrayExpress E-MEXP-3052); 13 recurrent focal gains and 7 recurrent focal losses were also identified. Grounding (2026-12-28): claim-only (descriptive chromothripsis incidence observation); SRI Name Resolver + Node Normalizer: MONDO:0017827 (MPNST), MONDO:0018975 (NF1), NCBIGene:4763 (human NF1), NCBITaxon:9606 (Homo sapiens); tissue is tumor identity (MONDO), not UBERON.",
   "independence_flags": [
     "Re-analysis of 23 human NF1-associated MPNST aCGH profiles from Beert et al. 2011 (PMID:21987445, ArrayExpress E-MEXP-3052)"
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606"
 }

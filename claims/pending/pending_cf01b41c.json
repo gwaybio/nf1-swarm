@@ -11,7 +11,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "cf01b41c",
@@ -31,8 +47,9 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "comparative oncogenomic copy number alteration analysis; Ensembl ortholog mapping",
   "source_quote": "We found that only 25% of the genes in human CNA gains were also in zebrafish gains and only 22% of losses were in common between the two species (Figure 3, Table 1, Table S4, Dataset S5).",
-  "notes": "Results ('Comparing all human CNAs to all zebrafish CNAs'): comparison of 147 zebrafish MPNSTs against 23 human NF1-associated MPNSTs (Beert et al. 2011, E-MEXP-3052) using a correspondence table of 13,338 distinct human genes and 20,216 distinct zebrafish genes (Table 1: 724/2840 gained, 1414/6545 lost).",
+  "notes": "Results ('Comparing all human CNAs to all zebrafish CNAs'): comparison of 147 zebrafish MPNSTs against 23 human NF1-associated MPNSTs (Beert et al. 2011, E-MEXP-3052) using a correspondence table of 13,338 distinct human genes and 20,216 distinct zebrafish genes (Table 1: 724/2840 gained, 1414/6545 lost). Grounding (2026-12-28): claim-only (quantitative cross-species CNA concordance metric); SRI Name Resolver + Node Normalizer: MONDO:0017827 (MPNST), MONDO:0018975 (NF1), NCBITaxon:7955 (Danio rerio); tissue is tumor identity (MONDO), not UBERON.",
   "independence_flags": [
     "Uses human MPNST aCGH dataset from Beert et al. 2011 (PMID:21987445, ArrayExpress E-MEXP-3052)"
-  ]
+  ],
+  "organism_id": "NCBITaxon:7955"
 }
