@@ -5337,3 +5337,4 @@
 | Kitadai R, Yazaki S, Kuchiba A et al. (2025) Cancer Sci | 39930910 | 1 | 2026-12-28 | pending_222917e3 |
 | Singh O et al. (2025), Acta Neuropathol | 40202541 | 2 | 2026-12-28 | pending_dc78100e, pending_0b769733 |
 | Woolley et al. (2025) Mol Cancer Res | 39751654 | 1 | 2026-12-28 | 68d04365 |
+| Monge C, Waldrup B, Carranza FG et al. (2025) Cancers (Basel) | 40227607 | 4 | 2026-12-28 | ff35641b, 0f965872, bdc8bdb4, bf47eee9 |
