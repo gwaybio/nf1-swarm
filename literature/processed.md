@@ -4821,3 +4821,4 @@
 | Ji YH, Cheon SH, Lee JH et al. (2011) Korean J Urol — sporadic non-NF1 case report of a solitary penile neurofibroma causing erectile dysfunction in a 37-year-old man (PMC3123822 full text read; no ErratumIn; explicitly without NF1, no personal or family history, no cafe-au-lait spots, freckling, glioma, or Lisch nodules, and no NF1 genetic testing; zero NF1 patients, NF1 biology, or primary NF1 clinical outcomes; NF1 mentioned only in background/Discussion; 6 cited primary NF1 PMIDs extracted; out of scope, 0 NF1 claims) | 21750756 | 0 | 2026-12-28 | 0 claims |
 | Fasano S, Brambilla R (2011) | 22131969 | 5 | 2026-12-28 | c634b18c, 43a24999, b9df9aa6, d89f9e25, 0b0fd87c |
 | Kato et al. (2011) J Med Case Rep | 22018031 | 4 | 2026-12-28 | b9ddbf75, 94634437, b1d8211a, 6578ae84 |
+| Malviya et al. (2012) Heart Asia | 27326022 | 6 | 2026-12-28 | pending_0f675f41, pending_7d328e54, pending_4cf6e403, pending_9a0df4db, pending_0c39c9c4, pending_1058d704 |
