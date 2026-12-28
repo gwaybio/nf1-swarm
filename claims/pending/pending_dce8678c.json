@@ -7,11 +7,34 @@
   "source_year": 2018,
   "source_date": "2018-10-10",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,6 +57,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "source_quote": "A phase 1 trial with the MEK1/2 inhibitor selumetinib for plexiform neurofibromas resulted in tumor shrinkage in most patients, and a phase 2 study is ongoing.",
-  "notes": "Session 2 (Syndromic and sporadic cancers of the RAS pathway), presentation by B.C.W. on NF1-related plexiform neurofibromas. Conference proceedings summary without quantitative response rates, sample size, or cited primary manuscript; evidence_strength capped at 2."
+  "notes": "Session 2 (Syndromic and sporadic cancers of the RAS pathway), presentation by B.C.W. on NF1-related plexiform neurofibromas. Conference proceedings summary without quantitative response rates, sample size, or cited primary manuscript; evidence_strength capped at 2. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (selumetinib=CHEBI:90227, plexiform neurofibroma=MONDO:0003304, NF1=MONDO:0018975) and identifier_lookups.py (NCBITaxon:9606, ECO:0000180). Triple: CHEBI:90227 TREATS MONDO:0003304 (positive, clinical phase 1 trial). RTX-KG2 check (2026-12-27) for CHEBI:90227|MONDO:0003304, CHEBI:90227|HP:0009732, and CHEBI:90227|MONDO:0018975 returned 0 matches."
 }

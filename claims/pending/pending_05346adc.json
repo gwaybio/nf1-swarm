@@ -7,11 +7,39 @@
   "source_year": 2018,
   "source_date": "2018-10-10",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6367",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:348980",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "lamotrigine",
+    "subject_id": "CHEBI:6367",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,7 +62,8 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "Drosophila",
+  "organism_id": "NCBITaxon:7215",
   "assay": "light-off jump habituation",
   "source_quote": "Lamotrigine, an anticonvulsant and a partial agonist of the hyperpolarization activated cyclic nucleotide gated potassium channel 1 (a recently identified NF1 downstream effector), partially corrected the habituation deficits in NF1 Drosophila models administered in adulthood, confirming previous findings by Ype Elgersma\u2019s group performed in mice.",
-  "notes": "Session 4 (Developmental perspective: modeling RASopathies in animals and in silico), presentation by A.S. Preceding text identifies the assay as 'light-off jump habituation, a high-throughput learning test'. Conference proceedings summary without quantitative metrics, sample size, or cited primary manuscript; evidence_strength capped at 2."
+  "notes": "Session 4 (Developmental perspective: modeling RASopathies in animals and in silico), presentation by A.S. Preceding text identifies the assay as 'light-off jump habituation, a high-throughput learning test'. Conference proceedings summary without quantitative metrics, sample size, or cited primary manuscript; evidence_strength capped at 2. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (lamotrigine=CHEBI:6367, NF1 disease=MONDO:0018975, HCN1=NCBIGene:348980, NF1 gene=NCBIGene:4763) and identifier_lookups.py (NCBITaxon:7215, ECO:0000179; assay_id omitted as no OBI term exists for light-off jump habituation). Triple: CHEBI:6367 BENEFICIAL_IN_MODELS_OF MONDO:0018975 (positive, preclinical animal model). RTX-KG2 check (2026-12-27) for CHEBI:6367|MONDO:0018975 returned 0 matches."
 }
