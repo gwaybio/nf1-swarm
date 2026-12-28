@@ -4782,3 +4782,4 @@
 | El Amrani F, Ismaili N (2013) Pan Afr Med J 15:98 | 24198892 | 2 | 2026-12-28 | pending_d514d7c3, pending_6b0ba875 |
 | Makino S, Tampo H (2013) Case Rep Ophthalmol | 24019791 | 1 | 2026-12-28 | 66c8312c |
 | Xue et al. (2013) | 24294389 | 4 | 2026-12-28 | pending_fe4dea1c, pending_6c8796f2, pending_854675c0, pending_e193e836 |
+| Stanger K et al. (2013) J Med Case Rep | 23890233 | 4 | 2026-12-28 | 151d2cf9, 49fb2852, 562825d3, e2e710fc |
