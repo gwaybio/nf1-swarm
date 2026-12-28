@@ -5166,3 +5166,4 @@
 | Marquez et al. (2026) — Neurooncol Adv | 42953778 | 12 | 2026-12-28 | f41afbe1, e5b150fd, 16f800a9, deb2b141, c2c17563, 9cdf29cf, d2f227c0, bd9268a6, f994858d, b7f72ec7, 2c39289b, 39e1196c |
 | Vanoli A et al. (2026) Endocr Pathol | 42730891 | 4 | 2026-12-28 | 4a1592cc, ac58fb39, c10c9bf2, 4f926db1 |
 | Martínez Rueda SC et al. (2026) J Clin Res Pediatr Endocrinol | 41988663 | 2 | 2026-12-28 | 6c980f30, f132a922 |
+| Turtinen et al. (2026) Int J Cancer | 42132347 | 2 | 2026-12-28 | 0fb00283, bf254b73 |
