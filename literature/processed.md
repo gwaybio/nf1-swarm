@@ -4597,3 +4597,4 @@
 | Adachi et al. (2019) Mol Clin Oncol — Malignant paraganglioma of the posterior mediastinum | 30655972 | 3 | 2026-12-27 | pending_e8cf5165, pending_0865d128, pending_e025f8f3 |
 | Hannah-Shmouni F, Stratakis CA (2018) | 30555957 | 2 | 2026-12-27 | pending_a7b19f40, pending_fb1252d9 |
 | Kim DH, Lee JS, Shin JW et al. (2018) | 30466240 | 3 | 2026-12-27 | 7f725cae, 068774d2, 34a645af |
+| Chiang et al. (2019) Neuro-Oncology | 30726976 | 1 | 2026-12-27 | pending_7fe02d31 |
