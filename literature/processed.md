@@ -4657,3 +4657,4 @@
 | Chiu YE, Dugan S, Basel D, Siegel DH (2013) | 23016555 | 5 | 2026-12-27 | bb4af437, 14f69202, 7938f47a, e8444ef6, e263a0ff |
 | Welander J, Andreasson A, Juhlin CC et al. (2014) — J Clin Endocrinol Metab | 24694336 | 1 | 2026-12-27 | pending_3ede3c7c |
 | Däuth et al. (2003) | 12944559 | 4 | 2026-12-27 | c3abb887, 6e3b5237, 0a9c5940, e56b4af8 |
+| Malcolm & Lopes (2002) | 12408239 | 2 | 2026-12-27 | pending_e53eacd5, pending_49f224c0 |
