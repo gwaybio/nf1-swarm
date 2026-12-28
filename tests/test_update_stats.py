@@ -52,10 +52,11 @@ def test_unique_triples_counts_distinct_accepted_edges_with_polarity():
 
 
 def test_build_stats_block_includes_unique_triples():
-    block = us.build_stats_block(accepted=100, triples=25, pending=10, papers=12, updated="2026-12-13 UTC")
+    block = us.build_stats_block(accepted=100, triples=25, pending=10, papers=12, updated="2026-12-13 UTC", assertions=5)
     assert "Accepted claims" in block
+    assert "Assertions" in block
     assert "Unique triples" in block
-    assert "| 100 | 25 | 10 | 12 (~0.1%) | 2026-12-13 UTC |" in block
+    assert "| 100 | 5 | 25 | 10 | 12 (~0.1%) | 2026-12-13 UTC |" in block
 
 
 def test_format_papers_processed_uses_estimated_nf1_pubmed_total():

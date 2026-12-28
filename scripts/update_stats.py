@@ -31,6 +31,7 @@ README          = REPO_ROOT / "README.md"
 CLAIMS_ACCEPTED = REPO_ROOT / "claims" / "accepted"
 CLAIMS_PENDING  = REPO_ROOT / "claims" / "pending"
 CLAIMS_REJECTED = REPO_ROOT / "claims" / "rejected"
+ASSERTIONS_ACCEPTED = REPO_ROOT / "assertions" / "accepted"
 PROVENANCE_CSV  = REPO_ROOT / "claims" / "provenance.csv"
 
 _SEED_NODE_RE = re.compile(
@@ -234,19 +235,35 @@ def format_papers_processed(papers: int, estimated_total: int = ESTIMATED_NF1_PU
     return f"{papers} (~{pct:.1f}%)"
 
 
+def count_accepted_assertions(folder: Path = ASSERTIONS_ACCEPTED) -> int:
+    """Count active accepted Assertions (status == 'accepted') in assertions/accepted/."""
+    if not folder.is_dir():
+        return 0
+    total = 0
+    for fpath in folder.glob("A*.json"):
+        try:
+            data = json.loads(fpath.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(data, dict) and data.get("status") == "accepted":
+            total += 1
+    return total
+
+
 def build_stats_block(
     accepted: int,
     triples: int,
     pending: int,
     papers: int,
     updated: str,
+    assertions: int = 0,
 ) -> str:
     papers_cell = format_papers_processed(papers)
     return "\n".join([
         "<!-- STATS_START -->",
-        "| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |",
-        "|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|",
-        f"| {accepted} | {triples} | {pending} | {papers_cell} | {updated} |",
+        "| 🧬 Accepted claims | 💡 Assertions | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |",
+        "|:-----------------:|:-------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|",
+        f"| {accepted} | {assertions} | {triples} | {pending} | {papers_cell} | {updated} |",
         "<!-- STATS_END -->",
     ])
 
@@ -282,14 +299,15 @@ def main() -> int:
     provenance = build_provenance(claims)
     write_provenance(provenance)
 
-    accepted = count_json(CLAIMS_ACCEPTED)
-    triples  = unique_triples(claims)
-    pending  = count_json(CLAIMS_PENDING)
-    papers   = unique_papers(claims)
-    updated  = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
-    gstats   = compute_graph_stats(REPO_ROOT)
+    accepted   = count_json(CLAIMS_ACCEPTED)
+    assertions = count_accepted_assertions(ASSERTIONS_ACCEPTED)
+    triples    = unique_triples(claims)
+    pending    = count_json(CLAIMS_PENDING)
+    papers     = unique_papers(claims)
+    updated    = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
+    gstats     = compute_graph_stats(REPO_ROOT)
 
-    new_stats_block = build_stats_block(accepted, triples, pending, papers, updated)
+    new_stats_block = build_stats_block(accepted, triples, pending, papers, updated, assertions=assertions)
     new_graph_block = build_graph_stats_block(gstats)
     new_text = re.sub(
         r"<!-- STATS_START -->.*?<!-- STATS_END -->",
@@ -305,7 +323,7 @@ def main() -> int:
     )
 
     README.write_text(new_text)
-    print(f"README: accepted={accepted} triples={triples} pending={pending} papers={papers} date={updated}")
+    print(f"README: accepted={accepted} assertions={assertions} triples={triples} pending={pending} papers={papers} date={updated}")
     print(
         f"Graph: nodes={gstats['total_nodes']} entities={gstats['biological_entities']} "
         f"edges={gstats['total_edges']} bio_edges={gstats['typed_biological_edges']} "

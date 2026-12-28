@@ -5,9 +5,9 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 ### Claim stats
 
 <!-- STATS_START -->
-| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
-|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 38505 | 2225 | 286 | 4484 (~28.0%) | 2026-12-28 UTC |
+| 🧬 Accepted claims | 💡 Assertions | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
+|:-----------------:|:-------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
+| 38505 | 5 | 2225 | 286 | 4484 (~28.0%) | 2026-12-28 UTC |
 <!-- STATS_END -->
 
 > **What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
