@@ -10,7 +10,33 @@
   "source_date": "2013-07-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15941",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11166",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,20 +47,25 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000647",
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "562825d3",
   "claim_text": "In an NF1-associated cutaneous soft tissue neurofibroma, multinucleated floret-like giant cells (FMGCs) lack immunoreactivity for S100 protein, smooth muscle actin (SMA), epithelial membrane antigen (EMA), and glucose transporter 1 (GLUT-1) by immunohistochemistry, whereas the main neurofibroma tumor cell population is S100-positive.",
@@ -43,5 +74,5 @@
   "cell_type": "floret-like multinucleated giant cell",
   "tissue": "cutaneous neurofibroma",
   "assay": "immunohistochemistry",
-  "notes": "Case presentation: 39-year-old Caucasian man with NF1, 20x12 cm excised gluteal/paravertebral neurofibroma. IHC performed on 3 um FFPE sections using polyclonal S100 (Dako), SMA (clone 1A4, Sigma), EMA (clone E29, Dako), and polyclonal GLUT-1 (Abcam) with Envision+ HRP and DAB chromogen."
+  "notes": "Case presentation: 39-year-old Caucasian man with NF1, 20x12 cm excised gluteal/paravertebral neurofibroma. IHC performed on 3 um FFPE sections using polyclonal S100 (Dako), SMA (clone 1A4, Sigma), EMA (clone E29, Dako), and polyclonal GLUT-1 (Abcam) with Envision+ HRP and DAB chromogen. [Otto 2026-12-28] Grounded via SRI Name Resolver/Node Normalizer, nf1_core_cache, and EBI OLS4 (CL, OBI): MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma; normalizes to MONDO:0016755), UniProtKB:P62736 (alpha-SMA/ACTA2, clone 1A4, normalizes to NCBIGene:59), UniProtKB:P15941 (EMA/MUC1, clone E29, normalizes to NCBIGene:4582), UniProtKB:P11166 (GLUT-1/SLC2A1, normalizes to NCBIGene:6513), NCBITaxon:9606 (Homo sapiens), CL:0000647 (multinucleated giant cell), OBI:0001986 (immunohistochemistry); tissue_id left null (tumor identity in HP/MONDO). Polyclonal S100 (Dako) is a pan-S100 family antibody (predominantly S100B/S100A1) without single-protein resolution, so omitted from related_nodes. Left claim-only (semantic_triple: null) per DESIGN.md A7 because no Biolink predicate in edge_constraints.yaml v2.2 captures multi-marker IHC negative/positive immunoreactivity. RTX-KG2 check (MONDO:0018975|MONDO:0016755): 0 matches."
 }
