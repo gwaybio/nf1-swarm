@@ -8,14 +8,46 @@
   "status": "pending",
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PTEN",
+    "subject_id": "NCBIGene:5728",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5354",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "7165867d",
@@ -26,9 +58,12 @@
   "knowledge_level": "observation",
   "source_quote": "With delayed tumor onset (Fig. 3B), these mice recapitulated the tumor phenotype observed in their homozygous counterparts. Histologically, tumors from Plp1::CreERT2; BrafCA/+; Ptenlox/+ animals were indistinguishable from their Ptenlox/lox counterparts (Fig. 3C-H), including the extensive infiltration of non-traced (tdTomato− and/or Sox10−) stromal cells, which was markedly higher compared to melanoma samples (Fig. 3D, Fig. S1B).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "peripheral glial cell",
+  "cell_type_id": "CL:0002573",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "genotype": "Plp1::CreERT2; BrafCA/+; Ptenlox/+",
   "assay": "survival analysis and immunofluorescence histology",
-  "notes": "Fig. 3B reports median tumor-specific survival=161 days (n=31 mice) without TM induction, compared to 32 days in Ptenlox/lox (Fig. 1B); Fig. 3C-F representative of n>10 samples, Fig. 3G-H n=3 samples."
+  "notes": "Fig. 3B reports median tumor-specific survival=161 days (n=31 mice) without TM induction, compared to 32 days in Ptenlox/lox (Fig. 1B); Fig. 3C-F representative of n>10 samples, Fig. 3G-H n=3 samples. Grounding (2026-12-28, Otto): PTEN GENE_ASSOCIATED_WITH_CONDITION MPNST (Pten dosage is the manipulated genetic variable in BrafCA/+ background). CURIEs verified via SRI Name Resolver + Node Normalizer (MONDO, NCBIGene, UBERON, CL, NCBITaxon, ECO via batch_ground_lookup.py & identifier_lookups.py); RTX-KG2 checked (0 matches for NCBIGene:5728 -> MONDO:0017827)."
 }
