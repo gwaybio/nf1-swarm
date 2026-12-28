@@ -5230,3 +5230,4 @@
 | Krishnan A, Baviskar Y, Chatterjee A et al. (2026) — Cancer Med | 41640172 | 11 | 2026-12-28 | 1add3563, 9fe3394f, 588f7cad, 4c4723c2, 710812a1, b8269b4f, f0653b04, 69330bbf, dd07c208, 9b96b2a1, 59a04194 |
 | Wallander et al. (2026) | 41320126 | 1 | 2026-12-28 | 8ad88d0b |
 | Abdelhamed et al. (2026) Case Rep Genet | 41624216 | 2 | 2026-12-28 | b381b72f, 9bad3a45 |
+| Mao Y, Gide TN, Maher NG et al. (2026) — NPJ Precis Oncol | 41571736 | 6 | 2026-12-28 | c55fe89c, 18b49668, 355912a6, 8ab6cea0, 79d67c5b, 7ff6b40e |
