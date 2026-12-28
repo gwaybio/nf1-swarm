@@ -4954,3 +4954,4 @@
 | Jiang et al. (2026) Sci Adv | 42066087 | 11 | 2026-12-28 | 7a540e2c, f39ef020, a1ea2051, 32bc6312, 058a53bd, 3f1cb192, e110d306, a346662a, a04bb9a2, 91cad3fb, 9e1ae0eb |
 | Slørdahl KS et al. (2026) — Acta Oncol | 41664938 | 1 | 2026-12-28 | pending_b84ad4da |
 | Nishihara et al. (2026) Intern Med | 40533236 | 2 | 2026-12-28 | e558ed12, 4ba65cc1 |
+| Jakka S, Narayan R, Prasad A et al. (2026) — Discov Oncol | 41511713 | 4 | 2026-12-28 | 3ab0941c, 8bc2b1a0, 0b45c8c5, 1dfd8d33 |
