@@ -12,8 +12,19 @@
   "source_year": 2026,
   "source_date": "2026-07-02",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Table 2 reports prior irradiation in 28/132 (21.2%) MPNST cases and 3/16 (18.8%) MTT cases (82 not reported).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Table 2 reports prior irradiation in 28/132 (21.2%) MPNST cases and 3/16 (18.8%) MTT cases (82 not reported). | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null per DESIGN.md A7 — descriptive prior radiotherapy proportion and median latency observation in MPNST; radiotherapy is a procedure rather than a Drug, so HAS_ADVERSE_EVENT does not apply and no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities: MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Neurofibrosarcoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left unset (no single exact UBERON term for combined 'spinal and paraspinal region'); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-28): N/A (single-disease natural-history latency claim). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-28); ECO/NCBI Taxonomy (via identifier_lookups.py, 2026-12-28).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +37,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spinal and paraspinal region"
 }
