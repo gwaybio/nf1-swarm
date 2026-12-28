@@ -4530,3 +4530,4 @@
 | Deng J, Hua L, Han T et al. (2020) Neurooncol Adv — primary study of the CBP inhibitor ICG-001 targeting Merlin (NF2/Neurofibromin 2)-deficient sporadic meningiomas via FOXM1-mediated Wnt/beta-catenin signaling in a 346-patient cohort, meningioma cell lines, and PDX models (PMC7212891 full text read; no ErratumIn; 100% NF2/meningioma study with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 in text or references; queued due to abstract phrasing 'Neurofibromin 2'; out of scope, 0 NF1 claims) | 32642722 | 0 | 2026-12-27 | 0 claims |
 | Vairy S, Le Teuff G, Bautista F et al. (2020) — Neurooncol Adv | 32666050 | 8 | 2026-12-27 | 4c91ee0c, ffdcc12d, 55b04d80, e77e5f27, e133e3fa, b1ad6be9, 7439ea3d, 12bcf923 |
 | Hu et al. (2020) — NF1 with parapharyngeal space invasion | 32842214 | 2 | 2026-12-27 | 6d10020e, aee5f524 |
+| Cheng J, Zhao H, Chen N et al. (2020) BMC Genomics | 32727368 | 2 | 2026-12-27 | pending_c0089b7d, pending_8834093d |
