@@ -5294,3 +5294,4 @@
 | Kizub et al. (2025) Oncologist | 40613751 | 1 | 2026-12-28 | pending_0e3c984a |
 | Amerizadeh et al. (2025) | 40729072 | 1 | 2026-12-28 | pending_7cb97d12 |
 | Rodriguez-Hernandez et al. (2025) Clin Cancer Res | 40260637 | 2 | 2026-12-28 | 5799e67f, 54fdb2c8 |
+| Amsterdam A, Sadler KC, Lai K et al. (2004) PLoS Biol | 15138505 | 7 | 2026-12-28 | 2b085f29, f0433a1f, 180a957b, fa9abf38, 6a5643f5, ee74940e, 7a674ac7 |
