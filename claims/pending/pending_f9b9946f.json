@@ -10,12 +10,37 @@
   "source_year": 1982,
   "source_date": "1982-01-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract (PMC1312265 publisher restricts XML download; PMC PDF gated and Europe PMC PDF returns 403). 1982 case series predates the 1987 NIH NF1/NF2 nomenclature split; PubMed MeSH indexes this paper under Neurofibromatosis 1 and Orbital Neoplasms. Title: Pulsating exophthalmos: orbital tumors in siblings.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "name": "neurofibromatosis",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000520",
+      "name": "Proptosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001513",
+      "name": "pulsating exophthalmos",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract (PMC1312265 publisher restricts XML download; PMC PDF gated and Europe PMC PDF returns 403). 1982 case series predates the 1987 NIH NF1/NF2 nomenclature split; PubMed MeSH indexes this paper under Neurofibromatosis 1 and Orbital Neoplasms. Title: Pulsating exophthalmos: orbital tumors in siblings. [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (accessed 2026-12-28): neurofibromatosis -> MONDO:0021061 (kept general MONDO:0021061 rather than NF1 MONDO:0018975 to remain faithful to 1982 pre-split source text; MeSH indexes under NF1), pulsating exophthalmos -> HP:0000520 (Proptosis/exophthalmos, HPO; closest HPO Phenotype for HAS_PHENOTYPE object since HPO lacks a pulsating-specific child term) plus MONDO:0001513 (pulsating exophthalmos) in related_nodes; organism_id -> NCBITaxon:9606. RTX-KG2 check (2026-12-28): 0 existing edges for MONDO:0021061|HP:0000520, MONDO:0018975|HP:0000520, MONDO:0021061|MONDO:0001513, MONDO:0018975|MONDO:0001513, MONDO:0021061|MONDO:0004770, MONDO:0018975|MONDO:0004770.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis",
+    "subject_id": "MONDO:0021061",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Proptosis",
+    "object_id": "HP:0000520"
+  },
   "source_tier": "primary",
   "source_quote": "The extremely rare occurrence of sibling brothers with left pulsating exophthalmos has been presented with very similar plain film and CT scan findings. Other patients presented demonstrate the strong familial trend of neurofibromatosis, the multiplicity of lesions, the progression of lesions.",
   "bel_notation": null,
@@ -24,9 +49,15 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "organism": "human"
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606"
 }
