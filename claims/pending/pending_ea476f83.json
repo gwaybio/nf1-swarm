@@ -14,8 +14,19 @@
   "source_tier": "primary",
   "source_quote": "According to the most frequently mutated genes and association test results, the Chi-square test was conducted on specific genes (TP53, EGFR, NF1, KRAS, SDHA, ESR1) to determine if there was a mutation tendency by gender and age. With a statistical significance threshold of p < 0.05, male patients were more likely to have TP53 (p = 0.002), NF1 (p = 0.033) and KRAS (p = 0.013) mutations than female patients, these findings are inconsistent with some previous studies, which found KRAS mutations were significantly more frequent in female patients [10].",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Retrospective single-center cohort of 132 Chinese LUAD patients (71 males, 61 females; age 28-86, mean 63.67 +/- 10.15 years) from The Central Hospital of Enshi Tujia and Miao Autonomous Prefecture (Methods, \"Specimen collection\"; Results, \"Clinical characteristics of patients\"). Targeted 30-gene NGS panel on FFPE tumor tissues (Illumina Nova, >=2000x depth, GATK MuTect2 somatic calling; Methods). Table 3 (\"Comparison of gene mutations among different clinical indicator groups\") reports somatic NF1 mutations in 7/71 male patients (9.86%) vs 0/61 female patients (0%; Chi-square p = 0.0331; overall 7/132 = 5.30%). Corroborated by Kendall's correlation coefficient in Results (\"Associations between gene mutation and clinical features\", Fig. 4): \"NF1 (p < 0.01)... were all significantly associated with gender, suggesting that males were more likely to experience mutations in these three genes compared to females.\" Caveat: smoking history was unavailable and not adjusted for (\"a comparison of mutational profile between smokers and non-smokers couldn't be performed due to lack of information on smoking history\", Discussion), and only 7 NF1-mutated cases were observed in a single regional cohort. No PubMed errata found.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Retrospective single-center cohort of 132 Chinese LUAD patients (71 males, 61 females; age 28-86, mean 63.67 +/- 10.15 years) from The Central Hospital of Enshi Tujia and Miao Autonomous Prefecture (Methods, \"Specimen collection\"; Results, \"Clinical characteristics of patients\"). Targeted 30-gene NGS panel on FFPE tumor tissues (Illumina Nova, >=2000x depth, GATK MuTect2 somatic calling; Methods). Table 3 (\"Comparison of gene mutations among different clinical indicator groups\") reports somatic NF1 mutations in 7/71 male patients (9.86%) vs 0/61 female patients (0%; Chi-square p = 0.0331; overall 7/132 = 5.30%). Corroborated by Kendall's correlation coefficient in Results (\"Associations between gene mutation and clinical features\", Fig. 4): \"NF1 (p < 0.01)... were all significantly associated with gender, suggesting that males were more likely to experience mutations in these three genes compared to females.\" Caveat: smoking history was unavailable and not adjusted for (\"a comparison of mutational profile between smokers and non-smokers couldn't be performed due to lack of information on smoking history\", Discussion), and only 7 NF1-mutated cases were observed in a single regional cohort. No PubMed errata found. [Otto grounding 2026-12-28]: Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (batch_ground_lookup.py; edge_constraints.yaml v2.2; claim_contract.yaml v3.0): NF1 -> NCBIGene:4763 (Gene), lung adenocarcinoma -> MONDO:0005061 (Disease), human -> NCBITaxon:9606 (OrganismTaxon); ECO:0000180 verified via identifier_lookups.py (clinical study evidence). RTX-KG2 edge check (NCBIGene:4763 | MONDO:0005061): 0 matches returned. Left semantic_triple: null (claim-only, DESIGN.md A7) because the claim reports a sex-stratified somatic mutation frequency comparison within LUAD (male vs female, p = 0.033), which has no clean Biolink predicate in edge_constraints.yaml v2.2. Left tissue_id null (tumor identity belongs in MONDO, not UBERON/CL) and assay_id null (composite targeted 30-gene NGS + Chi-square test; preserved in assay text).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +37,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
