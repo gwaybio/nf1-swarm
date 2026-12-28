@@ -4970,3 +4970,4 @@
 | Park YH, Park SW, Kim JW et al. (2025) | 41413429 | 4 | 2026-12-28 | 1f266507, 1422e08c, 24fd9d67, 8ee942be |
 | Chino & Tsuruhara (1968) | 4974277 | 7 | 2026-12-28 | ede4ff58, 33542332, 2a9cd39d, 7209d792, cb989e6b, 3b5208fe, 3be269c1 |
 | Xiao et al. (2025) — Neurol Med Chir (Tokyo) | 40967773 | 6 | 2026-12-28 | 78e5fa3a, 1774586e, 6aba9f4f, 565b2fad, a9b975e9, 26fb3e27 |
+| Prabhu S, Suvarna N, Pai K et al. (2025) Iran J Pathol — 16-year single-institution retrospective series of 11 angiosarcoma cases (PMC12520590 full text read; no ErratumIn; zero NF1 or MPNST patients, zero NF1 mentions; MPNST mentioned only in passing as an IHC/morphologic differential diagnosis for 1 post-radiation angiosarcoma with H3K27me3 loss and 1 angiosarcoma with Verocay bodies and retained H3K27me3; 2 cited primary MPNST/H3K27me3 PMIDs verified [26645727, 32735735]; out of scope, 0 NF1 claims) | 41099050 | 0 | 2026-12-28 | 0 claims |
