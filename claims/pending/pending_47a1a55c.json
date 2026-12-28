@@ -13,12 +13,54 @@
   "source_date": "2024-11-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "notes": "Cohort: 15 Japanese mucosal melanoma (MM) patients (small sample size noted as a limitation by the authors); Results, 'Somatic and Germline SNVs/Indels in Coding Sequences'. Both MM NF1 mutations were also annotated as OncoKB oncogenic mutations (Table 3).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000544",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002861",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2776",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort: 15 Japanese mucosal melanoma (MM) patients (small sample size noted as a limitation by the authors); Results, 'Somatic and Germline SNVs/Indels in Coding Sequences'. Both MM NF1 mutations were also annotated as OncoKB oncogenic mutations (Table 3). | Grounded by Otto (2026-12-28): NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0000544 (mucosal melanoma). Additional HAS_OBJECT nodes: HP:0002861 (Melanoma, Phenotype, included to satisfy genetic_association Phenotype label in claim_contract.yaml v3.0) and mutually exclusive driver genes NCBIGene:4893 (NRAS), NCBIGene:3845 (KRAS), NCBIGene:5728 (PTEN), NCBIGene:2776 (GNAQ). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left null (tumor identity belongs in Disease, not UBERON), assay_id left null (no exact OBI term for custom 95-gene targeted panel sequencing on Ion GeneStudio S5), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-28): 0 edges for NCBIGene:4763->MONDO:0000544. Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py (ECO), RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mucosal melanoma",
+    "object_id": "MONDO:0000544"
+  },
   "source_quote": "Three NRAS (20%), one KRAS (7%), two NF1 (13%), one PTEN (7%), and one GNAQ (7%) driver mutations were detected, all of which were mutually exclusive.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +68,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
