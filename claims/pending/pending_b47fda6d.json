@@ -7,7 +7,28 @@
   "source_year": 2021,
   "source_date": "2021-08-07",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9H4L7",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_7670",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +56,9 @@
   "knowledge_level": "observation",
   "source_quote": "To test this, we examined six human MPNST cell lines and found SMARCAD1 protein levels are indeed relatively lower (three significantly, and three mildly) compared to a schwannoma cell line, HEI‐193 (Figure 1F).",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HEI-193 and six human MPNST cell lines",
   "assay": "Western blot for SMARCAD1",
-  "notes": "Figure 1F caption notes '6 human MPNST cell lines (all NF1 mutant except STS26T) and HEI-193, immortalized human schwannoma'. Anti-SMARCAD1 antibody Bethyl A301-593A (1:2000) per Methods."
+  "assay_id": "OBI:0000854",
+  "notes": "Figure 1F caption notes '6 human MPNST cell lines (all NF1 mutant except STS26T) and HEI-193, immortalized human schwannoma'. Anti-SMARCAD1 antibody Bethyl A301-593A (1:2000) per Methods. Grounding (2026-12-28, SRI Name Resolver + Node Normalizer + Cellosaurus API + OBI): SMARCAD1 protein=UniProtKB:Q9H4L7 (NCBIGene:56916), MPNST=MONDO:0017827, schwannoma=MONDO:0002546, HEI-193=CVCL_7670 (cell_line_id omitted because panel spans multiple lines), organism=NCBITaxon:9606, assay=OBI:0000854. Claim-only (semantic_triple: null): comparative protein expression across cell lines has no fitting Biolink predicate in edge_constraints.yaml. RTX-KG2 check: 0 edges between NCBIGene:56916 and MONDO:0017827."
 }
