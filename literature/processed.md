@@ -5241,3 +5241,4 @@
 | Göze ÖF, Buettner R, Odenthal M et al. (2025) BMC Cancer — targeted 17-gene NGS of 55 Turkish melanoma patients (66 specimens) profiling BRAF, NRAS, KIT, and other melanoma genes (PMC12888517 full text read; no ErratumIn; NF1 was explicitly omitted from the 17-gene sequencing panel due to platform constraints, zero NF1 patients, NF1 sequencing, or primary NF1 findings; NF1 mentioned only as a limitation noting 10-15% melanoma frequency citing Thielmann et al. 2021 [Ref 16 PMID:34742158] and Hayward et al. 2017 [Ref 8 PMID:28467829]; 1 cited primary NF1 PMID verified [34742158]; out of scope, 0 NF1 claims) | 41408518 | 0 | 2026-12-28 | 0 claims |
 | Chang et al. (2026) JGH Open | 41476705 | 1 | 2026-12-28 | e78f9ca6 |
 | Heemskerk et al. (2026) Neurooncol Adv | 41568176 | 8 | 2026-12-28 | 75568fbd, c3791a1d, 24978e3b, 367cbfe6, 1b1823db, 0abd551e, a2eadb85, f0f14e89 |
+| Yu et al. (2025) Cell Commun Signal | 41469709 | 1 | 2026-12-28 | pending_60cfb918 |
