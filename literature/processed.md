@@ -4931,3 +4931,4 @@
 | Dover (1950) Can Med Assoc J | 14778103 | 3 | 2026-12-28 | 942ca839, 7e2cb868, fe8e6232 |
 | ADDISON J, BATCHELOR JS (1950) | 14797678 | 5 | 2026-12-28 | 4666745d, 5907c40a, bd9fcffc, c7f4e63c, 9f603145 |
 | Alturkustani M, Ang LC (2012) Can J Neurol Sci | 22384505 | 4 | 2026-12-28 | 8145eae7, 0004ec7f, b3c47777, c35e4457 |
+| Lopez G, Torres K, Lev D (2011) Autophagy — 2-page Autophagic Punctum commentary summarizing Lopez et al. (2011) Cancer Res 71(1):185-196 (PMID:21084276, already processed with 40 accepted claims C16404-C16443); PMC3127223 HTML full text read, PMC XML publisher-restricted; no ErratumIn; zero new primary experimental data (0 claims) | 21224727 | 0 | 2026-12-28 | 0 claims |
