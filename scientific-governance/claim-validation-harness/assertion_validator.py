@@ -170,12 +170,42 @@ def validate_assertion_dict(
         if file_path.stem != aid:
             result.errors.append(f"Filename '{file_path.name}' does not match assertion_id '{aid}'.")
         folder = file_path.parent.name
-        if folder == "pending" and status != "pending":
-            result.errors.append(f"File in assertions/pending/ must have status 'pending', got '{status}'.")
-        elif folder == "accepted" and status not in ("accepted", "superseded"):
-            result.errors.append(f"File in assertions/accepted/ must have status 'accepted' or 'superseded', got '{status}'.")
-        elif folder == "rejected" and status != "rejected":
-            result.errors.append(f"File in assertions/rejected/ must have status 'rejected', got '{status}'.")
+        parent_folder = file_path.parent.parent.name if file_path.parent.parent else ""
+        allowed_verdicts = set(contract["verdicts"].keys())
+        require_verdict_subfolder = bool(
+            contract.get("folder_layout", {}).get("require_accepted_verdict_subfolder", True)
+        )
+        if folder == "pending":
+            if status != "pending":
+                result.errors.append(f"File in assertions/pending/ must have status 'pending', got '{status}'.")
+        elif folder == "accepted":
+            if status not in ("accepted", "superseded"):
+                result.errors.append(
+                    f"File in assertions/accepted/ must have status 'accepted' or 'superseded', got '{status}'."
+                )
+            if require_verdict_subfolder:
+                result.errors.append(
+                    f"Accepted assertion '{aid}' must live in verdict subfolder "
+                    f"'assertions/accepted/{verdict}/{aid}.json', not flat in 'assertions/accepted/'."
+                )
+        elif parent_folder == "accepted":
+            if status not in ("accepted", "superseded"):
+                result.errors.append(
+                    f"File in assertions/accepted/{folder}/ must have status 'accepted' or 'superseded', got '{status}'."
+                )
+            if folder not in allowed_verdicts:
+                result.errors.append(
+                    f"Invalid verdict subfolder '{folder}' under assertions/accepted/; "
+                    f"expected one of {sorted(allowed_verdicts)}."
+                )
+            elif folder != verdict:
+                result.errors.append(
+                    f"Assertion '{aid}' has verdict '{verdict}' but is placed in "
+                    f"'assertions/accepted/{folder}/' (expected 'assertions/accepted/{verdict}/{aid}.json')."
+                )
+        elif folder == "rejected":
+            if status != "rejected":
+                result.errors.append(f"File in assertions/rejected/ must have status 'rejected', got '{status}'.")
 
     # 4. Argument uniqueness, claims_read membership, and accepted-claim provenance
     cited_ids: list[str] = []
@@ -346,12 +376,16 @@ def discover_assertion_files(paths: list[Path], assertions_dir: Path = DEFAULT_A
         for sub in ("pending", "accepted", "rejected"):
             d = assertions_dir / sub
             if d.is_dir():
-                found.extend(sorted(d.glob("*.json")))
+                if sub == "accepted":
+                    # rglob catches both assertions/accepted/<verdict>/*.json and stray flat assertions/accepted/*.json
+                    found.extend(sorted(p for p in d.rglob("*.json") if p.is_file()))
+                else:
+                    found.extend(sorted(d.glob("*.json")))
         return found
     found = []
     for p in paths:
         if p.is_dir():
-            found.extend(sorted(p.rglob("*.json")))
+            found.extend(sorted(f for f in p.rglob("*.json") if f.is_file() and f.name != "schema.json"))
         elif p.is_file() and p.suffix == ".json" and p.name != "schema.json":
             found.append(p)
     return found

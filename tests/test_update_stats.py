@@ -100,3 +100,40 @@ def test_compute_graph_stats_matches_plan_and_seeds(tmp_path):
     assert g["total_edges"] == g["typed_biological_edges"] + g["entity_links"] + g["claims"]
     assert "NCBIGene:4763" in g["entities"]
     assert g["names"]["NCBIGene:4763"] == "NF1"
+
+
+def test_count_assertions_by_verdict_and_stats_block(tmp_path):
+    accepted = tmp_path / "assertions" / "accepted"
+    samples = [
+        ("established", "A0001", "accepted", "established"),
+        ("supported", "A0002", "accepted", "supported"),
+        ("supported", "A0003", "accepted", "supported"),
+        ("conflicting", "A0004", "accepted", "conflicting"),
+        ("insufficient", "A0005", "accepted", "insufficient"),
+        ("supported", "A0006", "superseded", "supported"),  # superseded excluded from active counts
+    ]
+    for sub, aid, status, verdict in samples:
+        d = accepted / sub
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{aid}.json").write_text(
+            f'{{"assertion_id": "{aid}", "status": "{status}", "verdict": "{verdict}"}}',
+            encoding="utf-8",
+        )
+
+    counts = us.count_assertions_by_verdict(accepted)
+    assert counts == {
+        "established": 1,
+        "supported": 2,
+        "conflicting": 1,
+        "refuted": 0,
+        "insufficient": 1,
+        "total": 5,
+    }
+    assert us.count_accepted_assertions(accepted) == 5
+
+    block = us.build_assertion_stats_block(counts)
+    assert "<!-- ASSERTION_STATS_START -->" in block
+    assert "<!-- ASSERTION_STATS_END -->" in block
+    assert "Established" in block
+    assert "Insufficient (Gaps)" in block
+    assert "| 1 | 2 | 1 | 0 | 1 | 5 |" in block

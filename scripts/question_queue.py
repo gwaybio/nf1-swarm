@@ -9,7 +9,7 @@ synchronously into `claim_pipeline.py`.
 Subcommands:
   - record-mined:    validate candidate questions against `questions/schema.json`,
                      deduplicate against `questions/backlog.jsonl` and accepted
-                     Assertions (`assertions/accepted/A*.json`), append unique
+                     Assertions (`assertions/accepted/<verdict>/A*.json`), append unique
                      candidates to `questions/backlog.jsonl`, and upsert the
                      paper's provenance row in `questions/mined_papers.csv`.
   - list-unmined-oa: list open-access PMIDs from `literature/paper_access.csv`
@@ -383,12 +383,12 @@ def list_unmined_oa_papers(
 
 
 def load_accepted_assertions(repo_root: Path) -> list[dict[str, Any]]:
-    """Load accepted Assertions (`assertions/accepted/A*.json`)."""
+    """Load accepted Assertions (`assertions/accepted/<verdict>/A*.json`)."""
     adir = repo_root / DEFAULT_ASSERTIONS_DIR_REL
     if not adir.is_dir():
         return []
     out: list[dict[str, Any]] = []
-    for path in sorted(adir.glob("A*.json")):
+    for path in sorted(adir.rglob("A*.json"), key=lambda p: p.stem):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):

@@ -287,11 +287,14 @@ def assertions_oracle_fixture(tmp_path_factory):
     (tmp / "assertions" / "accepted").mkdir(parents=True)
     shutil.copytree(ROOT / "knowledge-graph" / "seeds", tmp / "knowledge-graph" / "seeds")
 
-    assertion_files = sorted((ROOT / "assertions" / "accepted").glob("A*.json"))
-    assert len(assertion_files) >= 5, "Expected A0001-A0005 in assertions/accepted/"
+    assertion_files = sorted((ROOT / "assertions" / "accepted").rglob("A*.json"), key=lambda p: p.stem)
+    assert len(assertion_files) >= 5, "Expected A0001-A0005 in assertions/accepted/<verdict>/"
     cited_cids: set[str] = set()
     for af in assertion_files:
-        shutil.copy(af, tmp / "assertions" / "accepted" / af.name)
+        rel = af.relative_to(ROOT / "assertions" / "accepted")
+        dest = tmp / "assertions" / "accepted" / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(af, dest)
         data = json.loads(af.read_text(encoding="utf-8"))
         for item in data.get("argument") or []:
             cited_cids.add(item["claim_id"])

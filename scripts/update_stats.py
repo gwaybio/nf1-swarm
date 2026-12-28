@@ -239,19 +239,47 @@ def format_papers_processed(papers: int, estimated_total: int = ESTIMATED_NF1_PU
     return f"{papers} (~{pct:.1f}%)"
 
 
-def count_accepted_assertions(folder: Path = ASSERTIONS_ACCEPTED) -> int:
-    """Count active accepted Assertions (status == 'accepted') in assertions/accepted/."""
-    if not folder.is_dir():
-        return 0
+ASSERTION_VERDICTS = ("established", "supported", "conflicting", "refuted", "insufficient")
+
+
+def count_assertions_by_verdict(folder: Path = ASSERTIONS_ACCEPTED) -> dict[str, int]:
+    """Count active accepted Assertions (status == 'accepted') by scientific verdict."""
+    counts = {v: 0 for v in ASSERTION_VERDICTS}
     total = 0
-    for fpath in folder.glob("A*.json"):
-        try:
-            data = json.loads(fpath.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if isinstance(data, dict) and data.get("status") == "accepted":
-            total += 1
-    return total
+    if folder.is_dir():
+        for fpath in folder.rglob("A*.json"):
+            try:
+                data = json.loads(fpath.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if isinstance(data, dict) and data.get("status") == "accepted":
+                verdict = data.get("verdict")
+                if verdict in counts:
+                    counts[verdict] += 1
+                total += 1
+    counts["total"] = total
+    return counts
+
+
+def count_accepted_assertions(folder: Path = ASSERTIONS_ACCEPTED) -> int:
+    """Count active accepted Assertions (status == 'accepted') in assertions/accepted/<verdict>/."""
+    return count_assertions_by_verdict(folder)["total"]
+
+
+def build_assertion_stats_block(verdict_counts: dict[str, int]) -> str:
+    est = verdict_counts.get("established", 0)
+    sup = verdict_counts.get("supported", 0)
+    conf = verdict_counts.get("conflicting", 0)
+    ref = verdict_counts.get("refuted", 0)
+    ins = verdict_counts.get("insufficient", 0)
+    total = verdict_counts.get("total", est + sup + conf + ref + ins)
+    return "\n".join([
+        "<!-- ASSERTION_STATS_START -->",
+        "| ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Total |",
+        "|:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:--------:|",
+        f"| {est} | {sup} | {conf} | {ref} | {ins} | {total} |",
+        "<!-- ASSERTION_STATS_END -->",
+    ])
 
 
 def build_stats_block(
@@ -298,25 +326,37 @@ def main() -> int:
         print("ERROR: README.md missing <!-- GRAPH_STATS_START --> / <!-- GRAPH_STATS_END --> anchors",
               file=sys.stderr)
         return 1
+    if "<!-- ASSERTION_STATS_START -->" not in text or "<!-- ASSERTION_STATS_END -->" not in text:
+        print("ERROR: README.md missing <!-- ASSERTION_STATS_START --> / <!-- ASSERTION_STATS_END --> anchors",
+              file=sys.stderr)
+        return 1
 
     claims     = load_all_claims()
     provenance = build_provenance(claims)
     write_provenance(provenance)
 
-    accepted   = count_json(CLAIMS_ACCEPTED)
-    assertions = count_accepted_assertions(ASSERTIONS_ACCEPTED)
-    triples    = unique_triples(claims)
-    pending    = count_json(CLAIMS_PENDING)
-    papers     = unique_papers(claims)
-    updated    = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
-    gstats     = compute_graph_stats(REPO_ROOT)
+    accepted        = count_json(CLAIMS_ACCEPTED)
+    verdict_counts  = count_assertions_by_verdict(ASSERTIONS_ACCEPTED)
+    assertions      = verdict_counts["total"]
+    triples         = unique_triples(claims)
+    pending         = count_json(CLAIMS_PENDING)
+    papers          = unique_papers(claims)
+    updated         = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
+    gstats          = compute_graph_stats(REPO_ROOT)
 
-    new_stats_block = build_stats_block(accepted, triples, pending, papers, updated, assertions=assertions)
-    new_graph_block = build_graph_stats_block(gstats)
+    new_stats_block     = build_stats_block(accepted, triples, pending, papers, updated, assertions=assertions)
+    new_assertion_block = build_assertion_stats_block(verdict_counts)
+    new_graph_block     = build_graph_stats_block(gstats)
     new_text = re.sub(
         r"<!-- STATS_START -->.*?<!-- STATS_END -->",
         new_stats_block,
         text,
+        flags=re.DOTALL,
+    )
+    new_text = re.sub(
+        r"<!-- ASSERTION_STATS_START -->.*?<!-- ASSERTION_STATS_END -->",
+        new_assertion_block,
+        new_text,
         flags=re.DOTALL,
     )
     new_text = re.sub(
@@ -328,6 +368,11 @@ def main() -> int:
 
     README.write_text(new_text)
     print(f"README: accepted={accepted} assertions={assertions} triples={triples} pending={pending} papers={papers} date={updated}")
+    print(
+        f"Assertions: established={verdict_counts['established']} supported={verdict_counts['supported']} "
+        f"conflicting={verdict_counts['conflicting']} refuted={verdict_counts['refuted']} "
+        f"insufficient={verdict_counts['insufficient']} total={verdict_counts['total']}"
+    )
     print(
         f"Graph: nodes={gstats['total_nodes']} entities={gstats['biological_entities']} "
         f"edges={gstats['total_edges']} bio_edges={gstats['typed_biological_edges']} "

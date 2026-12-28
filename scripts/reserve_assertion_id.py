@@ -39,7 +39,7 @@ def _scan_max_id(prefix: str, folder: Path, repo_root: Path | None = None) -> in
     pattern = ACCEPTED_ID_RE if prefix == "A" else REJECTED_ID_RE
     max_num = 0
     if folder.is_dir():
-        for f in folder.glob(f"{prefix}*.json"):
+        for f in folder.rglob(f"{prefix}*.json"):
             m = pattern.match(f.stem)
             if m:
                 max_num = max(max_num, int(m.group(1)))
@@ -49,7 +49,7 @@ def _scan_max_id(prefix: str, folder: Path, repo_root: Path | None = None) -> in
         rel = f"assertions/{folder.name}"
         try:
             out = subprocess.check_output(
-                ["git", "ls-tree", "--name-only", "origin/main", rel + "/"],
+                ["git", "ls-tree", "-r", "--name-only", "origin/main", rel + "/"],
                 cwd=repo_root,
                 stderr=subprocess.DEVNULL,
             ).decode("utf-8")
@@ -167,16 +167,23 @@ def accept_assertion(
             record.setdefault("curation_history", []).append(
                 {"event": "accepted", "agent": agent, "date": date_val, "note": note}
             )
-            dest_path = accepted_dir / f"{new_id}.json"
+            verdict = record.get("verdict")
+            if isinstance(verdict, str) and verdict:
+                dest_dir = accepted_dir / verdict
+                dest_dir.mkdir(parents=True, exist_ok=True)
+                dest_path = dest_dir / f"{new_id}.json"
+            else:
+                dest_path = accepted_dir / f"{new_id}.json"
             res = av.validate_assertion_dict(record, file_path=dest_path, claims_dir=claims_dir)
             if not res.ok:
                 raise ValueError("Accepted assertion failed H2 validation:\n" + "\n".join(f"  - {e}" for e in res.errors))
 
-            # Handle supersession cleanly
+            # Handle supersession cleanly (superseded file may live in any verdict subfolder)
             if supersedes:
-                old_path = accepted_dir / f"{supersedes}.json"
-                if not old_path.is_file():
-                    raise FileNotFoundError(f"Superseded assertion not found: {old_path}")
+                matches = sorted(accepted_dir.rglob(f"{supersedes}.json"))
+                if not matches:
+                    raise FileNotFoundError(f"Superseded assertion not found under {accepted_dir}: {supersedes}.json")
+                old_path = matches[0]
                 old_rec = json.loads(old_path.read_text(encoding="utf-8"))
                 old_rec["status"] = "superseded"
                 old_rec["superseded_by"] = new_id

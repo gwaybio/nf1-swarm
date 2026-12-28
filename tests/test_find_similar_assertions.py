@@ -69,9 +69,10 @@ def test_v1_assertion_schema_objects_and_single_files(tmp_path: Path):
     insuff = assertion_v1("A0002", "Insufficient evidence for EV RNA biomarkers in MPNST", "human NF1 cohorts")
 
     accepted_dir = tmp_path / "accepted"
-    accepted_dir.mkdir()
-    (accepted_dir / "A0001.json").write_text(json.dumps(a1), encoding="utf-8")
-    (accepted_dir / "A0002.json").write_text(json.dumps(insuff), encoding="utf-8")
+    (accepted_dir / "supported").mkdir(parents=True)
+    (accepted_dir / "insufficient").mkdir(parents=True)
+    (accepted_dir / "supported" / "A0001.json").write_text(json.dumps(a1), encoding="utf-8")
+    (accepted_dir / "insufficient" / "A0002.json").write_text(json.dumps(insuff), encoding="utf-8")
     pending_file = tmp_path / "pending_deadbeef.json"
     pending_file.write_text(json.dumps(p1), encoding="utf-8")
 
@@ -95,11 +96,12 @@ def test_v1_assertion_schema_objects_and_single_files(tmp_path: Path):
 
 
 def test_cli_runs_on_repo_accepted_assertions():
-    accepted = sorted((REPO_ROOT / "assertions" / "accepted").glob("A*.json"))
+    accepted_dir = REPO_ROOT / "assertions" / "accepted"
+    accepted = sorted(accepted_dir.rglob("A*.json"))
     if not accepted:
         pytest.skip("No accepted assertions present in repo")
     res = subprocess.run(
-        [sys.executable, str(SCRIPTS_DIR / "find_similar_assertions.py"), *(str(p) for p in accepted)],
+        [sys.executable, str(SCRIPTS_DIR / "find_similar_assertions.py"), str(accepted_dir)],
         capture_output=True,
         text=True,
         check=False,

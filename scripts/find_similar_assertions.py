@@ -59,7 +59,7 @@ def load_records(paths: Iterable[Path]) -> list[dict[str, Any]]:
     files: list[Path] = []
     for p in paths:
         if p.is_dir():
-            files.extend(sorted(f for f in p.glob("*.json") if f.is_file()))
+            files.extend(sorted(f for f in p.rglob("*.json") if f.is_file() and f.name != "schema.json"))
         else:
             files.append(p)
 
