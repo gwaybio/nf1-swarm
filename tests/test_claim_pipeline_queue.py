@@ -131,6 +131,7 @@ def test_queue_cited_dry_run_formats_without_at_tags_and_respects_caps(tmp_path)
         issues=[],
         verifier=lambda p: fake_meta[p],
         unpaywall_resolver=lambda doi: None,
+        pmc_oa_checker=lambda pmcid: True,
         sleep_seconds=0,
     )
     assert len(res["duplicates"]) == 1
@@ -145,6 +146,7 @@ def test_queue_cited_dry_run_formats_without_at_tags_and_respects_caps(tmp_path)
         issues=[],
         verifier=lambda p: fake_meta[p],
         unpaywall_resolver=lambda doi: None,
+        pmc_oa_checker=lambda pmcid: True,
         sleep_seconds=0,
     )
     assert [c["pmid"] for c in oa_res["created"]] == ["90000001"]
@@ -369,6 +371,7 @@ def test_stale_checkout_dedups_and_lists_against_origin_main_and_local_union(tmp
         dry_run=True,
         issues=[],
         verifier=lambda p: fake_meta[p],
+        pmc_oa_checker=lambda pmcid: True,
         sleep_seconds=0,
     )
     assert [c["pmid"] for c in queued["created"]] == ["98888888"]
@@ -618,6 +621,7 @@ def test_queue_cited_updates_issues_list_in_place_for_cache(tmp_path: Path, monk
         issues=issues,
         verifier=fake_verify,
         unpaywall_resolver=lambda doi: None,
+        pmc_oa_checker=lambda pmcid: True,
         sleep_seconds=0,
         fetch=False,
     )
@@ -634,6 +638,7 @@ def test_queue_cited_updates_issues_list_in_place_for_cache(tmp_path: Path, monk
         issues=issues,
         verifier=fake_verify,
         unpaywall_resolver=lambda doi: None,
+        pmc_oa_checker=lambda pmcid: True,
         sleep_seconds=0,
         fetch=False,
     )
@@ -717,3 +722,171 @@ def test_claim_pipeline_deduplicates_by_seen_pmids_across_refreshes() -> None:
     assert dispatched == [(7546, "42999379"), (7581, "42999380")]
     assert env["attempted_issues"] == {7546, 7581}
     assert env["seen_pmids"] == {"42999379", "42999380"}
+
+
+def test_list_ready_skips_needs_pdf_and_blocked_unless_local_pdf_present(tmp_path: Path) -> None:
+    root = _make_fake_repo(tmp_path)
+    issues = [
+        {
+            "number": 8073,
+            "state": "OPEN",
+            "title": "[DIRK] Read: PMC XML disallowed — PMID:12624144 — OA",
+            "body": "**Full text status:** READY — PMC1735390",
+            "labels": [{"name": "dirk"}, {"name": "Needs-PDF"}],
+        },
+        {
+            "number": 8074,
+            "state": "OPEN",
+            "title": "[DIRK] Read: Explicitly blocked — PMID:12624145 — OA",
+            "body": "**Full text status:** READY — PMC1735391",
+            "labels": [{"name": "dirk"}, {"name": "BLOCKED"}, {"name": "ready"}],
+        },
+        {
+            "number": 8075,
+            "state": "OPEN",
+            "title": "[DIRK] Read: Clean OA — PMID:12624146 — OA",
+            "body": "**Full text status:** READY — PMC1735392",
+            "labels": [{"name": "dirk"}],
+        },
+    ]
+
+    # Without local PDFs, both needs-pdf and blocked are skipped (even when oa_only=False)
+    assert [i["issue_number"] for i in cpq.list_ready_issues(root, issues, limit=10, oa_only=True, fetch=False)] == [8075]
+    assert [i["issue_number"] for i in cpq.list_ready_issues(root, issues, limit=10, oa_only=False, fetch=False)] == [8075]
+
+    # Once a matching local PDF lands in literature/paywalled_pdfs/, needs-pdf is automatically unblocked
+    pdf_dir = root / "literature" / "paywalled_pdfs"
+    pdf_dir.mkdir(parents=True, exist_ok=True)
+    (pdf_dir / "PMID12624144_Baralle2003.pdf").write_bytes(b"%PDF-1.4")
+
+    unblocked = cpq.list_ready_issues(root, issues, limit=10, oa_only=True, fetch=False)
+    assert [i["issue_number"] for i in unblocked] == [8073, 8075]
+    item8073 = next(i for i in unblocked if i["issue_number"] == 8073)
+    assert item8073["local_pdf"].endswith("PMID12624144_Baralle2003.pdf")
+    assert item8073["oa_ready"] is True
+
+
+def test_queue_cited_pmc_oa_subset_filter_and_network_fallback(tmp_path: Path) -> None:
+    root = _make_fake_repo(tmp_path)
+    fake_meta = {
+        "91000001": {
+            "pmid": "91000001",
+            "title": "True PMC OA subset paper.",
+            "journal": "PLoS One",
+            "year": "2024",
+            "authors": ["Alpha A"],
+            "doi": "10.1371/oa1",
+            "pmcid": "PMC13898751",
+        },
+        "91000002": {
+            "pmid": "91000002",
+            "title": "Non-OA PMC XML disallowed paper.",
+            "journal": "J Med Genet",
+            "year": "2003",
+            "authors": ["Baralle M"],
+            "doi": "10.1136/jmg.40.3.220",
+            "pmcid": "PMC1735390",
+        },
+        "91000003": {
+            "pmid": "91000003",
+            "title": "Non-OA PMC rescued by Unpaywall PDF.",
+            "journal": "Cancers",
+            "year": "2024",
+            "authors": ["Beta B"],
+            "doi": "10.3390/rescued",
+            "pmcid": "PMC1735399",
+        },
+        "91000004": {
+            "pmid": "91000004",
+            "title": "PMC paper with transient network check failure.",
+            "journal": "Nature",
+            "year": "2024",
+            "authors": ["Gamma G"],
+            "doi": "10.1038/fallback",
+            "pmcid": "PMC9990001",
+        },
+    }
+
+    def fake_pmc_oa_checker(pmcid: str) -> bool | None:
+        return {
+            "PMC13898751": True,
+            "PMC1735390": False,
+            "PMC1735399": False,
+            "PMC9990001": None,  # simulates network failure -> clean fallback
+        }[pmcid]
+
+    def fake_unpaywall(doi: str) -> str | None:
+        if doi == "10.3390/rescued":
+            return "https://www.mdpi.com/rescued.pdf"
+        return None
+
+    res_all = cpq.queue_cited_pmids(
+        ["91000001", "91000002", "91000003", "91000004"],
+        repo_root=root,
+        oa_only=False,
+        dry_run=True,
+        issues=[],
+        verifier=lambda p: fake_meta[p],
+        unpaywall_resolver=fake_unpaywall,
+        pmc_oa_checker=fake_pmc_oa_checker,
+        sleep_seconds=0,
+        fetch=False,
+    )
+    by_pmid = {c["pmid"]: c for c in res_all["created"]}
+    assert by_pmid["91000001"]["access"] == "OA"
+    assert by_pmid["91000002"]["access"] == "PAYWALLED"
+    assert "— PAYWALLED" in by_pmid["91000002"]["title"]
+    assert by_pmid["91000003"]["access"] == "OA"
+    assert by_pmid["91000004"]["access"] == "OA"
+
+    # Under oa_only=True, non-OA PMC paper without Unpaywall PDF is skipped
+    res_oa = cpq.queue_cited_pmids(
+        ["91000001", "91000002", "91000003", "91000004"],
+        repo_root=root,
+        oa_only=True,
+        dry_run=True,
+        issues=[],
+        verifier=lambda p: fake_meta[p],
+        unpaywall_resolver=fake_unpaywall,
+        pmc_oa_checker=fake_pmc_oa_checker,
+        sleep_seconds=0,
+        fetch=False,
+    )
+    assert [c["pmid"] for c in res_oa["created"]] == ["91000001", "91000003", "91000004"]
+    assert res_oa["skipped_non_oa"] == ["91000002"]
+
+    # Formatted non-OA PMC issue is recognized as NOT ready by _issue_is_oa_ready
+    title, body, tag = cpq.format_dirk_issue({**fake_meta["91000002"], "pmc_open_access": False})
+    assert tag == "PAYWALLED"
+    assert cpq._issue_is_oa_ready({"title": title, "body": body, "labels": [{"name": "dirk"}]}) is False
+
+
+def test_needs_pdf_block_summary_and_label_helper(tmp_path: Path) -> None:
+    assert cpq.is_needs_pdf_block_summary("Blocked: full text unavailable via PMC XML; needs local PDF in paywalled_pdfs.") is True
+    assert cpq.is_needs_pdf_block_summary("PMC XML disallowed and no abstract available.") is True
+    assert cpq.is_needs_pdf_block_summary("Duplicate paper already in literature/processed.md.") is False
+    assert cpq.is_needs_pdf_block_summary("") is False
+
+    calls: list[list[str]] = []
+
+    class _OkRes:
+        returncode = 0
+
+    def fake_runner(cmd, **_kwargs):
+        calls.append(cmd)
+        return _OkRes()
+
+    # Non-blocked status or unrelated summary must not invoke gh
+    assert cpq.maybe_label_needs_pdf(8073, "Full text unavailable", repo_root=tmp_path, final_status="dirk_skipped", runner=fake_runner) is False
+    assert cpq.maybe_label_needs_pdf(8073, "Duplicate paper", repo_root=tmp_path, final_status="dirk_blocked", runner=fake_runner) is False
+    assert calls == []
+
+    # Matching dirk_blocked summary invokes gh issue edit --add-label needs-pdf
+    assert cpq.maybe_label_needs_pdf(8073, "Full text unavailable; needs local PDF", repo_root=tmp_path, final_status="dirk_blocked", runner=fake_runner) is True
+    assert calls == [["gh", "issue", "edit", "8073", "--add-label", "needs-pdf"]]
+
+    # Failures/rate-limits are non-fatal and return False
+    def failing_runner(_cmd, **_kwargs):
+        raise RuntimeError("gh rate limited")
+
+    assert cpq.maybe_label_needs_pdf(8073, "Full text unavailable", repo_root=tmp_path, final_status="dirk_blocked", runner=failing_runner) is False

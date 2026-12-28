@@ -438,9 +438,25 @@ def dedup_pmids(
     }
 
 
+_BLOCKED_ISSUE_LABELS = frozenset({"needs-pdf", "blocked"})
+_NEEDS_PDF_SUMMARY_RE = re.compile(
+    r"\b(?:full[\s-]?text|unavailable|local\s+pdf|paywalled_pdfs|paywall(?:ed)?|no\s+abstract|xml\s+disallowed|not\s+open\s+access)\b",
+    re.IGNORECASE,
+)
+
+
+def _issue_label_names(issue: dict[str, Any]) -> set[str]:
+    return {
+        (l["name"].lower() if isinstance(l, dict) else str(l).lower())
+        for l in issue.get("labels", [])
+    }
+
+
 def _issue_is_oa_ready(issue: dict[str, Any]) -> bool:
     """Return True if a [DIRK] issue is OA/PMC/Unpaywall-ready or explicitly carries the `ready` label."""
-    labels = {l["name"].lower() if isinstance(l, dict) else str(l).lower() for l in issue.get("labels", [])}
+    labels = _issue_label_names(issue)
+    if labels & _BLOCKED_ISSUE_LABELS:
+        return False
     if "ready" in labels:
         return True
     title = (issue.get("title") or "").upper()
@@ -460,7 +476,7 @@ def _issue_is_oa_ready(issue: dict[str, Any]) -> bool:
 
 
 def _issue_paper_type(issue: dict[str, Any]) -> str:
-    labels = {l["name"].lower() if isinstance(l, dict) else str(l).lower() for l in issue.get("labels", [])}
+    labels = _issue_label_names(issue)
     body = (issue.get("body") or "").lower()
     if "review" in labels or "review / guideline" in body or "paper type: review" in body:
         return "review"
@@ -502,6 +518,9 @@ def list_ready_issues(
         if not include_reviews and paper_type == "review":
             continue
         local_pdf = local_pdfs.get(norm_pmid)
+        labels = _issue_label_names(iss)
+        if (labels & _BLOCKED_ISSUE_LABELS) and local_pdf is None:
+            continue
         oa_ready = _issue_is_oa_ready(iss) or (local_pdf is not None)
         if oa_only and not oa_ready:
             continue
@@ -539,7 +558,8 @@ def format_dirk_issue(
         authors = "Unknown authors"
 
     unpaywall_pdf_url = meta.get("unpaywall_pdf_url")
-    if pmcid:
+    pmc_oa = meta.get("pmc_open_access", True)
+    if pmcid and pmc_oa is not False:
         access_tag = "OA"
         ft_status = f"READY — PMC full text confirmed ({pmcid}, https://www.ncbi.nlm.nih.gov/pmc/articles/{pmcid}/)"
         source = "PubMed / PMC"
@@ -549,7 +569,13 @@ def format_dirk_issue(
         source = "Unpaywall OA PDF"
     else:
         access_tag = "PAYWALLED"
-        ft_status = "NOT READY — Not in PMC (paywalled or publisher-hosted). Dirk waits for the ready label or PDF in literature/paywalled_pdfs/."
+        if pmcid:
+            ft_status = (
+                f"NOT READY — {pmcid} is not in the downloadable PMC Open Access subset (XML disallowed). "
+                "Dirk waits for the ready label or PDF in literature/paywalled_pdfs/."
+            )
+        else:
+            ft_status = "NOT READY — Not in PMC (paywalled or publisher-hosted). Dirk waits for the ready label or PDF in literature/paywalled_pdfs/."
         source = "PDF upload"
 
     provenance = (
@@ -607,6 +633,87 @@ Graude
     return issue_title, body, access_tag
 
 
+def check_pmc_open_access(pmcid: str, *, timeout: float = 10.0) -> bool | None:
+    """Return True if `pmcid` is in the downloadable PMC Open Access subset, False if not, or None on network error."""
+    raw = str(pmcid or "").strip().upper()
+    if not raw:
+        return False
+    norm = raw if raw.startswith("PMC") else f"PMC{raw}"
+    import requests  # noqa: PLC0415
+
+    # Primary: NCBI E-utilities esearch on db=pmc with the Open Access subset filter
+    try:
+        resp = requests.get(
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+            params={
+                "db": "pmc",
+                "term": f'{norm}[accn] AND "open access"[filter]',
+                "retmode": "json",
+                "email": "nf1-swarm@example.org",
+                "tool": "nf1-swarm",
+            },
+            timeout=timeout,
+        )
+        if resp.status_code == 200:
+            count_raw = (resp.json().get("esearchresult") or {}).get("count")
+            if count_raw is not None:
+                return int(count_raw) > 0
+    except Exception:
+        pass
+
+    # Secondary fallback: Europe PMC lite search isOpenAccess flag
+    try:
+        resp = requests.get(
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+            params={"query": f"PMCID:{norm}", "format": "json", "resultType": "lite"},
+            timeout=timeout,
+        )
+        if resp.status_code == 200:
+            results = (resp.json().get("resultList") or {}).get("result") or []
+            if results:
+                return any(
+                    isinstance(item, dict) and str(item.get("isOpenAccess", "")).upper() == "Y"
+                    for item in results
+                )
+    except Exception:
+        pass
+
+    return None
+
+
+def is_needs_pdf_block_summary(summary: str | None) -> bool:
+    """Return True when a dirk_blocked summary indicates missing/unavailable full text or abstract."""
+    if not summary:
+        return False
+    return bool(_NEEDS_PDF_SUMMARY_RE.search(str(summary)))
+
+
+def maybe_label_needs_pdf(
+    issue_number: int,
+    summary: str | None,
+    *,
+    repo_root: Path = REPO_ROOT,
+    final_status: str = "dirk_blocked",
+    runner: Any = None,
+) -> bool:
+    """Best-effort apply label `needs-pdf` when Dirk is blocked by unavailable full text/abstract."""
+    if final_status != "dirk_blocked" or not is_needs_pdf_block_summary(summary):
+        return False
+    run_fn = runner or subprocess.run
+    try:
+        res = run_fn(
+            ["gh", "issue", "edit", str(issue_number), "--add-label", "needs-pdf"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=15,
+        )
+        return getattr(res, "returncode", 1) == 0
+    except Exception:
+        return False
+
+
 def _default_unpaywall_verified_pdf(doi: str) -> str | None:
     """Resolve DOI via Unpaywall and verify the returned PDF URL serves `%PDF-` magic bytes."""
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -628,11 +735,12 @@ def queue_cited_pmids(
     issues: list[dict[str, Any]] | None = None,
     verifier: Any = None,
     unpaywall_resolver: Any = None,
+    pmc_oa_checker: Any = None,
     sleep_seconds: float = 0.4,
     *,
     fetch: bool = True,
 ) -> dict[str, Any]:
-    """Deduplicate, PubMed-verify, Unpaywall-check, and open [DIRK] issues for newly cited primary PMIDs."""
+    """Deduplicate, PubMed-verify, PMC-OA/Unpaywall-check, and open [DIRK] issues for newly cited primary PMIDs."""
     dedup = dedup_pmids(pmids, repo_root=repo_root, issues=issues, fetch=fetch)
     if verifier is None:
         sys.path.insert(0, str(repo_root))
@@ -640,6 +748,8 @@ def queue_cited_pmids(
         verifier = verify_pmid
     if unpaywall_resolver is None:
         unpaywall_resolver = _default_unpaywall_verified_pdf
+    if pmc_oa_checker is None:
+        pmc_oa_checker = check_pmc_open_access
 
     created: list[dict[str, Any]] = []
     skipped_errors: list[dict[str, Any]] = []
@@ -654,14 +764,30 @@ def queue_cited_pmids(
         if not meta or meta.get("error"):
             skipped_errors.append({"pmid": pmid, "error": (meta or {}).get("error", "lookup failed")})
             continue
-        if not meta.get("pmcid") and meta.get("doi"):
+        pmc_is_oa = False
+        if meta.get("pmcid"):
+            if "pmc_open_access" in meta and meta["pmc_open_access"] is not None:
+                pmc_oa_result: bool | None = bool(meta["pmc_open_access"])
+            else:
+                try:
+                    pmc_oa_result = pmc_oa_checker(meta["pmcid"])
+                except Exception:
+                    pmc_oa_result = None
+            if pmc_oa_result is False:
+                meta = {**meta, "pmc_open_access": False}
+                pmc_is_oa = False
+            else:
+                # True (confirmed OA subset) or None (network failure -> clean fallback)
+                meta = {**meta, "pmc_open_access": True if pmc_oa_result is True else None}
+                pmc_is_oa = True
+        if not pmc_is_oa and meta.get("doi"):
             try:
                 upw_url = unpaywall_resolver(meta["doi"])
             except Exception:
                 upw_url = None
             if upw_url:
                 meta = {**meta, "unpaywall_pdf_url": upw_url}
-        if oa_only and not (meta.get("pmcid") or meta.get("unpaywall_pdf_url")):
+        if oa_only and not (pmc_is_oa or meta.get("unpaywall_pdf_url")):
             skipped_non_oa.append(pmid)
             continue
 

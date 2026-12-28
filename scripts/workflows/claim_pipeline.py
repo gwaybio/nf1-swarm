@@ -68,6 +68,11 @@ _PR_MOD = importlib.util.module_from_spec(_PR_SPEC)
 sys.modules[_PR_SPEC.name] = _PR_MOD
 _PR_SPEC.loader.exec_module(_PR_MOD)
 
+_CPQ_SPEC = importlib.util.spec_from_file_location("nf1_claim_pipeline_queue", QUEUE_CLI)
+_CPQ_MOD = importlib.util.module_from_spec(_CPQ_SPEC)
+sys.modules[_CPQ_SPEC.name] = _CPQ_MOD
+_CPQ_SPEC.loader.exec_module(_CPQ_MOD)
+
 _MODEL_CONFIG_ARG = str(args.get("model_config") or "").strip()
 MODEL_CONFIG_PATH = (
     (Path(_MODEL_CONFIG_ARG) if Path(_MODEL_CONFIG_ARG).is_absolute() else REPO / _MODEL_CONFIG_ARG)
@@ -473,6 +478,25 @@ def maybe_auto_queue_questions(r: dict) -> None:
         Path(q_input_path).unlink(missing_ok=True)
 
 
+def maybe_label_needs_pdf_issue(r: dict) -> None:
+    """Best-effort apply `needs-pdf` label when Dirk is blocked by unavailable full text/abstract."""
+    if r.get("final_status") != "dirk_blocked":
+        return
+    dirk_summary = (r.get("stages", {}).get("dirk") or {}).get("summary", "")
+    if not _CPQ_MOD.is_needs_pdf_block_summary(dirk_summary):
+        return
+    labeled = _CPQ_MOD.maybe_label_needs_pdf(
+        int(r["issue_number"]),
+        dirk_summary,
+        repo_root=REPO,
+        final_status=r["final_status"],
+    )
+    if labeled:
+        log(f"  Applied `needs-pdf` label to #{r['issue_number']} (Dirk blocked: unavailable full text/abstract).")
+    else:
+        log(f"  WARNING: Could not apply `needs-pdf` label to #{r['issue_number']} (continuing).")
+
+
 if DRY_RUN:
     phase("Dry run")
     while True:
@@ -538,6 +562,8 @@ else:
                 f"[slot {slot_idx + 1}] Finished ({len(all_results)}/{MAX_PAPERS}) "
                 f"Issue #{r['issue_number']} (PMID:{r['pmid']}): {r['final_status']}"
             )
+            if r.get("final_status") == "dirk_blocked":
+                await asyncio.to_thread(maybe_label_needs_pdf_issue, r)
             if AUTO_QUEUE_CITED and r.get("cited_primary_pmids"):
                 _auto_queue_tasks.append(asyncio.create_task(_run_auto_queue_bg(r)))
             if AUTO_QUEUE_QUESTIONS and r.get("open_questions"):
