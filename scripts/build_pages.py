@@ -1238,6 +1238,132 @@ def collect_graph_explorer_data(
     }
 
 
+def collect_assertion_board_data(
+    source_root: Path,
+    repo_url: str,
+    *,
+    max_questions: int = 40,
+) -> dict[str, object]:
+    """Collect curated Assertions, Knowledge Gaps (insufficient), and mined Open Questions."""
+    verdict_order = ("established", "supported", "conflicting", "refuted", "insufficient")
+    counts: dict[str, int] = {v: 0 for v in verdict_order}
+    assertions: list[dict[str, object]] = []
+    gaps: list[dict[str, object]] = []
+
+    acc_root = source_root / "assertions" / "accepted"
+    if acc_root.is_dir():
+        for verdict in verdict_order:
+            vdir = acc_root / verdict
+            if not vdir.is_dir():
+                continue
+            for fpath in sorted(vdir.glob("A*.json")):
+                try:
+                    data = json.loads(fpath.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if not isinstance(data, dict):
+                    continue
+                counts[verdict] += 1
+                aid = str(data.get("assertion_id") or fpath.stem)
+                arg = data.get("argument") or []
+                role_counts: dict[str, int] = {"supports": 0, "qualifies": 0, "contradicts": 0, "context": 0}
+                first_support: dict[str, str] | None = None
+                first_nuance: dict[str, str] | None = None
+                for item in arg:
+                    if not isinstance(item, dict):
+                        continue
+                    role = str(item.get("role") or "").lower()
+                    if role in role_counts:
+                        role_counts[role] += 1
+                    cid = str(item.get("claim_id") or "")
+                    contrib = str(item.get("contribution") or "").strip()
+                    if len(contrib) > 220:
+                        contrib = contrib[:217].rstrip() + "..."
+                    if role == "supports" and first_support is None and cid:
+                        first_support = {"id": cid, "role": role, "text": contrib, "url": f"{repo_url}/blob/main/claims/accepted/{cid}.json"}
+                    elif role in ("qualifies", "contradicts") and first_nuance is None and cid:
+                        first_nuance = {"id": cid, "role": role, "text": contrib, "url": f"{repo_url}/blob/main/claims/accepted/{cid}.json"}
+
+                stmt = str(data.get("statement") or "").strip()
+                scope = str(data.get("scope") or "").strip()
+                if len(stmt) > 460:
+                    stmt = stmt[:457].rstrip() + "..."
+                if len(scope) > 320:
+                    scope = scope[:317].rstrip() + "..."
+
+                entry = {
+                    "id": aid,
+                    "verdict": verdict,
+                    "question": str(data.get("question") or "").strip(),
+                    "statement": stmt,
+                    "scope": scope,
+                    "studies": int(data.get("independent_study_count") or 0),
+                    "claim_count": len(arg),
+                    "roles": role_counts,
+                    "sample_support": first_support,
+                    "sample_nuance": first_nuance,
+                    "url": f"{repo_url}/blob/main/assertions/accepted/{verdict}/{fpath.name}",
+                }
+                if verdict == "insufficient":
+                    gaps.append(entry)
+                else:
+                    assertions.append(entry)
+
+    # Collect open scientific questions from questions/backlog.jsonl
+    open_questions: list[dict[str, object]] = []
+    backlog_path = source_root / "questions" / "backlog.jsonl"
+    if backlog_path.is_file():
+        for line in backlog_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                q = json.loads(line)
+            except Exception:
+                continue
+            if not isinstance(q, dict):
+                continue
+            status = str(q.get("status") or "").lower()
+            if status in ("merged", "rejected", "duplicate", "done", "answered"):
+                continue
+            qtext = str(q.get("question") or "").strip()
+            if not qtext:
+                continue
+            quote = str(q.get("discussion_quote") or "").strip()
+            if len(quote) > 220:
+                quote = quote[:217].rstrip() + "..."
+            pmid = str(q.get("source_pmid") or "").replace("PMID:", "").strip()
+            ents = [
+                str(e.get("name") or "")
+                for e in (q.get("target_entities") or [])
+                if isinstance(e, dict) and e.get("name")
+            ][:4]
+            open_questions.append(
+                {
+                    "id": str(q.get("question_id") or ""),
+                    "question": qtext,
+                    "quote": quote,
+                    "pmid": pmid,
+                    "year": str(q.get("source_year") or ""),
+                    "status": status or "ready",
+                    "claims": int(q.get("corpus_claim_count") or 0),
+                    "papers": int(q.get("corpus_pmid_count") or 0),
+                    "entities": ents,
+                    "url": f"{repo_url}/blob/main/questions/backlog.jsonl",
+                }
+            )
+    open_questions = open_questions[:max_questions]
+
+    counts["total"] = sum(counts[v] for v in verdict_order)
+    counts["open_questions"] = len(open_questions)
+    return {
+        "counts": counts,
+        "assertions": assertions,
+        "gaps": gaps,
+        "questions": open_questions,
+    }
+
+
 def build_site(
     *,
     readme_path: Path = DEFAULT_README,
@@ -1324,6 +1450,8 @@ def build_site(
         landing_stats = extract_landing_stats(markdown_text, doc.stats)
         overworld_claims = collect_overworld_claims(source_root, repo_url)
         overworld_claims_json = json.dumps(overworld_claims, ensure_ascii=False).replace("</", "<\\/")
+        assertion_board = collect_assertion_board_data(source_root, repo_url)
+        assertion_board_json = json.dumps(assertion_board, ensure_ascii=False).replace("</", "<\\/")
         landing_replacements = {
             "{{SITE_URL}}": html.escape(site_url, quote=True),
             "{{OG_IMAGE_URL}}": html.escape(og_image_url, quote=True),
@@ -1337,6 +1465,7 @@ def build_site(
             "{{TOTAL_EDGES}}": html.escape(landing_stats["total_edges"], quote=False),
             "{{UPDATED_DATE}}": html.escape(landing_stats["updated_date"], quote=False),
             "{{OVERWORLD_CLAIMS_JSON}}": overworld_claims_json,
+            "{{ASSERTION_BOARD_JSON}}": assertion_board_json,
         }
         landing_html = Path(landing_template_path).read_text(encoding="utf-8")
         for placeholder, value in landing_replacements.items():

@@ -53,6 +53,11 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "https://github.com/gwaybio/nf1-swarm/blob/main/claims/accepted/C" in landing_html
     assert 'id="dlgGithubLink"' in landing_html
     assert 'id="dlgRollBtn"' in landing_html
+    # Verify Stage 03 Assertions, Knowledge Gaps, Open Questions & Claim vs Assertion Quest Board
+    assert 'id="assertionBoard"' in landing_html
+    assert "assertions/accepted/" in landing_html
+    assert "questions/backlog.jsonl" in landing_html
+    assert "CLAIM vs. ASSERTION" in landing_html
 
     # Interactive 3D/2D Knowledge Graph Explorer (graph.html + graph_data.json) checks
     graph_path = out / "graph.html"

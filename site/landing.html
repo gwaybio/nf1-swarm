@@ -417,6 +417,80 @@
       font-size: 12px;
     }
 
+    /* Assertion & Frontier Quest Board */
+    .verdict-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+    @media (min-width: 640px) { .verdict-strip { grid-template-columns: repeat(6, 1fr); } }
+    .verdict-tile {
+      background: var(--panel-dark);
+      border: 2px solid rgba(244, 239, 230, 0.24);
+      padding: 10px 12px;
+      text-align: center;
+      box-shadow: 3px 3px 0 var(--deep);
+    }
+    .verdict-num { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .verdict-lbl { font-size: 10px; color: var(--ink-muted); margin-top: 2px; text-transform: uppercase; }
+
+    .board-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .board-tab {
+      border: 2px solid #94a3b8;
+      background: #171331;
+      color: var(--ink-soft);
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--deep);
+      cursor: pointer;
+      transition: all 0.1s steps(2);
+    }
+    .board-tab:hover { border-color: var(--cyan); color: var(--cyan); }
+    .board-tab.active {
+      border-color: var(--gold);
+      background: #2b2154;
+      color: var(--gold);
+      box-shadow: 0 0 0 2px var(--bg-top), 4px 4px 0 var(--pink);
+      transform: translate(-2px, -2px);
+    }
+    .verdict-stamp {
+      display: inline-block;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.1);
+      text-transform: uppercase;
+    }
+    .showdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    @media (min-width: 720px) { .showdown-grid { grid-template-columns: 1fr 1fr; } }
+    .showdown-pane {
+      background: #14102a;
+      border: 2px solid rgba(244, 239, 230, 0.25);
+      padding: 14px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .meta-chip {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      background: #1d173d;
+      border: 1px solid rgba(244, 239, 230, 0.28);
+      color: var(--ink-soft);
+    }
+
     /* Party Grid (Who We Are) */
     .party-grid {
       display: grid;
@@ -566,8 +640,9 @@
       <nav class="nav-links pixel-font" aria-label="Main sections">
         <a href="#mission">01.Mission</a>
         <a href="#building">02.Build</a>
-        <a href="#who">03.Party</a>
-        <a href="graph.html" class="c-cyan">04.3D Graph</a>
+        <a href="#assertions" class="c-gold">03.Assertions</a>
+        <a href="#who">04.Party</a>
+        <a href="graph.html" class="c-cyan">05.3D Graph</a>
       </nav>
 
       <div class="header-controls">
@@ -766,10 +841,69 @@
       </div>
     </section>
 
-    <!-- STAGE 03 // WHO WE ARE -->
+    <!-- STAGE 03 // ASSERTIONS & OPEN FRONTIERS -->
+    <section id="assertions" class="section">
+      <div class="container">
+        <div class="stage-label pixel-font c-gold">STAGE 03 // ASSERTIONS &amp; OPEN FRONTIERS</div>
+        <h2>From single claims to evidence-graded verdicts — and honest knowledge gaps.</h2>
+        <p class="section-intro">
+          A <strong class="c-cyan">Claim</strong> records one paper's finding verbatim. An <strong class="c-gold">Assertion</strong> weighs many independent claims — including null or conflicting studies — to answer one scientific question with a bounded scope, or explicitly logs a verified <strong class="c-pink">Knowledge Gap</strong> when the field still lacks decisive evidence.
+        </p>
+
+        <!-- Live Assertion & Backlog Tally -->
+        <div id="verdictStrip" class="verdict-strip pixel-font">
+          <div class="verdict-tile"><div id="cntEst" class="verdict-num c-mint">0</div><div class="verdict-lbl">✅ Established</div></div>
+          <div class="verdict-tile"><div id="cntSup" class="verdict-num c-cyan">0</div><div class="verdict-lbl">📈 Supported</div></div>
+          <div class="verdict-tile"><div id="cntCon" class="verdict-num c-peach">0</div><div class="verdict-lbl">⚖️ Conflicting</div></div>
+          <div class="verdict-tile"><div id="cntRef" class="verdict-num c-pink">0</div><div class="verdict-lbl">❌ Refuted</div></div>
+          <div class="verdict-tile"><div id="cntGap" class="verdict-num c-violet">0</div><div class="verdict-lbl">🔍 Knowledge Gaps</div></div>
+          <div class="verdict-tile"><div id="cntQ" class="verdict-num c-gold">0</div><div class="verdict-lbl">❓ Open Questions</div></div>
+        </div>
+
+        <!-- Interactive Cycling Quest Board -->
+        <div id="assertionBoard" class="nes-box-static map-card">
+          <div class="map-header">
+            <div>
+              <div class="pixel-font c-gold" style="font-size: 12px;">QUEST BOARD // CYCLE LIVE ASSERTIONS, GAPS &amp; OPEN QUESTIONS</div>
+              <h3 style="font-size: 18px; font-weight: 700; margin-top: 2px;">What NF1 science knows, debates, and still needs to prove</h3>
+            </div>
+            <button id="boardAutoBtn" type="button" class="side-badge pixel-font" style="border-color: var(--mint); color: var(--mint);" title="Toggle automatic cycling through items">
+              🔁 AUTO-CYCLE: OFF
+            </button>
+          </div>
+
+          <div class="board-tabs pixel-font" role="tablist" aria-label="Assertion Explorer Tabs">
+            <button type="button" data-tab="assertions" class="board-tab active">💡 ASSERTIONS</button>
+            <button type="button" data-tab="gaps" class="board-tab">🔍 KNOWLEDGE GAPS</button>
+            <button type="button" data-tab="questions" class="board-tab">❓ OPEN QUESTIONS</button>
+            <button type="button" data-tab="showdown" class="board-tab">⚔️ CLAIM vs. ASSERTION</button>
+          </div>
+
+          <div class="dialogue-box" style="margin-top: 0;">
+            <div class="dialogue-top pixel-font">
+              <span id="boardBadge" class="verdict-stamp">LOADING...</span>
+              <span id="boardCounter" class="c-cyan">1 / 1</span>
+            </div>
+
+            <div id="boardContent" style="margin-top: 8px;"></div>
+
+            <div class="pixel-font" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(244, 239, 230, 0.2); font-size: 11px;">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <button id="boardPrevBtn" type="button" class="side-badge pixel-font">◀ PREV</button>
+                <button id="boardRollBtn" type="button" class="side-badge pixel-font" style="border-color: var(--mint); color: var(--mint);">🎲 ROLL RANDOM</button>
+                <button id="boardNextBtn" type="button" class="side-badge pixel-font">NEXT ▶</button>
+              </div>
+              <div id="boardLinks" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 04 // WHO WE ARE -->
     <section id="who" class="section">
       <div class="container">
-        <div class="stage-label pixel-font c-pink">STAGE 03 // WHO WE ARE</div>
+        <div class="stage-label pixel-font c-pink">STAGE 04 // WHO WE ARE</div>
         <h2>Meet the party.</h2>
 
         <div class="party-grid">
@@ -1017,6 +1151,204 @@
 
       // Initialize with a real accepted claim right away!
       showRandomClaimForNode("nf1");
+
+      // 2b. Interactive Assertions, Knowledge Gaps & Open Questions Quest Board
+      var assertionBoardData = {{ASSERTION_BOARD_JSON}};
+      var boardTabs = document.querySelectorAll(".board-tab");
+      var boardBadge = document.getElementById("boardBadge");
+      var boardCounter = document.getElementById("boardCounter");
+      var boardContent = document.getElementById("boardContent");
+      var boardLinks = document.getElementById("boardLinks");
+      var boardPrevBtn = document.getElementById("boardPrevBtn");
+      var boardRollBtn = document.getElementById("boardRollBtn");
+      var boardNextBtn = document.getElementById("boardNextBtn");
+      var boardAutoBtn = document.getElementById("boardAutoBtn");
+      var assertionBoardEl = document.getElementById("assertionBoard");
+
+      if (assertionBoardData && assertionBoardData.counts) {
+        var c = assertionBoardData.counts;
+        var setTxt = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = String(val || 0); };
+        setTxt("cntEst", c.established);
+        setTxt("cntSup", c.supported);
+        setTxt("cntCon", c.conflicting);
+        setTxt("cntRef", c.refuted);
+        setTxt("cntGap", c.insufficient);
+        setTxt("cntQ", c.open_questions);
+      }
+
+      var VERDICT_META = {
+        established: { icon: "✅", label: "ESTABLISHED", color: "var(--mint)" },
+        supported:   { icon: "📈", label: "SUPPORTED",   color: "var(--cyan)" },
+        conflicting: { icon: "⚖️", label: "CONFLICTING", color: "var(--peach)" },
+        refuted:     { icon: "❌", label: "REFUTED",     color: "var(--pink)" },
+        insufficient:{ icon: "🔍", label: "KNOWLEDGE GAP (INSUFFICIENT)", color: "var(--violet)" }
+      };
+
+      function escHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      var activeBoardTab = "assertions";
+      var boardIdxByTab = { assertions: 0, gaps: 0, questions: 0, showdown: 0 };
+      var boardAutoOn = false;
+      var boardAutoTimer = null;
+      var boardHovered = false;
+
+      // Shuffle open questions once on page load so visitors discover fresh frontier questions!
+      if (assertionBoardData && Array.isArray(assertionBoardData.questions) && assertionBoardData.questions.length > 1) {
+        for (var qi = assertionBoardData.questions.length - 1; qi > 0; qi--) {
+          var qj = Math.floor(Math.random() * (qi + 1));
+          var tmp = assertionBoardData.questions[qi];
+          assertionBoardData.questions[qi] = assertionBoardData.questions[qj];
+          assertionBoardData.questions[qj] = tmp;
+        }
+      }
+
+      function getBoardPool(tab) {
+        if (!assertionBoardData) return [];
+        if (tab === "assertions") return assertionBoardData.assertions || [];
+        if (tab === "gaps") return assertionBoardData.gaps || [];
+        if (tab === "questions") return assertionBoardData.questions || [];
+        if (tab === "showdown") {
+          var all = (assertionBoardData.assertions || []).concat(assertionBoardData.gaps || []);
+          return all.filter(function (a) { return a.sample_support; });
+        }
+        return [];
+      }
+
+      function renderBoard() {
+        var pool = getBoardPool(activeBoardTab);
+        if (!pool.length) {
+          boardBadge.textContent = "EMPTY POOL";
+          boardBadge.style.borderColor = "var(--ink-muted)";
+          boardBadge.style.color = "var(--ink-muted)";
+          boardCounter.textContent = "0 / 0";
+          boardContent.innerHTML = '<p class="dialogue-body">No items available yet in this category.</p>';
+          boardLinks.innerHTML = "";
+          return;
+        }
+        var idx = ((boardIdxByTab[activeBoardTab] || 0) % pool.length + pool.length) % pool.length;
+        boardIdxByTab[activeBoardTab] = idx;
+        var item = pool[idx];
+        boardCounter.textContent = (idx + 1) + " / " + pool.length;
+
+        if (activeBoardTab === "assertions" || activeBoardTab === "gaps") {
+          var vm = VERDICT_META[item.verdict] || VERDICT_META.supported;
+          boardBadge.textContent = vm.icon + " " + item.id + " · " + vm.label;
+          boardBadge.style.borderColor = vm.color;
+          boardBadge.style.color = vm.color;
+          var r = item.roles || {};
+          boardContent.innerHTML =
+            '<h4 style="font-size:16px;font-weight:800;color:var(--gold);line-height:1.35;margin-bottom:8px;">' + escHtml(item.question) + '</h4>' +
+            '<p class="dialogue-body" style="padding-right:0;">' + escHtml(item.statement) + '</p>' +
+            (item.scope ? '<p style="font-size:12.5px;color:var(--ink-muted);margin-top:9px;padding-left:10px;border-left:2px solid ' + vm.color + ';"><strong class="pixel-font" style="color:var(--ink-soft);">SCOPE &amp; LIMITS:</strong> ' + escHtml(item.scope) + '</p>' : '') +
+            '<div class="chip-row pixel-font">' +
+              '<span class="meta-chip">📚 ' + item.studies + ' independent studies</span>' +
+              '<span class="meta-chip">🧬 ' + item.claim_count + ' claims weighed</span>' +
+              (r.supports ? '<span class="meta-chip" style="color:var(--mint);">+' + r.supports + ' supports</span>' : '') +
+              (r.qualifies ? '<span class="meta-chip" style="color:var(--gold);">~' + r.qualifies + ' qualifies</span>' : '') +
+              (r.contradicts ? '<span class="meta-chip" style="color:var(--pink);">!' + r.contradicts + ' contradicts</span>' : '') +
+            '</div>';
+          boardLinks.innerHTML =
+            '<a href="' + escHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="side-badge" style="border-color:var(--cyan);color:var(--cyan);">🔎 INSPECT ' + escHtml(item.id) + ' ON GITHUB ↗</a>';
+        } else if (activeBoardTab === "questions") {
+          boardBadge.textContent = "❓ " + (item.id || "OPEN QUESTION") + (item.year ? " · " + item.year : "");
+          boardBadge.style.borderColor = "var(--gold)";
+          boardBadge.style.color = "var(--gold)";
+          var entsHtml = (item.entities || []).map(function (e) {
+            return '<span class="meta-chip">' + escHtml(e) + '</span>';
+          }).join("");
+          var readiness = item.claims > 0
+            ? '<span class="meta-chip" style="border-color:var(--mint);color:var(--mint);">⚡ ' + item.claims + ' corpus claims across ' + item.papers + ' papers</span>'
+            : '<span class="meta-chip" style="border-color:var(--pink);color:var(--pink);">🌌 Frontier gap (0 corpus claims yet)</span>';
+          boardContent.innerHTML =
+            '<h4 style="font-size:16px;font-weight:800;color:var(--gold);line-height:1.35;margin-bottom:8px;">' + escHtml(item.question) + '</h4>' +
+            (item.quote ? '<p style="font-size:13px;color:var(--ink-soft);font-style:italic;padding-left:10px;border-left:2px solid var(--peach);">“' + escHtml(item.quote) + '”</p>' : '') +
+            '<div class="chip-row pixel-font">' + readiness + entsHtml + '</div>';
+          boardLinks.innerHTML =
+            '<a href="' + escHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="side-badge" style="border-color:var(--cyan);color:var(--cyan);">📋 QUESTION BACKLOG ↗</a>' +
+            (item.pmid ? '<a href="https://pubmed.ncbi.nlm.nih.gov/' + encodeURIComponent(item.pmid) + '/" target="_blank" rel="noopener noreferrer" class="side-badge pink">📄 PMID:' + escHtml(item.pmid) + ' ↗</a>' : '');
+        } else if (activeBoardTab === "showdown") {
+          var vms = VERDICT_META[item.verdict] || VERDICT_META.supported;
+          boardBadge.textContent = "⚔️ CLAIM vs. ASSERTION · " + item.id;
+          boardBadge.style.borderColor = "var(--pink)";
+          boardBadge.style.color = "var(--pink)";
+          var sup = item.sample_support;
+          var nua = item.sample_nuance;
+          boardContent.innerHTML =
+            '<h4 style="font-size:15px;font-weight:800;color:var(--gold);line-height:1.35;">' + escHtml(item.question) + '</h4>' +
+            '<div class="showdown-grid">' +
+              '<div class="showdown-pane" style="border-color:var(--cyan);">' +
+                '<div class="pixel-font c-cyan" style="font-size:11px;font-weight:800;margin-bottom:6px;">🧬 ONE SINGLE CLAIM (' + escHtml(sup.id) + ')</div>' +
+                '<p style="font-size:13px;color:var(--ink-soft);">' + escHtml(sup.text) + '</p>' +
+              '</div>' +
+              '<div class="showdown-pane" style="border-color:' + vms.color + ';">' +
+                '<div class="pixel-font" style="font-size:11px;font-weight:800;margin-bottom:6px;color:' + vms.color + ';">💡 FULL ASSERTION (' + escHtml(item.id) + ' · ' + vms.label + ')</div>' +
+                '<p style="font-size:13px;color:var(--ink);">' + escHtml(item.statement) + '</p>' +
+                (nua ? '<p style="font-size:11.5px;color:var(--peach);margin-top:8px;"><strong>Key counterweight (' + escHtml(nua.id) + '):</strong> ' + escHtml(nua.text) + '</p>' : '') +
+              '</div>' +
+            '</div>';
+          boardLinks.innerHTML =
+            '<a href="' + escHtml(sup.url) + '" target="_blank" rel="noopener noreferrer" class="side-badge" style="border-color:var(--cyan);color:var(--cyan);">🧬 CLAIM ' + escHtml(sup.id) + ' ↗</a>' +
+            '<a href="' + escHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="side-badge pink">💡 ASSERTION ' + escHtml(item.id) + ' ↗</a>';
+        }
+      }
+
+      boardTabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          boardTabs.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeBoardTab = btn.getAttribute("data-tab");
+          renderBoard();
+          if (audioOn) playBlip(523.25);
+        });
+      });
+
+      if (boardPrevBtn) boardPrevBtn.addEventListener("click", function () {
+        boardIdxByTab[activeBoardTab] = (boardIdxByTab[activeBoardTab] || 0) - 1;
+        renderBoard();
+        if (audioOn) playBlip(440);
+      });
+      if (boardNextBtn) boardNextBtn.addEventListener("click", function () {
+        boardIdxByTab[activeBoardTab] = (boardIdxByTab[activeBoardTab] || 0) + 1;
+        renderBoard();
+        if (audioOn) playBlip(587.33);
+      });
+      if (boardRollBtn) boardRollBtn.addEventListener("click", function () {
+        var pool = getBoardPool(activeBoardTab);
+        if (pool.length > 1) {
+          var cur = boardIdxByTab[activeBoardTab] || 0;
+          var nxt = cur;
+          while (nxt === cur) nxt = Math.floor(Math.random() * pool.length);
+          boardIdxByTab[activeBoardTab] = nxt;
+        }
+        renderBoard();
+        if (audioOn) playBlip(659.25);
+      });
+      if (boardAutoBtn) boardAutoBtn.addEventListener("click", function () {
+        boardAutoOn = !boardAutoOn;
+        boardAutoBtn.textContent = "🔁 AUTO-CYCLE: " + (boardAutoOn ? "ON" : "OFF");
+        if (boardAutoOn) {
+          boardAutoTimer = setInterval(function () {
+            if (!boardHovered) {
+              boardIdxByTab[activeBoardTab] = (boardIdxByTab[activeBoardTab] || 0) + 1;
+              renderBoard();
+            }
+          }, 7000);
+        } else {
+          clearInterval(boardAutoTimer);
+        }
+      });
+      if (assertionBoardEl) {
+        assertionBoardEl.addEventListener("mouseenter", function () { boardHovered = true; });
+        assertionBoardEl.addEventListener("mouseleave", function () { boardHovered = false; });
+      }
+
+      renderBoard();
 
       // 3. Built-in Web Audio API 8-Bit Lofi Synth
       var audioCtx = null;
