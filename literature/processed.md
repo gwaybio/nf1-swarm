@@ -5320,3 +5320,4 @@
 | Yin H, Wan J, Zhang S et al. (2025) Biology (Basel) — comparative genomics and phylogenetic prophage mining across 48 Liberibacter genomes for phage therapy against citrus Huanglongbing (PMC12109144 full text read; no ErratumIn; NF1 acronym-collision false positive — 'NF1' through 'NF13' denote 'newly found (NF) Liberibacter prophages', zero mentions of neurofibromatosis type 1, neurofibromin, or the NF1 gene in full text or references; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 40427765 | 0 | 2026-12-28 | 0 claims |
 | Zhu et al. (2025) — Brain Pathol | 39692003 | 3 | 2026-12-28 | a52f3045, 4720a10f, ab608b46 |
 | Pérez-Santana et al. (2025) | 40647405 | 1 | 2026-12-28 | be405232 |
+| Chiranth et al. (2025) Neurooncol Adv | 40575417 | 5 | 2026-12-28 | 6c26d1e5, 93109f49, 216de975, 1021d340, 94d1b219 |
