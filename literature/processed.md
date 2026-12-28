@@ -4295,3 +4295,4 @@
 | Puttur et al. (2024) | 39022466 | 3 | 2026-12-27 | acf5a6d9, 8f931a28, 63d43d00 |
 | Majitha CS, Pillai S, Shetty S et al. (2024) | 39130315 | 3 | 2026-12-27 | 4703c99a, 54403e43, 3c33bf41 |
 | Lei Z, Niu J, Cai H et al. (2024) FASEB J — NF2 regulates IP3R1-mediated ER Ca2+ signaling and apoptosis in meningiomas (IOMM-Lee cells and mouse models; PMC13688075 full text read; no ErratumIn; exclusively about NF2/neurofibromin 2 with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, full text, or references; out of scope, 0 NF1 claims) | 38953724 | 0 | 2026-12-27 | 0 claims |
+| Poutoglidou et al. (2024) | 38975364 | 2 | 2026-12-27 | pending_25577e1c, pending_11304e09 |
