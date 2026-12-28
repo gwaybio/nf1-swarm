@@ -4285,3 +4285,4 @@
 | Lovatt et al. (2024) | 39355740 | 13 | 2026-12-27 | 54da1cf2, 59d7355f, 6a20e3c7, 8ba57c8f, 91c94c36, d00fcac8, d1aacc6a, d50df6cf, dc395031, dd2b28ae, e04e5525, f5161a75, f99b7e1c |
 | Jevotovsky et al. (2024) Interv Pain Med | 39239489 | 3 | 2026-12-27 | pending_8f64bbbf, pending_329bf241, pending_9fe134b0 |
 | Grovola MR, Cullen DK (2024) — Biomedicines | 39335533 | 2 | 2026-12-27 | pending_0e663833, pending_d3da179b |
+| Horn S et al. (2024) Front Neurol | 39258154 | 7 | 2026-12-27 | 619c7d7f, 7d2a35e8, de8033da, d3cc30b5, a8e8527c, 7de7ad99, 15777899 |
