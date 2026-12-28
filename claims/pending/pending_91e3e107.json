@@ -8,7 +8,23 @@
   "source_date": "2019-12-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:84440",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +35,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +55,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "pending_id": "91e3e107",
   "claim_text": "In linked-read whole-exome sequencing of a clinically diagnosed Neurofibromatosis type 1 patient, ~13% of reconstructed DNA fragments carried a somatic mosaic NF1-RAB11FIP4 deletion whose right breakpoint lay within a RepeatMasker-masked AluJr element.",
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "In Fig. 6, each colored line represent a reconstructed fragment, and ~13% of the fragments belong to the variant allele, indicating the somatic mosaicism of this deletion. The right breakpoint was within an AluJr sequence masked by repeat masker, which may explain why the deletion was difficult to be detected by conventional methods.",
   "assay": "linked-read whole-exome sequencing (10x Genomics Chromium platform) analyzed with LinkedSV",
-  "notes": "Results (\"Detection of mosaic NF1 deletion from clinical WES data\"): same single NF1 patient (n=1) with negative cDNA sequencing and MLPA; \"10x Genomics Chromium platform to generate linked-read WES data\" analyzed with LinkedSV, which \"detected 16 fragment pairs that may support a deletion spanning the region of chr17:29684175–29822527\" plus \"a discordant read pair spanning the two breakpoints\" between \"exon 54 of the NF1 gene and intron 3 of RAB11FIP4\". In the same WES sample, \"GROC-SVs, NAIBR, Delly and Lumpy failed to detect this SV\" and Longranger detected overlapped barcodes without determining SV type or supporting read pairs/split-reads. Fig. 6a reports 71 normal-allele fragments crossing the left breakpoint and 38 crossing the right breakpoint."
+  "notes": "Results (\"Detection of mosaic NF1 deletion from clinical WES data\"): same single NF1 patient (n=1) with negative cDNA sequencing and MLPA; \"10x Genomics Chromium platform to generate linked-read WES data\" analyzed with LinkedSV, which \"detected 16 fragment pairs that may support a deletion spanning the region of chr17:29684175–29822527\" plus \"a discordant read pair spanning the two breakpoints\" between \"exon 54 of the NF1 gene and intron 3 of RAB11FIP4\". In the same WES sample, \"GROC-SVs, NAIBR, Delly and Lumpy failed to detect this SV\" and Longranger detected overlapped barcodes without determining SV type or supporting read pairs/split-reads. Fig. 6a reports 71 normal-allele fragments crossing the left breakpoint and 38 crossing the right breakpoint. [Otto 2026-12-28] Grounded via SRI Name Resolver / Node Normalizer (scripts/batch_ground_lookup.py, 2026-12-28) and EBI OLS4 (OBI): NF1=NCBIGene:4763, RAB11FIP4=NCBIGene:84440 (NCBITaxon:9606), Neurofibromatosis type 1=MONDO:0018975, organism=NCBITaxon:9606, assay=OBI:0002118 (exome sequencing assay). Left semantic_triple=null (claim-only, DESIGN.md A7) because this is a quantitative sequencing/breakpoint characterization observation (~13% reconstructed DNA fragments carrying a somatic mosaic NF1-RAB11FIP4 deletion with right breakpoint in a RepeatMasker-masked AluJr element) with no fitting Biolink predicate. RTX-KG2 check (NCBIGene:4763|MONDO:0018975) returned 0 matches."
 }
