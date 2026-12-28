@@ -1,7 +1,7 @@
 ---
 name: nf1-curate-assertions
 description: Use when curating derived Assertions (Agnes).
-version: 0.1.0
+version: 0.2.0
 metadata:
   hermes:
     tags: [NF1, assertions, curation, review]
@@ -30,11 +30,15 @@ An Assertion is the best current answer to a scientific question, derived by Sta
 
 5. **Look for what is missing.** Search the accepted claims for the contrary result, the larger study and the failed replication before accepting. An Assertion whose cited claims all agree, in a corpus that holds a credible disagreement, is returned. Say which claim IDs you checked beyond those cited; an accept with no such search is incomplete.
 6. **Check for duplicates.** `scripts/find_similar_assertions.py` nominates candidate pairs by wording and shared claims, but it never merges: the decision is yours, and it needs reading. Same conclusion and same scope is the same Assertion however differently it is worded. The same claims assembled toward different conclusions are different Assertions. Merge, keep separate, or flag a conflict.
-7. **Decide and record.** Accept, reject, return for revision, or merge. Record the verdict, the reason, the claim IDs you checked and any premise you routed to Archie. Comment on the originating issue, then message Graude.
+7. **Decide, fix minor issues, or return.**
+   - **Fix minor hygiene & calibration issues directly in-place** before accepting (mirroring how Rey handles minor claim fixes) when Stan's conclusion and verdict remain intact — e.g., trimming unquoted paraphrase words, dropping an uncited prose reference or misclassified secondary claim that does not change the verdict, aligning `role` tags (`supports` → `qualifies`/`context`), or recalibrating `independent_study_count`. Log the edit in `notes`/`curation_history`, re-run `scientific-governance/claim-validation-harness/assertion_validator.py` (H2), and accept via `scripts/reserve_assertion_id.py`.
+   - **Reserve `RETURN` to Stan strictly for substantive gaps:** wrong verdict, missed decisive primary studies, weak or missing `counter_search`, conclusion not supported by cited claims, or premise disputes requiring Archie verification (H9).
+   - **Stan–Agnes Disagreement Escalation:** If Stan and Agnes still disagree after 1 return round, do not loop Stan indefinitely — escalate to **Rey** (via Graude) as final PI tie-breaker.
+   - **Record:** Accept (`scripts/reserve_assertion_id.py`), reject, return for revision, merge, or escalate. Record the verdict, the reason, the claim IDs you checked, any in-place hygiene edits, and any premise routed to Archie. Comment on the originating issue, then message Graude.
 
 ## Boundaries
 
-- **Never rewrite a conclusion into one you would accept.** Return it to Stan with what is wrong: judging your own reasoning defeats the purpose of a separate reviewer.
+- **Never rewrite a conclusion or change a verdict into one you would accept.** Return substantive inference or verdict errors to Stan with what is wrong: judging your own reasoning defeats the purpose of a separate reviewer. (In-place edits are limited to minor hygiene and calibration fixes that preserve Stan's conclusion and verdict.)
 - **Claims are Rey's.** Do not edit claim files, `claims/schema.json` or `scientific-governance/scientific-claim-rules/`. If curating Assertions keeps exposing the same gap in a claim, report the pattern to Graude.
 - **A conflict between two accepted Assertions goes to Gregory** through Graude; do not retire one to resolve it.
 - **Only accepted Assertions reach the graph,** and only Kim writes it.

@@ -1,7 +1,7 @@
 ---
 name: nf1-curate-claims
 description: Use when curating pending claims or specs (Rey).
-version: 1.1.0
+version: 1.2.0
 metadata:
   hermes:
     tags: [NF1, curation, review]
@@ -33,6 +33,10 @@ Before declaring a batch complete reconcile the original pending IDs with the ac
 - **Consensus/guideline papers:** Adopted recommendations are `ECO:0000034` (strength ≤ 2); restatements of cited studies are secondary; Delphi/survey process stats are not biology claims (reject as `structural`).
 - **Drug approvals are seed facts, not claims:** Selumetinib and mirdametinib approvals live in `knowledge-graph/seeds/03_treatments.cypher`. Do not accept approval claims or invent a `regulatory_approval` evidence type.
 - **Scientific governance needs a PR:** Never direct-push to PR-only paths (`AGENTS.md`). On a governance/spec PR, run `uv run pytest tests scientific-governance -q` and grep `tests/` + `scientific-governance/` before removing any YAML block. Do not edit other specialists' code; report bugs to Graude.
+
+## Optional Escalation: Assertion Tie-Breaker (Stan vs. Agnes Disagreement)
+
+**ONLY when explicitly escalated by Graude** after an unresolved Stan–Agnes disagreement (past 1 return round) on a draft Assertion: audit the disputed Assertion against its cited claims and issue the binding curation decision — accept via `scripts/reserve_assertion_id.py` (after validating with `scientific-governance/claim-validation-harness/assertion_validator.py`), reject, or escalate to Gregory Way. Do not proactively curate routine Assertions; Agnes owns routine Assertion curation.
 
 ## On-demand references
 - `references/curation-checklist.md` — routine curation decision patterns, `accept_claim()`/`reject_claim()` usage, secondary triage, accepted-claim corrections.
