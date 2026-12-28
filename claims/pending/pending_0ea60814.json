@@ -7,7 +7,33 @@
   "source_year": 2026,
   "source_date": "2026-07-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025318",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-75893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007249",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +45,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +74,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Furthermore, amplifications of AKT2 or KRAS triggered elevated activity of TGF-β-dependent signaling and epithelial-to-mesenchymal transition via SMAD-family or homeobox transcription factors, whereas PTK2 amplification phenocopied NF1 deficiency, showing high activity of TNF-α and NF-κB signaling and their associated transcriptional regulators.",
-  "notes": "Differential pathway and TF activity inferred with PROGENy and CollecTRI comparing samples with vs without the aberration while adjusting for remaining recurrent aberrations (Fig. 3a-b, DECIDER cohort)."
+  "notes": "Differential pathway and TF activity inferred with PROGENy and CollecTRI comparing samples with vs without the aberration while adjusting for remaining recurrent aberrations (Fig. 3a-b, DECIDER cohort). | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 -- gene-level NF1 deficiency associated with elevated TNF-alpha and NF-kappaB signaling and transcriptional regulator activity in ovarian HGSC; ACTIVATES requires Protein subject in edge_constraints.yaml v2.2 and claim spans two pathways). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0005211 (ovarian serous adenocarcinoma), HP:0025318 (Ovarian carcinoma), REACT:R-HSA-75893 (TNF signaling), GO:0007249 (canonical NF-kappaB signal transduction). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=null (tumor identity in MONDO); assay_id=null (composite RNA-seq + PROGENy + CollecTRI); evidence_type=ECO:0000180. RTX-KG2c check (2026-12-28): NCBIGene:4763|MONDO:0005211 returned 0 matches via batch_ground_lookup.py. Sources (2026-12-28): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

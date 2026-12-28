@@ -7,7 +7,33 @@
   "source_year": 2026,
   "source_date": "2026-07-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6654",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5683057",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +45,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "patient-derived organoid",
@@ -43,5 +74,5 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "In contrast, compounds targeting upstream (SHP2 or SOS1) or downstream (ERK) components of the pathway had little impact on PDO growth regardless of mutation status (Additional file 5: Table S6).",
-  "notes": "Screened across three NF1-deficient, three KRAS-amplified, and three RAS-MAPK wild-type reference HGSC PDOs for 7 days (Results: Organoid drug screen). Quantitative viability table (Additional file 5: Table S6) not in PMC full text."
+  "notes": "Screened across three NF1-deficient, three KRAS-amplified, and three RAS-MAPK wild-type reference HGSC PDOs for 7 days (Results: Organoid drug screen). Quantitative viability table (Additional file 5: Table S6) not in PMC full text. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 -- generic drug classes targeting upstream SHP2/SOS1 or downstream ERK with minimal growth impact across PDOs; no individual compound named in claim/quote, so no Drug CURIE substituted). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0005211 (ovarian serous adenocarcinoma), NCBIGene:5781 (PTPN11/SHP2), NCBIGene:6654 (SOS1), REACT:R-HSA-5683057 (MAPK family signaling cascades). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_type_id=null (PDO); tissue_id=null (tumor identity in MONDO); assay_id=null; evidence_type=ECO:0000178. Sources (2026-12-28): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
