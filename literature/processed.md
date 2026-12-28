@@ -4800,3 +4800,4 @@
 | Smith MJ et al. (2013) Proc Natl Acad Sci U S A | 23487764 | 2 | 2026-12-28 | pending_d8a6d3d2, pending_da2a8795 |
 | Jankovic I, Kovacevic P, Visnjic M et al. (2012) — An Bras Dermatol | 23197210 | 3 | 2026-12-28 | e94baa8a, 751a810f, b938ee5f |
 | Bhoir et al. (2012) — Coexistent MPNST and lateral spinal meningoceles | 23066463 | 4 | 2026-12-28 | 531fc9c4, af7d05ab, 9e9858f3, 5faff57c |
+| Tan et al. (2012) PLoS One | 23185366 | 13 | 2026-12-28 | pending_e2925993, pending_d62c8288, pending_3585f0b7, pending_5646d211, pending_63b38a47, pending_5010834d, pending_b535e58e, pending_7e23a5a5, pending_e620d3b2, pending_5dc94896, pending_381afbfe, pending_cf1f7881, pending_f7cb841e |
