@@ -8,7 +8,28 @@
   "source_date": "2012-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,11 +42,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -44,6 +70,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "In 26 out of 29 neurofibromas MMPA calculations correctly determined locus copy-number and AI-mechanism, considering all informative microsatellites (Table 1). In addition, AI-mechanism was correctly determined in all neurofibromas, considering that they had at least 3 informative AI-microsatellites (27/29), and taking into account a correct result when at least 60% of all informative microsatellites were indicating the correct mechanism (Table 1).",
-  "notes": "Results ('Applying MMPA analysis to determine the NF1 locus status in neurofibromas', Table 1): 29 human control-tumor pairs (blood or skin control DNA paired with dermal neurofibroma DNA) analyzed using a 16-microsatellite multiplex PCR (22 cycles, CV<=0.15, QAI>=0.2, Phi=0.12) and compared against prior MLPA, PRA, and SNP-array results on the same tumors from Garcia-Linares et al. (2011) (PMID:21031597).",
+  "notes": "Results ('Applying MMPA analysis to determine the NF1 locus status in neurofibromas', Table 1): 29 human control-tumor pairs (blood or skin control DNA paired with dermal neurofibroma DNA) analyzed using a 16-microsatellite multiplex PCR (22 cycles, CV<=0.15, QAI>=0.2, Phi=0.12) and compared against prior MLPA, PRA, and SNP-array results on the same tumors from Garcia-Linares et al. (2011) (PMID:21031597). | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null — assay-performance finding for MMPA determining NF1 locus copy-number and allelic imbalance mechanism in dermal neurofibromas; no Biolink predicate in edge_constraints.yaml v2.2 fits cleanly). Entities: NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma; no cutaneous/dermal-specific MONDO term), HP:0001067 (Neurofibroma; closest active HPO term for dermal/cutaneous neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=null (tumor identity captured in MONDO/HP rather than UBERON); assay_id=null (no exact OBI term for MMPA). Sources: batch_ground_lookup.py (NF1 core cache + SRI Name Resolver + SRI Node Normalizer, accessed 2026-12-28); identifier_lookups.py (ECO:0000180 verified 2026-12-28); RTX-KG2c check via batch_ground_lookup.py on 2026-12-28 returned 0 matches for NCBIGene:4763|MONDO:0018975 (no assay-performance edge; empty response may also reflect lookup limitations).",
   "pending_id": "e1d05017"
 }
