@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "CRP higher than 31 mg/L was significantly associated with poor 10-year OS (11% vs. 82%, p = 0.003, q = 0.009).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Unadjusted baseline CRP at diagnosis with ROC cut-off 31 mg/L (Section 3.2); univariate Kaplan-Meier log-rank test with Benjamini-Hochberg FDR correction (Section 2.4, Section 3.4). Same cohort as Krawczyk et al. (PMID:30883338).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P02741",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Unadjusted baseline CRP at diagnosis with ROC cut-off 31 mg/L (Section 3.2); univariate Kaplan-Meier log-rank test with Benjamini-Hochberg FDR correction (Section 2.4, Section 3.4). Same cohort as Krawczyk et al. (PMID:30883338). [Otto grounding 2026-12-27] Sources: SRI Name Resolver & Node Normalizer (MONDO:0018177 malignant peripheral nerve sheath tumor; HP:0011227 Elevated circulating C-reactive protein concentration), UniProtKB human reviewed via Node Normalizer (UniProtKB:P02741 CRP/NCBIGene:1401), NCBI Taxonomy (NCBITaxon:9606 Homo sapiens), UBERON (UBERON:0000178 blood / peripheral blood), ECO (ECO:0000180 clinical study evidence). assay_id left null (no exact OBI term for baseline C-reactive protein measurement; analytical method text preserved). RTX-KG2 edge check (NCBIGene:1401|MONDO:0018177): 0 matches. Claim-only (semantic_triple: null, DESIGN.md A7): measured clinical survival outcome (10-year overall survival stratified by baseline serum CRP > 31 mg/L); no matching Biolink predicate in edge_constraints.yaml v2.2.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -28,11 +44,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "baseline C-reactive protein measurement"
 }
