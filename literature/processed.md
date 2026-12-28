@@ -4607,3 +4607,4 @@
 | Giudice et al. (2018) | 30271432 | 4 | 2026-12-27 | af5dd472, ce716a76, e2d80f43, c474af18 |
 | Qiao J, Xiao L, Xu L et al. (2018) BMC Musculoskelet Disord | 30068340 | 2 | 2026-12-27 | 2da799b9, ba9770c3 |
 | Guo X et al. (2018) J Vis Exp | 30199013 | 1 | 2026-12-27 | 8eda238a |
+| Lasam G, Lasam M (2018) | 29904455 | 3 | 2026-12-27 | pending_3bcd45f5, pending_8789fa69, pending_13089a00 |
