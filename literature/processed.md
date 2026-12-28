@@ -4248,3 +4248,4 @@
 | Bennebroek et al. (2025) | 40075564 | 15 | 2026-12-27 | 55c4cc14, 6abe551c, 97832125, 6b316fc4, cd313e17, 0b3b767b, 0ed4b8d0, 9212b029, f83bc8ea, ebf88b46, 115ae966, 80e2b873, 954e2c92, 53b8091d, 0387d181 |
 | Gomez Garcia et al. (2025) | 40026987 | 2 | 2026-12-27 | 3ae91ff5, 3b91eb3d |
 | Ejaz et al. (2025) Surg Neurol Int | 40041064 | 6 | 2026-12-27 | pending_c129cd9a, pending_6990529e, pending_3a229bd3, pending_03d40857, pending_bcae7d7f, pending_f3cee8ab |
+| Tp Dinh H et al. (2025) Cureus | 39917125 | 3 | 2026-12-27 | ecb468ad, 0ce78d06, 7cf9a93a |
