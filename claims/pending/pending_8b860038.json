@@ -8,9 +8,52 @@
   "source_date": "2015-10-26",
   "status": "pending",
   "source_tier": "primary",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "RASA2",
+    "subject_id": "UniProtKB:Q15283",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15283",
+      "name": "RASA2",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "name": "Ras protein signal transduction",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "name": "NRAS",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "name": "melanoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +63,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "8b860038",
@@ -30,10 +78,11 @@
   "knowledge_level": "observation",
   "source_quote": "Conversely, in melanoma cells that retained RASA2 expression, RNA interference (RNAi)-mediated suppression of RASA2 led to the activation of RAS in 501Mel and 108T (Fig. 1C middle, 1C right).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "108T",
   "cell_type": "melanoma cell",
   "genotype": "BRAF WT, NRAS WT, NF1 mutant, RASA2 WT",
   "construct": "two human RASA2-specific ON-Targetplus siRNAs (50 nM, 72 h)",
   "assay": "RAS Activation Assay Kit (RAS-GTP pulldown and immunoblotting)",
-  "notes": "Cell line genotype from main text: '108T (BRAF WT, NRAS WT, NF1 mutant)'. Methods ('siRNA depletion of endogenous RASA2'): transfected with 50 nM siRNA for 72 h before checking RAS-GTP levels (Fig. 1C right)."
+  "notes": "Cell line genotype from main text: '108T (BRAF WT, NRAS WT, NF1 mutant)'. Methods ('siRNA depletion of endogenous RASA2'): transfected with 50 nM siRNA for 72 h before checking RAS-GTP levels (Fig. 1C right). Grounding (Otto, 2026-12-28): Endogenous RASA2 depletion increases RAS activation -> Protein (UniProtKB:Q15283) INHIBITS Pathway (GO:0007265). SRI Name Resolver & Node Normalizer (live 2026-12-28) + NCBI Taxonomy (NCBITaxon:9606) + ECO (ECO:0000178 verified). Cellosaurus API (2026-12-28): 108T has no Cellosaurus accession. RTX-KG2 edge check (UniProtKB:Q15283|GO:0007265): 0 matches returned."
 }
