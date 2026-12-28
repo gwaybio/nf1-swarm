@@ -14,7 +14,23 @@
   "source_tier": "primary",
   "source_quote": "Among the identified spQTLs across cancer, 7 are missense and 96 are truncating. For example, truncating mutations of NF1 and ARID1A in UCEC and YLPM1 in CCRCC are each associated with reduced protein level of the corresponding gene (Fig. 2B).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000553",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +41,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "assay": "whole-exome sequencing and Tandem Mass Tag (TMT) mass spectrometry global proteomics",
   "assay_id": null,
   "variant": null,
-  "notes": "Prospective CPTAC UCEC cohort (n = 97 primary tumor samples; Results, \"Mutation impacts on the mRNA and protein levels\", Fig. 2B, Supplementary Table S2). Multiple linear regression via limma (v3.42.2) adjusted for age, gender, ethnicity, and TMT batch; significant cis spQTL threshold FDR < 0.05 (Benjamini-Hochberg), tested for genes with >=3 mutated samples in the truncating class (frameshift/in-frame indels, nonsense, splice site, translation start site). Exact NF1 logFC and FDR values are in Supplementary Table S2 (not inline in main text)."
+  "notes": "Prospective CPTAC UCEC cohort (n = 97 primary tumor samples; Results, \"Mutation impacts on the mRNA and protein levels\", Fig. 2B, Supplementary Table S2). Multiple linear regression via limma (v3.42.2) adjusted for age, gender, ethnicity, and TMT batch; significant cis spQTL threshold FDR < 0.05 (Benjamini-Hochberg), tested for genes with >=3 mutated samples in the truncating class (frameshift/in-frame indels, nonsense, splice site, translation start site). Exact NF1 logFC and FDR values are in Supplementary Table S2 (not inline in main text). Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (nf1_core_cache for NCBIGene:4763, UniProtKB:P21359, NCBITaxon:9606; MONDO:0000553 uterine corpus endometrial carcinoma). Claim-only (semantic_triple: null, DESIGN.md A7): no Biolink predicate in edge_constraints.yaml cleanly represents a cis-spQTL somatic truncating mutation reducing cognate protein abundance within a tumor type. tissue_id left null (tumor identity grounded in MONDO:0000553, not UBERON); assay_id left null (composite WES + TMT-MS proteomics assay). RTX-KG2 check (2026-12-28): 0 edges for NCBIGene:4763|MONDO:0000553, NCBIGene:4763|MONDO:0002447, and NCBIGene:4763|UniProtKB:P21359."
 }

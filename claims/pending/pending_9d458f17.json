@@ -14,7 +14,23 @@
   "source_tier": "primary",
   "source_quote": "By overlapping candidate spsQTLs identified by both methods, we retained 83 spsQTLs, the majority (92.8%) of which are truncating mutations (Fig. 4A, Supplementary Table S4). Top spsQTLs associated with diminished protein expression include NF1 truncations in UCEC, PLEAHK5 truncations in CRC, and MAP2K4 truncations in BRCA.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000553",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +41,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "assay": "whole-exome sequencing, RNA-seq, and Tandem Mass Tag (TMT) mass spectrometry global proteomics",
   "assay_id": null,
   "variant": null,
-  "notes": "Prospective CPTAC UCEC cohort (n = 97 primary tumor samples; Results, \"Protein-specific mutation impacts not observed at mRNA levels\", Fig. 4A-C, Supplementary Table S4). Identified by overlapping two statistical methods (both FDR < 0.05): (1) likelihood ratio test comparing nested linear models of protein level predicted by mRNA with vs without genotype, and (2) significant spQTL (FDR < 0.05) with nonsignificant seQTL (FDR > 0.05). The authors also note that NF1 truncations in UCEC \"were often accompanied by lower-than-median mRNA expression in their respective tumor cohorts, their impacts were strikingly observed at diminished protein expression levels\" (Fig. 4C). Exact NF1 summary statistics are in Supplementary Table S4 (not inline in main text)."
+  "notes": "Prospective CPTAC UCEC cohort (n = 97 primary tumor samples; Results, \"Protein-specific mutation impacts not observed at mRNA levels\", Fig. 4A-C, Supplementary Table S4). Identified by overlapping two statistical methods (both FDR < 0.05): (1) likelihood ratio test comparing nested linear models of protein level predicted by mRNA with vs without genotype, and (2) significant spQTL (FDR < 0.05) with nonsignificant seQTL (FDR > 0.05). The authors also note that NF1 truncations in UCEC \"were often accompanied by lower-than-median mRNA expression in their respective tumor cohorts, their impacts were strikingly observed at diminished protein expression levels\" (Fig. 4C). Exact NF1 summary statistics are in Supplementary Table S4 (not inline in main text). Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (nf1_core_cache for NCBIGene:4763, UniProtKB:P21359, NCBITaxon:9606; MONDO:0000553 uterine corpus endometrial carcinoma). Claim-only (semantic_triple: null, DESIGN.md A7): no Biolink predicate in edge_constraints.yaml cleanly represents an spsQTL causing disproportionate protein reduction relative to mRNA expression. tissue_id left null (tumor identity grounded in MONDO:0000553, not UBERON); assay_id left null (composite WES + RNA-seq + TMT-MS proteomics assay). RTX-KG2 check (2026-12-28): 0 edges for NCBIGene:4763|MONDO:0000553, NCBIGene:4763|MONDO:0002447, and NCBIGene:4763|UniProtKB:P21359."
 }
