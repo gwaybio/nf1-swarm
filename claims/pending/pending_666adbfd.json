@@ -9,7 +9,28 @@
   "source_tier": "primary",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:11267UI968",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:71618576",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27695",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,7 +55,8 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "APX2051, APX2014, and APX2044 dramatically reduced the growth of MPNST patient tumor lines (R-HT163 and R-HT172) by 8–10-fold, and PDAC patient tumor lines (both Pa03C and Pa08X) by 2-, 4- and 10-fold respectively compared to APX3330 (Fig. 4C, D, E, F).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "R-HT172",
   "assay": "monolayer alamarBlue cell viability assay (72 h)",
-  "notes": "Methods (Cell culture, Cell cytotoxicity and Ref-1 inhibitor screening), Results, & Fig. 4C-D caption: R-HT172 is a patient-derived MPNST PDX xenoline treated for 72 h (n = 3, p < 0.0001 vs APX3330); reported 50% growth inhibition potency order in R-HT172 was APX3330 < APX2009 < APX2014 < APX2044 < APX2051."
+  "notes": "Methods (Cell culture, Cell cytotoxicity and Ref-1 inhibitor screening), Results, & Fig. 4C-D caption: R-HT172 is a patient-derived MPNST PDX xenoline treated for 72 h (n = 3, p < 0.0001 vs APX3330); reported 50% growth inhibition potency order in R-HT172 was APX3330 < APX2009 < APX2014 < APX2044 < APX2051. | Grounded by Otto on 2026-12-28: claim-only (semantic_triple=null; multi-compound comparative growth inhibition potency vs APX3330 in patient-derived MPNST xenoline R-HT172, DESIGN.md A7). Entities: UNII:11267UI968 (APX3330, PubChem CID 6439397), PUBCHEM.COMPOUND:71618576 (APX2014), UniProtKB:P27695 (Ref-1/APE1), MONDO:0017827 (malignant peripheral nerve sheath tumor); APX2044 and APX2051 have no public CURIEs in SRI Name Resolver or PubChem. Context: organism_id=NCBITaxon:9606; cell_line_id left null (R-HT172 is a patient-derived PDX xenoline lacking a Cellosaurus ID); assay_id left null. RTX-KG2 check (2026-12-28): 0 edges for UNII:11267UI968|MONDO:0017827, PUBCHEM.COMPOUND:71618576|NCBIGene:328, NCBIGene:328|MONDO:0017827. Sources: SRI Name Resolver + Node Normalizer (batch_ground_lookup.py), PubChem PUG-REST, NCBI Taxonomy/ECO (identifier_lookups.py), RTX-KG2 checked 2026-12-28."
 }
