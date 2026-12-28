@@ -4854,3 +4854,4 @@
 | Murovic et al. (2010) Eur Spine J — Foraminal nerve sheath tumors & CyberKnife | 19798517 | 1 | 2026-12-28 | pending_97c5c77d |
 | Freitas VA et al. (2009) Braz J Otorhinolaryngol | 19488580 | 3 | 2026-12-28 | c5fb58d3, 3e1f6b49, 681fedfe |
 | Wollina U, Langner D, Gruner M et al. (2008) J Dermatol Case Rep — non-NF1 case report of an isolated plexiform schwannoma of the right hand in a 24-year-old male explicitly without neurofibromatosis type 1 or type 2 (PMC3157771 HTML full text read, PMC XML publisher-restricted; no ErratumIn; zero NF1 patients, NF1 genetic testing, NF1 biology, or primary NF1 clinical outcomes; NF1 mentioned only to exclude it clinically and in one passing background sentence in Discussion citing NF2 case report [PMID:15117362]; 1 cited primary NF1 PMID [15739552] extracted; out of scope, 0 NF1 claims) | 21886708 | 0 | 2026-12-28 | 0 claims |
+| Al-Rawahi et al. (2009) | 21509295 | 3 | 2026-12-28 | 32b3a5e4, f5ef5a62, 45f648e1 |
