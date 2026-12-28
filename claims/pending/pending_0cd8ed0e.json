@@ -16,14 +16,35 @@
   "source_quote": "Interestingly, both NF1-positive patients were normotensive—one (c.3496G > A) with a non-secretory tumor and the other (c.2329T > A) presenting at an unusually late age (63 years)—a strikingly atypical spectrum that underscores the phenotypic variability of NF1-associated PPGL.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0035540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002668",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -37,14 +58,25 @@
   "assay_id": null,
   "variant": {
     "text": "c.2329T>A",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31227526T>A",
+    "mane_c_hgvs": "NM_001042492.3:c.2329T>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Trp777Arg)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
-  "notes": "Table 2 and Table 3 (PMC12842531): 63-year-old male with a unilateral 50 mm adrenergic adrenal pheochromocytoma harboring heterozygous pathogenic missense variant NF1 c.2329T > A (p.Trp777Arg) (NM_001042492.3). Discussion section 4 notes no additional NF1-related clinical features were identified at diagnosis.",
+  "notes": "Table 2 and Table 3 (PMC12842531): 63-year-old male with a unilateral 50 mm adrenergic adrenal pheochromocytoma harboring heterozygous pathogenic missense variant NF1 c.2329T > A (p.Trp777Arg) (NM_001042492.3). Discussion section 4 notes no additional NF1-related clinical features were identified at diagnosis. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 -- single-patient atypical clinical presentation of a specific NF1 missense variant in a normotensive patient with late-onset PPGL at age 63; no Biolink predicate in edge_constraints.yaml v2.2 captures normotensive late-onset presentation without losing clinical specificity). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0035540 (pheochromocytoma-paraganglioma), HP:0002666 (Pheochromocytoma), HP:0002668 (Paraganglioma). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-28). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence, verified via scripts/identifier_lookups.py); assay_id left null (composite NGS + Sanger protocol). RTX-KG2 check (2026-12-28): 0 edges for NCBIGene:4763|MONDO:0035540 and NCBIGene:4763|HP:0002666. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-28), EBI OLS4 HPO (accessed 2026-12-28), VariantValidator 4.0.1.dev7+gbdab9c72f, RTX-KG2c.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
