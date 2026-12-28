@@ -192,7 +192,7 @@ def build_diagram(outpath: Path) -> None:
     ax.text(
         0.5,
         8.88,
-        "From primary NF1 biomedical literature to human-governed, evidence-graded LadybugDB & Neo4j graphs",
+        "From primary NF1 biomedical literature to a human-governed, evidence-graded LadybugDB graph",
         color=PALETTE["muted"],
         fontsize=10.6,
         ha="left",
@@ -636,13 +636,13 @@ def build_diagram(outpath: Path) -> None:
         fontfamily=SANS,
     )
 
-    # Layer 2: Derived Knowledge Graphs (Neo4j + LadybugDB)
+    # Layer 2: Derived Knowledge Graph (LadybugDB)
     l2_x, l2_w = 8.75, 6.75
     draw_box(ax, l2_x, storage_y, l2_w, storage_h, fc=PALETTE["surface"], ec=PALETTE["green"], lw=2.0)
     ax.text(
         l2_x + 0.26,
         storage_y + 1.20,
-        "Derived Graphs: LadybugDB & Neo4j",
+        "Derived Graph: LadybugDB (.lbug)",
         color=PALETTE["green"],
         fontsize=11.4,
         fontweight="bold",
@@ -665,9 +665,9 @@ def build_diagram(outpath: Path) -> None:
     ax.text(
         l2_x + 0.26,
         storage_y + 0.56,
-        "• 13 node types & 19 typed Biolink edges with full provenance\n"
-        "• LadybugDB primary (.lbug + BM25 FTS) · Neo4j secondary mirror\n"
-        "• Read-only MCP Oracle (mcp_oracle.py) & 14-check CI parity",
+        "• 14 node types & 19 typed Biolink edges with full provenance\n"
+        "• Embedded single-file LadybugDB (.lbug + native BM25 FTS, zero Docker)\n"
+        "• Read-only MCP Oracle (mcp_oracle.py) & 14-check CI verification",
         color=PALETTE["subtext"],
         fontsize=8.5,
         ha="left",
@@ -682,7 +682,7 @@ def build_diagram(outpath: Path) -> None:
     ax.text(
         (l1_x + l1_w + l2_x) / 2,
         mid_y + 0.30,
-        "build_ladybug.py\nbuild_graph.py",
+        "build_ladybug.py",
         color=PALETTE["green"],
         fontsize=7.7,
         fontweight="bold",
@@ -728,7 +728,7 @@ def build_diagram(outpath: Path) -> None:
         fontfamily=SANS,
     )
 
-    # Kim -> Neo4j (straight drop)
+    # Kim -> LadybugDB (straight drop)
     draw_arrow(
         ax,
         card_centers[4],

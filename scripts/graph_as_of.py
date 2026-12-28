@@ -1,39 +1,11 @@
 #!/usr/bin/env python3
-"""Time-in-graph prototype (issue 159): the graph as it stood by a publication year. READ-ONLY.
+"""Time-in-graph slicing logic (issue 159): pure `as_of(year)` / `undated()` / `arc()` helpers.
 
-    uv run python scripts/graph_as_of.py [YEAR ...] [--json]      (default cutoffs 1995 2019 2020 2021)
-
-as_of(year) rule, using only what the graph stores today:
-  * a claim's year is its own source_year when the Claim node has one (DESIGN.md G2d: the node will carry
-    source_date and source_year copied from the claim file). Today no Claim node has it, so the year falls back
-    to the year of the Publication the claim is EXTRACTED_FROM. Once the nodes carry source_year the script uses
-    it with no further edit. A claim with neither is reported as undated and is never counted.
-  * a coalesced edge (an edge with claim_ids) is in the slice if at least one of its claim_ids belongs to
-    a claim dated at or before the cutoff. Its claim slots in the slice are those claims only. Its first
-    year is the earliest claim year on it. Positive and negative edges are separate, as in the graph.
-  * a node is in the slice if a claim dated at or before the cutoff is linked to it by HAS_SUBJECT or
-    HAS_OBJECT, or it is an endpoint of an edge in the slice.
-  * an edge with an approval_date property and NO claims (no claim_ids, or an empty list) is dated by that
-    date: its year is the year of the approval_date, and it appears in every slice from that year on. This is
-    how the seed edge "Mirdametinib TREATS Plexiform neurofibroma" (FDA approval 2025-02-11) enters the
-    time view although no claim backs it. It is a different kind of date from a publication year, so the
-    output marks these edges "dated by approval_date" and counts 0 claim slots for them. An edge that has
-    claims is always dated by its claims, whatever else it carries: the Selumetinib TREATS edge also has an
-    approval_date (2020-04-10) but carries claims C0009 and C0010, so it is dated by them.
-  * all other seed edges and seed nodes have no claim and no approval_date, so they have no year. They are
-    listed as "undated" and are NOT part of any slice.
-This is a first-publication view (a claim is valid from the year it was published). It has no valid-time
-end, no retraction and no supersession, so it cannot show a claim being replaced. That needs a claim event
-model, which is out of scope here.
-
-Writes nothing and changes no schema: one read transaction. NEO4J_PASSWORD must be in the environment
-(no default); NEO4J_URI optionally overrides bolt://localhost:7687.
+Live temporal queries (`as_of_year`) are now served by `scripts/mcp_oracle.py` over LadybugDB.
+This module preserves the pure synthetic slicing helpers tested by `tests/test_graph_as_of.py`
+while `.hermes/` references are updated in the separate harness PR.
 """
-import json
-import os
 import sys
-
-from neo4j import GraphDatabase
 
 DEFAULT_CUTOFFS = (1995, 2019, 2020, 2021)
 NAME = "coalesce(x.name, x.symbol, x.hpo_id, x.nct_id, x.pmid, x.id)"   # an entity built with its id only has none of the first five
@@ -141,62 +113,11 @@ def arc(data, drug="Selumetinib", disease="Plexiform neurofibroma"):
     return out
 
 
-def connect():
-    pw = os.environ.get("NEO4J_PASSWORD")
-    if not pw:
-        sys.exit("NEO4J_PASSWORD is not set in the environment. Not using a default. Stopping.")
-    return GraphDatabase.driver(os.environ.get("NEO4J_URI", "bolt://localhost:7687"), auth=("neo4j", pw))
-
-
 def main(argv):
-    as_json = "--json" in argv
-    cutoffs = [int(a) for a in argv if a.isdigit()] or list(DEFAULT_CUTOFFS)
-    driver = connect()
-    try:
-        with driver.session() as s:
-            data = s.execute_read(load)          # one read transaction, nothing is written
-    finally:
-        driver.close()
-    result = {"slices": [as_of(y, data) for y in cutoffs], "undated": undated(data), "arc": arc(data)}
-    if as_json:
-        print(json.dumps(result, indent=2))
-        return
-    prev = set()
-    for s in result["slices"]:
-        print(f"\n=== as of {s['year']}: {s['claims']} claims, {len(s['nodes'])} nodes, {len(s['edges'])} edges, "
-              f"{s['claim_slots']} claim slots ===")
-        print("  nodes:", "; ".join(s["nodes"]) or "(none)")
-        for e in s["edges"]:
-            new = "" if e["edge"] in prev else "  [new]"
-            if e["dated_by"] == "approval_date":
-                print(f"  edge {e['edge']}  dated by approval_date {e['approval_date']}, no claim slots  first {e['first_year']}{new}")
-            else:
-                print(f"  edge {e['edge']}  slots {e['slots_in_slice']}/{e['slots_total']}  first {e['first_year']}{new}")
-        prev = {e["edge"] for e in s["edges"]}
-        if s["undated_claims"]:
-            print("  undated claims (not counted):", ", ".join(s["undated_claims"]))
-    u = result["undated"]
-    print(f"\n=== undated, no claim behind it (in no slice): {len(u['nodes'])} nodes, {len(u['edges'])} edges ===")
-    for x in u["nodes"]: print("  node", x)
-    for x in u["edges"]: print("  edge", x)
-    print("\n=== arc: Selumetinib to Plexiform neurofibroma ===")
-    a = result["arc"]
-    for e in a["edges"]:
-        years = sorted({c["year"] for c in e["claims"] if c["year"] is not None})
-        if not e["claims"] and e.get("approval_date"):
-            print(f"  {e['type']}[{e['polarity']}]: no claims, dated by approval_date {e['approval_date']}")
-            continue
-        print(f"  {e['type']}[{e['polarity']}]: {len(e['claims'])} claim slots, years {years}, first {years[0] if years else None}")
-    for t in a["seed_edges"]:
-        print(f"  {t}: seed edge, no claim behind it, no year")
-    if not a["edges"] and not a["seed_edges"]:
-        print("  no edge between these nodes")
-    m = arc(data, drug="Mirdametinib")
-    print("\n=== arc: Mirdametinib to Plexiform neurofibroma ===")
-    for e in m["edges"]:
-        print(f"  {e['type']}[{e['polarity']}]: " + (f"no claims, dated by approval_date {e['approval_date']}" if not e["claims"] else f"{len(e['claims'])} claim slots"))
-    if not m["edges"]:
-        print("  no edge between these nodes")
+    sys.exit(
+        "scripts/graph_as_of.py CLI is retired; use scripts/mcp_oracle.py "
+        "(search_claims / get_entity_neighborhood with as_of_year) over LadybugDB."
+    )
 
 
 if __name__ == "__main__":

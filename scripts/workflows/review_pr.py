@@ -124,7 +124,7 @@ STRICT RULES:
    - Rules, schemas, validators, and tests stay in sync (`claim_contract.yaml`, `claims/schema.json`, `claim_validator.py`, `tests/`).
    - Python commands use `uv run python` / `uv run pytest` (never bare `python3`).
    - Worktree/bot identity rules are preserved (never edit shared checkout, never `git config user.name/email`, never `--no-verify` or force-push to `main`).
-   - No hardcoded `NEO4J_PASSWORD` or secrets, and no fallback password defaults.
+   - No hardcoded API keys, passwords, or secrets, and no fallback credential defaults.
    - Zero `@`-handles emitted anywhere in generated GitHub output or scripts.{harness_note}
 5. Focus on real bugs, security risks, edge cases, and invariant drift. Skip trivial style nitpicks.
 6. NEVER include any `@`-handles anywhere in `summary` or `comments` (do not tag people or agents; if mentioning a Python decorator, write e.g. "dataclass decorator" without `@`).

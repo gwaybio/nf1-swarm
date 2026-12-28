@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Build an embedded LadybugDB (.lbug) knowledge graph alongside Neo4j (issue #893; DESIGN.md G1, G9).
+"""Build the embedded LadybugDB (.lbug) knowledge graph (issue #893; DESIGN.md G1, G9).
 
 WHY:
-  Neo4j remains the live graph backend, but requires a running JVM/Docker daemon and takes ~2 minutes
-  to rebuild. LadybugDB is an MIT-licensed, zero-dependency embedded columnar graph database that builds
-  the full NF1 knowledge graph from the exact same canonical sources (claims/accepted/*.json +
+  LadybugDB is an MIT-licensed, zero-dependency embedded columnar graph database that builds
+  the full NF1 knowledge graph from the canonical sources (claims/accepted/*.json +
   knowledge-graph/seeds/0*.cypher) into a portable single-file .lbug database in ~4-5 seconds, enabling
   fast zero-Docker CI checks, easy local researcher distribution, and optional native BM25 full-text search.
 
@@ -13,25 +12,24 @@ WHAT:
   * Uses Option A schema: per-label node tables from node_schemas.yaml (Gene, Protein, Pathway, Mutation,
     Phenotype, Disease, Drug, ClinicalTrial, CellLine, AnimalModel, Dataset, Publication, Claim, Counter)
     plus REL TABLE / REL TABLE GROUP definitions from edge_constraints.yaml (and seed ASSOCIATED_WITH),
-    preserving Neo4j Cypher label compatibility for knowledge-graph/queries/.
-  * Executes knowledge-graph/seeds/0*.cypher (adapting Neo4j's `REMOVE x.prop` to `SET x.prop = NULL`),
+    preserving standard Cypher label compatibility for knowledge-graph/queries/.
+  * Executes knowledge-graph/seeds/0*.cypher (adapting `REMOVE x.prop` to `SET x.prop = NULL`),
     bulk-loads entities, publications, claims, and HAS_SUBJECT/HAS_OBJECT/EXTRACTED_FROM links via COPY FROM,
     coalesces summary edges with Biolink predicates and qualifiers, and runs CHECKPOINT.
-  * Runs all 14 verification checks matching scripts/build_graph.py:verify().
+  * Runs all 14 verification checks against the deterministic build plan.
   * Builds inside a temporary directory next to --output and atomically swaps into place via os.replace()
     ONLY when every check passes.
 
 WHAT IT DELIBERATELY DOES NOT DO:
-  * Does not connect to or modify Neo4j.
   * Does not modify any claim JSON files, seed files, or governance specs.
   * Does not close GitHub issues.
   * Does not overwrite --output if any build step or verification check fails (or under --check).
 
 USAGE:
-  uv run --extra ladybug python scripts/build_ladybug.py
-  uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1.lbug --fts
-  uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1.lbug --check
-  uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1.lbug --no-validate
+  uv run python scripts/build_ladybug.py
+  uv run python scripts/build_ladybug.py --output /tmp/nf1.lbug --fts
+  uv run python scripts/build_ladybug.py --output /tmp/nf1.lbug --check
+  uv run python scripts/build_ladybug.py --output /tmp/nf1.lbug --no-validate
 """
 from __future__ import annotations
 

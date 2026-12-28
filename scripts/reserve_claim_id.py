@@ -15,7 +15,7 @@ Four stages:
                     accepted claim carries resurrected_from = "R####".
 
 The counter state and lock file live under `<git-common-dir>` so all git worktrees
-share one lock and counter without requiring a Neo4j connection. Under the lock,
+share one lock and counter with zero external database dependency. Under the lock,
 the counter is always floored to the highest existing C####+ / R####+ across the
 claim directories (and `origin/main` when running against the repo) so IDs never
 collide or go backwards.
@@ -45,10 +45,6 @@ import subprocess
 import threading
 from datetime import date
 from pathlib import Path
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from neo4j import Session
 
 REPO_ROOT     = Path(__file__).parent.parent
 PENDING_DIR   = REPO_ROOT / "claims" / "pending"
@@ -271,7 +267,7 @@ def _next_local_counter(counter_name: str, prefix: str) -> str:
     return format_claim_id(prefix, next_val)
 
 
-def next_claim_id(session: Session | None = None) -> str:
+def next_claim_id(session: object | None = None) -> str:
     """Atomically increment the local claim_id counter and return the next C####+ ID.
 
     The optional ``session`` parameter is accepted for backward compatibility and ignored.
@@ -284,7 +280,7 @@ def next_claim_id(session: Session | None = None) -> str:
 
 def accept_claim(
     pending_id: str,
-    session: Session | None = None,
+    session: object | None = None,
     curated_by: str = "rey",
     curation_date: str | None = None,
 ) -> str:
@@ -354,7 +350,7 @@ def accept_claim(
 
 def reject_claim(
     pending_id: str,
-    session: Session | None = None,
+    session: object | None = None,
     rejection_class: str = "",
     rejection_reason: str = "",
     agent: str = "rey",

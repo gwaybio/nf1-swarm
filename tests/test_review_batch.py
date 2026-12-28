@@ -97,7 +97,7 @@ def process_paper(rey, archie=None, otto_status="ok", dirk_status="ok"):
         return {"summary": "", **rey}
 
     env = {"asyncio": asyncio, "agent": agent, "gate": gate, "REPO": GATE.parents[1], "QUEUE_CLI": "", "INCLUDE_ARCHIE": True,
-           "Path": Path, "log": lambda *_: None, "post_issue_comment": lambda *_: None}
+           "AUTO_QUEUE_QUESTIONS": False, "Path": Path, "log": lambda *_: None, "post_issue_comment": lambda *_: None}
     env.update({f"{r}_{k}": "" for r in ("DIRK", "OTTO", "ARCHIE", "REY") for k in ("SCHEMA", "MODEL")})
     exec(body, env)  # noqa: S102 - our own runner script, which cannot be imported
     item = {"issue_number": 0, "pmid": "1", "title": "", "paper_type": "", "local_pdf": "x"}

@@ -1,7 +1,7 @@
 """Antigravity `run_workflow` script: hands-off multi-paper NF1 claim extraction pipeline.
 
 Runs waves of `Dirk -> Otto -> [Archie] -> Rey` up to `max_papers` without bloating
-any coordinator context window and WITHOUT touching the live Neo4j graph (Kim is
+any coordinator context window and WITHOUT touching the LadybugDB knowledge graph (Kim is
 never invoked; live graph writes remain held per issue #180).
 
 Invoke from Antigravity via `run_workflow`:
@@ -451,7 +451,7 @@ Steps:
    `uv run python {QUEUE_CLI} push-worktree --worktree {rey_wt} --remove`
 
 Return one disposition ONLY for each ID in the curation list above ({rey_ids_csv}) — omit any Archie-held IDs — including when status is blocked or skipped; use hold for any ID you did not settle, and keep each reason concise (<=15 words). Use final IDs in accepted_ids/rejected_ids. Any hold requires blocked status; ok requires a curation commit and all listed IDs settled.
-Do NOT run `gh issue comment` (the workflow posts `[Rey] STATUS:` automatically from your `summary`), do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close issue #{issue_num}. Return the exact JSON via `finish`."""
+Do NOT run `gh issue comment` (the workflow posts `[Rey] STATUS:` automatically from your `summary`), do NOT write to the knowledge graph (Kim rebuilds LadybugDB separately), do NOT open a PR, and do NOT close issue #{issue_num}. Return the exact JSON via `finish`."""
 
         rey_out = await agent(
             rey_prompt,

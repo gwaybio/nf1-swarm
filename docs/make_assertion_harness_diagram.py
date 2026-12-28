@@ -722,7 +722,7 @@ def draw_diagram(output_path: Path) -> None:
     g_lines = [
         "• (:Assertion)-[:CITES_CLAIM {role, contribution}]->(:Claim) (no triple links)",
         "• (:Assertion)-[:SUPERSEDES]->(:Assertion) lineage when verdicts evolve",
-        "• Compiled into LadybugDB (primary .lbug) & Neo4j (secondary mirror)",
+        "• Compiled into embedded LadybugDB (.lbug, zero Docker)",
         "• Interactive MCP (mcp_oracle.py): 5 Assertion/RRF tools (CLI for batch)",
     ]
     for i, line in enumerate(g_lines):

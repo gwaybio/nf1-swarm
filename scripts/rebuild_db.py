@@ -6,7 +6,7 @@ Sources (in order of precedence):
   1. Open/closed GitHub issues with label 'paper' (live status from tracker)
   2. literature/queue.md (local queue entries)
 
-Neo4j is the claim store. This DB covers only paper-level status so agents
+Claim files (`claims/`) and the compiled LadybugDB graph are the claim store. This DB covers only paper-level status so agents
 can answer "has this paper been read?" without scanning GitHub issues.
 
 Run after any `git pull` that changes literature/ files, or on `git push`.

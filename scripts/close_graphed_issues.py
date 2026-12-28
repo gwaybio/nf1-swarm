@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Close open [DIRK] paper issues whose claims are accepted and built into the live Neo4j graph.
+"""Close open [DIRK] paper issues whose claims are accepted and built into the LadybugDB knowledge graph.
 
 WHY:
   By swarm policy, a [DIRK] paper issue stays open until every claim from that paper is
-  curated (0 claims left in claims/pending/) and written to the live Neo4j graph by Kim.
+  curated (0 claims left in claims/pending/) and built into the LadybugDB knowledge graph by Kim.
   Historically nothing closed those issues automatically after a rebuild.
 
 WHAT IT DOES:
@@ -145,7 +145,7 @@ def fetch_open_issues(root: Path = ROOT, limit: int = 1000) -> list[dict]:
 def close_issue(number: int, pmid: str, accepted_count: int, commit_sha: str, root: Path = ROOT) -> None:
     comment = (
         f"[Kim] STATUS: CLOSED — All {accepted_count} accepted claim(s) for PMID:{pmid} "
-        f"are now in the live Neo4j knowledge graph (commit {commit_sha})."
+        f"are now in the LadybugDB knowledge graph (commit {commit_sha})."
     )
     subprocess.run(
         ["gh", "issue", "close", str(number), "--comment", comment],
@@ -233,7 +233,7 @@ def close_graphed_issues(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Close open [DIRK] issues whose claims are accepted and in live Neo4j.")
+    ap = argparse.ArgumentParser(description="Close open [DIRK] issues whose claims are accepted and in the LadybugDB knowledge graph.")
     ap.add_argument("--apply", action="store_true", help="Actually close matching issues (default: dry run)")
     ap.add_argument("--root", type=Path, default=ROOT, help="Repository root containing claims/")
     ap.add_argument("--json", action="store_true", dest="as_json", help="Print JSON summary")

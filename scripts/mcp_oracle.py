@@ -3,7 +3,7 @@
 
 WHY:
   The nf1-swarm knowledge graph compiles thousands of evidence-graded NF1 claims and typed Biolink
-  relationships into both LadybugDB (.lbug) and Neo4j, but querying it previously required writing
+  relationships into an embedded LadybugDB (.lbug) database, but querying it previously required writing
   raw Cypher or reading JSON files directly. Because ~89% of accepted claims are claim-only
   (linked to entities via HAS_SUBJECT/HAS_OBJECT with verbatim source_quote, evidence_strength,
   and publication provenance), a hybrid MCP toolset lets any MCP client (Claude Desktop, Antigravity,
@@ -13,12 +13,8 @@ WHY:
 WHAT:
   * Schema-driven from scientific-governance/scientific-claim-rules/{node_schemas.yaml,edge_constraints.yaml}
     (zero hardcoded entity labels or Biolink predicate lists).
-  * Single GraphBackend protocol with two thin read-only adapters:
-      - LadybugBackend (default): read-only connection to a local .lbug file (default
-        knowledge-graph/nf1_kg.lbug), using native BM25 FTS over Claim.claim_text with graceful
-        fallback when the FTS index is absent.
-      - Neo4jBackend (optional): connects via NEO4J_URI and NEO4J_PASSWORD strictly from the
-        environment (no defaults) and executes every query inside read-only execute_read transactions.
+  * Read-only LadybugBackend over a local .lbug file (default knowledge-graph/nf1_kg.lbug),
+    using native BM25 FTS over Claim.claim_text with graceful fallback when the FTS index is absent.
   * Exposes 11 deterministic, read-only MCP tools returning strict JSON dicts (never prose):
       1. resolve_entity(query, label=None, limit=10)
       2. search_claims(query, entity_curies=None, min_strength=None, as_of_year=None, limit=20)
@@ -33,28 +29,25 @@ WHAT:
      11. search_claims_rrf(query, entities=None, rev="HEAD", limit=25)
 
 WHAT IT DELIBERATELY DOES NOT DO:
-  * Never mutates LadybugDB, Neo4j, claim JSON files, seeds, or GitHub issues.
+  * Never mutates LadybugDB, claim JSON files, seeds, or GitHub issues.
   * Never synthesizes prose answers—returns raw structured evidence payloads so the calling LLM
     or researcher can cite exact claim_ids, PMIDs, evidence_strength, and verbatim source_quotes.
-  * Never hardcodes or falls back to a default Neo4j password or URI.
 
 SAFETY:
-  * LadybugDB opens with read_only=True; Neo4j uses execute_read() transactions only.
+  * LadybugDB opens with read_only=True.
   * run_cypher_readonly() strips comments and string literals before rejecting any write/DDL/IO
     clause (CREATE, MERGE, DELETE, DETACH, SET, REMOVE, DROP, ALTER, COPY, LOAD, INSTALL, ATTACH,
     FOREACH, CHECKPOINT, USE) and any non-allowlisted CALL procedure, and enforces a row cap.
 
 USAGE:
-  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py
-  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py --db knowledge-graph/nf1_kg.lbug
-  NEO4J_URI=bolt://localhost:7687 NEO4J_PASSWORD=... uv run --extra mcp python scripts/mcp_oracle.py --backend neo4j
+  uv run --extra mcp python scripts/mcp_oracle.py
+  uv run --extra mcp python scripts/mcp_oracle.py --db knowledge-graph/nf1_kg.lbug
 """
 from __future__ import annotations
 
 import argparse
 import importlib.util
 import json
-import os
 import re
 import sys
 from collections import deque
@@ -110,7 +103,7 @@ def _build_list_assertions_query(
     verdict: str | None = None,
     status: str | None = "accepted",
 ) -> tuple[str, dict[str, Any]]:
-    """Build a parameterized Cypher query valid on both LadybugDB and Neo4j for listing Assertions."""
+    """Build a parameterized Cypher query for listing Assertions in LadybugDB."""
     clauses: list[str] = []
     params: dict[str, Any] = {}
     if status is not None:
@@ -320,7 +313,7 @@ def _score_entity_match(query_lc: str, expanded_lc: str, curie: str, display: st
 
 
 class GraphBackend(Protocol):
-    """Thin read-only backend protocol shared by LadybugDB and Neo4j adapters."""
+    """Thin read-only backend protocol for the NF1 oracle service."""
 
     backend_name: str
 
@@ -399,14 +392,14 @@ class LadybugBackend:
         except ImportError as exc:
             raise RuntimeError(
                 "ladybug is not installed. Run with:\n"
-                "  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py"
+                "  uv run --extra mcp python scripts/mcp_oracle.py"
             ) from exc
 
         self.db_path = Path(db_path).resolve()
         if not self.db_path.exists():
             raise FileNotFoundError(
                 f"LadybugDB file not found: {self.db_path}\n"
-                "Build one with: uv run --extra ladybug python scripts/build_ladybug.py --fts"
+                "Build one with: uv run python scripts/build_ladybug.py --fts"
             )
         self.schema = schema
         self._db = lb.Database(str(self.db_path), read_only=True)
@@ -824,321 +817,6 @@ class LadybugBackend:
 
 
 # --------------------------------------------------------------------------------------
-# Neo4j Read-Only Adapter (Optional)
-# --------------------------------------------------------------------------------------
-class Neo4jBackend:
-    """Optional read-only Neo4j adapter using execute_read() transactions only."""
-
-    backend_name = "neo4j"
-
-    def __init__(self, schema: dict[str, Any], driver: Any | None = None):
-        """Connect to Neo4j using env-only `NEO4J_URI` and `NEO4J_PASSWORD` (or an injected test driver)."""
-        self.schema = schema
-        if driver is not None:
-            self._driver = driver
-            self._owns_driver = False
-            return
-
-        from neo4j import GraphDatabase
-
-        uri = os.environ.get("NEO4J_URI")
-        pw = os.environ.get("NEO4J_PASSWORD")
-        if not uri or not pw:
-            raise RuntimeError(
-                "NEO4J_URI and NEO4J_PASSWORD must both be set in the environment for --backend neo4j. "
-                "There is no default."
-            )
-        self._driver = GraphDatabase.driver(uri, auth=("neo4j", pw))
-        self._driver.verify_connectivity()
-        self._owns_driver = True
-
-    def _read(self, query: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
-        """Execute a Cypher query inside a Neo4j read-only `execute_read()` transaction."""
-        with self._driver.session() as session:
-            return session.execute_read(lambda tx: tx.run(query, **(params or {})).data())
-
-    def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> list[dict[str, Any]]:
-        """Resolve free text, NF1 abbreviations, or CURIEs against Neo4j entity nodes via `execute_read()`."""
-        q_clean = query.strip()
-        if not q_clean:
-            return []
-        q_lc = q_clean.lower()
-        expanded_lc = ENTITY_SYNONYMS.get(q_lc, q_lc).lower()
-        target_labels = [label] if (label and label in self.schema["entity_labels"]) else self.schema["entity_labels"]
-
-        rows = self._read(
-            "MATCH (n) WHERE n.id IS NOT NULL AND labels(n)[0] IN $labels "
-            "RETURN n.id AS id, labels(n)[0] AS label, "
-            "coalesce(n.name, n.symbol, n.title, n.hgvs_protein, n.nct_id, n.id) AS display_name",
-            {"labels": target_labels},
-        )
-        matches = []
-        for r in rows:
-            score = _score_entity_match(q_lc, expanded_lc, r["id"], r["display_name"] or r["id"])
-            if score > 0:
-                matches.append((score, {"curie": r["id"], "label": r["label"], "name": r["display_name"] or r["id"], "match_score": score}))
-        matches.sort(key=lambda item: (-item[0], len(item[1]["name"]), item[1]["curie"]))
-        return [m[1] for m in matches[:limit]]
-
-    def get_entity_info(self, curie: str) -> dict[str, Any] | None:
-        """Fetch `{curie, label, name}` for a single entity CURIE in Neo4j, or None if absent."""
-        rows = self._read(
-            "MATCH (n {id: $id}) WHERE labels(n)[0] IN $labels "
-            "RETURN n.id AS id, labels(n)[0] AS label, "
-            "coalesce(n.name, n.symbol, n.title, n.hgvs_protein, n.nct_id, n.id) AS name LIMIT 1",
-            {"id": curie, "labels": self.schema["entity_labels"]},
-        )
-        if not rows:
-            return None
-        r = rows[0]
-        return {"curie": r["id"], "label": r["label"], "name": r["name"] or r["id"]}
-
-    def search_claims(
-        self,
-        query: str,
-        entity_curies: list[str] | None = None,
-        min_strength: int | None = None,
-        as_of_year: int | None = None,
-        limit: int = 20,
-    ) -> list[dict[str, Any]]:
-        """Search Neo4j `Claim` nodes via read-only transaction with token scoring and optional filters."""
-        if entity_curies:
-            rows = self._read(
-                "MATCH (c:Claim)-[:HAS_SUBJECT|HAS_OBJECT]->(e) WHERE e.id IN $ids "
-                "WITH DISTINCT c "
-                "OPTIONAL MATCH (c)-[:EXTRACTED_FROM]->(p:Publication) "
-                "RETURN c.claim_id AS claim_id, c.claim_text AS claim_text, "
-                "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
-                "c.source_date AS source_date, c.source_year AS source_year, "
-                "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-                "p.pmid AS pmid, p.year AS pub_year",
-                {"ids": entity_curies},
-            )
-        else:
-            rows = self._read(
-                "MATCH (c:Claim) OPTIONAL MATCH (c)-[:EXTRACTED_FROM]->(p:Publication) "
-                "RETURN c.claim_id AS claim_id, c.claim_text AS claim_text, "
-                "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
-                "c.source_date AS source_date, c.source_year AS source_year, "
-                "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-                "p.pmid AS pmid, p.year AS pub_year"
-            )
-        tokens = [t.lower() for t in re.split(r"\s+", query.strip()) if len(t) >= 2]
-        scored = []
-        for r in rows:
-            if min_strength is not None and (r["evidence_strength"] or 0) < min_strength:
-                continue
-            year = _parse_year(r.get("source_year")) or _parse_year(r.get("pub_year")) or _parse_year(r.get("source_date"))
-            if as_of_year is not None and (year is None or year > as_of_year):
-                continue
-            text_lc = (r["claim_text"] or "").lower()
-            if tokens:
-                hits = sum(1 for t in tokens if t in text_lc)
-                if hits == 0:
-                    continue
-                score = float(hits) / len(tokens)
-            else:
-                score = float(r["evidence_strength"] or 0)
-            scored.append({
-                "claim_id": r["claim_id"],
-                "claim_text": r["claim_text"],
-                "evidence_strength": r["evidence_strength"],
-                "evidence_type": r["evidence_type"],
-                "source_pmid": _format_pmid(r["pmid"]),
-                "source_date": r["source_date"],
-                "source_year": year,
-                "reinforced_by": list(r["reinforced_by"] or []),
-                "contradicted_by": list(r["contradicted_by"] or []),
-                "score": round(score, 4),
-            })
-        scored.sort(key=lambda x: (-x["score"], -(x["evidence_strength"] or 0), x["claim_id"]))
-        return scored[:limit]
-
-    def get_entity_neighborhood(
-        self, curie: str, as_of_year: int | None = None, limit: int = 25
-    ) -> dict[str, Any]:
-        """Return typed Biolink summary edges and linked claims (with optional `as_of_year` cutoff) from Neo4j."""
-        ent = self.get_entity_info(curie)
-        if ent is None:
-            return {"found": False, "curie": curie, "summary_edges": [], "linked_claims": []}
-
-        preds = self.schema["bio_predicates"]
-        out_rows = self._read(
-            "MATCH (a {id: $id})-[e]->(b) WHERE type(e) IN $preds "
-            "RETURN 'outgoing' AS direction, type(e) AS predicate, e.biolink_predicate AS biolink_predicate, "
-            "e.result_polarity AS polarity, b.id AS other_curie, labels(b)[0] AS other_label, "
-            "coalesce(b.name, b.symbol, b.title, b.id) AS other_name, "
-            "e.claim_ids AS claim_ids, e.first_reported AS first_reported, e.approval_date AS approval_date",
-            {"id": curie, "preds": preds},
-        )
-        in_rows = self._read(
-            "MATCH (a)-[e]->(b {id: $id}) WHERE type(e) IN $preds "
-            "RETURN 'incoming' AS direction, type(e) AS predicate, e.biolink_predicate AS biolink_predicate, "
-            "e.result_polarity AS polarity, a.id AS other_curie, labels(a)[0] AS other_label, "
-            "coalesce(a.name, a.symbol, a.title, a.id) AS other_name, "
-            "e.claim_ids AS claim_ids, e.first_reported AS first_reported, e.approval_date AS approval_date",
-            {"id": curie, "preds": preds},
-        )
-        summary_edges = []
-        for r in out_rows + in_rows:
-            y = _parse_year(r.get("first_reported")) or _parse_year(r.get("approval_date"))
-            if as_of_year is not None and (y is None or y > as_of_year):
-                continue
-            summary_edges.append({
-                "direction": r["direction"],
-                "predicate": r["predicate"],
-                "biolink_predicate": r["biolink_predicate"],
-                "result_polarity": r["polarity"] or "positive",
-                "other_curie": r["other_curie"],
-                "other_label": r["other_label"],
-                "other_name": r["other_name"] or r["other_curie"],
-                "claim_ids": list(r["claim_ids"] or []),
-                "first_reported": r["first_reported"],
-                "approval_date": r["approval_date"],
-            })
-        summary_edges.sort(key=lambda e: (-len(e["claim_ids"]), e["predicate"], e["other_curie"]))
-
-        claim_rows = self._read(
-            "MATCH (c:Claim)-[r:HAS_SUBJECT|HAS_OBJECT]->(e {id: $id}), (c)-[:EXTRACTED_FROM]->(p:Publication) "
-            "RETURN c.claim_id AS claim_id, type(r) AS link_type, c.claim_text AS claim_text, "
-            "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
-            "c.source_date AS source_date, c.source_year AS source_year, "
-            "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-            "p.pmid AS pmid, p.year AS pub_year "
-            "ORDER BY c.evidence_strength DESC, c.claim_id ASC",
-            {"id": curie},
-        )
-        linked_claims = []
-        seen: set[str] = set()
-        for r in claim_rows:
-            if r["claim_id"] in seen:
-                continue
-            year = _parse_year(r.get("source_year")) or _parse_year(r.get("pub_year")) or _parse_year(r.get("source_date"))
-            if as_of_year is not None and (year is None or year > as_of_year):
-                continue
-            seen.add(r["claim_id"])
-            linked_claims.append({
-                "claim_id": r["claim_id"],
-                "link_type": r["link_type"],
-                "claim_text": r["claim_text"],
-                "evidence_strength": r["evidence_strength"],
-                "evidence_type": r["evidence_type"],
-                "source_pmid": _format_pmid(r["pmid"]),
-                "source_date": r["source_date"],
-                "source_year": year,
-                "reinforced_by": list(r["reinforced_by"] or []),
-                "contradicted_by": list(r["contradicted_by"] or []),
-            })
-            if len(linked_claims) >= limit:
-                break
-
-        return {
-            "found": True,
-            "entity": ent,
-            "summary_edges": summary_edges[:limit],
-            "total_summary_edges": len(summary_edges),
-            "linked_claims": linked_claims,
-        }
-
-    def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
-        """Load Neo4j entity metadata and Biolink edge adjacency lists for bounded BFS pathfinding."""
-        node_rows = self._read(
-            "MATCH (n) WHERE n.id IS NOT NULL AND labels(n)[0] IN $labels "
-            "RETURN n.id AS id, labels(n)[0] AS label, coalesce(n.name, n.symbol, n.title, n.id) AS name",
-            {"labels": self.schema["entity_labels"]},
-        )
-        node_info = {r["id"]: {"curie": r["id"], "label": r["label"], "name": r["name"] or r["id"]} for r in node_rows}
-        edge_rows = self._read(
-            "MATCH (a)-[e]->(b) WHERE type(e) IN $preds "
-            "RETURN a.id AS sid, type(e) AS pred, b.id AS oid, e.result_polarity AS polarity, "
-            "e.claim_ids AS claim_ids, e.first_reported AS first_reported",
-            {"preds": self.schema["bio_predicates"]},
-        )
-        adj: dict[str, list[dict[str, Any]]] = {}
-        for r in edge_rows:
-            s, o = r["sid"], r["oid"]
-            cids = list(r["claim_ids"] or [])
-            pol = r["polarity"] or "positive"
-            adj.setdefault(s, []).append({
-                "from": s, "to": o, "predicate": r["pred"], "direction": "outgoing",
-                "result_polarity": pol, "claim_ids": cids, "first_reported": r["first_reported"],
-            })
-            adj.setdefault(o, []).append({
-                "from": o, "to": s, "predicate": r["pred"], "direction": "incoming",
-                "result_polarity": pol, "claim_ids": cids, "first_reported": r["first_reported"],
-            })
-        return node_info, adj
-
-    def get_counts(self) -> dict[str, Any]:
-        """Count Neo4j nodes by label (excluding `Counter`) and relationships by type via `execute_read()`."""
-        n_rows = self._read("MATCH (n) WHERE NOT n:Counter RETURN labels(n)[0] AS k, count(*) AS n ORDER BY k")
-        e_rows = self._read("MATCH ()-[r]->() RETURN type(r) AS k, count(*) AS n ORDER BY k")
-        nodes_by_label = {r["k"]: int(r["n"]) for r in n_rows}
-        edges_by_type = {r["k"]: int(r["n"]) for r in e_rows}
-        return {
-            "nodes_by_label": nodes_by_label,
-            "edges_by_type": edges_by_type,
-            "total_nodes": sum(nodes_by_label.values()),
-            "total_edges": sum(edges_by_type.values()),
-            "fts_enabled": False,
-        }
-
-    def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]:
-        """Validate `query` with `validate_readonly_cypher()` and execute inside a Neo4j `execute_read()` transaction."""
-        q = validate_readonly_cypher(query)
-        rows_raw = self._read(q)
-        truncated = len(rows_raw) > limit
-        rows = rows_raw[:limit]
-        cols = list(rows[0].keys()) if rows else []
-        return {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated}
-
-    def list_assertions(
-        self, verdict: str | None = None, status: str = "accepted", limit: int = 25
-    ) -> list[dict[str, Any]]:
-        """List Assertion nodes in Neo4j filtered by optional `verdict` and `status` via `execute_read()`."""
-        q, params = _build_list_assertions_query(verdict=verdict, status=status)
-        return self._read(q, params)[:limit]
-
-    def get_assertion(self, assertion_id: str) -> dict[str, Any]:
-        """Fetch an Assertion and its cited claims + source PMIDs via `CYPHER_ASSERTION_TO_SOURCES`."""
-        rows = self._read(_CYPHER_GET_ASSERTION, {"assertion_id": assertion_id})
-        if not rows:
-            return {"found": False, "assertion_id": assertion_id, "assertion": None, "evidence_count": 0, "evidence": []}
-        ag = _load_assertion_graph()
-        evidence = [
-            {
-                "claim_id": r["claim_id"],
-                "role": r["role"],
-                "contribution": r["contribution"],
-                "pmid": _format_pmid(r["pmid"]),
-            }
-            for r in self._read(ag.CYPHER_ASSERTION_TO_SOURCES, {"assertion_id": assertion_id})
-        ]
-        return {
-            "found": True,
-            "assertion_id": assertion_id,
-            "assertion": rows[0],
-            "evidence_count": len(evidence),
-            "evidence": evidence,
-        }
-
-    def get_assertions_for_entity(self, entity_id: str) -> list[dict[str, Any]]:
-        """2-hop lookup from entity CURIE to Assertions via `CYPHER_ASSERTIONS_FOR_ENTITY`."""
-        ag = _load_assertion_graph()
-        return self._read(ag.CYPHER_ASSERTIONS_FOR_ENTITY, {"entity_id": entity_id})
-
-    def get_dependent_assertions(self, claim_id: str) -> list[dict[str, Any]]:
-        """Reverse lookup from Claim ID to dependent Assertions via `CYPHER_DEPENDENT_ASSERTIONS_FOR_CLAIM`."""
-        ag = _load_assertion_graph()
-        return self._read(ag.CYPHER_DEPENDENT_ASSERTIONS_FOR_CLAIM, {"claim_id": claim_id})
-
-    def close(self) -> None:
-        """Close the Neo4j driver if this adapter owns it."""
-        if self._owns_driver:
-            self._driver.close()
-
-
-# --------------------------------------------------------------------------------------
 # Shared Oracle Service (Pure JSON Tools)
 # --------------------------------------------------------------------------------------
 class NF1OracleService:
@@ -1435,7 +1113,7 @@ def create_mcp_server(service: NF1OracleService):
     except ImportError as exc:
         raise RuntimeError(
             "mcp is not installed. Run with:\n"
-            "  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py"
+            "  uv run --extra mcp python scripts/mcp_oracle.py"
         ) from exc
 
     mcp = FastMCP("nf1-swarm-oracle")
@@ -1541,36 +1219,24 @@ def create_mcp_server(service: NF1OracleService):
 
 def build_service(
     *,
-    backend: str = "ladybug",
     db: Path = DEFAULT_DB,
     root: Path = ROOT,
     claims_dir: Path | None = DEFAULT_CLAIMS_DIR,
 ) -> NF1OracleService:
-    """Construct a read-only `NF1OracleService` bound to either `LadybugBackend` or `Neo4jBackend`."""
+    """Construct a read-only `NF1OracleService` bound to `LadybugBackend`."""
     schema = load_governance_schema(root=root)
-    if backend == "ladybug":
-        adapter: GraphBackend = LadybugBackend(db_path=db, schema=schema)
-    elif backend == "neo4j":
-        adapter = Neo4jBackend(schema=schema)
-    else:
-        raise ValueError(f"Unsupported backend: {backend!r} (choose 'ladybug' or 'neo4j')")
+    adapter: GraphBackend = LadybugBackend(db_path=db, schema=schema)
     return NF1OracleService(backend=adapter, schema=schema, claims_dir=claims_dir, root=root)
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI entry point: parse flags, initialize the read-only oracle backend, and serve over MCP."""
+    """CLI entry point: parse flags, initialize the read-only LadybugDB oracle backend, and serve over MCP."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument(
-        "--backend",
-        choices=("ladybug", "neo4j"),
-        default="ladybug",
-        help="Graph backend to query (default: ladybug)",
-    )
     ap.add_argument(
         "--db",
         type=Path,
         default=DEFAULT_DB,
-        help=f"Path to .lbug database when --backend ladybug (default: {DEFAULT_DB})",
+        help=f"Path to .lbug database (default: {DEFAULT_DB})",
     )
     ap.add_argument(
         "--claims-dir",
@@ -1586,7 +1252,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = ap.parse_args(argv)
 
-    service = build_service(backend=args.backend, db=args.db, claims_dir=args.claims_dir)
+    service = build_service(db=args.db, claims_dir=args.claims_dir)
     mcp = create_mcp_server(service)
     try:
         mcp.run(transport=args.transport)

@@ -108,7 +108,7 @@ Claims pass sequentially through a four-stage derivation and verification pipeli
 
 ### 3. Deterministic graph construction
 
-- **Property graphs ([LadybugDB](https://github.com/LadybugDB/ladybug) primary + [Neo4j](https://neo4j.com/) secondary mirror):** Accepted claims and curated Assertions are compiled into **14 node types** (`Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `Assertion`, `CellLine`, `AnimalModel`, `Dataset`) and **19 typed Biolink relationship types** plus `CITES_CLAIM` and `SUPERSEDES` provenance edges governed by `scientific-governance/scientific-claim-rules/`. *Why this is essential:* unlike flat tables or embedding-only vector stores, a native property graph supports exact multi-hop mechanistic traversal (e.g., *Drug* → *Pathway* → *Gene* → *CellType* → *Phenotype*) with full claim-level provenance on every edge. **Kim** builds the primary single-file embedded LadybugDB graph (`knowledge-graph/nf1_kg.lbug`, with BM25 full-text search and all 14 verification checks in ~35–40s, zero Docker) via `scripts/build_ladybug.py`, and mirrors the exact same deterministic build plan into the secondary live Neo4j instance (`bolt://localhost:7687`) via `scripts/build_graph.py` (running transactional `--apply` directly on PI-approved routine syncs and reserving rolled-back dry runs for schema changes or unapproved previews). Closing completed `[DIRK]` issues is decoupled from `--apply` and runs nightly at 1:00 AM MST (`08:00 UTC`) in `.github/workflows/daily-health.yml` via `scripts/close_graphed_issues.py` (politely paced at up to 250 issues/night with automatic secondary rate-limit abort).
+- **Property graph ([LadybugDB](https://github.com/LadybugDB/ladybug)):** Accepted claims and curated Assertions are compiled into **14 node types** (`Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `Assertion`, `CellLine`, `AnimalModel`, `Dataset`) and **19 typed Biolink relationship types** plus `CITES_CLAIM` and `SUPERSEDES` provenance edges governed by `scientific-governance/scientific-claim-rules/`. *Why this is essential:* unlike flat tables or embedding-only vector stores, a native property graph supports exact multi-hop mechanistic traversal (e.g., *Drug* → *Pathway* → *Gene* → *CellType* → *Phenotype*) with full claim-level provenance on every edge. **Kim** deterministically builds and verifies the single-file embedded LadybugDB graph (`knowledge-graph/nf1_kg.lbug`, with BM25 full-text search and all 14 verification checks in ~35–40s, zero Docker) via `scripts/build_ladybug.py`. Closing completed `[DIRK]` issues runs nightly at 1:00 AM MST (`08:00 UTC`) in `.github/workflows/daily-health.yml` via `scripts/close_graphed_issues.py` (politely paced at up to 250 issues/night with automatic secondary rate-limit abort).
 
 ### 4. Harnessing Assertions
 
@@ -120,7 +120,7 @@ If accepted **Claims** are the genomic *exons* of the NF1 literature (atomic, pa
 - **Grounded retrieval + adversarial synthesis (Stan, `H8`):** Starting strictly from `claims/accepted/C####+.json` pinned at a `corpus_commit` SHA (never pending, secondary, or rejected claims, and never citing other Assertions as evidence), **Stan** runs a mandatory primary grounded paper-diverse RRF search (`scripts/group_claims.py search`) plus a distinct adversarial `counter_search` looking for contradictory or null findings, then drafts a bounded conclusion, scope, uncertainty summary, and categorical verdict (`established`, `supported`, `conflicting`, `refuted`, or `insufficient` — numeric `confidence_score` fields are forbidden).
 - **Deterministic spine + premise audit (`H2`, `H9`):** `scientific-governance/claim-validation-harness/assertion_validator.py` (enforced via pre-commit and CI against PR-only `assertion_contract.yaml` and `assertions/schema.json`) mechanically verifies every cited `claim_id` against the pinned `corpus_commit`, blocks fabricated PMIDs, enforces verdict/study-count rules, and requires both search logs. Whenever a cited claim's underlying quote or numbers are disputed, **Archie** (`H9`) authenticates the premise directly against the raw source paper before synthesis proceeds.
 - **Independent PI curation & software-owned IDs (Agnes):** **Agnes** independently audits whether Stan's conclusion follows from the cited claims, checks scope and verdict calibration, and uses `scripts/reserve_assertion_id.py` to accept (`assertions/accepted/A####.json`), reject (`assertions/rejected/AR####.json`), or return the draft to Stan on the same `pending_<8hex>` ID with full `curation_history`. Accepted `verdict: insufficient` findings live in `assertions/accepted/` clearly labeled by verdict to document verified NF1 knowledge gaps.
-- **Graph compilation & interactive MCP (`H6`):** `scripts/assertion_graph.py` compiles accepted Assertions into both LadybugDB and Neo4j via `(:Assertion)-[:CITES_CLAIM {role, contribution}]->(:Claim)` (never directly to triples, preventing double-counting and supporting claim-only findings) and `(:Assertion)-[:SUPERSEDES]->(:Assertion)` as new papers update earlier verdicts. Batch Assertion waves stay on deterministic CLI tools (`group_claims.py --rev`, `evidence_packet.py`), while `scripts/mcp_oracle.py` exposes 5 read-only Assertion and RRF tools for interactive human and app queries. See [how Assertions are derived](METHODS.md#deriving-assertions).
+- **Graph compilation & interactive MCP (`H6`):** `scripts/assertion_graph.py` compiles accepted Assertions into LadybugDB via `(:Assertion)-[:CITES_CLAIM {role, contribution}]->(:Claim)` (never directly to triples, preventing double-counting and supporting claim-only findings) and `(:Assertion)-[:SUPERSEDES]->(:Assertion)` as new papers update earlier verdicts. Batch Assertion waves stay on deterministic CLI tools (`group_claims.py --rev`, `evidence_packet.py`), while `scripts/mcp_oracle.py` exposes 5 read-only Assertion and RRF tools for interactive human and app queries. See [how Assertions are derived](METHODS.md#deriving-assertions).
 
 ### 5. How an agent uses the harness
 
@@ -152,7 +152,7 @@ flowchart TD
 
 - **In the prompt of every session:** the soul (identity and the agent's own rules), `AGENTS.md` (shared rules, found through the working directory set in `config.yaml`), a one-line index of the agent's skills, and the agent's local memory.
 - **Loaded when needed:** the agent loads a skill's full procedure only when its soul or index points to it; role skills are locked and changed only by PR, while agent skills capture learned lessons.
-- **Outside the prompt:** gitconfig, commit/push hooks, and the governance validator enforce identity, provenance, and schema rules regardless of what an agent remembers (`scripts/check_profiles.py` and `tests/test_harness_integrity.py` verify profile alignment, skill frontmatter, and reference links across Hermes and Antigravity, while `scripts/workflows/eval_harness.py` runs A/B behavioral evals on harness PRs). On every push to `main`, `.github/workflows/ci.yml` independently runs claim validation, harness & unit tests, a zero-Docker full-corpus LadybugDB build+check (`scripts/build_ladybug.py --check`), and Neo4j graph assertions, while `.github/workflows/daily-health.yml` validates graph health nightly and politely closes graphed `[DIRK]` issues (`scripts/close_graphed_issues.py`).
+- **Outside the prompt:** gitconfig, commit/push hooks, and the governance validator enforce identity, provenance, and schema rules regardless of what an agent remembers (`scripts/check_profiles.py` and `tests/test_harness_integrity.py` verify profile alignment, skill frontmatter, and reference links across Hermes and Antigravity, while `scripts/workflows/eval_harness.py` runs A/B behavioral evals on harness PRs). On every push to `main`, `.github/workflows/ci.yml` independently runs claim validation, harness & unit tests, and a zero-Docker full-corpus LadybugDB build+check (`scripts/build_ladybug.py --check`), while `.github/workflows/daily-health.yml` validates graph health nightly and politely closes graphed `[DIRK]` issues (`scripts/close_graphed_issues.py`).
 
 ## The team
 
@@ -163,7 +163,7 @@ flowchart TD
 | **Otto** | Grounds extracted entities and triples to canonical CURIEs via RTX-KG2 and ontologies (FETA Stage 2) |
 | **Archie** | Independently fact-checks flagged claims against raw tables, figures, scans, and errata (SUPPORTED / CONTRADICTED / BLOCKED) |
 | **Stan** | Answers scientific questions from accepted claims as Assertions, with a scope and a verdict |
-| **Kim** | Deterministically builds and verifies the LadybugDB (primary) & Neo4j (secondary) knowledge graphs (`scripts/build_ladybug.py`, `scripts/build_graph.py`) |
+| **Kim** | Deterministically builds and verifies the LadybugDB knowledge graph (`scripts/build_ladybug.py`) |
 | **Rey** | PI/senior curator — final accept/reject curation (`C####+` / `R####+`) and schema rulings |
 | **Agnes** | Curator of Assertions — independently audits Stan's conclusions, scope, study counts, and verdicts (`A####` / `AR####` / return) |
 | **Emily** | Scientific infrastructure engineer — validator, claim tooling, grounding/fetch code, seeds, databases |
@@ -250,7 +250,7 @@ Gregory dispatches review of every PR.
 
 ## Querying the Graph (MCP Oracle)
 
-`scripts/mcp_oracle.py` exposes the compiled NF1 knowledge graph as a read-only **Model Context Protocol (MCP)** server so any MCP client (Claude Desktop, Antigravity, Cursor, or Hermes) can ask natural-language NF1 questions backed by exact `claim_id`s, PMIDs, evidence grades, and verbatim `source_quote`s. By default it queries a local single-file LadybugDB `.lbug` database (zero daemon or passwords); pass `--backend neo4j` (with `NEO4J_URI` and `NEO4J_PASSWORD` set) to query Neo4j read-only instead.
+`scripts/mcp_oracle.py` exposes the compiled NF1 knowledge graph as a read-only **Model Context Protocol (MCP)** server so any MCP client (Claude Desktop, Antigravity, Cursor, or Hermes) can ask natural-language NF1 questions backed by exact `claim_id`s, PMIDs, evidence grades, and verbatim `source_quote`s. It queries the local single-file LadybugDB `.lbug` database directly (zero daemon, zero Docker, zero passwords).
 
 ### 0. Clone the repository (requires [uv](https://docs.astral.sh/uv/) & Python 3.11+)
 
@@ -264,10 +264,10 @@ cd nf1-swarm
 ```bash
 # Build knowledge-graph/nf1_kg.lbug with BM25 full-text search (~35–40s at 33k+ claims, zero Docker)
 # (Or download a prebuilt nf1_kg.lbug release artifact once published)
-uv run --extra ladybug python scripts/build_ladybug.py --fts
+uv run python scripts/build_ladybug.py --fts
 
 # Optional: run the read-only MCP oracle server directly over stdio
-uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py
+uv run --extra mcp python scripts/mcp_oracle.py
 ```
 
 ### 2. Connect an MCP client
@@ -279,7 +279,7 @@ Merge the `nf1-swarm-oracle` entry below into your client's `"mcpServers"` objec
   "mcpServers": {
     "nf1-swarm-oracle": {
       "command": "uv",
-      "args": ["run", "--project", "/path/to/nf1-swarm", "--extra", "ladybug", "--extra", "mcp", "python", "scripts/mcp_oracle.py"]
+      "args": ["run", "--project", "/path/to/nf1-swarm", "--extra", "mcp", "python", "scripts/mcp_oracle.py"]
     }
   }
 }
@@ -312,19 +312,13 @@ uv sync
 # 2. Install git hooks (enforces co-author trailer on bot commits)
 uv run pre-commit install
 
-# 3. Build and verify the primary embedded LadybugDB graph (~35–40s, zero Docker)
-uv run --extra ladybug python scripts/build_ladybug.py --fts
-uv run --extra ladybug python scripts/build_ladybug.py --check
+# 3. Build and verify the embedded LadybugDB graph (~35–40s, zero Docker)
+uv run python scripts/build_ladybug.py --fts
+uv run python scripts/build_ladybug.py --check
 
 # 4. Run claim validation and unit tests
 uv run python scientific-governance/claim-validation-harness/claim_validator.py
-uv run pytest
-
-# 5. (Optional) Bootstrap a secondary Neo4j scratch mirror (not on live port 7687).
-#    NEO4J_URI and NEO4J_PASSWORD come from the environment and have no default.
-sudo systemctl start neo4j
-NEO4J_URI=bolt://localhost:7688 uv run python scripts/build_graph.py --apply --schema
-NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python scientific-governance/claim-validation-harness/approval_checker.py
+uv run --extra dev pytest
 ```
 
 > **Always use `uv run python`** — never bare `python3`. The project venv at `.venv/` has all required packages.
@@ -335,7 +329,7 @@ NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python scientific-gove
 
 ```
 nf1-swarm/
-├── AGENTS.md                    # Shared rules across all agents (worktrees, identity, PR categories, Neo4j)
+├── AGENTS.md                    # Shared rules across all agents (worktrees, identity, PR categories)
 ├── DESIGN.md                    # Architecture, node/edge schema, design decisions
 ├── METHODS.md                   # FETA extraction, RTX-KG2 grounding, and Assertion derivation methodology
 ├── CITATION.cff                 # Full reference list for all methods used
@@ -380,13 +374,13 @@ nf1-swarm/
 │   └── claim_pipeline_runs_log.jsonl # Append-only JSONL log of batch pipeline runs
 │
 ├── scripts/
-│   ├── assertion_graph.py       # Deterministic Assertion -> LadybugDB & Neo4j compiler (CITES_CLAIM / SUPERSEDES)
-│   ├── build_ladybug.py         # Primary zero-Docker embedded LadybugDB graph builder + verification checks
-│   ├── build_graph.py           # Secondary deterministic full-graph rebuild for Neo4j from accepted claims + seeds
+│   ├── assertion_graph.py       # Deterministic Assertion -> LadybugDB compiler (CITES_CLAIM / SUPERSEDES)
+│   ├── build_ladybug.py         # Zero-Docker embedded LadybugDB graph builder + 14 verification checks
+│   ├── build_graph.py           # Pure deterministic graph build-plan library (accepted claims + seeds)
 │   ├── build_pages.py           # Static GitHub Pages builder driven by README.md
 │   ├── claim_pipeline_queue.py  # GitHub issue queue selection, union dedup, and file-locked push helper
 │   ├── close_graphed_issues.py  # Politely close graphed [DIRK] issues (run nightly by daily-health.yml)
-│   ├── mcp_oracle.py            # Read-only MCP oracle server over LadybugDB (default) or Neo4j (11 tools)
+│   ├── mcp_oracle.py            # Read-only MCP oracle server over LadybugDB (11 tools)
 │   ├── plot_graph_overview.py   # Knowledge graph hairball & composition figure generator
 │   ├── question_queue.py        # Git-native question backlog & [QUESTION] intake helper (H7b)
 │   ├── reserve_assertion_id.py  # Atomic file-locked A#### / AR#### Assertion ID allocator and lifecycle helper

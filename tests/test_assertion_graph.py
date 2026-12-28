@@ -1,4 +1,4 @@
-"""Tests for H6 Assertion graph compilation & LadybugDB/Neo4j parity."""
+"""Tests for H6 Assertion graph compilation & LadybugDB traversals."""
 
 from __future__ import annotations
 
@@ -63,23 +63,11 @@ def _sample_assertions() -> list[dict]:
     ]
 
 
-def test_make_assertion_plan_and_neo4j_parity_calls():
+def test_make_assertion_plan():
     plan = ag.make_assertion_plan(_sample_assertions())
     assert len(plan["nodes"]) == 2
     assert len(plan["cites_edges"]) == 4
     assert plan["supersedes_edges"] == [{"newer_id": "A0002", "older_id": "A0001"}]
-
-    class FakeTx:
-        def __init__(self):
-            self.calls = []
-
-        def run(self, query, **kwargs):
-            self.calls.append((query, kwargs))
-
-    tx = FakeTx()
-    counts = ag.apply_assertion_plan_neo4j(tx, plan)
-    assert counts == {"assertions": 2, "cites_claim": 4, "supersedes": 1}
-    assert len(tx.calls) == 3
 
 
 def test_ladybug_assertion_graph_and_paired_traversals(tmp_path: Path):

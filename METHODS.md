@@ -48,11 +48,10 @@ agents (Dirk, Otto, Archie, Rey) for each stage rather than a single model.
 
 The pipeline couples FETA extraction (Dirk/Otto) with claim verification
 (Archie), PI-level curation (Rey), and deterministic full-graph rebuild from
-accepted claims into the primary embedded **LadybugDB** graph
+accepted claims into the embedded **LadybugDB** graph
 (`scripts/build_ladybug.py`, `knowledge-graph/nf1_kg.lbug` with BM25 full-text
-search) and secondary **Neo4j** mirror (`scripts/build_graph.py`) by Kim.
-Downstream retrieval uses the read-only **MCP Oracle** (`scripts/mcp_oracle.py`,
-querying LadybugDB by default or Neo4j via `--backend neo4j`). Stan is outside
+search) by Kim. Downstream retrieval uses the read-only **MCP Oracle**
+(`scripts/mcp_oracle.py`, querying LadybugDB directly). Stan is outside
 that per-paper pipeline: Gregory or Graude can ask Stan to derive Assertions
 from accepted claims, and Agnes curates them.
 

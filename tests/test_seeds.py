@@ -1,6 +1,6 @@
 """knowledge-graph/seeds/03_treatments.cypher: the two FDA approvals are keyed so that a bootstrap
 (seeds, then migrations) never creates a second node or edge. Offline: reads the Cypher files only.
-The replay against Neo4j is done by hand in a rolled-back transaction.
+Offline: reads the Cypher files only; LadybugDB replay is verified in tests/test_build_ladybug.py.
 
 Run:  uv run --extra dev pytest tests/test_seeds.py -q
 """

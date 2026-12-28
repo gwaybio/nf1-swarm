@@ -13,7 +13,7 @@ readme = "README.md"
 license = "BSD-3-Clause"
 requires-python = ">=3.11"
 dependencies = [
-    "neo4j>=5.0.0",
+    "ladybug>=0.23.1,<0.25",
     "jsonschema>=4.0.0",
     "pyyaml>=6.0",
     "requests>=2.28.0",
@@ -40,13 +40,11 @@ docs = [
     "scikit-learn>=1.6",   # Required by group_claims.py search route (TF-IDF + TruncatedSVD)
 ]
 ladybug = [
-    # Optional embedded columnar graph backend alongside Neo4j (issue #893).
-    # Install: uv sync --extra ladybug (or uv run --extra ladybug ...)
-    "ladybug>=0.23.1,<0.25",
+    # LadybugDB is now a core dependency; kept empty for backward compatibility with --extra ladybug.
 ]
 mcp = [
     # Optional Model Context Protocol (MCP) read-only oracle server (issue #1674).
-    # Install: uv sync --extra ladybug --extra mcp
+    # Install: uv sync --extra mcp
     "mcp>=1.2,<3",
 ]
 
