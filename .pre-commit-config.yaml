@@ -44,6 +44,13 @@ repos:
         pass_filenames: false
         files: "^assertions/schema\\.json$"
 
+      - id: validate-questions-backlog
+        name: Validate questions backlog
+        entry: uv run python scripts/question_queue.py validate-backlog
+        language: system
+        pass_filenames: false
+        files: "^questions/(backlog\\.jsonl|schema\\.json)$"
+
       - id: check-cypher
         name: Check Cypher for semicolons in strings
         entry: uv run python scientific-governance/claim-validation-harness/check_cypher.py

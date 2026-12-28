@@ -29,6 +29,9 @@ Subcommands:
   - link-assertions: link accepted `assertion_id` values back onto matching rows
                      in `questions/backlog.jsonl` (and commit+push in one
                      detached-worktree commit when `--push` is passed).
+  - validate-backlog: validate `questions/schema.json` (Draft-07) and every non-empty
+                      row in `questions/backlog.jsonl`, checking for duplicate
+                      `question_id`s (exits 0 on pass, 1 on fail).
 """
 from __future__ import annotations
 
@@ -50,7 +53,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft7Validator
+from jsonschema import Draft7Validator, SchemaError
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BACKLOG_REL = Path("questions") / "backlog.jsonl"
@@ -194,6 +197,98 @@ def load_schema_validator(schema_path: Path) -> Draft7Validator:
     """Load `questions/schema.json` into a Draft-07 validator."""
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     return Draft7Validator(schema)
+
+
+def validate_backlog(
+    *,
+    repo_root: Path = REPO_ROOT,
+    backlog_path: Path | None = None,
+    schema_path: Path | None = None,
+) -> dict[str, Any]:
+    """Validate `questions/schema.json` and every non-empty line of `questions/backlog.jsonl`.
+
+    Checks:
+      1. `schema.json` is valid JSON and a valid Draft-07 JSON Schema.
+      2. Every non-empty line of `backlog.jsonl` parses as a JSON object and satisfies `schema.json`.
+      3. No duplicate `question_id` values appear across rows.
+    """
+    spath = schema_path or (repo_root / DEFAULT_SCHEMA_REL)
+    bpath = backlog_path or (repo_root / DEFAULT_BACKLOG_REL)
+    errors: list[str] = []
+
+    if not spath.is_file():
+        errors.append(f"Schema file not found: {spath}")
+        return {
+            "ok": False,
+            "schema_path": str(spath),
+            "backlog_path": str(bpath),
+            "rows_checked": 0,
+            "unique_ids": 0,
+            "errors": errors,
+        }
+
+    try:
+        schema = json.loads(spath.read_text(encoding="utf-8"))
+        Draft7Validator.check_schema(schema)
+        validator = Draft7Validator(schema)
+    except (OSError, json.JSONDecodeError, SchemaError) as exc:
+        errors.append(f"Invalid schema {spath}: {exc}")
+        return {
+            "ok": False,
+            "schema_path": str(spath),
+            "backlog_path": str(bpath),
+            "rows_checked": 0,
+            "unique_ids": 0,
+            "errors": errors,
+        }
+
+    if not bpath.is_file():
+        errors.append(f"Backlog file not found: {bpath}")
+        return {
+            "ok": False,
+            "schema_path": str(spath),
+            "backlog_path": str(bpath),
+            "rows_checked": 0,
+            "unique_ids": 0,
+            "errors": errors,
+        }
+
+    rows_checked = 0
+    seen_ids: dict[str, int] = {}
+    for line_no, raw_line in enumerate(bpath.read_text(encoding="utf-8").splitlines(), start=1):
+        line = raw_line.strip()
+        if not line:
+            continue
+        rows_checked += 1
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError as exc:
+            errors.append(f"line {line_no}: invalid JSON: {exc}")
+            continue
+        if not isinstance(obj, dict):
+            errors.append(f"line {line_no}: expected JSON object, got {type(obj).__name__}")
+            continue
+
+        qid = obj.get("question_id")
+        qid_label = str(qid) if isinstance(qid, str) and qid else "<missing question_id>"
+        for err in sorted(validator.iter_errors(obj), key=lambda e: (list(e.absolute_path), e.message)):
+            path_str = "/".join(str(p) for p in err.absolute_path) or "<root>"
+            errors.append(f"line {line_no} ({qid_label}): {path_str}: {err.message}")
+
+        if isinstance(qid, str) and qid:
+            if qid in seen_ids:
+                errors.append(f"line {line_no}: duplicate question_id {qid!r} (first seen on line {seen_ids[qid]})")
+            else:
+                seen_ids[qid] = line_no
+
+    return {
+        "ok": len(errors) == 0,
+        "schema_path": str(spath),
+        "backlog_path": str(bpath),
+        "rows_checked": rows_checked,
+        "unique_ids": len(seen_ids),
+        "errors": errors,
+    }
 
 
 def load_backlog(backlog_path: Path) -> list[dict[str, Any]]:
@@ -1853,6 +1948,25 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_link.add_argument("--dry-run", action="store_true")
 
+    p_val = sub.add_parser(
+        "validate-backlog",
+        help="Validate questions/schema.json and every row of questions/backlog.jsonl (exits 0 on pass, 1 on fail)",
+    )
+    p_val.add_argument(
+        "--backlog",
+        dest="sub_backlog",
+        type=Path,
+        default=None,
+        help="Path to questions/backlog.jsonl (default: <repo-root>/questions/backlog.jsonl)",
+    )
+    p_val.add_argument(
+        "--schema",
+        dest="sub_schema",
+        type=Path,
+        default=None,
+        help="Path to questions/schema.json (default: <repo-root>/questions/schema.json)",
+    )
+
     return parser
 
 
@@ -2042,6 +2156,25 @@ def main(argv: list[str] | None = None) -> int:
             )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0
+
+    if args.command == "validate-backlog":
+        bpath = args.sub_backlog or args.backlog or (repo_root / DEFAULT_BACKLOG_REL)
+        spath = args.sub_schema or args.schema or (repo_root / DEFAULT_SCHEMA_REL)
+        res = validate_backlog(repo_root=repo_root, backlog_path=bpath, schema_path=spath)
+        if res["ok"]:
+            print(
+                f"OK: validated {res['rows_checked']} question(s) "
+                f"({res['unique_ids']} unique IDs) against {res['schema_path']}"
+            )
+            return 0
+        for err in res["errors"]:
+            print(f"ERROR: {err}", file=sys.stderr)
+        print(
+            f"FAIL: {len(res['errors'])} validation error(s) across {res['rows_checked']} row(s) "
+            f"in {res['backlog_path']}",
+            file=sys.stderr,
+        )
+        return 1
 
     parser.error(f"Unknown command: {args.command}")
     return 2

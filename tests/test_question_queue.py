@@ -419,10 +419,11 @@ def test_claim_pipeline_syntax_and_non_breaking_h7b_hook():
     compile(source, str(pipeline_path), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
     tree = ast.parse(source, filename=str(pipeline_path))
 
-    assert 'args.get("auto_queue_questions", False)' in source
+    assert 'args.get("auto_queue_questions", True)' in source
     assert '"open_questions"' in source
     assert '"--push"' in source
     assert '"--source-issue"' in source
+    assert '"--status", "no_questions"' in source
 
     # Verify open_questions is optional (NOT in DIRK_SCHEMA["required"])
     dirk_schema_node = None
@@ -1589,3 +1590,116 @@ def test_link_assertions_and_push_single_commit(tmp_path):
     ).stdout
     rec = json.loads(blob.strip())
     assert rec["assertion_id"] == "A0007"
+
+
+def test_validate_backlog_cli_pass_and_failure_modes(tmp_path):
+    # Live repo backlog passes
+    live = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "validate-backlog",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert live.returncode == 0, live.stderr
+    assert live.stdout.startswith("OK: validated ")
+
+    # Custom valid backlog with blank lines passes
+    good_backlog = tmp_path / "good.jsonl"
+    row1 = _valid_candidate(question_id="Q_1111aaaa")
+    row2 = _valid_candidate(question_id="Q_2222bbbb", question="Does mirdametinib reduce cutaneous neurofibroma volume in adults?")
+    good_backlog.write_text(
+        json.dumps(row1) + "\n\n" + json.dumps(row2) + "\n",
+        encoding="utf-8",
+    )
+    ok_proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "validate-backlog",
+            "--backlog",
+            str(good_backlog),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert ok_proc.returncode == 0, ok_proc.stderr
+    assert "validated 2 question(s) (2 unique IDs)" in ok_proc.stdout
+
+    # Duplicate question_id fails with exit 1
+    dup_backlog = tmp_path / "dup.jsonl"
+    dup_backlog.write_text(
+        json.dumps(row1) + "\n" + json.dumps(row1) + "\n",
+        encoding="utf-8",
+    )
+    dup_proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "validate-backlog",
+            "--backlog",
+            str(dup_backlog),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert dup_proc.returncode == 1
+    assert "duplicate question_id 'Q_1111aaaa'" in dup_proc.stderr
+
+    # Schema violation and malformed JSON fail with exit 1
+    bad_backlog = tmp_path / "bad.jsonl"
+    bad_row = _valid_candidate(question_id="BAD_ID", status="bogus_status")
+    bad_backlog.write_text(
+        json.dumps(bad_row) + "\n{not valid json\n",
+        encoding="utf-8",
+    )
+    bad_proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "validate-backlog",
+            "--backlog",
+            str(bad_backlog),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert bad_proc.returncode == 1
+    assert "invalid JSON" in bad_proc.stderr
+    assert "FAIL:" in bad_proc.stderr
+
+    # Invalid schema fails with exit 1
+    bad_schema = tmp_path / "bad_schema.json"
+    bad_schema.write_text(json.dumps({"type": "not_a_real_json_schema_type"}), encoding="utf-8")
+    schema_proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "validate-backlog",
+            "--backlog",
+            str(good_backlog),
+            "--schema",
+            str(bad_schema),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert schema_proc.returncode == 1
+    assert "Invalid schema" in schema_proc.stderr

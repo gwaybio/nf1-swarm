@@ -15,7 +15,7 @@ Invoke from Antigravity via `run_workflow`:
             "queue_oa_only": False,       # False -> open [DIRK] issues for both OA and paywalled cited primaries
             "primary_only": False,        # set True to skip review/guideline issues
             "auto_queue_cited": True,     # dedup & open [DIRK] issues for newly cited primaries
-            "auto_queue_questions": False, # optional H7b: record Discussion open_questions into git-native questions/backlog.jsonl (0 GitHub API calls)
+            "auto_queue_questions": True,  # default-on H7b: mine Discussion open_questions into questions/backlog.jsonl + questions/mined_papers.csv on first read (0 GitHub API calls)
             "max_new_issues_per_paper": 20,
             "include_archie": True,       # auto-verify flagged errata / quote disputes
             "model_config": "",           # optional YAML path (defaults to scripts/workflows/stage_models.yaml)
@@ -49,7 +49,7 @@ OA_ONLY = bool(args.get("oa_only", True))
 QUEUE_OA_ONLY = bool(args.get("queue_oa_only", False))
 PRIMARY_ONLY = bool(args.get("primary_only", False))
 AUTO_QUEUE_CITED = bool(args.get("auto_queue_cited", True))
-AUTO_QUEUE_QUESTIONS = bool(args.get("auto_queue_questions", False))
+AUTO_QUEUE_QUESTIONS = bool(args.get("auto_queue_questions", True))
 MAX_NEW_PER_PAPER = int(args.get("max_new_issues_per_paper", 20))
 MAX_NEW_QUESTIONS_PER_PAPER = int(args.get("max_new_questions_per_paper", 5))
 INCLUDE_ARCHIE = bool(args.get("include_archie", True))
@@ -301,7 +301,7 @@ async def process_one_paper(item: dict) -> dict:
 phase("Initialize")
 log(
     f"Starting NF1 claim pipeline (sliding worker pool): max_papers={MAX_PAPERS}, concurrency={CONCURRENCY}, "
-    f"oa_only={OA_ONLY}, auto_queue_cited={AUTO_QUEUE_CITED}, dry_run={DRY_RUN}, "
+    f"oa_only={OA_ONLY}, auto_queue_cited={AUTO_QUEUE_CITED}, auto_queue_questions={AUTO_QUEUE_QUESTIONS}, dry_run={DRY_RUN}, "
     f"models={STAGE_MODELS}, stop_after=rey (no Kim/graph)"
 )
 
@@ -452,36 +452,54 @@ def maybe_auto_queue(r: dict) -> None:
 
 
 def maybe_auto_queue_questions(r: dict) -> None:
-    """Record Discussion-mined open_questions git-natively into questions/backlog.jsonl (0 GitHub API calls)."""
-    if not (AUTO_QUEUE_QUESTIONS and r.get("open_questions")):
+    """Record Discussion-mined open_questions and mined-paper ledger status git-natively (0 GitHub API calls)."""
+    if not AUTO_QUEUE_QUESTIONS:
         return
-    with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
-        json.dump(r["open_questions"], tf, ensure_ascii=False)
-        q_input_path = tf.name
+    open_questions = r.get("open_questions") or []
+    dirk_ok = (r.get("stages", {}).get("dirk") or {}).get("status") == "ok"
+    if not open_questions and not dirk_ok:
+        return
+    q_input_path: str | None = None
     try:
         cli_args = [
             "record-mined",
-            "--input", q_input_path,
             "--source-pmid", str(r["pmid"]),
             "--push",
         ]
+        if open_questions:
+            with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
+                json.dump(open_questions, tf, ensure_ascii=False)
+                q_input_path = tf.name
+            cli_args.extend(["--input", q_input_path])
+        else:
+            cli_args.extend(["--status", "no_questions"])
         if r.get("issue_number") is not None:
             cli_args.extend(["--source-issue", str(r["issue_number"])])
         rec_res = run_question_queue_cli(*cli_args)
         recorded = rec_res.get("recorded", []) if isinstance(rec_res, dict) else []
-        if not recorded:
-            return
-        total_queued_questions.extend(recorded)
         sha = rec_res.get("pushed_sha") if isinstance(rec_res, dict) else None
         sha_note = f", commit {sha[:7]}" if sha else ""
-        log(
-            f"  Recorded {len(recorded)} mined question(s) from #{r['issue_number']} "
-            f"into questions/backlog.jsonl (git-native{sha_note}, 0 GitHub issues opened)"
-        )
+        if recorded:
+            total_queued_questions.extend(recorded)
+            log(
+                f"  Recorded {len(recorded)} mined question(s) from #{r['issue_number']} "
+                f"into questions/backlog.jsonl (git-native{sha_note}, 0 GitHub issues opened)"
+            )
+        elif isinstance(rec_res, dict) and rec_res.get("pushed"):
+            st_label = (
+                rec_res["ledger_updates"][0]["status"]
+                if rec_res.get("ledger_updates")
+                else "no_questions"
+            )
+            log(
+                f"  Logged #{r['issue_number']} (PMID:{r['pmid']}) in questions/mined_papers.csv "
+                f"(status={st_label}{sha_note}, 0 GitHub issues opened)"
+            )
     except Exception as exc:
         log(f"  WARNING: Recording mined questions from #{r['issue_number']} failed (continuing): {exc}")
     finally:
-        Path(q_input_path).unlink(missing_ok=True)
+        if q_input_path is not None:
+            Path(q_input_path).unlink(missing_ok=True)
 
 
 def maybe_label_needs_pdf_issue(r: dict) -> None:
@@ -572,7 +590,10 @@ else:
                 await asyncio.to_thread(maybe_label_needs_pdf_issue, r)
             if AUTO_QUEUE_CITED and r.get("cited_primary_pmids"):
                 _auto_queue_tasks.append(asyncio.create_task(_run_auto_queue_bg(r)))
-            if AUTO_QUEUE_QUESTIONS and r.get("open_questions"):
+            if AUTO_QUEUE_QUESTIONS and (
+                r.get("open_questions")
+                or (r.get("stages", {}).get("dirk") or {}).get("status") == "ok"
+            ):
                 _auto_queue_tasks.append(asyncio.create_task(_run_auto_queue_questions_bg(r)))
 
     await parallel(list(range(worker_count)), worker_slot)

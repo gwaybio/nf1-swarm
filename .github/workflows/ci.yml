@@ -15,6 +15,7 @@ jobs:
       claims_accepted: ${{ steps.filter.outputs.claims_accepted }}
       code_or_specs: ${{ steps.filter.outputs.code_or_specs }}
       graph_or_seeds: ${{ steps.filter.outputs.graph_or_seeds }}
+      questions_any: ${{ steps.filter.outputs.questions_any }}
 
     steps:
       - uses: actions/checkout@v7
@@ -32,6 +33,7 @@ jobs:
           claims_accepted=false
           code_or_specs=false
           graph_or_seeds=false
+          questions_any=false
 
           if [ "$EVENT_NAME" = "workflow_dispatch" ] || \
              [ -z "$BEFORE" ] || \
@@ -41,6 +43,7 @@ jobs:
             claims_accepted=true
             code_or_specs=true
             graph_or_seeds=true
+            questions_any=true
           else
             while IFS= read -r f; do
               [ -z "$f" ] && continue
@@ -60,6 +63,9 @@ jobs:
                   graph_or_seeds=true
                   ;;
               esac
+              case "$f" in
+                questions/*) questions_any=true ;;
+              esac
             done < <(git diff --name-only "$BEFORE" "$AFTER")
           fi
 
@@ -67,7 +73,8 @@ jobs:
           echo "claims_accepted=$claims_accepted" >> "$GITHUB_OUTPUT"
           echo "code_or_specs=$code_or_specs" >> "$GITHUB_OUTPUT"
           echo "graph_or_seeds=$graph_or_seeds" >> "$GITHUB_OUTPUT"
-          echo "Changed flags: claims_any=$claims_any claims_accepted=$claims_accepted code_or_specs=$code_or_specs graph_or_seeds=$graph_or_seeds"
+          echo "questions_any=$questions_any" >> "$GITHUB_OUTPUT"
+          echo "Changed flags: claims_any=$claims_any claims_accepted=$claims_accepted code_or_specs=$code_or_specs graph_or_seeds=$graph_or_seeds questions_any=$questions_any"
 
   validate:
     name: Validate claims & schema
@@ -76,7 +83,8 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       needs.changes.outputs.claims_any == 'true' ||
       needs.changes.outputs.code_or_specs == 'true' ||
-      needs.changes.outputs.graph_or_seeds == 'true'
+      needs.changes.outputs.graph_or_seeds == 'true' ||
+      needs.changes.outputs.questions_any == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -101,6 +109,13 @@ jobs:
       - name: Validate assertions (H2)
         if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.code_or_specs == 'true'
         run: uv run python scientific-governance/claim-validation-harness/assertion_validator.py
+
+      - name: Validate questions backlog
+        if: >-
+          github.event_name == 'workflow_dispatch' ||
+          needs.changes.outputs.questions_any == 'true' ||
+          needs.changes.outputs.code_or_specs == 'true'
+        run: uv run python scripts/question_queue.py validate-backlog
 
       - name: Infrastructure unit tests
         if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.code_or_specs == 'true'
