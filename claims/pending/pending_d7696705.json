@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,9 +30,28 @@
   "assay": "targeted multigene panel testing, whole exome sequencing (WES)/clinical exome sequencing, and imprinting/methylation analyses",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "hereditary neoplastic syndrome",
+    "object_id": "MONDO:0015356"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015356",
+      "name": "hereditary neoplastic syndrome",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,7 +60,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "From Section 4 (Discussion) summarizing the molecularly confirmed pediatric CPS cohort (n=42, <=18 years, 2020-2025, University Hospital \"St. Marina\", Varna, Bulgaria; Section 2.1, Section 3). Exact per-gene variant count for NF1 is in Supplementary Table S5 (not included in PMC full-text XML); Section 3.4 reports the NF1 spectrum diagnostic category as 8/42 (19.0%)."
+  "notes": "From Section 4 (Discussion) summarizing the molecularly confirmed pediatric CPS cohort (n=42, <=18 years, 2020-2025, University Hospital \"St. Marina\", Varna, Bulgaria; Section 2.1, Section 3). Exact per-gene variant count for NF1 is in Supplementary Table S5 (not included in PMC full-text XML); Section 3.4 reports the NF1 spectrum diagnostic category as 8/42 (19.0%). [Otto 2026-12-28] Grounded via SRI Name Resolver + SRI Node Normalizer (NCBIGene:4763 'NF1', MONDO:0015356 'hereditary neoplastic syndrome' for cancer predisposition syndromes, NCBITaxon:9606 'Homo sapiens'; batch_ground_lookup.py 2026-12-28). Mapped to NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0015356 (edge_constraints.yaml v2.2, biolink:gene_associated_with_condition). RTX-KG2 check for NCBIGene:4763|MONDO:0015356 returned 0 matches (empty response; may reflect absent edge or lookup unavailability). Multi-modality assay string preserved with assay_id=null."
 }
