@@ -5347,3 +5347,4 @@
 | Dundr et al. (2025) Virchows Arch | 39627614 | 2 | 2026-12-28 | pending_be8374f7, pending_f0c61dc4 |
 | Witte H, Künstner A, Hahn T et al. (2025) Ann Hematol | 39992429 | 2 | 2026-12-28 | 6de9de33, 71f88ddd |
 | Schwendinger et al. (2025) Diagnostics (Basel) | 40075779 | 4 | 2026-12-28 | c7b88926, ebe1c425, c7580df2, a6d19a0a |
+| Valkna et al. (2025) | 40060932 | 1 | 2026-12-28 | 3cd24137 |
