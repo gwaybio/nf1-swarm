@@ -12,12 +12,39 @@
   "source_year": 2011,
   "source_date": "2011-05-10",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case report (n=1), Discussion section. The authors explicitly note that \"The histological diagnosis of these nodules is unknown, since the nodules were not sent for pathological analysis\" and \"The clinical significance of these nodules is also unknown\".",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012318",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001482",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case report (n=1), Discussion section. The authors explicitly note that \"The histological diagnosis of these nodules is unknown, since the nodules were not sent for pathological analysis\" and \"The clinical significance of these nodules is also unknown\". Grounding (2026-12-27, Otto): SRI Name Resolver + Node Normalizer (MONDO:0018975 neurofibromatosis type 1; HP:0001067 Neurofibroma [Node Normalizer canonical MONDO:0016755; retained HP:0001067 as Phenotype for HAS_PHENOTYPE range]; HP:0012318 Occipital neuralgia; HP:0001482 Subcutaneous nodule); NCBITaxon:9606 (human); tissue_id and assay_id left null (composite anatomical region and combined clinical/imaging methods). RTX-KG2 check for MONDO:0018975 -> HP:0001067 and MONDO:0018975 -> MONDO:0016755 returned 0 matches (empty response).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "source_tier": "primary",
   "source_quote": "No neurofibromatous lesions were visualized sonographically during the placement of the stimulating leads in our patient, but multiple small neurofibromata were found during creation of the implant pocket at the posterior neck site, and they were dissected. A subsequent computed tomographic scan of her head revealed subcutaneous nodules in the tissue surrounding the stimulating leads in both occipital areas, which were consistent with neurofibromas.",
   "bel_notation": null,
@@ -26,12 +53,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
