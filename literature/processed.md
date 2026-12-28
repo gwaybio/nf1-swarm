@@ -5282,3 +5282,4 @@
 | Cheng L et al. (2025) Acta Neuropathol Commun | 40849656 | 2 | 2026-12-28 | 4b6cbfac, 6cdc15fa |
 | Van Tung N et al. (2025) Diagnostics (Basel) | 40941673 | 3 | 2026-12-28 | pending_95df8044, pending_5a8a320a, pending_6a4d5aa7 |
 | Oksa et al. (2025) Leukemia | 40634509 | 1 | 2026-12-28 | 590dcf5a |
+| Vougiouklakis et al. (2025) | 40775459 | 4 | 2026-12-28 | 027d0e3b, 9ae14328, 4a01fb94, 21f5fc53 |
