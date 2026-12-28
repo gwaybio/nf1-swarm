@@ -4230,3 +4230,4 @@
 | Shatara M, Brossier NM, Cluster A et al. (2025) Res Sq (preprint; UpdateIn Int J Clin Oncol 2025 PMID:40445524) — retrospective program evaluation and participant survey of an international virtual pediatric neuro-oncology tumor board (29 sessions, 101 cases, 54 survey respondents across 25 countries; PMC12045457 full text read; no ErratumIn; NF1 and NF2 cases pooled together at 32.7% with no NF1-specific breakdown, biology, or documented patient clinical outcomes; out of scope, 0 NF1 claims) | 40313757 | 0 | 2026-12-27 | 0 claims |
 | Alhantoobi M, Alkhoori N, Zhang E et al. (2025) | 40331046 | 5 | 2026-12-27 | e0a268a1, 599c59c1, 8213c027, 82978dc0, 731d561b |
 | Meller et al. (2025) | 40342626 | 7 | 2026-12-27 | c22e4b8f, 654a2a30, 6e06f98c, 0465beea, 02fadff4, db5302e2, 8fd09911 |
+| Ali et al. (2024) | 40322141 | 3 | 2026-12-27 | 2965c465, d54d3db9, b41ee624 |
