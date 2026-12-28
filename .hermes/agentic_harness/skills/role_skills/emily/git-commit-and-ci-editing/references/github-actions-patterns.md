@@ -4,8 +4,8 @@
 
 A shared top-level `concurrency: group: ci-${{ github.ref }}` with
 `cancel-in-progress: true` cancels ALL jobs on a new push. If one job is fast
-(~30s) and another is slow (~90s — e.g. Docker image pull), rapid pushes always
-cancel the slow job.
+(~30s) and another is slower (~3m — e.g. full-corpus graph build & check), rapid
+pushes always cancel the slower job.
 
 Fix: **remove the top-level concurrency block** and add per-job `concurrency:`
 under each job's `runs-on:` line:
@@ -17,37 +17,7 @@ jobs:
     concurrency:
       group: ci-validate-${{ github.ref }}
       cancel-in-progress: true
-
-  graph-health:
-    runs-on: ubuntu-latest
-    concurrency:
-      group: ci-graph-${{ github.ref }}
-      cancel-in-progress: true
 ```
-
-## Caching a Docker image across runs (general pattern)
-
-If a workflow ever requires a Docker image, pulling fresh each run adds ~60–120s. Cache as a tar file; place immediately
-after the step that sets the image tag in `$GITHUB_ENV`:
-
-```yaml
-- name: Cache Docker image
-  uses: actions/cache@v4
-  with:
-    path: /tmp/service-image.tar
-    key: service-${{ env.IMAGE_VERSION }}
-
-- name: Load or pull Docker image
-  run: |
-    if [ -f /tmp/service-image.tar ]; then
-      docker load -i /tmp/service-image.tar
-    else
-      docker pull example/service:${{ env.IMAGE_VERSION }}
-      docker save example/service:${{ env.IMAGE_VERSION }} -o /tmp/service-image.tar
-    fi
-```
-
-Version in cache key ensures a version bump invalidates the cache automatically.
 
 ## Permissions for jobs that commit and push
 
