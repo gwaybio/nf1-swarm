@@ -4655,3 +4655,4 @@
 | Liu B, Zhang Y, Zhang L et al. (2017) — BMC Neurol | 28166752 | 4 | 2026-12-27 | 3a16da80, 9f3d2143, ad9f14fa, b68c340f |
 | Koezuka S, Hata Y, Sato F et al. (2014) | 25279186 | 3 | 2026-12-27 | pending_74140788, pending_f924dfd7, pending_c5e831f4 |
 | Chiu YE, Dugan S, Basel D, Siegel DH (2013) | 23016555 | 5 | 2026-12-27 | bb4af437, 14f69202, 7938f47a, e8444ef6, e263a0ff |
+| Welander J, Andreasson A, Juhlin CC et al. (2014) — J Clin Endocrinol Metab | 24694336 | 1 | 2026-12-27 | pending_3ede3c7c |
