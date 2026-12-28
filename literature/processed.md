@@ -5125,3 +5125,4 @@
 | Saxer-Sekulic N, Kaya G (2014) Dermatopathology (Basel) | 27047917 | 4 | 2026-12-28 | 05290f3f, ccfb1c98, f28eb518, b46eb421 |
 | Doddrell RD, Dun XP, Shivane A et al. (2013) Brain — SOX10 loss in NF2/Merlin-null schwannoma cells (NF2 only, no NF1 biology or clinical outcomes; out of scope, 0 NF1 claims) | 23413263 | 0 | 2026-12-28 | 0 claims |
 | Keith et al. (2013) | 24131748 | 8 | 2026-12-28 | 124d74b1, 036339f7, 6a870aa4, 86c1dc91, fe8f083b, 17e04b97, 906edda0, bf2b442d |
+| Zhang et al. (2013) PLoS Genet | 24009526 | 17 | 2026-12-28 | e30e42df, 365a32ed, 1b489a70, 438c703a, d9956f7b, d1549bac, cf01b41c, 283463a9, bfb89f2d, 3730717e, 7b10d900, edd706e7, bb3c685f, 44b5ffd7, 5a810ce7, 24d2293d, e727d7bb |
