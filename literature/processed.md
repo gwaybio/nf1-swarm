@@ -5051,3 +5051,4 @@
 | Kuberappa RG, Kumar V (2020) | 35345146 | 2 | 2026-12-28 | 77c1c2c3, 35d1eca5 |
 | Conway et al. (2020) Nat Genet | 33230298 | 9 | 2026-12-28 | bc634195, c39ba683, 195bb037, b9318e46, b98b36be, 54c5303b, 311f91be, a9c052f8, 002a842c |
 | Li & Cai (2020), Aging (Albany NY) | 32858528 | 3 | 2026-12-28 | d88c183f, efce2c28, 4986ed00 |
+| Vougiouklakis et al. (2020) Sci Rep | 32747660 | 8 | 2026-12-28 | 7b39a1a7, d46b64b8, 7c3d5839, 556742d6, ca9f9613, 1007f7e9, 184f697c, 12165ca9 |
