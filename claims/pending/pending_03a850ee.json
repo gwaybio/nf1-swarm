@@ -15,7 +15,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3417",
+      "name": "IDH1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145430",
+      "name": "ivosidenib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019087",
+      "name": "cholangiocarcinoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02989857",
+      "name": "ClarIDHy",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "curation_history": [
@@ -23,11 +54,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "notes": "Longitudinal ddPCR tracking of plasma ctDNA from ClarIDHy trial patient 15 (Results: 'Longitudinal ddPCR tracking reveals the emergence of MAPK pathway mutations as candidate resistance drivers in patients progressing on ivosidenib'). Earlier text in the same paragraph notes that in patient 15 the MAPK variant was undetectable at earlier time points before becoming robustly detectable prior to EOT; Fig. 1 legend notes progression occurred 33 days after the final time point depicted. VAF ratio is defined as the VAF of the resistance-associated mutation relative to the clonal IDH1R132X driver mutation.",
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Longitudinal ddPCR tracking of plasma ctDNA from ClarIDHy trial patient 15 (Results: 'Longitudinal ddPCR tracking reveals the emergence of MAPK pathway mutations as candidate resistance drivers in patients progressing on ivosidenib'). Earlier text in the same paragraph notes that in patient 15 the MAPK variant was undetectable at earlier time points before becoming robustly detectable prior to EOT; Fig. 1 legend notes progression occurred 33 days after the final time point depicted. VAF ratio is defined as the VAF of the resistance-associated mutation relative to the clonal IDH1R132X driver mutation. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (NCBIGene:4763 NF1, NCBIGene:3417 IDH1, CHEBI:145430 ivosidenib, MONDO:0019087 cholangiocarcinoma) and EBI OLS4 (UBERON:0001969 blood plasma, NCBITaxon:9606 Homo sapiens); ClarIDHy trial grounded as CLINICALTRIALS:NCT02989857; assay_id left unset (no exact OBI term for ddPCR). Variant NF1V2431* not normalized by scripts/variant_normalizer.py because no reference transcript was stated in the paper (NM_000267 and MANE Select NM_001042492.3 differ after c.4110). Claim-only (semantic_triple: null, DESIGN.md A7): single-patient longitudinal ctDNA VAF ratio measurement during drug progression has no fitting Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 TRAPI check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0019087, CHEBI:145430|MONDO:0019087, and NCBIGene:4763|CHEBI:145430 (note: empty result may reflect absence or incomplete lookup).",
   "tissue": "plasma",
+  "tissue_id": "UBERON:0001969",
   "assay": "ddPCR",
   "variant": {
     "text": "NF1V2431*",
