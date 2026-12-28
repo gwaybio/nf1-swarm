@@ -15,18 +15,49 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ELAVL1",
+    "subject_id": "NCBIGene:1994",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1994",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Human tissue microarray panel (Figure 1C); corroborates GEO GSE41747 HuR/ELAVL1 mRNA upregulation in human and mouse MPNSTs (Figure 1, A and B).",
+  "notes": "Human tissue microarray panel (Figure 1C); corroborates GEO GSE41747 HuR/ELAVL1 mRNA upregulation in human and mouse MPNSTs (Figure 1, A and B). Grounding (Otto, 2026-12-28, SRI Name Resolver + Node Normalizer (2026-12-28), Reactome, Cellosaurus, NCBITaxon/UBERON/CL/OBI; edge_constraints.yaml v2.2): NCBIGene:1994 (ELAVL1/HuR), MONDO:0017827 (MPNST), MONDO:0016755 (neurofibroma), NCBITaxon:9606 (Homo sapiens), UBERON:0001021 (peripheral nerve), OBI:0001986 (immunohistochemistry assay). RTX-KG2 checked 2026-12-28: NCBIGene:1994|MONDO:0017827 -> 0 existing edges.",
   "organism": "human",
   "tissue": "peripheral nerve",
-  "assay": "immunohistochemistry on human tissue microarray"
+  "assay": "immunohistochemistry on human tissue microarray",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0001986"
 }

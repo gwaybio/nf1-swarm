@@ -15,19 +15,55 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "MS-444",
+    "subject_id": "CHEBI:200794",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:200794",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15717",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "MS-444 in PBS/5% NMP vs vehicle control started 2 weeks after i.v. injection of 1x10^6 STS-26T cells (Results, Figure 5, F-H; Methods).",
+  "notes": "MS-444 in PBS/5% NMP vs vehicle control started 2 weeks after i.v. injection of 1x10^6 STS-26T cells (Results, Figure 5, F-H; Methods). Grounding (Otto, 2026-12-28, SRI Name Resolver + Node Normalizer (2026-12-28), Reactome, Cellosaurus, NCBITaxon/UBERON/CL/OBI; edge_constraints.yaml v2.2): CHEBI:200794 (MS-444), MONDO:0017827 (MPNST), UniProtKB:Q15717 (HuR/ELAVL1 target), CVCL_8917 (STS-26T), NCBITaxon:10090 (Mus musculus), UBERON:0002048 (lung); assay_id left null. RTX-KG2 checked 2026-12-28: CHEBI:200794|MONDO:0017827 -> 0 existing edges.",
   "organism": "mouse",
   "cell_line": "STS-26T",
   "tissue": "lung",
-  "assay": "tail vein injection experimental lung metastasis drug efficacy assay in nude mice"
+  "assay": "tail vein injection experimental lung metastasis drug efficacy assay in nude mice",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8917",
+  "tissue_id": "UBERON:0002048"
 }
