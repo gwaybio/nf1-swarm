@@ -4623,3 +4623,4 @@
 | Demir et al. (2018) | 29628596 | 3 | 2026-12-27 | b029eead, 26d9692b, 8a6075bd |
 | Pai HV, Abbagani S, Padma Priya J (2018) | 29480265 | 3 | 2026-12-27 | 356f33d3, 9f8ef545, b0231e3e |
 | McGivern et al. (2018) | 29435137 | 6 | 2026-12-27 | 19a82f64, 3f251f24, 8c921c3c, 2796feed, 8704742e, 3e83293a |
+| Moon KH, Kim HT, Lee D et al. (2018) Dev Cell — primary mouse developmental biology study of Nf2 (neurofibromin 2 / merlin) regulating differential growth of optic neuroepithelial compartments (retina, ciliary margin, RPE) via the Hippo-Yap/Taz pathway, Mitf activation, and Sox2 repression (PMC5760287 full text read; no ErratumIn; 100% NF2/merlin eye development study with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 in abstract, full text, MeSH, or PubMed references; queued due to abstract phrasing 'Neurofibromin 2 (Nf2)'; out of scope, 0 NF1 claims) | 29249622 | 0 | 2026-12-27 | 0 claims |
