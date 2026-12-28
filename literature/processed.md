@@ -5099,3 +5099,4 @@
 | Heitkötter et al. (2017) | 28002805 | 3 | 2026-12-28 | 9421f257, 9fe9778f, c1ebee89 |
 | Huang et al. (2017) Oncotarget | 27852048 | 5 | 2026-12-28 | 3348e414, d4bac116, 1b1eccb8, 65b282f9, 64b6b024 |
 | Wu YH, Wang YP, Sun A et al. (2016) — J Dent Sci | 30895014 | 3 | 2026-12-28 | 3627d7ca, b30abbbd, 76f254f0 |
+| Shurell et al. (2016) Oncotarget | 27655679 | 6 | 2026-12-28 | a215704b, 43e468f5, ff5f58b0, 530ed42b, 6f9f5401, 774b6f89 |
