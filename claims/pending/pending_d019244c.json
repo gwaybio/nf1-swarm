@@ -9,18 +9,47 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "non-small cell lung carcinoma",
+    "object_id": "MONDO:0005233"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "FoundationOne CDx / FoundationOne Liquid CDx NGS",
   "pending_id": "d019244c",
   "claim_text": "In never-smokers with stage IV non-small cell lung cancer undergoing baseline FoundationOne NGS (n = 26), NF1 was the second most frequent actionable driver gene altered after EGFR (46%), detected in 15% of patients.",
@@ -28,5 +57,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "In that subgroup, NF1 (15%) and PIK3CA (11%) prevailed, whereas never-smokers were driven primarily by EGFR (46%) and, secondarily, NF1 (15%) (Table 5 and Tables S8 and S9).",
-  "notes": "Never-smokers subgroup with baseline F1CDx tissue and/or F1LCDx liquid NGS (n = 26 of 30 never-smokers; Sections 2.9.2 and 3.6, Figure 2D, Table 5). Note: EGFR frequency is stated as 45% in Abstract/Section 2.9.2 and 46% in Sections 3.6 and 5; NF1 is 15% throughout. Descriptive/exploratory single-center cohort."
+  "notes": "Never-smokers subgroup with baseline F1CDx tissue and/or F1LCDx liquid NGS (n = 26 of 30 never-smokers; Sections 2.9.2 and 3.6, Figure 2D, Table 5). Note: EGFR frequency is stated as 45% in Abstract/Section 2.9.2 and 46% in Sections 3.6 and 5; NF1 is 15% throughout. Descriptive/exploratory single-center cohort. Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (NCBIGene:4763, NCBIGene:1956, MONDO:0005233; NCBITaxon:9606, UBERON:0002048; ECO:0000180 verified; no exact OBI term for combined FoundationOne CDx/Liquid CDx NGS). RTX-KG2 edge check (NCBIGene:4763|MONDO:0005233): 0 matches."
 }

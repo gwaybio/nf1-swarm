@@ -9,18 +9,42 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "non-small cell lung carcinoma",
+    "object_id": "MONDO:0005233"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "FoundationOne CDx / FoundationOne Liquid CDx NGS",
   "pending_id": "55716629",
   "claim_text": "In active or former smokers with stage IV non-small cell lung cancer undergoing baseline FoundationOne NGS (n = 78), NF1 was the most common actionable driver gene altered, detected in 15% of patients.",
@@ -28,5 +52,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "Figure 2C shows the actionable mutations and their frequencies; the most common driver was NF1 (15%), followed by PIK3CA (11%), KRAS G12C, ERBB2, EGFR, BRAF, BRCA, ALK, PALB2, RAD51, and FBXW7.",
-  "notes": "Active or past smokers subgroup with baseline F1CDx tissue and/or F1LCDx liquid NGS (n = 78 of 89 smokers; Section 2.9.1, Figure 2C, Table 5). Descriptive/exploratory single-center cohort."
+  "notes": "Active or past smokers subgroup with baseline F1CDx tissue and/or F1LCDx liquid NGS (n = 78 of 89 smokers; Section 2.9.1, Figure 2C, Table 5). Descriptive/exploratory single-center cohort. Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (NCBIGene:4763, MONDO:0005233; NCBITaxon:9606, UBERON:0002048; ECO:0000180 verified; no exact OBI term for combined FoundationOne CDx/Liquid CDx NGS). RTX-KG2 edge check (NCBIGene:4763|MONDO:0005233): 0 matches."
 }
