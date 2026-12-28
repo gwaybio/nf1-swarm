@@ -4689,3 +4689,4 @@
 | Blioskas et al. (2017) Case Rep Med | 28634493 | 4 | 2026-12-28 | 32ae787f, fc89fd67, e83ac6ed, 87e40cfa |
 | Purnell S, Sidana A, Maruf M, Grant C, Agarwal PK (2017) Urol Oncol — SEER-18 (2000-2012) retrospective cohort study of 299 extra-adrenal paragangliomas (20 genitourinary, 279 non-genitourinary; PMC5476479 full text read; no ErratumIn; zero NF1 patients, NF1 genetic testing, NF1 biology, or primary NF1 clinical outcomes reported—SEER lacks genetic assessment; NF1 mentioned only once in Background/Introduction citing prior literature [Ref 5 PMID:22041710 review, Ref 7 PMID:23512077 primary cohort]; out of scope, 0 NF1 claims) | 28325651 | 0 | 2026-12-28 | 0 claims |
 | Tesloianu et al. (2017) Anatol J Cardiol | 28484203 | 6 | 2026-12-28 | 6001e5a7, 996f1060, 6312b0b8, 9f31a335, 0a112956, c96d6804 |
+| Sriphrapradang et al. (2017) — Clin Med Insights Endocrinol Diabetes | 28469506 | 2 | 2026-12-28 | af59a1b1, b3447588 |
