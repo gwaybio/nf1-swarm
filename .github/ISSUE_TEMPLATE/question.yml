@@ -1,0 +1,58 @@
+name: "[QUESTION] Scientific question for Stan (Assertion Tier)"
+description: Submit an NF1 scientific question (from PI, researcher, clinician, or NF1-Craft player) to inform future research & Assertion waves.
+title: "[QUESTION] "
+labels: ["question", "stan"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a scientific question about Neurofibromatosis type 1 (NF1).
+        Your question will be logged to inform future NF1 literature waves and Assertion synthesis (Stan -> Agnes).
+        Thank you for your service!
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Scientific question
+      description: State one specific NF1 question (ideally naming the population/model and outcome).
+      placeholder: "e.g., Does selumetinib shrink inoperable plexiform neurofibromas in pediatric NF1 patients?"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: trigger
+    attributes:
+      label: Source / trigger
+      options:
+        - asked_user (NF1-Craft / public web)
+        - asked_pi (Gregory Way)
+        - asked_graude
+        - paper_discussion
+        - corpus_disagreement
+    validations:
+      required: true
+
+  - type: input
+    id: contributor_name
+    attributes:
+      label: Contributor name or handle (optional — for credit)
+      description: Leave blank to remain anonymous.
+      placeholder: "e.g., Jane Doe or github-handle"
+    validations:
+      required: false
+
+  - type: input
+    id: contributor_credentials
+    attributes:
+      label: Contributor role, affiliation, or ORCID (optional — for credit)
+      placeholder: "e.g., Patient / Clinician / Researcher / 0000-0002-1825-0097"
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context or references (optional)
+      description: Any relevant PMIDs, trial names, or clinical context.
+    validations:
+      required: false
