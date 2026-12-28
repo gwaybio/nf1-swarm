@@ -4725,3 +4725,4 @@
 | Koelsch et al. (2015) G3 (Bethesda) | 26530423 | 8 | 2026-12-28 | 241b69e3, f2885fed, ec5b021f, 19cbc33b, af2b8b9c, 32c4d40a, 5182f09b, b0186954 |
 | Mahfoudhi M, Khaled K (2015) | 26301012 | 3 | 2026-12-28 | 27bb1013, 1eed0211, 505e8490 |
 | Moroishi T, Park HW, Qin B et al. (2015) Genes Dev — primary study of a YAP/TAZ-TEAD negative feedback loop in Hippo pathway homeostasis via LATS2 transcriptional induction and LATS1/2 kinase activation through NF2 (neurofibromin 2 / merlin) in MCF10A, HEK293A, MEFs, and Yap cKO/Tg mice (PMC4495398 full text read; no ErratumIn; 100% Hippo/YAP/TAZ/NF2 study with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 in abstract, full text, MeSH, keywords, or all 47 PubMed references; queued due to abstract phrasing 'NF2 (neurofibromin 2)'; out of scope, 0 NF1 claims) | 26109050 | 0 | 2026-12-28 | 0 claims |
+| Stammers K, Cope S (2015) | 26670897 | 1 | 2026-12-28 | pending_88a71516 |
