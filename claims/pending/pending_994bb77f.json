@@ -17,22 +17,49 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain tissue",
+  "tissue_id": "UBERON:0000955",
   "assay": "ultra-deep (>1600x) targeted panel sequencing and deep (>300x/>350x) whole-exome sequencing with dNdScv somatic variant enrichment analysis",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "focal epilepsy",
+    "object_id": "MONDO:0005384",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005384",
+      "name": "focal epilepsy",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Mega-analysis pools new targeted panel cohort (n=599) with previously published WES cohorts from Lopez-Rivera et al. 2023 (n=474, PMID:36226386) and Chung et al. 2023 / collaborators (n=313, PMID:36635388)"
   ],
-  "notes": "Methods ('Mega-analysis'): 'All variant calls were filtered for a common minimum VAF threshold of 0.02 (2%)' and 'The significance threshold was set at α = 0.05 with post hoc correction for multiple testing of 122 genes with the Benjamini-Hochberg method.' Methods ('Study cohorts'): 'Formalin-fixed paraffin-embedded (FFPE) surgical brain tissue samples' from patients with LEAT, MCD (including FCD type I-III), or control pathologies. Supplementary Data 5a and 5b (containing the gene-specific dNdScv Q-value, dN/dS ratio, and specific LFE histopathology subgroup for NF1) were inaccessible (Springer static-content HTTP 503); only the main-text threshold (any Q < 0.05) is reported.",
+  "notes": "Methods ('Mega-analysis'): 'All variant calls were filtered for a common minimum VAF threshold of 0.02 (2%)' and 'The significance threshold was set at α = 0.05 with post hoc correction for multiple testing of 122 genes with the Benjamini-Hochberg method.' Methods ('Study cohorts'): 'Formalin-fixed paraffin-embedded (FFPE) surgical brain tissue samples' from patients with LEAT, MCD (including FCD type I-III), or control pathologies. Supplementary Data 5a and 5b (containing the gene-specific dNdScv Q-value, dN/dS ratio, and specific LFE histopathology subgroup for NF1) were inaccessible (Springer static-content HTTP 503); only the main-text threshold (any Q < 0.05) is reported. [Otto 2026-12-28] Grounded via SRI Name Resolver / Node Normalizer (batch_ground_lookup.py) and EBI OLS4 (NCBITaxon, UBERON, ECO via identifier_lookups.py): NF1 -> NCBIGene:4763 (Gene); lesional focal epilepsy -> MONDO:0005384 (focal epilepsy, Disease; closest MONDO term as no narrower lesional focal epilepsy term exists); organism_id -> NCBITaxon:9606 (Homo sapiens); tissue_id -> UBERON:0000955 (brain); assay_id left null (composite targeted panel + WES + dNdScv). RTX-KG2 check (2026-12-28): 0 edges for NCBIGene:4763|MONDO:0005384, NCBIGene:4763|MONDO:0005027, and NCBIGene:4763|HP:0007359.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
