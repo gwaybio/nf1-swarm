@@ -4093,3 +4093,4 @@
 | Tavakkoli et al. (2009) J Res Med Sci | 21772893 | 4 | 2026-12-27 | pending_1da5ffb4, pending_5776e46b, pending_4cbee198, pending_010f451b |
 | Sauneuf et al. (2009) | 19918515 | 3 | 2026-12-27 | f12ae7d5, 07b5b329, 82d4b71c |
 | Hoshimoto et al. (2009) | 21139906 | 3 | 2026-12-27 | 14dcb480, 2f3365be, 584762d5 |
+| Swetz KM, Spinner RJ (2009) Mayo Clin Proc | 19720772 | 3 | 2026-12-27 | pending_bf8f8016, pending_f188a31d, pending_aecf9ca0 |
