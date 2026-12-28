@@ -5339,3 +5339,4 @@
 | Woolley et al. (2025) Mol Cancer Res | 39751654 | 1 | 2026-12-28 | 68d04365 |
 | Monge C, Waldrup B, Carranza FG et al. (2025) Cancers (Basel) | 40227607 | 4 | 2026-12-28 | ff35641b, 0f965872, bdc8bdb4, bf47eee9 |
 | Zhao Z, Fei G, Miao T et al. (2025) Sci Rep — structural analysis and core promoter prediction of bovine STAR gene and progesterone synthesis in bovine luteal cells (PMC11882882 full text read; no ErratumIn; 'NF-1' refers exclusively to an AliBaba2.1-predicted Nuclear Factor I transcription factor binding site in the bovine STAR promoter; zero mention of neurofibromin 1 or Neurofibromatosis type 1 anywhere in the paper; homonym false positive, out of scope, 0 NF1 claims) | 40044781 | 0 | 2026-12-28 | 0 claims |
+| Li J, Li X, Guo H et al. (2025) Discov Oncol | 40053265 | 1 | 2026-12-28 | ea476f83 |
