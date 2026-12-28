@@ -5322,3 +5322,4 @@
 | Pérez-Santana et al. (2025) | 40647405 | 1 | 2026-12-28 | be405232 |
 | Chiranth et al. (2025) Neurooncol Adv | 40575417 | 5 | 2026-12-28 | 6c26d1e5, 93109f49, 216de975, 1021d340, 94d1b219 |
 | Brockmoeller et al. (2025) | 40588841 | 1 | 2026-12-28 | 502170e1 |
+| Kang et al. (2025) Mol Diagn Ther | 40192953 | 1 | 2026-12-28 | ee93a4b4 |
