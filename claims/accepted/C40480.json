@@ -1,6 +1,6 @@
 {
-  "claim_id": null,
-  "pending_id": "502b18fe",
+  "claim_id": "C40480",
+  "pending_id": null,
   "resurrected_from": null,
   "claim_text": "In prognostic Cox modeling of pediatric rhabdomyosarcoma, the predicted 5-year event-free survival for a 10-year-old patient with high-risk, PAX::FOXO1 fusion-negative, NF1-mutation-positive disease increased from 50.0% (95% CI, 39% to 64%) in the Baseline Clinical model to 76% (95% CI, 64% to 90%) in the Gene Enhanced 6 model.",
   "claim_type": "clinical_outcome",
@@ -13,7 +13,7 @@
   "source_year": 2025,
   "source_date": "2025-02-06",
   "source_quote": "Individual prognosis predictions varied between models in ways that may suggest different treatments for the same patient. For example, the 5-year EFS for a 10-year-old patient with high-risk, fusion-negative, NF1-positive disease was 50.0% (95% CI, 39 to 64) from BC but 76% (64 to 90) from GE6.",
-  "status": "pending",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
@@ -44,7 +44,7 @@
   "independence_flags": [
     "Secondary analysis of NIH OncoGenomics pediatric RMS cohort originally published in Shern et al. 2021 (PMID:34166060)"
   ],
-  "notes": "Model-based individualized 5-year EFS prediction from N = 632 pediatric RMS patients (Shern et al., PMID:34166060). Table 5 ('Predicted 5-Year EFS From the BC and GE6 Models for Different Types of Patients') reports for a 10-year-old HR, PAX::FOXO1 FN patient: BC (mutation ignored) 50% (95% CI, 39 to 64), GE6 NF1-negative 60% (95% CI, 49 to 74), and GE6 NF1-positive 76% (95% CI, 64 to 90), with all other GE6 genes (TP53, MYOD1, CDKN2A, MET, MYCN) negative. Internally validated by bootstrap resampling (GE6 optimism-corrected 5-year EFS AUROC 0.766); external validation required. | Otto grounding (2026-12-28): Claim-only (semantic_triple: null per DESIGN.md A7 — model-predicted 5-year EFS clinical outcome has no fitting Biolink predicate). Related nodes: NCBIGene:4763 (NF1), NCBIGene:2308 (FOXO1; PAX in PAX::FOXO1 spans PAX3/PAX7 so not grounded to a single PAX gene), MONDO:0005212 (rhabdomyosarcoma). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0000626 (DNA sequencing), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 (checked 2026-12-28 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|MONDO:0005212. Sources: nf1_core_cache + SRI Name Resolver / Node Normalizer (via batch_ground_lookup.py), NCBI Taxonomy, OBI, ECO (via identifier_lookups.py) on 2026-12-28.",
+  "notes": "Model-based individualized 5-year EFS prediction from N = 632 pediatric RMS patients (Shern et al., PMID:34166060). Table 5 ('Predicted 5-Year EFS From the BC and GE6 Models for Different Types of Patients') reports for a 10-year-old HR, PAX::FOXO1 FN patient: BC (mutation ignored) 50% (95% CI, 39 to 64), GE6 NF1-negative 60% (95% CI, 49 to 74), and GE6 NF1-positive 76% (95% CI, 64 to 90), with all other GE6 genes (TP53, MYOD1, CDKN2A, MET, MYCN) negative. Internally validated by bootstrap resampling (GE6 optimism-corrected 5-year EFS AUROC 0.766); external validation required. | Otto grounding (2026-12-28): Claim-only (semantic_triple: null per DESIGN.md A7 \u2014 model-predicted 5-year EFS clinical outcome has no fitting Biolink predicate). Related nodes: NCBIGene:4763 (NF1), NCBIGene:2308 (FOXO1; PAX in PAX::FOXO1 spans PAX3/PAX7 so not grounded to a single PAX gene), MONDO:0005212 (rhabdomyosarcoma). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0000626 (DNA sequencing), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 (checked 2026-12-28 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|MONDO:0005212. Sources: nf1_core_cache + SRI Name Resolver / Node Normalizer (via batch_ground_lookup.py), NCBI Taxonomy, OBI, ECO (via identifier_lookups.py) on 2026-12-28.",
   "curation_history": [
     {
       "event": "extracted",
@@ -55,6 +55,11 @@
       "event": "grounded",
       "date": "2026-12-28",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-28",
+      "agent": "rey"
     }
   ]
 }
