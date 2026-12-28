@@ -12,12 +12,16 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import html
 import json
+import math
+import random
 import re
 import shutil
 import sys
 import urllib.parse
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,6 +30,7 @@ DEFAULT_README = REPO_ROOT / "README.md"
 DEFAULT_TEMPLATE = REPO_ROOT / "site" / "template.html"
 DEFAULT_LANDING_TEMPLATE = REPO_ROOT / "site" / "landing.html"
 DEFAULT_GAME_TEMPLATE = REPO_ROOT / "site" / "game.html"
+DEFAULT_GRAPH_TEMPLATE = REPO_ROOT / "site" / "graph.html"
 DEFAULT_ASSETS = REPO_ROOT / "site" / "assets"
 DEFAULT_OUTPUT = REPO_ROOT / "_site"
 DEFAULT_REPO = "gwaybio/nf1-swarm"
@@ -961,12 +966,285 @@ def collect_overworld_claims(
     return buckets
 
 
+CORE_ENTITY_LABELS: dict[str, str] = {
+    "MONDO:0018975": "Neurofibromatosis type 1",
+    "NCBIGene:4763": "NF1 (human)",
+    "NCBIGene:18015": "Nf1 (mouse)",
+    "NCBIGene:43149": "Nf1 (fly)",
+    "MONDO:0003304": "Plexiform neurofibroma",
+    "UniProtKB:P21359": "Neurofibromin (human)",
+    "UniProtKB:Q04690": "Neurofibromin (mouse)",
+    "CHEBI:90227": "Selumetinib",
+    "CHEBI:88249": "Mirdametinib (PD-0325901)",
+    "HP:0001067": "Neurofibroma (HP)",
+    "HP:0009732": "Plexiform neurofibroma (HP)",
+    "HP:0000957": "Cafe-au-lait spot",
+    "HP:0009734": "Optic nerve glioma (HP)",
+    "HP:0100697": "MPNST (HP)",
+    "REACT:R-HSA-5673001": "RAF/MAP kinase cascade",
+    "PUBCHEM.COMPOUND:131987029": "LLS30",
+}
+
+
+def _infer_entity_type(curie: str, explicit_type: str = "") -> str:
+    if explicit_type:
+        return explicit_type
+    if curie.startswith(("NCBIGene:", "HGNC:")):
+        return "Gene"
+    if curie.startswith("UniProtKB:"):
+        return "Protein"
+    if curie.startswith("MONDO:"):
+        return "Disease"
+    if curie.startswith("HP:"):
+        return "Phenotype"
+    if curie.startswith(("CHEBI:", "PUBCHEM", "UNII:", "CHEMBL", "DRUGBANK:")):
+        return "Drug"
+    if curie.startswith(("GO:", "REACT:")):
+        return "Pathway"
+    return "Other"
+
+
+def collect_graph_explorer_data(
+    source_root: Path,
+    repo_url: str,
+    *,
+    spring_hub_count: int = 120,
+) -> dict[str, object]:
+    """Export the full typed biological subgraph with deterministic 3D coordinates for graph.html."""
+    names: dict[str, str] = {}
+    names_csv = source_root / "knowledge-graph" / "seeds" / "entity_names.csv"
+    if names_csv.is_file():
+        try:
+            with names_csv.open(newline="", encoding="utf-8") as fh:
+                for row in csv.DictReader(fh):
+                    cid = (row.get("id") or row.get("curie") or row.get("entity_id") or "").strip()
+                    nm = (row.get("name") or row.get("label") or "").strip()
+                    if cid and nm:
+                        names[cid] = nm
+        except Exception:
+            pass
+    names.update(CORE_ENTITY_LABELS)
+
+    accepted_dir = source_root / "claims" / "accepted"
+    edge_claims: dict[tuple[str, str, str], list[dict[str, object]]] = defaultdict(list)
+    node_types: dict[str, str] = {}
+    node_deg: Counter[str] = Counter()
+    total_triple_claims = 0
+
+    if accepted_dir.is_dir():
+        for fpath in sorted(accepted_dir.glob("C*.json")):
+            try:
+                data = json.loads(fpath.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(data, dict):
+                continue
+            st = data.get("semantic_triple")
+            if not isinstance(st, dict):
+                continue
+            s = str(st.get("subject_id") or st.get("subject") or "").strip()
+            p = str(st.get("predicate") or "").strip()
+            o = str(st.get("object_id") or st.get("object") or "").strip()
+            if not (s and p and o) or s == o:
+                continue
+            total_triple_claims += 1
+            if st.get("subject_type"):
+                node_types[s] = str(st["subject_type"])
+            if st.get("object_type"):
+                node_types[o] = str(st["object_type"])
+            cid = str(data.get("claim_id") or data.get("id") or fpath.stem)
+            pmid = str(data.get("source_pmid") or "").replace("PMID:", "").strip()
+            strength = int(data.get("evidence_strength") or 2)
+            txt = str(data.get("claim_text") or "").strip()
+            quote = str(data.get("source_quote") or "").strip()
+            if len(txt) > 190:
+                txt = txt[:187].rstrip() + "..."
+            if len(quote) > 190:
+                quote = quote[:187].rstrip() + "..."
+            edge_claims[(s, p, o)].append(
+                {
+                    "id": cid,
+                    "pm": pmid,
+                    "st": strength,
+                    "tx": txt,
+                    "q": quote,
+                }
+            )
+            node_deg[s] += 1
+            node_deg[o] += 1
+
+    if not edge_claims:
+        return {
+            "meta": {
+                "total_nodes": 0,
+                "total_edges": 0,
+                "total_triple_claims": 0,
+                "repo_url": repo_url,
+            },
+            "nodes": [],
+            "edges": [],
+        }
+
+    # Order nodes by descending degree so index < K naturally slices the top K hubs
+    nodes_list = [n for n, _ in node_deg.most_common()]
+    idx_map = {n: i for i, n in enumerate(nodes_list)}
+    n_total = len(nodes_list)
+    n_hubs = min(spring_hub_count, n_total)
+
+    # Build normalized edge list sorted by claim count desc
+    edges_raw: list[tuple[int, int, str, int, dict[str, object]]] = []
+    strongest_neighbor: dict[int, tuple[int, int]] = {}
+    for (s, p, o), clist in sorted(edge_claims.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        si, oi = idx_map[s], idx_map[o]
+        clist.sort(key=lambda c: (-int(c["st"]), str(c["id"])))
+        top_c = clist[0]
+        cnt = len(clist)
+        edges_raw.append((si, oi, p, cnt, top_c))
+        if oi >= n_hubs and si < n_hubs:
+            prev = strongest_neighbor.get(oi)
+            if prev is None or cnt > prev[1]:
+                strongest_neighbor[oi] = (si, cnt)
+        if si >= n_hubs and oi < n_hubs:
+            prev = strongest_neighbor.get(si)
+            if prev is None or cnt > prev[1]:
+                strongest_neighbor[si] = (oi, cnt)
+
+    # 1. Deterministic 3D spring-repulsion on top hubs
+    pos: list[list[float]] = [[0.0, 0.0, 0.0] for _ in range(n_total)]
+    golden = math.pi * (1.0 + 5.0**0.5)
+    for i in range(n_hubs):
+        phi = math.acos(1.0 - 2.0 * (i + 0.5) / max(n_hubs, 1))
+        theta = golden * i
+        rad = 0.22 if i < 5 else (0.52 if i < 25 else 0.92)
+        pos[i] = [
+            rad * math.sin(phi) * math.cos(theta),
+            rad * math.sin(phi) * math.sin(theta),
+            rad * math.cos(phi),
+        ]
+
+    hub_edges = [(si, oi, cnt) for si, oi, _, cnt, _ in edges_raw if si < n_hubs and oi < n_hubs]
+    for it in range(45):
+        disp = [[0.0, 0.0, 0.0] for _ in range(n_hubs)]
+        for i in range(n_hubs):
+            xi, yi, zi = pos[i]
+            for j in range(i + 1, n_hubs):
+                dx = xi - pos[j][0]
+                dy = yi - pos[j][1]
+                dz = zi - pos[j][2]
+                d2 = dx * dx + dy * dy + dz * dz + 0.012
+                f = 0.045 / d2
+                fx, fy, fz = dx * f, dy * f, dz * f
+                disp[i][0] += fx
+                disp[i][1] += fy
+                disp[i][2] += fz
+                disp[j][0] -= fx
+                disp[j][1] -= fy
+                disp[j][2] -= fz
+        for si, oi, cnt in hub_edges:
+            dx = pos[oi][0] - pos[si][0]
+            dy = pos[oi][1] - pos[si][1]
+            dz = pos[oi][2] - pos[si][2]
+            d = math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-4
+            w = 0.06 * (1.0 + 0.15 * min(cnt, 10))
+            f = w * (d - 0.34)
+            fx, fy, fz = (dx / d) * f, (dy / d) * f, (dz / d) * f
+            disp[si][0] += fx
+            disp[si][1] += fy
+            disp[si][2] += fz
+            disp[oi][0] -= fx
+            disp[oi][1] -= fy
+            disp[oi][2] -= fz
+        step = 0.22 * (1.0 - it / 55.0)
+        for i in range(n_hubs):
+            disp[i][0] -= pos[i][0] * 0.05
+            disp[i][1] -= pos[i][1] * 0.05
+            disp[i][2] -= pos[i][2] * 0.05
+            mag = math.sqrt(disp[i][0] ** 2 + disp[i][1] ** 2 + disp[i][2] ** 2) + 1e-6
+            s_len = min(mag, step)
+            pos[i][0] += (disp[i][0] / mag) * s_len
+            pos[i][1] += (disp[i][1] / mag) * s_len
+            pos[i][2] += (disp[i][2] / mag) * s_len
+
+    # Normalize hub positions into [-0.72, 0.72]
+    max_hub_r = max((math.sqrt(p[0] ** 2 + p[1] ** 2 + p[2] ** 2) for p in pos[:n_hubs]), default=1.0) or 1.0
+    for i in range(n_hubs):
+        pos[i] = [c / max_hub_r * 0.72 for c in pos[i]]
+
+    # 2. Place remaining peripheral entities on local 3D shells around their primary hub
+    rng = random.Random(42)
+    hub_child_counts: Counter[int] = Counter()
+    for i in range(n_hubs, n_total):
+        parent_info = strongest_neighbor.get(i)
+        if parent_info is not None:
+            p_idx = parent_info[0]
+            k = hub_child_counts[p_idx]
+            hub_child_counts[p_idx] += 1
+            phi = math.acos(1.0 - 2.0 * ((k % 37) + 0.5) / 37.0)
+            theta = golden * (k + 1)
+            shell_r = 0.16 + 0.04 * (k // 37) + rng.uniform(0.0, 0.05)
+            pos[i] = [
+                pos[p_idx][0] + shell_r * math.sin(phi) * math.cos(theta),
+                pos[p_idx][1] + shell_r * math.sin(phi) * math.sin(theta),
+                pos[p_idx][2] + shell_r * math.cos(phi),
+            ]
+        else:
+            k = i - n_hubs
+            phi = math.acos(1.0 - 2.0 * ((k % 97) + 0.5) / 97.0)
+            theta = golden * (k + 1)
+            shell_r = 0.88 + rng.uniform(0.0, 0.12)
+            pos[i] = [
+                shell_r * math.sin(phi) * math.cos(theta),
+                shell_r * math.sin(phi) * math.sin(theta),
+                shell_r * math.cos(phi),
+            ]
+
+    max_all_r = max((math.sqrt(p[0] ** 2 + p[1] ** 2 + p[2] ** 2) for p in pos), default=1.0) or 1.0
+    out_nodes = [
+        {
+            "id": cid,
+            "l": names.get(cid, cid),
+            "t": _infer_entity_type(cid, node_types.get(cid, "")),
+            "d": node_deg[cid],
+            "x": round(pos[i][0] / max_all_r, 3),
+            "y": round(pos[i][1] / max_all_r, 3),
+            "z": round(pos[i][2] / max_all_r, 3),
+        }
+        for i, cid in enumerate(nodes_list)
+    ]
+    out_edges = [
+        {
+            "s": si,
+            "t": oi,
+            "p": pred,
+            "n": cnt,
+            "id": top_c["id"],
+            "pm": top_c["pm"],
+            "st": top_c["st"],
+            "tx": top_c["tx"],
+            "q": top_c["q"],
+        }
+        for si, oi, pred, cnt, top_c in edges_raw
+    ]
+
+    return {
+        "meta": {
+            "total_nodes": len(out_nodes),
+            "total_edges": len(out_edges),
+            "total_triple_claims": total_triple_claims,
+            "repo_url": repo_url,
+        },
+        "nodes": out_nodes,
+        "edges": out_edges,
+    }
+
+
 def build_site(
     *,
     readme_path: Path = DEFAULT_README,
     template_path: Path = DEFAULT_TEMPLATE,
     landing_template_path: Path | None = DEFAULT_LANDING_TEMPLATE,
     game_template_path: Path | None = DEFAULT_GAME_TEMPLATE,
+    graph_template_path: Path | None = DEFAULT_GRAPH_TEMPLATE,
     assets_dir: Path = DEFAULT_ASSETS,
     output_dir: Path = DEFAULT_OUTPUT,
     repo: str = DEFAULT_REPO,
@@ -1070,6 +1348,16 @@ def build_site(
             for placeholder, value in landing_replacements.items():
                 game_html = game_html.replace(placeholder, value)
             (output_dir / "game.html").write_text(game_html, encoding="utf-8")
+        if graph_template_path is not None and Path(graph_template_path).is_file():
+            graph_data = collect_graph_explorer_data(source_root, repo_url)
+            (output_dir / "graph_data.json").write_text(
+                json.dumps(graph_data, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
+            graph_html = Path(graph_template_path).read_text(encoding="utf-8")
+            for placeholder, value in landing_replacements.items():
+                graph_html = graph_html.replace(placeholder, value)
+            (output_dir / "graph.html").write_text(graph_html, encoding="utf-8")
     else:
         index_path.write_text(rendered_html, encoding="utf-8")
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")

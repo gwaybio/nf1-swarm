@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nf1-swarm // Interactive 3D Knowledge Graph Explorer</title>
+  <meta name="description" content="Explore the live NF1 knowledge graph in 3D or 2D — search genes, proteins, pathways, phenotypes, and drugs backed by verbatim scientific claims." />
+  <meta name="theme-color" content="#120f24" />
+  <link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-top: #120f24;
+      --bg-mid: #1b1636;
+      --bg-bot: #24193d;
+      --ink: #f4efe6;
+      --ink-soft: #d8d1e8;
+      --ink-muted: #b9b0d1;
+      --gold: #ffd166;
+      --peach: #ff9e64;
+      --pink: #ff6b9d;
+      --cyan: #5ce1e6;
+      --mint: #7bf1a8;
+      --violet: #a78bfa;
+      --deep: #090714;
+      --panel: rgba(20, 16, 40, 0.94);
+      --panel-dark: #0e0b1e;
+      --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, select, input { font: inherit; color: inherit; }
+    .pixel-font { font-family: var(--mono); letter-spacing: 0.04em; }
+
+    /* CRT Scanlines */
+    .lofi-crt {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(18, 15, 36, 0.14) 3px,
+        rgba(0, 0, 0, 0) 4px
+      );
+    }
+
+    /* Sticky Retro Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14, 11, 30, 0.94);
+      border-bottom: 2px solid rgba(244, 239, 230, 0.22);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      padding: 4px 8px;
+      background: var(--gold);
+      color: var(--bg-top);
+      font-weight: 800;
+      font-size: 12px;
+      box-shadow: 3px 3px 0 var(--deep);
+    }
+    .brand-title { font-weight: 800; font-size: 14px; color: var(--ink); }
+    .brand-sub { font-size: 11px; color: var(--peach); display: block; }
+
+    .bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .retro-btn {
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #1f1942;
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+      box-shadow: 3px 3px 0 var(--deep);
+      cursor: pointer;
+      transition: transform 0.08s steps(2), background 0.1s, color 0.1s;
+    }
+    .retro-btn:hover { background: var(--cyan); color: var(--bg-top); transform: translate(-1px, -1px); }
+    .retro-btn.active { background: var(--gold); border-color: var(--ink); color: var(--bg-top); }
+    .retro-btn.mint { border-color: var(--mint); color: var(--mint); }
+    .retro-btn.mint:hover, .retro-btn.mint.active { background: var(--mint); color: var(--bg-top); }
+    .retro-btn.pink { border-color: var(--pink); color: var(--pink); }
+    .retro-btn.pink:hover { background: var(--pink); color: var(--bg-top); }
+    .retro-btn.gold { border-color: var(--gold); color: var(--gold); }
+    .retro-btn.gold:hover { background: var(--gold); color: var(--bg-top); }
+
+    /* Control Strip */
+    .control-strip {
+      background: rgba(20, 16, 40, 0.9);
+      border-bottom: 2px dashed rgba(244, 239, 230, 0.16);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      position: relative;
+      z-index: 25;
+    }
+    .search-wrap { position: relative; flex: 1; min-width: 200px; max-width: 360px; }
+    .retro-input, .retro-select {
+      width: 100%;
+      padding: 7px 10px;
+      font-size: 12px;
+      background: var(--panel-dark);
+      border: 2px solid rgba(244, 239, 230, 0.35);
+      color: var(--ink);
+      outline: none;
+    }
+    .retro-select { width: auto; cursor: pointer; }
+    .retro-input:focus, .retro-select:focus { border-color: var(--gold); }
+    .search-results {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: var(--panel-dark);
+      border: 2px solid var(--gold);
+      box-shadow: 4px 4px 0 var(--deep);
+      max-height: 240px;
+      overflow-y: auto;
+      z-index: 50;
+    }
+    .search-results.open { display: block; }
+    .search-item {
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed rgba(244, 239, 230, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .search-item:hover { background: #261e4a; color: var(--gold); }
+
+    .type-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .type-pill {
+      padding: 4px 8px;
+      font-size: 11px;
+      background: var(--panel-dark);
+      border: 1px solid rgba(244, 239, 230, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .type-pill.off { opacity: 0.38; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px 16px 24px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    @media (min-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr) 370px;
+        height: calc(100vh - 128px);
+        min-height: 540px;
+      }
+    }
+
+    .nes-frame {
+      background: var(--panel);
+      border: 3px solid var(--ink);
+      box-shadow: 0 0 0 3px var(--bg-top), 6px 6px 0 0 var(--deep);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-wrap {
+      min-height: 460px;
+      height: 100%;
+    }
+    #graphCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #graphCanvas:active { cursor: grabbing; }
+
+    .hud-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hud-chip {
+      padding: 5px 9px;
+      font-size: 11px;
+      background: rgba(14, 11, 30, 0.88);
+      border: 1px solid rgba(244, 239, 230, 0.35);
+      color: var(--ink-soft);
+    }
+    .tooltip {
+      display: none;
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      padding: 7px 10px;
+      background: var(--panel-dark);
+      border: 2px solid var(--gold);
+      box-shadow: 4px 4px 0 var(--deep);
+      font-size: 12px;
+      max-width: 260px;
+    }
+
+    /* Inspector */
+    .inspector {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 420px;
+      padding: 14px;
+    }
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(244, 239, 230, 0.22);
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .card {
+      background: var(--panel-dark);
+      border: 2px solid rgba(244, 239, 230, 0.22);
+      padding: 11px 12px;
+    }
+    .card-title { font-weight: 800; font-size: 14px; color: var(--ink); }
+    .card-meta { font-size: 11px; color: var(--ink-muted); margin-top: 3px; }
+    .edge-arrow { line-height: 1.45; }
+    .hop-btn {
+      background: none;
+      border: none;
+      color: var(--cyan);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .hop-btn:hover { color: var(--gold); }
+    .pred-tag { color: var(--peach); font-weight: 700; }
+    .quote-text {
+      margin-top: 6px;
+      padding-left: 8px;
+      border-left: 2px solid var(--peach);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+    .link-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    .link-pill {
+      padding: 3px 7px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      background: rgba(92, 225, 230, 0.08);
+    }
+    .link-pill:hover { background: var(--cyan); color: var(--bg-top); }
+    .link-pill.pink { border-color: var(--pink); color: var(--pink); background: rgba(255, 107, 157, 0.08); }
+    .link-pill.pink:hover { background: var(--pink); color: var(--bg-top); }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .quick-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      background: #241b4a;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .quick-btn:hover { background: var(--gold); color: var(--bg-top); }
+  </style>
+</head>
+<body>
+  <div class="lofi-crt" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-badge pixel-font">3D KG</span>
+      <div>
+        <span class="brand-title pixel-font">NF1-SWARM // INTERACTIVE GRAPH EXPLORER</span>
+        <span class="brand-sub pixel-font">{{ACCEPTED_CLAIMS}} VERIFIED CLAIMS · {{TOTAL_NODES}} NODES · {{TOTAL_EDGES}} LINKS</span>
+      </div>
+    </div>
+
+    <div class="bar-actions pixel-font">
+      <button id="btn3d" type="button" class="retro-btn active">3D ORBIT</button>
+      <button id="btn2d" type="button" class="retro-btn">2D FLAT</button>
+      <button id="btnSpin" type="button" class="retro-btn mint active">SPIN: ON</button>
+      <button id="btnFlow" type="button" class="retro-btn mint active">FLOW: ON</button>
+      <button id="btnReset" type="button" class="retro-btn gold">RESET</button>
+      <a href="./" class="retro-btn pink">← HOME</a>
+      <a href="nerd.html" class="retro-btn">🤓 NERD SITE</a>
+    </div>
+  </header>
+
+  <div class="control-strip pixel-font">
+    <div class="search-wrap">
+      <input id="searchInput" type="text" class="retro-input" placeholder="Search entity (Selumetinib, MPNST, TP53, ERK, Lisch)..." />
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <label>
+      DEPTH:
+      <select id="depthSelect" class="retro-select">
+        <option value="120" selected>Core (Top 120 hubs)</option>
+        <option value="350">Expanded (Top 350)</option>
+        <option value="99999">Full Graph (All entities)</option>
+      </select>
+    </label>
+
+    <label>
+      PREDICATE:
+      <select id="predSelect" class="retro-select">
+        <option value="ALL">All predicates</option>
+      </select>
+    </label>
+
+    <div id="typePills" class="type-pills"></div>
+  </div>
+
+  <main class="workspace">
+    <section class="nes-frame stage-wrap">
+      <canvas id="graphCanvas"></canvas>
+      <div class="hud-overlay pixel-font">
+        <div id="hudStats" class="hud-chip">Loading live NF1 knowledge graph...</div>
+        <div class="hud-chip" style="color: var(--ink-muted);">Drag: orbit (3D) / pan (2D) · Wheel: zoom · Click node: inspect</div>
+      </div>
+      <div id="tooltip" class="tooltip"></div>
+    </section>
+
+    <aside class="nes-frame inspector">
+      <div class="inspector-head pixel-font">
+        <span>📡 EVIDENCE INSPECTOR</span>
+        <button id="btnClearSel" type="button" style="display:none;background:none;border:none;color:var(--cyan);cursor:pointer;font-size:11px;">[CLEAR]</button>
+      </div>
+      <div id="inspectorBody" class="inspector-body">
+        <div class="card">
+          <div class="card-title pixel-font" style="color:var(--gold);">CLICK ANY NODE TO INSPECT</div>
+          <p style="margin-top:6px;color:var(--ink-soft);">
+            Every edge in this 3D graph is backed by peer-reviewed, validator-checked NF1 claims with verbatim quotes and PubMed receipts.
+          </p>
+          <div class="quick-row pixel-font">
+            <button type="button" data-focus="CHEBI:90227" class="quick-btn">Selumetinib</button>
+            <button type="button" data-focus="MONDO:0017827" class="quick-btn">MPNST</button>
+            <button type="button" data-focus="GO:0070371" class="quick-btn">ERK1/2</button>
+            <button type="button" data-focus="CHEBI:75998" class="quick-btn">Trametinib</button>
+            <button type="button" data-focus="NCBIGene:1029" class="quick-btn">CDKN2A</button>
+            <button type="button" data-focus="HP:0009737" class="quick-btn">Lisch nodules</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+(function () {
+  const TYPES = ["Disease", "Gene", "Protein", "Drug", "Phenotype", "Pathway", "Other"];
+  const TYPE_COLORS = {
+    Disease: "#ff6b9d",
+    Gene: "#5ce1e6",
+    Protein: "#a78bfa",
+    Drug: "#7bf1a8",
+    Phenotype: "#ffd166",
+    Pathway: "#ff9e64",
+    Other: "#94a3b8"
+  };
+
+  let GRAPH = { meta: { repo_url: "{{REPO_URL}}" }, nodes: [], edges: [] };
+  let adj = [];
+  let particles = [];
+
+  let mode = "3d";
+  let autoSpin = true;
+  let showFlow = true;
+  let maxNodes = 120;
+  let activePred = "ALL";
+  let activeTypes = new Set(TYPES);
+  let rotY = 0.45, rotX = 0.22;
+  let panX = 0, panY = 0;
+  let zoom = 1.15;
+  let selectedIdx = null;
+  let hoverIdx = null;
+  let dragging = false, dragMoved = false, lastX = 0, lastY = 0;
+  let projected = [];
+
+  const canvas = document.getElementById("graphCanvas");
+  const ctx = canvas.getContext("2d");
+  const hudStats = document.getElementById("hudStats");
+  const tooltip = document.getElementById("tooltip");
+  const inspectorBody = document.getElementById("inspectorBody");
+  const btnClearSel = document.getElementById("btnClearSel");
+  const searchInput = document.getElementById("searchInput");
+  const searchResults = document.getElementById("searchResults");
+  const depthSelect = document.getElementById("depthSelect");
+  const predSelect = document.getElementById("predSelect");
+  const typePills = document.getElementById("typePills");
+  const btn3d = document.getElementById("btn3d");
+  const btn2d = document.getElementById("btn2d");
+  const btnSpin = document.getElementById("btnSpin");
+  const btnFlow = document.getElementById("btnFlow");
+  const btnReset = document.getElementById("btnReset");
+
+  let W = 600, H = 500, DPR = 1;
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(rect.width, 300);
+    H = Math.max(rect.height, 360);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function renderPills() {
+    typePills.innerHTML = "";
+    TYPES.forEach(t => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "type-pill pixel-font" + (activeTypes.has(t) ? "" : " off");
+      btn.innerHTML = `<span class="dot" style="background:${TYPE_COLORS[t]}"></span>${t}`;
+      btn.onclick = () => {
+        if (activeTypes.has(t) && activeTypes.size > 1) activeTypes.delete(t);
+        else activeTypes.add(t);
+        renderPills();
+      };
+      typePills.appendChild(btn);
+    });
+  }
+  renderPills();
+
+  function initGraph(data) {
+    GRAPH = data;
+    GRAPH.nodes.forEach((n, i) => { n.idx = i; });
+    adj = GRAPH.nodes.map(() => []);
+    const predSet = new Set();
+    GRAPH.edges.forEach((e, i) => {
+      e.ei = i;
+      predSet.add(e.p);
+      adj[e.s].push({ other: e.t, edge: e, dir: "out" });
+      adj[e.t].push({ other: e.s, edge: e, dir: "in" });
+    });
+
+    // Populate predicate dropdown
+    predSelect.innerHTML = '<option value="ALL">All predicates</option>';
+    Array.from(predSet).sort().forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p;
+      opt.textContent = p;
+      predSelect.appendChild(opt);
+    });
+
+    // Ambient directional particles on top 220 edges
+    particles = GRAPH.edges.slice(0, 260).map((e, i) => ({
+      edge: e,
+      t: (i * 0.137) % 1,
+      speed: 0.0022 + Math.min(e.n, 40) * 0.00008
+    }));
+  }
+
+  function isNodeVisible(idx) {
+    if (idx >= maxNodes) return false;
+    return activeTypes.has(GRAPH.nodes[idx].t);
+  }
+
+  function getNeighborSet(idx) {
+    if (idx === null) return null;
+    const s = new Set([idx]);
+    (adj[idx] || []).forEach(a => {
+      if (activePred === "ALL" || a.edge.p === activePred) s.add(a.other);
+    });
+    return s;
+  }
+
+  function projectNodes() {
+    const cx = W / 2 + panX;
+    const cy = H / 2 + panY;
+    const scale = Math.min(W, H) * 0.42 * zoom;
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    const limit = Math.min(maxNodes, GRAPH.nodes.length);
+
+    projected = new Array(limit);
+    for (let i = 0; i < limit; i++) {
+      const n = GRAPH.nodes[i];
+      if (mode === "3d") {
+        const x1 = n.x * cosY - n.z * sinY;
+        const z1 = n.x * sinY + n.z * cosY;
+        const y2 = n.y * cosX - z1 * sinX;
+        const z2 = n.y * sinX + z1 * cosX;
+        const persp = 2.6 / (2.6 - z2 * 0.85);
+        const r = (3.2 + Math.min(Math.sqrt(n.d) * 0.36, 12)) * persp * Math.min(zoom, 1.7);
+        projected[i] = { idx: i, sx: cx + x1 * scale * persp, sy: cy + y2 * scale * persp, z: z2, r };
+      } else {
+        const r = (3.2 + Math.min(Math.sqrt(n.d) * 0.36, 12)) * Math.min(zoom, 1.7);
+        projected[i] = { idx: i, sx: cx + n.x * scale * 1.15, sy: cy + n.y * scale * 1.15, z: 0, r };
+      }
+    }
+  }
+
+  function draw() {
+    if (GRAPH.nodes.length) {
+      if (mode === "3d" && autoSpin && !dragging) rotY += 0.0028;
+      projectNodes();
+
+      ctx.save();
+      ctx.scale(DPR, DPR);
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle retro grid
+      ctx.strokeStyle = "rgba(185, 176, 209, 0.07)";
+      ctx.lineWidth = 1;
+      const step = 38;
+      ctx.beginPath();
+      for (let gx = (panX % step + step) % step; gx < W; gx += step) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+      for (let gy = (panY % step + step) % step; gy < H; gy += step) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+      ctx.stroke();
+
+      const focusIdx = selectedIdx !== null ? selectedIdx : hoverIdx;
+      const neighbors = getNeighborSet(focusIdx);
+      let visNodes = 0, visEdges = 0;
+
+      // Edges
+      for (let i = 0; i < GRAPH.edges.length; i++) {
+        const e = GRAPH.edges[i];
+        if (!isNodeVisible(e.s) || !isNodeVisible(e.t)) continue;
+        if (activePred !== "ALL" && e.p !== activePred) continue;
+        visEdges++;
+
+        const ps = projected[e.s], pt = projected[e.t];
+        const isHit = focusIdx !== null && (e.s === focusIdx || e.t === focusIdx);
+        const dimmed = focusIdx !== null && !isHit;
+
+        ctx.beginPath();
+        ctx.moveTo(ps.sx, ps.sy);
+        ctx.lineTo(pt.sx, pt.sy);
+        if (isHit) {
+          ctx.strokeStyle = TYPE_COLORS[GRAPH.nodes[e.s].t] || "#5ce1e6";
+          ctx.globalAlpha = 0.88;
+          ctx.lineWidth = Math.min(1.3 + Math.log2(e.n + 1) * 0.55, 3.5);
+        } else {
+          ctx.strokeStyle = "#b9b0d1";
+          ctx.globalAlpha = dimmed ? 0.05 : (maxNodes > 400 ? 0.14 : 0.22);
+          ctx.lineWidth = Math.min(0.6 + Math.log2(e.n + 1) * 0.3, 2.0);
+        }
+        ctx.stroke();
+      }
+
+      // Directional flow particles
+      if (showFlow) {
+        for (let i = 0; i < particles.length; i++) {
+          const ptc = particles[i];
+          const e = ptc.edge;
+          if (!isNodeVisible(e.s) || !isNodeVisible(e.t)) continue;
+          if (activePred !== "ALL" && e.p !== activePred) continue;
+          ptc.t = (ptc.t + ptc.speed) % 1;
+          const isHit = focusIdx !== null && (e.s === focusIdx || e.t === focusIdx);
+          if (focusIdx !== null && !isHit) continue;
+          if (focusIdx === null && e.n < 5) continue;
+
+          const ps = projected[e.s], pt = projected[e.t];
+          const px = ps.sx + (pt.sx - ps.sx) * ptc.t;
+          const py = ps.sy + (pt.sy - ps.sy) * ptc.t;
+          ctx.globalAlpha = isHit ? 0.95 : 0.7;
+          ctx.fillStyle = TYPE_COLORS[GRAPH.nodes[e.s].t] || "#ffd166";
+          ctx.beginPath();
+          ctx.arc(px, py, isHit ? 2.6 : 1.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Depth-sorted nodes
+      const sorted = projected.slice().sort((a, b) => a.z - b.z);
+      for (let i = 0; i < sorted.length; i++) {
+        const p = sorted[i];
+        const n = GRAPH.nodes[p.idx];
+        if (!activeTypes.has(n.t)) continue;
+        visNodes++;
+
+        const isSel = p.idx === selectedIdx;
+        const isHov = p.idx === hoverIdx;
+        const inHood = !neighbors || neighbors.has(p.idx);
+        const col = TYPE_COLORS[n.t] || "#94a3b8";
+
+        ctx.globalAlpha = inHood ? (mode === "3d" ? Math.max(0.45, Math.min(1, 0.74 + p.z * 0.32)) : 1) : 0.12;
+
+        if (isSel || isHov || (inHood && n.d >= 120)) {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.r + (isSel ? 5 : 3), 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.globalAlpha = isSel ? 0.35 : 0.18;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+        ctx.lineWidth = isSel || isHov ? 2 : 0.8;
+        ctx.strokeStyle = isSel || isHov ? "#f4efe6" : "#090714";
+        ctx.stroke();
+
+        const showLabel = isSel || isHov || (selectedIdx !== null && inHood && p.r >= 3.2) || (selectedIdx === null && n.d >= 65);
+        if (showLabel) {
+          ctx.globalAlpha = inHood ? 0.96 : 0.18;
+          ctx.font = (isSel || isHov ? "700 " : "500 ") + "12px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#f4efe6";
+          const lbl = n.l.length > 26 ? n.l.slice(0, 24) + "…" : n.l;
+          ctx.fillText(lbl, p.sx + p.r + 5, p.sy + 4);
+        }
+      }
+
+      ctx.restore();
+      hudStats.textContent = `${mode.toUpperCase()} · ${visNodes} / ${GRAPH.meta.total_nodes || 0} entities · ${visEdges} / ${GRAPH.meta.total_edges || 0} typed edges`;
+    }
+    requestAnimationFrame(draw);
+  }
+
+  function findHit(mx, my) {
+    let best = null, bestZ = -999;
+    for (let i = 0; i < projected.length; i++) {
+      const p = projected[i];
+      if (!activeTypes.has(GRAPH.nodes[p.idx].t)) continue;
+      const dx = mx - p.sx, dy = my - p.sy;
+      const hitR = Math.max(p.r + 5, 10);
+      if (dx * dx + dy * dy <= hitR * hitR && p.z > bestZ) {
+        best = p.idx;
+        bestZ = p.z;
+      }
+    }
+    return best;
+  }
+
+  canvas.addEventListener("pointerdown", e => {
+    dragging = true; dragMoved = false;
+    lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if (dragging) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      if (Math.abs(dx) + Math.abs(dy) > 2) dragMoved = true;
+      lastX = e.clientX; lastY = e.clientY;
+      if (mode === "3d") {
+        rotY += dx * 0.007;
+        rotX = Math.max(-1.4, Math.min(1.4, rotX + dy * 0.007));
+      } else {
+        panX += dx; panY += dy;
+      }
+    } else {
+      const hit = findHit(mx, my);
+      hoverIdx = hit;
+      if (hit !== null) {
+        const n = GRAPH.nodes[hit];
+        tooltip.style.display = "block";
+        tooltip.innerHTML = `<div style="font-weight:700;color:var(--gold)">${n.l}</div><div class="pixel-font" style="font-size:11px;color:var(--ink-muted)">${n.t} · ${n.id} · deg ${n.d}</div>`;
+        tooltip.style.left = Math.min(mx + 14, W - 265) + "px";
+        tooltip.style.top = Math.max(10, my - 12) + "px";
+        canvas.style.cursor = "pointer";
+      } else {
+        tooltip.style.display = "none";
+        canvas.style.cursor = "grab";
+      }
+    }
+  });
+  canvas.addEventListener("pointerup", e => {
+    if (!dragMoved) {
+      const rect = canvas.getBoundingClientRect();
+      selectNode(findHit(e.clientX - rect.left, e.clientY - rect.top));
+    }
+    dragging = false;
+  });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    zoom = Math.max(0.45, Math.min(3.8, zoom * (e.deltaY < 0 ? 1.1 : 0.91)));
+  }, { passive: false });
+
+  function selectNode(idx) {
+    selectedIdx = idx;
+    if (idx === null || !GRAPH.nodes[idx]) {
+      btnClearSel.style.display = "none";
+      return;
+    }
+    if (idx >= maxNodes) {
+      maxNodes = Math.min(GRAPH.nodes.length, Math.max(350, idx + 1));
+      depthSelect.value = maxNodes >= GRAPH.nodes.length ? "99999" : "350";
+    }
+    btnClearSel.style.display = "inline";
+    const n = GRAPH.nodes[idx];
+    const repoUrl = (GRAPH.meta && GRAPH.meta.repo_url) || "{{REPO_URL}}";
+    const links = (adj[idx] || [])
+      .filter(a => activePred === "ALL" || a.edge.p === activePred)
+      .sort((a, b) => b.edge.n - a.edge.n);
+
+    const col = TYPE_COLORS[n.t] || "#94a3b8";
+    let html = `
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="card-title">${n.l}</span>
+          <span class="pixel-font" style="font-size:10px;padding:2px 6px;border:1px solid ${col};color:${col};">${n.t}</span>
+        </div>
+        <div class="card-meta pixel-font">${n.id} · ${n.d} corpus links · ${links.length} typed edges</div>
+      </div>
+    `;
+
+    links.slice(0, 40).forEach(a => {
+      const other = GRAPH.nodes[a.other];
+      const e = a.edge;
+      const arrow = a.dir === "out"
+        ? `<strong>${n.l}</strong> <span class="pred-tag pixel-font">→ ${e.p} →</span> <button type="button" data-idx="${other.idx}" class="hop-btn">${other.l}</button>`
+        : `<button type="button" data-idx="${other.idx}" class="hop-btn">${other.l}</button> <span class="pred-tag pixel-font">→ ${e.p} →</span> <strong>${n.l}</strong>`;
+      const ghUrl = e.id ? `${repoUrl}/blob/main/claims/accepted/${e.id}.json` : `${repoUrl}/tree/main/claims/accepted`;
+      html += `
+        <div class="card">
+          <div class="edge-arrow">${arrow}</div>
+          <div class="card-meta pixel-font">${e.n} claim${e.n > 1 ? "s" : ""} · strength ${e.st}/5 ${e.id ? "· " + e.id : ""}</div>
+          ${e.tx ? `<p style="margin-top:6px;color:var(--ink-soft);">${e.tx}</p>` : ""}
+          ${e.q ? `<p class="quote-text">"${e.q}"</p>` : ""}
+          <div class="link-pills pixel-font">
+            <a href="${ghUrl}" target="_blank" rel="noopener noreferrer" class="link-pill">🔎 CLAIM ON GITHUB ↗</a>
+            ${e.pm ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${e.pm}/" target="_blank" rel="noopener noreferrer" class="link-pill pink">📄 PMID:${e.pm} ↗</a>` : ""}
+          </div>
+        </div>
+      `;
+    });
+
+    inspectorBody.innerHTML = html;
+    inspectorBody.querySelectorAll(".hop-btn").forEach(b => {
+      b.onclick = () => selectNode(Number(b.dataset.idx));
+    });
+  }
+
+  function syncButtons() {
+    btn3d.classList.toggle("active", mode === "3d");
+    btn2d.classList.toggle("active", mode === "2d");
+    btnSpin.classList.toggle("active", autoSpin);
+    btnSpin.textContent = "SPIN: " + (autoSpin ? "ON" : "OFF");
+    btnFlow.classList.toggle("active", showFlow);
+    btnFlow.textContent = "FLOW: " + (showFlow ? "ON" : "OFF");
+  }
+
+  btn3d.onclick = () => { mode = "3d"; panX = 0; panY = 0; syncButtons(); };
+  btn2d.onclick = () => { mode = "2d"; panX = 0; panY = 0; syncButtons(); };
+  btnSpin.onclick = () => { autoSpin = !autoSpin; syncButtons(); };
+  btnFlow.onclick = () => { showFlow = !showFlow; syncButtons(); };
+  btnReset.onclick = () => {
+    rotY = 0.45; rotX = 0.22; panX = 0; panY = 0; zoom = 1.15;
+    selectedIdx = null; activePred = "ALL"; predSelect.value = "ALL";
+    maxNodes = 120; depthSelect.value = "120";
+    activeTypes = new Set(TYPES); renderPills();
+    btnClearSel.style.display = "none";
+  };
+  btnClearSel.onclick = () => selectNode(null);
+  depthSelect.onchange = () => { maxNodes = Number(depthSelect.value); };
+  predSelect.onchange = () => { activePred = predSelect.value; if (selectedIdx !== null) selectNode(selectedIdx); };
+
+  document.querySelectorAll(".quick-btn").forEach(b => {
+    b.onclick = () => {
+      const idx = GRAPH.nodes.findIndex(n => n.id === b.dataset.focus);
+      if (idx >= 0) selectNode(idx);
+    };
+  });
+
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) { searchResults.classList.remove("open"); return; }
+    const hits = GRAPH.nodes.filter(n => n.l.toLowerCase().includes(q) || n.id.toLowerCase().includes(q)).slice(0, 12);
+    if (!hits.length) { searchResults.classList.remove("open"); return; }
+    searchResults.innerHTML = hits.map(m =>
+      `<button type="button" data-idx="${m.idx}" class="search-item"><span>${m.l}</span><span class="pixel-font" style="font-size:10px;color:${TYPE_COLORS[m.t] || '#94a3b8'}">${m.t} (${m.d})</span></button>`
+    ).join("");
+    searchResults.classList.add("open");
+    searchResults.querySelectorAll(".search-item").forEach(b => {
+      b.onclick = () => {
+        selectNode(Number(b.dataset.idx));
+        searchResults.classList.remove("open");
+        searchInput.value = "";
+      };
+    });
+  });
+
+  fetch("graph_data.json")
+    .then(r => r.json())
+    .then(initGraph)
+    .catch(() => { hudStats.textContent = "Could not load graph_data.json"; });
+
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

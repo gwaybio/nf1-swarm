@@ -44,6 +44,8 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "tailwindcss" not in landing_html
     assert 'href="nerd.html"' in landing_html
     assert 'href="game.html"' in landing_html
+    assert 'href="graph.html"' in landing_html
+    assert "3D GRAPH EXPLORER" in landing_html
     assert "https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q" in landing_html
     assert "8-BIT DEMO CARTRIDGE" in landing_html
     assert "data:image/svg+xml," in landing_html
@@ -51,6 +53,23 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "https://github.com/gwaybio/nf1-swarm/blob/main/claims/accepted/C" in landing_html
     assert 'id="dlgGithubLink"' in landing_html
     assert 'id="dlgRollBtn"' in landing_html
+
+    # Interactive 3D/2D Knowledge Graph Explorer (graph.html + graph_data.json) checks
+    graph_path = out / "graph.html"
+    graph_data_path = out / "graph_data.json"
+    assert graph_path.is_file()
+    assert graph_data_path.is_file()
+    graph_html = graph_path.read_text(encoding="utf-8")
+    assert "{{" not in graph_html
+    assert "}}" not in graph_html
+    assert 'href="./"' in graph_html
+    assert 'fetch("graph_data.json")' in graph_html
+    import json as _json
+    gdata = _json.loads(graph_data_path.read_text(encoding="utf-8"))
+    assert gdata["meta"]["total_nodes"] > 100
+    assert gdata["meta"]["total_edges"] > 100
+    assert len(gdata["nodes"]) == gdata["meta"]["total_nodes"]
+    assert len(gdata["edges"]) == gdata["meta"]["total_edges"]
 
     # Playable NF1-Craft mini-game (game.html) checks
     game_path = out / "game.html"
