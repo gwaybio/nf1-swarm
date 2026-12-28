@@ -4315,3 +4315,4 @@
 | van Kooten JP, Dietz MV, Dubbink HJ et al. (2024) Clin Exp Med — Foundation Medicine F1CDx NGS of 20 peritoneal mesothelioma (PeM) samples (19 sequenced; PMC11032274 full text read; no ErratumIn; focuses on BAP1 [32%], CDKN2A/B [16%], NF2/neurofibromin 2 [16%], and ATM [11%]; NF1 has 0/19 [0%] oncogenic mutations and is only listed once as an uncharacterized VUS in Table 1 Patient 2 and Table 2 [1/19, 5%] with zero mention in abstract, prose, discussion, or references; out of scope, 0 NF1 claims) | 38642130 | 0 | 2026-12-27 | 0 claims |
 | Sing QY, Pai AA, Geeroms M et al. (2024) — JPRAS Open | 38726048 | 7 | 2026-12-27 | dd397495, 909e038a, 67f43fd6, d9b41917, 6c827d7c, c7e90a97, 3c4b9a5e |
 | LeFever et al. (2024) — J Craniovertebr Junction Spine | 38644911 | 4 | 2026-12-27 | 6fa233cd, db1ca6e5, c24ad6c0, f3b8cd47 |
+| Warn et al. (2024) | 38706877 | 2 | 2026-12-27 | 2186d9c7, b18d7791 |
