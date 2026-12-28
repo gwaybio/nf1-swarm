@@ -5226,3 +5226,4 @@
 | Sun et al. (2026) Front Immunol | 41782876 | 19 | 2026-12-28 | 70c3b352, afc6e54a, 45b4fdd2, 547c0c79, 19be1273, 65348335, 7cbec2fe, 5cb9370a, 03c60153, b293ee74, 14270b65, 8de6475e, d3d159f5, 15608d71, 39020dfb, 48b08637, 046f52b1, 6f43cd32, d49b6999 |
 | Nurkhabinov et al. (2026) Biomedicines | 41751294 | 2 | 2026-12-28 | cc2d3781, 540ada6e |
 | Kawamura M, Sadato D, Haruta M et al. (2026) — EJHaem | 41584902 | 2 | 2026-12-28 | 7cdd8954, 3fef685d |
+| Varty et al. (2026) | 41711155 | 2 | 2026-12-28 | 77f9252a, 973c1a80 |
