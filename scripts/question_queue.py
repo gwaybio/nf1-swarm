@@ -20,14 +20,17 @@ Subcommands:
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -39,10 +42,23 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BACKLOG_REL = Path("questions") / "backlog.jsonl"
 DEFAULT_SCHEMA_REL = Path("questions") / "schema.json"
 DEFAULT_ASSERTIONS_DIR_REL = Path("assertions") / "accepted"
+DEFAULT_PUSH_LOCK_PATH = Path("/tmp/nf1_swarm_push.lock")
 DEFAULT_ISSUE_FETCH_LIMIT = 10000
 DEFAULT_ASSERTION_SIMILARITY = 0.55
 DEFAULT_ISSUE_SIMILARITY = 0.60
 DEFAULT_MIN_QUESTION_LENGTH = 15
+ALL_BACKLOG_STATUSES = (
+    "raw",
+    "ready",
+    "merged",
+    "dropped",
+    "candidate",
+    "pending",
+    "queued",
+    "duplicate",
+    "rejected",
+)
+QUEUEABLE_STATUSES = frozenset({"raw", "ready", "candidate", "pending"})
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
@@ -243,6 +259,7 @@ def _prepare_candidate_record(
     *,
     default_source_pmid: str | None = None,
     default_source_year: int | None = None,
+    default_source_issue: int | None = None,
     default_trigger: str = "paper_discussion",
     today_iso: str | None = None,
 ) -> dict[str, Any]:
@@ -254,12 +271,14 @@ def _prepare_candidate_record(
         rec["source_pmid"] = normalize_pmid(rec["source_pmid"])
     if "source_year" not in rec:
         rec["source_year"] = default_source_year
+    if "source_issue" not in rec and default_source_issue is not None:
+        rec["source_issue"] = default_source_issue
     if "discussion_quote" not in rec:
         rec["discussion_quote"] = None
     if "trigger" not in rec:
         rec["trigger"] = default_trigger
     if "status" not in rec:
-        rec["status"] = "candidate"
+        rec["status"] = "raw"
     if "github_issue" not in rec:
         rec["github_issue"] = None
     if "created_date" not in rec:
@@ -279,6 +298,7 @@ def record_mined_questions(
     schema_path: Path | None = None,
     default_source_pmid: str | None = None,
     default_source_year: int | None = None,
+    default_source_issue: int | None = None,
     default_trigger: str = "paper_discussion",
     assertion_similarity: float = DEFAULT_ASSERTION_SIMILARITY,
     dry_run: bool = False,
@@ -315,6 +335,7 @@ def record_mined_questions(
             raw,
             default_source_pmid=default_source_pmid,
             default_source_year=default_source_year,
+            default_source_issue=default_source_issue,
             default_trigger=default_trigger,
             today_iso=today_iso,
         )
@@ -367,6 +388,133 @@ def record_mined_questions(
         "backlog_path": str(bpath),
         "dry_run": dry_run,
     }
+
+
+def _git(
+    cwd: Path,
+    *args: str,
+    check: bool = True,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["git", *args],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        check=check,
+        env=env,
+    )
+
+
+def _resolve_bot_identity(
+    bot_name: str | None = None,
+    bot_email: str | None = None,
+) -> tuple[str, str]:
+    """Resolve swarm bot commit identity, honoring HERMES_HOME profile when present."""
+    if bot_name and bot_email:
+        return bot_name, bot_email
+    hermes_home = os.environ.get("HERMES_HOME", "")
+    m = re.search(r"/profiles/([A-Za-z0-9_-]+)/?$", hermes_home)
+    if m:
+        prof = m.group(1).lower()
+        return f"{prof[0].upper()}{prof[1:]} (nf1-swarm)", f"{prof}@nf1-swarm.bot"
+    return bot_name or "Graude (nf1-swarm)", bot_email or "graude@nf1-swarm.bot"
+
+
+def record_mined_and_push(
+    candidates: list[dict[str, Any]],
+    *,
+    repo_root: Path = REPO_ROOT,
+    backlog_rel_path: Path = DEFAULT_BACKLOG_REL,
+    schema_rel_path: Path = DEFAULT_SCHEMA_REL,
+    default_source_pmid: str | None = None,
+    default_source_year: int | None = None,
+    default_source_issue: int | None = None,
+    default_trigger: str = "paper_discussion",
+    assertion_similarity: float = DEFAULT_ASSERTION_SIMILARITY,
+    dry_run: bool = False,
+    today_iso: str | None = None,
+    remote: str = "origin",
+    target_branch: str = "main",
+    lock_path: Path = DEFAULT_PUSH_LOCK_PATH,
+    max_retries: int = 3,
+    bot_name: str | None = None,
+    bot_email: str | None = None,
+) -> dict[str, Any]:
+    """Append & dedup mined questions in a temporary detached worktree at `<remote>/<target_branch>` and push.
+
+    Acquires an exclusive flock on `lock_path` (default `/tmp/nf1_swarm_push.lock`) so concurrent
+    pipeline workers never dirty the shared checkout or collide on `main`.
+    """
+    author_name, author_email = _resolve_bot_identity(bot_name, bot_email)
+    commit_env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": author_name,
+        "GIT_AUTHOR_EMAIL": author_email,
+        "GIT_COMMITTER_NAME": author_name,
+        "GIT_COMMITTER_EMAIL": author_email,
+        "UV_FROZEN": "1",
+    }
+
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with lock_path.open("w", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        tmp_parent = Path(tempfile.mkdtemp(prefix="nf1-qbacklog-"))
+        wt_dir = tmp_parent / "wt"
+        last_err = ""
+        try:
+            for attempt in range(1, max_retries + 1):
+                if wt_dir.exists():
+                    _git(repo_root, "worktree", "remove", "--force", str(wt_dir), check=False)
+                    shutil.rmtree(wt_dir, ignore_errors=True)
+                _git(repo_root, "fetch", remote, target_branch)
+                _git(repo_root, "worktree", "add", "--detach", str(wt_dir), f"{remote}/{target_branch}")
+
+                res = record_mined_questions(
+                    candidates,
+                    repo_root=wt_dir,
+                    backlog_path=wt_dir / backlog_rel_path,
+                    schema_path=wt_dir / schema_rel_path,
+                    default_source_pmid=default_source_pmid,
+                    default_source_year=default_source_year,
+                    default_source_issue=default_source_issue,
+                    default_trigger=default_trigger,
+                    assertion_similarity=assertion_similarity,
+                    dry_run=dry_run,
+                    today_iso=today_iso,
+                )
+                if dry_run or not res["recorded"]:
+                    res["pushed"] = False
+                    res["pushed_sha"] = None
+                    res["backlog_path"] = str(backlog_rel_path)
+                    return res
+
+                _git(wt_dir, "add", str(backlog_rel_path))
+                pmid_part = f" from {normalize_pmid(default_source_pmid)}" if default_source_pmid else ""
+                issue_part = f" (#{default_source_issue})" if default_source_issue is not None else ""
+                msg = (
+                    f"chore(questions): record {len(res['recorded'])} mined question(s){pmid_part}{issue_part}\n\n"
+                    "Co-authored-by: Gregory Way <gregory.way@gmail.com>"
+                )
+                _git(wt_dir, "commit", "-m", msg, env=commit_env)
+                push = _git(wt_dir, "push", remote, f"HEAD:refs/heads/{target_branch}", check=False, env=commit_env)
+                if push.returncode == 0:
+                    pushed_sha = _git(wt_dir, "rev-parse", "HEAD").stdout.strip()
+                    res["pushed"] = True
+                    res["pushed_sha"] = pushed_sha
+                    res["backlog_path"] = str(backlog_rel_path)
+                    return res
+
+                last_err = (push.stderr or push.stdout).strip()
+                if "ERROR: this push would update main" in last_err or "pre-push" in last_err.lower():
+                    raise RuntimeError(f"Pre-push hook refused question backlog push: {last_err}")
+                time.sleep(min(2.0 * attempt, 5.0))
+
+            raise RuntimeError(f"Failed to push question backlog after {max_retries} attempts: {last_err}")
+        finally:
+            if wt_dir.exists():
+                _git(repo_root, "worktree", "remove", "--force", str(wt_dir), check=False)
+            shutil.rmtree(tmp_parent, ignore_errors=True)
 
 
 def _issue_labels(issue: dict[str, Any]) -> set[str]:
@@ -527,7 +675,7 @@ def queue_questions(
     from_backlog = candidates is None
     backlog_records = load_backlog(bpath) if from_backlog else []
     target_items = (
-        [r for r in backlog_records if r.get("status") == "candidate"]
+        [r for r in backlog_records if r.get("status") in QUEUEABLE_STATUSES]
         if from_backlog
         else list(candidates or [])
     )
@@ -719,11 +867,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--source-pmid", default=None, help="Default source PMID if omitted on candidate items")
     p_rec.add_argument("--source-year", type=int, default=None, help="Default source year if omitted on candidate items")
     p_rec.add_argument(
+        "--source-issue",
+        type=int,
+        default=None,
+        help="Default originating [DIRK] GitHub issue number if omitted on candidate items",
+    )
+    p_rec.add_argument(
         "--trigger",
         default="paper_discussion",
         choices=["paper_discussion", "corpus_disagreement", "asked_pi", "asked_user"],
     )
     p_rec.add_argument("--assertion-similarity", type=float, default=DEFAULT_ASSERTION_SIMILARITY)
+    p_rec.add_argument(
+        "--push",
+        action="store_true",
+        help="Append/dedup in an isolated detached worktree at origin/main, commit, and push to main",
+    )
     p_rec.add_argument("--dry-run", action="store_true")
 
     p_q = sub.add_parser("queue-questions", help="Promote candidate questions to [QUESTION] GitHub issues")
@@ -740,7 +899,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_list.add_argument("--issues-json", type=Path, default=None, help="Cached GitHub issues JSON for offline/testing")
 
     p_bl = sub.add_parser("list-backlog", help="List git-native candidate questions from questions/backlog.jsonl (0 GitHub API calls)")
-    p_bl.add_argument("--status", default="candidate", choices=["candidate", "queued", "duplicate", "rejected"])
+    p_bl.add_argument("--status", default="raw", choices=list(ALL_BACKLOG_STATUSES))
     p_bl.add_argument("--limit", type=int, default=25)
 
     return parser
@@ -753,17 +912,30 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "record-mined":
         candidates = _load_json_input(args.input)
-        res = record_mined_questions(
-            candidates,
-            repo_root=repo_root,
-            backlog_path=args.backlog,
-            schema_path=args.schema,
-            default_source_pmid=args.source_pmid,
-            default_source_year=args.source_year,
-            default_trigger=args.trigger,
-            assertion_similarity=args.assertion_similarity,
-            dry_run=args.dry_run,
-        )
+        if args.push:
+            res = record_mined_and_push(
+                candidates,
+                repo_root=repo_root,
+                default_source_pmid=args.source_pmid,
+                default_source_year=args.source_year,
+                default_source_issue=args.source_issue,
+                default_trigger=args.trigger,
+                assertion_similarity=args.assertion_similarity,
+                dry_run=args.dry_run,
+            )
+        else:
+            res = record_mined_questions(
+                candidates,
+                repo_root=repo_root,
+                backlog_path=args.backlog,
+                schema_path=args.schema,
+                default_source_pmid=args.source_pmid,
+                default_source_year=args.source_year,
+                default_source_issue=args.source_issue,
+                default_trigger=args.trigger,
+                assertion_similarity=args.assertion_similarity,
+                dry_run=args.dry_run,
+            )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0
 

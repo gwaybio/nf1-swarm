@@ -459,18 +459,24 @@ def maybe_auto_queue_questions(r: dict) -> None:
         json.dump(r["open_questions"], tf, ensure_ascii=False)
         q_input_path = tf.name
     try:
-        rec_res = run_question_queue_cli(
+        cli_args = [
             "record-mined",
             "--input", q_input_path,
             "--source-pmid", str(r["pmid"]),
-        )
+            "--push",
+        ]
+        if r.get("issue_number") is not None:
+            cli_args.extend(["--source-issue", str(r["issue_number"])])
+        rec_res = run_question_queue_cli(*cli_args)
         recorded = rec_res.get("recorded", []) if isinstance(rec_res, dict) else []
         if not recorded:
             return
         total_queued_questions.extend(recorded)
+        sha = rec_res.get("pushed_sha") if isinstance(rec_res, dict) else None
+        sha_note = f", commit {sha[:7]}" if sha else ""
         log(
             f"  Recorded {len(recorded)} mined question(s) from #{r['issue_number']} "
-            f"into questions/backlog.jsonl (git-native, 0 GitHub issues opened)"
+            f"into questions/backlog.jsonl (git-native{sha_note}, 0 GitHub issues opened)"
         )
     except Exception as exc:
         log(f"  WARNING: Recording mined questions from #{r['issue_number']} failed (continuing): {exc}")

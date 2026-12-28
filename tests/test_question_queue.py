@@ -421,6 +421,8 @@ def test_claim_pipeline_syntax_and_non_breaking_h7b_hook():
 
     assert 'args.get("auto_queue_questions", False)' in source
     assert '"open_questions"' in source
+    assert '"--push"' in source
+    assert '"--source-issue"' in source
 
     # Verify open_questions is optional (NOT in DIRK_SCHEMA["required"])
     dirk_schema_node = None
@@ -433,3 +435,206 @@ def test_claim_pipeline_syntax_and_non_breaking_h7b_hook():
     dirk_schema = ast.literal_eval(dirk_schema_node)
     assert "open_questions" in dirk_schema["properties"]
     assert "open_questions" not in dirk_schema["required"]
+
+
+def test_schema_supports_otto_qc_lifecycle_fields_and_rejects_bad_qc_values():
+    schema_path = REPO / "questions" / "schema.json"
+    validator = qq.load_schema_validator(schema_path)
+
+    valid_qc_rows = [
+        _valid_candidate(
+            question_id="q_0123abcd",
+            status="raw",
+            source_issue=4321,
+        ),
+        _valid_candidate(
+            question_id="Q0001",
+            status="ready",
+            source_issue=4321,
+            target_entities=[
+                {"name": "trametinib", "curie": "CHEBI:75998", "label": "trametinib"},
+                {"name": "optic pathway glioma", "curie": "MONDO:0016686", "label": "optic pathway glioma"},
+            ],
+            merged_into=None,
+            merged_sources=[
+                {
+                    "source_pmid": "PMID:35123456",
+                    "source_issue": 4321,
+                    "discussion_quote": "Long-term visual acuity preservation remains open.",
+                    "source_year": 2022,
+                }
+            ],
+            split_from="Q_abcdef12",
+            drop_reason=None,
+            corpus_claim_count=12,
+            corpus_pmid_count=4,
+            curated_by="otto",
+            curated_date="2026-12-28",
+        ),
+        _valid_candidate(
+            question_id="Q_abcdef12",
+            status="merged",
+            merged_into="Q0001",
+            curated_by="otto",
+            curated_date="2026-12-28",
+        ),
+        _valid_candidate(
+            question_id="Q_fedcba98",
+            status="dropped",
+            drop_reason="Out of scope for NF1 corpus.",
+            curated_by="otto",
+            curated_date="2026-12-28",
+        ),
+    ]
+    for row in valid_qc_rows:
+        assert list(validator.iter_errors(row)) == [], f"Unexpected error for {row}"
+
+    bad_qc_rows = [
+        _valid_candidate(source_issue=0),
+        _valid_candidate(target_entities=[{"name": "NF1", "curie": "MONDO:0018975"}]),  # missing label
+        _valid_candidate(target_entities=[{"name": "NF1", "curie": "MONDO:0018975", "label": "NF1", "extra": 1}]),
+        _valid_candidate(merged_into="BAD_ID"),
+        _valid_candidate(split_from="Q_12"),
+        _valid_candidate(corpus_claim_count=-1),
+        _valid_candidate(corpus_pmid_count=-2),
+        _valid_candidate(curated_date="2026/12/28"),
+        _valid_candidate(merged_sources=[{"source_pmid": "bad-pmid"}]),
+    ]
+    for bad in bad_qc_rows:
+        assert list(validator.iter_errors(bad)), f"Expected schema error for {bad}"
+
+
+def test_record_mined_populates_source_issue_status_raw_and_deterministic_id(tmp_path):
+    backlog = tmp_path / "backlog.jsonl"
+    in_file = tmp_path / "mined.json"
+    q_text = "Does intermittent MEK inhibition reduce toxicity without loss of NF1 PN response?"
+    in_file.write_text(
+        json.dumps([{"question": q_text, "discussion_quote": "Intermittent schedules merit study.", "source_year": 2026}]),
+        encoding="utf-8",
+    )
+
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "--backlog",
+            str(backlog),
+            "record-mined",
+            "--input",
+            str(in_file),
+            "--source-pmid",
+            "PMID:43099999",
+            "--source-issue",
+            "8765",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    out = json.loads(proc.stdout)
+    assert len(out["recorded"]) == 1
+    rec = out["recorded"][0]
+    assert rec["status"] == "raw"
+    assert rec["source_issue"] == 8765
+    assert rec["source_pmid"] == "PMID:43099999"
+    assert rec["question_id"] == qq.make_question_id(q_text, "PMID:43099999")
+
+
+def test_record_mined_and_push_uses_temp_worktree_without_dirtying_repo(tmp_path):
+    bare = tmp_path / "origin.git"
+    repo = tmp_path / "checkout"
+    lock_file = tmp_path / "push.lock"
+
+    subprocess.run(["git", "init", "--bare", "-b", "main", str(bare)], check=True, capture_output=True)
+    subprocess.run(["git", "init", "-b", "main", str(repo)], check=True, capture_output=True)
+    subprocess.run(["git", "remote", "add", "origin", str(bare)], cwd=repo, check=True, capture_output=True)
+
+    # Seed schema.json in repo and push initial commit to bare origin/main
+    (repo / "questions").mkdir(parents=True)
+    (repo / "questions" / "schema.json").write_text(
+        (REPO / "questions" / "schema.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    init_env = {
+        "PATH": subprocess.os.environ.get("PATH", ""),
+        "GIT_AUTHOR_NAME": "Emily (nf1-swarm)",
+        "GIT_AUTHOR_EMAIL": "emily@nf1-swarm.bot",
+        "GIT_COMMITTER_NAME": "Emily (nf1-swarm)",
+        "GIT_COMMITTER_EMAIL": "emily@nf1-swarm.bot",
+    }
+    subprocess.run(["git", "add", "questions/schema.json"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "commit", "-m", "chore: seed schema\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>"],
+        cwd=repo,
+        env=init_env,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(["git", "push", "-u", "origin", "main"], cwd=repo, check=True, capture_output=True)
+
+    res = qq.record_mined_and_push(
+        [
+            {
+                "question": "Does early MEK inhibitor initiation prevent malignant transformation in NF1?",
+                "discussion_quote": "Whether early MEK inhibition prevents malignant transformation remains open.",
+                "source_year": 2026,
+            }
+        ],
+        repo_root=repo,
+        default_source_pmid="PMID:43011762",
+        default_source_issue=9123,
+        today_iso="2026-12-28",
+        lock_path=lock_file,
+        bot_name="Graude (nf1-swarm)",
+        bot_email="graude@nf1-swarm.bot",
+    )
+    assert res["pushed"] is True
+    assert res["pushed_sha"]
+    assert len(res["recorded"]) == 1
+    assert res["recorded"][0]["status"] == "raw"
+    assert res["recorded"][0]["source_issue"] == 9123
+
+    # Source checkout must remain completely clean (questions/backlog.jsonl never written there)
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=repo, capture_output=True, text=True, check=True)
+    assert status.stdout.strip() == ""
+    assert not (repo / "questions" / "backlog.jsonl").exists()
+
+    # Temp worktree must be cleaned up (only the main checkout remains)
+    wt_list = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=repo, capture_output=True, text=True, check=True)
+    assert wt_list.stdout.count("worktree ") == 1
+
+    # Commit landed on origin/main with trailer and valid JSONL row
+    show_msg = subprocess.run(
+        ["git", "log", "-1", "--format=%B", "refs/heads/main"],
+        cwd=bare,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "Co-authored-by: Gregory Way <gregory.way@gmail.com>" in show_msg
+
+    blob = subprocess.run(
+        ["git", "show", "refs/heads/main:questions/backlog.jsonl"],
+        cwd=bare,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    rows = [json.loads(line) for line in blob.splitlines() if line.strip()]
+    assert len(rows) == 1
+    assert rows[0]["source_issue"] == 9123
+    assert rows[0]["status"] == "raw"
+
+
+def test_repo_backlog_jsonl_validates_against_schema():
+    backlog = REPO / "questions" / "backlog.jsonl"
+    if not backlog.is_file():
+        return
+    validator = qq.load_schema_validator(REPO / "questions" / "schema.json")
+    rows = qq.load_backlog(backlog)
+    assert len(rows) >= 22
+    for row in rows:
+        errors = list(validator.iter_errors(row))
+        assert errors == [], f"Backlog row failed schema validation: {row.get('question_id')}: {errors}"
