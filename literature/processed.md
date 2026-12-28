@@ -4170,3 +4170,4 @@
 | Williams TD, Kay RR (2018) | 29440238 | 9 | 2026-12-27 | pending_29b005c4, pending_3b8837b2, pending_3cc2434f, pending_3eb639cc, pending_65cdec4e, pending_8ba58a40, pending_a70d9827, pending_e5f2d655, pending_ef4cefe1 |
 | Kim et al. (2021) — JCO Precis Oncol | 34095712 | 1 | 2026-12-27 | pending_7d00fa30 |
 | Lee YB, Lee JI, Park HJ et al. (2012) — Ann Dermatol | 22363168 | 3 | 2026-12-27 | 1655efba, 8c78e54d, c360262e |
+| Corbellini C, Vingiani A, Maffini F et al. (2012) — Ecancermedicalscience | 22654960 | 4 | 2026-12-27 | da450a93, 66f9ea11, bfb5e7db, 96b714f9 |
