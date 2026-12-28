@@ -4502,3 +4502,4 @@
 | Cartwright & Corsar (2021) — BMJ Case Rep | 33827870 | 1 | 2026-12-27 | 3067c3b3 |
 | Lum SG, Baki MM, Yunus MRM (2022) — Braz J Otorhinolaryngol | 33707119 | 5 | 2026-12-27 | pending_b5b478ed, pending_fd769095, pending_6651cc29, pending_51e8adc9, pending_a37e693c |
 | Orlandi V et al. (2021) Ital J Pediatr | 33663580 | 3 | 2026-12-27 | pending_c3041600, pending_67af0433, pending_59641562 |
+| Biglow et al. (2021) — Cureus | 33763318 | 5 | 2026-12-27 | pending_7cd11962, pending_7d042401, pending_a0afe5cf, pending_936d16b5, pending_29e672a0 |
