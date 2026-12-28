@@ -4236,3 +4236,4 @@
 | Klußmann M, Matijass M, Neundorf I (2025) Chembiochem | 40270247 | 2 | 2026-12-27 | 07891895, 052d472e |
 | Xie X, He H, Zhang N et al. (2025) J Cell Mol Med — DDR1 targeting HOXA6 facilitates bladder cancer progression via inhibiting ferroptosis and EMT/NF2-YAP signaling (PMC11921465 full text read; no ErratumIn; exclusively about NF2/neurofibromin 2 in bladder cancer with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, figures, or references; out of scope, 0 NF1 claims) | 40105492 | 0 | 2026-12-27 | 0 claims |
 | Wang Y, He C, Ma D et al. (2025) | 40225101 | 3 | 2026-12-27 | 1216fccd, 0fb2df5b, d125aaff |
+| Chen et al. (2025) Genes Dev | 40240141 | 18 | 2026-12-27 | 0e85d53e, 097befd5, ee2d530d, 8fc0327e, af82c781, da8f7ebd, b5b289d2, fbd0c75a, b162cbda, 56d22753, 1f786be6, aedc0ad5, 72b47d55, b14ec920, 6b0a0e55, a750c5c3, 4f84250e, 7d99ba56 |
