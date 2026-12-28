@@ -4845,3 +4845,4 @@
 | Bachet JB, Emile JF (2010) — Appl Clin Genet (review) | 23776354 | 8 | 2026-12-28 | 99e403d8, f6616daf, bd8929e6, 65b7c9dd, 92adee77, 38645756, 72751166, 76e9d9a4 |
 | Weerasinghe et al. (2009) Cases J | 19918425 | 3 | 2026-12-28 | pending_4df13057, pending_34f00940, pending_8b67a32b |
 | Phoenix TN, Temple S (2010), Genes Dev | 20047999 | 6 | 2026-12-28 | pending_864f77d1, pending_1fdedf31, pending_b77c87c4, pending_ddc020cc, pending_63278f4e, pending_6f999ec9 |
+| Khorgami et al. (2009) J Clin Med Res | 22461875 | 4 | 2026-12-28 | b1bac3ed, 14584747, 0f2bfa41, ace80b39 |
