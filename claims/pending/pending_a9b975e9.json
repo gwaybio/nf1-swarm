@@ -14,8 +14,14 @@
   "source_tier": "primary",
   "source_quote": "Model 2 was derived from the results of multivariate Cox regression analysis, which was adjusted for age, race, gender, chemotherapy, and marital status. The results indicated that RT was not a significant risk factor for CSS in both univariate and multivariate Cox regression analyses for each subgroup of the total study data and the post-PSM data.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Subgroups defined by diameter ('>= 5 cm' or '< 5 cm') and site ('trunk or extremity') in Fig. 3 (exact per-subgroup HRs and CIs are plotted in Fig. 3 and not tabulated in text). SEER lacks NF1 mutation status, local recurrence status, and radiotherapy dose.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Subgroups defined by diameter ('>= 5 cm' or '< 5 cm') and site ('trunk or extremity') in Fig. 3 (exact per-subgroup HRs and CIs are plotted in Fig. 3 and not tabulated in text). SEER lacks NF1 mutation status, local recurrence status, and radiotherapy dose. | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null per DESIGN.md A7 — null statistical finding in subgroup analyses for a measured clinical outcome [cancer-specific survival] and procedural modality [adjuvant radiotherapy], no fitting Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id omitted (no exact UBERON term for soft tissue); assay_id omitted (no exact OBI term); evidence_type=ECO:0000180 verified. RTX-KG2 edge check: N/A (single-entity claim-only clinical outcome). Sources (2026-12-28): SRI Node Normalizer, SRI Name Resolver, NCBI Taxonomy & EBI OLS4 ECO via scripts/identifier_lookups.py; edge_constraints.yaml v2.2; claim_contract.yaml v3.0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +32,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "soft tissue",
   "assay": "subgroup univariate and multivariate Cox proportional hazards regression"
 }

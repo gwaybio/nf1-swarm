@@ -14,8 +14,14 @@
   "source_tier": "primary",
   "source_quote": "The regression results for the total study data indicated that tumor site (HR 0.53, 0.35-0.80; p = 0.002), T stage (HR 2.31, 1.03-5.16; p = 0.042), and tumor diameter (HR 2.08, 1.18-3.67; p = 0.012) were independent risk factors for CSS. Regression results for the post-PSM data suggested that tumor diameter (HR: 2.21, 1.10-4.43; p = 0.027) was the only independent risk factor for CSS.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Table 2 ('Multivariate Cox Analysis in Total Study and Post-PSM Data') specifies comparator '< 5' cm as reference vs '>= 5' cm. Cohort includes all resected non-central soft-tissue MPNST in SEER (NF1 mutation status not recorded in SEER).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Table 2 ('Multivariate Cox Analysis in Total Study and Post-PSM Data') specifies comparator '< 5' cm as reference vs '>= 5' cm. Cohort includes all resected non-central soft-tissue MPNST in SEER (NF1 mutation status not recorded in SEER). | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null per DESIGN.md A7 — measured clinical survival outcome [cancer-specific survival] by tumor diameter prognostic factor [>= 5 cm vs < 5 cm], no fitting Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id omitted (no exact UBERON term for soft tissue); assay_id omitted (no exact OBI term); evidence_type=ECO:0000180 verified. RTX-KG2 edge check: N/A (single-entity claim-only clinical outcome). Sources (2026-12-28): SRI Node Normalizer, SRI Name Resolver, NCBI Taxonomy & EBI OLS4 ECO via scripts/identifier_lookups.py; edge_constraints.yaml v2.2; claim_contract.yaml v3.0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +32,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "soft tissue",
   "assay": "multivariate Cox proportional hazards regression and propensity score matching"
 }
