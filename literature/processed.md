@@ -4878,3 +4878,4 @@
 | Cihangiroglu M, Yilmaz S, Topsakal C et al. (2002) AJNR Am J Neuroradiol — NF2 case report of laryngeal neurofibroma in an adult female with neurofibromatosis type 2 (abstract-only; PMC8185846 XML publisher-restricted, PMC HTML reCAPTCHA-gated, AJNR/EuropePMC HTML 403; no ErratumIn; zero NF1 patients or primary NF1 outcomes; NF1 mentioned only in passing in background contrasting prior NF1 laryngeal neurofibroma reports; 2 cited primary NF1 PMIDs extracted [3100586, 7793373]; out of scope, 0 NF1 claims) | 12427613 | 0 | 2026-12-28 | 0 claims |
 | Velsher L (2003) | 20011554 | 3 | 2026-12-28 | 3040b7ca, b8f4f272, 6e5a9992 |
 | Lampe AK et al. (2002) Arch Dis Child | 12390929 | 3 | 2026-12-28 | bd351ae6, 01a51eb8, 2f2c7c9a |
+| Digilio et al. (2002) Am J Hum Genet | 12058348 | 3 | 2026-12-28 | 26438b23, 351a80b2, 3ef3d710 |
