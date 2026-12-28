@@ -5195,3 +5195,4 @@
 | Ahmed J, Nishizaki D, Fujiwara Y et al. (2026) — ESMO Open | 42263481 | 1 | 2026-12-28 | 0b013499 |
 | Lindner et al. (2026) — Br J Cancer | 41957139 | 8 | 2026-12-28 | beffd9da, 82418956, 3f30a118, 611bf9b6, d3a8e6d9, 9d02cde2, d5fb19da, 838435ed |
 | Liu Y, Liu L, Esmael A et al. (2026) Clin Sci (Lond) — functional genomics study of the pleiotropic cardiovascular/SCAD risk locus ZNF827 (rs13128814) regulated by Nuclear Factor-1 (NF-1/NF1) family transcription factors (NFIA, NFIB, NFIC, NFIX) in vascular SMCs and fibroblasts (PMC13161183 full text read; no ErratumIn; NF1/NF-1 homonym false positive — refers exclusively to Nuclear Factor-1 transcription factors, zero mentions of neurofibromatosis type 1, neurofibromin, or the NF1 gene in full text or all 50 references; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 41983892 | 0 | 2026-12-28 | 0 claims |
+| Da et al. (2026) BMC Neurol | 42144589 | 1 | 2026-12-28 | pending_b70b7444 |
