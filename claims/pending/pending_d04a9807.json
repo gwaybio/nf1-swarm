@@ -13,8 +13,26 @@
   "source_tier": "primary",
   "source_quote": "The patient underwent surgery for the relief of the gastric outlet obstruction. Histological results of the polypoidal mass were consistent with those for neurofibroma, and the mural thickening in the pyloric antrum was found to be due to submucosal neurofibromatosis.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0034764",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastric neurofibroma",
+    "object_id": "HP:0034764",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
@@ -23,10 +41,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "stomach",
+  "tissue_id": "UBERON:0000945",
   "assay": "histology; contrast-enhanced computed tomography",
-  "notes": "Single-patient case report (n=1, middle-aged female with known NF1; Case Report: 'The patient was known to have NF-1 and a clinical examination was remarkable only for the presence of multiple, cutaneous neurofibromas'). Preoperative contrast-enhanced CT showed 'a large, sessile, polypoidal, soft tissue mass with mild to moderate postcontrast enhancement along the greater curvature of the stomach' without lymphadenopathy."
+  "notes": "Single-patient case report (n=1, middle-aged female with known NF1; Case Report: 'The patient was known to have NF-1 and a clinical examination was remarkable only for the presence of multiple, cutaneous neurofibromas'). Preoperative contrast-enhanced CT showed 'a large, sessile, polypoidal, soft tissue mass with mild to moderate postcontrast enhancement along the greater curvature of the stomach' without lymphadenopathy. Grounding (2026-12-28, SRI Name Resolver + Node Normalizer + nf1_core_cache; ECO via identifier_lookups.py): MONDO:0018975 (neurofibromatosis type 1), HP:0034764 (Gastric neurofibroma), NCBITaxon:9606 (Homo sapiens), UBERON:0000945 (stomach), ECO:0000180 (clinical study evidence). RTX-KG2 check (2026-12-28): 0 edges for MONDO:0018975|HP:0034764."
 }
