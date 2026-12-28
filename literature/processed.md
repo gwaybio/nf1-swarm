@@ -5048,3 +5048,4 @@
 | Cisarova K et al. (2020) | 33383577 | 5 | 2026-12-28 | 2dd0906e, 9953c2d7, c7d19795, 4b81e851, bd441dad |
 | Pedro et al. 2021 (Front Oncol) | 33768010 | 7 | 2026-12-28 | aecdc340, 5e845ac9, 9bfec278, 95894cbc, 9b6eaba1, 989ecdb7, b3e23da9 |
 | Sahni MK et al. (2020) Indian Dermatol Online J | 33235859 | 1 | 2026-12-28 | pending_0f2e0b2c |
+| Kuberappa RG, Kumar V (2020) | 35345146 | 2 | 2026-12-28 | 77c1c2c3, 35d1eca5 |
