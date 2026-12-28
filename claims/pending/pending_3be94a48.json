@@ -7,15 +7,37 @@
   "source_date": "2018-05-04",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "reck",
+    "subject_id": "NCBIGene:100334698",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:100334698",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "3be94a48",
@@ -25,10 +47,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "zebrafish",
+  "organism_id": "NCBITaxon:7955",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "DNA copy number analysis",
   "source_quote": "Zebrafish reck is located on chromosome 24, which is under-represented in about 39% (58 out of 147) of zebrafish MPNSTs.",
-  "notes": "Re-analysis of zebrafish MPNST DNA copy number data from Zhang et al. 2013 (PMID:24009526, ref [13]); Figure 1B.",
+  "notes": "Re-analysis of zebrafish MPNST DNA copy number data from Zhang et al. 2013 (PMID:24009526, ref [13]); Figure 1B. [Otto 2026-12-28] Grounded via SRI Name Resolver (taxon=NCBITaxon:7955) & Node Normalizer (NCBIGene:100334698 zebrafish reck, MONDO:0017827 MPNST, NCBITaxon:7955). tissue_id left null (tumor identity grounded to MONDO). RTX-KG2 check (human ortholog NCBIGene:8434|MONDO:0017827): 0 matches.",
   "independence_flags": [
     "Re-analysis of DNA copy number dataset from Zhang et al. 2013 (PMID:24009526)"
   ]

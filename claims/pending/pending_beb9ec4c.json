@@ -7,15 +7,37 @@
   "source_date": "2018-05-04",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "RECK",
+    "subject_id": "NCBIGene:8434",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8434",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "beb9ec4c",
@@ -25,10 +47,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "DNA copy number analysis",
   "source_quote": "RECK is located on chromosome 9p, which is found to be under-represented in 39% (24 out of 61) of human MPNSTs [13].",
-  "notes": "Re-analysis of human MPNST DNA copy number data from Zhang et al. 2013 (PMID:24009526, ref [13]); Figure 1A.",
+  "notes": "Re-analysis of human MPNST DNA copy number data from Zhang et al. 2013 (PMID:24009526, ref [13]); Figure 1A. [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (NCBIGene:8434 RECK [NCBITaxon:9606], MONDO:0017827 MPNST, NCBITaxon:9606). tissue_id left null (tumor identity grounded to MONDO). RTX-KG2 check (NCBIGene:8434|MONDO:0017827): 0 matches.",
   "independence_flags": [
     "Re-analysis of DNA copy number dataset from Zhang et al. 2013 (PMID:24009526)"
   ]
