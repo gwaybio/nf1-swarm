@@ -14,10 +14,21 @@
   "source_tier": "primary",
   "source_quote": "Compared with primary MPTs, metastatic MPTs had roughly 2-fold higher prevalence of NF1 (45.5%: n = 10 of 22 v 18.2% n = 4 of 22, P = .05), KMT2D (25.9%: n = 7 of 27 v 10.7%: n = 3 of 28, P = .18), and RB1 (25.0%: n = 6 of 24 v 9.5%: n = 2 of 21, P = .25) mutations although these differences did not reach the level of significance.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0037003",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Unmatched primary (n = 22 evaluable for NF1) vs. metastatic (n = 22 evaluable for NF1) FFPE malignant phyllodes tumor specimens profiled by NGS. Methods (Next-Generation Sequencing): only pathogenic and likely pathogenic variants (ACMG criteria) were counted as mutations. Significance threshold defined in Methods as P < .05 (Mann-Whitney U, chi-square, or Fisher exact test). Discussion notes that primary vs. metastatic designation reflects the sequenced site rather than disease stage and specimens were not matched.",
+  "notes": "Unmatched primary (n = 22 evaluable for NF1) vs. metastatic (n = 22 evaluable for NF1) FFPE malignant phyllodes tumor specimens profiled by NGS. Methods (Next-Generation Sequencing): only pathogenic and likely pathogenic variants (ACMG criteria) were counted as mutations. Significance threshold defined in Methods as P < .05 (Mann-Whitney U, chi-square, or Fisher exact test). Discussion notes that primary vs. metastatic designation reflects the sequenced site rather than disease stage and specimens were not matched. Grounding (Otto, 2026-12-28): Claim-only (semantic_triple: null, DESIGN.md A7) because this is a non-significant subgroup prevalence comparison between metastatic and primary specimens (P = .05 vs. threshold P < .05) with no clean binary Biolink predicate. NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer); malignant phyllodes tumor -> MONDO:0037003 (SRI Name Resolver + SRI Node Normalizer; cf. MONDO:0002489 malignant breast phyllodes tumor); organism -> NCBITaxon:9606 (SRI Node Normalizer); ECO:0000180 (clinical study evidence, verified via scripts/identifier_lookups.py); assay_id left null (mixed 592-gene targeted panel / WES assay preserved in assay text). RTX-KG2 (checked 2026-12-28 via scripts/batch_ground_lookup.py): 0 existing edges for NCBIGene:4763|MONDO:0037003, NCBIGene:4763|MONDO:0002489, and NCBIGene:4763|MONDO:0005078.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +37,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
