@@ -10,7 +10,33 @@
   "source_date": "2014-02-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75393",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,17 +47,22 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue": null,
   "tissue_id": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0003857",
   "variant": null,
   "pending_id": "b8b6d005",
   "claim_text": "The ROCK inhibitor Y27632 produces a non-monotonic, biphasic peripheral F-actin bundle response in neurofibromin- and p53-deficient mouse KR158 astrocytoma cells, increasing peripheral bundles at 5 uM, decreasing them at 10 uM, and increasing them again at 20 uM.",
@@ -43,5 +74,5 @@
   "cell_type": "astrocytoma cell",
   "genotype": "C57BL/6J-Nf1−/+;Trp53−/+cis (lacking functional neurofibromin and p53)",
   "assay": "confocal fluorescence microscopy of Alexafluor 488-phalloidin-stained F-actin with artificial neural network (ANN) pixel classification",
-  "notes": "Results (Treatment of Cells with SA, ceph, OSW1, and Y27632, Fig. 6D): 18 h Y27632 treatment in KR158 cells, contrasting with the monotonic peripheral-bundle increase induced by SA, OSW1, and ceph."
+  "notes": "Results (Treatment of Cells with SA, ceph, OSW1, and Y27632, Fig. 6D): 18 h Y27632 treatment in KR158 cells, contrasting with the monotonic peripheral-bundle increase induced by SA, OSW1, and ceph. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — non-monotonic, biphasic dose-response curve on peripheral F-actin bundles has no matching Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): CHEBI:75393 (Y-27632), MONDO:0019781 (astrocytoma (excluding glioblastoma)), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), GO:0007015 (actin filament organization). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=null (KR158 absent from Cellosaurus), cell_type_id=null (tumor identity in MONDO), genotype_id=null (compound Nf1-/+;Trp53-/+cis without single MGI allele), assay_id=OBI:0003857 (confocal fluorescence microscopy assay), evidence_type=ECO:0000178 (in vivo assay evidence; verified). RTX-KG2c check (2026-12-28): 0 edges for CHEBI:75393|MONDO:0019781. Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; Biolink 4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), EBI OLS4 (OBI, ECO), NCBI Taxonomy & Cellosaurus API (via scripts/identifier_lookups.py), RTX-KG2c PloverDB."
 }
