@@ -4278,3 +4278,4 @@
 | Shah H et al. (2024) | 39385882 | 2 | 2026-12-27 | c569c68b, ff7eb15d |
 | Chand et al. (2024) | 39525348 | 4 | 2026-12-27 | fe4352ca, d6317c46, 540d9a9c, a8faf972 |
 | Liu B, Hu Z (2024) — Zhongguo Xiu Fu Chong Jian Wai Ke Za Zhi | 39433494 | 5 | 2026-12-27 | pending_02611716, pending_904cebda, pending_7012be73, pending_17294f5f, pending_67a9ef3c |
+| Shi B et al. (2024) | 39433492 | 9 | 2026-12-27 | 0033656a, e28005e4, 774c1f69, 2bed9959, dfa5c4da, b6ec29ef, 55824136, 1eeccca0, ac84d415 |
