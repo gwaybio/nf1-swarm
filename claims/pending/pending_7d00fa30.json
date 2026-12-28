@@ -13,12 +13,30 @@
   "source_date": "2021-01-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract (NCBI PMC XML restricted by publisher for PMC8169077; PMC HTML gated by reCAPTCHA; Europe PMC HTML/PDF returned 403; no local PDF in paywalled_pdfs). Abstract methods context: 'Genome sequencing of the discovery cohort (n = 273) and exome sequencing of the secondary cohort (n = 121) were conducted on germline DNA. Analyses were performed on 130 cancer susceptibility genes (CSG). Pathogenic or likely pathogenic (P/LP) variants were predicted using the American College of Medical Genetics and Genomics (ACMG) criteria.' Exact per-gene NF1 carrier count, specific NF1 variants, and cohort breakdown are not stated in the abstract; evidence_strength set to 2 (preliminary, abstract-only).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005212",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract (NCBI PMC XML restricted by publisher for PMC8169077; PMC HTML gated by reCAPTCHA; Europe PMC HTML/PDF returned 403; no local PDF in paywalled_pdfs). Abstract methods context: 'Genome sequencing of the discovery cohort (n = 273) and exome sequencing of the secondary cohort (n = 121) were conducted on germline DNA. Analyses were performed on 130 cancer susceptibility genes (CSG). Pathogenic or likely pathogenic (P/LP) variants were predicted using the American College of Medical Genetics and Genomics (ACMG) criteria.' Exact per-gene NF1 carrier count, specific NF1 variants, and cohort breakdown are not stated in the abstract; evidence_strength set to 2 (preliminary, abstract-only). [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (and nf1_core_cache) on 2026-12-27: NF1 -> NCBIGene:4763 (Gene), rhabdomyosarcoma -> MONDO:0005212 (Disease), human -> NCBITaxon:9606; evidence_type ECO:0000180 verified via identifier_lookups.py; assay_id left null (combined germline WGS and WES). RTX-KG2 edge check (NCBIGene:4763 | MONDO:0005212) returned 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "rhabdomyosarcoma",
+    "object_id": "MONDO:0005212",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "source_quote": "We identified pathogenic germline variants in CSGs previously (TP53, NF1, DICER1, mismatch repair genes), rarely (BRCA2, CBL, CHEK2, SMARCA4), or never (FGFR4) reported in RMS.",
   "curation_history": [
@@ -26,12 +44,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
