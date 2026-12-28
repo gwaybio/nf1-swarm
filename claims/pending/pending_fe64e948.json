@@ -8,17 +8,50 @@
   "source_year": 2001,
   "source_date": "2001-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002777",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002781",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis",
+    "subject_id": "MONDO:0021061",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,13 +59,13 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "trachea",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0003126",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -42,6 +75,6 @@
   "source_quote": "The case history is presented of a patient in whom an intramural tracheal neurofibroma developed, causing severe airway stenosis. The patient was treated with multiple stents over a period of 5 years because of progression of the disease and associated airflow limitation. Clinicians should be aware of this rare complication of neurofibromatosis.",
   "claim_text": "Intramural tracheal neurofibroma is a rare complication of neurofibromatosis that can cause severe airway stenosis and associated airflow limitation.",
   "claim_type": "phenotype_association",
-  "notes": "Full text unavailable, extracted from abstract (PMC1746089 XML is restricted by BMJ Publishing Group and PDF-only on PMC; no local PDF in paywalled_pdfs/). Single-patient case report (Cranshaw et al., Thorax 2001, PMID:11413361, DOI:10.1136/thorax.56.7.583; PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn). Abstract refers to 'neurofibromatosis' without subtype, while PubMed MeSH indexes this case under Neurofibromatosis 1 (complications).",
+  "notes": "Full text unavailable, extracted from abstract (PMC1746089 XML is restricted by BMJ Publishing Group and PDF-only on PMC; no local PDF in paywalled_pdfs/). Single-patient case report (Cranshaw et al., Thorax 2001, PMID:11413361, DOI:10.1136/thorax.56.7.583; PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn). Abstract refers to 'neurofibromatosis' without subtype, while PubMed MeSH indexes this case under Neurofibromatosis 1 (complications). [Otto 2026-12-28] Grounded via batch_ground_lookup.py (SRI Name Resolver, SRI Node Normalizer, nf1_core_cache) and identifier_lookups.py against live MONDO, HPO, NCBITaxon, UBERON, and ECO APIs on 2026-12-28. Grounded 'neurofibromatosis' to parent term MONDO:0021061 rather than MONDO:0018975 (NF1) to stay faithful to the abstract text (subtype unspecified in abstract; MeSH indexes NF1). Semantic triple MONDO:0021061 HAS_PHENOTYPE HP:0001067 (biolink:has_phenotype) with tissue_id UBERON:0003126 (trachea) and airway stenosis/obstruction phenotypes (HP:0002777, HP:0002781) in related_nodes. Node Normalizer canonicalizes HP:0001067->MONDO:0016755 and HP:0002777->MONDO:0002568. RTX-KG2 check via batch_ground_lookup.py returned 0 matches for MONDO:0021061|HP:0001067, MONDO:0018975|HP:0001067, MONDO:0021061|HP:0002777, and MONDO:0018975|HP:0002777.",
   "pending_id": "fe64e948"
 }

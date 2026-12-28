@@ -8,7 +8,28 @@
   "source_year": 2001,
   "source_date": "2001-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002777",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002781",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,13 +52,13 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "trachea",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0003126",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -42,6 +68,6 @@
   "source_quote": "The case history is presented of a patient in whom an intramural tracheal neurofibroma developed, causing severe airway stenosis. The patient was treated with multiple stents over a period of 5 years because of progression of the disease and associated airflow limitation. Clinicians should be aware of this rare complication of neurofibromatosis.",
   "claim_text": "A patient with progressive intramural tracheal neurofibroma causing severe airway stenosis and airflow limitation in neurofibromatosis was treated with multiple stents over a 5-year period.",
   "claim_type": "clinical_outcome",
-  "notes": "Full text unavailable, extracted from abstract (PMC1746089 XML is restricted by BMJ Publishing Group and PDF-only on PMC; no local PDF in paywalled_pdfs/). Single-patient case report (Cranshaw et al., Thorax 2001, PMID:11413361, DOI:10.1136/thorax.56.7.583; PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn). Abstract reports treatment with multiple stents over 5 years due to disease progression and associated airflow limitation; specific stent types, clinical outcome metrics, and NF1 diagnostic details are not in the abstract (PubMed MeSH indexes Neurofibromatosis 1).",
+  "notes": "Full text unavailable, extracted from abstract (PMC1746089 XML is restricted by BMJ Publishing Group and PDF-only on PMC; no local PDF in paywalled_pdfs/). Single-patient case report (Cranshaw et al., Thorax 2001, PMID:11413361, DOI:10.1136/thorax.56.7.583; PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn). Abstract reports treatment with multiple stents over 5 years due to disease progression and associated airflow limitation; specific stent types, clinical outcome metrics, and NF1 diagnostic details are not in the abstract (PubMed MeSH indexes Neurofibromatosis 1). [Otto 2026-12-28] Grounded via batch_ground_lookup.py (SRI Name Resolver, SRI Node Normalizer, nf1_core_cache) and identifier_lookups.py against live MONDO, HPO, NCBITaxon, UBERON, and ECO APIs on 2026-12-28. Grounded 'neurofibromatosis' to MONDO:0021061 (abstract does not specify subtype; MeSH indexes NF1 / MONDO:0018975). Left semantic_triple: null (claim-only per DESIGN.md A7) because the intervention is a medical device/procedure (multiple tracheal stents, not a Drug for TREATS) and describes a single-patient clinical management/outcome course. RTX-KG2 check via batch_ground_lookup.py returned 0 matches for MONDO:0021061|HP:0001067, MONDO:0018975|HP:0001067, MONDO:0021061|HP:0002777, and MONDO:0018975|HP:0002777.",
   "pending_id": "f81789ec"
 }
