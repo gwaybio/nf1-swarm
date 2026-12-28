@@ -5284,3 +5284,4 @@
 | Oksa et al. (2025) Leukemia | 40634509 | 1 | 2026-12-28 | 590dcf5a |
 | Vougiouklakis et al. (2025) | 40775459 | 4 | 2026-12-28 | 027d0e3b, 9ae14328, 4a01fb94, 21f5fc53 |
 | Zhai Y, Fearon ER, Cho KR (2025) Cancers (Basel) | 40940856 | 6 | 2026-12-28 | 1f7162fe, acc5a13a, 5c9fbafc, b777b844, a1722992, 05760cb5 |
+| Guo X, Jia W, Yang X et al. (2025) Transl Oncol | 40494174 | 2 | 2026-12-28 | pending_9d84dd3b, pending_d127f91d |
