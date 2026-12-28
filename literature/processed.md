@@ -4488,3 +4488,4 @@
 | Patel H, Chakrabarty B, Dubey R et al. (2021) — J Pediatr Neurosci | 36160611 | 2 | 2026-12-27 | 830c19b3, 907c606d |
 | Agha YH, Taleb A, Srinivasan S et al. (2021) Kans J Med | 34178247 | 5 | 2026-12-27 | pending_e7b0af90, pending_97bc5923, pending_3228cb26, pending_c9a9115e, pending_5246ffff |
 | Omar W, Ahmedou AB, Youssef O et al. (2021) — Ann Med Surg (Lond) | 34168868 | 3 | 2026-12-27 | 5c16dea8, d5f81b20, 15b48567 |
+| Barbach Y, Mernissi FZ (2021) Pan Afr Med J | 34104304 | 1 | 2026-12-27 | pending_809797f6 |
