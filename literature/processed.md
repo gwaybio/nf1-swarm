@@ -5139,3 +5139,4 @@
 | O'Donnell A, Yang SH, Sharrocks AD (2008) Mol Cell — mechanistic HeLa cell study of MAP kinase (ERK/p38/JNK) signaling to Elk-1 and p300-mediated histone acetylation at the c-fos promoter enabling recruitment of the transcription factor NFI (Nuclear Factor I) and basal transcription machinery (PMC3574235 full text read; no ErratumIn; NFI/NF1 homonym false positive — NFI refers to Nuclear Factor I transcription factor, not NF1/neurofibromin/neurofibromatosis type 1; zero NF1 mentions or cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 18374651 | 0 | 2026-12-28 | 0 claims |
 | Menon B, Sujit Kumar GS (2010) | 21808528 | 4 | 2026-12-28 | b89b037e, 817be237, 1712083b, 877fcd39 |
 | Rao et al. (2013) | 23577029 | 7 | 2026-12-28 | fef24a76, 51353282, 4636a176, ff28f031, 45dc57b3, e6b80a34, 011a3e7f |
+| Lafferty-Whyte et al. (2010) | 20920304 | 3 | 2026-12-28 | e42434c7, ba01b08c, bf078fcf |
