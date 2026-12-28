@@ -7,9 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from scripts import check_review_batch as gate
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-GATE = Path(__file__).resolve().parents[1] / "scripts" / "check_review_batch.py"
+from scripts import check_review_batch as gate  # noqa: E402
+from scripts.workflows.paper_runner import PaperRunnerConfig, process_one_paper  # noqa: E402
+
+GATE = REPO_ROOT / "scripts" / "check_review_batch.py"
 
 
 def run(review):
@@ -78,25 +83,32 @@ def test_rey_reports_ids_to_retry(response, retry, valid):
     assert (problem is None) == valid
 
 
-def _stub_env(agent):
-    """Globals the exec'd workflow body needs; shared with the coverage test below."""
-    env = {"asyncio": asyncio, "agent": agent, "gate": gate, "REPO": GATE.parents[1], "QUEUE_CLI": "", "INCLUDE_ARCHIE": True,
-           "AUTO_QUEUE_QUESTIONS": False, "prefetch_paper_text": lambda _pmid: None,
-           "Path": Path, "log": lambda *_: None, "post_issue_comment": lambda *_: None}
-    env.update({f"{r}_{k}": "" for r in ("DIRK", "OTTO", "ARCHIE", "REY") for k in ("SCHEMA", "MODEL")})
-    return env
-
-
-def process_paper(rey, archie=None, otto_status="ok", dirk_status="ok"):
-    """Run the real per-paper workflow function with stub agents and no side effects."""
-    source = (GATE.parent / "workflows" / "claim_pipeline.py").read_text()
-    body = source[source.index("async def process_one_paper"):source.index("# ── Main continuous")]
-
-    async def agent(_prompt, role, **_kwargs):
+def process_paper(
+    rey,
+    archie=None,
+    otto_status="ok",
+    dirk_status="ok",
+    *,
+    auto_queue_questions=False,
+    open_questions=None,
+    captured_prompts=None,
+):
+    """Run the real importable per-paper workflow function with stub agents and no side effects."""
+    async def agent(prompt, role, **_kwargs):
         stage = role.split()[0]
+        if captured_prompts is not None:
+            captured_prompts[stage] = prompt
         if stage == "Dirk":
-            return {"status": dirk_status, "commit_sha": "abc1234", "summary": "", "primary_pending_ids": ["A", "B"],
-                    "needs_archie": archie is not None}
+            out = {
+                "status": dirk_status,
+                "commit_sha": "abc1234",
+                "summary": "",
+                "primary_pending_ids": ["A", "B"],
+                "needs_archie": archie is not None,
+            }
+            if open_questions is not None:
+                out["open_questions"] = open_questions
+            return out
         if stage == "Otto":
             return {"status": otto_status, "commit_sha": "abc1234", "summary": ""}
         if stage == "Archie":
@@ -105,10 +117,13 @@ def process_paper(rey, archie=None, otto_status="ok", dirk_status="ok"):
             raise rey
         return {"summary": "", **rey}
 
-    env = _stub_env(agent)
-    exec(body, env)  # noqa: S102 - our own runner script, which cannot be imported
+    cfg = PaperRunnerConfig(
+        repo=GATE.parents[1],
+        include_archie=True,
+        auto_queue_questions=auto_queue_questions,
+    )
     item = {"issue_number": 0, "pmid": "1", "title": "", "paper_type": "", "local_pdf": "x"}
-    return asyncio.run(env["process_one_paper"](item))
+    return asyncio.run(process_one_paper(item, cfg=cfg, agent=agent, gate=gate))
 
 
 PARTIAL_ARCHIE = {"status": "blocked", "supported_ids": ["A"], "contradicted_ids": [], "blocked_ids": ["B"], "summary": ""}
@@ -140,21 +155,17 @@ def test_workflow_retains_unverified_rey_response():
     assert "rey" not in result["stages"]
 
 
-def test_stub_env_covers_every_global_the_workflow_uses():
-    """`process_paper` execs the real function, so a new module-level constant in
-    claim_pipeline.py silently raises NameError inside its own except block and
-    surfaces as `error:NameError`. Name the missing global instead."""
-    import ast
-    import builtins
+def test_workflow_auto_queue_questions_opt_in():
+    """Enabling auto_queue_questions adds Discussion-mining prompt instructions and preserves results."""
+    prompts_off: dict[str, str] = {}
+    res_off = process_paper(OK, auto_queue_questions=False, captured_prompts=prompts_off)
+    assert res_off["final_status"] == "completed_through_rey"
+    assert "open_questions" not in prompts_off["Dirk"]
+    assert res_off["open_questions"] == []
 
-    source = (GATE.parent / "workflows" / "claim_pipeline.py").read_text()
-    fn = ast.parse(source[source.index("async def process_one_paper"):source.index("# ── Main continuous")]).body[0]
-    assert isinstance(fn, ast.AsyncFunctionDef)
-    bound = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
-    bound |= {a.arg for a in fn.args.args}
-    bound |= {f.name for f in ast.walk(fn) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))}
-    bound |= {h.name for h in ast.walk(fn) if isinstance(h, ast.ExceptHandler) and h.name}
-    used = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
-
-    missing = sorted(used - bound - set(_stub_env(None)) - set(dir(builtins)))
-    assert missing == [], f"add to _stub_env(): {missing}"
+    prompts_on: dict[str, str] = {}
+    mined = [{"question": "Does MEK inhibition prevent optic glioma progression?", "discussion_quote": "Future trials...", "source_year": 2024}]
+    res_on = process_paper(OK, auto_queue_questions=True, open_questions=mined, captured_prompts=prompts_on)
+    assert res_on["final_status"] == "completed_through_rey"
+    assert "open_questions" in prompts_on["Dirk"]
+    assert res_on["open_questions"] == mined
