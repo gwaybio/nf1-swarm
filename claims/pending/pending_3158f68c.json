@@ -12,14 +12,36 @@
   "source_year": 2026,
   "source_date": "2026-06-08",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Immediately following Results text adds: \"In all the subjects of our cohort, CPK raised in the first months of treatment, and later returned within range in two years maximum. Interestingly, CPK values did not correlate with the appearance of muscular symptoms, neither in the patient with its highest peak.\" One patient had a brief 1-month dose reduction to 20 mg/m² twice daily due to asymptomatic CPK elevation before returning to standard dosing (Results).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003236",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Immediately following Results text adds: \"In all the subjects of our cohort, CPK raised in the first months of treatment, and later returned within range in two years maximum. Interestingly, CPK values did not correlate with the appearance of muscular symptoms, neither in the patient with its highest peak.\" One patient had a brief 1-month dose reduction to 20 mg/m² twice daily due to asymptomatic CPK elevation before returning to standard dosing (Results). | Grounded by Otto (2026-12-28) via SRI Name Resolver + Node Normalizer (CHEBI:90227, HP:0003236, MONDO:0018975, NCBITaxon:9606). RTX-KG2 edge check for CHEBI:90227|HP:0003236 returned 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Single-center prospective case series (IRCCS Burlo Garofolo, Trieste, Italy); extends and reanalyzes earlier 9-patient cohort from Baldo et al. 2020 (PMID:32533336)"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "Elevated circulating creatine kinase concentration",
+    "object_id": "HP:0003236"
+  },
   "source_tier": "primary",
   "source_quote": "The most frequent adverse event was CPK elevation, which happened in all but one patient (96%). The highest value identified was 1126 U/L (normal range 60–190 U/L), while the mean value was 390 U/L.",
   "bel_notation": null,
@@ -28,12 +50,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
