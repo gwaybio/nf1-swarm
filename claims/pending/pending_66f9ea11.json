@@ -7,18 +7,41 @@
   "source_date": "2012-05-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "retroperitoneal pararenal region",
+  "tissue_id": "UBERON:0003693",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "66f9ea11",
@@ -28,5 +51,5 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "A CT-guided fine needle biopsy (FNB) showed a benign neoplasm of peripheral nerves tissue, characterized by the presence of elongated and wavy cells positive of S-100 protein.",
   "assay": "CT-guided fine needle biopsy; S-100 protein immunohistochemistry",
-  "notes": "Single case report of a 47-year-old man with an isolated retroperitoneal pararenal neurofibroma and no signs of von Recklinghausen disease (Clinical case, paras 1-2). Preoperative CT-guided fine needle biopsy guided conservative organ-preserving surgical planning (Discussion, para 5)."
+  "notes": "Single case report of a 47-year-old man with an isolated retroperitoneal pararenal neurofibroma and no signs of von Recklinghausen disease (Clinical case, paras 1-2). Preoperative CT-guided fine needle biopsy guided conservative organ-preserving surgical planning (Discussion, para 5). | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null per DESIGN.md A7 — histopathology and IHC marker positivity in a single isolated neurofibroma case has no fitting Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): MONDO:0016755 (neurofibroma), MONDO:0016752 (benign peripheral nerve sheath tumor), HP:0001067 (Neurofibroma). Unresolved entity: 'S-100 protein' refers to the polyclonal S100 protein family (UMLS:C0027758) without isoform specificity (e.g., S100B vs S100A1), so no single Gene/Protein CURIE was assigned. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0003693 (retroperitoneal space; parent anatomical region of pararenal region), assay_id left null (CT-guided fine needle biopsy and S-100 IHC preserved in text); evidence_type=ECO:0000180 verified. Sources: SRI Name Resolver & Node Normalizer (2026-12-27), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
