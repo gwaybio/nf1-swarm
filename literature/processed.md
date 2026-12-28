@@ -4118,3 +4118,4 @@
 | Linke et al. (2020) BMC Cancer | 32948135 | 10 | 2026-12-27 | 653d28da, 157859cb, 48463ef9, f7e177fd, 49b3a76c, 6874b730, a6ba78b0, 5d0d4b02, 8be4ab45, f5ed4de4 |
 | Huang PY et al. (2023) Int J Mol Sci — FT895 impairs mitochondrial function in MPNST cells | 38203448 | 15 | 2026-12-27 | pending_2c0dc10f, pending_3c7f3a04, pending_d10e7ce9, pending_3058c114, pending_0e1dc904, pending_ea808b00, pending_1329db97, pending_7d9c68ad, pending_d686d929, pending_3e39e60d, pending_edef9602, pending_1b2f83f6, pending_69bcd938, pending_646d0feb, pending_baddf16f |
 | Hwang et al. (2020) Arch Craniofac Surg | 32126619 | 3 | 2026-12-27 | 177ca08a, 3ed3c7e9, 68d93800 |
+| Harder A (2022) — Childs Nerv Syst | 34997843 | 14 | 2026-12-27 | 0260705e, b5a4ccb1, b8b8a9a8, 7d83b9b9, d2dfc5e6, 75e4959d, bafb7e3e, 0c06ddb0, d8ba2adf, 47b0ad1e, a3d3e020, 3c177067, 32653985, ba22e1c7 |
