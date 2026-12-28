@@ -5100,3 +5100,4 @@
 | Huang et al. (2017) Oncotarget | 27852048 | 5 | 2026-12-28 | 3348e414, d4bac116, 1b1eccb8, 65b282f9, 64b6b024 |
 | Wu YH, Wang YP, Sun A et al. (2016) — J Dent Sci | 30895014 | 3 | 2026-12-28 | 3627d7ca, b30abbbd, 76f254f0 |
 | Shurell et al. (2016) Oncotarget | 27655679 | 6 | 2026-12-28 | a215704b, 43e468f5, ff5f58b0, 530ed42b, 6f9f5401, 774b6f89 |
+| Schulz A, Büttner R, Hagel C et al. (2016) Acta Neuropathol — NF2/merlin schwannoma nerve-injury microenvironment mouse model and human schwannoma TMA (no NF1 patients, models, or biology; out of scope, 0 NF1 claims) | 27236462 | 0 | 2026-12-28 | 0 claims |
