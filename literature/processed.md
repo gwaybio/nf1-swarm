@@ -4698,3 +4698,4 @@
 | Chen L et al. (2017) PNAS | 28251929 | 3 | 2026-12-28 | b64ec4ee, 183c64e9, c85eb792 |
 | Sieg et al. (2016) Cureus | 27917325 | 3 | 2026-12-28 | pending_ffde8b92, pending_939787e3, pending_77ecf455 |
 | Yap et al. (2016) — Case Rep Pathol | 27761273 | 3 | 2026-12-28 | ff2a41d3, 64e59764, 416e52a3 |
+| Bergler-Czop B, Miziołek B, Brzezińska-Wcisło L (2016) Balkan J Med Genet | 27785414 | 8 | 2026-12-28 | ec47dc63, 5855b469, 0ec6bb4b, eedd1921, be5624e5, fe999752, 902767fc, 9767262c |
