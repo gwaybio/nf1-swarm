@@ -13,23 +13,40 @@
   "source_tier": "primary",
   "source_quote": "A computed tomographic myelogram revealed a meningocele at T7-T8 (measuring 7.5 cm maximally), communicating with cerebrospinal fluid and multiple smaller meningoceles at adjacent levels.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002435",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Meningocele",
+    "object_id": "HP:0002435"
+  },
   "bel_notation": null,
-  "notes": "Single case report (Mayo Clinic Proceedings clinical image, p. 769). Patient context from paragraph 1: 'A 43-year-old man with neurofibromatosis type 1 (NF1), who presented for a routine physical examination, was found to have unilateral diminished breath sounds.' Prior CT had shown an extrapleural lesion (9 x 8 x 7 cm) suspicious for a spinal neurofibroma with cord invasion. Given the absence of symptoms, expectant management was recommended (paragraph 2).",
+  "notes": "Single case report (Mayo Clinic Proceedings clinical image, p. 769). Patient context from paragraph 1: 'A 43-year-old man with neurofibromatosis type 1 (NF1), who presented for a routine physical examination, was found to have unilateral diminished breath sounds.' Prior CT had shown an extrapleural lesion (9 x 8 x 7 cm) suspicious for a spinal neurofibroma with cord invasion. Given the absence of symptoms, expectant management was recommended (paragraph 2). | Grounded by Otto (2026-12-27): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0002435 (Meningocele; SRI Node Normalizer canonicalizes HP:0002435 to MONDO:0001147, kept HP:0002435 for HPO Phenotype schema compliance and HAS_PHENOTYPE range; HPO has no specific intrathoracic meningocele term). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0006073 (thoracic region of vertebral column), assay_id=null (no exact OBI term for computed tomographic myelogram), ECO:0000180 verified. RTX-KG2 check: 0 direct edges for MONDO:0018975|HP:0002435 and MONDO:0018975|MONDO:0001147. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thoracic spine",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0006073",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -41,6 +58,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

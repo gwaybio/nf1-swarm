@@ -13,23 +13,39 @@
   "source_tier": "primary",
   "source_quote": "A 43-year-old man with neurofibromatosis type 1 (NF1), who presented for a routine physical examination, was found to have unilateral diminished breath sounds. He had kyphoscoliosis, for which he had undergone thoracic spinal fusion and instrumentation 32 years previously.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002751",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:4000214",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Single case report (Mayo Clinic Proceedings clinical image, p. 769). Subsequent imaging revealed a large T7-T8 intrathoracic meningocele (7.5 cm maximally) and multiple smaller meningoceles at adjacent levels.",
+  "notes": "Single case report (Mayo Clinic Proceedings clinical image, p. 769). Subsequent imaging revealed a large T7-T8 intrathoracic meningocele (7.5 cm maximally) and multiple smaller meningoceles at adjacent levels. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-phenotype clinical presentation combining kyphoscoliosis with prior surgical spinal fusion/instrumentation and unilateral diminished breath sounds on physical exam; a single HAS_PHENOTYPE triple cannot hold multiple objects). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0002751 (Kyphoscoliosis), HP:4000214 (Diminished breath sounds). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0006073 (thoracic region of vertebral column), assay_id=null (preserved text 'physical examination'), ECO:0000180 verified. RTX-KG2 check: 0 direct edges for MONDO:0018975|HP:0002751 and MONDO:0018975|HP:4000214. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thoracic spine",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0006073",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -41,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

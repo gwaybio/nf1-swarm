@@ -13,23 +13,39 @@
   "source_tier": "primary",
   "source_quote": "Computed tomography identified an extrapleural lesion (9 × 8 × 7 cm) suspicious for a spinal neurofibroma with cord invasion, as well as bony erosion of thoracic vertebrae and neural foramina.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002435",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003468",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Single case report (Mayo Clinic Proceedings clinical image, p. 769). Patient context from paragraph 1: 'A 43-year-old man with neurofibromatosis type 1 (NF1), who presented for a routine physical examination'. Subsequent CT myelogram established the extrapleural lesion was a T7-T8 meningocele (7.5 cm maximally) communicating with cerebrospinal fluid rather than a spinal neurofibroma.",
+  "notes": "Single case report (Mayo Clinic Proceedings clinical image, p. 769). Patient context from paragraph 1: 'A 43-year-old man with neurofibromatosis type 1 (NF1), who presented for a routine physical examination'. Subsequent CT myelogram established the extrapleural lesion was a T7-T8 meningocele (7.5 cm maximally) communicating with cerebrospinal fluid rather than a spinal neurofibroma. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-finding CT observation combining bony erosion of thoracic vertebrae/neural foramina with an extrapleural mass initially suspicious for spinal neurofibroma, later proved to be a meningocele; spinal neurofibroma HP:0009735 intentionally omitted because it was a ruled-out differential suspicion). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0002435 (Meningocele; SRI NN canonical MONDO:0001147, kept HP:0002435 for HPO Phenotype consistency), HP:0003468 (Abnormal vertebral morphology). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002347 (thoracic vertebra), assay_id=null (preserved text 'computed tomography'), ECO:0000180 verified. RTX-KG2 check: 0 direct edges for MONDO:0018975|HP:0002435, MONDO:0018975|MONDO:0001147, and MONDO:0018975|HP:0003468. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thoracic vertebrae",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002347",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -41,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
