@@ -4323,3 +4323,4 @@
 | Al-Ali et al. (2024) | 38562267 | 4 | 2026-12-27 | 295c84bf, ad5e390c, 367388ee, 8be96534 |
 | Kondo et al. (2024) Int J Surg Case Rep | 38442676 | 3 | 2026-12-27 | 13e31447, 892ee64c, 4499e562 |
 | Pico A et al. (2024) | 38465087 | 5 | 2026-12-27 | ac25bb47, 9fd831a5, cfe121c0, 3add4827, 755b9c0d |
+| Catelas D, Sousa D, Rodrigues AP et al. (2024) BMJ Case Rep — sporadic non-NF1 bulky left thigh MPNST with proximal femur pathological fracture and lung metastases in a pregnant woman in her 40s (PMC11002337 XML full text publisher-restricted, PMC HTML reCAPTCHA-gated, Europe PMC 403, no local PDF; no ErratumIn; abstract explicitly classifies case as sporadic MPNST and mentions NF1 only in background epidemiology; MeSH lacks Neurofibromatosis 1; out of scope, 0 NF1 claims) | 38569727 | 0 | 2026-12-27 | 0 claims |
