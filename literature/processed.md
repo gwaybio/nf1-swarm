@@ -5237,3 +5237,4 @@
 | Kimura T et al. (2026) Commun Med (Lond) | 41501359 | 2 | 2026-12-28 | pending_939ad9b9, pending_4bc5c327 |
 | Korkmaz Yilmaz M et al. (2026) J Clin Med | 41598651 | 4 | 2026-12-28 | 0ed2e044, a135dd24, 0cd8ed0e, f8496ddf |
 | Baghdadi M, Hinterding H, Gehrmann T et al. (2026) | 40442464 | 13 | 2026-12-28 | 56f9f754, 6b05a041, d4dbcb84, 23d0c2c5, 8aa158fe, b188eda1, 9d19926c, 2c03c831, b78f4a6b, 1109b015, d253ce2b, 1a2e15de, 507b5bcc |
+| Diaz et al. (2026) | 41595159 | 3 | 2026-12-28 | 4c1a4eee, 3177eb70, c16b686d |
