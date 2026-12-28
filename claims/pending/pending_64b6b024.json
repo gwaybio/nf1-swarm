@@ -9,7 +9,28 @@
   "source_year": 2017,
   "source_date": "2017-01-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3418",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +42,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "pending_id": "64b6b024",
   "claim_text": "Within IDH-mutant lower-grade gliomas (TCGA LGG, n = 229 with overall survival data), NF1 mRNA expression level does not confer an overall survival advantage, indicating that the prognostic association of NF1 expression in overall lower-grade glioma is not independent of IDH mutation status.",
   "claim_type": "clinical_outcome",
   "source_quote": "When analyzed within IDH-mutant gliomas, however, NF1 and PTEN expression did not confer a survival advantage (Figure S1B), suggesting that their correlation with improved survival is associated with IDH mutation-mediated increase in gene expression.",
   "assay": "RNA-Seq V2 RSEM mRNA expression z-scores; Kaplan-Meier survival analysis with log-rank (Mantel-Cox) test",
-  "notes": "TCGA Brain Lower Grade Glioma (Provisional) IDH-mutant subgroup (n = 229 with overall survival data; Materials and Methods, 'Survival study'). Null/negative survival association within IDH-mutant gliomas (Figure S1B); contrasts with the overall LGG cohort survival correlation (Figure 1B)."
+  "notes": "TCGA Brain Lower Grade Glioma (Provisional) IDH-mutant subgroup (n = 229 with overall survival data; Materials and Methods, 'Survival study'). Null/negative survival association within IDH-mutant gliomas (Figure S1B); contrasts with the overall LGG cohort survival correlation (Figure 1B). | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null per DESIGN.md A7 — measured clinical survival outcome and null statistical association within IDH-mutant lower-grade gliomas has no faithful Biolink predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:4763 (NF1), NCBIGene:3417 (IDH1), NCBIGene:3418 (IDH2), MONDO:0021637 (low grade glioma; broader glioma MONDO:0021042). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-28): 0 existing edges for NCBIGene:4763 -> MONDO:0021637 and 0 for NCBIGene:4763 -> MONDO:0021042. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-28), NCBI Gene, MONDO, NCBI Taxonomy, UBERON, ECO (via identifier_lookups.py, 2026-12-28), RTX-KG2c PloverDB (2026-12-28)."
 }

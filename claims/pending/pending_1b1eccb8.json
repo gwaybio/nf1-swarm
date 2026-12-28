@@ -9,7 +9,28 @@
   "source_year": 2017,
   "source_date": "2017-01-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3418",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +42,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "pending_id": "1b1eccb8",
   "claim_text": "In TCGA lower-grade gliomas (n = 286; 53 IDH-wildtype, 233 IDH-mutant), somatic NF1 mutations occur almost exclusively in IDH-wildtype gliomas rather than IDH-mutant gliomas.",
   "claim_type": "genetic_association",
   "source_quote": "It should be noted that mutations of NF1 and PTEN were almost exclusive to IDH-wildtype glioma [2] (Table S1), indicating the functional importance of increased NF1 and PTEN expression in IDH-mutant glioma.",
   "assay": "whole-exome sequencing",
-  "notes": "TCGA Brain Lower Grade Glioma (Provisional) cohort (n = 286 sequenced tumors: 53 IDH-wildtype, 233 IDH-mutant; Table S1; Materials and Methods, 'Glioma data sets'). Also cites the TCGA LGG study [2] (PMID:26061751). Exact mutation counts are in supplementary Table S1 (not included in PMC full text)."
+  "notes": "TCGA Brain Lower Grade Glioma (Provisional) cohort (n = 286 sequenced tumors: 53 IDH-wildtype, 233 IDH-mutant; Table S1; Materials and Methods, 'Glioma data sets'). Also cites the TCGA LGG study [2] (PMID:26061751). Exact mutation counts are in supplementary Table S1 (not included in PMC full text). | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null per DESIGN.md A7 — subtype-specific exclusivity of somatic NF1 mutations in IDH-wildtype vs IDH-mutant lower-grade gliomas has no faithful Biolink predicate in edge_constraints.yaml v2.2 and no dedicated MONDO term for adult IDH-wildtype lower-grade glioma). Entities: NCBIGene:4763 (NF1), NCBIGene:3417 (IDH1), NCBIGene:3418 (IDH2), MONDO:0021637 (low grade glioma; broader glioma MONDO:0021042). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-28): 0 existing edges for NCBIGene:4763 -> MONDO:0021637 and 0 for NCBIGene:4763 -> MONDO:0021042. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-28), NCBI Gene, MONDO, NCBI Taxonomy, UBERON, ECO (via identifier_lookups.py, 2026-12-28), RTX-KG2c PloverDB (2026-12-28)."
 }
