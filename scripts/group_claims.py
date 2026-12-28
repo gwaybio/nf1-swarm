@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fcntl
+import gc
 import json
 import math
 import os
@@ -26,12 +28,15 @@ import re
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "2"
+CACHE_VERSION = "1"
+QUOTE_MAX_CHARS = 320
 HUB_CLAIMS = 2000     # an entity on more claims than this (NF1 itself) says nothing about relatedness
 HUB_NEIGHBORS = 60    # an entity with more triple neighbours than this is not walked through
 COMMON_TERM = 200     # similarity ignores words and entities found in more claims than this
@@ -56,10 +61,16 @@ def tokens(text):
     return [t for t in TOKEN.findall((text or "").lower()) if t not in STOP]
 
 
+def resolve_commit(rev, root=ROOT):
+    """Resolve a git revision to its full 40-character commit SHA."""
+    return subprocess.check_output(
+        ["git", "rev-parse", "--verify", "--end-of-options", f"{rev}^{{commit}}"], cwd=root, text=True
+    ).strip()
+
+
 def load(rev, root=ROOT):
     "(commit, {claim_id: record}) for the accepted claims at a revision."
-    commit = subprocess.check_output(
-        ["git", "rev-parse", "--verify", "--end-of-options", f"{rev}^{{commit}}"], cwd=root, text=True).strip()
+    commit = resolve_commit(rev, root=root)
     records = {}
     with subprocess.Popen(["git", "archive", commit, "claims/accepted"], cwd=root, stdout=subprocess.PIPE) as git:
         with tarfile.open(fileobj=git.stdout, mode="r|") as archive:
@@ -70,6 +81,9 @@ def load(rev, root=ROOT):
         if git.wait():
             raise ValueError("incomplete git archive")
     return commit, records
+
+
+_DEFAULT_LOAD = load
 
 
 class Corpus:
@@ -209,44 +223,199 @@ def clusters(c, max_size, min_similarity):
 
 
 # ---------------------------------------------------------------------------
-# Search index — cached per (commit, VERSION) under XDG_CACHE_HOME
+# Search index — cached per resolved 40-char commit SHA under /tmp (flock-protected)
 # ---------------------------------------------------------------------------
 
-def _cache_dir():
-    base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
-    d = base / "nf1-swarm" / "group_claims"
-    d.mkdir(parents=True, exist_ok=True)
-    return d
+_SLIM_RECORD_FIELDS = (
+    "claim_id",
+    "claim_text",
+    "source_title",
+    "source_pmid",
+    "source_doi",
+    "source_quote",
+    "source_year",
+    "evidence_strength",
+)
 
 
-def _load_search_index(commit):
-    """Load cached search index or return None if absent/stale."""
-    path = _cache_dir() / f"search_index_{commit}_{VERSION}.pkl"
-    if path.exists():
+def _cache_dir() -> Path:
+    base = Path(os.environ.get("NF1_SEARCH_CACHE_DIR") or "/tmp")
+    base.mkdir(parents=True, exist_ok=True)
+    return base
+
+
+def _search_cache_path(commit: str) -> Path:
+    return _cache_dir() / f"nf1_search_index_{commit[:12]}_v{CACHE_VERSION}.pkl"
+
+
+def _search_lock_path(commit: str) -> Path:
+    return _cache_dir() / f"nf1_search_index_{commit[:12]}_v{CACHE_VERSION}.lock"
+
+
+def _corpus_to_state(c: Corpus) -> dict:
+    """Serialize a slimmed Corpus to plain built-in types (immune to __main__ vs module pickle issues)."""
+    return {
+        "records": {
+            cid: {k: r.get(k) for k in _SLIM_RECORD_FIELDS if k in r}
+            for cid, r in c.records.items()
+        },
+        "entities": dict(c.entities),
+        "by_source": dict(c.by_source),
+        "by_entity": dict(c.by_entity),
+    }
+
+
+def _corpus_from_state(state: dict) -> Corpus:
+    c = Corpus.__new__(Corpus)
+    c.records = state["records"]
+    c.entities = state["entities"]
+    c.trials = {}
+    c.by_source = defaultdict(set, state["by_source"])
+    c.by_trial = defaultdict(set)
+    c.by_entity = defaultdict(set, state["by_entity"])
+    c.edges = defaultdict(list)
+    c.linked = defaultdict(set)
+    return c
+
+
+def _index_to_state(idx: "SearchIndex") -> dict:
+    """Serialize SearchIndex to a plain dict so CLI (__main__) and imported callers share one cache."""
+    return {
+        "commit": idx._commit,
+        "cache_version": idx._cache_version,
+        "ids": idx._ids,
+        "id_index": idx._id_index,
+        "bm25f_postings": idx._bm25f_postings,
+        "bm25f_doc_len": idx._bm25f_doc_len,
+        "bm25f_mean_len": idx._bm25f_mean_len,
+        "bm25f_num_docs": idx._bm25f_num_docs,
+        "svd_matrix": idx._svd_matrix,
+        "tfidf": idx._tfidf,
+        "svd": idx._svd,
+        "entity_to_idx": idx._entity_to_idx,
+        "w_csr": idx._w_csr,
+        "wt_csr": idx._wt_csr,
+        "corpus_state": _corpus_to_state(idx._c),
+    }
+
+
+def _index_from_state(state: dict) -> "SearchIndex":
+    idx = SearchIndex.__new__(SearchIndex)
+    idx._commit = state["commit"]
+    idx._cache_version = state["cache_version"]
+    idx._ids = state["ids"]
+    idx._id_index = state["id_index"]
+    idx._bm25f_postings = state["bm25f_postings"]
+    idx._bm25f_doc_len = state["bm25f_doc_len"]
+    idx._bm25f_mean_len = state["bm25f_mean_len"]
+    idx._bm25f_num_docs = state["bm25f_num_docs"]
+    idx._svd_matrix = state["svd_matrix"]
+    idx._tfidf = state["tfidf"]
+    idx._svd = state["svd"]
+    idx._entity_to_idx = state["entity_to_idx"]
+    idx._w_csr = state["w_csr"]
+    idx._wt_csr = state["wt_csr"]
+    idx._c = _corpus_from_state(state["corpus_state"])
+    return idx
+
+
+def _load_search_index(commit: str):
+    """Load cached search index or return None if absent/stale/mismatched."""
+    path = _search_cache_path(commit)
+    if path.is_file():
+        gc_was_enabled = gc.isenabled()
         try:
+            gc.disable()
             with open(path, "rb") as f:
-                return pickle.load(f)
+                state = pickle.load(f)
+            if (
+                isinstance(state, dict)
+                and state.get("commit") == commit
+                and state.get("cache_version") == CACHE_VERSION
+                and "w_csr" in state
+                and "bm25f_postings" in state
+            ):
+                return _index_from_state(state)
         except Exception:
-            path.unlink(missing_ok=True)
+            return None
+        finally:
+            if gc_was_enabled:
+                gc.enable()
     return None
 
 
-def _save_search_index(commit, idx):
-    path = _cache_dir() / f"search_index_{commit}_{VERSION}.pkl"
-    tmp = path.with_suffix(".tmp")
-    with open(tmp, "wb") as f:
-        pickle.dump(idx, f, protocol=pickle.HIGHEST_PROTOCOL)
-    tmp.replace(path)
+def _save_search_index(commit: str, idx) -> Path:
+    """Atomically write SearchIndex state to disk via unique temp file + os.replace."""
+    path = _search_cache_path(commit)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".nf1_search_index_{commit[:12]}_", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as f:
+            pickle.dump(_index_to_state(idx), f, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp_name, path)
+    except Exception:
+        Path(tmp_name).unlink(missing_ok=True)
+        raise
+    return path
 
 
-def _build_search_index(c, commit):
+def _build_search_index(c, commit: str, *, use_cache: bool = True):
     """Build and cache a SearchIndex for the corpus. Deterministic: same commit -> same index."""
+    if not use_cache:
+        return SearchIndex(c, commit=commit)
     cached = _load_search_index(commit)
     if cached is not None:
         return cached
-    idx = SearchIndex(c)
-    _save_search_index(commit, idx)
-    return idx
+    lock_path = _search_lock_path(commit)
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(lock_path, "w", encoding="utf-8") as lock_fh:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+        cached = _load_search_index(commit)
+        if cached is not None:
+            return cached
+        idx = SearchIndex(c, commit=commit)
+        _save_search_index(commit, idx)
+        return idx
+
+
+def _load_or_build_search_for_rev(rev: str, *, use_cache: bool = True, root: Path = ROOT):
+    """Resolve commit and load cached SearchIndex (+ Corpus) without re-parsing JSONs on cache hit.
+
+    Returns (commit, corpus, idx, cache_hit).
+    """
+    if load is not _DEFAULT_LOAD:
+        # Honor monkeypatched `load` in unit tests
+        commit, records = load(rev)
+        c = Corpus(records)
+        if use_cache:
+            cached = _load_search_index(commit)
+            if cached is not None:
+                return commit, c, cached, True
+        idx = _build_search_index(c, commit, use_cache=use_cache)
+        return commit, c, idx, False
+
+    commit = resolve_commit(rev, root=root)
+    if use_cache:
+        cached = _load_search_index(commit)
+        if cached is not None:
+            return commit, cached._c, cached, True
+        lock_path = _search_lock_path(commit)
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(lock_path, "w", encoding="utf-8") as lock_fh:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+            cached = _load_search_index(commit)
+            if cached is not None:
+                return commit, cached._c, cached, True
+            commit, records = load(commit, root=root)
+            c = Corpus(records)
+            idx = SearchIndex(c, commit=commit)
+            _save_search_index(commit, idx)
+            return commit, idx._c, idx, False
+
+    commit, records = load(commit, root=root)
+    c = Corpus(records)
+    idx = SearchIndex(c, commit=commit)
+    return commit, c, idx, False
 
 
 class SearchIndex:
@@ -267,7 +436,7 @@ class SearchIndex:
     signal while "this claim is about CHEBI:40303 AND MONDO:0018975" is strong signal.
     """
 
-    def __init__(self, c):
+    def __init__(self, c, commit=None):
         try:
             import numpy as np
             from sklearn.feature_extraction.text import TfidfVectorizer
@@ -280,19 +449,34 @@ class SearchIndex:
                 "Run: uv sync --extra docs"
             ) from e
 
+        self._commit = commit
+        self._cache_version = CACHE_VERSION
         self._ids = sorted(c.records, key=number)   # stable order
         self._id_index = {cid: i for i, cid in enumerate(self._ids)}
         n = len(self._ids)
 
+        # --- BM25F inverted index (claim_text 1x + source_title 3x) ---
+        postings: dict[str, list[tuple[str, int]]] = defaultdict(list)
+        doc_len: dict[str, int] = {}
+        texts: list[str] = []
+        for cid in self._ids:
+            r = c.records[cid]
+            ct_tokens = tokens(r.get("claim_text"))
+            tt_tokens = tokens(r.get("source_title"))
+            texts.append(" ".join(ct_tokens + tt_tokens))
+            combined = Counter(ct_tokens)
+            for term, cnt in Counter(tt_tokens).items():
+                combined[term] += int(round(cnt * 3.0))
+            doc_len[cid] = combined.total()
+            for term, tf in combined.items():
+                postings[term].append((cid, tf))
+        self._bm25f_postings = dict(postings)
+        self._bm25f_doc_len = doc_len
+        self._bm25f_mean_len = sum(doc_len.values()) / max(1, len(doc_len))
+        self._bm25f_num_docs = len(doc_len)
+
         # --- Semantic index: TF-IDF + TruncatedSVD ---
-        texts = [
-            " ".join(tokens(
-                (c.records[cid].get("claim_text") or "") + " " +
-                (c.records[cid].get("source_title") or "")
-            ))
-            for cid in self._ids
-        ]
-        # max_features keeps runtime sane on 33k docs; min_df=2 drops hapax tokens
+        # max_features keeps runtime sane on 38k+ docs; min_df=2 drops hapax tokens
         tfidf = TfidfVectorizer(max_features=50_000, min_df=2, sublinear_tf=True)
         X = tfidf.fit_transform(texts)
         n_comp = min(SVD_COMPONENTS, X.shape[1] - 1)
@@ -302,27 +486,53 @@ class SearchIndex:
         self._tfidf = tfidf
         self._svd = svd
 
-        # --- Graph index: bipartite claim-entity graph with specificity weights ---
-        # Build a dict: claim_idx -> [(entity, weight), ...]
-        # and entity -> [claim_idx, ...]
+        # --- Graph index: sparse bipartite claim-entity matrix with specificity weights ---
+        from scipy.sparse import csr_matrix
+
         entity_to_claims = defaultdict(list)
         for i, cid in enumerate(self._ids):
             for ent in c.entities[cid]:
                 entity_to_claims[ent].append(i)
-        # Build adjacency: claim node i <-> entity node. Use specificity weight.
-        # We store the graph as: for each claim idx, list of (entity, w) pairs
-        # and reverse mapping entity -> [(claim_idx, w), ...]
-        self._entity_to_claims = {}  # entity -> [(claim_idx, weight)]
-        self._claim_entities = [[] for _ in range(n)]  # claim_idx -> [(entity, weight)]
+        ent_list = sorted(entity_to_claims)
+        self._entity_to_idx = {ent: j for j, ent in enumerate(ent_list)}
+        rows: list[int] = []
+        cols: list[int] = []
+        vals: list[float] = []
         total_claims = len(self._ids)
-        for ent, cidxs in entity_to_claims.items():
+        for j, ent in enumerate(ent_list):
+            cidxs = entity_to_claims[ent]
             w = math.log((total_claims + 1) / (len(cidxs) + 1))  # IDF specificity
-            self._entity_to_claims[ent] = [(ci, w) for ci in cidxs]
-            for ci in cidxs:
-                self._claim_entities[ci].append((ent, w))
+            rows.extend(cidxs)
+            cols.extend([j] * len(cidxs))
+            vals.extend([w] * len(cidxs))
+        n_ent = len(ent_list)
+        self._w_csr = csr_matrix(
+            (np.asarray(vals, dtype=np.float64), (np.asarray(rows, dtype=np.int32), np.asarray(cols, dtype=np.int32))),
+            shape=(n, n_ent),
+        )
+        self._wt_csr = self._w_csr.T.tocsr()
 
-        # Keep a reference for PPR entity seed extraction
-        self._c = c
+        # Keep a slimmed corpus copy so cache hits skip git archive + 38k JSON parses
+        self._c = _corpus_from_state(_corpus_to_state(c))
+
+    def bm25f_scores(self, query_text):
+        """Return BM25F lexical scores using precomputed postings (exact parity with _text_bm25f)."""
+        wanted = set(tokens(query_text))
+        if not wanted:
+            return []
+        scores = defaultdict(float)
+        mean = self._bm25f_mean_len
+        num_docs = self._bm25f_num_docs
+        doc_len = self._bm25f_doc_len
+        for term in sorted(wanted):
+            hits = self._bm25f_postings.get(term)
+            if not hits:
+                continue
+            n = len(hits)
+            idf = math.log((num_docs - n + 0.5) / (n + 0.5) + 1)
+            for cid, tf in hits:
+                scores[cid] += idf * tf * 2.5 / (tf + 1.5 * (0.25 + 0.75 * doc_len[cid] / mean))
+        return [(x, f"score {s:.2f}") for x, s in sorted(scores.items(), key=lambda kv: (-round(kv[1], 6), number(kv[0])))]
 
     def semantic_scores(self, query_text):
         """Return list of (claim_id, cosine_score) sorted by score desc, then claim number asc."""
@@ -368,51 +578,37 @@ class SearchIndex:
             if cid in self._id_index:
                 seed_set.add(self._id_index[cid])
         # Also add all claims that mention any seed entity
+        wt = self._wt_csr
         for ent in seed_entities:
-            for ci, _w in self._entity_to_claims.get(ent, []):
-                seed_set.add(ci)
+            eidx = self._entity_to_idx.get(ent)
+            if eidx is not None:
+                start, end = wt.indptr[eidx], wt.indptr[eidx + 1]
+                seed_set.update(int(ci) for ci in wt.indices[start:end])
 
         if not seed_set:
             return []
 
-        v = np.zeros(n, dtype=float)
+        v = np.zeros(n, dtype=np.float64)
         for ci in seed_set:
             v[ci] = 1.0
         v /= v.sum()
 
-        # Power iteration for PPR on bipartite claim-entity graph
-        # r_t+1 = alpha * T @ r_t + (1-alpha) * v
-        # where T is the row-normalised claim->entity->claim transition matrix.
-        # We do this implicitly:
-        #   1. entity_signal[ent] = sum over claims of r[claim_idx] * edge_weight(claim, ent)
-        #   2. claim_signal[i] = sum over entities of entity_signal[ent] * edge_weight(i, ent)
-        #   3. row-normalise claim_signal
+        # Power iteration for PPR on bipartite claim-entity graph (sparse BLAS, exact parity)
         alpha = PPR_ALPHA
         r = v.copy()
+        w_csr = self._w_csr
         for _ in range(20):   # 20 iterations is well past convergence for PPR
-            # Step 1: propagate claim signal to entities
-            entity_signal = {}
-            for ci in range(n):
-                if r[ci] == 0:
-                    continue
-                for ent, w in self._claim_entities[ci]:
-                    entity_signal[ent] = entity_signal.get(ent, 0.0) + r[ci] * w
-            # Normalise entity signals
-            total_ent = sum(entity_signal.values())
-            if total_ent > 0:
-                for ent in entity_signal:
-                    entity_signal[ent] /= total_ent
+            entity_signal = wt @ r
+            total_ent = float(entity_signal.sum())
+            if total_ent > 0.0:
+                entity_signal /= total_ent
 
-            # Step 2: propagate entity signal back to claims
-            new_r = np.zeros(n, dtype=float)
-            for ent, esig in entity_signal.items():
-                for ci, w in self._entity_to_claims.get(ent, []):
-                    new_r[ci] += esig * w
-            total_r = new_r.sum()
-            if total_r > 0:
+            new_r = w_csr @ entity_signal
+            total_r = float(new_r.sum())
+            if total_r > 0.0:
                 new_r /= total_r
 
-            r = alpha * new_r + (1 - alpha) * v
+            r = alpha * new_r + (1.0 - alpha) * v
 
         pairs = sorted(
             ((float(r[i]), self._ids[i]) for i in range(n) if r[i] > 0),
@@ -582,18 +778,32 @@ def _interleave_by_paper(c, ranked_ids, per_round=2):
     return out
 
 
-def search(c, query, commit, explicit_entities=(), lexical_top=200, root=ROOT):
+def _trim_quote(quote: str | None, max_len: int = QUOTE_MAX_CHARS) -> str:
+    """Trim a source_quote cleanly to <= max_len characters without mid-word cuts when possible."""
+    q = (quote or "").strip()
+    if len(q) <= max_len:
+        return q
+    cut = q[: max_len - 1]
+    if " " in cut:
+        head, _ = cut.rsplit(" ", 1)
+        if len(head) >= max_len // 2:
+            cut = head
+    return cut.rstrip(" ,;:-") + "…"
+
+
+def search(c, query, commit, explicit_entities=(), lexical_top=200, root=ROOT, *, idx=None, use_cache=True):
     """Fused retrieval: Lexical (BM25) + Semantic (TF-IDF/SVD) + Graph (PPR) + Grounded Entity/Sibling.
 
     Fused with Reciprocal Rank Fusion (score = sum(1/(60+rank))). Grounded query entities
     (via --entity or entity_names.csv) seed PPR, boost matching claims and same-paper siblings,
     and surface ungrounded siblings as `grounding_gaps`.
     """
-    # Signal 1: Title-weighted Lexical (BM25F, 3x title boost)
-    lex = _text_bm25f(c, query, title_boost=3.0)   # [(claim_id, "score N.NN"), ...]
+    # Build or load cached SearchIndex (includes precomputed BM25F postings, SVD, and entity graph)
+    if idx is None:
+        idx = _build_search_index(c, commit, use_cache=use_cache)
 
-    # Signal 2 & 3: Semantic + Graph (needs index)
-    idx = _build_search_index(c, commit)
+    # Signal 1: Title-weighted Lexical (BM25F, 3x title boost)
+    lex = idx.bm25f_scores(query) if hasattr(idx, "bm25f_scores") else _text_bm25f(c, query, title_boost=3.0)
 
     # Signal 2: Semantic (TF-IDF + SVD)
     sem = [(cid, score) for cid, score in idx.semantic_scores(query)]
@@ -654,19 +864,98 @@ def main(argv=None):
     p.add_argument("--max-size", type=int, default=25, help="cluster: most claims in one group")
     p.add_argument("--min-papers", type=int, default=1, help="cluster: only groups drawing on this many papers")
     p.add_argument("--min-similarity", type=float, default=0.2, help="cluster: weakest link allowed, 0 to 1")
+    p.add_argument(
+        "--with-quotes",
+        action="store_true",
+        help="search: attach trimmed source_quote (<=320 chars), source_pmid, source_year, and evidence_strength to each hit",
+    )
+    p.add_argument(
+        "--no-cache",
+        action="store_true",
+        help="search: bypass disk search-index cache and rebuild fresh",
+    )
+    p.add_argument(
+        "--warm-cache",
+        action="store_true",
+        help="search: build/verify the cached search index for --rev and exit 0",
+    )
     a = p.parse_args(argv)
     if a.limit < 1 or a.offset < 0:
         p.error("--limit must be at least 1 and --offset at least 0")
     needs = {"study": a.claim, "paths": a.claim, "similar": a.claim,
              "text": a.query and tokens(a.query),
-             "search": a.query and tokens(a.query),
+             "search": bool(a.warm_cache) or bool(a.query and tokens(a.query)),
              "entities": bool(a.claim) != bool(a.entity), "cluster": True}
     if not needs[a.method]:
         p.error({
             "text": "text needs --query with a searchable word",
-            "search": "search needs --query with a searchable word",
+            "search": "search needs --query with a searchable word (or --warm-cache)",
             "entities": "entities needs either --claim or --entity",
         }.get(a.method, f"{a.method} needs --claim"))
+
+    if a.method == "search":
+        t0 = time.monotonic()
+        try:
+            commit, c, idx, cache_hit = _load_or_build_search_for_rev(a.rev, use_cache=not a.no_cache)
+        except (ValueError, OSError, subprocess.CalledProcessError, tarfile.TarError) as exc:
+            p.error(str(exc))
+        if a.warm_cache:
+            elapsed = time.monotonic() - t0
+            out = {
+                "method": "search",
+                "version": VERSION,
+                "revision": commit,
+                "warm_cache": True,
+                "cache_hit": cache_hit,
+                "cache_path": str(_search_cache_path(commit)),
+                "claims_indexed": len(idx._ids),
+                "wall_seconds": round(elapsed, 2),
+            }
+            json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
+            print()
+            return
+        used = {
+            "claim": a.claim,
+            "entity": a.entity,
+            "query": a.query,
+            "limit": a.limit,
+            "offset": a.offset,
+            "with_quotes": a.with_quotes,
+        }
+        out = {"method": a.method, "version": VERSION, "revision": commit, "arguments": {k: v for k, v in used.items() if v}}
+        found, signals = search(c, a.query, commit, explicit_entities=a.entity, idx=idx, use_cache=not a.no_cache)
+        elapsed = time.monotonic() - t0
+        out["total"] = len(found)
+        out["wall_seconds"] = round(elapsed, 2)
+        if signals.get("grounded_entities"):
+            out["grounded_entities"] = signals["grounded_entities"]
+        if signals.get("grounding_gaps"):
+            out["grounding_gaps"] = signals["grounding_gaps"][:50]
+        if len(found) > a.offset + a.limit:
+            out["truncated"] = (
+                f"returned {a.limit} of {len(found)} (offset {a.offset}); "
+                f"raise --limit or narrow the query"
+            )
+        claims_out = []
+        for x, why in found[a.offset:a.offset + a.limit]:
+            rec = c.records[x]
+            hit = {
+                "claim_id": x,
+                "paper": c.paper(x),
+                "why": why,
+                "claim_text": rec["claim_text"],
+            }
+            if a.with_quotes:
+                hit["source_quote"] = _trim_quote(rec.get("source_quote"), QUOTE_MAX_CHARS)
+                hit["source_pmid"] = rec.get("source_pmid")
+                hit["source_year"] = rec.get("source_year")
+                hit["evidence_strength"] = rec.get("evidence_strength")
+            claims_out.append(hit)
+        out["claims"] = claims_out
+        json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
+        print()
+        return
+
     try:
         commit, records = load(a.rev)
     except (ValueError, OSError, subprocess.CalledProcessError, tarfile.TarError) as exc:
@@ -686,24 +975,6 @@ def main(argv=None):
         out["total"] = len(found)
         out["clusters"] = [{"claims": g, "papers": len({c.paper(x) for x in g}),
                             "first_claim": c.records[g[0]]["claim_text"]} for g in found[a.offset:a.offset + a.limit]]
-    elif a.method == "search":
-        t0 = time.monotonic()
-        found, signals = search(c, a.query, commit, explicit_entities=a.entity)
-        elapsed = time.monotonic() - t0
-        out["total"] = len(found)
-        out["wall_seconds"] = round(elapsed, 2)
-        if signals.get("grounded_entities"):
-            out["grounded_entities"] = signals["grounded_entities"]
-        if signals.get("grounding_gaps"):
-            out["grounding_gaps"] = signals["grounding_gaps"][:50]
-        if len(found) > a.offset + a.limit:
-            out["truncated"] = (
-                f"returned {a.limit} of {len(found)} (offset {a.offset}); "
-                f"raise --limit or narrow the query"
-            )
-        out["claims"] = [{"claim_id": x, "paper": c.paper(x), "why": why,
-                          "claim_text": c.records[x]["claim_text"]}
-                         for x, why in found[a.offset:a.offset + a.limit]]
     else:
         if a.method == "similar":
             found = [(x, f"similarity {score:.2f}") for score, x in Similarity(c).nearest(a.claim)]

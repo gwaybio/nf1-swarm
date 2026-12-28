@@ -322,3 +322,92 @@ def test_search_command_no_truncated_when_within_limit(monkeypatch, capsys, tmp_
     g.main(["search", "--query", "lovastatin", "--limit", "9999"])
     out = json.loads(capsys.readouterr().out)
     assert "truncated" not in out
+
+
+def test_search_with_quotes_flag_and_trimming(monkeypatch, capsys, tmp_path):
+    """--with-quotes attaches trimmed source_quote (<=320 chars), source_pmid, source_year, evidence_strength; default omits them."""
+    long_quote = ("Lovastatin did not improve visual spatial learning in NF1 children. " * 10).strip()
+    assert len(long_quote) > 320
+    rich_records = {
+        "C1": {
+            **RECORDS["C1"],
+            "source_quote": long_quote,
+            "source_pmid": "PMID:18628702",
+            "source_year": 2008,
+            "evidence_strength": "high",
+        },
+        "C2": {
+            **RECORDS["C2"],
+            "source_quote": "Short verbatim quote.",
+            "source_pmid": "PMID:18628702",
+            "source_year": 2008,
+            "evidence_strength": "moderate",
+        },
+        "C3": {
+            **RECORDS["C3"],
+            "source_quote": "Reanalysis quote.",
+            "source_pmid": "PMID:24088225",
+            "source_year": 2013,
+            "evidence_strength": "moderate",
+        },
+    }
+    monkeypatch.setattr(g, "load", lambda rev: ("1" * 40, rich_records))
+    monkeypatch.setattr(g, "_cache_dir", lambda: tmp_path)
+
+    # Default (no --with-quotes): backward-compatible 4 keys only
+    g.main(["search", "--query", "lovastatin attention", "--limit", "5"])
+    out_default = json.loads(capsys.readouterr().out)
+    assert out_default["claims"]
+    for item in out_default["claims"]:
+        assert set(item.keys()) == {"claim_id", "paper", "why", "claim_text"}
+
+    # With --with-quotes: extra fields present and quote cleanly trimmed <= 320 chars
+    g.main(["search", "--query", "lovastatin attention", "--limit", "5", "--with-quotes"])
+    out_quotes = json.loads(capsys.readouterr().out)
+    assert out_quotes["arguments"]["with_quotes"] is True
+    by_id = {item["claim_id"]: item for item in out_quotes["claims"]}
+    assert "C1" in by_id
+    c1 = by_id["C1"]
+    assert len(c1["source_quote"]) <= 320
+    assert c1["source_quote"].endswith("…")
+    assert c1["source_pmid"] == "PMID:18628702"
+    assert c1["source_year"] == 2008
+    assert c1["evidence_strength"] == "high"
+    assert by_id["C2"]["source_quote"] == "Short verbatim quote."
+    # Ranking must be identical with or without --with-quotes
+    assert [x["claim_id"] for x in out_default["claims"]] == [x["claim_id"] for x in out_quotes["claims"]]
+
+
+def test_search_warm_cache_and_no_cache_parity(monkeypatch, capsys, tmp_path):
+    """--warm-cache builds/verifies the cache file and cached search matches --no-cache 100%."""
+    commit = "2" * 40
+    monkeypatch.setattr(g, "load", lambda rev: (commit, RECORDS))
+    monkeypatch.setattr(g, "_cache_dir", lambda: tmp_path)
+
+    # Cold warm-cache
+    g.main(["search", "--rev", "HEAD", "--warm-cache"])
+    warm1 = json.loads(capsys.readouterr().out)
+    assert warm1["warm_cache"] is True
+    assert warm1["cache_hit"] is False
+    assert warm1["revision"] == commit
+    assert warm1["claims_indexed"] == len(RECORDS)
+    cache_file = tmp_path / f"nf1_search_index_{commit[:12]}_v{g.CACHE_VERSION}.pkl"
+    assert cache_file.is_file()
+
+    # Warm warm-cache (cache hit)
+    g.main(["search", "--rev", "HEAD", "--warm-cache"])
+    warm2 = json.loads(capsys.readouterr().out)
+    assert warm2["cache_hit"] is True
+
+    # Cached search vs --no-cache search parity
+    g.main(["search", "--query", "lovastatin attention", "--limit", "10"])
+    cached_out = json.loads(capsys.readouterr().out)
+    g.main(["search", "--query", "lovastatin attention", "--limit", "10", "--no-cache"])
+    nocache_out = json.loads(capsys.readouterr().out)
+    assert cached_out["claims"] == nocache_out["claims"]
+    assert cached_out["total"] == nocache_out["total"]
+
+    # BM25F precomputed postings exact parity with _text_bm25f
+    c = g.Corpus(RECORDS)
+    idx = g.SearchIndex(c, commit=commit)
+    assert idx.bm25f_scores("lovastatin attention") == g._text_bm25f(c, "lovastatin attention", title_boost=3.0)

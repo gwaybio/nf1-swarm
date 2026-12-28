@@ -475,3 +475,22 @@ def test_accept_assertion_concurrent_multi_worktree_no_collisions(tmp_path: Path
 
     counter_file = main_repo / ".git" / rai.COUNTER_FILENAME
     assert json.loads(counter_file.read_text(encoding="utf-8")) == {"A": 12, "AR": 0}
+
+
+def test_assertion_pipeline_speed_optimizations_wiring():
+    wf_path = REPO_ROOT / "scripts" / "workflows" / "assertion_pipeline.py"
+    src = wf_path.read_text(encoding="utf-8")
+
+    # Default model tiers must remain unchanged (stan_model stays "inherit")
+    assert 'STAN_MODEL = str(args.get("stan_model") or "inherit").strip()' in src
+    # Optimization #1: pre-warm group_claims cache once before parallel pool
+    assert "--warm-cache" in src
+    # Optimization #2: single-commit scratch draft flow (Stan read-only, scratch dir cleanup)
+    assert "/tmp/nf1_assertions_{RUN_ID}" in src
+    assert '"draft_path"' in src
+    assert "shutil.rmtree(SCRATCH_DIR, ignore_errors=True)" in src
+    # Optimization #4: inline quotes on group_claims.py search
+    assert "--with-quotes" in src
+    # Optimization #5: link accepted assertion_id back onto backlog.jsonl and skip linked rows
+    assert "link-assertions" in src
+    assert 'not r.get("assertion_id")' in src

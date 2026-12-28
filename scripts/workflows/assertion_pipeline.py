@@ -47,6 +47,7 @@ import asyncio
 import importlib.util
 import json
 import random
+import shutil
 import subprocess
 import sys
 import uuid
@@ -143,7 +144,7 @@ def load_ready_questions(
                 missing.append(qid)
         return selected[:max_questions], missing
 
-    ready = [r for r in all_rows if r.get("status") == "ready"]
+    ready = [r for r in all_rows if r.get("status") == "ready" and not r.get("assertion_id")]
     ready.sort(
         key=lambda r: (
             -int(r.get("corpus_claim_count") or 0),
@@ -176,6 +177,7 @@ STAN_SCHEMA = {
         "status": {"type": "string", "enum": ["proposed", "revised", "blocked", "skipped"]},
         "question_id": {"type": "string"},
         "pending_id": {"type": ["string", "null"]},
+        "draft_path": {"type": ["string", "null"]},
         "verdict": {
             "type": ["string", "null"],
             "enum": ["established", "supported", "conflicting", "refuted", "insufficient", None],
@@ -184,7 +186,16 @@ STAN_SCHEMA = {
         "commit_sha": {"type": ["string", "null"]},
         "summary": {"type": "string"},
     },
-    "required": ["status", "question_id", "pending_id", "verdict", "independent_study_count", "commit_sha", "summary"],
+    "required": [
+        "status",
+        "question_id",
+        "pending_id",
+        "draft_path",
+        "verdict",
+        "independent_study_count",
+        "commit_sha",
+        "summary",
+    ],
 }
 
 AGNES_SCHEMA = {
@@ -236,7 +247,7 @@ REY_TIEBREAKER_SCHEMA = {
 }
 
 
-def build_stan_propose_prompt(item: dict, *, corpus_commit: str, wt: str, branch: str, suffix: str) -> str:
+def build_stan_propose_prompt(item: dict, *, corpus_commit: str, pending_id: str, draft_path: str) -> str:
     qid = item["question_id"]
     question = item["question"]
     hints = format_entity_hints(item)
@@ -253,26 +264,26 @@ def build_stan_propose_prompt(item: dict, *, corpus_commit: str, wt: str, branch
         f"- Trigger: `{trigger}` (source PMID: `{source_pmid}`)\n"
         f"- Discussion quote: {quote}\n"
         f"- Otto entity hints (QUERY HINTS ONLY — do not restrict retrieval to these): {hints}\n"
-        f"- Pinned `corpus_commit`: `{corpus_commit}`\n\n"
-        f"## Procedure\n"
-        f"1. Create an isolated worktree (never edit `{REPO}`):\n"
-        f"   `scripts/new_worktree.sh stan {branch} {suffix} --base {corpus_commit}`\n"
-        f"   Work strictly inside `{wt}`.\n"
-        f"2. Run mandatory H8 primary retrieval pinned at `{corpus_commit}`:\n"
-        f"   `uv run python scripts/group_claims.py search --rev {corpus_commit} --query \"...\" [--entity CURIE ...]`\n"
+        f"- Pinned `corpus_commit`: `{corpus_commit}`\n"
+        f"- Assigned `pending_id`: `{pending_id}`\n"
+        f"- Scratch draft path: `{draft_path}`\n\n"
+        f"## Procedure (Read-Only Repo — ZERO git worktree / commit / push)\n"
+        f"1. Do **NOT** create a git worktree, do **NOT** edit `{REPO}`, and do **NOT** commit or push. "
+        f"Run read-only retrieval against `{REPO}` pinned at `{corpus_commit}`.\n"
+        f"2. Run mandatory H8 primary retrieval pinned at `{corpus_commit}` (with inline quotes):\n"
+        f"   `uv run python scripts/group_claims.py search --rev {corpus_commit} --with-quotes --query \"...\" [--entity CURIE ...]`\n"
         f"   Use Otto's `target_entities` as query hints only; also run at least one distinct adversarial `counter_search` "
         f"(different query/args searching for null, opposing, or qualifying evidence).\n"
-        f"3. Read full claim records via `uv run python scripts/evidence_packet.py --rev {corpus_commit} <IDs...>`.\n"
+        f"3. Read full claim records for key/cited claims via `uv run python scripts/evidence_packet.py --rev {corpus_commit} <IDs...>`.\n"
         f"   Never cite unaccepted or secondary claims, never invent PMIDs/numbers from memory, and never add `confidence_score`.\n"
-        f"4. Synthesize the Assertion JSON and write it via `reserve_assertion_id.propose_assertion(...)` (creating "
-        f"`assertions/pending/pending_<8hex>.json`) with `derivation.corpus_commit = \"{corpus_commit}\"` and complete "
-        f"`tools_run` + `claims_read`.\n"
-        f"5. Validate with H2: `uv run python scientific-governance/claim-validation-harness/assertion_validator.py assertions/pending/<pending_id>.json` (must PASS).\n"
-        f"6. Commit (`UV_FROZEN=1 git add assertions/pending/<pending_id>.json && UV_FROZEN=1 git commit -m \"feat(assertions): propose <pending_id> for {qid}\\n\\nCo-authored-by: Gregory Way <gregory.way@gmail.com>\"`) "
-        f"and push via:\n"
-        f"   `uv run python {QUEUE_CLI} push-worktree --worktree {wt} --remove`\n"
-        f"7. Never accept your own Assertion, never edit claims, never touch PR-protected paths, and never use `@` handles.\n"
-        f"Return your structured result via `finish`."
+        f"4. Synthesize the Assertion JSON and write it directly to `{draft_path}` with:\n"
+        f"   - `assertion_id`: `\"{pending_id}\"`\n"
+        f"   - `status`: `\"pending\"`\n"
+        f"   - `derivation.corpus_commit`: `\"{corpus_commit}\"` and complete `tools_run` + `claims_read`\n"
+        f"   - `curation_history`: `[{{\"event\": \"proposed\", \"agent\": \"Stan\", \"date\": \"YYYY-MM-DD\", \"note\": \"...\"}}]`\n"
+        f"5. Validate with H2: `uv run python scientific-governance/claim-validation-harness/assertion_validator.py {draft_path}` (must PASS).\n"
+        f"6. Never accept your own Assertion, never edit claims, never touch PR-protected paths, and never use `@` handles.\n"
+        f"Return your structured result via `finish` with `pending_id: \"{pending_id}\"`, `draft_path: \"{draft_path}\"`, and `commit_sha: null`."
     )
 
 
@@ -280,12 +291,10 @@ def build_stan_revise_prompt(
     item: dict,
     *,
     pending_id: str,
+    draft_path: str,
     corpus_commit: str,
     feedback: str,
     archie_note: str,
-    wt: str,
-    branch: str,
-    suffix: str,
 ) -> str:
     qid = item["question_id"]
     archie_block = f"- Archie H9 premise-check result: {archie_note}\n" if archie_note else ""
@@ -295,22 +304,21 @@ def build_stan_revise_prompt(
         f"`{REPO}/.hermes/agentic_harness/skills/role_skills/stan/nf1-assess-evidence/SKILL.md`, and follow `AGENTS.md`.\n\n"
         f"## Revision Context\n"
         f"- Question: {item['question']}\n"
-        f"- Pending file: `assertions/pending/{pending_id}.json`\n"
+        f"- Scratch draft file: `{draft_path}`\n"
         f"- Pinned `corpus_commit`: `{corpus_commit}`\n"
         f"- Agnes feedback: {feedback}\n"
         f"{archie_block}\n"
-        f"## Procedure\n"
-        f"1. Create a fresh worktree from `origin/main`:\n"
-        f"   `git fetch origin main && scripts/new_worktree.sh stan {branch} {suffix} --base origin/main`\n"
-        f"   Work strictly inside `{wt}`.\n"
-        f"2. Address every substantive point in Agnes's feedback using `group_claims.py search --rev {corpus_commit}` "
-        f"and `evidence_packet.py --rev {corpus_commit}` as needed. Update `assertions/pending/{pending_id}.json` in place "
-        f'and append a `{{"event": "revised", "agent": "Stan", "date": "YYYY-MM-DD", "note": "..."}}` entry to `curation_history`.\n'
-        f"3. Re-validate with H2: `uv run python scientific-governance/claim-validation-harness/assertion_validator.py assertions/pending/{pending_id}.json` (must PASS).\n"
-        f"4. Commit (`UV_FROZEN=1 git commit` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`) and push via:\n"
-        f"   `uv run python {QUEUE_CLI} push-worktree --worktree {wt} --remove`\n"
+        f"## Procedure (Read-Only Repo — ZERO git worktree / commit / push)\n"
+        f"1. Do **NOT** create a git worktree, do **NOT** edit `{REPO}`, and do **NOT** commit or push.\n"
+        f"2. Read `{draft_path}` and address every substantive point in Agnes's feedback using "
+        f"`uv run python scripts/group_claims.py search --rev {corpus_commit} --with-quotes ...` "
+        f"and `uv run python scripts/evidence_packet.py --rev {corpus_commit} ...` as needed.\n"
+        f"3. Update `{draft_path}` in place and append BOTH curation_history events:\n"
+        f'   - `{{"event": "returned", "agent": "Agnes", "date": "YYYY-MM-DD", "note": "<concise summary of Agnes feedback>"}}`\n'
+        f'   - `{{"event": "revised", "agent": "Stan", "date": "YYYY-MM-DD", "note": "<what changed>"}}`\n'
+        f"4. Re-validate with H2: `uv run python scientific-governance/claim-validation-harness/assertion_validator.py {draft_path}` (must PASS).\n"
         f"5. Never accept your own Assertion, never edit claims, and never use `@` handles.\n"
-        f"Return your structured result via `finish` with `status: \"revised\"`."
+        f"Return your structured result via `finish` with `status: \"revised\"`, `pending_id: \"{pending_id}\"`, `draft_path: \"{draft_path}\"`, and `commit_sha: null`."
     )
 
 
@@ -318,8 +326,10 @@ def build_agnes_prompt(
     item: dict,
     *,
     pending_id: str,
+    draft_path: str,
     corpus_commit: str,
     round_num: int,
+    will_escalate_to_rey: bool,
     archie_note: str,
     wt: str,
     branch: str,
@@ -327,40 +337,56 @@ def build_agnes_prompt(
 ) -> str:
     qid = item["question_id"]
     archie_block = f"- Archie H9 premise-check result: {archie_note}\n" if archie_note else ""
+    if round_num == 1 or will_escalate_to_rey:
+        return_instructions = (
+            f"   - **`return`**: If there are substantive evidence/reasoning gaps Stan should fix, do **NOT** create a git worktree "
+            f"and do **NOT** commit or push. Simply return `decision: \"return\"`, a detailed `return_or_reject_reason`, and `commit_sha: null` "
+            f"(Stan will revise `{draft_path}` in-place).\n"
+        )
+    else:
+        return_instructions = (
+            f"   - **`return`**: If substantive gaps still remain on Round 2, create ONE worktree "
+            f"(`git fetch origin main && scripts/new_worktree.sh agnes {branch} {suffix} --base origin/main`), "
+            f"copy `{draft_path}` to `{wt}/assertions/pending/{pending_id}.json`, run "
+            f"`uv run python scripts/reserve_assertion_id.py return {pending_id} --agent Agnes --reason \"...\"`, "
+            f"commit (`UV_FROZEN=1 git add assertions/ && UV_FROZEN=1 git commit` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`), "
+            f"and push via `uv run python {QUEUE_CLI} push-worktree --worktree {wt} --remove` so the held draft persists for Gregory (PI).\n"
+        )
     return (
         f"You are Agnes independently auditing ONE pending Assertion `{pending_id}` (question `{qid}`, audit round {round_num}).\n"
         f"Read `{REPO}/.hermes/profiles/agnes/SOUL.md` and "
         f"`{REPO}/.hermes/agentic_harness/skills/role_skills/agnes/nf1-curate-assertions/SKILL.md`, and follow `AGENTS.md`.\n\n"
         f"## Audit Target\n"
         f"- Question: {item['question']}\n"
-        f"- Pending file: `assertions/pending/{pending_id}.json`\n"
+        f"- Scratch draft file: `{draft_path}`\n"
         f"- Pinned `corpus_commit`: `{corpus_commit}`\n"
         f"{archie_block}\n"
         f"## Procedure\n"
-        f"1. Create a fresh worktree from `origin/main` (never edit `{REPO}`):\n"
-        f"   `git fetch origin main && scripts/new_worktree.sh agnes {branch} {suffix} --base origin/main`\n"
-        f"   Work strictly inside `{wt}`.\n"
-        f"2. Inspect `assertions/pending/{pending_id}.json` and check for duplicates:\n"
-        f"   `uv run python scripts/find_similar_assertions.py assertions/pending/{pending_id}.json assertions/accepted/`\n"
-        f"3. Independently search accepted claims at `{corpus_commit}` via `scripts/group_claims.py search --rev {corpus_commit}` "
-        f"and `scripts/evidence_packet.py --rev {corpus_commit}` for contrary results, larger studies, or failed replications.\n"
-        f"4. Choose ONE decision:\n"
+        f"1. Run your independent audit read-only against `{REPO}` FIRST (do NOT create a git worktree until you are ready to commit a final decision):\n"
+        f"   - Read `{draft_path}` and check for duplicates:\n"
+        f"     `uv run python scripts/find_similar_assertions.py {draft_path} assertions/accepted/`\n"
+        f"   - Independently search accepted claims at `{corpus_commit}` via "
+        f"`uv run python scripts/group_claims.py search --rev {corpus_commit} --with-quotes ...` "
+        f"and `uv run python scripts/evidence_packet.py --rev {corpus_commit} ...` for contrary results, larger studies, or failed replications.\n"
+        f"2. Choose ONE decision:\n"
         f"   - **`accept`**: If sound (you may apply minor hygiene/calibration fixes directly — e.g., scope/wording precision, "
-        f"citation hygiene, or notes — without rewriting a wrong conclusion), re-validate with "
+        f"citation hygiene, or notes — without rewriting a wrong conclusion), create ONE worktree:\n"
+        f"     `git fetch origin main && scripts/new_worktree.sh agnes {branch} {suffix} --base origin/main`\n"
+        f"     Copy `{draft_path}` to `{wt}/assertions/pending/{pending_id}.json` (applying any minor fixes there), re-validate with "
         f"`uv run python scientific-governance/claim-validation-harness/assertion_validator.py assertions/pending/{pending_id}.json`, "
         f"accept via `uv run python scripts/reserve_assertion_id.py accept {pending_id} --agent Agnes --note \"...\"`, "
-        f"commit (`UV_FROZEN=1 git commit` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`), and push via "
+        f"commit (`UV_FROZEN=1 git add assertions/ && UV_FROZEN=1 git commit` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`), and push via "
         f"`uv run python {QUEUE_CLI} push-worktree --worktree {wt} --remove`.\n"
-        f"   - **`reject`**: If fundamentally invalid or unsalvageable, run "
+        f"   - **`reject`**: If fundamentally invalid or unsalvageable, create ONE worktree "
+        f"(`git fetch origin main && scripts/new_worktree.sh agnes {branch} {suffix} --base origin/main`), "
+        f"copy `{draft_path}` to `{wt}/assertions/pending/{pending_id}.json`, run "
         f"`uv run python scripts/reserve_assertion_id.py reject {pending_id} --agent Agnes --reason \"...\"`, "
-        f"commit, and push via `push-worktree --remove`.\n"
-        f"   - **`return`**: If there are substantive evidence/reasoning gaps Stan should fix, run "
-        f"`uv run python scripts/reserve_assertion_id.py return {pending_id} --agent Agnes --reason \"...\"`, "
-        f"commit, and push via `push-worktree --remove`.\n"
+        f"commit (`UV_FROZEN=1 git add assertions/ && UV_FROZEN=1 git commit` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`), "
+        f"and push via `uv run python {QUEUE_CLI} push-worktree --worktree {wt} --remove`.\n"
+        f"{return_instructions}"
         f"   - **`needs_archie`**: If a cited claim's verbatim quote or factual accuracy against its source paper is in doubt, "
-        f"do NOT edit or push; remove `{wt}` (`git worktree remove --force {wt} && git branch -D {branch}`) and return "
-        f"`disputed_claim_ids` + `archie_reason`.\n"
-        f"5. Never edit claim files, never touch PR-protected paths, and never use `@` handles.\n"
+        f"do **NOT** create a git worktree, edit, or push; return `disputed_claim_ids`, `archie_reason`, and `commit_sha: null`.\n"
+        f"3. Never edit `{REPO}`, never edit claim files, never touch PR-protected paths, and never use `@` handles.\n"
         f"Return your structured decision via `finish`."
     )
 
@@ -385,6 +411,7 @@ def build_rey_tiebreaker_prompt(
     item: dict,
     *,
     pending_id: str,
+    draft_path: str,
     corpus_commit: str,
     disagreement_summary: str,
     wt: str,
@@ -400,30 +427,33 @@ def build_rey_tiebreaker_prompt(
         f"`{REPO}/.hermes/agentic_harness/skills/role_skills/agnes/nf1-curate-assertions/SKILL.md`, and follow `AGENTS.md`.\n\n"
         f"## Tie-Breaker Context\n"
         f"- Question: {item['question']}\n"
-        f"- Pending file: `assertions/pending/{pending_id}.json`\n"
+        f"- Scratch draft file: `{draft_path}`\n"
         f"- Pinned `corpus_commit`: `{corpus_commit}`\n"
         f"- Summary of Stan vs Agnes disagreement: {disagreement_summary}\n\n"
         f"## Procedure\n"
-        f"1. Create a fresh worktree from `origin/main`:\n"
+        f"1. Create ONE fresh worktree from `origin/main`:\n"
         f"   `git fetch origin main && scripts/new_worktree.sh rey {branch} {suffix} --base origin/main`\n"
-        f"   Work strictly inside `{wt}`.\n"
+        f"   Work strictly inside `{wt}` and copy `{draft_path}` to `{wt}/assertions/pending/{pending_id}.json`.\n"
         f"2. Inspect `assertions/pending/{pending_id}.json`, its `curation_history`, and the underlying accepted claims at `{corpus_commit}`.\n"
         f"3. Make a final binding decision:\n"
         f"   - **`accept`**: Re-validate with `assertion_validator.py`, run "
-        f"`uv run python scripts/reserve_assertion_id.py accept {pending_id} --agent Rey --note \"...\"`, commit, and push via "
+        f"`uv run python scripts/reserve_assertion_id.py accept {pending_id} --agent Rey --note \"...\"`, "
+        f"commit (`UV_FROZEN=1 git add assertions/ && UV_FROZEN=1 git commit` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`), and push via "
         f"`uv run python {QUEUE_CLI} push-worktree --worktree {wt} --remove`.\n"
         f"   - **`reject`**: Run `uv run python scripts/reserve_assertion_id.py reject {pending_id} --agent Rey --reason \"...\"`, "
         f"commit, and push via `push-worktree --remove`.\n"
-        f"   - **`hold`**: Leave pending for Gregory (PI); remove `{wt}` without pushing.\n"
+        f"   - **`hold`**: Leave `assertions/pending/{pending_id}.json` pending for Gregory (PI); commit it and push via `push-worktree --remove`.\n"
         f"4. Never touch PR-protected paths and never use `@` handles.\n"
         f"Return your structured binding decision via `finish`."
     )
 
 
-async def process_one_question(item: dict, *, corpus_commit: str) -> dict:
+async def process_one_question(item: dict, *, corpus_commit: str, scratch_dir: Path) -> dict:
     """Run one question through Stan -> H2 -> [Archie H9] -> Agnes -> [revise] -> [Rey]."""
     qid = item["question_id"]
     short_tag = f"{qid.lower()}-{uuid.uuid4().hex[:4]}"
+    assigned_pending_id = f"pending_{uuid.uuid4().hex[:8]}"
+    draft_path = str(scratch_dir / f"{assigned_pending_id}.json")
     result: dict = {
         "question_id": qid,
         "question": item["question"],
@@ -435,18 +465,22 @@ async def process_one_question(item: dict, *, corpus_commit: str) -> dict:
     }
 
     try:
-        # ── Stage 1: Stan proposes ────────────────────────────────────────────
-        stan_suffix = f"a-{short_tag}"
-        stan_wt = f"/home/gway/repos/nf1-swarm-stan-{stan_suffix}"
-        stan_branch = f"stan/assert-{short_tag}"
+        # ── Stage 1: Stan proposes (read-only repo, writes to scratch_dir) ───
         stan_res = await agent(
-            build_stan_propose_prompt(item, corpus_commit=corpus_commit, wt=stan_wt, branch=stan_branch, suffix=stan_suffix),
+            build_stan_propose_prompt(
+                item,
+                corpus_commit=corpus_commit,
+                pending_id=assigned_pending_id,
+                draft_path=draft_path,
+            ),
             schema=STAN_SCHEMA,
             role=f"Stan {qid}",
+            workspace="inherit",
             model=STAN_MODEL,
         )
         result["stages"]["stan_propose"] = stan_res
-        pending_id = stan_res.get("pending_id")
+        pending_id = stan_res.get("pending_id") or assigned_pending_id
+        draft_path = stan_res.get("draft_path") or draft_path
         result["pending_id"] = pending_id
 
         if stan_res.get("status") != "proposed" or not pending_id:
@@ -470,15 +504,18 @@ async def process_one_question(item: dict, *, corpus_commit: str) -> dict:
                 build_agnes_prompt(
                     item,
                     pending_id=pending_id,
+                    draft_path=draft_path,
                     corpus_commit=corpus_commit,
                     round_num=round_num,
+                    will_escalate_to_rey=INCLUDE_REY_TIEBREAKER,
                     archie_note=archie_note,
                     wt=agnes_wt,
                     branch=agnes_branch,
                     suffix=agnes_suffix,
                 ),
                 schema=AGNES_SCHEMA,
-                role=f"Agnes {qid} r{round_num}" + (f" (post-Archie)" if archie_runs and agnes_attempt > round_num else ""),
+                role=f"Agnes {qid} r{round_num}" + (" (post-Archie)" if archie_runs and agnes_attempt > round_num else ""),
+                workspace="inherit",
                 model=AGNES_MODEL,
             )
             result["stages"][f"agnes_audit_{agnes_attempt}"] = agnes_res
@@ -523,22 +560,18 @@ async def process_one_question(item: dict, *, corpus_commit: str) -> dict:
             if decision == "return":
                 if revisions_done < 1:
                     revisions_done += 1
-                    rev_suffix = f"r1-{short_tag}"
-                    rev_wt = f"/home/gway/repos/nf1-swarm-stan-{rev_suffix}"
-                    rev_branch = f"stan/revise-{short_tag}"
                     rev_res = await agent(
                         build_stan_revise_prompt(
                             item,
                             pending_id=pending_id,
+                            draft_path=draft_path,
                             corpus_commit=corpus_commit,
                             feedback=agnes_res.get("return_or_reject_reason") or agnes_res.get("summary") or "",
                             archie_note=archie_note,
-                            wt=rev_wt,
-                            branch=rev_branch,
-                            suffix=rev_suffix,
                         ),
                         schema=STAN_SCHEMA,
                         role=f"Stan revise {qid}",
+                        workspace="inherit",
                         model=STAN_MODEL,
                     )
                     result["stages"]["stan_revise"] = rev_res
@@ -560,6 +593,7 @@ async def process_one_question(item: dict, *, corpus_commit: str) -> dict:
                         build_rey_tiebreaker_prompt(
                             item,
                             pending_id=pending_id,
+                            draft_path=draft_path,
                             corpus_commit=corpus_commit,
                             disagreement_summary=disagreement,
                             wt=rey_wt,
@@ -568,6 +602,7 @@ async def process_one_question(item: dict, *, corpus_commit: str) -> dict:
                         ),
                         schema=REY_TIEBREAKER_SCHEMA,
                         role=f"Rey tiebreaker {qid}",
+                        workspace="inherit",
                         model=REY_MODEL,
                     )
                     result["stages"]["rey_tiebreaker"] = rey_res
@@ -882,6 +917,7 @@ else:
     _ready = [
         r for r in _fresh_rows
         if r.get("status") == "ready"
+        and not r.get("assertion_id")
         and " ".join(str(r.get("question") or "").lower().split()) not in _already_asserted
     ]
     _ready.sort(
@@ -905,6 +941,9 @@ log(
 )
 
 all_results: list[dict] = []
+warm_cache_info: dict | None = None
+backlog_links_result: dict | None = None
+SCRATCH_DIR = Path(f"/tmp/nf1_assertions_{RUN_ID}")
 
 if DRY_RUN:
     phase("Dry run")
@@ -922,30 +961,94 @@ if DRY_RUN:
             f"(claims={q.get('corpus_claim_count')}, pmids={q.get('corpus_pmid_count')}): {q['question']}"
         )
 elif selected_questions:
-    worker_count = min(CONCURRENCY, len(selected_questions))
-    phase(f"Assertion Pool ({worker_count} slots, {len(selected_questions)} questions)")
-
-    _queue = list(selected_questions)
-    _queue_lock = asyncio.Lock()
-
-    async def worker_slot(slot_idx: int) -> int:
-        processed = 0
-        while True:
-            async with _queue_lock:
-                if not _queue:
-                    return processed
-                item = _queue.pop(0)
-            qid = item["question_id"]
-            log(f"[slot {slot_idx + 1}] Dispatching {qid}: {item['question'][:100]}")
-            res = await process_one_question(item, corpus_commit=CORPUS_COMMIT)
-            all_results.append(res)
-            processed += 1
+    # Pre-warm the group_claims.py search index cache ONCE before spawning parallel slots
+    warm_proc = subprocess.run(
+        ["uv", "run", "python", str(REPO / "scripts" / "group_claims.py"), "search", "--rev", CORPUS_COMMIT, "--warm-cache"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if warm_proc.returncode == 0 and warm_proc.stdout.strip():
+        try:
+            warm_cache_info = json.loads(warm_proc.stdout)
             log(
-                f"[slot {slot_idx + 1}] Finished {qid}: status={res['final_status']}, "
-                f"pending={res.get('pending_id')}, final_id={res.get('final_assertion_id')}"
+                f"Warmed group_claims search cache for {CORPUS_COMMIT[:10]}: "
+                f"hit={warm_cache_info.get('cache_hit')}, claims={warm_cache_info.get('claims_indexed')}, "
+                f"wall={warm_cache_info.get('wall_seconds')}s"
             )
+        except json.JSONDecodeError:
+            log(f"Warmed group_claims search cache for {CORPUS_COMMIT[:10]}")
+    else:
+        log(f"WARNING: group_claims --warm-cache failed (rc={warm_proc.returncode}): {warm_proc.stderr.strip()}")
 
-    await parallel(list(range(worker_count)), worker_slot)
+    SCRATCH_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        worker_count = min(CONCURRENCY, len(selected_questions))
+        phase(f"Assertion Pool ({worker_count} slots, {len(selected_questions)} questions)")
+
+        _queue = list(selected_questions)
+        _queue_lock = asyncio.Lock()
+
+        async def worker_slot(slot_idx: int) -> int:
+            processed = 0
+            while True:
+                async with _queue_lock:
+                    if not _queue:
+                        return processed
+                    item = _queue.pop(0)
+                qid = item["question_id"]
+                log(f"[slot {slot_idx + 1}] Dispatching {qid}: {item['question'][:100]}")
+                res = await process_one_question(item, corpus_commit=CORPUS_COMMIT, scratch_dir=SCRATCH_DIR)
+                all_results.append(res)
+                processed += 1
+                log(
+                    f"[slot {slot_idx + 1}] Finished {qid}: status={res['final_status']}, "
+                    f"pending={res.get('pending_id')}, final_id={res.get('final_assertion_id')}"
+                )
+
+        await parallel(list(range(worker_count)), worker_slot)
+
+        accepted_links = {
+            r["question_id"]: r["final_assertion_id"]
+            for r in all_results
+            if r["final_status"] in ("accepted", "rey_accept")
+            and r.get("question_id")
+            and r.get("final_assertion_id")
+        }
+        if accepted_links:
+            links_file = SCRATCH_DIR / "accepted_links.json"
+            links_file.write_text(json.dumps(accepted_links, indent=2), encoding="utf-8")
+            link_proc = subprocess.run(
+                [
+                    "uv",
+                    "run",
+                    "python",
+                    str(REPO / "scripts" / "question_queue.py"),
+                    "link-assertions",
+                    "--input",
+                    str(links_file),
+                    "--push",
+                ],
+                cwd=REPO,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if link_proc.returncode == 0 and link_proc.stdout.strip():
+                try:
+                    backlog_links_result = json.loads(link_proc.stdout)
+                    log(
+                        f"Linked {len(backlog_links_result.get('updated') or {})} accepted assertion(s) "
+                        f"to questions/backlog.jsonl (pushed={backlog_links_result.get('pushed')}, "
+                        f"sha={backlog_links_result.get('pushed_sha')})"
+                    )
+                except json.JSONDecodeError:
+                    log("Linked accepted assertions to questions/backlog.jsonl")
+            else:
+                log(f"WARNING: question_queue.py link-assertions failed (rc={link_proc.returncode}): {link_proc.stderr.strip()}")
+    finally:
+        shutil.rmtree(SCRATCH_DIR, ignore_errors=True)
 else:
     log("No matching ready questions found in questions/backlog.jsonl.")
 
@@ -984,6 +1087,8 @@ summary = {
     },
     "dirk_mining": dirk_mining_summary,
     "otto_qc": otto_qc_result,
+    "warm_cache": warm_cache_info,
+    "backlog_links": backlog_links_result,
     "missing_question_ids": missing_ids,
     "questions_attempted": len(all_results),
     "accepted_ids": [r["final_assertion_id"] for r in all_results if r["final_status"] in ("accepted", "rey_accept") and r.get("final_assertion_id")],

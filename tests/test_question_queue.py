@@ -1426,3 +1426,166 @@ def test_record_mined_batch_and_push_single_commit(tmp_path):
     assert "47000001,9980,2026-12-28,1," in ledger_blob
     assert "47000002,,2026-12-28,1," in ledger_blob
     assert "47000003,,2026-12-28,0,,no_discussion" in ledger_blob
+
+
+def test_link_assertions_cli_and_dry_run(tmp_path):
+    backlog = tmp_path / "backlog.jsonl"
+    rows = [
+        {
+            "question_id": "Q_aaaa1111",
+            "question": "Does selumetinib improve motor function in children with NF1 plexiform neurofibromas?",
+            "source_pmid": "PMID:41000001",
+            "source_year": 2025,
+            "discussion_quote": "Motor function outcomes need prospective confirmation.",
+            "trigger": "paper_discussion",
+            "status": "ready",
+            "github_issue": None,
+            "created_date": "2026-12-28",
+        },
+        {
+            "question_id": "Q_bbbb2222",
+            "question": "Does binimetinib shrink optic pathway gliomas in NF1?",
+            "source_pmid": "PMID:41000002",
+            "source_year": 2025,
+            "discussion_quote": "Binimetinib efficacy in OPG remains open.",
+            "trigger": "paper_discussion",
+            "status": "ready",
+            "github_issue": None,
+            "created_date": "2026-12-28",
+        },
+    ]
+    qq.write_backlog_atomic(backlog, rows)
+    map_file = tmp_path / "links.json"
+    map_file.write_text(json.dumps({"Q_aaaa1111": "A0042", "Q_missing99": "A0099"}), encoding="utf-8")
+
+    # Dry run does not modify file
+    dry = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "--backlog",
+            str(backlog),
+            "link-assertions",
+            "--input",
+            str(map_file),
+            "--dry-run",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    dry_out = json.loads(dry.stdout)
+    assert dry_out["dry_run"] is True
+    assert dry_out["updated"] == {"Q_aaaa1111": "A0042"}
+    assert dry_out["missing"] == ["Q_missing99"]
+    assert "assertion_id" not in qq.load_backlog(backlog)[0]
+
+    # Real run writes assertion_id and validates against schema.json
+    real = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "--backlog",
+            str(backlog),
+            "link-assertions",
+            "--input",
+            str(map_file),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    real_out = json.loads(real.stdout)
+    assert real_out["updated"] == {"Q_aaaa1111": "A0042"}
+    assert real_out["missing"] == ["Q_missing99"]
+    loaded = qq.load_backlog(backlog)
+    assert loaded[0]["assertion_id"] == "A0042"
+    assert "assertion_id" not in loaded[1]
+
+    # Idempotent second run reports unchanged
+    again = qq.link_assertions({"Q_aaaa1111": "A0042"}, repo_root=REPO, backlog_path=backlog)
+    assert again["updated"] == {}
+    assert again["unchanged"] == {"Q_aaaa1111": "A0042"}
+
+
+def test_link_assertions_and_push_single_commit(tmp_path):
+    bare = tmp_path / "origin.git"
+    repo = tmp_path / "checkout"
+    lock_file = tmp_path / "push.lock"
+
+    subprocess.run(["git", "init", "--bare", "-b", "main", str(bare)], check=True, capture_output=True)
+    subprocess.run(["git", "init", "-b", "main", str(repo)], check=True, capture_output=True)
+    subprocess.run(["git", "remote", "add", "origin", str(bare)], cwd=repo, check=True, capture_output=True)
+
+    (repo / "questions").mkdir(parents=True)
+    (repo / "questions" / "schema.json").write_text(
+        (REPO / "questions" / "schema.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    qq.write_backlog_atomic(
+        repo / "questions" / "backlog.jsonl",
+        [
+            {
+                "question_id": "Q_cccc3333",
+                "question": "Does trametinib reduce plexiform neurofibroma volume in pediatric NF1?",
+                "source_pmid": "PMID:42000001",
+                "source_year": 2025,
+                "discussion_quote": "Trametinib volumetric response needs replication.",
+                "trigger": "paper_discussion",
+                "status": "ready",
+                "github_issue": None,
+                "created_date": "2026-12-28",
+            }
+        ],
+    )
+    init_env = {
+        "PATH": subprocess.os.environ.get("PATH", ""),
+        "GIT_AUTHOR_NAME": "Emily (nf1-swarm)",
+        "GIT_AUTHOR_EMAIL": "emily@nf1-swarm.bot",
+        "GIT_COMMITTER_NAME": "Emily (nf1-swarm)",
+        "GIT_COMMITTER_EMAIL": "emily@nf1-swarm.bot",
+    }
+    subprocess.run(["git", "add", "questions/schema.json", "questions/backlog.jsonl"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "commit", "-m", "chore: seed backlog\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>"],
+        cwd=repo,
+        env=init_env,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(["git", "push", "-u", "origin", "main"], cwd=repo, check=True, capture_output=True)
+
+    res = qq.link_assertions_and_push(
+        {"Q_cccc3333": "A0007"},
+        repo_root=repo,
+        lock_path=lock_file,
+        bot_name="Emily (nf1-swarm)",
+        bot_email="emily@nf1-swarm.bot",
+    )
+    assert res["pushed"] is True
+    assert res["pushed_sha"]
+    assert res["updated"] == {"Q_cccc3333": "A0007"}
+
+    commit_count = int(
+        subprocess.run(
+            ["git", "rev-list", "--count", "refs/heads/main"],
+            cwd=bare,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    )
+    assert commit_count == 2
+    blob = subprocess.run(
+        ["git", "show", "refs/heads/main:questions/backlog.jsonl"],
+        cwd=bare,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    rec = json.loads(blob.strip())
+    assert rec["assertion_id"] == "A0007"

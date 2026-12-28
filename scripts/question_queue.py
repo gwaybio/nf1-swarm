@@ -26,6 +26,9 @@ Subcommands:
   - score-readiness: deterministically compute `corpus_claim_count` and
                      `corpus_pmid_count` for `ready` backlog questions against
                      `claims/accepted/*.json`.
+  - link-assertions: link accepted `assertion_id` values back onto matching rows
+                     in `questions/backlog.jsonl` (and commit+push in one
+                     detached-worktree commit when `--push` is passed).
 """
 from __future__ import annotations
 
@@ -1525,6 +1528,152 @@ def score_readiness(
     }
 
 
+def link_assertions(
+    mapping: dict[str, str],
+    *,
+    repo_root: Path = REPO_ROOT,
+    backlog_path: Path | None = None,
+    schema_path: Path | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Link accepted `assertion_id` values onto matching rows in `questions/backlog.jsonl`.
+
+    Validates every updated row against `questions/schema.json` before writing atomically.
+    """
+    bpath = backlog_path or (repo_root / DEFAULT_BACKLOG_REL)
+    spath = schema_path or (repo_root / DEFAULT_SCHEMA_REL)
+    validator = load_schema_validator(spath)
+    records = load_backlog(bpath)
+
+    clean_map: dict[str, str] = {}
+    for qid, aid in mapping.items():
+        q_str = str(qid).strip()
+        a_str = str(aid).strip() if aid is not None else ""
+        if q_str and a_str:
+            clean_map[q_str] = a_str
+
+    updated: dict[str, str] = {}
+    unchanged: dict[str, str] = {}
+    matched_qids: set[str] = set()
+
+    for rec in records:
+        qid = str(rec.get("question_id") or "").strip()
+        if qid not in clean_map:
+            continue
+        matched_qids.add(qid)
+        new_aid = clean_map[qid]
+        if rec.get("assertion_id") == new_aid:
+            unchanged[qid] = new_aid
+            continue
+        candidate = dict(rec)
+        candidate["assertion_id"] = new_aid
+        errors = sorted(
+            f"{'/'.join(str(p) for p in e.absolute_path) or '<root>'}: {e.message}"
+            for e in validator.iter_errors(candidate)
+        )
+        if errors:
+            raise ValueError(f"Schema validation failed for {qid} -> {new_aid}: {'; '.join(errors)}")
+        rec["assertion_id"] = new_aid
+        updated[qid] = new_aid
+
+    missing = [qid for qid in clean_map if qid not in matched_qids]
+
+    if not dry_run and updated:
+        write_backlog_atomic(bpath, records)
+
+    return {
+        "backlog_path": str(bpath),
+        "requested": len(clean_map),
+        "updated": updated,
+        "unchanged": unchanged,
+        "missing": missing,
+        "dry_run": dry_run,
+    }
+
+
+def link_assertions_and_push(
+    mapping: dict[str, str],
+    *,
+    repo_root: Path = REPO_ROOT,
+    backlog_rel_path: Path = DEFAULT_BACKLOG_REL,
+    schema_rel_path: Path = DEFAULT_SCHEMA_REL,
+    dry_run: bool = False,
+    remote: str = "origin",
+    target_branch: str = "main",
+    lock_path: Path = DEFAULT_PUSH_LOCK_PATH,
+    max_retries: int = 3,
+    bot_name: str | None = None,
+    bot_email: str | None = None,
+) -> dict[str, Any]:
+    """Link accepted `assertion_id`s onto `questions/backlog.jsonl` in one detached-worktree commit & push."""
+    author_name, author_email = _resolve_bot_identity(bot_name, bot_email)
+    commit_env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": author_name,
+        "GIT_AUTHOR_EMAIL": author_email,
+        "GIT_COMMITTER_NAME": author_name,
+        "GIT_COMMITTER_EMAIL": author_email,
+        "UV_FROZEN": "1",
+    }
+
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with lock_path.open("w", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        tmp_parent = Path(tempfile.mkdtemp(prefix="nf1-qlink-"))
+        wt_dir = tmp_parent / "wt"
+        last_err = ""
+        try:
+            for attempt in range(1, max_retries + 1):
+                if wt_dir.exists():
+                    _git(repo_root, "worktree", "remove", "--force", str(wt_dir), check=False)
+                    shutil.rmtree(wt_dir, ignore_errors=True)
+                _git(repo_root, "fetch", remote, target_branch)
+                _git(repo_root, "worktree", "add", "--detach", str(wt_dir), f"{remote}/{target_branch}")
+
+                res = link_assertions(
+                    mapping,
+                    repo_root=wt_dir,
+                    backlog_path=wt_dir / backlog_rel_path,
+                    schema_path=wt_dir / schema_rel_path,
+                    dry_run=dry_run,
+                )
+                if dry_run or not res["updated"]:
+                    res["pushed"] = False
+                    res["pushed_sha"] = None
+                    res["backlog_path"] = str(backlog_rel_path)
+                    return res
+
+                _git(wt_dir, "add", str(backlog_rel_path))
+                diff_check = _git(wt_dir, "diff", "--cached", "--quiet", check=False)
+                if diff_check.returncode == 0:
+                    res["pushed"] = False
+                    res["pushed_sha"] = None
+                    res["backlog_path"] = str(backlog_rel_path)
+                    return res
+
+                subject = f"chore(questions): link {len(res['updated'])} accepted assertion(s) to backlog"
+                msg = f"{subject}\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>"
+                _git(wt_dir, "commit", "-m", msg, env=commit_env)
+                push = _git(wt_dir, "push", remote, f"HEAD:refs/heads/{target_branch}", check=False, env=commit_env)
+                if push.returncode == 0:
+                    pushed_sha = _git(wt_dir, "rev-parse", "HEAD").stdout.strip()
+                    res["pushed"] = True
+                    res["pushed_sha"] = pushed_sha
+                    res["backlog_path"] = str(backlog_rel_path)
+                    return res
+
+                last_err = (push.stderr or push.stdout).strip()
+                if "ERROR: this push would update main" in last_err or "pre-push" in last_err.lower():
+                    raise RuntimeError(f"Pre-push hook refused question link-assertions push: {last_err}")
+                time.sleep(min(2.0 * attempt, 5.0))
+
+            raise RuntimeError(f"Failed to push question link-assertions after {max_retries} attempts: {last_err}")
+        finally:
+            if wt_dir.exists():
+                _git(repo_root, "worktree", "remove", "--force", str(wt_dir), check=False)
+            shutil.rmtree(tmp_parent, ignore_errors=True)
+
+
 def list_ready_questions(
     issues: list[dict[str, Any]],
     *,
@@ -1688,6 +1837,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="Update corpus_claim_count and corpus_pmid_count in-place in backlog.jsonl",
     )
 
+    p_link = sub.add_parser(
+        "link-assertions",
+        help="Link accepted assertion_id values back onto matching questions/backlog.jsonl rows",
+    )
+    p_link.add_argument(
+        "--input",
+        required=True,
+        help="Path to JSON map file ({question_id: assertion_id, ...}) or '-' for stdin",
+    )
+    p_link.add_argument(
+        "--push",
+        action="store_true",
+        help="Update backlog.jsonl in an isolated detached worktree at origin/main and push in ONE commit",
+    )
+    p_link.add_argument("--dry-run", action="store_true")
+
     return parser
 
 
@@ -1837,6 +2002,44 @@ def main(argv: list[str] | None = None) -> int:
             claims_dir=cdir,
             write=args.write,
         )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "link-assertions":
+        raw_text = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")
+        mapping = json.loads(raw_text)
+        if not isinstance(mapping, dict):
+            parser.error("link-assertions --input must be a JSON object mapping {question_id: assertion_id}")
+        if args.push:
+            backlog_rel = DEFAULT_BACKLOG_REL
+            if args.backlog is not None:
+                backlog_rel = (
+                    args.backlog.resolve().relative_to(repo_root)
+                    if args.backlog.is_absolute()
+                    else args.backlog
+                )
+            schema_rel = DEFAULT_SCHEMA_REL
+            if args.schema is not None:
+                schema_rel = (
+                    args.schema.resolve().relative_to(repo_root)
+                    if args.schema.is_absolute()
+                    else args.schema
+                )
+            res = link_assertions_and_push(
+                mapping,
+                repo_root=repo_root,
+                backlog_rel_path=backlog_rel,
+                schema_rel_path=schema_rel,
+                dry_run=args.dry_run,
+            )
+        else:
+            res = link_assertions(
+                mapping,
+                repo_root=repo_root,
+                backlog_path=args.backlog,
+                schema_path=args.schema,
+                dry_run=args.dry_run,
+            )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0
 
