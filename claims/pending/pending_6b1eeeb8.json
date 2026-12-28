@@ -16,21 +16,58 @@
   "source_quote": "术后病理结果显示(图 3A、3B)：(右侧颌、面、颈、胸部)神经纤维瘤。免疫组织化学结果为：S-100(+)，S0X-10(+)，H3K27Me3(+，未缺失)，CD34(部分+)，Ki67(+，热点区约5%)。",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P56693",
+      "name": "SOX10",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28906",
+      "name": "CD34",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "name": "Ki-67",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single-patient case report (n=1, Chinese full text from PMC12361072). Paper typo preserved verbatim in source_quote: \"S0X-10(+)\" uses the digit 0 instead of the letter O for SOX-10. Figure 3A legend describes fascicular spindle cells with rich stromal vasculature, pale pink cytoplasm, short spindle or tadpole-shaped nuclei, inconspicuous nucleoli, and rare mitoses on H&E (×100).",
+  "notes": "Single-patient case report (n=1, Chinese full text from PMC12361072). Paper typo preserved verbatim in source_quote: \"S0X-10(+)\" uses the digit 0 instead of the letter O for SOX-10. Figure 3A legend describes fascicular spindle cells with rich stromal vasculature, pale pink cytoplasm, short spindle or tadpole-shaped nuclei, inconspicuous nucleoli, and rare mitoses on H&E (×100). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — postoperative histopathology and multi-marker IHC staining profile of a resected neurofibroma; no Biolink predicate in edge_constraints.yaml models IHC positivity, retained H3K27Me3, or Ki-67 proliferation index). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0001067 (Neurofibroma; normalizes to MONDO:0016755), UniProtKB:P56693 (SOX10 protein, human; normalizes to NCBIGene:6663), UniProtKB:P28906 (CD34 protein, human; normalizes to NCBIGene:947), UniProtKB:P46013 (MKI67/Ki-67 protein, human; normalizes to NCBIGene:4288). Unmapped biomarkers: S-100 (polyclonal S100 protein family; not narrowed to a single S100 gene/protein) and H3K27Me3 (histone H3 lysine 27 trimethylation modification; no single Gene/Protein CURIE). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id left null because assay combines two distinct OBI methods (histopathology assay OBI:0002564 and immunohistochemistry OBI:0001986). Evidence type verified: ECO:0000180 (clinical study evidence). Sources: SRI Name Resolver & Node Normalizer (queried 2026-12-27), EBI OLS4 (MONDO/HPO/UBERON/OBI, queried 2026-12-27), NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-27 (0 direct edges returned for MONDO:0018975 to MONDO:0016755).",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -42,6 +79,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
