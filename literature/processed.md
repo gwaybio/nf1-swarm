@@ -4520,3 +4520,4 @@
 | Hong CS, Fliney G, Fisayo A et al. (2021) Brain Tumor Pathol | 33098465 | 5 | 2026-12-27 | 1ad1ddc7, 7eb53176, b55f6787, db05a858, 6acb6ab8 |
 | Kim JW, Jung JH, Baek HJ et al. (2020) | 33118343 | 1 | 2026-12-27 | pending_15d43f58 |
 | Singh D et al. (2020) Cell Transplant | 33356508 | 10 | 2026-12-27 | 8596f0a3, 2edf81d6, db42a3d8, 71ceb7fb, c7af82db, 1e3d1b43, c9be54f4, df52d34f, 9caa651d, f9d5e86c |
+| Jin et al. (2020) | 33193405 | 10 | 2026-12-27 | fe943e9b, d3fb831f, a8aea0c6, 62089740, 79c343df, 9b14ab05, e0a9d149, 08d96341, ee22e788, b7a03a96 |
