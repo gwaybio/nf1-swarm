@@ -14,22 +14,52 @@
   "source_tier": "primary",
   "source_quote": "We present a case of a 41-year-old adult with neurofibromatosis type 1 who came with a right-sided spontaneous hemothorax due to a ruptured 13-mm fusiform aneurysm of the right posterior T9 intercostal artery.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract (Oxford University Press restricts PMC XML download for PMC10937254 and PMC HTML is reCAPTCHA-gated). Single-patient case report (n=1, 41-year-old adult with NF1).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012151",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0340613",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract (Oxford University Press restricts PMC XML download for PMC10937254 and PMC HTML is reCAPTCHA-gated). Single-patient case report (n=1, 41-year-old adult with NF1). | Grounded by Otto (2026-12-27): Grounded triple MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0012151 (Hemothorax) with result_polarity=positive. No specific MONDO/HP term exists for intercostal artery aneurysm; UMLS:C0340613 (Arterial aneurysm, Disease) included in related_nodes and UBERON:0039835 (posterior intercostal artery) recorded in tissue_id. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0039835, ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-27): 0 existing edges for MONDO:0018975 -> HP:0012151. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (HP, UBERON), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, RTX-KG2c.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hemothorax",
+    "object_id": "HP:0012151",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "tissue": "right posterior T9 intercostal artery"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "right posterior T9 intercostal artery",
+  "tissue_id": "UBERON:0039835"
 }
