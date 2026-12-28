@@ -4382,3 +4382,4 @@
 | Kobayashi M et al. (2023) J Neurol Surg Rep | 36654681 | 3 | 2026-12-27 | d4004c6f, 0746feff, 9db54a95 |
 | Warden et al. (2023) BMJ Case Rep | 36977508 | 1 | 2026-12-27 | pending_cae0fd97 |
 | Chen JW et al. (2023) Mol Oncol | 36892268 | 3 | 2026-12-27 | pending_cc8d8439, pending_69866745, pending_17de88b6 |
+| Ganguli MP, Thomas J, Kile MR et al. (2022) — Cureus | 36514670 | 3 | 2026-12-27 | fd9e0c3f, 145453ad, 6b50d711 |
