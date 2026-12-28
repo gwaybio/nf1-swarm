@@ -2,7 +2,7 @@
 """Deterministic, backend-agnostic knowledge graph build plan (DESIGN.md G1, G9).
 
 Reads `knowledge-graph/seeds/0*.cypher`, `knowledge-graph/seeds/entity_names.csv`,
-`claims/accepted/*.json`, and `assertions/accepted/A*.json` into a single deterministic
+`claims/accepted/*.json`, and `assertions/accepted/<verdict>/A*.json` into a single deterministic
 `plan` dictionary consumed by `scripts/build_ladybug.py`, `scripts/update_stats.py`,
 `scripts/refresh_entity_names.py`, and `scripts/close_graphed_issues.py`.
 

@@ -37,7 +37,7 @@ Rows in `questions/backlog.jsonl` with `status: "raw"` (Dirk-mined H7b open ques
 - Drop non-falsifiable, vague, or out-of-scope fluff by setting `status: "dropped"` and a concise `drop_reason`.
 
 ### Step 4 — Check Assertion overlap and compute corpus readiness
-- Check `assertions/accepted/A*.json` for overlap with already-answered Assertions. If a question is already answered by an accepted Assertion, drop it (`status: "dropped"`, `drop_reason: "covered by accepted Assertion A00XX"`).
+- Check `assertions/accepted/<verdict>/A*.json` for overlap with already-answered Assertions. If a question is already answered by an accepted Assertion, drop it (`status: "dropped"`, `drop_reason: "covered by accepted Assertion A00XX"`).
 - For every `status: "ready"` row, compute deterministic corpus readiness from `claims/accepted/*.json`:
   - `corpus_claim_count`: count of accepted claims whose `related_nodes` / `semantic_triple` match the question's **specific** grounded CURIEs (exclude generic NF1 alone — `MONDO:0018975` / `NCBIGene:4763` — so counts reflect topic-specific evidence rather than the entire corpus).
   - `corpus_pmid_count`: count of distinct source PMIDs across those matching accepted claims.

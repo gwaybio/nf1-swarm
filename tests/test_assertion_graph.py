@@ -70,6 +70,20 @@ def test_make_assertion_plan():
     assert plan["supersedes_edges"] == [{"newer_id": "A0002", "older_id": "A0001"}]
 
 
+def test_load_accepted_assertions_scans_verdict_subfolders_in_id_order(tmp_path: Path):
+    """load_accepted_assertions discovers A*.json across verdict subfolders sorted by assertion ID."""
+    samples = _sample_assertions()
+    samples[0]["verdict"] = "supported"
+    samples[1]["verdict"] = "conflicting"
+    (tmp_path / "supported").mkdir()
+    (tmp_path / "conflicting").mkdir()
+    (tmp_path / "supported" / "A0001.json").write_text(json.dumps(samples[0]), encoding="utf-8")
+    (tmp_path / "conflicting" / "A0002.json").write_text(json.dumps(samples[1]), encoding="utf-8")
+
+    loaded = ag.load_accepted_assertions(tmp_path)
+    assert [r["assertion_id"] for r in loaded] == ["A0001", "A0002"]
+
+
 def test_ladybug_assertion_graph_and_paired_traversals(tmp_path: Path):
     """Build a mini LadybugDB with a claim-only claim + triple claim and test all 3 H6 traversals."""
     lbug = pytest.importorskip("ladybug", reason="ladybug extra not installed")

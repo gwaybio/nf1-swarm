@@ -7,7 +7,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 <!-- STATS_START -->
 | 🧬 Accepted claims | 💡 Assertions | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
 |:-----------------:|:-------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 38505 | 5 | 2225 | 286 | 4484 (~28.0%) | 2026-12-28 UTC |
+| 38505 | 10 | 2223 | 287 | 4487 (~28.0%) | 2026-12-28 UTC |
 <!-- STATS_END -->
 
 > **What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
@@ -18,12 +18,28 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 >
 > **How is the papers percentage estimated?** A rough denominator of `16,000` total NF1 PubMed articles (`ESTIMATED_NF1_PUBMED_TOTAL` in `scripts/update_stats.py`), derived from a Dec 2026 PubMed query (`16,058` records matching NF1 MeSH/title/abstract; consistent with Hallan et al. 2022, `PMID:35481324`, who found `13,599` Scopus NF1 documents in 2020).
 
+### Assertion stats
+
+<!-- ASSERTION_STATS_START -->
+| ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Total |
+|:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:--------:|
+| 1 | 4 | 1 | 0 | 4 | 10 |
+<!-- ASSERTION_STATS_END -->
+
+> **How to read Assertion verdicts** (stored under `assertions/accepted/<verdict>/A####.json`):
+>
+> - **✅ Established:** Replicated across genuinely independent studies with no unexplained contrary evidence (`≥ 2` independent studies).
+> - **📈 Supported:** Supported by credible independent evidence (or a single strong scoped study) with explicit limits named.
+> - **⚖️ Conflicting:** Credible evidence exists on both sides, with the disagreement explained by scope, cohort, or design rather than averaged away.
+> - **❌ Refuted:** The weight of independent evidence is against the proposition.
+> - **🔍 Insufficient (Gaps):** Too little or too dependent evidence in the corpus to answer the question — recorded explicitly as a verified NF1 knowledge gap rather than silently dropped.
+
 ### Graph stats
 
 <!-- GRAPH_STATS_START -->
 | 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |
 |:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|
-| 54122 | 11143 | 190678 | 2239 | 149934 |
+| 54126 | 11141 | 190663 | 2237 | 149921 |
 <!-- GRAPH_STATS_END -->
 
 > **What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, curated `Assertion` nodes, their source `Publication` nodes, and all biological entities.
@@ -120,7 +136,7 @@ If accepted **Claims** are the genomic *exons* of the NF1 literature (atomic, pa
 - **Question QC, ontology grounding & readiness triage (Otto):** Before synthesis, **Otto** curates `raw` backlog rows (`raw → ready / merged / dropped`, zero deletions for full provenance) — grounding `target_entities` to canonical ontology CURIEs, merging near-duplicates while preserving `merged_sources`, de-compounding multi-part questions (`split_from`), and running deterministic corpus-readiness scoring (`scripts/question_queue.py score-readiness`) to populate `corpus_claim_count` and `corpus_pmid_count` ahead of Stan's full `H8` RRF synthesis.
 - **Grounded retrieval + adversarial synthesis (Stan, `H8`):** Starting strictly from `claims/accepted/C####+.json` pinned at a `corpus_commit` SHA (never pending, secondary, or rejected claims, and never citing other Assertions as evidence), **Stan** runs a mandatory primary grounded paper-diverse RRF search (`scripts/group_claims.py search`) plus a distinct adversarial `counter_search` looking for contradictory or null findings, then drafts a bounded conclusion, scope, uncertainty summary, and categorical verdict (`established`, `supported`, `conflicting`, `refuted`, or `insufficient` — numeric `confidence_score` fields are forbidden).
 - **Deterministic spine + premise audit (`H2`, `H9`):** `scientific-governance/claim-validation-harness/assertion_validator.py` (enforced via pre-commit and CI against PR-only `assertion_contract.yaml` and `assertions/schema.json`) mechanically verifies every cited `claim_id` against the pinned `corpus_commit`, blocks fabricated PMIDs, enforces verdict/study-count rules, and requires both search logs. Whenever a cited claim's underlying quote or numbers are disputed, **Archie** (`H9`) authenticates the premise directly against the raw source paper before synthesis proceeds.
-- **Independent PI curation & software-owned IDs (Agnes):** **Agnes** independently audits whether Stan's conclusion follows from the cited claims, checks scope and verdict calibration, and uses `scripts/reserve_assertion_id.py` to accept (`assertions/accepted/A####.json`), reject (`assertions/rejected/AR####.json`), or return the draft to Stan on the same `pending_<8hex>` ID with full `curation_history`. Accepted `verdict: insufficient` findings live in `assertions/accepted/` clearly labeled by verdict to document verified NF1 knowledge gaps.
+- **Independent PI curation & software-owned IDs (Agnes):** **Agnes** independently audits whether Stan's conclusion follows from the cited claims, checks scope and verdict calibration, and uses `scripts/reserve_assertion_id.py` to accept (`assertions/accepted/<verdict>/A####.json`), reject (`assertions/rejected/AR####.json`), or return the draft to Stan on the same `pending_<8hex>` ID with full `curation_history`. Accepted Assertions are organized into verdict subfolders (`established/`, `supported/`, `conflicting/`, `refuted/`, `insufficient/`) so settled answers and verified NF1 knowledge gaps are separated at a glance.
 - **Graph compilation & interactive MCP (`H6`):** `scripts/assertion_graph.py` compiles accepted Assertions into LadybugDB via `(:Assertion)-[:CITES_CLAIM {role, contribution}]->(:Claim)` (never directly to triples, preventing double-counting and supporting claim-only findings) and `(:Assertion)-[:SUPERSEDES]->(:Assertion)` as new papers update earlier verdicts. Batch Assertion waves stay on deterministic CLI tools (`group_claims.py --rev`, `evidence_packet.py`), while `scripts/mcp_oracle.py` exposes 5 read-only Assertion and RRF tools for interactive human and app queries. See [how Assertions are derived](METHODS.md#deriving-assertions).
 
 ### 5. How an agent uses the harness
@@ -337,7 +353,12 @@ nf1-swarm/
 │
 ├── assertions/
 │   ├── pending/                 # Draft Assertions awaiting Agnes curation (Stan deposits pending_<hex>.json)
-│   ├── accepted/                # Agnes-accepted Assertions (A####.json, including labeled insufficient gaps)
+│   ├── accepted/                # Agnes-accepted Assertions organized by verdict subfolder (<verdict>/A####.json):
+│   │   ├── established/         # Replicated across independent studies, no unexplained contrary evidence
+│   │   ├── supported/           # Credible evidence with explicit scope limits
+│   │   ├── conflicting/         # Credible evidence on both sides, disagreement explained
+│   │   ├── refuted/             # Weight of evidence is against the proposition
+│   │   └── insufficient/        # Verified NF1 knowledge gaps (honest insufficient-evidence findings)
 │   ├── rejected/                # Agnes-rejected Assertions (AR####.json), preserved for auditability
 │   └── schema.json              # JSON Schema for all Assertions (PR-only)
 │

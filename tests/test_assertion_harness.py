@@ -206,18 +206,20 @@ def test_h3_lifecycle_propose_return_accept_supersede_and_reject(tmp_path: Path,
     rec = json.loads(p1.read_text(encoding="utf-8"))
     assert [h["event"] for h in rec["curation_history"]] == ["proposed", "returned"]
 
-    # 3. Agnes accepts -> A0001
+    # 3. Agnes accepts -> assertions/accepted/established/A0001.json
     a1 = rai.accept_assertion(p1.stem, assertions_dir=adir, claims_dir=fake_claims_dir, repo_root=None)
-    assert a1.name == "A0001.json"
+    assert a1 == adir / "accepted" / "established" / "A0001.json"
     assert not p1.exists()
     assert av.validate_file(a1, claims_dir=fake_claims_dir).ok
 
-    # 4. New proposal supersedes A0001 -> A0002
-    p2 = rai.propose_assertion(base, assertions_dir=adir, claims_dir=fake_claims_dir)
+    # 4. New proposal (different verdict: supported) supersedes A0001 -> assertions/accepted/supported/A0002.json
+    base_sup = copy.deepcopy(base)
+    base_sup["verdict"] = "supported"
+    p2 = rai.propose_assertion(base_sup, assertions_dir=adir, claims_dir=fake_claims_dir)
     a2 = rai.accept_assertion(
         p2.stem, supersedes="A0001", assertions_dir=adir, claims_dir=fake_claims_dir, repo_root=None
     )
-    assert a2.name == "A0002.json"
+    assert a2 == adir / "accepted" / "supported" / "A0002.json"
     old_rec = json.loads(a1.read_text(encoding="utf-8"))
     assert old_rec["status"] == "superseded"
     assert old_rec["superseded_by"] == "A0002"
@@ -230,6 +232,50 @@ def test_h3_lifecycle_propose_return_accept_supersede_and_reject(tmp_path: Path,
     assert r1.name == "AR0001.json"
     assert not p3.exists()
     assert av.validate_file(r1, claims_dir=fake_claims_dir).ok
+
+
+def test_accepted_assertion_verdict_subfolder_enforcement(tmp_path: Path, fake_claims_dir: Path):
+    """Accepted assertions must live in assertions/accepted/<verdict>/A####.json; flat or mismatched folders FAIL."""
+    data = _valid_established_assertion()
+    data["assertion_id"] = "A0001"
+    data["status"] = "accepted"
+
+    # Correct verdict subfolder -> PASS
+    good_path = tmp_path / "assertions" / "accepted" / "established" / "A0001.json"
+    good_path.parent.mkdir(parents=True)
+    good_path.write_text(json.dumps(data), encoding="utf-8")
+    res_good = av.validate_file(good_path, claims_dir=fake_claims_dir)
+    assert res_good.ok, res_good.errors
+
+    # Flat in assertions/accepted/ -> FAIL
+    flat_path = tmp_path / "assertions" / "accepted" / "A0001.json"
+    flat_path.write_text(json.dumps(data), encoding="utf-8")
+    res_flat = av.validate_file(flat_path, claims_dir=fake_claims_dir)
+    assert not res_flat.ok
+    assert any("verdict subfolder" in e and "not flat" in e for e in res_flat.errors)
+
+    # Wrong verdict subfolder -> FAIL
+    wrong_path = tmp_path / "assertions" / "accepted" / "supported" / "A0001.json"
+    wrong_path.parent.mkdir(parents=True)
+    wrong_path.write_text(json.dumps(data), encoding="utf-8")
+    res_wrong = av.validate_file(wrong_path, claims_dir=fake_claims_dir)
+    assert not res_wrong.ok
+    assert any("verdict 'established'" in e and "assertions/accepted/supported/" in e for e in res_wrong.errors)
+
+    # Invalid subfolder name under assertions/accepted/ -> FAIL
+    bogus_path = tmp_path / "assertions" / "accepted" / "bogus" / "A0001.json"
+    bogus_path.parent.mkdir(parents=True)
+    bogus_path.write_text(json.dumps(data), encoding="utf-8")
+    res_bogus = av.validate_file(bogus_path, claims_dir=fake_claims_dir)
+    assert not res_bogus.ok
+    assert any("Invalid verdict subfolder" in e for e in res_bogus.errors)
+
+    # Default discovery catches BOTH nested verdict files AND stray flat files
+    discovered = av.discover_assertion_files([], assertions_dir=tmp_path / "assertions")
+    assert good_path in discovered
+    assert flat_path in discovered
+    assert wrong_path in discovered
+    assert bogus_path in discovered
 
 
 def test_assertion_pipeline_workflow_syntax_and_no_at_handles():

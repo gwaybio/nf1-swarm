@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic Assertion graph compiler & Cypher traversal helpers for LadybugDB (H6).
 
-Compiles accepted Assertions from `assertions/accepted/*.json` into nodes and relationships
+Compiles accepted Assertions from `assertions/accepted/<verdict>/A*.json` into nodes and relationships
 in LadybugDB:
 
   - Node:  (:Assertion {id, question, statement, scope, verdict, independent_study_count, status, corpus_commit})
@@ -27,7 +27,7 @@ def load_accepted_assertions(assertions_dir: Path = DEFAULT_ASSERTIONS_ACCEPTED)
     if not assertions_dir.is_dir():
         return []
     records: list[dict] = []
-    for fpath in sorted(assertions_dir.glob("A*.json")):
+    for fpath in sorted(assertions_dir.rglob("A*.json"), key=lambda p: p.stem):
         data = json.loads(fpath.read_text(encoding="utf-8"))
         if isinstance(data, dict) and data.get("status") in ("accepted", "superseded"):
             records.append(data)
