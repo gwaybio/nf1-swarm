@@ -5034,3 +5034,4 @@
 | Aluai-Cunha et al. (2022) Vet Sci | 35878362 | 5 | 2026-12-28 | 521004f1, 665ae685, 6a2eb1f8, f33539e0, f780d457 |
 | Yu K et al. (2022) Front Oncol | 35734600 | 5 | 2026-12-28 | 3bc3edda, b758c20f, 5c3fe91f, b5aefffc, 130c91d4 |
 | Hashimoto et al. (2022) | 35328286 | 7 | 2026-12-28 | 8f7d4b56, 6aa39a0c, 79854e17, dbfaba34, 03dee2f4, 1c857ba3, 1f130dfd |
+| Håvik AL, Bruland O, Miletic H et al. (2022) — Acta Neurochir (Wien) | 34816314 | 14 | 2026-12-28 | 6cf7e546, d0fecef8, 36afe756, 5d05ee85, ede26cd2, c512deb7, 1178142a, 82e9c55d, a531b197, 1de47b05, 40920890, 1e7a115e, 1f5d954d, d8d3b626 |
