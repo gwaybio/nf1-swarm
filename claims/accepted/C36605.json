@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "6dddc97a",
+  "claim_id": "C36605",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "In a single-center retrospective cohort of 83 patients with MPNST, 5-year overall survival was 54% and mean overall survival was 132 months (95% CI 107-157 months).",
+  "claim_text": "In a retrospective cohort of 83 MPNST patients (19 with confirmed NF1), NF1 status was not significantly associated with overall survival in Cox regression analysis.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
@@ -12,8 +12,8 @@
   "source_year": 2025,
   "source_date": "2025-11-21",
   "source_tier": "primary",
-  "source_quote": "Five‐year OS was 54% and mean OS was 132 months (95% CI 107–157 months), see Figure 2.",
-  "status": "pending",
+  "source_quote": "There was no significant correlation between tumor grade, age, NF1 status or gender and OS.",
+  "status": "accepted",
   "semantic_triple": null,
   "bel_notation": null,
   "related_nodes": [
@@ -21,13 +21,18 @@
       "label": "Disease",
       "identifier": "MONDO:0017827",
       "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
     }
   ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
-  "knowledge_level": "observation",
+  "knowledge_level": "statistical_association",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
   "cell_line": null,
@@ -39,10 +44,10 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay": "Kaplan-Meier survival analysis",
+  "assay": "multivariable Cox regression",
   "assay_id": null,
   "variant": null,
-  "notes": "Retrospective cohort of 83 MPNST patients (19 with confirmed NF1, 64 without confirmed NF1) treated at Karolinska University Hospital (2003-2023); median follow-up 46 months (range 0-239 months; Results 3.2, Figure 2). Discussion reports median OS of 117 months. Grounding (2026-12-27, SRI Name Resolver + Node Normalizer): MPNST=MONDO:0017827, human=NCBITaxon:9606. Claim-only (semantic_triple: null, DESIGN.md A7): measured clinical survival outcome.",
+  "notes": "Results 3.2 and Table 2 (Hazard ratios for the event of death): NF1 status (presence) HR = 1.618 (95% CI 0.474-5.527, p = 0.443). Not all patients were tested for NF1 (Table 1 footnote a), so NF1 may be underdiagnosed in the non-NF1 group (n = 64). Grounding (2026-12-27, SRI Name Resolver + Node Normalizer): MPNST=MONDO:0017827, neurofibromatosis type 1=MONDO:0018975, human=NCBITaxon:9606. Claim-only (semantic_triple: null, DESIGN.md A7): null statistical association with overall survival.",
   "curation_history": [
     {
       "event": "extracted",
@@ -53,6 +58,11 @@
       "event": "grounded",
       "date": "2026-12-27",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-27",
+      "agent": "rey"
     }
   ]
 }
