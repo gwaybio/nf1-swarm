@@ -4633,3 +4633,4 @@
 | Gálvez JL, Errando CL, Serrano S et al. (2017) — Sultan Qaboos Univ Med J | 29372092 | 2 | 2026-12-27 | 3000edf3, 608442e0 |
 | Tripathy et al. (2010) Case Rep Neurol | 20671860 | 3 | 2026-12-27 | 11ba1137, 9da057e0, 43374c19 |
 | Zakzouk A et al. (2014) Int J Surg Case Rep | 25123649 | 4 | 2026-12-27 | pending_88350b40, pending_f247d937, pending_bc4323eb, pending_f9aa87d1 |
+| Perrino et al. (2024) | 38458648 | 15 | 2026-12-27 | 6495db6f, d847c609, a6df1258, df91a5b9, d0efee20, 0b40522a, 315c2114, f4609905, a6d29253, 9e9369fd, a3e0ea7b, 3f58a602, 492354a7, a1e2aa89, d0d28388 |
