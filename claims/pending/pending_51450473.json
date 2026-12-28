@@ -13,7 +13,18 @@
   "evidence_strength": 2,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
@@ -22,14 +33,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "In an adult patient with neurofibromatosis type 1 (NF1), an intrathoracic pleural malignant peripheral nerve sheath tumor (MPNST) was diagnosed on pleural core biopsy based on NF1 history and S100 neural lineage marker expression.",
   "claim_type": "phenotype_association",
   "source_quote": "With the history of NF-1 and expression of S100, a neural lineage marker, a diagnosis of malignant peripheral nerve sheath tumor (MPNST) was reached (Figure 4).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "pleura",
+  "tissue_id": "UBERON:0000977",
   "assay": "ultrasound-guided closed pleural core biopsy and immunohistochemistry",
-  "notes": "Single clinical case report (n=1): 68-year-old woman diagnosed with NF-1 at age 16 with multiple cutaneous neurofibromas ('Multiple varying-sized cutaneous neurofibromas were seen distributed all over the body', Case presentation, para 2) presenting with massive left-sided lymphocyte-predominant exudative pleural effusion (para 4). Core biopsies from the pleura showed an infiltrating spindle-cell neoplasm with moderate pleomorphism, hyperchromatic nuclei, and occasional mitotic figures (para 6).",
+  "notes": "Single clinical case report (n=1): 68-year-old woman diagnosed with NF-1 at age 16 with multiple cutaneous neurofibromas ('Multiple varying-sized cutaneous neurofibromas were seen distributed all over the body', Case presentation, para 2) presenting with massive left-sided lymphocyte-predominant exudative pleural effusion (para 4). Core biopsies from the pleura showed an infiltrating spindle-cell neoplasm with moderate pleomorphism, hyperchromatic nuclei, and occasional mitotic figures (para 6). [Otto 2026-12-27] Grounded via SRI Name Resolver and SRI Node Normalizer (2026-12-27): neurofibromatosis type 1 -> MONDO:0018975 (Disease), malignant peripheral nerve sheath tumor -> MONDO:0017827 (Disease; verified via Node Normalizer), human -> NCBITaxon:9606, pleura -> UBERON:0000977. S100 left ungrounded because anti-S100 IHC detects a multi-gene protein family rather than a single canonical gene/protein; composite biopsy+IHC assay_id left null to preserve method text. Claim-only (semantic_triple: null) per DESIGN.md A7: diagnostic case observation with no Disease->Disease Biolink predicate in edge_constraints.yaml. RTX-KG2 edge check (2026-12-27): MONDO:0018975|MONDO:0017827 returned 0 edges.",
   "pending_id": "51450473"
 }
