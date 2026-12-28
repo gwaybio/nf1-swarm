@@ -4110,3 +4110,4 @@
 | Mackay et al. (2018) Cancer Cell | 29763623 | 6 | 2026-12-27 | 110cfae7, 7a13f3f9, 143ea065, 9860cc0b, 92b1868b, 0263246f |
 | Mbagwu M et al. (2015) Ocul Oncol Pathol | 27171204 | 2 | 2026-12-27 | pending_0187be42, pending_8d63e9ca |
 | Xia et al. (2021) — Medicine (Baltimore) | 34128847 | 1 | 2026-12-27 | pending_410d13b0 |
+| Katsenos et al. (2009) | 19262016 | 4 | 2026-12-27 | 6745e1f6, d2a7be6e, a3416c6b, 9cfc3f17 |
