@@ -4852,3 +4852,4 @@
 | Chen ZA, Wang JL, Liu RT et al. (2009) Cytotechnology | 19789989 | 1 | 2026-12-28 | 7281bf7f |
 | Rastogi R (2009) Saudi J Gastroenterol | 19568560 | 2 | 2026-12-28 | pending_719dfa4c, pending_d04a9807 |
 | Murovic et al. (2010) Eur Spine J — Foraminal nerve sheath tumors & CyberKnife | 19798517 | 1 | 2026-12-28 | pending_97c5c77d |
+| Freitas VA et al. (2009) Braz J Otorhinolaryngol | 19488580 | 3 | 2026-12-28 | c5fb58d3, 3e1f6b49, 681fedfe |
