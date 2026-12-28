@@ -5082,3 +5082,4 @@
 | Melendez-Zajgla J, Mercado-Celis GE, Gaytan-Cervantes J et al. (2018) | 29459759 | 2 | 2026-12-28 | c1f019c4, 8caf046b |
 | Sumiyoshi et al. (2018) | 29575648 | 9 | 2026-12-28 | e7798901, 254afb10, 516dcb4a, 69b35e28, eb7b7e73, 80851dc1, bb63b0ff, 3ca9baa5, 1182da78 |
 | Patil PA et al. (2018) J Cytol Histol | 31093468 | 3 | 2026-12-28 | 03d43dc4, cb09c757, 33266b16 |
+| Kumari et al. (2018) Oncotarget | 29805750 | 10 | 2026-12-28 | beb9ec4c, 3be94a48, eb27b582, b204abfd, ba357e34, 0ecc8ecb, 06c99b68, a2b8cb5e, b35151ca, 5b8dbf6a |
