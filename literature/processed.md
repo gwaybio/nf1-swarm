@@ -4747,3 +4747,4 @@
 | Cani AK, Hovelson DH, McDaniel AS et al. (2015) | 25593300 | 1 | 2026-12-28 | ea7d900e |
 | Ramakrishnan et al. (2014) | 25478247 | 5 | 2026-12-28 | 0ed55dc2, c6993529, 1fe56148, 26373229, 4084cdbd |
 | Imperiale A, Moussallieh FM, Roche P et al. (2015) Neoplasia | 25622899 | 3 | 2026-12-28 | 1dc51098, 9adc49df, c670367c |
+| Bianchi et al. (2015) Hum Genome Var | 27081556 | 5 | 2026-12-28 | a6530005, f7c4818e, 3e142c39, e401e0e9, ad862d4e |
