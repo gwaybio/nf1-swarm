@@ -10,7 +10,38 @@
   "source_date": "2008-10-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8618084",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q55AR6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8629223",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15064",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P32252",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006935",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +52,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Dictyostelium",
+  "organism_id": "NCBITaxon:44689",
   "pending_id": "d9a5de7d",
   "claim_type": "pathway_interaction",
   "claim_text": "In Dictyostelium, disruption of nfaA (DdNF1) extends RasB activation kinetics, while double disruption of rasG and nfaA produces a rasG- chemotaxis phenotype, indicating that nfaA- chemotaxis defects primarily arise from RasG misregulation.",
   "source_quote": "Interestingly, we observed that the kinetics of RasB activation, which was recently suggested to regulate myosin function [10], are extended. However, we observed that cells in which both rasG and nfaA were disrupted display a rasG- chemotaxis phenotype, which suggests that although DdNF1 can regulate RasB, the nfaA- chemotaxis phenotypes mostly result from the mis-regulation of RasG (Figures S3A and S3B).",
   "genotype": "nfaA-; rasG- nfaA-",
   "assay": "Ras pull-down assay and chemotaxis assay",
-  "notes": "Results ('Temporal as well as spatial regulation of Ras activity is crucial to chemotaxis'): Preceding sentence notes 'chemoattractant-induced activation of RasD, Rap1, and RasC, which also regulates Dictyostelium chemotaxis [7-9], is unaffected.'"
+  "notes": "Results ('Temporal as well as spatial regulation of Ras activity is crucial to chemotaxis'): Preceding sentence notes 'chemoattractant-induced activation of RasD, Rap1, and RasC, which also regulates Dictyostelium chemotaxis [7-9], is unaffected.' | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null per DESIGN.md A7 — combines RasB activation kinetics with rasG- nfaA- double-knockout genetic epistasis for chemotaxis; no fitting Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:8618084 (Dictyostelium discoideum nfaA), UniProtKB:Q55AR6 (DdNF1 / Neurofibromin-A, NFAA_DICDI), NCBIGene:8629223 (rasG), UniProtKB:P15064 (RasG, RASG_DICDI), UniProtKB:P32252 (RasB, RASB_DICDI), GO:0006935 (chemotaxis). Context: organism_id=NCBITaxon:44689 (Dictyostelium discoideum); genotype_id and assay_id left null (non-MGI organism, no exact OBI term); evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB check (2026-12-27): 0 edges for UniProtKB:Q55AR6|UniProtKB:P32252 and UniProtKB:Q55AR6|UniProtKB:P15064. Sources: SRI Name Resolver & Node Normalizer (2026-12-27), UniProtKB REST API (2026-12-27), edge_constraints.yaml v2.2, node_schemas.yaml v2.1."
 }
