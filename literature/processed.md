@@ -4926,3 +4926,4 @@
 | Price LA (1967) Proc R Soc Med | 4962307 | 5 | 2026-12-28 | 545cfc4e, 1e852f1e, ba167b38, 7f761152, 3e7bcdb5 |
 | Langmaid & Daws (1958) J Neurol Neurosurg Psychiatry | 13514496 | 5 | 2026-12-28 | 295da3bf, d81914a0, ca8fa9fa, 04e34edc, dc685541 |
 | Kempton JJ, Latto C (1951) Arch Dis Child | 14811530 | 2 | 2026-12-28 | 213cac43, 91ee3f49 |
+| Moore JG (1962) Br J Ophthalmol | 18170833 | 4 | 2026-12-28 | 5a05801e, ac134848, ad53f07f, 571ad311 |
