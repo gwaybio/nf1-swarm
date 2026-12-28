@@ -13,12 +13,34 @@
   "source_date": "2026-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort context from Methods/Results: 'Cohort 1(C1) included neurofibromatosis 1 (NF1) patients treated with selumetinib for inoperable plexiform neurofibromas (PN at the National Institutes of Health as part of the SPRINT Phase 1/2 clinical trial (NCT013620803), 2012–2024)' (n=48; note paper prints 'NCT013620803', a typo for NCT01362803); 'Cohort 2 (C2) included patients from the Children’s Hospital of Philadelphia (CHOP) treated with any MEKi for malignancies or neoplastic disorders' (n=100) with OCT only at ophthalmologist discretion. Table 1 (online-only at www.aaojournal.org) was inaccessible in PMC12743595.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031526",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort context from Methods/Results: 'Cohort 1(C1) included neurofibromatosis 1 (NF1) patients treated with selumetinib for inoperable plexiform neurofibromas (PN at the National Institutes of Health as part of the SPRINT Phase 1/2 clinical trial (NCT013620803), 2012–2024)' (n=48; note paper prints 'NCT013620803', a typo for NCT01362803); 'Cohort 2 (C2) included patients from the Children’s Hospital of Philadelphia (CHOP) treated with any MEKi for malignancies or neoplastic disorders' (n=100) with OCT only at ophthalmologist discretion. Table 1 (online-only at www.aaojournal.org) was inaccessible in PMC12743595. Grounded 2026-12-27 (Otto) via SRI Name Resolver + Node Normalizer (CHEBI:90227 selumetinib, HP:0031526 Subretinal fluid, MONDO:0018975 neurofibromatosis type 1, NCBITaxon:9606, UBERON:0000966 retina; no OBI ID for OCT). Triple captures Cohort 1 selumetinib individual AE with incidence (22.9%); Cohort 2 generic MEK inhibitor class is not encoded as a drug node. RTX-KG2 check (CHEBI:90227|HP:0031526): 0 existing edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "Subretinal fluid",
+    "object_id": "HP:0031526"
+  },
   "source_quote": "Asymptomatic bilateral subfoveal MEKiASRF was the most common OAE, seen on OCT in 22.9 % of C1 patients. In C2 only 1.0% of patients had MEKiASRF.",
   "bel_notation": null,
   "curation_history": [
@@ -26,18 +48,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "retina",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000966",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
