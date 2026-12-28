@@ -17,11 +17,23 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "colorectal adenocarcinoma",
   "assay": "cBioPortal somatic nonsynonymous mutation profiling with chi-square or Fisher's exact test",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,7 +42,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Retrospective analysis of primary colorectal, colon, and rectal adenocarcinoma cases from four cBioPortal datasets (Section 2: 'TCGA PanCancer Atlas, MSK Nat Commun 2022, MSK-CHORD, and GENIE BPC CRC'; 'cohort of 302 H/L patients, including 138 EOCRC and 164 LOCRC cases'). Patient counts from Table 2 ('NF1 Mutation', Present: '16 (11.6%)' in Early-Onset HL vs '6 (3.7%)' in Late-Onset HL, p < 0.05; exact p = 0.01547 in Results Section 3). Qualifying somatic nonsynonymous mutations included missense, nonsense, frameshift insertions/deletions, splice site, and translation start site variants (Section 2). Unadjusted p-value; Supplementary Table S1 is not included in the PMC full text."
+  "notes": "Retrospective analysis of primary colorectal, colon, and rectal adenocarcinoma cases from four cBioPortal datasets (Section 2: 'TCGA PanCancer Atlas, MSK Nat Commun 2022, MSK-CHORD, and GENIE BPC CRC'; 'cohort of 302 H/L patients, including 138 EOCRC and 164 LOCRC cases'). Patient counts from Table 2 ('NF1 Mutation', Present: '16 (11.6%)' in Early-Onset HL vs '6 (3.7%)' in Late-Onset HL, p < 0.05; exact p = 0.01547 in Results Section 3). Qualifying somatic nonsynonymous mutations included missense, nonsense, frameshift insertions/deletions, splice site, and translation start site variants (Section 2). Unadjusted p-value; Supplementary Table S1 is not included in the PMC full text. [Otto 2026-12-28] Grounded via SRI Name Resolver, SRI Node Normalizer, and NF1 core cache (batch_ground_lookup.py, 2026-12-28): NF1 -> NCBIGene:4763 (Gene), colorectal adenocarcinoma -> MONDO:0005008 (Disease), human -> NCBITaxon:9606 (organism_id). tissue_id left null (tumor identity belongs in MONDO, not UBERON). Left semantic_triple: null (claim-only, DESIGN.md A7) because the claim is a within-disease age-of-onset subgroup frequency comparison (EOCRC vs LOCRC in H/L patients) rather than a binary gene-disease association and MONDO has no distinct early-onset colorectal adenocarcinoma term. RTX-KG2 check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0005008 (and 0 for MONDO:0005575)."
 }
