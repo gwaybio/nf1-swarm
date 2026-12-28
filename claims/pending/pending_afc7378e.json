@@ -8,7 +8,23 @@
   "source_date": "2026-04-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005184",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +50,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "PANC-1 KRASG12D and PANC-1 KRASG12R isogenic cells",
+  "cell_line_id": "CVCL_0480",
   "cell_type": "pancreatic ductal adenocarcinoma cell",
   "assay": "endogenous NF1 co-immunoprecipitation and Western blot",
   "source_quote": "SOS1 pull-down assays demonstrated high KRASG12D signal but low G12R signal (Fig. 3A), whereas NF1 co-IP showed G12D binding but not G12R (Fig. 3B), confirming allelic bias in protein interactions under endogenous conditions.",
-  "notes": "From Results ('Endogenous validation of KRAS allelic bias in regulatory protein interactions', Fig. 3B); mouse IgG isotype negative control used on PANC-1 KRASG12D lysates; 3 independent experiments."
+  "notes": "From Results ('Endogenous validation of KRAS allelic bias in regulatory protein interactions', Fig. 3B); mouse IgG isotype negative control used on PANC-1 KRASG12D lysates; 3 independent experiments. [Otto 2026-12-27] Grounded via SRI Name Resolver, SRI Node Normalizer, Cellosaurus (CVCL_0480 parental PANC-1), and NCBI Taxonomy (NCBITaxon:9606): NF1=UniProtKB:P21359, KRAS=UniProtKB:P01116, PDAC=MONDO:0005184 (cell_type_id left unset because tumor identity belongs in MONDO, not CL). Claim-only (semantic_triple: null): allele-specific endogenous protein-protein binding contrast has no clean Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check (UniProtKB:P21359|UniProtKB:P01116, NCBIGene:4763|NCBIGene:3845): 0 edges returned."
 }

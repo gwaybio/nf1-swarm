@@ -8,7 +8,38 @@
   "source_date": "2026-04-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01111",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005184",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +65,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "PANC-1 KRASG12D",
+  "cell_line_id": "CVCL_0480",
   "cell_type": "pancreatic ductal adenocarcinoma cell",
   "assay": "siRNA knockdown with RAF RBD pull-down and Western blot",
   "source_quote": "Loss of NF1 in PANC-1 G12D cells had no effect on HRAS-GTP or NRAS-GTP levels, mainly because G12D is already a potent inhibitor of NF1, in agreement with our previously published work (9).",
-  "notes": "From Results ('MAPK signaling threshold determines hypersensitivity to MEKi', Fig. 4E and 4F); 3 independent experiments, one-way ANOVA with post hoc Tukey test."
+  "notes": "From Results ('MAPK signaling threshold determines hypersensitivity to MEKi', Fig. 4E and 4F); 3 independent experiments, one-way ANOVA with post hoc Tukey test. [Otto 2026-12-27] Grounded via SRI Name Resolver, SRI Node Normalizer, Cellosaurus (CVCL_0480 parental PANC-1), and NCBI Taxonomy (NCBITaxon:9606): NF1=NCBIGene:4763, KRAS=NCBIGene:3845, HRAS=UniProtKB:P01112, NRAS=UniProtKB:P01111, RAF/MAP kinase cascade=REACT:R-HSA-5673001, PDAC=MONDO:0005184 (cell_type_id left unset because tumor identity belongs in MONDO, not CL). Claim-only (semantic_triple: null): null knockdown effect across two objects (HRAS-GTP and NRAS-GTP) in a specific KRASG12D context. RTX-KG2 check (UniProtKB:P21359|UniProtKB:P01112, UniProtKB:P21359|UniProtKB:P01111): 0 edges returned."
 }
