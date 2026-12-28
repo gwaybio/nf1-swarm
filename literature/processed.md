@@ -4069,3 +4069,4 @@
 | Acharya et al. (2014) Oman J Ophthalmol | 24799805 | 4 | 2026-12-27 | 6d580eef, 9437de78, 8d343b70, e125b92a |
 | Afshinnia et al. (2013) — Clin Kidney J | 23805377 | 2 | 2026-12-27 | ff8f3f32, 93c3d00a |
 | Bender LP, Meyer MR, Rosa RF et al. (2013) — Rev Paul Pediatr | 24473962 | 1 | 2026-12-27 | 05ecb34e |
+| Hassan et al. (2013) — BMJ Case Rep | 23975920 | 1 | 2026-12-27 | pending_8f0a787c |
