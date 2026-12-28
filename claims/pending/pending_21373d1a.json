@@ -16,17 +16,40 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "Sanger sequencing with QMPSF/MLPA CNV analysis (before 2014) or Illumina MiSeq NGS multi-gene panel (up to 47 genes including NF1 NM_000267.3) with ACMG variant classification (after 2014)",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Single-center retrospective French oncogenetics cohort (Center Jean Perrin, 2010-2022; n=348 index patients with >=2 primary cancers, 303 females and 45 males). Methods (\"Sequencing\") and Table 2 (\"Diagnostic genes\") list NF1 (NM_000267.3) on the up to 47-gene NGS panel used after 2014 (61% of patients had >10 genes analyzed, Table 3). The exact denominator of patients tested for NF1, the specific NF1 variant HGVS, and the tumor types of the 1 NF1 carrier are not reported. Note a minor internal discrepancy in Results (\"Prevalence and Distribution of Pathogenic or Likely Pathogenic Variant\"): text states \"27.3% (n = 105)\" whereas 27.3% of 348 is 95 and the listed 21 gene counts sum to 98 variants (with 3 patients carrying 2 P/LP variants); NF1 (n = 1) is consistent across Abstract and Results."
+  "notes": "Single-center retrospective French oncogenetics cohort (Center Jean Perrin, 2010-2022; n=348 index patients with >=2 primary cancers, 303 females and 45 males). Methods (\"Sequencing\") and Table 2 (\"Diagnostic genes\") list NF1 (NM_000267.3) on the up to 47-gene NGS panel used after 2014 (61% of patients had >10 genes analyzed, Table 3). The exact denominator of patients tested for NF1, the specific NF1 variant HGVS, and the tumor types of the 1 NF1 carrier are not reported. Note a minor internal discrepancy in Results (\"Prevalence and Distribution of Pathogenic or Likely Pathogenic Variant\"): text states \"27.3% (n = 105)\" whereas 27.3% of 348 is 95 and the listed 21 gene counts sum to 98 variants (with 3 patients carrying 2 P/LP variants); NF1 (n = 1) is consistent across Abstract and Results. | Grounded by Otto on 2026-12-28: claim-only (semantic_triple: null, DESIGN.md A7) because this is a descriptive single-carrier cohort prevalence observation (n=1 of 348 index patients with multiple primary cancers; exact NF1 testing denominator, variant HGVS, and carrier tumor types unreported) and no dedicated MONDO/HP term exists for multiple primary cancers (exact UMLS concept is UMLS:C0027663 'Neoplasms, Multiple Primary'). related_nodes: NCBIGene:4763 (NF1, Gene), MONDO:0004992 (cancer, Disease), HP:0002664 (Neoplasm, Phenotype; satisfies genetic_association required Phenotype label). Context IDs: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood, closest UBERON term for peripheral blood); assay_id omitted (composite Sanger/QMPSF/MLPA and Illumina MiSeq 47-gene panel). evidence_type verified: ECO:0000180 (clinical study evidence). RTX-KG2 check (2026-12-28): 0 existing edges returned for NCBIGene:4763|UMLS:C0027663, NCBIGene:4763|MONDO:0004992, and NCBIGene:4763|HP:0002664. Sources: SRI Name Resolver + SRI Node Normalizer (via scripts/batch_ground_lookup.py, 2026-12-28), scripts/identifier_lookups.py (ECO/NCBITaxon/UBERON, 2026-12-28), RTX-KG2c PloverDB (2026-12-28)."
 }
