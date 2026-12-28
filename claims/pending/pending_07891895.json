@@ -7,7 +7,33 @@
   "source_date": "2025-05-27",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-1257604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005184",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0186",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -20,11 +46,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "pancreas",
+  "tissue_id": "UBERON:0001264",
   "assay": "Western blot",
+  "assay_id": "OBI:0000854",
   "pending_id": "07891895",
   "claim_text": "In KRas-wildtype human pancreatic ductal adenocarcinoma BxPC-3 cells, neurofibromin (NF1) protein is abundant at baseline and its expression decreases after 6 h treatment with the cell-permeable CaaX-1 peptide, accompanying PI3K/AKT pathway activation.",
   "claim_type": "pathway_interaction",
@@ -32,5 +66,6 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "Therefore, we tested the CaaX‐1 influence on NF1 expression after 6 h incubation using either BxPC‐3 and PANC‐1 cells (Figure 4C). We found that NF1 is highly abundant in BxPC‐3 cells but is less expressed after CaaX‐1 treatment, pointing to activation of the PI3K/AKT pathway in BxPC‐3, what we already demonstrated in the former experiment (Figure 4B).",
   "cell_line": "BxPC-3",
-  "notes": "Western blot using anti-NF1 antibody (Proteintech Cat#27249-1-AP, 1:500; Experimental Section, Cell Lysates and Western Blotting) after treatment with 30 uM CaaX-1 peptide (Figure 4C caption, n = 3; no densitometric quantification or statistical test reported for NF1). Internal timepoint discrepancy in paper: main text (Results, Intracellular Effects of CaaX-1 on KRas Signaling) states \"after 6 h incubation\" and Figure 4 caption loading-control note states \"NF1 (PANC-1, 6 h incubation)\", whereas the first sentence of Figure 4C caption states \"for 24 h\". Link to PI3K/AKT pathway activation is inferred from parallel pAKT blots (Figure 4B), not direct NF1 perturbation."
+  "cell_line_id": "CVCL_0186",
+  "notes": "Western blot using anti-NF1 antibody (Proteintech Cat#27249-1-AP, 1:500; Experimental Section, Cell Lysates and Western Blotting) after treatment with 30 uM CaaX-1 peptide (Figure 4C caption, n = 3; no densitometric quantification or statistical test reported for NF1). Internal timepoint discrepancy in paper: main text (Results, Intracellular Effects of CaaX-1 on KRas Signaling) states \"after 6 h incubation\" and Figure 4 caption loading-control note states \"NF1 (PANC-1, 6 h incubation)\", whereas the first sentence of Figure 4C caption states \"for 24 h\". Link to PI3K/AKT pathway activation is inferred from parallel pAKT blots (Figure 4B), not direct NF1 perturbation. [Otto 2026-12-27] Grounded via SRI Name Resolver, SRI Node Normalizer, and identifier_lookups.py (NCBITaxon:9606, UBERON:0001264, CVCL_0186, OBI:0000854, ECO:0000178; entities: UniProtKB:P21359 [NF1/neurofibromin], NCBIGene:3845 [KRAS], REACT:R-HSA-1257604 [PIP3 activates AKT signaling], MONDO:0005184 [pancreatic ductal adenocarcinoma], CVCL_0186 [BxPC-3]). CaaX-1 is a custom synthetic cell-permeable peptide with no canonical Drug CURIE in SRI Name Resolver/ChEMBL/CHEBI. Left semantic_triple: null (claim-only, DESIGN.md A7): CaaX-1 lacks a Drug CURIE, the observation is NF1 protein abundance change rather than enzymatic activity, and the PI3K/AKT link is inferred from parallel pAKT blots rather than direct NF1 perturbation. RTX-KG2 check (2026-12-27): 0 matches for UniProtKB:P21359|REACT:R-HSA-1257604, NCBIGene:4763|MONDO:0005184, and NCBIGene:4763|NCBIGene:3845."
 }
