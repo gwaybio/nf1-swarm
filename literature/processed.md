@@ -4232,3 +4232,4 @@
 | Meller et al. (2025) | 40342626 | 7 | 2026-12-27 | c22e4b8f, 654a2a30, 6e06f98c, 0465beea, 02fadff4, db5302e2, 8fd09911 |
 | Ali et al. (2024) | 40322141 | 3 | 2026-12-27 | 2965c465, d54d3db9, b41ee624 |
 | Manji GA, Stanton LJ, Hirbe AC et al. (2025) — JCO Oncol Adv | 40330144 | 9 | 2026-12-27 | pending_acc75027, pending_39f846fc, pending_c0d73bf0, pending_de7cb08a, pending_5d463221, pending_102072a7, pending_4593fea8, pending_bcad5b71, pending_5f375991 |
+| Hernández-Castañeda Y et al. (2025) | 40273417 | 2 | 2026-12-27 | 72969549, 7d7c8abc |
