@@ -4322,3 +4322,4 @@
 | Inkollu S, Faizi N, Kohlenberg J (2024) JCEM Case Rep | 38562988 | 3 | 2026-12-27 | a16859ca, 479519b8, c53fa8a3 |
 | Al-Ali et al. (2024) | 38562267 | 4 | 2026-12-27 | 295c84bf, ad5e390c, 367388ee, 8be96534 |
 | Kondo et al. (2024) Int J Surg Case Rep | 38442676 | 3 | 2026-12-27 | 13e31447, 892ee64c, 4499e562 |
+| Pico A et al. (2024) | 38465087 | 5 | 2026-12-27 | ac25bb47, 9fd831a5, cfe121c0, 3add4827, 755b9c0d |
