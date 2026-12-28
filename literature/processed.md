@@ -5141,3 +5141,4 @@
 | Rao et al. (2013) | 23577029 | 7 | 2026-12-28 | fef24a76, 51353282, 4636a176, ff28f031, 45dc57b3, e6b80a34, 011a3e7f |
 | Lafferty-Whyte et al. (2010) | 20920304 | 3 | 2026-12-28 | e42434c7, ba01b08c, bf078fcf |
 | Fadare O (2006) — Diagn Pathol | 16981999 | 4 | 2026-12-28 | pending_ef497b59, pending_447f1a30, pending_9f594c74, pending_8953fc8c |
+| Johna et al. (2004) | 15347121 | 3 | 2026-12-28 | pending_ebb99eb2, pending_65ed2bef, pending_88033398 |
