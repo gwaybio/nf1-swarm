@@ -8,7 +8,28 @@
   "source_date": "2023-04-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7465",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:26073",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6001078",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,23 +40,28 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "pleural effusion",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000175",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "quantitative real-time PCR",
-  "assay_id": null,
+  "assay_id": "OBI:0000893",
   "variant": null,
   "pending_id": "477819ea",
   "claim_text": "In multivariate Cox regression controlling for sex and age among patients with malignant pleural effusion (n = 33), pleural effusion NF1 mRNA expression was selected alongside WEE1 and POLDIP2 (backward selection stay criterion 0.2) as a protective factor weakly associated with overall survival.",
@@ -43,5 +69,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "The multivariate Cox regression was assessed to evaluate the association between eight genes and survival controlling for sex and age in Table 6. The backward selection with a stay criterion of 0.2 was used to identify the influential genes. Three genes, WEE1, POLDIP2, and NF1, were selected. WEE1 was the most important protective gene among the three selected genes, followed by NF1. For every unit increase in WEE1, the hazard ratio decreased by 41%. NF1 was weakly associated with survival.",
-  "notes": "Table 6 (\"Multivariate analysis based on the Cox model\", controlling for sex and age, backward selection stay criterion 0.2, n=33 MPE patients): NF1 HR = 0.46 (95% CI 0.21-1.02), p = 0.056 (borderline/not statistically significant at alpha = 0.05; 95% CI crosses 1.0). In univariate Cox regression controlling for sex and age (Table 5), NF1 was not significantly associated with overall survival: HR = 0.62 (95% CI 0.34-1.15), p = 0.131. Treatment regimens were not controlled for in Cox regression due to lack of treatment data. Pleural effusion mRNA measured by SYBR Green qRT-PCR normalized to HPRT1."
+  "notes": "Table 6 (\"Multivariate analysis based on the Cox model\", controlling for sex and age, backward selection stay criterion 0.2, n=33 MPE patients): NF1 HR = 0.46 (95% CI 0.21-1.02), p = 0.056 (borderline/not statistically significant at alpha = 0.05; 95% CI crosses 1.0). In univariate Cox regression controlling for sex and age (Table 5), NF1 was not significantly associated with overall survival: HR = 0.62 (95% CI 0.34-1.15), p = 0.131. Treatment regimens were not controlled for in Cox regression due to lack of treatment data. Pleural effusion mRNA measured by SYBR Green qRT-PCR normalized to HPRT1. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (live API 2026-12-27) and EBI OLS4 (NCBITaxon, UBERON, OBI, ECO via identifier_lookups.py): NF1=NCBIGene:4763, WEE1=NCBIGene:7465, POLDIP2=NCBIGene:26073, Malignant pleural effusion=HP:6001078; context organism=NCBITaxon:9606, tissue=UBERON:0000175, assay=OBI:0000893, evidence_type=ECO:0000180. RTX-KG2 (live API 2026-12-27): 0 edges for NCBIGene:4763/7465/26073 vs HP:6001078. Left semantic_triple: null (claim-only per DESIGN.md A7: measured clinical outcome / Cox regression overall survival association with borderline HR)."
 }
