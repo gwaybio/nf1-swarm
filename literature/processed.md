@@ -5122,3 +5122,4 @@
 | Zhang Y, Li J, Wang R et al. (2014) Sci Rep | 25418354 | 1 | 2026-12-28 | e935467e |
 | Koelsche et al. 2014 (J Exp Clin Cancer Res) | 24726063 | 5 | 2026-12-28 | 0503460f, 3a19d179, b9106f06, 48ff6911, dea12bf7 |
 | Hoogstraat et al. (2014) Genome Res | 24221193 | 1 | 2026-12-28 | 0096d184 |
+| Saxer-Sekulic N, Kaya G (2014) Dermatopathology (Basel) | 27047917 | 4 | 2026-12-28 | 05290f3f, ccfb1c98, f28eb518, b46eb421 |
