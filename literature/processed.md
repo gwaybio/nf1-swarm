@@ -4879,3 +4879,4 @@
 | Velsher L (2003) | 20011554 | 3 | 2026-12-28 | 3040b7ca, b8f4f272, 6e5a9992 |
 | Lampe AK et al. (2002) Arch Dis Child | 12390929 | 3 | 2026-12-28 | bd351ae6, 01a51eb8, 2f2c7c9a |
 | Digilio et al. (2002) Am J Hum Genet | 12058348 | 3 | 2026-12-28 | 26438b23, 351a80b2, 3ef3d710 |
+| Munar-Qués et al. (1999) J Med Genet (out-of-scope: FAP-I TTR Met 30) | 10465115 | 0 | 2026-12-28 | 0 claims |
