@@ -8,17 +8,44 @@
   "source_date": "2020-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0012669",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "NCBIGene:161742",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Legius syndrome",
+    "object_id": "MONDO:0012669"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,6 +53,7 @@
   "evidence_strength": 2,
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.1151_1152delAG;p.Glu384Glyfs*5",
     "reference_sequence": "not stated"
@@ -35,5 +63,5 @@
   "claim_text": "A 2-nucleotide deletion in exon 7 of SPRED1 (c.1151_1152delAG;p.Glu384Glyfs*5) causing a frameshift and premature translational stop signal was identified as a pathogenic variant in an index patient with Legius syndrome who tested negative for NF1 gene sequencing, deletion, and duplication analysis.",
   "source_quote": "NF1 gene sequencing, deletion, and duplication analysis were negative for the index case. A second test examining the SPRED1 gene region identified a positive pathogenic variant in the SPRED1 gene. It was caused by a sequence deletion of 2 nucleotides from exon 7 of the SPRED1 mRNA (c.1151_1152delAG;p.Glu384Glyfs*5) causing a frameshift which created a premature translational stop signal.",
   "assay": "NF1 gene sequencing, deletion, and duplication analysis; SPRED1 genetic testing",
-  "notes": "Index case (Case 1, 11-year-old female) in a single-family case report. Genetic Analysis also reports family co-segregation: \"SPRED1 testing was sent for case 2 and case 3, and identified the same pathogenic variant found in case 1\" and an unaffected third daughter tested negative for SPRED1 mutations (\"She was also tested for SPRED1 mutations, but none were identified\")."
+  "notes": "Index case (Case 1, 11-year-old female) in a single-family case report. Genetic Analysis also reports family co-segregation: \"SPRED1 testing was sent for case 2 and case 3, and identified the same pathogenic variant found in case 1\" and an unaffected third daughter tested negative for SPRED1 mutations (\"She was also tested for SPRED1 mutations, but none were identified\"). Grounding (2026-12-27): SRI Name Resolver / Node Normalizer + nf1_core_cache (SPRED1=NCBIGene:161742, NF1=NCBIGene:4763, Legius syndrome=MONDO:0012669; organism=NCBITaxon:9606); ECO:0000180 verified via claim_contract.yaml. SPRED1 variant not normalized because reference_sequence is not stated in the paper. RTX-KG2 edge check for NCBIGene:161742|MONDO:0012669 returned 0 matches (empty response; may reflect lookup gap or absence)."
 }
