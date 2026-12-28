@@ -4284,3 +4284,4 @@
 | Soukar I, Fisher R, Bhagavatula S et al. (2024) bioRxiv — superseded preprint (UpdateIn Sci Rep 2025 PMID:40128216, issue #3674 already processed with 10 accepted claims C19607-C19614, C19616, C19618 and 1 rejected R0507; 0 duplicate claims extracted) | 39229179 | 0 | 2026-12-27 | 0 claims |
 | Lovatt et al. (2024) | 39355740 | 13 | 2026-12-27 | 54da1cf2, 59d7355f, 6a20e3c7, 8ba57c8f, 91c94c36, d00fcac8, d1aacc6a, d50df6cf, dc395031, dd2b28ae, e04e5525, f5161a75, f99b7e1c |
 | Jevotovsky et al. (2024) Interv Pain Med | 39239489 | 3 | 2026-12-27 | pending_8f64bbbf, pending_329bf241, pending_9fe134b0 |
+| Grovola MR, Cullen DK (2024) — Biomedicines | 39335533 | 2 | 2026-12-27 | pending_0e663833, pending_d3da179b |
