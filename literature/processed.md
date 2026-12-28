@@ -4905,3 +4905,4 @@
 | Ademiluyi SA, Ijaduola TG (1988) J Natl Med Assoc | 3149306 | 3 | 2026-12-28 | pending_fa16f5be, pending_b40b2c27, pending_3b763c02 |
 | Song HS, Park SK (1987) Korean J Intern Med | 3155322 | 3 | 2026-12-28 | a2e506d2, 2c32d1a2, ae277463 |
 | Uren et al. (1988) | 3128317 | 1 | 2026-12-28 | pending_69ba3523 |
+| Pollard et al. (1989) | 2506538 | 3 | 2026-12-28 | d4f64c6c, 8e8132a9, 5c5b5674 |
