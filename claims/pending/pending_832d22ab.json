@@ -16,14 +16,27 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "name": "NF1",
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "name": "glioblastoma",
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +54,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Results: 'The 50 GBM patients were divided into high-expression (n = 25) and low-expression (n = 25) groups based on the median circNF1 expression.' Statistical Analysis: 'Based on the 2-year follow-up data, survival curves were plotted, and comparisons were performed using the log-rank test.' Table 2 reports exact P-value 0.008 for circRNA NF1 expression (High vs. Low) adjusted for age, gender, IDH1 status, MGMT methylation, and Ki-67."
+  "notes": "Results: 'The 50 GBM patients were divided into high-expression (n = 25) and low-expression (n = 25) groups based on the median circNF1 expression.' Statistical Analysis: 'Based on the 2-year follow-up data, survival curves were plotted, and comparisons were performed using the log-rank test.' Table 2 reports exact P-value 0.008 for circRNA NF1 expression (High vs. Low) adjusted for age, gender, IDH1 status, MGMT methylation, and Ki-67. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null, DESIGN.md A7) — measured clinical survival / prognostic outcome (2-year OS, Cox HR 2.888); circNF1 has no dedicated canonical CURIE and is linked to host gene NF1 (NCBIGene:4763). Context: organism_id=NCBITaxon:9606; tissue_id left null as tumor identity belongs in MONDO; ECO:0000180 verified. RTX-KG2c checked 2026-12-28 (0 matches for NCBIGene:4763|MONDO:0018177). Sources (2026-12-28): SRI Name Resolver & Node Normalizer, EBI OLS4 (MONDO/ECO), NCBITaxon, RTX-KG2c PloverDB; edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

@@ -16,14 +16,39 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "name": "NF1",
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "name": "MIR340",
+      "label": "Gene",
+      "identifier": "NCBIGene:442908",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "name": "glioblastoma",
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "name": "Glioblastoma multiforme",
+      "label": "Phenotype",
+      "identifier": "HP:0012174",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +66,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Measured across the n = 50 human GBM tumor tissues (Materials and Methods, Tissue Acquisition and RT-qPCR). Note that the earlier section on miR-340 under-expression in GBM tissues contains a textual inconsistency referring to 'miR-15a precursor' in place of 'miR-340a precursor'; flagged for Archie verification."
+  "notes": "Measured across the n = 50 human GBM tumor tissues (Materials and Methods, Tissue Acquisition and RT-qPCR). Note that the earlier section on miR-340 under-expression in GBM tissues contains a textual inconsistency referring to 'miR-15a precursor' in place of 'miR-340a precursor'; flagged for Archie verification. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null, DESIGN.md A7) — RNA-RNA expression correlation (including null correlation with miR-340 precursor) has no matching Biolink predicate in edge_constraints.yaml v2.2; circNF1 has no dedicated canonical CURIE and is linked to host gene NF1 (NCBIGene:4763). Context: organism_id=NCBITaxon:9606; tissue_id left null as tumor identity belongs in MONDO; ECO:0000180 verified. RTX-KG2c checked 2026-12-28 (0 matches for NCBIGene:4763|MONDO:0018177). Sources (2026-12-28): SRI Name Resolver & Node Normalizer, EBI OLS4 (MONDO/HP/ECO), NCBITaxon, RTX-KG2c PloverDB; edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

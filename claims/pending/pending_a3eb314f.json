@@ -16,16 +16,41 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "name": "NF1",
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "name": "MIR340",
+      "label": "Gene",
+      "identifier": "NCBIGene:442908",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "name": "glioblastoma",
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "name": "U-87MG ATCC",
+      "label": "CellLine",
+      "identifier": "CVCL_0022",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "U-87",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_0022",
   "cell_type": "glioblastoma cell",
   "cell_type_id": null,
   "tissue": null,
@@ -41,7 +66,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Figure 6 legend: 'Clone formation assay was performed to analyze the role of circNF1 and miR-340 in regulating the proliferation of U-138 (A,C) and U-87 cells (B,D).' Materials and Methods: 1,000 cells/well in 6-well plates for 2 weeks, fixed with absolute ethyl alcohol and stained with 4% crystal violet; three biological replicates, ANOVA Tukey's test. Split by cell line (U-138 vs U-87) per DESIGN.md A5."
+  "notes": "Figure 6 legend: 'Clone formation assay was performed to analyze the role of circNF1 and miR-340 in regulating the proliferation of U-138 (A,C) and U-87 cells (B,D).' Materials and Methods: 1,000 cells/well in 6-well plates for 2 weeks, fixed with absolute ethyl alcohol and stained with 4% crystal violet; three biological replicates, ANOVA Tukey's test. Split by cell line (U-138 vs U-87) per DESIGN.md A5. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null, DESIGN.md A7) — compound circRNA siRNA silencing + miRNA inhibitor rescue assay on colony formation has no matching Biolink predicate in edge_constraints.yaml v2.2; circNF1 has no dedicated canonical CURIE and is linked to host gene NF1 (NCBIGene:4763). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_0022 (U-87MG ATCC); cell_type_id left null as tumor identity belongs in MONDO; ECO:0000178 verified. RTX-KG2c checked 2026-12-28 (0 matches for NCBIGene:4763|MONDO:0018177). Sources (2026-12-28): SRI Name Resolver & Node Normalizer, Cellosaurus API, EBI OLS4 (MONDO/ECO), NCBITaxon, RTX-KG2c PloverDB; edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
