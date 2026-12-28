@@ -4493,3 +4493,4 @@
 | Yoshimura et al. (2021) Proc Jpn Acad Ser B Phys Biol Sci | 34121041 | 5 | 2026-12-27 | 36ed3810, fd005edc, a0bc1a2d, 1f764351, 8c6ab9a1 |
 | Zain S, Mirchia K, Hussien A et al. (2021) — Radiol Case Rep | 34007400 | 2 | 2026-12-27 | 31ff7250, 848d12a6 |
 | Kazarian AG, West JM, Brown JA et al. (2021) Urol Case Rep | 33996500 | 3 | 2026-12-27 | ef224283, 0b1cfc3a, 78437060 |
+| Bao Z, Hua L, Ye Y et al. (2021) Neuro Oncol — primary study of MEF2C silencing downregulating NF2 (Merlin/Neurofibromin 2) and E-cadherin to enhance Erastin-induced ferroptosis in meningioma (PMC8643460 full text read; ErratumIn PMID:43179914 noted; 100% NF2/meningioma study with zero mention of NF1, Neurofibromin 1, or neurofibromatosis type 1 in text or references; queued due to abstract phrasing 'Merlin/Neurofibromin (NF2)'; out of scope, 0 NF1 claims) | 33984142 | 0 | 2026-12-27 | 0 claims |
