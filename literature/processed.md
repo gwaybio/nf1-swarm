@@ -5386,3 +5386,4 @@
 | Kommoss et al. (2024) | 39392508 | 1 | 2026-12-28 | pending_19a11bbe |
 | Hida T, Idogawa M, Kato J et al. (2024) Cancer Med | 39564955 | 4 | 2026-12-28 | c9909371, 25120d09, 47a1a55c, 9f76b42c |
 | Staunton et al. (2024) | 39427038 | 3 | 2026-12-28 | pending_1ac2044c, pending_57c4ed10, pending_7a7993f1 |
+| Hirose et al. (2024) | 39366967 | 2 | 2026-12-28 | 70d4358a, c7ebd0ac |
