@@ -4203,3 +4203,4 @@
 | Cohan CJ et al. (2025) JPGN Rep | 40814576 | 1 | 2026-12-27 | pending_55d9a987 |
 | Xu D, Gao Y, Liu S et al. (2025) EMBO Mol Med — de novo pyrimidine synthesis (CAD/DHODH via YAP) as a collateral metabolic vulnerability in NF2-deficient pleural mesothelioma (PMC12423300 full text read; ErratumIn PMID:41545767 noted; exclusively about NF2/neurofibromin 2 in pleural mesothelioma with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, figures, or references; out of scope, 0 NF1 claims) | 40707702 | 0 | 2026-12-27 | 0 claims |
 | Duensing et al. (2025) Int J Mol Sci | 40724874 | 12 | 2026-12-27 | pending_7ff2afae, pending_0ca13f63, pending_5060a0a6, pending_9b66e10a, pending_f8dd6cf5, pending_128d8d29, pending_346ef233, pending_8108bd51, pending_ebc349a7, pending_b3f0658c, pending_492f3ecd, pending_cdc82dad |
+| Kim MJ et al. (2025) | 40710390 | 2 | 2026-12-27 | pending_ba2e8256, pending_38a8f65e |
