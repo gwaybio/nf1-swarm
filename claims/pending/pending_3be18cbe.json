@@ -8,7 +8,28 @@
   "source_date": "2018-01-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "3be18cbe",
@@ -29,8 +55,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "sNF96.2",
+  "cell_line_id": "CVCL_K281",
   "assay": "Alamar blue cell proliferation assay",
+  "assay_id": "OBI:0003757",
   "source_quote": "With increasing concentration of the liposomes, the percentage of viable cells decreased. At a concentration of 2μg/mL, about 70–80% of the cells were killed by the liposomal doxorubicin formulation in sNF96.2 and ST88-14 cells respectively, compared to the untreated controls (Fig 7).",
-  "notes": "Cells seeded at 4x10^3 cells/well in 96-well plates, treated with 0, 10, 100, 250, 500, 1000, and 2000 ng/mL IL13LIPDXR for 48 h in triplicate, assayed with Alamar blue (560/590 nm) as percentage of untreated control (Materials and methods, 'Cell proliferation assay on NF-1 MPNST cells cultured as a monolayer'). Split by cell line per context rules."
+  "notes": "Cells seeded at 4x10^3 cells/well in 96-well plates, treated with 0, 10, 100, 250, 500, 1000, and 2000 ng/mL IL13LIPDXR for 48 h in triplicate, assayed with Alamar blue (560/590 nm) as percentage of untreated control (Materials and methods, 'Cell proliferation assay on NF-1 MPNST cells cultured as a monolayer'). Split by cell line per context rules. Grounding (otto, 2026-12-28): SRI Name Resolver & Node Normalizer (CHEBI:28748 Doxorubicin; MONDO:0017827 MPNST; MONDO:0018975 NF1), Cellosaurus (CVCL_K281 sNF96.2), EBI OLS4 (NCBITaxon:9606, OBI:0003757, ECO:0000178). RTX-KG2 check: CHEBI:28748|MONDO:0017827 returned 0 existing edges. Claim-only (semantic_triple: null): tested agent is bespoke IL13-conjugated liposomal doxorubicin (IL13LIPDXR) lacking a dedicated ontology CURIE (CHEBI:28748 in related_nodes represents the doxorubicin payload only; not substituted as triple subject)."
 }

@@ -8,7 +8,23 @@
   "source_date": "2018-01-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "cd6a53f3",
@@ -29,11 +50,14 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "STS26T",
+  "cell_line_id": "CVCL_8917",
   "tissue": "sciatic nerve",
+  "tissue_id": "UBERON:0001322",
   "genotype": "NIHIII nude (Crl: NIH-Lystbg-JFOXn1nuBtkxid)",
   "construct": "luciferase-transfected STS26T-Luc",
   "assay": "Xenogen IVIS 200 bioluminescence imaging",
   "source_quote": "Delivery of doxorubicin through IP injection of IL13LIPDXR resulted in slower tumor progression when compared to control (saline injected) and unconjugated liposomal doxorubicin (LIPDXR) injected groups (Fig 8). In the IL13LIPDXR group, the tumor progression was slower for 4 weeks beyond which the tumors started growing rapidly.",
-  "notes": "50,000 STS26T-Luc cells injected into sciatic nerve of NIH III nude mice, grown 2 weeks before normalization into 3 groups (n=5 each): weekly IP 7 mg/kg IL13LIPDXR, weekly IP 7 mg/kg LIPDXR, or saline control (Materials and methods, 'In vivo tumor inhibitory effect of IL13LIPDXR'). One-way ANOVA is stated in Methods, but exact p-values are not reported in the main text (raw IVIS luminosity data in S1 Raw Data)."
+  "notes": "50,000 STS26T-Luc cells injected into sciatic nerve of NIH III nude mice, grown 2 weeks before normalization into 3 groups (n=5 each): weekly IP 7 mg/kg IL13LIPDXR, weekly IP 7 mg/kg LIPDXR, or saline control (Materials and methods, 'In vivo tumor inhibitory effect of IL13LIPDXR'). One-way ANOVA is stated in Methods, but exact p-values are not reported in the main text (raw IVIS luminosity data in S1 Raw Data). Grounding (otto, 2026-12-28): SRI Name Resolver & Node Normalizer (CHEBI:28748 Doxorubicin; MONDO:0017827 MPNST), Cellosaurus (CVCL_8917 STS-26T), EBI OLS4 (NCBITaxon:10090, UBERON:0001322, ECO:0000179); genotype_id and assay_id left null (multi-locus background strain; specific IVIS imaging instrument). RTX-KG2 check: CHEBI:28748|MONDO:0017827 returned 0 existing edges. Claim-only (semantic_triple: null): tested agent is bespoke IL13LIPDXR conjugate lacking a canonical Drug CURIE, and substituting plain doxorubicin (CHEBI:28748) would conflate IL13LIPDXR with the unconjugated LIPDXR control."
 }
