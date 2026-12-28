@@ -4642,3 +4642,4 @@
 | Mahalle et al. (2016) J Dent (Shiraz) | 27840843 | 3 | 2026-12-27 | ab5de245, b6e7ac8f, aae6ba59 |
 | Yao X, Wang B, Su Y et al. (2024) Mol Neurobiol | 38436832 | 12 | 2026-12-27 | 3541691d, cc38a067, bd1c15eb, 9b8ee7b3, 3493dfc4, ed1e9aaf, f6605bb5, c6eab2b0, 6eea7bdf, 4738e525, 2a4eb589, 29423dc5 |
 | Benelli et al. (2015) | 25883013 | 2 | 2026-12-27 | b78c37c6, ad5026b0 |
+| Marocchio et al. (2006) J Oral Sci | 17023749 | 6 | 2026-12-27 | 13e2265d, 0bdd9a60, 797546a8, 3b951fc6, abdfddbd, 20b88e36 |
