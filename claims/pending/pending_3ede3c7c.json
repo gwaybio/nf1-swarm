@@ -14,15 +14,33 @@
   "source_tier": "primary",
   "source_quote": "Among 68 nonfamilial tumors, 32 mutations were identified in 28 of the samples (41%), including germline mutations in EGLN1, KIF1Bβ, SDHA, SDHB, and TMEM127 and somatic mutations in EPAS1, KIF1Bβ, MAX, NF1, RET, and VHL, including one double monoallelic EPAS1 mutation.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pheochromocytoma-paraganglioma",
+    "object_id": "MONDO:0035540"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0035540",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "pheochromocytoma and paraganglioma tumor",
   "assay": "targeted next-generation sequencing (Illumina MiSeq) with Sanger sequencing verification in tumor and constitutional DNA",
   "curation_history": [
@@ -30,7 +48,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text unavailable, extracted from abstract (PMC5393486 XML restricted by publisher; PMC HTML behind reCAPTCHA; EuropePMC HTML HTTP 403). Method context from Abstract Design: 'A targeted next-generation sequencing approach on an Illumina MiSeq instrument was used for a mutation analysis in 86 unselected pheochromocytoma and paraganglioma tumor samples. The study included the genes EGLN1, EPAS1, KIF1Bβ, MAX, MEN1, NF1, RET, SDHA, SDHB, SDHC, SDHD, SDHAF2, TMEM127, and VHL. RESULTS were verified in tumor and constitutional DNA with Sanger sequencing.' Individual per-gene NF1 somatic mutation counts and exact variants are not reported in the abstract."
+  "notes": "Full text unavailable, extracted from abstract (PMC5393486 XML restricted by publisher; PMC HTML behind reCAPTCHA; EuropePMC HTML HTTP 403). Method context from Abstract Design: 'A targeted next-generation sequencing approach on an Illumina MiSeq instrument was used for a mutation analysis in 86 unselected pheochromocytoma and paraganglioma tumor samples. The study included the genes EGLN1, EPAS1, KIF1Bβ, MAX, MEN1, NF1, RET, SDHA, SDHB, SDHC, SDHD, SDHAF2, TMEM127, and VHL. RESULTS were verified in tumor and constitutional DNA with Sanger sequencing.' Individual per-gene NF1 somatic mutation counts and exact variants are not reported in the abstract. Grounded 2026-12-27 via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (MONDO): NF1 -> NCBIGene:4763 (Gene); pheochromocytoma-paraganglioma -> MONDO:0035540 (Disease, chosen over separate MONDO:0008233 pheochromocytoma / MONDO:0000448 paraganglioma because the abstract reports somatic NF1 mutations in a combined pheochromocytoma/paraganglioma cohort without tumor-subtype breakdown); human -> NCBITaxon:9606 (organism_id). Tissue ('pheochromocytoma and paraganglioma tumor') is tumor identity (MONDO, not UBERON) and assay combines targeted NGS + Sanger sequencing (no single OBI term). RTX-KG2 check (2026-12-27): 0 direct edges for NCBIGene:4763 -> MONDO:0035540, MONDO:0008233, or MONDO:0000448."
 }
