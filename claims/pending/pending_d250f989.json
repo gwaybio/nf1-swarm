@@ -18,15 +18,39 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "retrorectal space",
   "assay": "computed tomography, ultrasonography, and anatomical pathology",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "HP:0100723",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
-  "notes": "Case 1 (n=1 case report): 27-year-old female with 'cutaneous neurofibromas throughout her body since she was 13 years old' (Case 1, para 2); tumor measured '10.73 cm×11.75 cm×11.23 cm in size and weighed 1.5 kg' and 'was attached to the distal segment of the sacrum (S3–S5)' (Case 1, para 4). Note: although the abstract ambiguously states '2 cases of patients with a retrorectal GIST and neurofibromatosis type 1', the Introduction and Case 2 text specify NF1 only for Case 1 (27-year-old female), not Case 2 (58-year-old female)."
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case 1 (n=1 case report): 27-year-old female with 'cutaneous neurofibromas throughout her body since she was 13 years old' (Case 1, para 2); tumor measured '10.73 cm×11.75 cm×11.23 cm in size and weighed 1.5 kg' and 'was attached to the distal segment of the sacrum (S3–S5)' (Case 1, para 4). Note: although the abstract ambiguously states '2 cases of patients with a retrorectal GIST and neurofibromatosis type 1', the Introduction and Case 2 text specify NF1 only for Case 1 (27-year-old female), not Case 2 (58-year-old female). Grounding (2026-12-27, SRI Name Resolver + SRI Node Normalizer + EBI OLS4): NF1 = MONDO:0018975 (Disease); GIST = HP:0100723 (Phenotype, Gastrointestinal stroma tumor; normalizes to MONDO:0011719 in SRI Node Normalizer, retained as HP:0100723 for HAS_PHENOTYPE range compliance); organism = NCBITaxon:9606; no UBERON term for retrorectal space; composite assay left unmapped. RTX-KG2 check (2026-12-27): 0 matches returned for MONDO:0018975|HP:0100723 and MONDO:0018975|MONDO:0011719."
 }
