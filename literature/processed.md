@@ -5325,3 +5325,4 @@
 | Kang et al. (2025) Mol Diagn Ther | 40192953 | 1 | 2026-12-28 | ee93a4b4 |
 | Li et al. (2025) — Reprod Sci | 40016484 | 1 | 2026-12-28 | 718eaaab |
 | Nisanova et al. (2025) Ophthalmol Sci | 40242369 | 2 | 2026-12-28 | 28401b09, db305664 |
+| Tien et al. (2025) | 40504161 | 14 | 2026-12-28 | d26427f1, 9438d63e, 2a9aa156, 7f857a0c, c4c76c67, 06390bdb, f90155a2, c95fd441, fcf42122, 07e014af, 5b5843a9, 713deb8a, 30c66cd5, e721bb01 |
