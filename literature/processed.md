@@ -4874,3 +4874,4 @@
 | Hu SW, Hwang SL, Lin WC et al. (2006) — Kaohsiung J Med Sci | 17098683 | 3 | 2026-12-28 | 3670c141, 4dfa09fd, 48368b3e |
 | Chang LR, Shieh SJ (2006) — Kaohsiung J Med Sci | 16793567 | 2 | 2026-12-28 | 676d5a20, 71d53e1e |
 | Fadare O, Hileeto D (2004) World J Surg Oncol | 15363097 | 3 | 2026-12-28 | 89cff48f, 7129e6f1, ad59874c |
+| Booth TN, Rollins NK (2002) AJNR Am J Neuroradiol — two-case report of spinal MR imaging in epidermal nevus syndrome (ENS) (PMC7976813 HTML full text read, PMC XML publisher-restricted; no ErratumIn; zero NF1 patients, no biopsy or chromosomal/genetic testing, zero NF1 biology or primary NF1 clinical outcomes; NF1 mentioned only as a differential diagnosis/comparator neurocutaneous syndrome in Abstract, Case 2, and Discussion; 0 primary NF1 references among all 12 references; out of scope, 0 NF1 claims) | 12372757 | 0 | 2026-12-28 | 0 claims |
