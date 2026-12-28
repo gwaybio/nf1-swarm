@@ -13,12 +13,28 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q06187",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +46,5 @@
   "knowledge_level": "observation",
   "source_quote": "In addition to the GAP catalytic domain, Gap1m has two domains with sequence closely related to those of the phospholipid-binding domain of synaptotagmin and a region with similarity to the unique domain of Btk tyrosine kinase.",
   "assay": "amino acid sequence comparison",
-  "notes": "Full text unavailable, extracted from abstract. PubMed XML erratum check: no ErratumIn on PMID:7935405."
+  "notes": "Full text unavailable, extracted from abstract. PubMed XML erratum check: no ErratumIn on PMID:7935405. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28): mammalian Gap1m -> UniProtKB:Q15283 (human canonical RASA2, normalizes to NCBIGene:5922; abstract says mammalian without specifying species; rat ortholog UniProtKB:Q63713 / NCBIGene:25597, PRO PR:000013744); Btk tyrosine kinase -> UniProtKB:Q06187 (normalizes to NCBIGene:695, BTK); synaptotagmin isoform is unspecified in the abstract (gene family PANTHER.FAMILY:PTHR10024) so no single SYT isoform was added to related_nodes. Left claim-only (semantic_triple: null, DESIGN.md A7) because this is a multi-object domain-level sequence similarity claim (two synaptotagmin-like phospholipid-binding domains and a Btk unique-domain-like region) with no single clean Biolink triple. RTX-KG2 check (2026-12-28): 0 existing edges for NCBIGene:5922|NCBIGene:695."
 }
