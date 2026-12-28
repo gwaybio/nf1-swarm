@@ -13,8 +13,19 @@
   "source_year": 2026,
   "source_date": "2026-01-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Discovery cohort of 25 surgically resectable HCC patients (96% HBV-positive, 80% grade I-II; Material and Methods, Table 1) profiled with cSMART targeted NGS of an 86-gene panel in plasma ctDNA (VAF >= 0.1% after excluding PBMC-matched variants). Direction of association is stated in Discussion: \"In the current study, FGFR3, NF1, and ALK mutations were associated with shorter OS.\" Supplementary Table S7 and Figure 4B (hazard ratio, 95% CI, and NF1-mutated subgroup count) were inaccessible in PMC XML (supplementary PDF JGH3-10-e70331-s001.pdf could not be downloaded directly); no multiple-testing correction was reported across the 86-gene panel.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007256",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Discovery cohort of 25 surgically resectable HCC patients (96% HBV-positive, 80% grade I-II; Material and Methods, Table 1) profiled with cSMART targeted NGS of an 86-gene panel in plasma ctDNA (VAF >= 0.1% after excluding PBMC-matched variants). Direction of association is stated in Discussion: \"In the current study, FGFR3, NF1, and ALK mutations were associated with shorter OS.\" Supplementary Table S7 and Figure 4B (hazard ratio, 95% CI, and NF1-mutated subgroup count) were inaccessible in PMC XML (supplementary PDF JGH3-10-e70331-s001.pdf could not be downloaded directly); no multiple-testing correction was reported across the 86-gene panel. Grounding (Otto, 2026-12-28): Resolved NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer) and hepatocellular carcinoma -> MONDO:0007256 (SRI Name Resolver NCBITaxon:9606 + SRI Node Normalizer); context grounded to organism_id NCBITaxon:9606 (Homo sapiens) and tissue_id UBERON:0001969 (blood plasma) via scripts/identifier_lookups.py (EBI OLS4); assay_id omitted (no exact OBI mapping for cSMART ctDNA targeted NGS; analytical method text preserved); evidence_type ECO:0000180 verified. Left semantic_triple: null (claim-only per DESIGN.md A7: measured clinical survival outcome / prognostic association in HCC; no Biolink predicate fits cleanly). RTX-KG2 check (NCBIGene:4763|MONDO:0007256): 0 matching edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +37,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "plasma",
+  "tissue_id": "UBERON:0001969",
   "assay": "cSMART targeted next-generation sequencing of circulating tumor DNA (86-gene panel)"
 }
