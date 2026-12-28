@@ -5042,3 +5042,4 @@
 | Zaki MM et al. (2021) Sci Rep | 34504233 | 1 | 2026-12-28 | e2b38800 |
 | Harjpal PL, Kovela RK (2021) Pan Afr Med J — single-patient Images in Clinical Medicine report of a C3-C4 intradural extramedullary cervical spinal mass on MRI highly suggestive of neurofibroma in a 27-year-old male treated with surgical excision and pre-/post-operative physiotherapy (PMC8418172 full text read; no ErratumIn; zero mentions of NF1, neurofibromatosis type 1, neurofibromin, NF1 diagnostic features, or genetic testing; no histopathology or references; out of scope, 0 NF1 claims) | 34527162 | 0 | 2026-12-28 | 0 claims |
 | Galzio et al. (2021) | 36131576 | 3 | 2026-12-28 | 36e9eac2, 5e78f59e, 3f4877ec |
+| Vathulya et al. (2021) — J Cutan Aesthet Surg | 34908789 | 4 | 2026-12-28 | 1a2e6239, 99dc2fbe, 977f71e0, 603f7058 |
