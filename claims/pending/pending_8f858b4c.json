@@ -8,11 +8,38 @@
   "source_date": "2025-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "8f858b4c",
@@ -30,11 +62,13 @@
   "knowledge_level": "observation",
   "source_quote": "P4 | 74/F | No | Axilla | Undifferentiated | High‐grade pleomorphic and spindle cell neoplasm, ddx undifferentiated melanoma | NA | TP53 p.G266E; NF1 p.W2494*; TERT promoter c.‐124C>T; TMB 23 m/MB; UV signature present | None",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "axilla",
+  "tissue_id": "UBERON:0009472",
   "assay": "routine molecular diagnostics",
   "variant": {
     "text": "p.W2494*",
     "reference_sequence": "not stated"
   },
-  "notes": "Extracted from Table 1 (patient P4) and Results ('Molecular findings': 'Of the remaining three cases, one had TP53, NF1 and TERT promoter mutations'). Routine molecular testing was performed on 8 of 11 cases in the cohort. In Table 2, P4 retained H3K27me3 by immunohistochemistry and clustered with desmoplastic melanoma (MELA_DESMO on Epidip; DESMO_MEL score 0.80 on HD skin tumour classifier)."
+  "notes": "Extracted from Table 1 (patient P4) and Results ('Molecular findings': 'Of the remaining three cases, one had TP53, NF1 and TERT promoter mutations'). Routine molecular testing was performed on 8 of 11 cases in the cohort. In Table 2, P4 retained H3K27me3 by immunohistochemistry and clustered with desmoplastic melanoma (MELA_DESMO on Epidip; DESMO_MEL score 0.80 on HD skin tumour classifier). Grounded 2026-12-28 via SRI Name Resolver + SRI Node Normalizer (NCBIGene:4763 NF1, NCBIGene:7157 TP53, NCBIGene:7015 TERT, MONDO:0005105 melanoma, NCBITaxon:9606 Homo sapiens, UBERON:0009472 axilla; ECO:0000180 verified via OLS4/ECO). RTX-KG2 check (NCBIGene:4763|MONDO:0005105): 0 matches returned. Variant p.W2494* not normalized by variant_normalizer.py because the transcript reference sequence is not stated in the paper (NM_000267 vs NM_001042492.3 differ after c.4110)."
 }
