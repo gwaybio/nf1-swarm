@@ -8,11 +8,55 @@
   "source_date": "2018-03-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "name": "KIT",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008244",
+      "name": "piebaldism",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "name": "Cafe-au-lait spot",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030052",
+      "name": "Inguinal freckling",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0012669",
+      "name": "Legius syndrome",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "KIT",
+    "subject_id": "NCBIGene:3815",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "piebaldism",
+    "object_id": "MONDO:0008244",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +64,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "2afff60f",
@@ -30,11 +79,13 @@
   "knowledge_level": "observation",
   "source_quote": "We report a child of mixed race who is only the third person of mixed race with piebaldism and CALM-like hyperpigmented lesions and freckling (after 2 half brothers). The finding of a de novo KIT mutation clarified her diagnosis and ruled out NF1 and Legius syndrome.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "TruSight One next-generation sequencing panel on MiSeq and Sanger sequencing",
   "variant": {
     "text": "c.2000T>G",
     "reference_sequence": "NM_000222.2"
   },
-  "notes": "Single-patient case report (7-year-old girl of German and Chinese descent). Case report: \"Sequencing was performed using the TruSight One (Illumina, San Diego, California) next-generation sequencing panel on the MiSeq System\" and \"No pathogenic variant was identified for NF1 or SPRED1. A heterozygous variant was found in KIT (NM_000222.2: c.2000T>G) and confirmed by Sanger sequencing. The variant was not present in the saliva sample of her unaffected twin sister or the blood samples of her parents (Fig 2).\" Clinical examination at 4 years 5 months showed inguinal fold freckling, multiple hyperpigmented lesions (some >1 cm), and no neurofibromas, Lisch nodules, or optic nerve glioma."
+  "notes": "Single-patient case report (7-year-old girl of German and Chinese descent). Case report: \"Sequencing was performed using the TruSight One (Illumina, San Diego, California) next-generation sequencing panel on the MiSeq System\" and \"No pathogenic variant was identified for NF1 or SPRED1. A heterozygous variant was found in KIT (NM_000222.2: c.2000T>G) and confirmed by Sanger sequencing. The variant was not present in the saliva sample of her unaffected twin sister or the blood samples of her parents (Fig 2).\" Clinical examination at 4 years 5 months showed inguinal fold freckling, multiple hyperpigmented lesions (some >1 cm), and no neurofibromas, Lisch nodules, or optic nerve glioma. | Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (NCBIGene:3815, MONDO:0008244, HP:0000957, HP:0030052, MONDO:0018975, MONDO:0012669, NCBITaxon:9606, UBERON:0002097), identifier_lookups (ECO:0000180), edge_constraints.yaml v2.2 (GENE_ASSOCIATED_WITH_CONDITION). assay_id left null (composite NGS panel + Sanger sequencing). variant_normalizer.py does not normalize non-NF1 (KIT) variants; Dirk's NM_000222.2:c.2000T>G preserved unchanged. RTX-KG2 check (NCBIGene:3815|MONDO:0008244): 0 matches returned."
 }
