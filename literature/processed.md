@@ -4846,3 +4846,4 @@
 | Weerasinghe et al. (2009) Cases J | 19918425 | 3 | 2026-12-28 | pending_4df13057, pending_34f00940, pending_8b67a32b |
 | Phoenix TN, Temple S (2010), Genes Dev | 20047999 | 6 | 2026-12-28 | pending_864f77d1, pending_1fdedf31, pending_b77c87c4, pending_ddc020cc, pending_63278f4e, pending_6f999ec9 |
 | Khorgami et al. (2009) J Clin Med Res | 22461875 | 4 | 2026-12-28 | b1bac3ed, 14584747, 0f2bfa41, ace80b39 |
+| Denayer E, Brems H, de Cock P et al. (2009) — BMC Med Genet | 19772601 | 3 | 2026-12-28 | 5054bb28, 246352f5, 542f19f7 |
