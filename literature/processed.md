@@ -4974,3 +4974,4 @@
 | Zhang X, Borcherding DC, Zhang M et al. (2025) | 40553452 | 17 | 2026-12-28 | de3001cf, e423178b, 8079bc72, fa165804, 77005b77, 9caf9f10, df0e77b7, afc39458, 679369fd, 6929684c, 47994a5a, a9e0df44, 8f55b712, efdc01ee, a555f7eb, b6118175, 933a15cb |
 | Kawasaki et al. (2025) — Diagnostics (Basel) | 41225990 | 5 | 2026-12-28 | 28eea11c, 2196c4fc, 86f98c60, bba4fccb, 207ed926 |
 | Debbache et al. (2025) | 41063628 | 13 | 2026-12-28 | acf160c0, 4f953742, 11003f35, cf7a0116, 5ca4f491, 33b21434, 7165867d, 5138c8e2, 62e2f31d, 17e21bcd, 7a7140a1, 506a9808, 9c2b3de2 |
+| Sun et al. (2025) | 40848696 | 11 | 2026-12-28 | 15b09f00, 6847190c, d0ff1fc0, bd586e5a, bef4fd7a, fe896174, b00ced8e, 045856bd, daedcd1f, 01f27889, 1a817248 |
