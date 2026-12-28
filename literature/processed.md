@@ -4956,3 +4956,4 @@
 | Nishihara et al. (2026) Intern Med | 40533236 | 2 | 2026-12-28 | e558ed12, 4ba65cc1 |
 | Jakka S, Narayan R, Prasad A et al. (2026) — Discov Oncol | 41511713 | 4 | 2026-12-28 | 3ab0941c, 8bc2b1a0, 0b45c8c5, 1dfd8d33 |
 | Wang et al. (2026) Nat Med | 42162371 | 5 | 2026-12-28 | pending_40f0757a, pending_71c940a1, pending_a5517352, pending_05c84f4f, pending_b3b323d3 |
+| Grübel et al. (2026) Cancers (Basel) | 42192878 | 10 | 2026-12-28 | 9779a09f, 7babc625, 0fa43c60, cae10a5e, 92cc2ea4, eddf6728, 0de186b8, 6f0a058f, 80384bc9, 0c72699a |
