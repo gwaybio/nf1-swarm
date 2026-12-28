@@ -5178,3 +5178,4 @@
 | Cabello EM, Steindl K, Ivanovski I et al. (2026) — NPJ Genom Med | 43035557 | 3 | 2026-12-28 | c0797eee, da1f7612, 98f16ff1 |
 | Muranen et al. (2026) Genome Med | 42400003 | 10 | 2026-12-28 | 8242ffdf, bdf24463, 90daf4d7, a5e14061, 0ea60814, f271e5de, 6b104f45, a9a2cca5, f91961eb, 6e451f92 |
 | Li et al. (2026) Discov Oncol | 42443599 | 2 | 2026-12-28 | 01bccdea, 6e1d294d |
+| Camacho et al. (2026) Pigment Cell Melanoma Res | 42449548 | 2 | 2026-12-28 | faed57df, c41e58f7 |
