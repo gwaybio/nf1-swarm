@@ -4247,3 +4247,4 @@
 | Pundavela et al. (2025) | 40075752 | 17 | 2026-12-27 | b9062216, 20e3147e, 9da794e6, b5af4b50, 9f289446, fa1ae7d0, 3f92d97b, d653f132, ebbe2cd8, b2c99b17, e509a1ee, 1246ffdb, 37b6a199, 893dfc39, 94ea8e90, b77d0293, a01833be |
 | Bennebroek et al. (2025) | 40075564 | 15 | 2026-12-27 | 55c4cc14, 6abe551c, 97832125, 6b316fc4, cd313e17, 0b3b767b, 0ed4b8d0, 9212b029, f83bc8ea, ebf88b46, 115ae966, 80e2b873, 954e2c92, 53b8091d, 0387d181 |
 | Gomez Garcia et al. (2025) | 40026987 | 2 | 2026-12-27 | 3ae91ff5, 3b91eb3d |
+| Ejaz et al. (2025) Surg Neurol Int | 40041064 | 6 | 2026-12-27 | pending_c129cd9a, pending_6990529e, pending_3a229bd3, pending_03d40857, pending_bcae7d7f, pending_f3cee8ab |
