@@ -17,11 +17,29 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "left eye",
+  "tissue_id": "UBERON:0004548",
   "assay": "pathological examination",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008380",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000555",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
@@ -30,7 +48,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text unavailable, extracted from abstract. PMC1041387 is a 1988 scanned article without XML full text in PMC OAI-PMH or Europe PMC, and PDF endpoints returned anti-bot HTML challenges. Case report of a single 3-year-old male patient (Br J Ophthalmol 1988;72(2):139-141); authors state this is the first reported case of neurofibromatosis associated with retinoblastoma. No ErratumIn in PubMed XML."
+  "notes": "Full text unavailable, extracted from abstract. PMC1041387 is a 1988 scanned article without XML full text in PMC OAI-PMH or Europe PMC, and PDF endpoints returned anti-bot HTML challenges. Case report of a single 3-year-old male patient (Br J Ophthalmol 1988;72(2):139-141); authors state this is the first reported case of neurofibromatosis associated with retinoblastoma. No ErratumIn in PubMed XML. Grounding (otto, 2026-12-28): grounded via SRI Name Resolver + SRI Node Normalizer + OLS4/NCBI Taxonomy (identifier_lookups.py). Entities: MONDO:0021061 (neurofibromatosis; abstract does not specify NF1 vs NF2, so MONDO:0021061 is used rather than MONDO:0018975), MONDO:0008380 (retinoblastoma; HP:0009919 also normalizes to MONDO:0008380), HP:0000555 (Leukocoria; spelled leucokoria in source). Context: organism_id NCBITaxon:9606 (Homo sapiens), tissue_id UBERON:0004548 (left eye), evidence_type ECO:0000180 (clinical study evidence); assay ('pathological examination') left without OBI assay_id. Claim-only (semantic_triple: null, DESIGN.md A7) because Disease-Disease co-occurrence has no applicable predicate in edge_constraints.yaml v2.2 (ASSOCIATED_WITH is retired; leukocoria is the presenting sign of retinoblastoma rather than an NF phenotype). RTX-KG2 lookup (2026-12-28): 0 existing edges found for MONDO:0021061|MONDO:0008380, MONDO:0018975|MONDO:0008380, MONDO:0021061|HP:0009919, MONDO:0018975|HP:0009919, MONDO:0021061|HP:0000555, and MONDO:0018975|HP:0000555."
 }
