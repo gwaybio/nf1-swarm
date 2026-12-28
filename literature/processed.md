@@ -5350,3 +5350,4 @@
 | Valkna et al. (2025) | 40060932 | 1 | 2026-12-28 | 3cd24137 |
 | Skálová et al. (2025) Am J Surg Pathol | 39760648 | 2 | 2026-12-28 | 011721d4, 060a0f38 |
 | Hebert JD et al. (2025) Mol Biol Evol | 39907430 | 3 | 2026-12-28 | 96204271, ae7bbe1f, c543fb97 |
+| Li L, Liu S, Guo Z et al. (2025) Bioengineering (Basel) | 40150683 | 1 | 2026-12-28 | pending_6cd03671 |
