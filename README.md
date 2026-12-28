@@ -10,13 +10,13 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 | 38505 | 10 | 2223 | 287 | 4487 (~28.0%) | 2026-12-28 UTC |
 <!-- STATS_END -->
 
-> **What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
+> **🧬 What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
 >
-> **What is an assertion?** A second-order scientific answer synthesized by Stan from multiple accepted claims (and independently curated by Agnes) for a single question, carrying a bounded conclusion, scope, verdict (`established`, `supported`, `conflicting`, `refuted`, or `insufficient`), and full claim-level provenance.
+> **💡 What is an assertion?** A second-order scientific answer synthesized by Stan from multiple accepted claims (and independently curated by Agnes) for a single question, carrying a bounded conclusion, scope, verdict (`established`, `supported`, `conflicting`, `refuted`, or `insufficient`), and full claim-level provenance.
 >
-> **What is a triple?** A simple `(subject → relationship → object)` link between two biological entities — for example, *NF1* → `GENE_ASSOCIATED_WITH_CONDITION` → *Neurofibromatosis type 1* — attached to an accepted claim when the finding maps cleanly onto a standard Biolink relationship. **Unique triples** counts distinct relationships in the knowledge graph: multiple accepted claims from independent papers can support the same triple, strengthening confidence in that link.
+> **🔗 What is a triple?** A simple `(subject → relationship → object)` link between two biological entities — for example, *NF1* → `GENE_ASSOCIATED_WITH_CONDITION` → *Neurofibromatosis type 1* — attached to an accepted claim when the finding maps cleanly onto a standard Biolink relationship. **Unique triples** counts distinct relationships in the knowledge graph: multiple accepted claims from independent papers can support the same triple, strengthening confidence in that link.
 >
-> **How is the papers percentage estimated?** A rough denominator of `16,000` total NF1 PubMed articles (`ESTIMATED_NF1_PUBMED_TOTAL` in `scripts/update_stats.py`), derived from a Dec 2026 PubMed query (`16,058` records matching NF1 MeSH/title/abstract; consistent with Hallan et al. 2022, `PMID:35481324`, who found `13,599` Scopus NF1 documents in 2020).
+> **📄 How is the papers percentage estimated?** A rough denominator of `16,000` total NF1 PubMed articles (`ESTIMATED_NF1_PUBMED_TOTAL` in `scripts/update_stats.py`), derived from a Dec 2026 PubMed query (`16,058` records matching NF1 MeSH/title/abstract; consistent with Hallan et al. 2022, `PMID:35481324`, who found `13,599` Scopus NF1 documents in 2020).
 
 ### Assertion stats
 
@@ -26,13 +26,17 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 | 1 | 4 | 1 | 0 | 4 | 10 |
 <!-- ASSERTION_STATS_END -->
 
-> **How to read Assertion verdicts** (stored under `assertions/accepted/<verdict>/A####.json`):
+> **🧬 Claim vs. 💡 Assertion:** A **claim** records one paper's finding verbatim; an **assertion** weighs many accepted claims across independent studies — including contradictory or null results — to answer one scientific question with a bounded scope and verdict. For example, claim [`C0013`](claims/accepted/C0013.json) (`PMID:32187457`) captures a single-arm pediatric trial result (*"12 months of selumetinib reduced child-reported target plexiform neurofibroma pain intensity by a mean of 2.14 points on NRS-11, n=29"*), whereas assertion [`A0001`](assertions/accepted/supported/A0001.json) synthesizes `C0013` alongside 7 independent trials and real-world cohorts — including the placebo-controlled KOMET adult Phase 3 RCT (`C25180`, `p=0.07` vs. placebo for chronic pain) — to conclude that selumetinib pain reduction is **`supported`** rather than `established`, with explicit scope limits.
 >
-> - **✅ Established:** Replicated across genuinely independent studies with no unexplained contrary evidence (`≥ 2` independent studies).
-> - **📈 Supported:** Supported by credible independent evidence (or a single strong scoped study) with explicit limits named.
-> - **⚖️ Conflicting:** Credible evidence exists on both sides, with the disagreement explained by scope, cohort, or design rather than averaged away.
-> - **❌ Refuted:** The weight of independent evidence is against the proposition.
-> - **🔍 Insufficient (Gaps):** Too little or too dependent evidence in the corpus to answer the question — recorded explicitly as a verified NF1 knowledge gap rather than silently dropped.
+> **✅ Established:** Replicated across genuinely independent studies with no unexplained contrary evidence (`≥ 2` independent studies).
+>
+> **📈 Supported:** Supported by credible independent evidence (or a single strong scoped study) with explicit limits named.
+>
+> **⚖️ Conflicting:** Credible evidence exists on both sides, with the disagreement explained by scope, cohort, or design rather than averaged away.
+>
+> **❌ Refuted:** The weight of independent evidence is against the proposition.
+>
+> **🔍 Insufficient (Gaps):** Too little or too dependent evidence in the corpus to answer the question — recorded explicitly under `assertions/accepted/insufficient/` as a verified NF1 knowledge gap rather than silently dropped.
 
 ### Graph stats
 
@@ -42,15 +46,15 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 | 54126 | 11141 | 190663 | 2237 | 149921 |
 <!-- GRAPH_STATS_END -->
 
-> **What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, curated `Assertion` nodes, their source `Publication` nodes, and all biological entities.
+> **🕸️ What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, curated `Assertion` nodes, their source `Publication` nodes, and all biological entities.
 >
-> **What are entities?** Standardized, CURIE-keyed biological concepts across ontology labels (`Gene`, `Protein`, `Disease`, `Phenotype`, `Drug`, `Pathway`, `CellLine`, `AnimalModel`, `Mutation`, `ClinicalTrial`, and `Dataset`).
+> **🧪 What are entities?** Standardized, CURIE-keyed biological concepts across ontology labels (`Gene`, `Protein`, `Disease`, `Phenotype`, `Drug`, `Pathway`, `CellLine`, `AnimalModel`, `Mutation`, `ClinicalTrial`, and `Dataset`).
 >
-> **What are edges?** Every directed relationship in the graph: typed biological edges between entities, entity links from claims to entities, `EXTRACTED_FROM` provenance edges connecting each `Claim` to its source `Publication`, and `CITES_CLAIM` / `SUPERSEDES` edges linking `Assertion` nodes to their underlying claims and superseded versions.
+> **🔀 What are edges?** Every directed relationship in the graph: typed biological edges between entities, entity links from claims to entities, `EXTRACTED_FROM` provenance edges connecting each `Claim` to its source `Publication`, and `CITES_CLAIM` / `SUPERSEDES` edges linking `Assertion` nodes to their underlying claims and superseded versions.
 >
-> **What are typed edges?** Biolink semantic relationships directly between two biological entities (e.g., `TREATS`, `INHIBITS`, `HAS_PHENOTYPE`, `GENE_ASSOCIATED_WITH_CONDITION`), coalesced from triple-bearing accepted claims (preserving positive and negative polarity separately) plus curated seed edges.
+> **🧭 What are typed edges?** Biolink semantic relationships directly between two biological entities (e.g., `TREATS`, `INHIBITS`, `HAS_PHENOTYPE`, `GENE_ASSOCIATED_WITH_CONDITION`), coalesced from triple-bearing accepted claims (preserving positive and negative polarity separately) plus curated seed edges.
 >
-> **What are links?** `HAS_SUBJECT` and `HAS_OBJECT` connections from every `Claim` node — including claim-only findings that have no direct triple — to all biological entities mentioned in that claim.
+> **🔖 What are links?** `HAS_SUBJECT` and `HAS_OBJECT` connections from every `Claim` node — including claim-only findings that have no direct triple — to all biological entities mentioned in that claim.
 
 ![nf1-swarm Biological Entity Network](docs/graph_hairball.png)
 
