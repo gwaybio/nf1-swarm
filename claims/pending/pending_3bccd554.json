@@ -8,22 +8,55 @@
   "source_date": "2025-11-25",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5156",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +76,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "In our cohort, 54 (11%) cases that did not have KIT or PDGFRA mutations were considered wild-type GISTs. The genes most commonly altered in wild-type GISTs were BRAF (9%, 5/54) and NF1 (9%, 5/54), which are involved in the RAS/MAPK pathway (Figure S1).",
-  "notes": "Retrospective non-consecutive cohort of 491 adult patients (aged > 18 years) with stage I-IV GISTs sequenced with 73- or 1,021-gene targeted NGS panels (Geneplus-Beijing; 73-gene panel region analyzed across all 491 patients; FFPE tumor tissue and matched peripheral blood leukocytes/cfDNA, Materials and methods). Among 54 KIT/PDGFRA wild-type GISTs, NF1 and BRAF were each mutated in 9% (5/54); Supplementary Figure S3 caption notes 20 NF1-mutant GISTs across the full 491-patient cohort. Note: SDH genes were not covered by the 73-gene panel used in 63.3% (311/491) of patients (Discussion)."
+  "notes": "Retrospective non-consecutive cohort of 491 adult patients (aged > 18 years) with stage I-IV GISTs sequenced with 73- or 1,021-gene targeted NGS panels (Geneplus-Beijing; 73-gene panel region analyzed across all 491 patients; FFPE tumor tissue and matched peripheral blood leukocytes/cfDNA, Materials and methods). Among 54 KIT/PDGFRA wild-type GISTs, NF1 and BRAF were each mutated in 9% (5/54); Supplementary Figure S3 caption notes 20 NF1-mutant GISTs across the full 491-patient cohort. Note: SDH genes were not covered by the 73-gene panel used in 63.3% (311/491) of patients (Discussion). Grounding (otto, 2026-12-28): SRI Name Resolver + Node Normalizer (taxon NCBITaxon:9606): NF1=NCBIGene:4763, KIT=NCBIGene:3815, PDGFRA=NCBIGene:5156, gastrointestinal stromal tumor=MONDO:0011719, organism=NCBITaxon:9606; tissue_id left null (tumor identity in MONDO, not UBERON); assay_id left null (no exact OBI term for 73-gene targeted NGS panel); ECO:0000180 verified via identifier_lookups.py; RTX-KG2 edge check NCBIGene:4763|MONDO:0011719 returned 0 matches."
 }
