@@ -16,14 +16,32 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:80845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:24592",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0481",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "rat",
+  "organism_id": "NCBITaxon:10116",
   "cell_line": "PC12",
+  "cell_line_id": "CVCL_0481",
   "cell_type": null,
   "tissue": null,
   "genotype": null,
@@ -35,7 +53,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Methods (Gene chip analyses; Reverse transcription-polymerase chain reaction): rat PC12 cells were incubated for 24 h with liquiritin (20 μg/mL) in test medium (DMEM + 1% FBS + 2% HS) vs test medium control; RT-PCR used rat-specific Nf1 primers normalized to β-actin. Table 1 (Overexpressed genes in liquiritin (20 μg/mL) treated PC12 cells analyzed by Oligo GEArray Human Alzheimer's Disease Microarray OHS-057) reports Nf1 (Neurofibromatosis 1) fold change = 2.41 (Fig. 3 caption: representative of n=2 experiments). Fig. 4 caption: RT-PCR data representative of three independent experiments (semi-quantitative; no p-value reported for Nf1 specifically). Caveats: (1) Methods states a >3.0-fold intensity ratio cutoff whereas Results states >2-fold (28 genes; Table 1 lists 25 rows, including Nf1 at 2.41-fold); (2) OHS-057 is a human Alzheimer's disease oligo array hybridized with rat PC12 RNA, though confirmed with rat-specific RT-PCR primers; (3) no causal experiment tested whether Nf1 upregulation mediates liquiritin enhancement of NGF-induced neurite outgrowth."
+  "notes": "Methods (Gene chip analyses; Reverse transcription-polymerase chain reaction): rat PC12 cells were incubated for 24 h with liquiritin (20 μg/mL) in test medium (DMEM + 1% FBS + 2% HS) vs test medium control; RT-PCR used rat-specific Nf1 primers normalized to β-actin. Table 1 (Overexpressed genes in liquiritin (20 μg/mL) treated PC12 cells analyzed by Oligo GEArray Human Alzheimer's Disease Microarray OHS-057) reports Nf1 (Neurofibromatosis 1) fold change = 2.41 (Fig. 3 caption: representative of n=2 experiments). Fig. 4 caption: RT-PCR data representative of three independent experiments (semi-quantitative; no p-value reported for Nf1 specifically). Caveats: (1) Methods states a >3.0-fold intensity ratio cutoff whereas Results states >2-fold (28 genes; Table 1 lists 25 rows, including Nf1 at 2.41-fold); (2) OHS-057 is a human Alzheimer's disease oligo array hybridized with rat PC12 RNA, though confirmed with rat-specific RT-PCR primers; (3) no causal experiment tested whether Nf1 upregulation mediates liquiritin enhancement of NGF-induced neurite outgrowth. | Grounded by Otto on 2026-12-28: claim-only (semantic_triple=null, DESIGN.md A7 — no predicate in edge_constraints.yaml v2.2 encodes a drug increasing gene mRNA expression; TARGETS requires physical interaction and ACTIVATES requires Protein subject and Protein/Pathway object). Entities: CHEBI:80845 (liquiritin, Drug), NCBIGene:24592 (rat Nf1, Gene; chosen over human NCBIGene:4763 to match rat PC12 cells and rat-specific RT-PCR primers), CVCL_0481 (PC12, CellLine). Context: organism_id=NCBITaxon:10116 (Rattus norvegicus), cell_line_id=CVCL_0481 (PC12); assay_id left null (composite of RT-PCR and oligo microarray; no single OBI term). evidence_type ECO:0000178 (in vivo assay evidence — living cells in culture) verified. RTX-KG2 check: CHEBI:80845|NCBIGene:24592 (0 matches), CHEBI:80845|NCBIGene:4763 (0 matches). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), Cellosaurus, NCBI Taxonomy, and ECO (via identifier_lookups.py), RTX-KG2 (via batch_ground_lookup.py), checked 2026-12-28."
 }
