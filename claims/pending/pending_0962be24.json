@@ -12,12 +12,30 @@
   "source_year": 2019,
   "source_date": "2019-01-10",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort: \"Sixty-six Chinese sporadic TNBC patients\" (Abstract/Methods). Assay: \"capture-based next-generation sequencing using a 43-gene panel\" on paired peripheral blood and \"tumor tissue FFPE samples\" at >=300x average depth, filtering somatic variants with allele fraction <1% (Methods). Discussion reports \"NF1 was frequently mutated in this study cohort (92 mutations in 37 patients)\". In MutSig and MuSiC2 driver gene analysis (FDR < 0.001), only TP53 and FANCC were implicated as significantly mutated genes by both methods (Results; Additional files 3 and 4 not parsed). Single-center pilot study (n=66); authors state frequencies require large-scale multi-center validation (Discussion). Germline NF1 mutation count is not stated numerically in the text (grouped in Results as \"very few or even no germline pathogenic/likely pathogenic mutations\" with exact values in Fig. 1a/c and Additional file 2: Table S2).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005494",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort: \"Sixty-six Chinese sporadic TNBC patients\" (Abstract/Methods). Assay: \"capture-based next-generation sequencing using a 43-gene panel\" on paired peripheral blood and \"tumor tissue FFPE samples\" at >=300x average depth, filtering somatic variants with allele fraction <1% (Methods). Discussion reports \"NF1 was frequently mutated in this study cohort (92 mutations in 37 patients)\". In MutSig and MuSiC2 driver gene analysis (FDR < 0.001), only TP53 and FANCC were implicated as significantly mutated genes by both methods (Results; Additional files 3 and 4 not parsed). Single-center pilot study (n=66); authors state frequencies require large-scale multi-center validation (Discussion). Germline NF1 mutation count is not stated numerically in the text (grouped in Results as \"very few or even no germline pathogenic/likely pathogenic mutations\" with exact values in Fig. 1a/c and Additional file 2: Table S2). Grounding (Otto, 2026-12-28; SRI Name Resolver + SRI Node Normalizer + nf1_core_cache via batch_ground_lookup.py): NF1 -> NCBIGene:4763, triple-negative breast carcinoma -> MONDO:0005494, Homo sapiens -> NCBITaxon:9606. RTX-KG2 edge check (NCBIGene:4763|MONDO:0005494): 0 matches. tissue_id left null (tumor identity belongs in MONDO:0005494, not UBERON); assay_id left null.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "triple-negative breast carcinoma",
+    "object_id": "MONDO:0005494",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "Despite TP53 did not yield the highest somatic mutation count, TP53 somatic mutations occurred in most of the patients and with highest mean allele frequency (45/66, 28.1%), followed by NF1 (37/66, 6.9%), POLE (35/66, 5.5%), and ATM (34/66, 4.5%).",
   "bel_notation": null,
@@ -26,12 +44,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
