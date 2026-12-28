@@ -13,7 +13,7 @@ This repository's canonical agent definitions live in `.hermes/` and `AGENTS.md`
 |---|---|---|---|
 | `graude` | Orchestrator | `.hermes/profiles/graude/SOUL.md` | `nf1-swarm-orchestration` |
 | `dirk` | Literature extraction (FETA Stage 1) | `.hermes/profiles/dirk/SOUL.md` | `nf1-extract-claims` |
-| `otto` | Ontology / CURIE grounding (FETA Stage 2) | `.hermes/profiles/otto/SOUL.md` | `nf1-ground-claims` |
+| `otto` | Ontology / CURIE grounding (FETA Stage 2) & Question QC | `.hermes/profiles/otto/SOUL.md` | `nf1-ground-claims`, `nf1-curate-questions` |
 | `archie` | Deep fact-checking | `.hermes/profiles/archie/SOUL.md` | `nf1-verify-claims` |
 | `stan` | Assertions from accepted claims | `.hermes/profiles/stan/SOUL.md` | `nf1-assess-evidence` |
 | `rey` | PI-level claim curation | `.hermes/profiles/rey/SOUL.md` | `nf1-curate-claims` |
