@@ -4565,3 +4565,4 @@
 | Goebel AM, Gnekow AK, Kandels D et al. (2019) | 31772664 | 2 | 2026-12-27 | 4d06b2e9, 38771365 |
 | Agarwal et al. (2019) Indian J Endocrinol Metab | 31741911 | 1 | 2026-12-27 | ec54bee1 |
 | Akarsu et al. (2019) Ann Dermatol | 33911651 | 3 | 2026-12-27 | e6e45d9d, 9b620420, 9dfbce7c |
+| Ishikawa M, Chou H, Imamura N, Shimazu Y, Ono K (2019) J Surg Case Rep — sporadic non-NF1 case report of a malignant triton tumor (MTT) of the left chest wall/thoracic cavity in a 64-year-old male with a 92-pack/year smoking history (PMC6735740 full text read; no ErratumIn; explicitly described as a sporadic MTT case with zero NF1 diagnosis, clinical features, genetic testing, or primary NF1 biology/clinical outcomes reported; NF1 mentioned only in background/discussion citing prior MTT literature [PMID:19096322, PMID:23633163, PMID:21139906, PMID:25911565]; out of scope, 0 NF1 claims) | 31528328 | 0 | 2026-12-27 | 0 claims |
