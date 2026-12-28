@@ -4730,3 +4730,4 @@
 | Helfand et al. (2015) | 26114065 | 2 | 2026-12-28 | pending_0cb9fa76, pending_af51b613 |
 | Warrington NM, Sun T, Rubin JB (2015) Front Pharmacol — Targeting brain tumor cAMP: the case for sex-specific therapeutics | 26283963 | 3 | 2026-12-28 | pending_1654e7b1, pending_a7666609, pending_5d426e28 |
 | Vira et al. (2015) Case Rep Ophthalmol | 26078749 | 3 | 2026-12-28 | a77d0e86, 1cbc4fc1, e3907c99 |
+| Jensen AD et al. (2015) Radiat Oncol | 25943106 | 6 | 2026-12-28 | 39631e5c, 051600e5, bc9fa042, 39c4ddb4, bf0ebe62, cdc465ac |
