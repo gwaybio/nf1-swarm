@@ -10,7 +10,23 @@
   "source_year": 2026,
   "source_date": "2026-04-15",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006517",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,12 +38,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -44,7 +65,13 @@
   "source_quote": "NF1 3; 14.3%c.1748 A > G p.(Lys583Arg)YESYESc.4573delCp.(Leu1525Trp*28)c.730G > A p.(Glu244Lys)",
   "variant": {
     "text": "c.1748 A > G p.(Lys583Arg)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31223470A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.1748A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.(Lys583Arg)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
-  "notes": "Table 1 ('P/LPV identified in hereditary cancer predisposition genes among tested patients', section 'P/LPV likely causative of the childhood cancer'; columns: Gene=NF1, N (%)=3; 14.3% of 21 P/LPV carriers, Associated with childhood and/or adolescent cancer=YES, Associated with adult onset cancer=YES). Table 1 Legend specifies 'Reference sequences used: ... NF1 (NM_000267.3'. Specific childhood tumor type per individual NF1 variant is depicted in Figure 2 (image not accessible in text extraction)."
+  "notes": "Table 1 ('P/LPV identified in hereditary cancer predisposition genes among tested patients', section 'P/LPV likely causative of the childhood cancer'; columns: Gene=NF1, N (%)=3; 14.3% of 21 P/LPV carriers, Associated with childhood and/or adolescent cancer=YES, Associated with adult onset cancer=YES). Table 1 Legend specifies 'Reference sequences used: ... NF1 (NM_000267.3'. Specific childhood tumor type per individual NF1 variant is depicted in Figure 2 (image not accessible in text extraction). | Grounded by Otto (2026-12-28): claim-only (semantic_triple=null per DESIGN.md A7; variant-specific single-case germline NF1 detection with dual childhood-cancer causality and adult-onset cancer risk classification; no Mutation node CURIE and gene-level triple would lose variant/dual-outcome granularity). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0006517 (childhood malignant neoplasm), MONDO:0004992 (cancer). Variant normalized from NM_000267.3:c.1748A>G via scripts/variant_normalizer.py (VariantValidator 4.0.1.dev7+gbdab9c72f, GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1) -> NC_000017.11:g.31223470A>G / NM_001042492.3:c.1748A>G / NP_001035957.1:p.(Lys583Arg); Dirk's verbatim text and reference_sequence preserved. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null ('germline genetic testing'); evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-28): 0 edges returned for NCBIGene:4763|MONDO:0006517, NCBIGene:4763|MONDO:0004992, and control NCBIGene:4763|MONDO:0018975 (empty response may reflect API/index unavailability). Sources (accessed 2026-12-28): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, VariantValidator 4.0.1.dev7+gbdab9c72f, NCBI Taxonomy, MONDO, ECO, RTX-KG2c PloverDB."
 }

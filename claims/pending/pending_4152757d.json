@@ -10,7 +10,38 @@
   "source_year": 2026,
   "source_date": "2026-04-15",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5925",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5979",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:675",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006517",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015356",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,12 +53,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +79,5 @@
   "claim_text": "In a Slovenian cohort of 1,475 adult survivors of childhood cancer, 59 (4.0%) underwent genetic testing and 21 (35.6%) tested positive for germline pathogenic or likely pathogenic variants, with NF1 among the most frequently mutated hereditary cancer predisposition genes alongside RB1, RET, and BRCA2.",
   "source_quote": "Of 1,475patients diagnosed and treated for cancer in childhood, 59 (4.0%; 95% CI: 3.0–5.0%) underwent genetic testing, with 35.6% (21/59) testing positive. The P/LPV were most frequently found in RB1, NF1, RET and BRCA2 genes.",
   "variant": null,
-  "notes": "Retrospective, population-based cross-sectional study of Slovenian childhood/adolescent cancer survivors (born 1970-2000, diagnosed ages 0-18) from the Slovenian Cancer Registry, LTFUC, and DCCG databases. Table 1 ('P/LPV identified in hereditary cancer predisposition genes among tested patients') reports 3 NF1 carriers (14.3% of 21 P/LPV carriers; 5.1% of 59 tested). Paper contains typo '1,475patients' in verbatim abstract quote."
+  "notes": "Retrospective, population-based cross-sectional study of Slovenian childhood/adolescent cancer survivors (born 1970-2000, diagnosed ages 0-18) from the Slovenian Cancer Registry, LTFUC, and DCCG databases. Table 1 ('P/LPV identified in hereditary cancer predisposition genes among tested patients') reports 3 NF1 carriers (14.3% of 21 P/LPV carriers; 5.1% of 59 tested). Paper contains typo '1,475patients' in verbatim abstract quote. | Grounded by Otto (2026-12-28): claim-only (semantic_triple=null per DESIGN.md A7; multi-gene cohort testing-rate and germline diagnostic-yield summary across NF1, RB1, RET, and BRCA2). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:5925 (RB1), NCBIGene:5979 (RET), NCBIGene:675 (BRCA2), MONDO:0006517 (childhood malignant neoplasm), MONDO:0015356 (hereditary neoplastic syndrome). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null ('germline genetic testing' preserved in text); evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c check (2026-12-28): 0 edges returned for NCBIGene:4763|MONDO:0006517, NCBIGene:4763|MONDO:0015356, and control NCBIGene:4763|MONDO:0018975 (empty response may reflect API/index unavailability). Sources (accessed 2026-12-28): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, NCBI Taxonomy, MONDO, ECO, RTX-KG2c PloverDB."
 }
