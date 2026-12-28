@@ -4107,3 +4107,4 @@
 | Park JK, Kim H, Son DS et al. (2021) — Cancers (Basel) | 34205170 | 1 | 2026-12-27 | pending_ff62252d |
 | Kim G et al. (1998) AJNR Am J Neuroradiol | 9672027 | 1 | 2026-12-27 | pending_44e550eb |
 | Gutiérrez-Rivera et al. (2012) Stem Cells Int | 22550514 | 15 | 2026-12-27 | e8dc76cc, 04c64cf4, 10145746, 75c3ff29, 1c3ad404, d393cd8e, 99ae7242, 61bd50ff, cb8b4e5a, c4d09c03, 065c1f73, c16bb8f1, 71d6a2bc, bca915fc, 179cef6f |
+| Mackay et al. (2018) Cancer Cell | 29763623 | 6 | 2026-12-27 | 110cfae7, 7a13f3f9, 143ea065, 9860cc0b, 92b1868b, 0263246f |
