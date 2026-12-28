@@ -12,13 +12,31 @@
   "source_date": "2020-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005575",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "colorectal cancer",
+    "object_id": "MONDO:0005575"
+  },
   "bel_notation": null,
   "source_quote": "APC, SMAD4, neurofibromin 1 (NF1), ARID5B and nuclear receptor corepressor 1 (NCOR1) were the top five most frequently mutated genes in patients with CRC with mutation rates of 68, 36, 36, 32 and 27%, respectively (Fig. 3).",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "colorectal cancer tissue",
   "assay": "targeted region next-generation sequencing (508-gene Oseq-T panel, Illumina MiSeq)",
   "curation_history": [
@@ -26,7 +44,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Cohort and assay context: Materials and methods ('Patients and samples'): 'A total of 22 primary CRC and 10 paired normal colorectal tissues were surgically resected at Sanming Hospital between May 2014 and August 2015' (Chinese patients, mean age 66.7±10.3 years, 13 female, 9 male; stages I-IV); Materials and methods ('DNA extraction, library preparation and sequencing'): 'Oseq-T panel (508 genes; BGI Genomics Co. Ltd.)' on Illumina MiSeq (100 bp PE, 3.65 Mb target region, mean depth 81.57-fold). Strength 2 (Preliminary) due to small single-center cohort (n=22; only 10 paired normal tissues) without independent validation. Specific NF1 variant details are in supplementary Table SII / Fig. 3 (inaccessible in PMC XML)."
+  "notes": "Cohort and assay context: Materials and methods ('Patients and samples'): 'A total of 22 primary CRC and 10 paired normal colorectal tissues were surgically resected at Sanming Hospital between May 2014 and August 2015' (Chinese patients, mean age 66.7±10.3 years, 13 female, 9 male; stages I-IV); Materials and methods ('DNA extraction, library preparation and sequencing'): 'Oseq-T panel (508 genes; BGI Genomics Co. Ltd.)' on Illumina MiSeq (100 bp PE, 3.65 Mb target region, mean depth 81.57-fold). Strength 2 (Preliminary) due to small single-center cohort (n=22; only 10 paired normal tissues) without independent validation. Specific NF1 variant details are in supplementary Table SII / Fig. 3 (inaccessible in PMC XML). Grounding (otto, 2026-12-27): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer); colorectal cancer -> MONDO:0005575 (SRI Name Resolver + SRI Node Normalizer); organism human -> NCBITaxon:9606 (SRI Node Normalizer). tissue_id left null (tumor identity belongs in MONDO, not UBERON). RTX-KG2 edge check (NCBIGene:4763|MONDO:0005575): 0 matches."
 }
