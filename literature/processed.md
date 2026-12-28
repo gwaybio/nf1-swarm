@@ -4960,3 +4960,4 @@
 | Ma S, Li Y, Fei T et al. (2026) Int J Mol Sci | 41977403 | 5 | 2026-12-28 | pending_ccf09a93, pending_b291ebfd, pending_0dc94a63, pending_d9795c91, pending_a65791a9 |
 | Al-Mistarehi AH et al. (2025) Cancers (Basel) | 40563647 | 8 | 2026-12-28 | 2fd18113, e81f9ea7, 76e413de, 54eebea8, 84521e85, c24467ec, e606823b, aabbd36d |
 | Wang HM, Hsu YC, Lee KW et al. (2006) — Kaohsiung J Med Sci | 17000448 | 2 | 2026-12-28 | 4d602bc8, c68cab09 |
+| Baldo et al. 2026 (BMC Pediatr) | 42260435 | 9 | 2026-12-28 | 12129965, 543cefac, 0e08da76, e9052805, 3158f68c, 2aee80b3, a0c04eb4, 18ef13c2, 57c99073 |
