@@ -4067,3 +4067,4 @@
 | Koethe Y, Widemann BC, Hajjar F et al. (2013) Pediatr Blood Cancer | 23922330 | 5 | 2026-12-27 | 519d9a97, 24911d8b, 6b61471a, 936bade3, 7cd6fef2 |
 | Bano G et al. (2013) Int J Endocrinol Metab | 23853621 | 3 | 2026-12-27 | pending_5b1fc6c1, pending_691e5211, pending_977c3681 |
 | Acharya et al. (2014) Oman J Ophthalmol | 24799805 | 4 | 2026-12-27 | 6d580eef, 9437de78, 8d343b70, e125b92a |
+| Afshinnia et al. (2013) — Clin Kidney J | 23805377 | 2 | 2026-12-27 | ff8f3f32, 93c3d00a |
