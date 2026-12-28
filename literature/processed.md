@@ -4298,3 +4298,4 @@
 | Poutoglidou et al. (2024) | 38975364 | 2 | 2026-12-27 | pending_25577e1c, pending_11304e09 |
 | Uygun GG, Darici D, Cil MG et al. (2024) Cureus — Moyamoya syndrome secondary to meningovascular neurosyphilis and HIV/AIDS coinfection in a 26-year-old male (PMC11184355 full text read; no ErratumIn; zero NF1 diagnosis, NF1 genetic testing, or primary NF1 biology/clinical outcomes reported; neurofibromatosis type 1 mentioned only in passing in one abstract background sentence listing Moyamoya syndrome etiologies; out of scope, 0 NF1 claims) | 38894803 | 0 | 2026-12-27 | 0 claims |
 | Free B et al. (2024) J Hand Surg Glob Online | 38903847 | 2 | 2026-12-27 | pending_0c0f41e0, pending_df25bba7 |
+| Alqahtani et al. (2024) | 38903359 | 2 | 2026-12-27 | d0f28696, f709366f |
