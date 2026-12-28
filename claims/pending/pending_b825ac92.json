@@ -14,9 +14,41 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "In this report, we describe a rare case in the medical literature of a malignant spindle cell tumor of the spine in a 55-year-old man with a past medical history of NF1.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Malignant peripheral nerve sheath tumor",
+    "object_id": "HP:0100697",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "HP:0100697",
+      "label": "Phenotype",
+      "name": "Malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0017827",
+      "label": "Disease",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0020663",
+      "label": "Disease",
+      "name": "malignant spindle cell neoplasm",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,23 +57,28 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "spine",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001130",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "whole-spine MRI and histopathologic examination",
   "assay_id": null,
   "variant": null,
-  "notes": "Single-patient case report (55-year-old male with NF1, prior wrist neurofibroma 13 years earlier, and concurrent right shoulder dermal neurofibroma with atypia). Case presentation reports \"whole MRIs reveal the presence of a soft tissue lesion in the anterior extradural space of the spine, spanning from the C3 to L2 levels\" and histopathology/IHC confirmed MPNST."
+  "notes": "Single-patient case report (55-year-old male with NF1, prior wrist neurofibroma 13 years earlier, and concurrent right shoulder dermal neurofibroma with atypia). Case presentation reports \"whole MRIs reveal the presence of a soft tissue lesion in the anterior extradural space of the spine, spanning from the C3 to L2 levels\" and histopathology/IHC confirmed MPNST. | Grounded by Otto on 2026-12-27: triple MONDO:0018975 HAS_PHENOTYPE HP:0100697 (biolink:has_phenotype, positive); additional related_nodes MONDO:0017827 (MPNST), MONDO:0020663 (malignant spindle cell neoplasm). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001130 (vertebral column), assay_id=null (compound MRI + histopathology). Sources: SRI Name Resolver & Node Normalizer (Babel/Biolink 4.4.3, checked 2026-12-27), EBI OLS4 (MONDO, HPO, UBERON, ECO checked 2026-12-27 via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-27 (0 direct edges for MONDO:0018975|HP:0100697 and MONDO:0018975|MONDO:0017827)."
 }
