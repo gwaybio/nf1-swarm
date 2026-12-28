@@ -8,7 +8,13 @@
   "source_date": "2026-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +25,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +43,7 @@
   "cell_type": "plasma cell",
   "assay": "TCGA SARC bulk RNA sequencing with CIBERSORT deconvolution and Kaplan-Meier survival analysis",
   "source_quote": "Patient survival was significantly extended in patients with a higher intratumoural plasma cell signature (Supplementary Fig. S7B). Surprisingly, a higher fraction of CD8+ T cells did not correlate with longer patient survival (Supplementary Fig. S7C).",
-  "notes": "TCGA SARC cohort encompasses all sarcoma subtypes; authors explicitly note that MPNST patients constitute only a minor fraction of the total cohort (Results, 'B and plasma cell abundance prognosticates enhanced survival in human sarcomas'). Samples without detectable plasma cell fraction were excluded."
+  "notes": "TCGA SARC cohort encompasses all sarcoma subtypes; authors explicitly note that MPNST patients constitute only a minor fraction of the total cohort (Results, 'B and plasma cell abundance prognosticates enhanced survival in human sarcomas'). Samples without detectable plasma cell fraction were excluded. | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null — prognostic survival association of intratumoural plasma cell signature and null CD8+ T cell survival correlation in TCGA SARC bulk RNA-seq cohort, DESIGN.md A7). Entities: MONDO:0005089 (sarcoma; satisfies clinical_outcome Disease coverage). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000786 (plasma cell); assay_id omitted (composite bulk RNA-seq + CIBERSORT deconvolution + Kaplan-Meier survival analysis). RTX-KG2c check: N/A (prognostic cell-signature survival observation, no entity-entity triple). Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-28; Biolink v4.4.3, local bmt 4.4.4); EBI OLS4 (UBERON, CL, OBI, MONDO, HPO, GO, ECO); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-28.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000786"
 }
