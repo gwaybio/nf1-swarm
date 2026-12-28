@@ -5342,3 +5342,4 @@
 | Li J, Li X, Guo H et al. (2025) Discov Oncol | 40053265 | 1 | 2026-12-28 | ea476f83 |
 | Zhang et al. (2025) Lupus Sci Med | 40102014 | 1 | 2026-12-28 | pending_61ffbc42 |
 | Guo G, Zhang Z, Zhang J et al. (2025) — Cancer Med | 40022576 | 4 | 2026-12-28 | pending_d2f2485d, pending_97828673, pending_c1cbf911, pending_fae480c6 |
+| Zhang J, Liu G, Wang D et al. (2025) | 40042315 | 2 | 2026-12-28 | 68dd74fe, e85e8ee7 |
