@@ -15,9 +15,34 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "name": "neurofibromatosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033748",
+      "name": "Hypoesthesia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "name": "Pain",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "The durgical specimen containing a solid mass measuring 4.0 × 3.5 × 3.5 cm (Fig. 3) was proven to be MPNST. After the surgery, the numbness and pain decreased.",
-  "notes": "Single case report (N=1, 44-year-old female with 20-year history of neurofibromatosis). Preceding sentence in Case Report specifies \"complete mass excision at the posterior thigh and mediastinal lymph node dissection were performed with video-assisted thoracic surgery\", and Discussion states \"the tumor was completely removed with preservation of the sciatic nerve\". Source paper typo \"durgical\" for \"surgical\" is preserved verbatim in source_quote.",
+  "notes": "Single case report (N=1, 44-year-old female with 20-year history of neurofibromatosis). Preceding sentence in Case Report specifies \"complete mass excision at the posterior thigh and mediastinal lymph node dissection were performed with video-assisted thoracic surgery\", and Discussion states \"the tumor was completely removed with preservation of the sciatic nerve\". Source paper typo \"durgical\" for \"surgical\" is preserved verbatim in source_quote. Grounding (2026-12-28, Otto): MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0021061 (neurofibromatosis), HP:0033748 (Hypoesthesia, for numbness), HP:0012531 (Pain), NCBITaxon:9606 (Homo sapiens), UBERON:0000376 (hindlimb stylopod / thigh; 'posterior' preserved in tissue text) via SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (2026-12-28). Claim-only (semantic_triple: null) per DESIGN.md A7 (surgical resection clinical outcome on symptoms; TREATS requires Drug subject). RTX-KG2 edge check (2026-12-28): 0 edges for MONDO:0017827|HP:0012531 and MONDO:0017827|HP:0033748.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +51,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "posterior thigh",
+  "tissue_id": "UBERON:0000376",
   "assay": "histopathological examination of surgical specimen"
 }
