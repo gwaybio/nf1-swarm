@@ -10,7 +10,20 @@
   "source_date": "2026-01-09",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003864",
+      "name": "chronic lymphocytic leukemia/small lymphocytic lymphoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +34,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "3ab0941c",
   "claim_text": "A sporadic (non-NF1) oral cavity malignant peripheral nerve sheath tumor (MPNST) of the right upper alveolus presented with combined heterologous melanin pigmentation, rhabdomyoblastic differentiation, and smooth muscle differentiation synchronously coexisting with stage I small lymphocytic lymphoma (SLL) in a single patient.",
   "claim_type": "phenotype_association",
   "source_quote": "The final diagnosis was dual primary malignancy in combination with MPNST with the presence of heterologous melanin pigmentation & rhabdomyoblastic, smooth muscle differentiation and small cell lymphoma.",
   "tissue": "right upper alveolus",
+  "tissue_id": "UBERON:0004527",
   "assay": "histopathology and immunohistochemistry",
-  "notes": "Single case report (n=1, sporadic/non-NF1; text states 'male 62 year' in Abstract/Introduction while Discussion comparison table lists '61 years'; Discussion states patient presented 'without nerve deficit, NF1, metastasis, or significant bony/hard palate involvement on imaging'; molecular testing was not performed due to financial constraints). SLL staging ('SLL stage 1') reported in Case Report paragraph preceding final diagnosis."
+  "notes": "Single case report (n=1, sporadic/non-NF1; text states 'male 62 year' in Abstract/Introduction while Discussion comparison table lists '61 years'; Discussion states patient presented 'without nerve deficit, NF1, metastasis, or significant bony/hard palate involvement on imaging'; molecular testing was not performed due to financial constraints). SLL staging ('SLL stage 1') reported in Case Report paragraph preceding final diagnosis. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (nf1_core_cache for MONDO:0018177; MONDO:0003864 for small lymphocytic lymphoma) and EBI OLS4 (NCBITaxon:9606; UBERON:0004527 alveolar process of maxilla; composite histopathology+IHC assay_id left unset). RTX-KG2 check (MONDO:0018177 -> MONDO:0003864): no existing edges. Claim-only (semantic_triple: null, DESIGN.md A7): single-case dual-malignancy presentation with heterologous histologic differentiation; no Biolink predicate in edge_constraints.yaml fits Disease-Disease synchronous coexistence."
 }
