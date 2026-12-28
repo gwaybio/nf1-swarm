@@ -5160,3 +5160,4 @@
 | Orlova et al. (2026) Clin Genet | 42393925 | 9 | 2026-12-28 | c635a70a, c5c22713, 225251d8, c9416212, 01f2a7b6, f30a3955, 2e7c2909, 46710898, ab9e7f9d |
 | McDaid et al. (2026) Cancer Discov | 42329102 | 5 | 2026-12-28 | 19fe2ee9, 87898623, 19e54d76, 4c6c1fa5, 040fcfb4 |
 | Semba et al. (2026) — Cancer Sci | 42584468 | 2 | 2026-12-28 | 5b2397af, 4dc5b28d |
+| Mazurenko et al. (2026) — Cancers (Basel) | 42938834 | 4 | 2026-12-28 | eb491394, e9372e20, 6f7b6205, 82eb57fd |
