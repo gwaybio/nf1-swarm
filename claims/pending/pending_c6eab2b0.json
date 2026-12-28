@@ -19,19 +19,47 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6662",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P48436",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5118",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15113",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single-direction co-IP using anti-SOX9 pull-down and anti-PCOLCE Western blot detection in HSC lysates with IgG negative control (Methods, p. 7; Results, p. 9, Fig. 4n). Full text extracted from Unpaywall OA ResearchSquare preprint (DOI:10.21203/rs.3.rs-2974925/v1) corresponding to Molecular Neurobiology Version of Record (PMID:38436832, DOI:10.1007/s12035-024-04036-4).",
+  "notes": "Single-direction co-IP using anti-SOX9 pull-down and anti-PCOLCE Western blot detection in HSC lysates with IgG negative control (Methods, p. 7; Results, p. 9, Fig. 4n). Full text extracted from Unpaywall OA ResearchSquare preprint (DOI:10.21203/rs.3.rs-2974925/v1) corresponding to Molecular Neurobiology Version of Record (PMID:38436832, DOI:10.1007/s12035-024-04036-4). | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null per DESIGN.md A7; protein-protein co-immunoprecipitation complex between SOX9 and PCOLCE; edge_constraints.yaml v2.2 restricts TARGETS [biolink:physically_interacts_with] to Drug -> Gene/Protein and has no Protein-Protein physical interaction predicate). Entities (HAS_OBJECT): NCBIGene:6662/UniProtKB:P48436 (SOX9), NCBIGene:5118/UniProtKB:Q15113 (PCOLCE). Context: organism_id=NCBITaxon:9606, cell_type_id=CL:0002573, cell_line_id left null (primary human Schwann cells HSC lack a Cellosaurus accession), assay_id left null (composite co-IP + Western blot), evidence_type=ECO:0000181 verified. RTX-KG2c check (2026-12-27): 0 edges for NCBIGene:6662|NCBIGene:5118. Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1), UniProtKB REST API, EBI OLS4 (CL, ECO), NCBI Taxonomy via identifier_lookups.py, RTX-KG2c.",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HSC",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "assay": "co-immunoprecipitation; Western blot"
 }
