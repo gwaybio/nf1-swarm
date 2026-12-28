@@ -13,9 +13,26 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "The 95 variants that were deemed to be pathogenic or probably pathogenic were detected in 21 of the 60 genes in 94 patients (Fig. 3A, and Fig. S3 in Supplementary Appendix 1). TP53 was most commonly involved (in 50 patients), followed by APC (in 6), BRCA2 (in 6), NF1 (in 4), PMS2 (in 4), RB1 (in 3), and RUNX1 (in 3).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "childhood malignant neoplasm",
+    "object_id": "MONDO:0006517"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006517",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,11 +41,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "whole-genome sequencing and whole-exome sequencing",
-  "notes": "Cohort context from Methods (Enrollment of the Patients): \"The 1120 patients included in this study represented the major subtypes of pediatric cancer\" (age <20 years; 595 whole-genome, 456 whole-exome, 69 both; St. Jude-Washington University Pediatric Cancer Genome Project cohort; 4/1120 = 0.36%). Variants in the 60 autosomal dominant cancer-predisposition genes were confirmed experimentally by an independent sequencing assay. Individual NF1 variants and tumor-level details are in Table S4A (Supplementary Appendix 2, not embedded in PMC XML)."
+  "notes": "Cohort context from Methods (Enrollment of the Patients): \"The 1120 patients included in this study represented the major subtypes of pediatric cancer\" (age <20 years; 595 whole-genome, 456 whole-exome, 69 both; St. Jude-Washington University Pediatric Cancer Genome Project cohort; 4/1120 = 0.36%). Variants in the 60 autosomal dominant cancer-predisposition genes were confirmed experimentally by an independent sequencing assay. Individual NF1 variants and tumor-level details are in Table S4A (Supplementary Appendix 2, not embedded in PMC XML). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (NF1 -> NCBIGene:4763; pediatric cancer -> MONDO:0006517 childhood malignant neoplasm; human -> NCBITaxon:9606); ECO:0000180 (clinical study evidence) verified via identifier_lookups.py; assay_id left unset because assay combines WGS and WES. RTX-KG2 edge check for NCBIGene:4763|MONDO:0006517 returned 0 edges."
 }
