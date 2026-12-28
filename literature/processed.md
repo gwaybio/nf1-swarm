@@ -5289,3 +5289,4 @@
 | Ruhle B et al. (2025) Clin Endocrinol (Oxf) | 40235160 | 1 | 2026-12-28 | 3bcdf86b |
 | Pereira et al. (2025) Clin Cancer Res | 40063504 | 4 | 2026-12-28 | 94f9143f, b8b0462d, 9f9d49af, 15cf39e8 |
 | Yang et al. (2025) Biomedicines | 40868090 | 3 | 2026-12-28 | c55e04eb, 872580ec, 15efc96e |
+| Ertorer ME, Tuncer FN, Ciftci S et al. (2025) Sci Rep | 40624119 | 4 | 2026-12-28 | 9ce7a0f0, 11d8920e, 803f48f5, 84d50e3f |
