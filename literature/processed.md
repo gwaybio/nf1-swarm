@@ -5336,3 +5336,4 @@
 | Mazouji et al. (2025) | 40169620 | 5 | 2026-12-28 | 5d51065d, 2d296b74, c49c4314, d8dad694, 074a3d1a |
 | Kitadai R, Yazaki S, Kuchiba A et al. (2025) Cancer Sci | 39930910 | 1 | 2026-12-28 | pending_222917e3 |
 | Singh O et al. (2025), Acta Neuropathol | 40202541 | 2 | 2026-12-28 | pending_dc78100e, pending_0b769733 |
+| Woolley et al. (2025) Mol Cancer Res | 39751654 | 1 | 2026-12-28 | 68d04365 |
