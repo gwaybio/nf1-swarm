@@ -4300,3 +4300,4 @@
 | Free B et al. (2024) J Hand Surg Glob Online | 38903847 | 2 | 2026-12-27 | pending_0c0f41e0, pending_df25bba7 |
 | Alqahtani et al. (2024) | 38903359 | 2 | 2026-12-27 | d0f28696, f709366f |
 | Xie BY, Drew Z, Singh D, Quagliotto G (2024) Radiol Case Rep — sporadic incidental solitary sublingual/floor-of-mouth schwannoma case report in a 47-year-old female (PMC11109290 full text read; no ErratumIn; zero NF1 diagnosis, NF1 genetic testing, or primary NF1 biology/clinical outcomes reported; NF1 mentioned only in passing in abstract/introduction background as a genetic disorder associated with multifocal schwannomas; out of scope, 0 NF1 claims) | 38779191 | 0 | 2026-12-27 | 0 claims |
+| Kim Y, Saini U, Kim D et al. (2024) | 38895115 | 18 | 2026-12-27 | e9596474, 475b9be5, 40e8ba2d, 9d41e9b2, ac20df2f, bab4b19b, 9ac10124, f1396222, f202a4e8, 38757e5f, adaa7ff3, b894e450, ac8c8a3c, 2ffd0b46, 9fc1146f, bcbd7254, 5532deba, a08e8ed2 |
