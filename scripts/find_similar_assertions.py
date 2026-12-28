@@ -3,18 +3,77 @@
 It nominates pairs and never merges. Two Assertions are the same only if their conclusion and scope match, which needs
 reading: sharing claims is not enough, and the same conclusion can rest on different claims in different words.
 
-Input: JSON files, each a list of {"id", "statement", "scope", "claims": [claim IDs]}. Give the new Assertions and the
-existing ones together; every pair is compared.
-Usage: uv run python scripts/find_similar_assertions.py new.json existing.json
+Input: one or more Assertion JSON files (single Assertion v1.0.0 object or legacy JSON list of
+{"id", "statement", "scope", "claims": [claim IDs]}), or directories containing Assertion JSON files.
+Give the new Assertion(s) and the existing ones together; every pair is compared.
+Usage: uv run python scripts/find_similar_assertions.py assertions/pending/pending_1234abcd.json assertions/accepted/
 """
+from __future__ import annotations
+
 import argparse
 import json
 import math
 from collections import Counter
+from collections.abc import Iterable
 from itertools import combinations
 from pathlib import Path
+from typing import Any
 
 from group_claims import tokens
+
+
+def normalize_record(raw: Any, *, fallback_id: str | None = None) -> dict[str, Any]:
+    """Normalize either an Assertion v1.0.0 object or a legacy record into {id, statement, scope, claims}."""
+    if not isinstance(raw, dict):
+        raise TypeError(f"Expected Assertion JSON object, got {type(raw).__name__}")
+
+    aid = raw.get("assertion_id") or raw.get("id") or fallback_id
+    if not aid:
+        raise KeyError("assertion_id")
+
+    statement = raw["statement"]
+    scope = raw["scope"]
+
+    if "claims" in raw and raw["claims"] is not None:
+        raw_claims = raw["claims"]
+        if not isinstance(raw_claims, list):
+            raise TypeError(f"{aid}: 'claims' must be a list")
+        claims = [str(c) for c in raw_claims]
+    elif "argument" in raw and raw["argument"] is not None:
+        raw_arg = raw["argument"]
+        if not isinstance(raw_arg, list):
+            raise TypeError(f"{aid}: 'argument' must be a list")
+        claims = []
+        for entry in raw_arg:
+            if not isinstance(entry, dict) or "claim_id" not in entry:
+                raise TypeError(f"{aid}: each 'argument' entry must be an object with 'claim_id'")
+            claims.append(str(entry["claim_id"]))
+    else:
+        raise KeyError("argument")
+
+    return {"id": str(aid), "statement": str(statement), "scope": str(scope), "claims": claims}
+
+
+def load_records(paths: Iterable[Path]) -> list[dict[str, Any]]:
+    """Load Assertion records from JSON files (single object or list) and/or directories of *.json files."""
+    files: list[Path] = []
+    for p in paths:
+        if p.is_dir():
+            files.extend(sorted(f for f in p.glob("*.json") if f.is_file()))
+        else:
+            files.append(p)
+
+    records: list[dict[str, Any]] = []
+    for f in files:
+        data = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            records.append(normalize_record(data, fallback_id=f.stem))
+        elif isinstance(data, list):
+            for item in data:
+                records.append(normalize_record(item))
+        else:
+            raise TypeError(f"{f}: expected JSON object or list of objects, got {type(data).__name__}")
+    return records
 
 
 def wording(a, b):
@@ -26,11 +85,12 @@ def wording(a, b):
 
 def similar(records, min_wording=0.35, min_shared=0.5):
     """Pairs with alike wording, or where one shares at least min_shared of the smaller claim list. Closest first."""
-    ids = [r["id"] for r in records]
+    norm = [normalize_record(r) for r in records]
+    ids = [r["id"] for r in norm]
     if len(ids) != len(set(ids)):
         raise ValueError(f"repeated Assertion id: {sorted(i for i, n in Counter(ids).items() if n > 1)}")
     pairs = []
-    for a, b in combinations(sorted(records, key=lambda r: r["id"]), 2):
+    for a, b in combinations(sorted(norm, key=lambda r: r["id"]), 2):
         shared = sorted(set(a["claims"]) & set(b["claims"]))
         overlap = len(shared) / max(1, min(len(set(a["claims"])), len(set(b["claims"]))))
         alike = wording(a, b)
@@ -47,7 +107,7 @@ if __name__ == "__main__":
     parser.add_argument("--min-shared", type=float, default=0.5)
     args = parser.parse_args()
     try:
-        found = similar([r for f in args.files for r in json.loads(f.read_text())], args.min_wording, args.min_shared)
+        found = similar(load_records(args.files), args.min_wording, args.min_shared)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(found, indent=1, ensure_ascii=False))

@@ -230,3 +230,15 @@ def test_h3_lifecycle_propose_return_accept_supersede_and_reject(tmp_path: Path,
     assert r1.name == "AR0001.json"
     assert not p3.exists()
     assert av.validate_file(r1, claims_dir=fake_claims_dir).ok
+
+
+def test_assertion_pipeline_workflow_syntax_and_no_at_handles():
+    import ast
+    import re
+
+    wf_path = REPO_ROOT / "scripts" / "workflows" / "assertion_pipeline.py"
+    src = wf_path.read_text(encoding="utf-8")
+    compile(src, str(wf_path), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+    # Ensure no GitHub @-handle tags appear anywhere in prompts/comments (emails allowed)
+    stripped = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "", src)
+    assert not re.search(r"@[A-Za-z0-9_-]+", stripped), "Found disallowed @-handle in assertion_pipeline.py"
