@@ -13,12 +13,40 @@
   "source_date": "2025-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Prospective cohort study NCT05512325; 44/47 patients with recurrent TISF ctDNA samples included 35 GBM, 4 oligodendroglioma, and 5 astrocytoma (25 in situ recurrence, 18 non-in situ recurrence, 1 pseudoprogression; Results: ctDNA Displays Unique Genetic Profiles of Glioma Recurrence; Figure 2C). Exact NF1 mutation frequency in rGBM is not reported in the manuscript text.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT05512325",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Prospective cohort study NCT05512325; 44/47 patients with recurrent TISF ctDNA samples included 35 GBM, 4 oligodendroglioma, and 5 astrocytoma (25 in situ recurrence, 18 non-in situ recurrence, 1 pseudoprogression; Results: ctDNA Displays Unique Genetic Profiles of Glioma Recurrence; Figure 2C). Exact NF1 mutation frequency in rGBM is not reported in the manuscript text. Grounded 2026-12-28 via SRI Name Resolver & Node Normalizer (nf1_core_cache + live API): NF1=NCBIGene:4763, EGFR=NCBIGene:1956, glioblastoma=MONDO:0018177 (recurrent glioblastoma mapped to canonical MONDO:0018177 rather than UMLS:C4288305; recurrence context preserved in claim_text), NCT05512325=CLINICALTRIALS:NCT05512325, human=NCBITaxon:9606, brain=UBERON:0000955. RTX-KG2 check (NCBIGene:4763|MONDO:0018177): 0 matches returned (may reflect absent edge or empty API response).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177",
+    "result_polarity": "positive"
+  },
   "source_quote": "44/47 patients with recurrent TISF ctDNA samples, including GBM (n = 35), oligodendroglioma (n = 4), and astrocytoma (n = 5), including 25 cases of in situ recurrence, 18 cases of non‐in situ recurrence, and one case (P37) of pseudoprogression; EGFR is the most common mutated gene in rGBM, followed by NF1 (Figure 2C).",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +54,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "Targeted next-generation sequencing of recurrent Tumor In Situ Fluid (TISF) ctDNA (Illumina NovaSeq6000, hg19/GRCh37)"
 }
