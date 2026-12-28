@@ -13,12 +13,30 @@
   "source_year": 1967,
   "source_date": "1967-08-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report: \"Man, aged 25. Road sweeper\" with biopsy-confirmed neurofibromatosis (History, p. 725). Investigations: \"A renal arteriogram showed bilateral obstruction of the pelviureteric junction.\" (p. 725). Comment (pp. 725-726): \"bilateral obstruction of the pelviureteric junction is sufficient cause for both his bilateral hydronephrosis and his raised blood pressure (Fig 2).\" Extracted from PMC1901898 scanned pages (pp. 725-726).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000126",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report: \"Man, aged 25. Road sweeper\" with biopsy-confirmed neurofibromatosis (History, p. 725). Investigations: \"A renal arteriogram showed bilateral obstruction of the pelviureteric junction.\" (p. 725). Comment (pp. 725-726): \"bilateral obstruction of the pelviureteric junction is sufficient cause for both his bilateral hydronephrosis and his raised blood pressure (Fig 2).\" Extracted from PMC1901898 scanned pages (pp. 725-726). | Grounded by Otto on 2026-12-28: MONDO:0021061 (neurofibromatosis; 1967 paper states neurofibromatosis without subtyping, though clinical café-au-lait spots and bilateral plexiform neuromata are consistent with NF1 [MONDO:0018975]) HAS_PHENOTYPE HP:0000126 (Hydronephrosis; SRI Node Normalizer maps HP:0000126 to MONDO:0005510, HPO CURIE retained for Phenotype range of HAS_PHENOTYPE). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002113 (kidney), assay_id=null (renal arteriogram). Evidence type: ECO:0000180 (clinical study evidence, verified via identifier_lookups.py). RTX-KG2 checked 2026-12-28: 0 edges for MONDO:0021061|HP:0000126, MONDO:0021061|MONDO:0005510, MONDO:0018975|HP:0000126, and MONDO:0018975|MONDO:0005510. Sources: SRI Name Resolver & Node Normalizer via scripts/batch_ground_lookup.py (2026-12-28), EBI OLS4 / NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-28).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis",
+    "subject_id": "MONDO:0021061",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hydronephrosis",
+    "object_id": "HP:0000126",
+    "result_polarity": "positive"
+  },
   "source_quote": "This patient has neurofibromatosis, right carotid occlusion, right cerebral atrophy, bilateral hydronephrosis and hypertension and was admitted to Westminster Hospital on 7.2.66 with a three-week history of progressive left hemiparesis involving first the arm and then the leg.",
   "bel_notation": null,
   "curation_history": [
@@ -26,18 +44,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "kidney",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002113",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
