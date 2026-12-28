@@ -4105,3 +4105,4 @@
 | Tabrizi et al. (2020) Surg J (N Y) | 32939396 | 2 | 2026-12-27 | 7367cb6d, 0e7c90b2 |
 | Ryall S, Krishnatry R, Arnoldo A et al. (2016) Acta Neuropathol Commun — targeted ddPCR (H3K27M, H3F3A-G34V/R, BRAF V600E, FGFR1 N546K) and NanoString fusion profiling of 64 paediatric thalamic gliomas (PMC5006436 full text and XML read; no ErratumIn; zero mention of NF1, neurofibromin, or neurofibromatosis type 1 anywhere in title, abstract, body, tables, methods, or references; auto-queued from issue #8090; out of scope, 0 NF1 claims) | 27577993 | 0 | 2026-12-27 | 0 claims |
 | Park JK, Kim H, Son DS et al. (2021) — Cancers (Basel) | 34205170 | 1 | 2026-12-27 | pending_ff62252d |
+| Kim G et al. (1998) AJNR Am J Neuroradiol | 9672027 | 1 | 2026-12-27 | pending_44e550eb |
