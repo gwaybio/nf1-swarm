@@ -4630,3 +4630,4 @@
 | Barry et al. (2018) | 29440241 | 3 | 2026-12-27 | 2b4b2075, 60f231b2, 4babc67c |
 | Nemati Honar et al. (2017) Anesth Pain Med | 29181333 | 2 | 2026-12-27 | pending_6c369c60, pending_24dceff2 |
 | Itawi et al. (2017) Cureus | 29147633 | 4 | 2026-12-27 | 90427ffa, 4632d791, 8997d051, 6172d9db |
+| Gálvez JL, Errando CL, Serrano S et al. (2017) — Sultan Qaboos Univ Med J | 29372092 | 2 | 2026-12-27 | 3000edf3, 608442e0 |
