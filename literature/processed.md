@@ -4713,3 +4713,4 @@
 | Chikkannaiah et al. (2016) | 27365950 | 6 | 2026-12-28 | 90de13ff, ba4fc475, 8c5927fc, ccf385d4, 07b463b0, 5dcc7636 |
 | Wood MD, Reis GF, Reuss DE et al. (2016) | 27539476 | 1 | 2026-12-28 | pending_5017aaf1 |
 | John et al. (2016) | 27437259 | 3 | 2026-12-28 | 26696dd6, a725c4b7, 85da93e6 |
+| Takeuchi et al. (2016) BMC Musculoskelet Disord | 27113721 | 1 | 2026-12-28 | pending_7c8bebe7 |
