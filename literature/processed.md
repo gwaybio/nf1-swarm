@@ -4862,3 +4862,4 @@
 | Shaktawat & Golka (2007) | 18067673 | 3 | 2026-12-28 | e910ba80, 7f733810, 99ab8491 |
 | Kurella et al. (2009) J Biol Chem | 19321438 | 1 | 2026-12-28 | 4320a7b4 |
 | Lips C, Lentjes E, Höppener J et al. (2006) Hered Cancer Clin Pract — narrative review of familial paragangliomas caused by SDHD (PGL1), SDHB (PGL4), SDHC (PGL3), and PGL2 genes (PMC2837305 full text read; no ErratumIn; misclassified as primary due to PubMed-not-MEDLINE Journal Article tag; zero NF1 primary data, NF1 patients, NF1 biology, or NF1 screening guidelines; NF1 mentioned only once in passing in an uncited background sentence repeated in Abstract and Introduction listing MEN 2, VHL, and NF-1; 0 NF1 references among all 22 PubMed references; out of scope, 0 NF1 claims) | 20223020 | 0 | 2026-12-28 | 0 claims |
+| Luikart et al. (2008) | 18596174 | 5 | 2026-12-28 | ac074ac0, f0aba82b, 91fcafa1, e286d92f, ad0b8c30 |
