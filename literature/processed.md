@@ -4206,3 +4206,4 @@
 | Kim MJ et al. (2025) | 40710390 | 2 | 2026-12-27 | pending_ba2e8256, pending_38a8f65e |
 | Seo N, Nuri T, Asaka A et al. (2025) Plast Reconstr Surg Glob Open — radiation-induced non-NF1 left shoulder MPNST after keloid surgery and postoperative radiotherapy (45 Gy total) in a 35-year-old woman (PMC12269815 full text read; no ErratumIn; no NF1 diagnosis, genetic testing, or primary NF1 biology/outcomes reported; NF1 mentioned only in background/discussion citing prior MPNST literature; out of scope, 0 NF1 claims) | 40678604 | 0 | 2026-12-27 | 0 claims |
 | Li H et al. (2025) Case Rep Oncol | 40692983 | 5 | 2026-12-27 | c3dfe512, 3a25b566, e5c261ef, 688fce39, 1373fc7c |
+| Welborn et al. (2025) JBMR Plus | 40703410 | 23 | 2026-12-27 | 9d26c676, 76b00117, 4c491224, 516f5a6c, 19f96292, 8160ff43, 8cc73c78, 079dd1a4, 7eef01d8, 1d2a61c8, de0bcd51, ed420864, d7c85828, 02feecd4, 49439977, 78873041, 08b1d3af, 0c634e3a, cd321403, 56730517, 279b0198, 61f48955, e1eb8792 |
