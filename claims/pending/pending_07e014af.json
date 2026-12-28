@@ -8,11 +8,61 @@
   "source_date": "2025-06-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:172652614",
+      "name": "YJ1206",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "name": "ovarian serous adenocarcinoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:51755",
+      "name": "CDK12",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8621",
+      "name": "CDK13",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "name": "TP53",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5925",
+      "name": "RB1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "YJ1206",
+    "subject_id": "PUBCHEM.COMPOUND:172652614",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "ovarian serous adenocarcinoma",
+    "object_id": "MONDO:0005211",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +70,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "07e014af",
@@ -33,5 +88,6 @@
   "genotype": "PRN;Cdk12KO and PRN;Cdk12HET vs PRN;Cdk12WT (Trp53/Rb1/Nf1)",
   "assay": "CellTiter-Glo 3D 5-day viability IC50 assay",
   "source_quote": "When we treated Cdk12 WT and KO PRN cells with YJ1206, the drug similarly had a greater effect on viability of the knockouts (Fig. 4C). Interestingly, the HET line 6137J showed similar sensitivity to YJ1206 as the PRN;Cdk12KO lines (Fig. 4C).",
-  "notes": "Context from Results ('CRISPR Knockout Screens Identify CDK13...', Fig. 4C, SI Appendix Fig. S4C, F-I) and Methods ('IC50 Assay'): 10 doses from 0.030 to 30 uM for 5 days; IV CDK13/12 degrader YJ9069 and m-sgPRN;Cdk12KO lines showed concordant preferential cytotoxicity."
+  "notes": "Context from Results ('CRISPR Knockout Screens Identify CDK13...', Fig. 4C, SI Appendix Fig. S4C, F-I) and Methods ('IC50 Assay'): 10 doses from 0.030 to 30 uM for 5 days; IV CDK13/12 degrader YJ9069 and m-sgPRN;Cdk12KO lines showed concordant preferential cytotoxicity. | Grounded YJ1206 BENEFICIAL_IN_MODELS_OF MONDO:0005211 (preclinical in vitro efficacy in Cdk12-KO/HET PRN cells). Grounding (2026-12-28): SRI Name Resolver & Node Normalizer, EBI OLS4 (UBERON/MONDO/OBI/ECO), PubChem (YJ1206=PUBCHEM.COMPOUND:172652614); MONDO:0005211 (ovarian serous adenocarcinoma) used for HGSC (NCIT:C105555/UMLS:C3642254). RTX-KG2 (queried 2026-12-28): 0 matches for checked triples. RTX-KG2: PUBCHEM.COMPOUND:172652614|MONDO:0005211 (0).",
+  "organism_id": "NCBITaxon:10090"
 }
