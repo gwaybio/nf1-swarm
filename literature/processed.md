@@ -4928,3 +4928,4 @@
 | Kempton JJ, Latto C (1951) Arch Dis Child | 14811530 | 2 | 2026-12-28 | 213cac43, 91ee3f49 |
 | Moore JG (1962) Br J Ophthalmol | 18170833 | 4 | 2026-12-28 | 5a05801e, ac134848, ad53f07f, 571ad311 |
 | Allibone et al. (1960) Arch Dis Child | 13855512 | 10 | 2026-12-28 | 97a57fa3, 3863e452, d4130239, 7ddba8fa, 74dee5db, 8f06b7ee, f80bbbb6, 7f6bae25, 02ecfd38, 8f130701 |
+| Dover (1950) Can Med Assoc J | 14778103 | 3 | 2026-12-28 | 942ca839, 7e2cb868, fe8e6232 |
