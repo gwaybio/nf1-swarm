@@ -10,32 +10,69 @@
   "source_date": "1958-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033680",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000315",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Pilocytic astrocytoma",
+    "object_id": "HP:0033680"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0016525",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002564",
   "variant": null,
   "pending_id": "dc685541",
   "claim_text": "An extensive infiltrating right frontal glioma, histologically confirmed as a piloid astrocytoma, occurred in a 34-year-old woman with von Recklinghausen's disease (NF1) and congenital left orbital bone defects.",
@@ -43,5 +80,5 @@
   "source_quote": "Through a right frontal craniotomy (A.D.) performed on July 6, 1955, an extensive infiltrating glioma was partially removed. Histological examination showed that the tumour was a piloid astrocytoma.",
   "tissue": "frontal lobe",
   "assay": "histological examination",
-  "notes": "Case 2 (34-year-old woman admitted June 28, 1955; p. 44: 'She had several caf\u00e9-au-lait spots and many cutaneous and subcutaneous neurofibromata scattered over her body. ... A clinical diagnosis of von Recklinghausen's disease with a right frontal tumour and congenital bone defects of the left orbit was made.'). Patient died in coma on July 20, 1955; necropsy (p. 45) confirmed the orbital bone defects, a normal pituitary gland, and 'no evidence of an intracranial or intra-orbital neurofibroma.'"
+  "notes": "Case 2 (34-year-old woman admitted June 28, 1955; p. 44: 'She had several caf\u00e9-au-lait spots and many cutaneous and subcutaneous neurofibromata scattered over her body. ... A clinical diagnosis of von Recklinghausen's disease with a right frontal tumour and congenital bone defects of the left orbit was made.'). Patient died in coma on July 20, 1955; necropsy (p. 45) confirmed the orbital bone defects, a normal pituitary gland, and 'no evidence of an intracranial or intra-orbital neurofibroma.' | Grounded by Otto (2026-12-28): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0033680 (Pilocytic astrocytoma; historical term 'piloid astrocytoma', normalizes to MONDO:0016691 in SRI Node Normalizer); MONDO:0016691 (pilocytic astrocytoma), MONDO:0021042 (glioma), and HP:0000315 (Abnormality of the orbital region) included as HAS_OBJECT. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0016525 (frontal lobe), assay_id=OBI:0002564 (histopathology assay), evidence_type=ECO:0000180 verified. RTX-KG2c (2026-12-28): 0 existing edges for MONDO:0018975|HP:0033680 or MONDO:0018975|MONDO:0016691. Sources (accessed 2026-12-28): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (HPO, MONDO, UBERON, OBI, ECO), NCBI Taxonomy, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB."
 }

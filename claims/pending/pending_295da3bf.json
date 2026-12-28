@@ -10,28 +10,60 @@
   "source_date": "1958-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000520",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001513",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000315",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Proptosis",
+    "object_id": "HP:0000520"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001697",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +75,5 @@
   "source_quote": "We have seen in the space of a few months two patients with von Recklinghausen's disease, in both of whom unilateral pulsating exophthalmos was present. X-ray examination of the skull revealed defects in the bony wall of the orbit in both cases.",
   "tissue": "orbit",
   "assay": "X-ray examination of the skull",
-  "notes": "Two-patient clinical case series (Case 1: 26-year-old male; Case 2: 34-year-old female; both with left-sided pulsating exophthalmos, pp. 42-45). Full text read from PMC497291 scanned page images (pp. 42-46)."
+  "notes": "Two-patient clinical case series (Case 1: 26-year-old male; Case 2: 34-year-old female; both with left-sided pulsating exophthalmos, pp. 42-45). Full text read from PMC497291 scanned page images (pp. 42-46). | Grounded by Otto (2026-12-28): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000520 (Proptosis; exact HPO synonym Exophthalmos, normalizes to MONDO:0004770 in SRI Node Normalizer); MONDO:0001513 (pulsating exophthalmos) and HP:0000315 (Abnormality of the orbital region) included as HAS_OBJECT. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001697 (orbit of skull), assay_id=null (no exact OBI assay term for plain skull radiography), evidence_type=ECO:0000180 verified. RTX-KG2c (2026-12-28): 0 existing edges for MONDO:0018975|HP:0000520, MONDO:0018975|MONDO:0001513, MONDO:0018975|HP:0000315. Sources (accessed 2026-12-28): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (HPO, MONDO, UBERON, ECO), NCBI Taxonomy, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB."
 }

@@ -10,28 +10,55 @@
   "source_date": "1958-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002693",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000315",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormal skull base morphology",
+    "object_id": "HP:0002693"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0003722",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +70,5 @@
   "source_quote": "On palpating the anterior wall of the middle fossa there was a soft area about 3 to 4 cm. in diameter where the bone was deficient. This region was also explored extradurally and revealed the orbital fat presenting immediately under the dura mater.",
   "tissue": "middle cranial fossa",
   "assay": "left frontal craniotomy",
-  "notes": "Case 1 (26-year-old man with generalized neurofibromatosis, p. 42; left frontal craniotomy performed April 6, 1955, p. 44). Immediately preceding sentence (p. 44) states: 'There was no evidence of tumour on the wing of the sphenoid.' Patient made an uneventful recovery with no progression of exophthalmos or pulsation on periodic follow-up."
+  "notes": "Case 1 (26-year-old man with generalized neurofibromatosis, p. 42; left frontal craniotomy performed April 6, 1955, p. 44). Immediately preceding sentence (p. 44) states: 'There was no evidence of tumour on the wing of the sphenoid.' Patient made an uneventful recovery with no progression of exophthalmos or pulsation on periodic follow-up. | Grounded by Otto (2026-12-28): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0002693 (Abnormal skull base morphology; captures surgical confirmation of the 3-4 cm bone deficiency in the anterior wall of the middle cranial fossa, with HP:0000315 Abnormality of the orbital region as HAS_OBJECT; absence of sphenoid wing tumor preserved in claim text/notes). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0003722 (middle cranial fossa), assay_id=null (surgical exploration / craniotomy has no OBI assay term), evidence_type=ECO:0000180 verified. RTX-KG2c (2026-12-28): 0 existing edges for MONDO:0018975|HP:0002693. Sources (accessed 2026-12-28): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (HPO, MONDO, UBERON, ECO), NCBI Taxonomy, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB."
 }

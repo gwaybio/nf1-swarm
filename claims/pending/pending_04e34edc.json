@@ -10,28 +10,55 @@
   "source_date": "1958-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:3000062",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000315",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormal internal carotid artery morphology",
+    "object_id": "HP:3000062"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001532",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +70,5 @@
   "source_quote": "In both of our patients angiography was carried out and an abnormality revealed. The most striking feature was the medial displacement of the whole of the carotid siphon, which also lay more anteriorly than normal.",
   "tissue": "internal carotid artery",
   "assay": "left percutaneous carotid angiography",
-  "notes": "Both Case 1 and Case 2 underwent left percutaneous carotid angiography (pp. 44-46). On p. 46, the authors further report: 'These features were most obvious in our first case, where in addition the C2 and C4 portions of the siphon were elongated. The size of the internal carotid artery was not abnormal in either of our cases.' and note the carotid siphon abnormality could not be classified as an aneurysm."
+  "notes": "Both Case 1 and Case 2 underwent left percutaneous carotid angiography (pp. 44-46). On p. 46, the authors further report: 'These features were most obvious in our first case, where in addition the C2 and C4 portions of the siphon were elongated. The size of the internal carotid artery was not abnormal in either of our cases.' and note the carotid siphon abnormality could not be classified as an aneurysm. | Grounded by Otto (2026-12-28): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:3000062 (Abnormal internal carotid artery morphology; medial/anterior displacement of carotid siphon), with HP:0000315 (Abnormality of the orbital region) as HAS_OBJECT. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001532 (internal carotid artery), assay_id=null (no exact OBI assay term for percutaneous carotid angiography), evidence_type=ECO:0000180 verified. RTX-KG2c (2026-12-28): 0 existing edges for MONDO:0018975|HP:3000062. Sources (accessed 2026-12-28): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (HPO, MONDO, UBERON, ECO), NCBI Taxonomy, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB."
 }
