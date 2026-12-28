@@ -1053,9 +1053,13 @@ def test_repo_mined_papers_csv_matches_backlog_pmids():
 
 
 def test_mine_closed_discussions_workflow_syntax_and_zero_github_api():
+    import re
+
     wf_path = REPO / "scripts" / "workflows" / "mine_closed_discussions.py"
     source = wf_path.read_text(encoding="utf-8")
     compile(source, str(wf_path), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+    assert "discussion_miner.py" in source
+    assert "spec_from_file_location" in source
     assert "list-unmined-oa" in source
     assert "record-mined-batch" in source
     assert "PaperFetcher" in source
@@ -1066,6 +1070,118 @@ def test_mine_closed_discussions_workflow_syntax_and_zero_github_api():
     assert "fetch_delay" in source
     assert "is_verbatim_quote" in source
     assert "gh issue" not in source
+    stripped = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "", source)
+    assert not re.search(r"@[A-Za-z0-9_-]+", stripped), "Found disallowed @-handle in mine_closed_discussions.py"
+
+
+def test_discussion_miner_library_helpers_and_verbatim_verification():
+    import re
+    from scripts import discussion_miner as dm
+
+    # BATCH_SCHEMA is valid Draft7 schema
+    Draft7Validator.check_schema(dm.BATCH_SCHEMA)
+
+    # slice_discussion_section extracts Discussion and stops at References
+    full_text = (
+        "Introduction\nBackground on NF1.\n\n"
+        "Discussion\n"
+        "Whether intermittent MEK inhibitor dosing maintains plexiform neurofibroma shrinkage "
+        "in pediatric NF1 patients remains an open clinical question requiring prospective trials.\n\n"
+        "References\n1. Doe et al. 2020.\n"
+    )
+    sliced = dm.slice_discussion_section(full_text)
+    assert sliced is not None
+    assert "intermittent MEK inhibitor dosing" in sliced
+    assert "Doe et al." not in sliced
+    assert dm.slice_discussion_section("Introduction\nNo discussion heading here.") is None
+
+    # is_verbatim_quote normalizes whitespace and rejects paraphrases / short quotes
+    assert dm.is_verbatim_quote(
+        "Whether intermittent MEK inhibitor dosing   maintains plexiform neurofibroma shrinkage",
+        sliced,
+    )
+    assert not dm.is_verbatim_quote("Paraphrased quote not in the text at all.", sliced)
+    assert not dm.is_verbatim_quote("too short", sliced)
+
+    # parse_europe_pmc_jats_discussion extracts JATS <sec sec-type="discussion">
+    jats_xml = (
+        "<article><front><article-meta>"
+        "<title-group><article-title>NF1 MEK Therapy</article-title></title-group>"
+        "<pub-date><year>2025</year></pub-date>"
+        "</article-meta></front>"
+        "<body><sec sec-type='discussion'><title>Discussion</title>"
+        "<p>Long-term cardiac safety of selumetinib in young NF1 children remains unknown and requires longitudinal follow-up.</p>"
+        "</sec></body></article>"
+    )
+    jats_disc, has_ft, meta = dm.parse_europe_pmc_jats_discussion(jats_xml)
+    assert has_ft is True
+    assert jats_disc is not None and "cardiac safety" in jats_disc
+    assert meta == {"title": "NF1 MEK Therapy", "year": 2025}
+
+    # build_dirk_discussion_batch_prompt frames Dirk read-only extraction and has no @-handles
+    ready_papers = [
+        {
+            "pmid": "48000001",
+            "source_issue": 9991,
+            "year": 2025,
+            "title": "NF1 MEK Therapy",
+            "discussion_text": sliced,
+        },
+        {
+            "pmid": "48000002",
+            "source_issue": None,
+            "year": 2024,
+            "title": "No Open Questions Paper",
+            "discussion_text": "Discussion\nOur findings confirm previously established diagnostic criteria in a retrospective cohort.",
+        },
+    ]
+    prompt = dm.build_dirk_discussion_batch_prompt(ready_papers)
+    assert "Dirk" in prompt
+    assert "PMID:48000001" in prompt
+    assert "PMID:48000002" in prompt
+    stripped_prompt = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "", prompt)
+    assert not re.search(r"@[A-Za-z0-9_-]+", stripped_prompt)
+
+    # verify_and_collect_batch_outcomes keeps verbatim quotes and drops non-verbatim quotes
+    batch_outputs = [
+        {
+            "papers": [
+                {
+                    "pmid": "PMID:48000001",
+                    "questions": [
+                        {
+                            "question": "Does intermittent MEK inhibitor dosing maintain plexiform neurofibroma shrinkage in pediatric NF1?",
+                            "discussion_quote": "Whether intermittent MEK inhibitor dosing maintains plexiform neurofibroma shrinkage in pediatric NF1 patients remains an open clinical question requiring prospective trials.",
+                            "source_year": None,
+                        },
+                        {
+                            "question": "Hallucinated question?",
+                            "discussion_quote": "This quote was fabricated and does not exist in the paper.",
+                            "source_year": 2025,
+                        },
+                    ],
+                },
+                {
+                    "pmid": "48000002",
+                    "questions": [],
+                },
+            ]
+        }
+    ]
+    outcomes, stats = dm.verify_and_collect_batch_outcomes(ready_papers, batch_outputs)
+    assert stats == {
+        "papers_with_questions": 1,
+        "papers_no_questions": 1,
+        "dropped_non_verbatim": 1,
+    }
+    assert len(outcomes) == 2
+    assert outcomes[0]["source_pmid"] == "48000001"
+    assert outcomes[0]["status"] == "mined"
+    assert len(outcomes[0]["questions"]) == 1
+    assert outcomes[0]["questions"][0]["source_year"] == 2025
+    assert outcomes[1]["source_pmid"] == "48000002"
+    assert outcomes[1]["status"] == "no_questions"
+    assert outcomes[1]["questions"] == []
 
 
 def test_record_mined_batch_atomic_backlog_ledger_and_cli(tmp_path):

@@ -288,3 +288,42 @@ def test_assertion_pipeline_workflow_syntax_and_no_at_handles():
     # Ensure no GitHub @-handle tags appear anywhere in prompts/comments (emails allowed)
     stripped = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "", src)
     assert not re.search(r"@[A-Za-z0-9_-]+", stripped), "Found disallowed @-handle in assertion_pipeline.py"
+
+
+def test_assertion_pipeline_phase0_dirk_mining_args_and_wiring():
+    import discussion_miner as dm
+
+    wf_path = REPO_ROOT / "scripts" / "workflows" / "assertion_pipeline.py"
+    src = wf_path.read_text(encoding="utf-8")
+
+    for required_arg in (
+        'args.get("mine_papers", 0)',
+        'args.get("random_sample", False)',
+        'args.get("random_seed", 42)',
+        'args.get("mine_batch_size", 5)',
+        'args.get("mine_chunk_size", 100)',
+        'args.get("fetch_concurrency", 3)',
+        'args.get("fetch_delay", 0.4)',
+        'args.get("dirk_model")',
+    ):
+        assert required_arg in src, f"Missing expected Phase 0 arg {required_arg} in assertion_pipeline.py"
+
+    assert '("dirk_model", DIRK_MODEL)' in src
+    assert "discussion_miner.py" in src
+    assert "spec_from_file_location" in src
+    assert '"dirk_mining": dirk_mining_summary' in src
+    assert "list-unmined-oa" in src
+    assert "Dirk Discussion Miner batch" in src
+    assert "gh issue" not in src
+
+    # Ensure shared helper module exports all required symbols
+    for sym in (
+        "slice_discussion_section",
+        "is_verbatim_quote",
+        "fetch_europe_pmc_discussion",
+        "fetch_paper_discussion",
+        "build_dirk_discussion_batch_prompt",
+        "BATCH_SCHEMA",
+        "verify_and_collect_batch_outcomes",
+    ):
+        assert hasattr(dm, sym), f"Missing symbol {sym} in scripts/discussion_miner.py"
