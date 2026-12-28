@@ -9,7 +9,38 @@
   "source_year": 2024,
   "source_date": "2024-02-08",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1040026",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28906",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P14136",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P17661",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +52,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "left frontal lobe",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002811",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +79,5 @@
   "claim_type": "phenotype_association",
   "source_quote": "Histology. A: Hematoxylin & eosin (H&E) stain at low power showing high-grade malignancy with small blue cell and spindle cell features. B: H&E stain at high power showing high-grade malignancy with small blue cell and spindle cell features. C: S100 stain negative. D: CD34 stain negative. E: Glial fibrillary acidic protein (GFAP) stain negative. F: Desmin stain showing neuronal/rhabdoid cells.",
   "assay": "H&E histology and immunohistochemistry (S100, CD34, GFAP, desmin)",
-  "notes": "Single-patient case report (n=1). Tissue diagnosis was obtained via stereotactic biopsy prior to LITT (Case section: 'confirming the diagnosis of metastatic MPNST', Figure 2)."
+  "notes": "Single-patient case report (n=1). Tissue diagnosis was obtained via stereotactic biopsy prior to LITT (Case section: 'confirming the diagnosis of metastatic MPNST', Figure 2). Grounding (2026-12-27, SRI Name Resolver + Node Normalizer live API, UBERON/MONDO/UniProtKB/NCBITaxon): claim-only (semantic_triple: null; DESIGN.md A7) because this is a multi-marker histopathological and immunohistochemical profile with no matching Biolink predicate in edge_constraints.yaml. Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:1040026 (metastatic malignant neoplasm in the brain), UniProtKB:P28906 (CD34; normalizes to NCBIGene:947), UniProtKB:P14136 (GFAP; normalizes to NCBIGene:2670), UniProtKB:P17661 (Desmin; normalizes to NCBIGene:1674); S100 left ungrounded because clinical S100 IHC targets the S100 protein family without specifying a single isoform (e.g., S100B vs S100A1); context: NCBITaxon:9606, UBERON:0002811 (left frontal lobe). RTX-KG2 check (2026-12-27): 0 direct edges for MONDO:0017827 with NCBIGene:947, NCBIGene:2670, or NCBIGene:1674."
 }
