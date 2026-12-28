@@ -8,7 +8,28 @@
   "source_date": "2025-01-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23405",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "350924ff",
@@ -29,7 +55,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "MSK-IMPACT targeted DNA next-generation sequencing",
   "source_quote": "Among the 38 DICER1-associated sarcomas in our database, 8 (21%) had secondary KRAS hot spot mutations, all composed of monomorphic spindle and/or round cells, including 3 with an MPNST-like histology.",
-  "notes": "Retrospective MSKCC cBioPortal cohort of 38 DICER1-mutant sarcomas (2012-2023; Results 'DICER1-mutant sarcomas with/without KRAS mutation'): 18 RMS, 9 adenosarcoma, 5 high-grade sarcoma NOS, 3 MPNST, 3 primary intracranial sarcoma. By contrast, all 10 (26.3%) DICER1-mutant sarcomas with TP53 mutations showed a pleomorphic phenotype (p<0.01) and inferior DFS (p=0.002)."
+  "notes": "Retrospective MSKCC cBioPortal cohort of 38 DICER1-mutant sarcomas (2012-2023; Results 'DICER1-mutant sarcomas with/without KRAS mutation'): 18 RMS, 9 adenosarcoma, 5 high-grade sarcoma NOS, 3 MPNST, 3 primary intracranial sarcoma. By contrast, all 10 (26.3%) DICER1-mutant sarcomas with TP53 mutations showed a pleomorphic phenotype (p<0.01) and inferior DFS (p=0.002). | Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer live API, EBI OLS4 MONDO, NCBITaxon): NCBIGene:3845 (KRAS), NCBIGene:23405 (DICER1), MONDO:0005089 (sarcoma), MONDO:0017827 (malignant peripheral nerve sheath tumor); context NCBITaxon:9606 (Homo sapiens); assay_id left null (MSK-IMPACT targeted DNA NGS panel). Claim-only (semantic_triple: null, DESIGN.md A7): cohort prevalence and histopathological morphology observation of secondary KRAS hotspot mutations specifically within DICER1-associated sarcomas (including MPNST-like histology); reducing to generic KRAS->sarcoma would drop the DICER1-mutant context and morphology. RTX-KG2 check: 0 edges for NCBIGene:3845|MONDO:0005089 and NCBIGene:3845|MONDO:0017827."
 }
