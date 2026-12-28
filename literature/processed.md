@@ -4843,3 +4843,4 @@
 | Axelrad ME, Schwartz DD, Fehlis JE et al. (2009) Am J Med Genet A — longitudinal cognitive, adaptive, and behavioral study of 18 HRAS-confirmed Costello syndrome patients (PMC2787985 full text read; no ErratumIn; zero NF1 patients, NF1 biology, or primary NF1 clinical outcomes; NF1 mentioned only twice in passing in abstract/Introduction as another RASopathy; 0 primary NF1 references among all 18 references; out of scope, 0 NF1 claims) | 19919001 | 0 | 2026-12-28 | 0 claims |
 | Woon CY (2010) | 20624860 | 4 | 2026-12-28 | 724306af, 545488d5, 51a3fec8, 4ddd8f82 |
 | Bachet JB, Emile JF (2010) — Appl Clin Genet (review) | 23776354 | 8 | 2026-12-28 | 99e403d8, f6616daf, bd8929e6, 65b7c9dd, 92adee77, 38645756, 72751166, 76e9d9a4 |
+| Weerasinghe et al. (2009) Cases J | 19918425 | 3 | 2026-12-28 | pending_4df13057, pending_34f00940, pending_8b67a32b |
