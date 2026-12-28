@@ -13,20 +13,51 @@
   "source_tier": "primary",
   "source_quote": "Of the remaining patients, 35 tumours showed non-synonymous coding or splice-site mutations in the NF1 gene (18.1%).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0005012",
+      "label": "Disease",
+      "name": "cutaneous melanoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:673",
+      "label": "Gene",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "cutaneous melanoma",
+    "object_id": "MONDO:0005012"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "primary melanoma tumour",
   "assay": "tumour-normal hybrid-capture targeted next-generation sequencing (693 cancer-related genes)",
-  "notes": "Cohort denominator n=193 therapy-naive AJCC stage II melanoma patients (CMMR, 2000-2018; Results, 'Molecular characterization'). Subtype classification follows TCGA hierarchy: BRAF V600/K601 (58/193, 30.1%), NRAS/HRAS/KRAS G12/G13/Q61 (54/193, 28.0%), NF1 non-synonymous coding or splice-site mutations (35/193, 18.1%), Triple-WT (46/193, 23.8%).",
+  "notes": "Cohort denominator n=193 therapy-naive AJCC stage II melanoma patients (CMMR, 2000-2018; Results, 'Molecular characterization'). Subtype classification follows TCGA hierarchy: BRAF V600/K601 (58/193, 30.1%), NRAS/HRAS/KRAS G12/G13/Q61 (54/193, 28.0%), NF1 non-synonymous coding or splice-site mutations (35/193, 18.1%), Triple-WT (46/193, 23.8%). Grounding (2026-12-28, Otto): SRI Name Resolver + Node Normalizer (batch_ground_lookup.py; NCBIGene:4763, NCBIGene:673, MONDO:0005012, NCBITaxon:9606); RTX-KG2 check for NCBIGene:4763|MONDO:0005012 returned 0 matches (empty response). Generic RAS family left ungrounded; tissue_id omitted (tumour identity grounded via MONDO).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }

@@ -13,20 +13,39 @@
   "source_tier": "primary",
   "source_quote": "Analysis of molecular subtypes found the NF1 subtype to be associated with a significantly better RFS compared to Triple-WT patients (p = 0.03, HR = 0.30, CI: 0.10–0.89). The association remained significant in our multivariate analysis after correction for age and stage.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0005105",
+      "label": "Disease",
+      "name": "melanoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "primary melanoma tumour",
   "assay": "Kaplan-Meier and univariate/multivariate Cox proportional hazards survival analysis",
-  "notes": "CMMR stage II melanoma cohort (n=193; median follow-up 27 months, IQR 47.5; 54 RFS events; Results, 'Survival analyses'). Discrepancy flagged for Archie: Results text and Discussion report significantly better RFS for NF1 vs Triple-WT, whereas Fig. 4a caption inconsistently reads 'Triple-WT shows a significantly worse relapse-free survival (RFS) compared to the BRAF subtype.'",
+  "notes": "CMMR stage II melanoma cohort (n=193; median follow-up 27 months, IQR 47.5; 54 RFS events; Results, 'Survival analyses'). Discrepancy flagged for Archie: Results text and Discussion report significantly better RFS for NF1 vs Triple-WT, whereas Fig. 4a caption inconsistently reads 'Triple-WT shows a significantly worse relapse-free survival (RFS) compared to the BRAF subtype.' Grounding (2026-12-28, Otto): SRI Name Resolver + Node Normalizer (batch_ground_lookup.py; NCBIGene:4763, MONDO:0005105, NCBITaxon:9606); RTX-KG2 check for NCBIGene:4763|MONDO:0005105 returned 0 matches (empty response). Claim-only (semantic_triple: null, DESIGN.md A7) because measured clinical survival outcomes comparing molecular subtypes have no fitting Biolink predicate; tissue_id omitted (tumour identity grounded via MONDO).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }

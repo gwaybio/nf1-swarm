@@ -13,20 +13,51 @@
   "source_tier": "primary",
   "source_quote": "According to OncoKB [35], mutations in this CBL hotspot are classified as loss-of-function (LoF) or likely LoF. Notably, these CBL missense mutations are mutually exclusive with BRAF or RAS hotspot mutations (Fisher's exact test: p = 0.0019 and p = 0.044) and are highly enriched in the NF1-mutated melanoma (6 of 7 CBL hotspot mutations).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:867",
+      "label": "Gene",
+      "name": "CBL",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:673",
+      "label": "Gene",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0005105",
+      "label": "Disease",
+      "name": "melanoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "primary melanoma tumour",
   "assay": "tumour-normal targeted next-generation sequencing with OncodriveCLUSTL, HotMAPS, and smRegions hotspot analysis",
-  "notes": "Hotspot located at CBL protein positions 417 and 418 within the zf-C3HC4_3 zinc finger domain (Results, 'Identification of potential driver genes', Fig. 3a, Table 1: P417L, P417F, P417S, F418I in NF1-subtype tumours; F418C in Triple-WT).",
+  "notes": "Hotspot located at CBL protein positions 417 and 418 within the zf-C3HC4_3 zinc finger domain (Results, 'Identification of potential driver genes', Fig. 3a, Table 1: P417L, P417F, P417S, F418I in NF1-subtype tumours; F418C in Triple-WT). Grounding (2026-12-28, Otto): SRI Name Resolver + Node Normalizer (batch_ground_lookup.py; NCBIGene:867, NCBIGene:4763, NCBIGene:673, MONDO:0005105, NCBITaxon:9606); RTX-KG2 checks for NCBIGene:867|MONDO:0005105 and NCBIGene:4763|MONDO:0005105 returned 0 matches (empty response). Claim-only (semantic_triple: null, DESIGN.md A7) because multi-gene mutual exclusivity and subtype enrichment of CBL hotspot mutations have no fitting Biolink predicate; generic RAS family left ungrounded; tissue_id omitted (tumour identity grounded via MONDO).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }

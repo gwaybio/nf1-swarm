@@ -13,20 +13,45 @@
   "source_tier": "primary",
   "source_quote": "CBL mutations are found at a higher frequency in NF1-type melanoma (Supplementary Table 9, Fisher’s exact test p < 0.001), an enrichment we can replicate in two large melanoma studies from TCGA and MSK obtained from cBioPortal (Supplementary Table 10, Fisher’s exact test p = 0.032 in TCGA, p < 0.001 in MSK).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:867",
+      "label": "Gene",
+      "name": "CBL",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0005105",
+      "label": "Disease",
+      "name": "melanoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "melanoma tumour",
   "assay": "tumour-normal targeted next-generation sequencing and cBioPortal cohort replication analysis",
-  "notes": "CMMR stage II cohort (n=193; 20 tumours with 24 CBL mutations in Table 1) plus cBioPortal replication in TCGA-Melanoma (14.8% affected in NF1 subtype) and MSK-2021-Melanoma (30.2% affected in NF1 subtype; Results, 'Identification of potential driver genes', Supplementary Tables 9 and 10).",
+  "notes": "CMMR stage II cohort (n=193; 20 tumours with 24 CBL mutations in Table 1) plus cBioPortal replication in TCGA-Melanoma (14.8% affected in NF1 subtype) and MSK-2021-Melanoma (30.2% affected in NF1 subtype; Results, 'Identification of potential driver genes', Supplementary Tables 9 and 10). Grounding (2026-12-28, Otto): SRI Name Resolver + Node Normalizer (batch_ground_lookup.py; NCBIGene:867, NCBIGene:4763, MONDO:0005105, NCBITaxon:9606); RTX-KG2 checks for NCBIGene:867|MONDO:0005105 and NCBIGene:4763|MONDO:0005105 returned 0 matches (empty response). Claim-only (semantic_triple: null, DESIGN.md A7) because somatic gene-gene co-mutation enrichment in a molecular subtype has no fitting Biolink predicate; tissue_id omitted (tumour identity grounded via MONDO).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }

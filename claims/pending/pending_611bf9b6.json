@@ -13,20 +13,45 @@
   "source_tier": "primary",
   "source_quote": "Twelve genes passed FDR thresholds in at least two of three in-silico prediction tools. Those were NF1, TET2, IL7R, ARID2, DICER1, SF3B1, HGF, NUP98, PTEN, CDC27, TCF12 and RPL5. All 19 genes also achieve a highly significant combined q-value using a combination of seven driver prediction methods implemented in the latest intOGen pipeline (see Methods).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0005105",
+      "label": "Disease",
+      "name": "melanoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "primary melanoma tumour",
   "assay": "intOGen seven-tool driver prediction pipeline and MutSigCV on tumour-normal targeted NGS",
-  "notes": "Results, 'Identification of potential driver genes'; Methods specifies combined intOGen Q-value cut-off of 0.10 across CBaSE, MutPanning, dNdScv, OncodriveCLUSTL, HotMAPS, smRegions, and OncodriveFML, plus MutSigCV. Exact NF1 q-values are in Supplementary Table 4 (not included in PMC text).",
+  "notes": "Results, 'Identification of potential driver genes'; Methods specifies combined intOGen Q-value cut-off of 0.10 across CBaSE, MutPanning, dNdScv, OncodriveCLUSTL, HotMAPS, smRegions, and OncodriveFML, plus MutSigCV. Exact NF1 q-values are in Supplementary Table 4 (not included in PMC text). Grounding (2026-12-28, Otto): SRI Name Resolver + Node Normalizer (batch_ground_lookup.py; NCBIGene:4763, MONDO:0005105, NCBITaxon:9606); RTX-KG2 check for NCBIGene:4763|MONDO:0005105 returned 0 matches (empty response); tissue_id omitted (tumour identity grounded via MONDO).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
