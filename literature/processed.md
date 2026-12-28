@@ -4477,3 +4477,4 @@
 | Fan et al. (2021) — J Bone Oncol (out of scope: osteosarcoma ZOSL-1 cell line, NF2 only) | 34221892 | 0 | 2026-12-27 | 0 claims |
 | Chello C, Sernicola A, Paolino G et al. (2021) — An Bras Dermatol | 34275694 | 3 | 2026-12-27 | e9d40df2, 26954674, 849af135 |
 | Valencic E, Da Lozzo P, Tornese G et al. (2021) — Front Pediatr | 34485194 | 7 | 2026-12-27 | pending_988f25fa, pending_3d29eb96, pending_9d746450, pending_c9f08231, pending_33f80f44, pending_d5230c76, pending_0b08c8c3 |
+| Liu Y, Yang G, Zhu G et al. (2021) | 34446041 | 5 | 2026-12-27 | 3550a48c, 93525174, 5f957392, e5ee15fe, 07b390c1 |
