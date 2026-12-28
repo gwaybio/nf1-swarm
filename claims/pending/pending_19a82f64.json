@@ -8,7 +8,18 @@
   "source_date": "2018-01-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:47458",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,10 +45,13 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HFF",
   "cell_type": "foreskin fibroblast",
+  "cell_type_id": "CL:1001608",
   "tissue": "foreskin",
+  "tissue_id": "UBERON:0001332",
   "assay": "10-day cell count assay",
   "source_quote": "RNAi mediated knockdown of BRCA1 and TP53 did not result in loss of sensitivity to AZD0530 (Supplementary Figure 1B), while, NF1 knockdown resulted in decreased sensitivity to AZD0530 compared to a negative control siRNA, with an increase in IC50 from 0.16 μM to 0.35 μM (fold change 2.2) (Supplementary Figure 1B).",
-  "notes": "Results ('A targeted tumour suppressor gene siRNA screen identifies loss of NF1 as a mediator of AZD0530 resistance', Supplementary Figure 1B) and Materials and Methods ('Cell count assay'): HFF cells reverse-transfected with an alternative NF1 siRNA (10 nmol) vs negative control siRNA, treated with increasing concentrations of AZD0530, and counted after 10 days; validates the primary 178-TSG siRNA screen in HFF cells (Figure 1A, 3 independent siRNAs with robust z-score > 1). Note: Results text reports 72 h viability for the primary screen while Materials and Methods ('siRNA screening') states 96 h; this claim is from the 10-day cell count validation."
+  "notes": "Results ('A targeted tumour suppressor gene siRNA screen identifies loss of NF1 as a mediator of AZD0530 resistance', Supplementary Figure 1B) and Materials and Methods ('Cell count assay'): HFF cells reverse-transfected with an alternative NF1 siRNA (10 nmol) vs negative control siRNA, treated with increasing concentrations of AZD0530, and counted after 10 days; validates the primary 178-TSG siRNA screen in HFF cells (Figure 1A, 3 independent siRNAs with robust z-score > 1). Note: Results text reports 72 h viability for the primary screen while Materials and Methods ('siRNA screening') states 96 h; this claim is from the 10-day cell count validation. Grounding (Otto, 2026-12-27): SRI Name Resolver & Node Normalizer (2026-12-27): NF1=NCBIGene:4763, saracatinib=CHEBI:47458; EBI OLS4 (2026-12-27): NCBITaxon:9606, CL:1001608 (foreskin fibroblast), UBERON:0001332 (prepuce of penis); cell_line_id left unset (generic HFF, not unambiguously CVCL_XB54); assay_id left unset (no exact OBI term for 10-day cell count assay). Claim-only (semantic_triple: null, DESIGN.md A7): no Biolink predicate in edge_constraints.yaml encodes gene knockdown modulating drug sensitivity/IC50. RTX-KG2 check (2026-12-27): NCBIGene:4763|CHEBI:47458 returned 0 edges."
 }
