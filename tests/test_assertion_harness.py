@@ -327,3 +327,151 @@ def test_assertion_pipeline_phase0_dirk_mining_args_and_wiring():
         "verify_and_collect_batch_outcomes",
     ):
         assert hasattr(dm, sym), f"Missing symbol {sym} in scripts/discussion_miner.py"
+
+
+def _init_temp_git_repo_with_worktrees(tmp_path: Path, n_worktrees: int) -> tuple[Path, list[Path]]:
+    """Create a temporary git repo with `n_worktrees` sibling worktrees sharing one `.git` dir."""
+    import subprocess
+
+    main_repo = tmp_path / "repo"
+    main_repo.mkdir()
+    git_env = {
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "GIT_AUTHOR_NAME": "Test",
+        "GIT_AUTHOR_EMAIL": "test@example.com",
+        "GIT_COMMITTER_NAME": "Test",
+        "GIT_COMMITTER_EMAIL": "test@example.com",
+    }
+    subprocess.run(["git", "init", "-b", "main"], cwd=main_repo, env=git_env, check=True, capture_output=True)
+    (main_repo / "assertions" / "accepted").mkdir(parents=True)
+    (main_repo / "assertions" / "rejected").mkdir(parents=True)
+    (main_repo / "assertions" / "pending").mkdir(parents=True)
+    (main_repo / "README.md").write_text("temp repo\n", encoding="utf-8")
+    subprocess.run(["git", "add", "README.md"], cwd=main_repo, env=git_env, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=main_repo, env=git_env, check=True, capture_output=True)
+
+    worktrees: list[Path] = []
+    for i in range(n_worktrees):
+        wt = tmp_path / f"wt_{i}"
+        subprocess.run(
+            ["git", "worktree", "add", "-b", f"slot-{i}", str(wt), "main"],
+            cwd=main_repo,
+            env=git_env,
+            check=True,
+            capture_output=True,
+        )
+        worktrees.append(wt)
+    return main_repo, worktrees
+
+
+def test_reserve_assertion_id_concurrent_multi_worktree_and_threads_no_collisions(tmp_path: Path):
+    """Concurrent multi-process calls across separate git worktrees share one common-dir lock & counter."""
+    import subprocess
+    from concurrent.futures import ThreadPoolExecutor
+
+    main_repo, worktrees = _init_temp_git_repo_with_worktrees(tmp_path, n_worktrees=4)
+
+    # 1. Multi-process stress across 4 separate worktrees (20 concurrent A-IDs + 8 concurrent AR-IDs)
+    worker_code = (
+        "import sys; from pathlib import Path; "
+        f"sys.path.insert(0, {str(SCRIPTS_DIR)!r}); "
+        "import reserve_assertion_id as rai; "
+        "wt = Path(sys.argv[1]); prefix = sys.argv[2]; "
+        "print(rai.reserve_assertion_id(prefix, assertions_dir=wt / 'assertions', repo_root=wt))"
+    )
+    procs: list[tuple[str, subprocess.Popen[str]]] = []
+    for idx in range(20):
+        wt = worktrees[idx % len(worktrees)]
+        procs.append(("A", subprocess.Popen([sys.executable, "-c", worker_code, str(wt), "A"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)))
+    for idx in range(8):
+        wt = worktrees[idx % len(worktrees)]
+        procs.append(("AR", subprocess.Popen([sys.executable, "-c", worker_code, str(wt), "AR"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)))
+
+    a_ids: list[str] = []
+    ar_ids: list[str] = []
+    for prefix, proc in procs:
+        out, err = proc.communicate(timeout=30)
+        assert proc.returncode == 0, f"Worker failed: {err}"
+        aid = out.strip()
+        (a_ids if prefix == "A" else ar_ids).append(aid)
+
+    assert len(a_ids) == 20
+    assert len(set(a_ids)) == 20, f"Duplicate A IDs allocated: {a_ids}"
+    assert sorted(a_ids) == [f"A{i:04d}" for i in range(1, 21)]
+
+    assert len(ar_ids) == 8
+    assert len(set(ar_ids)) == 8, f"Duplicate AR IDs allocated: {ar_ids}"
+    assert sorted(ar_ids) == [f"AR{i:04d}" for i in range(1, 9)]
+
+    # Verify shared counter file lives in the common .git directory with exact final values
+    counter_file = main_repo / ".git" / rai.COUNTER_FILENAME
+    assert counter_file.is_file()
+    assert json.loads(counter_file.read_text(encoding="utf-8")) == {"A": 20, "AR": 8}
+
+    # 2. Multi-thread burst in the same process continues monotonically from 21..30
+    def _thread_reserve(idx: int) -> str:
+        wt = worktrees[idx % len(worktrees)]
+        return rai.reserve_next_id("A", assertions_dir=wt / "assertions", repo_root=wt)
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        thread_ids = list(pool.map(_thread_reserve, range(10)))
+
+    assert len(set(thread_ids)) == 10
+    assert sorted(thread_ids) == [f"A{i:04d}" for i in range(21, 31)]
+
+
+def test_accept_assertion_concurrent_multi_worktree_no_collisions(tmp_path: Path, fake_claims_dir: Path):
+    """Reproduces the concurrency-20 Agnes race: parallel accept_assertion across worktrees never collides."""
+    import subprocess
+
+    main_repo, worktrees = _init_temp_git_repo_with_worktrees(tmp_path, n_worktrees=4)
+
+    # Seed 3 pending assertions in each of the 4 worktrees (12 total, mixed verdicts -> different subfolders)
+    verdicts = ("established", "supported", "established")
+    jobs: list[tuple[Path, str]] = []
+    for wt in worktrees:
+        adir = wt / "assertions"
+        for verdict in verdicts:
+            base = _valid_established_assertion()
+            base.pop("assertion_id")
+            base.pop("status")
+            base["curation_history"] = []
+            base["verdict"] = verdict
+            p = rai.propose_assertion(base, assertions_dir=adir, claims_dir=fake_claims_dir)
+            jobs.append((wt, p.stem))
+
+    worker_code = (
+        "import sys; from pathlib import Path; "
+        f"sys.path.insert(0, {str(SCRIPTS_DIR)!r}); "
+        "import reserve_assertion_id as rai; "
+        "wt = Path(sys.argv[1]); pending_id = sys.argv[2]; claims_dir = Path(sys.argv[3]); "
+        "dest = rai.accept_assertion(pending_id, assertions_dir=wt / 'assertions', claims_dir=claims_dir, repo_root=wt); "
+        "print(str(dest))"
+    )
+    procs = [
+        subprocess.Popen(
+            [sys.executable, "-c", worker_code, str(wt), pending_id, str(fake_claims_dir)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        for wt, pending_id in jobs
+    ]
+
+    dest_paths: list[Path] = []
+    for proc in procs:
+        out, err = proc.communicate(timeout=30)
+        assert proc.returncode == 0, f"accept_assertion worker failed: {err}"
+        dest_paths.append(Path(out.strip()))
+
+    assigned_ids = [p.stem for p in dest_paths]
+    assert len(assigned_ids) == 12
+    assert len(set(assigned_ids)) == 12, f"Cross-worktree accept_assertion collision: {assigned_ids}"
+    assert sorted(assigned_ids) == [f"A{i:04d}" for i in range(1, 13)]
+
+    for dest in dest_paths:
+        assert dest.is_file()
+        assert av.validate_file(dest, claims_dir=fake_claims_dir).ok
+
+    counter_file = main_repo / ".git" / rai.COUNTER_FILENAME
+    assert json.loads(counter_file.read_text(encoding="utf-8")) == {"A": 12, "AR": 0}
