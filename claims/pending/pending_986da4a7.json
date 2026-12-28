@@ -8,7 +8,18 @@
   "source_date": "2018-04-09",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": null,
   "tissue": null,
@@ -37,5 +54,5 @@
   "knowledge_level": "observation",
   "assay": "18F-FDG PET-CT compared with conventional CT and MRI",
   "source_quote": "In terms of histological sub-types, the highest overall ‘added value’ appeared in the context of malignant peripheral nerve sheath tumour subtype of sarcoma (41.6%), whereas in most cases of myxofibrosarcoma and solitary fibrous tumour, the advantages of PET–CT were manifest during follow-up re-staging and treatment response assessment (Table 2).",
-  "notes": "Single-center retrospective audit (Oxford Sarcoma Service, 2007-2014; 493 sarcoma patients, 957 PET-CT scans). Table 1 reports 37 MPNST patients (footnote: includes low-grade) undergoing 65 PET-CT scans (33 staging with 4 showing metastasis at initial CT/MRI, 21 restaging, 11 treatment response). Table 2 reports added value over conventional MRI/CT in 41.6% (27/65) of MPNST scans (14 staging, 9 restaging, 4 treatment response). NF1 germline status of MPNST patients was not reported."
+  "notes": "Single-center retrospective audit (Oxford Sarcoma Service, 2007-2014; 493 sarcoma patients, 957 PET-CT scans). Table 1 reports 37 MPNST patients (footnote: includes low-grade) undergoing 65 PET-CT scans (33 staging with 4 showing metastasis at initial CT/MRI, 21 restaging, 11 treatment response). Table 2 reports added value over conventional MRI/CT in 41.6% (27/65) of MPNST scans (14 staging, 9 restaging, 4 treatment response). NF1 germline status of MPNST patients was not reported. | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null — diagnostic imaging added-value clinical outcome comparing 18F-FDG PET-CT vs CT/MRI across sarcoma subtypes; no Biolink predicate fits). Entities: MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0005089 (sarcoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (composite 18F-FDG PET-CT vs CT/MRI comparison has no single OBI term). Sources: SRI Name Resolver + SRI Node Normalizer (queried 2026-12-28; note local nf1_core_cache incorrectly mapped MPNST to MONDO:0018177 glioblastoma, overridden to verified MONDO:0017827); ECO:0000180 verified via identifier_lookups.py; RTX-KG2 checked 2026-12-28 (0 edges for MONDO:0017827|MONDO:0005089)."
 }
