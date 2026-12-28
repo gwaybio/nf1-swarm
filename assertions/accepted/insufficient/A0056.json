@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0.0",
+  "assertion_id": "A0056",
+  "status": "accepted",
+  "question": "Does an automated MRI segmentation and radiomics framework generalize across multi-institutional clinical trial cohorts to predict visual acuity loss in children with NF1-associated optic pathway gliomas?",
+  "statement": "Current evidence is insufficient to determine whether an automated MRI segmentation and radiomics framework generalizes across multi-institutional clinical trial cohorts to predict visual acuity loss in children with NF1-associated optic pathway gliomas. Only a single small, single-institution retrospective study (n=25) has evaluated automated anterior visual pathway MRI segmentation and radiomics for visual acuity loss prediction using internal leave-one-out cross-validation, with no external or multi-institutional validation studies in the corpus.",
+  "scope": "Applies to pediatric patients with NF1-associated optic pathway gliomas (NF1-OPG) evaluated by automated MRI segmentation and radiomics models to predict visual acuity loss across multi-institutional or clinical trial cohorts. Does not cover manual volumetric MRI or OCT biomarkers alone, nor automated MRI radiomics for non-OPG NF1 tumors (such as MPNST or plexiform neurofibromas).",
+  "verdict": "insufficient",
+  "independent_study_count": 0,
+  "argument": [
+    {
+      "claim_id": "C30748",
+      "role": "qualifies",
+      "contribution": "Sole direct study of automated MRI segmentation plus radiomics for visual acuity loss in NF1-OPG (PMID:38083430): a linear SVM using two automatically segmented anterior visual pathway (AVP) radiomic features (sphericity and T2-weighted local homogeneity) achieved 0.80 accuracy, 0.69 sensitivity, 0.92 specificity, and 0.77 ROC AUC, but only in a small single-institution retrospective CHOP cohort (n=25; 13 with VA loss, 12 without) under internal leave-one-out cross-validation with no external or multi-institutional validation."
+    },
+    {
+      "claim_id": "C30749",
+      "role": "qualifies",
+      "contribution": "From the same single-institution CHOP cohort (PMID:38083430, n=25), shows that automatically segmented normalized total AVP volume is associated with visual acuity loss and that AVP sphericity (strongly correlated with volume) was the top-ranking radiomic feature, confirming prior single-center manual-segmentation findings without testing multi-institutional generalization."
+    },
+    {
+      "claim_id": "C22693",
+      "role": "qualifies",
+      "contribution": "Another single-institution retrospective CHOP study (PMID:32885166, n=38 pediatric OPG, 95% NF1) reported that a longitudinal 3T MRI machine-learning model predicted composite tumor progression with 86% accuracy, 89% sensitivity, and 81% specificity under internal leave-two-out cross-validation; however, it derives from the same institution, uses a predominantly radiographic progression endpoint rather than isolated visual acuity loss, and also lacks external or multi-institutional validation."
+    },
+    {
+      "claim_id": "C5513",
+      "role": "context",
+      "contribution": "Prior single-center CHOP manual volumetric MRI study (PMID:27815398, n=38) found in post hoc analysis that greater OPG volume, AVP volume, and optic chiasm width predicted worse logMAR visual acuity (p < 0.05), providing single-center plausibility for AVP morphometrics but relying on manual segmentation at the same institution."
+    },
+    {
+      "claim_id": "C36730",
+      "role": "context",
+      "contribution": "In an independent single-center retrospective NF1-OPG cohort (PMID:40643687, n=18), baseline 3D MRI tumor volume showed a positive linear correlation with subsequent visual acuity deterioration during follow-up (R2=0.39, p=0.01), supporting longitudinal volumetric relevance outside CHOP, though without automated radiomics or multi-institutional testing."
+    },
+    {
+      "claim_id": "C36732",
+      "role": "challenges",
+      "contribution": "In the same independent single-center NF1-OPG cohort (PMID:40643687, n=18), baseline 3D MRI tumor volume at diagnosis showed no statistically significant linear correlation with baseline worse-eye logMAR visual acuity (R2=0.037, p=0.85), illustrating that cross-sectional MRI volume-acuity relationships do not consistently replicate across centers."
+    },
+    {
+      "claim_id": "C37571",
+      "role": "challenges",
+      "contribution": "In an independent single-center pediatric NF1-OPG cohort (PMID:34994964, n=22, 182 MRIs), manually outlined intracranial T2-weighted tumor volume showed no clear linear mixed-model association with visual acuity (0.03 logMAR, 95% CI -0.37 to 0.30), contrasting with single-center AVP volume associations and underscoring sensitivity to anatomic segmentation definition."
+    },
+    {
+      "claim_id": "C0170",
+      "role": "challenges",
+      "contribution": "In the multicenter phase 2 clinical trial PBTC-029 Stratum 3 (PMID:31151904, n=10 evaluable NF1-OPG children treated with selumetinib), radiographic tumor response on MRI did not correlate with visual acuity outcomes, highlighting MRI-visual acuity dissociation in a multi-institutional clinical trial setting."
+    },
+    {
+      "claim_id": "C37396",
+      "role": "challenges",
+      "contribution": "In children with optic pathway glioma treated with systemic chemotherapy (PMID:36071723, n=29, 55.2% NF1), visual acuity outcomes were dissociated from final brain MRI findings (4 of 5 visually improved patients had stable MRI, and all 3 patients with MRI progression maintained stable visual acuity), reinforcing that structural MRI changes often diverge from visual acuity outcomes."
+    },
+    {
+      "claim_id": "C6110",
+      "role": "challenges",
+      "contribution": "In a single-center cohort of children with NF1-associated or sporadic OPG (PMID:30619059, n=23), clinical visual outcomes did not correlate with neuroimaging findings because tumors remained largely stable, further qualifying reliance on MRI features alone for visual outcome prediction."
+    },
+    {
+      "claim_id": "C13486",
+      "role": "qualifies",
+      "contribution": "REiNS consensus guidelines (PMID:24249804) note that volumetric MRI results vary by analysis method and recommend using the same standardized method across all participating institutions (ideally with central review) with validation of intra-dataset precision and longitudinal segmentation accuracy, underscoring why single-institution automated MRI radiomics pipelines cannot be assumed to generalize across multi-institutional clinical trials."
+    }
+  ],
+  "still_open": "It remains unknown whether automated MRI segmentation (such as 3D SwinUNETR) and AVP radiomic features (sphericity and T2-weighted local homogeneity) maintain segmentation accuracy, feature stability, discrimination, and calibration across different MRI scanners, acquisition protocols, institutions, and prospective clinical trial cohorts. Settling this requires multi-institutional external validation—ideally nested within multicenter NF1-OPG clinical trials using standardized neuro-ophthalmic visual acuity endpoints—testing a locked model for both cross-site segmentation reproducibility and prospective prediction of visual acuity loss.",
+  "derivation": {
+    "trigger": "paper_discussion",
+    "source_issue": null,
+    "corpus_commit": "4dec2730829601d5aa98ab7bbe81e260cb0169e9",
+    "question_curies": [
+      "MONDO:0018975",
+      "MONDO:0016167",
+      "HP:0007663"
+    ],
+    "tools_run": [
+      {
+        "method": "search",
+        "purpose": "primary",
+        "args": {
+          "entity": [
+            "MONDO:0018975",
+            "MONDO:0016167",
+            "HP:0007663"
+          ],
+          "query": "automated MRI segmentation radiomics multi-institutional clinical trial visual acuity loss NF1 optic pathway glioma",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C0170",
+          "C17532",
+          "C30748",
+          "C36485",
+          "C0764",
+          "C5513",
+          "C23944",
+          "C6110",
+          "C5936",
+          "C0184",
+          "C37396",
+          "C1016",
+          "C5900",
+          "C36732",
+          "C37191",
+          "C18266",
+          "C37504",
+          "C22722",
+          "C17736",
+          "C35233",
+          "C32633",
+          "C18272",
+          "C31217",
+          "C5477",
+          "C6112"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "counter_search",
+        "args": {
+          "query": "MRI radiomics segmentation failed generalize single institution external validation poor correlation visual acuity optic pathway glioma",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C35352",
+          "C25993",
+          "C35380",
+          "C36490",
+          "C36732",
+          "C5513",
+          "C35490",
+          "C37760",
+          "C0764",
+          "C4671",
+          "C3861",
+          "C30748",
+          "C37396",
+          "C0193",
+          "C12888",
+          "C27768",
+          "C17532",
+          "C25781",
+          "C37380",
+          "C16605",
+          "C18762",
+          "C28885",
+          "C6089",
+          "C18469",
+          "C35233"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "entity": [
+            "MONDO:0016167",
+            "HP:0007663"
+          ],
+          "query": "anterior visual pathway volumetric MRI segmentation visual acuity loss optic pathway glioma",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C5513",
+          "C30749",
+          "C0170",
+          "C36485",
+          "C0764",
+          "C23944",
+          "C0184",
+          "C5936",
+          "C36732",
+          "C37396",
+          "C17532",
+          "C6112",
+          "C5900",
+          "C1016",
+          "C12995",
+          "C37504",
+          "C16886",
+          "C31198",
+          "C22722",
+          "C5477",
+          "C32632",
+          "C17736",
+          "C37191",
+          "C1429",
+          "C6110"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "counter_search",
+        "args": {
+          "entity": [
+            "MONDO:0016167",
+            "HP:0007663"
+          ],
+          "query": "MRI tumor volume radiographic progression discordant dissociated visual acuity outcomes optic pathway glioma",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C0170",
+          "C32633",
+          "C37396",
+          "C5513",
+          "C36732",
+          "C5925",
+          "C0196",
+          "C36485",
+          "C1016",
+          "C0764",
+          "C6113",
+          "C17532",
+          "C30749",
+          "C2929",
+          "C22693",
+          "C30844",
+          "C5894",
+          "C37574",
+          "C22722",
+          "C27769",
+          "C23944",
+          "C2903",
+          "C31217",
+          "C10215",
+          "C31204"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "radiomics",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C20074",
+          "C20809",
+          "C20810",
+          "C20813",
+          "C20808",
+          "C20073",
+          "C20811",
+          "C20072",
+          "C20815",
+          "C20814",
+          "C22840",
+          "C20071",
+          "C20812",
+          "C20075",
+          "C10011",
+          "C10012",
+          "C20070",
+          "C22836",
+          "C10013",
+          "C22835",
+          "C22837"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "anterior visual pathway",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C5510",
+          "C30749",
+          "C5513",
+          "C30748",
+          "C27659",
+          "C16886",
+          "C5511",
+          "C34186",
+          "C4570",
+          "C1351",
+          "C5506",
+          "C1355",
+          "C5504",
+          "C1350",
+          "C5501",
+          "C1420",
+          "C1353",
+          "C0764",
+          "C17536",
+          "C1349",
+          "C36490",
+          "C5477",
+          "C0184",
+          "C1356",
+          "C36485"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "machine learning optic pathway glioma",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C22695",
+          "C22694",
+          "C22693",
+          "C17736",
+          "C17730",
+          "C27299",
+          "C25777",
+          "C17731",
+          "C35117",
+          "C17737",
+          "C7356",
+          "C31885",
+          "C31878",
+          "C17733",
+          "C17734",
+          "C17732",
+          "C31884",
+          "C16613",
+          "C16606",
+          "C16624",
+          "C16601",
+          "C1443",
+          "C28392",
+          "C17729",
+          "C31881"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "sphericity",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C19217",
+          "C30749",
+          "C30748"
+        ],
+        "truncated": false
+      }
+    ],
+    "claims_read": [
+      "C0170",
+      "C0196",
+      "C13486",
+      "C22693",
+      "C22694",
+      "C22695",
+      "C30748",
+      "C30749",
+      "C32632",
+      "C34186",
+      "C36727",
+      "C36728",
+      "C36729",
+      "C36730",
+      "C36731",
+      "C36732",
+      "C36733",
+      "C36734",
+      "C36735",
+      "C36736",
+      "C37396",
+      "C37569",
+      "C37570",
+      "C37571",
+      "C37572",
+      "C37573",
+      "C37574",
+      "C5501",
+      "C5504",
+      "C5513",
+      "C5925",
+      "C6110"
+    ]
+  },
+  "curation_history": [
+    {
+      "event": "proposed",
+      "agent": "Stan",
+      "date": "2026-12-28",
+      "note": "Derived for Q_e952a083 (triggered by PMID:38083430 discussion) against pinned corpus commit 4dec2730829601d5aa98ab7bbe81e260cb0169e9."
+    },
+    {
+      "event": "accepted",
+      "agent": "Agnes",
+      "date": "2026-12-28",
+      "note": "Accepted (round 1): all 11 cited claims are accepted primary claims at corpus_commit 4dec2730829601d5aa98ab7bbe81e260cb0169e9, scope and insufficient verdict (independent_study_count=0) match the evidence, and no duplicate assertions exist. Independent searches checked additional OPG/MRI/OCT and non-OPG radiomics/segmentation claims (including C0196, C23944, C35233, C17532, C17535, C5491, C7294, C6215, C1766, C20070-C20075, C20808-C20815, C22835-C22840, C23299-C23304, C10011-C10015, C29172-C29173, C35155-C35160, C37207-C37213, C29945-C29949) and confirmed no external or multi-institutional validation of automated MRI segmentation and radiomics for NF1-OPG visual acuity loss."
+    }
+  ],
+  "supersedes": null,
+  "superseded_by": null,
+  "notes": "Question ID: Q_e952a083 (source PMID:38083430). independent_study_count is 0 because zero independent studies in the corpus evaluate multi-institutional or external clinical-trial generalization of an automated MRI segmentation and radiomics framework for visual acuity loss in NF1-OPG; only one single-institution retrospective CHOP study (PMID:38083430, n=25) evaluated internal leave-one-out cross-validation."
+}
