@@ -4897,3 +4897,4 @@
 | Lebo et al. 1992 (Am J Hum Genet) | 1729894 | 1 | 2026-12-28 | pending_280d1846 |
 | Sharma AK (1991) J R Soc Med | 1905758 | 3 | 2026-12-28 | pending_215d57a4, pending_6c7b110d, pending_f66d6883 |
 | WHO/NNFF (1992) Bull World Health Organ | 1600579 | 2 | 2026-12-28 | a74ac3ae, 8acce2eb |
+| Rouleau GA, Seizinger BR, Wertelecki W et al. (1990) Am J Hum Genet — NF2 chromosome 22 linkage/deletion mapping; out of scope, 0 NF1 claims | 2105641 | 0 | 2026-12-28 | 0 claims |
