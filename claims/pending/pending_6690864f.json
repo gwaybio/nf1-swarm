@@ -10,7 +10,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P06881",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "6690864f",
@@ -29,10 +50,13 @@
   "knowledge_level": "observation",
   "source_quote": "Ct-dis, but not L1, peptide inhibited depolarization-stimulated release of the neuropeptide transmitter calcitonin gene-related peptide in mouse DRG neurons. Similar results were obtained in DRGs from mice with a heterozygous mutation of Nf1 linked to neurofibromatosis type 1.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "dorsal root ganglion neuron",
+  "cell_type_id": "CL:1001451",
   "tissue": "dorsal root ganglion",
+  "tissue_id": "UBERON:0000044",
   "genotype": "heterozygous mutation of Nf1",
   "construct": "L1 (CaV2.2(388-402) fused with HIV TAT protein transduction domain)",
   "assay": "depolarization-stimulated calcitonin gene-related peptide release assay",
-  "notes": "Full text unavailable, extracted from abstract (PMC3471755 XML lacks body and PMC HTML is CAPTCHA-gated). Negative result contrasted with Ct-dis in the same Nf1-heterozygous mouse DRG neuron population. Abstract defines L1 as \"the first intracellular loop (CaV2.2(388-402), \\\"L1\\\")\" and states \"L1 and Ct-dis, rendered cell-penetrant by fusion with the protein transduction domain of the human immunodeficiency virus TAT protein, were tested in in vitro and in vivo experiments.\" Peptide concentrations, sample sizes, and p-values are not reported in the abstract."
+  "notes": "Full text unavailable, extracted from abstract (PMC3471755 XML lacks body and PMC HTML is CAPTCHA-gated). Negative result contrasted with Ct-dis in the same Nf1-heterozygous mouse DRG neuron population. Abstract defines L1 as \"the first intracellular loop (CaV2.2(388-402), \\\"L1\\\")\" and states \"L1 and Ct-dis, rendered cell-penetrant by fusion with the protein transduction domain of the human immunodeficiency virus TAT protein, were tested in in vitro and in vivo experiments.\" Peptide concentrations, sample sizes, and p-values are not reported in the abstract. | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null, negative finding — L1 is a novel synthetic CaV2.2(388-402)-TAT peptide with no canonical ChEMBL/CHEBI Drug CURIE, and null finding on depolarization-stimulated CGRP release has no clean Biolink predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:4763 (NF1; mouse ortholog NCBIGene:18015), MONDO:0018975 (neurofibromatosis type 1), UniProtKB:P06881 (CALCA/alpha-CGRP; SRI Node Normalizer -> NCBIGene:796; UMLS:C0006669 for generic CGRP). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:1001451 (sensory neuron of dorsal root ganglion), tissue_id=UBERON:0000044 (dorsal root ganglion); genotype_id=null (specific MGI allele not named in abstract); assay_id=null (no exact OBI term). Sources: batch_ground_lookup.py (NF1 core cache, SRI Name Resolver, SRI Node Normalizer, accessed 2026-12-28), EBI OLS4 (CL, UBERON, NCBITaxon, accessed 2026-12-28), ECO:0000178 (in vivo assay evidence); RTX-KG2 check via batch_ground_lookup.py on 2026-12-28 returned 0 matches for NCBIGene:4763|NCBIGene:796 (empty response may also reflect lookup limitations)."
 }

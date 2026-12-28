@@ -10,7 +10,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q16555",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q00975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "b233e79d",
@@ -30,5 +46,5 @@
   "source_quote": "Co-immunoprecipitation experiments showed that CRMP2 association with CaV2.2 was inhibited by L1 and Ct-dis peptides.",
   "construct": "Ct-dis (CaV1.2(2014-2028))",
   "assay": "co-immunoprecipitation",
-  "notes": "Full text unavailable, extracted from abstract (PMC3471755 XML lacks body and PMC HTML is CAPTCHA-gated). Abstract defines Ct-dis as \"the distal C terminus (CaV1.2(2014-2028) \\\"Ct-dis\\\")\" and CRMP2 as \"collapsin response mediator protein 2 (CRMP2)\". Source tissue/organism for the co-immunoprecipitation assay is not stated in the abstract."
+  "notes": "Full text unavailable, extracted from abstract (PMC3471755 XML lacks body and PMC HTML is CAPTCHA-gated). Abstract defines Ct-dis as \"the distal C terminus (CaV1.2(2014-2028) \\\"Ct-dis\\\")\" and CRMP2 as \"collapsin response mediator protein 2 (CRMP2)\". Source tissue/organism for the co-immunoprecipitation assay is not stated in the abstract. | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null — three-way disruption of CRMP2-CaV2.2 protein-protein association by novel synthetic CaV1.2(2014-2028) peptide Ct-dis, which has no canonical ChEMBL/CHEBI Drug CURIE and no clean Biolink predicate in edge_constraints.yaml v2.2). Entities: UniProtKB:Q16555 (DPYSL2/CRMP2; SRI Node Normalizer -> NCBIGene:1808), UniProtKB:Q00975 (CACNA1B/CaV2.2; SRI Node Normalizer -> NCBIGene:774). Context: assay_id=null (no exact OBI term for co-immunoprecipitation; closest parent OBI:0001700 immunoprecipitation assay). Sources: batch_ground_lookup.py (SRI Name Resolver, SRI Node Normalizer, accessed 2026-12-28), EBI OLS4 (OBI, accessed 2026-12-28), ECO:0000181 (in vitro assay evidence); RTX-KG2 check via batch_ground_lookup.py on 2026-12-28 returned 0 matches for NCBIGene:1808|NCBIGene:774 and UniProtKB:Q16555|UniProtKB:Q00975 (empty response may also reflect lookup limitations)."
 }
