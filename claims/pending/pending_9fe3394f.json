@@ -14,23 +14,51 @@
   "source_tier": "primary",
   "source_quote": "The most common tumor in patients with NF1 was Optic Pathway Glioma (OPG), seen in 24 (32.4%) patients, which most commonly involved the optic nerves (18 patients, unilateral—8, bilateral—6), followed by chiasmatic gliomas (10 patients).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Retrospective single-center cohort (n=74 NF1 CNS tumor patients). Note minor arithmetic discrepancy in paper's parenthetical optic nerve laterality breakdown (unilateral 8 + bilateral 6 = 14 vs. 18 total optic nerve cases); laterality numbers omitted from claim_text.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006130",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Retrospective single-center cohort (n=74 NF1 CNS tumor patients). Note minor arithmetic discrepancy in paper's parenthetical optic nerve laterality breakdown (unilateral 8 + bilateral 6 = 14 vs. 18 total optic nerve cases); laterality numbers omitted from claim_text. Grounded 2026-12-28 via SRI Name Resolver/Node Normalizer (MONDO, HPO, NCBITaxon); tissue 'optic pathway' spans optic nerve/chiasm/tract so tissue_id left unset. RTX-KG2 checked 2026-12-28 for MONDO:0018975|HP:0009734 (0 existing edges returned).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Optic glioma",
+    "object_id": "HP:0009734"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway",
   "assay": "retrospective clinico-radiological cohort review"
 }
