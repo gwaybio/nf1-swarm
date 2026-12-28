@@ -5324,3 +5324,4 @@
 | Brockmoeller et al. (2025) | 40588841 | 1 | 2026-12-28 | 502170e1 |
 | Kang et al. (2025) Mol Diagn Ther | 40192953 | 1 | 2026-12-28 | ee93a4b4 |
 | Li et al. (2025) — Reprod Sci | 40016484 | 1 | 2026-12-28 | 718eaaab |
+| Nisanova et al. (2025) Ophthalmol Sci | 40242369 | 2 | 2026-12-28 | 28401b09, db305664 |
