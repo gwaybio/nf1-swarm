@@ -5348,3 +5348,4 @@
 | Witte H, Künstner A, Hahn T et al. (2025) Ann Hematol | 39992429 | 2 | 2026-12-28 | 6de9de33, 71f88ddd |
 | Schwendinger et al. (2025) Diagnostics (Basel) | 40075779 | 4 | 2026-12-28 | c7b88926, ebe1c425, c7580df2, a6d19a0a |
 | Valkna et al. (2025) | 40060932 | 1 | 2026-12-28 | 3cd24137 |
+| Skálová et al. (2025) Am J Surg Pathol | 39760648 | 2 | 2026-12-28 | 011721d4, 060a0f38 |
