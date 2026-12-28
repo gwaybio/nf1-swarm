@@ -10,7 +10,23 @@
   "source_date": "2016-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000505",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000618",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +37,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001017",
   "pending_id": "bac4ea54",
   "claim_type": "phenotype_association",
   "knowledge_level": "observation",
   "claim_text": "In the Childhood Cancer Survivor Study cohort of childhood central nervous system astroglial tumor survivors, 72% of survivors with impaired vision or bilateral blindness were diagnosed before 10 years of age compared with 54% of survivors with unimpaired vision.",
   "source_quote": "In our cohort, 72% of astroglial survivors with impaired vision or bilateral blindness were diagnosed before 10 years of age, compared to 54% of those with unimpaired vision.",
   "assay": "Childhood Cancer Survivor Study baseline and Follow-up 4 survey cohort demographics",
-  "notes": "Discussion (and Table 2, Results: \"Survivors with impaired vision were diagnosed at a younger age, were less likely to have undergone surgery and more likely to have used proxy reporting compared to survivors without vision impairment\"). Authors cite this younger age at diagnosis, together with median age 6 years at first visual deficit and 10% mortality before FU4, as evidence that the visually impaired astroglial survivor cohort is likely enriched for NF1-associated optic pathway gliomas."
+  "notes": "Discussion (and Table 2, Results: \"Survivors with impaired vision were diagnosed at a younger age, were less likely to have undergone surgery and more likely to have used proxy reporting compared to survivors without vision impairment\"). Authors cite this younger age at diagnosis, together with median age 6 years at first visual deficit and 10% mortality before FU4, as evidence that the visually impaired astroglial survivor cohort is likely enriched for NF1-associated optic pathway gliomas. | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null per DESIGN.md A7 — natural-history demographic observation comparing age-at-diagnosis <10 years [72% vs 54%] by visual impairment status; no Biolink predicate encodes age-at-diagnosis stratification). Entities: MONDO:0019781 (astrocytoma (excluding glioblastoma); closest MONDO term for CNS astroglial tumors), HP:0000505 (Visual impairment), HP:0000618 (Blindness; SRI Node Normalizer conflates to MONDO:0001941, HPO retained for Phenotype node). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system); assay_id omitted (no OBI term for CCSS demographic survey). RTX-KG2c check: 0 direct edges for MONDO:0019781 -> HP:0000505 or HP:0000618. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-28); EBI OLS4 MONDO search (2026-12-28); RTX-KG2c PloverDB checked 2026-12-28."
 }
