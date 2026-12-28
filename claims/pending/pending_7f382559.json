@@ -9,9 +9,34 @@
   "status": "pending",
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "MDM2",
+    "subject_id": "NCBIGene:4193",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4193",
+      "name": "MDM2",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "7f382559",
@@ -29,8 +59,10 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "retroperitoneal pelvic space",
+  "tissue_id": "UBERON:0003693",
   "assay": "fluorescence in situ hybridization (FISH)",
   "source_quote": "Histopathological examination revealed fragments of MPNST tissue containing cells with pleomorphic nuclei and areas of necrosis. Additionally, during the operation, the surgeon identified five distinct tumors in the retroperitoneal pelvic space, which was later confirmed by computed tomography (CT) imaging. One month after surgery, FISH analysis identified the MDM2 gene in the patient, confirming its amplification.",
-  "notes": "Single case report (Section 2, 'Detailed Case Description'). The patient is a 24-year-old male with NF1 carrying a heterozygous NF1 c.1381C>T variant whose resected sacrococcygeal tumor was histopathologically confirmed as high-grade MPNST."
+  "notes": "Single case report (Section 2, 'Detailed Case Description'). The patient is a 24-year-old male with NF1 carrying a heterozygous NF1 c.1381C>T variant whose resected sacrococcygeal tumor was histopathologically confirmed as high-grade MPNST. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer verified NCBIGene:4193 (MDM2, NCBITaxon:9606), MONDO:0017827 (malignant peripheral nerve sheath tumor), and MONDO:0018975 (neurofibromatosis type 1); EBI OLS4 verified UBERON:0003693 (retroperitoneal space). RTX-KG2 check (NCBIGene:4193|MONDO:0017827) returned 0 matches (empty response may reflect lookup limitations). assay_id left null (no exact OBI term for DNA FISH)."
 }

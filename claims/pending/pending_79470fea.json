@@ -11,7 +11,26 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "79470fea",
@@ -29,8 +53,10 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "right lung",
+  "tissue_id": "UBERON:0002167",
   "assay": "gross examination and histopathological examination",
   "source_quote": "A gross examination of the specimen indicated that the right lung was 80% filled by a tumor with the largest dimension of 220 mm. Histopathology showed a spindle cell, partially pleomorphic malignant neoplasm with prominent necrosis, high mitotic activity, and perivascular accentuation, consistent with a metastatic MPNST. Additionally, a paratracheal nodule was identified with histological features of a neurofibroma.",
-  "notes": "Single case report (Section 2, 'Detailed Case Description'). Specimen obtained from right-sided pneumonectomy and mediastinal lymphadenectomy in a 24-year-old male NF1 patient (heterozygous NF1 c.1381C>T); tumor locally crossed the pleura and surgical margin microscopically."
+  "notes": "Single case report (Section 2, 'Detailed Case Description'). Specimen obtained from right-sided pneumonectomy and mediastinal lymphadenectomy in a 24-year-old male NF1 patient (heterozygous NF1 c.1381C>T); tumor locally crossed the pleura and surgical margin microscopically. Grounding (Otto, 2026-12-27): Claim-only (semantic_triple: null, DESIGN.md A7) because this is a descriptive gross/histopathological observation of metastatic MPNST in the right lung alongside a paratracheal neurofibroma; no single Biolink predicate fits cleanly. SRI Name Resolver + Node Normalizer + EBI OLS4 verified MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0001067 (Neurofibroma; normalizes to MONDO:0016755 in SRI Node Normalizer, kept as HPO Phenotype), and UBERON:0002167 (right lung). assay_id left null (no exact OBI term for combined gross and histopathological examination)."
 }
