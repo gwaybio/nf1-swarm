@@ -5211,3 +5211,4 @@
 | Dos Santos et al. (2026) | 41921813 | 4 | 2026-12-28 | 9d575a2c, 94a8f969, 645d79da, 48047ce1 |
 | Barosi et al. (2026) Haematologica | 41262049 | 1 | 2026-12-28 | d013042d |
 | Bu R et al. (2026) — Int J Mol Sci | 41898519 | 1 | 2026-12-28 | pending_125830bf |
+| Rounis et al. (2026) NPJ Precis Oncol | 41840019 | 5 | 2026-12-28 | pending_c9da2d1e, pending_354d4982, pending_e6bf28ba, pending_ac2ccf64, pending_bb4a8f1c |
