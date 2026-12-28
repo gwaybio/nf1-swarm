@@ -13,12 +13,31 @@
   "source_date": "2019-05-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report of a 23-year-old female (Abstract: 'an aneurysmal lytic bone lesion centered in the upper sacrum with invasion of the L5 vertebral body'; Case report: 'Histology findings were consistent with a low-grade malignant peripheral nerve sheath tumor').",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "name": "Malignant peripheral nerve sheath tumor",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report of a 23-year-old female (Abstract: 'an aneurysmal lytic bone lesion centered in the upper sacrum with invasion of the L5 vertebral body'; Case report: 'Histology findings were consistent with a low-grade malignant peripheral nerve sheath tumor'). [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (MONDO:0018975 Disease, HP:0100697 Phenotype [normalizes to MONDO:0002675 neurofibrosarcoma]; context NCBITaxon:9606, UBERON:0003690 fused sacrum). RTX-KG2 edge check: 0 matches for MONDO:0018975|HP:0100697 and MONDO:0018975|MONDO:0017827. Triple: MONDO:0018975 HAS_PHENOTYPE HP:0100697 (biolink:has_phenotype).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject_id": "MONDO:0018975",
+    "subject": "neurofibromatosis type 1",
+    "predicate": "HAS_PHENOTYPE",
+    "object_id": "HP:0100697",
+    "object": "Malignant peripheral nerve sheath tumor"
+  },
   "source_quote": "We report a case of large MPNST arising from the sacrum in a patient with previously undiagnosed neurofibromatosis type 1.",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +45,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "sacrum",
+  "tissue_id": "UBERON:0003690",
   "assay": "clinical evaluation, imaging, and core needle biopsy"
 }
