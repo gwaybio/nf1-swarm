@@ -4920,3 +4920,4 @@
 | Swift TR (1971) J Neurol Neurosurg Psychiatry | 5003511 | 1 | 2026-12-28 | 40cbc832 |
 | Fledelius H, Eldrup-Jorgensen P (1977) — Br J Ophthalmol | 403930 | 2 | 2026-12-28 | 006a720d, 97a8f1d7 |
 | McWhirter et al. 1971 (Br Med J — Neurofibromatosis with leukaemia) | 4999617 | 2 | 2026-12-28 | pending_263d05c9, pending_31492380 |
+| Israel-Asselain et al. (1965) Thorax | 14264642 | 5 | 2026-12-28 | pending_a97b68e6, pending_2b8640d7, pending_0e693319, pending_13489508, pending_45b35285 |
