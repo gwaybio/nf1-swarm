@@ -5156,3 +5156,4 @@
 | Herba et al. (2026) — Cancers (Basel) | 43173972 | 4 | 2026-12-28 | 993a86db, 46d7f0a5, c5b278a0, bddf4af9 |
 | Langrate et al. (2026) Cancers (Basel) | 43173815 | 1 | 2026-12-28 | 3abcc06d |
 | Wang JW et al. (2026) Biomed J | 42177946 | 1 | 2026-12-28 | f216ab39 |
+| Arranz-Ledo M et al. (2026) | 43091428 | 4 | 2026-12-28 | ac40e024, bd71df82, 3e8d1e5a, 6d14ca74 |
