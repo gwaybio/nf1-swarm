@@ -4545,3 +4545,4 @@
 | Park SJ et al. (2020) | 36238611 | 2 | 2026-12-27 | d071e583, e348adfd |
 | Gripp KW, Baker L, Robbins KM et al. (2020) Eur J Hum Genet | 32499600 | 2 | 2026-12-27 | pending_cc32c58f, pending_8db81988 |
 | Momen et al. (2020) Front Neurol | 32351443 | 2 | 2026-12-27 | pending_2765df65, pending_6347e520 |
+| Coleman DM et al. (2021) — J Vasc Surg | 32276022 | 2 | 2026-12-27 | 87a2aaab, a85249e5 |
