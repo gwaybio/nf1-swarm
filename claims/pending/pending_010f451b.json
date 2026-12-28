@@ -8,7 +8,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:8378",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9334",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005101",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,9 +40,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "010f451b",
   "claim_text": "In a patient with neurofibromatosis type 1 and concurrent ulcerative colitis, induction with oral prednisolone (50 mg/day, tapered and discontinued after ~1.5 months) and maintenance sulfasalazine (4 g/day) resulted in approximately 2 years of symptom-free follow-up.",
   "claim_type": "drug_response",
@@ -30,5 +57,5 @@
   "source_quote": "One week after admission, she discharged from hospital while on prednisolone 50 mg and sulfasalazine 4 gr, daily. Corticosteroid was tapered and discontinued about 1.5 month later and during about 2 years follow up the patient was symptom free on sulfasalazine.",
   "tissue": "rectum and sigmoid mucosa",
   "assay": "clinical follow-up",
-  "notes": "Single case report (n=1, 39-year-old woman with NF1 and ulcerative colitis). Prior to discharge she received IV hydrocortisone 100 mg Q8h, IV ceftriaxone 1 g BD (discontinued after negative stool culture), and lactase-free/fiber-free diet with sulfasalazine starting day 2 (Case Report)."
+  "notes": "Single case report (n=1, 39-year-old woman with NF1 and ulcerative colitis). Prior to discharge she received IV hydrocortisone 100 mg Q8h, IV ceftriaxone 1 g BD (discontinued after negative stool culture), and lactase-free/fiber-free diet with sulfasalazine starting day 2 (Case Report). Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer (CHEBI:8378 Prednisolone, CHEBI:9334 Sulfasalazine, MONDO:0005101 ulcerative colitis, MONDO:0018975 neurofibromatosis type 1; organism_id NCBITaxon:9606). Claim-only (semantic_triple: null): sequential combination regimen (prednisolone induction + sulfasalazine maintenance) with ~2-year symptom-free follow-up clinical outcome for UC in an NF1 patient; no single-drug TREATS triple cleanly represents the combined regimen. RTX-KG2 checks for CHEBI:8378|MONDO:0005101 and CHEBI:9334|MONDO:0005101 returned 0 matches. Composite tissue ('rectum and sigmoid mucosa') left without a single UBERON ID."
 }
