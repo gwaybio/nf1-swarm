@@ -1,0 +1,232 @@
+"""Tests for the Assertion harness deterministic spine (H1–H5)."""
+
+from __future__ import annotations
+
+import copy
+import json
+import sys
+from pathlib import Path
+
+import jsonschema
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+HARNESS_DIR = REPO_ROOT / "scientific-governance" / "claim-validation-harness"
+SCRIPTS_DIR = REPO_ROOT / "scripts"
+sys.path.insert(0, str(HARNESS_DIR))
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+import assertion_validator as av  # noqa: E402
+import reserve_assertion_id as rai  # noqa: E402
+
+
+@pytest.fixture
+def fake_claims_dir(tmp_path: Path) -> Path:
+    cdir = tmp_path / "claims" / "accepted"
+    cdir.mkdir(parents=True)
+    claims = [
+        {"claim_id": "C0001", "status": "accepted", "source_pmid": "PMID:10000001", "claim_text": "Trial 1 showed benefit."},
+        {"claim_id": "C0002", "status": "accepted", "source_pmid": "PMID:10000002", "claim_text": "Trial 2 replicated benefit."},
+        {"claim_id": "C0003", "status": "accepted", "source_pmid": "PMID:10000003", "claim_text": "Trial 3 showed null effect."},
+        {"claim_id": "C0004", "status": "accepted", "source_pmid": "PMID:10000001", "claim_text": "Second claim from Trial 1."},
+    ]
+    for c in claims:
+        (cdir / f"{c['claim_id']}.json").write_text(json.dumps(c), encoding="utf-8")
+    return cdir
+
+
+def _valid_established_assertion() -> dict:
+    return {
+        "schema_version": "1.0.0",
+        "assertion_id": "pending_a1b2c3d4",
+        "status": "pending",
+        "question": "Does selumetinib shrink inoperable plexiform neurofibromas in children with NF1?",
+        "statement": "Selumetinib achieves partial volumetric shrinkage of inoperable plexiform neurofibromas across independent pediatric cohorts, with manageable GI and dermatologic toxicity.",
+        "scope": "Applies to children and adolescents with symptomatic inoperable NF1 plexiform neurofibromas; does not extend to cutaneous neurofibromas or MPNSTs.",
+        "verdict": "established",
+        "independent_study_count": 2,
+        "argument": [
+            {"claim_id": "C0001", "role": "supports", "contribution": "Phase 1 cohort (PMID:10000001) reported partial volumetric responses."},
+            {"claim_id": "C0002", "role": "supports", "contribution": "Independent Phase 2 cohort (PMID:10000002) replicated volumetric shrinkage."},
+        ],
+        "still_open": "Optimal treatment duration and long-term pediatric cardiac safety remain open.",
+        "derivation": {
+            "trigger": "asked_pi",
+            "corpus_commit": "0000000",
+            "question_curies": ["MONDO:0018975", "HP:0009732", "CHEBI:90227"],
+            "tools_run": [
+                {
+                    "method": "search",
+                    "purpose": "primary",
+                    "args": {"query": "selumetinib plexiform neurofibroma pediatric"},
+                    "returned_claim_ids": ["C0001", "C0002"],
+                    "truncated": False,
+                },
+                {
+                    "method": "search",
+                    "purpose": "counter_search",
+                    "args": {"query": "selumetinib failure progression no response"},
+                    "returned_claim_ids": ["C0004"],
+                    "truncated": False,
+                },
+            ],
+            "claims_read": ["C0001", "C0002", "C0004"],
+        },
+        "curation_history": [
+            {"event": "proposed", "agent": "Stan", "date": "2026-12-27", "note": "Initial proposal"}
+        ],
+    }
+
+
+def test_assertion_schema_is_valid_draft7():
+    schema = av.load_schema()
+    jsonschema.Draft7Validator.check_schema(schema)
+    contract = av.load_contract()
+    assert set(contract["verdicts"].keys()) == {"established", "supported", "conflicting", "refuted", "insufficient"}
+
+
+def test_valid_established_assertion_passes(fake_claims_dir: Path):
+    data = _valid_established_assertion()
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert res.ok, res.errors
+
+
+def test_fabricated_pmid_is_rejected(fake_claims_dir: Path):
+    """Exact pilot failure mode: PMID:16773141 typed from memory must fail H2."""
+    data = _valid_established_assertion()
+    data["still_open"] = "Missing landmark mechanism paper PMID:16773141 from corpus."
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert not res.ok
+    assert any("16773141" in e for e in res.errors)
+
+
+def test_confidence_score_is_forbidden(fake_claims_dir: Path):
+    data = _valid_established_assertion()
+    data["confidence_score"] = 0.92
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert not res.ok
+    assert any("confidence_score" in e for e in res.errors)
+
+
+def test_missing_or_unaccepted_claim_id_is_rejected(fake_claims_dir: Path):
+    data = _valid_established_assertion()
+    data["argument"].append({"claim_id": "C9999", "role": "context", "contribution": "Nonexistent claim."})
+    data["derivation"]["claims_read"].append("C9999")
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert not res.ok
+    assert any("C9999" in e for e in res.errors)
+
+
+def test_study_count_inflation_is_rejected(fake_claims_dir: Path):
+    """Two claims from the SAME paper (C0001 + C0004, both PMID:10000001) cannot count as 2 independent studies."""
+    data = _valid_established_assertion()
+    data["argument"] = [
+        {"claim_id": "C0001", "role": "supports", "contribution": "First outcome in Trial 1."},
+        {"claim_id": "C0004", "role": "supports", "contribution": "Second outcome in same Trial 1."},
+    ]
+    data["independent_study_count"] = 2
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert not res.ok
+    assert any("exceeds distinct source PMIDs" in e for e in res.errors)
+
+
+def test_established_rejects_challenging_claim(fake_claims_dir: Path):
+    data = _valid_established_assertion()
+    data["argument"].append({"claim_id": "C0003", "role": "challenges", "contribution": "Null result in Trial 3."})
+    data["derivation"]["claims_read"].append("C0003")
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert not res.ok
+    assert any("established" in e and "challenges" in e for e in res.errors)
+
+
+def test_conflicting_verdict_passes_with_support_and_challenge(fake_claims_dir: Path):
+    data = _valid_established_assertion()
+    data["verdict"] = "conflicting"
+    data["argument"] = [
+        {"claim_id": "C0001", "role": "supports", "contribution": "Trial 1 found benefit."},
+        {"claim_id": "C0003", "role": "challenges", "contribution": "Trial 3 found null result."},
+    ]
+    data["derivation"]["claims_read"] = ["C0001", "C0003"]
+    data["derivation"]["tools_run"][0]["returned_claim_ids"] = ["C0001", "C0003"]
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert res.ok, res.errors
+
+
+def test_ignoring_mandatory_search_route_is_rejected(fake_claims_dir: Path):
+    """Exact Run 3 failure mode: using only text --query instead of primary search must fail H2."""
+    data = _valid_established_assertion()
+    data["derivation"]["tools_run"][0]["method"] = "text"
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert not res.ok
+    assert any("primary 'search'" in e for e in res.errors)
+
+
+def test_missing_or_duplicate_counter_search_is_rejected(fake_claims_dir: Path):
+    data = _valid_established_assertion()
+    # Same args as primary -> not a genuine counter-search
+    data["derivation"]["tools_run"][1]["args"] = copy.deepcopy(data["derivation"]["tools_run"][0]["args"])
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert not res.ok
+    assert any("distinct args/query" in e for e in res.errors)
+
+
+def test_empty_primary_search_rejected_for_supported_but_allowed_for_insufficient(fake_claims_dir: Path):
+    data = _valid_established_assertion()
+    data["verdict"] = "supported"
+    data["derivation"]["tools_run"][0]["returned_claim_ids"] = []
+    res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
+    assert not res.ok
+    assert any("returned 0 usable claim IDs" in e for e in res.errors)
+
+    # Now switch to honest insufficient verdict with 2 distinct empty searches
+    insuff = copy.deepcopy(data)
+    insuff["verdict"] = "insufficient"
+    insuff["independent_study_count"] = 0
+    insuff["argument"] = []
+    insuff["derivation"]["claims_read"] = []
+    insuff["derivation"]["tools_run"][1]["returned_claim_ids"] = []
+    res2 = av.validate_assertion_dict(insuff, claims_dir=fake_claims_dir)
+    assert res2.ok, res2.errors
+
+
+def test_h3_lifecycle_propose_return_accept_supersede_and_reject(tmp_path: Path, fake_claims_dir: Path):
+    adir = tmp_path / "assertions"
+    base = _valid_established_assertion()
+    base.pop("assertion_id")
+    base.pop("status")
+    base["curation_history"] = []
+
+    # 1. Propose
+    p1 = rai.propose_assertion(base, assertions_dir=adir, claims_dir=fake_claims_dir)
+    assert p1.parent.name == "pending"
+    assert p1.stem.startswith("pending_")
+
+    # 2. Agnes returns with feedback
+    rai.return_assertion(p1.stem, reason="Check Trial 3 counter-evidence", assertions_dir=adir)
+    rec = json.loads(p1.read_text(encoding="utf-8"))
+    assert [h["event"] for h in rec["curation_history"]] == ["proposed", "returned"]
+
+    # 3. Agnes accepts -> A0001
+    a1 = rai.accept_assertion(p1.stem, assertions_dir=adir, claims_dir=fake_claims_dir, repo_root=None)
+    assert a1.name == "A0001.json"
+    assert not p1.exists()
+    assert av.validate_file(a1, claims_dir=fake_claims_dir).ok
+
+    # 4. New proposal supersedes A0001 -> A0002
+    p2 = rai.propose_assertion(base, assertions_dir=adir, claims_dir=fake_claims_dir)
+    a2 = rai.accept_assertion(
+        p2.stem, supersedes="A0001", assertions_dir=adir, claims_dir=fake_claims_dir, repo_root=None
+    )
+    assert a2.name == "A0002.json"
+    old_rec = json.loads(a1.read_text(encoding="utf-8"))
+    assert old_rec["status"] == "superseded"
+    assert old_rec["superseded_by"] == "A0002"
+    assert av.validate_file(a1, claims_dir=fake_claims_dir).ok
+    assert av.validate_file(a2, claims_dir=fake_claims_dir).ok
+
+    # 5. Reject -> AR0001
+    p3 = rai.propose_assertion(base, assertions_dir=adir, claims_dir=fake_claims_dir)
+    r1 = rai.reject_assertion(p3.stem, reason="Outruns evidence", assertions_dir=adir, repo_root=None)
+    assert r1.name == "AR0001.json"
+    assert not p3.exists()
+    assert av.validate_file(r1, claims_dir=fake_claims_dir).ok

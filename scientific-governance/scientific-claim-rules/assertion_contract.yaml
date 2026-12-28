@@ -1,0 +1,87 @@
+# Human-owned scientific governance contract for nf1-swarm Assertions (H4).
+# Changes to this file require a PR and PI approval (see AGENTS.md & .github/CODEOWNERS).
+schema_version: "1.0.0"
+
+object_type: "Assertion"
+counting_rule: "Count genuinely independent studies (independent cohorts, labs, datasets), never raw claim count or paper count."
+
+verdicts:
+  established:
+    description: "Replicated in genuinely independent studies with no unexplained contrary evidence."
+    min_independent_studies: 2
+    min_supports_claims: 2
+    allow_unexplained_challenges: false
+  supported:
+    description: "More than one independent study agrees (or a single strong scoped study with limits explicitly named)."
+    min_independent_studies: 1
+    min_supports_claims: 1
+  conflicting:
+    description: "Credible evidence on both sides, with the difference explained rather than averaged."
+    min_independent_studies: 2
+    min_supports_claims: 1
+    min_challenges_claims: 1
+  refuted:
+    description: "The weight of the evidence is against the proposition."
+    min_independent_studies: 1
+    min_challenges_claims: 1
+  insufficient:
+    description: "Too little, or too dependent, evidence to answer the question; honest gap result."
+    min_independent_studies: 0
+    requires_still_open: true
+
+evidence_roles:
+  - supports
+  - challenges
+  - qualifies
+  - context
+
+triggers:
+  - asked_pi
+  - asked_graude
+  - asked_user
+  - paper_discussion
+  - corpus_disagreement
+  - claim_update
+
+lifecycle_statuses:
+  - pending
+  - accepted
+  - rejected
+  - superseded
+
+curation_events:
+  - proposed
+  - returned
+  - revised
+  - accepted
+  - rejected
+  - superseded
+
+id_patterns:
+  pending: "^pending_[0-9a-f]{8}$"
+  accepted: "^A\\d{4,}$"
+  rejected: "^AR\\d{4,}$"
+
+retrieval_requirements:
+  required_primary_method: "search"
+  allowed_methods:
+    - search
+    - text
+    - entities
+    - study
+    - paths
+    - similar
+    - cluster
+  allowed_purposes:
+    - primary
+    - counter_search
+    - follow_up
+  require_counter_search: true
+  require_usable_primary_results_for_non_insufficient: true
+  min_distinct_searches_if_empty: 2
+
+prohibitions:
+  forbid_confidence_score: true
+  forbid_unverified_pmids: true
+  require_all_cited_claims_accepted_at_commit: true
+  require_all_cited_claims_in_claims_read: true

@@ -30,6 +30,20 @@ repos:
         pass_filenames: false
         files: "^claims/schema\\.json$"
 
+      - id: validate-assertions
+        name: Validate assertions (H2)
+        entry: uv run python scientific-governance/claim-validation-harness/assertion_validator.py
+        language: system
+        pass_filenames: false
+        files: "^assertions/(pending|accepted|rejected)/.*\\.json$"
+
+      - id: validate-assertion-schema
+        name: Validate assertions/schema.json
+        entry: uv run python -c "import json,jsonschema; jsonschema.Draft7Validator.check_schema(json.loads(open('assertions/schema.json').read())); print('assertion schema OK')"
+        language: system
+        pass_filenames: false
+        files: "^assertions/schema\\.json$"
+
       - id: check-cypher
         name: Check Cypher for semicolons in strings
         entry: uv run python scientific-governance/claim-validation-harness/check_cypher.py
