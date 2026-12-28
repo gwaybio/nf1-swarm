@@ -4759,3 +4759,4 @@
 | Fitzpatrick ER, Hu T, Ciccarelli BT et al. (2014) Small GTPases | 25483302 | 1 | 2026-12-28 | 3a9ae385 |
 | Liu F et al. (2015) Neuro Oncol | 25395463 | 3 | 2026-12-28 | pending_d030120d, pending_00580fc4, pending_5064284d |
 | Cameron et al. (2014) Trans Am Ophthalmol Soc | 25411512 | 3 | 2026-12-28 | 8bbe3830, fa50cc02, a9d97d45 |
+| El Morabite K, Hassam B (2014) | 25018800 | 2 | 2026-12-28 | 3b294ae1, 58d5f199 |
