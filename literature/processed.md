@@ -4177,3 +4177,4 @@
 | Eljack et al. (2010) | 20505022 | 4 | 2026-12-27 | pending_572c1c06, pending_e40734db, pending_b4763a9d, pending_c41e252d |
 | Kohanbash 2026 (Res Sq; non-NF1 RASopathy cohort) | 41646294 | 0 | 2026-12-27 | 0 claims |
 | Malaeb et al. (2026) Ann Hematol | 41636903 | 3 | 2026-12-27 | pending_e6f2777d, pending_960a9e4d, pending_8ac17ca0 |
+| Li Y, Liu Y, Gao F, Jiang F (2025) Clin Cosmet Investig Dermatol — bibliometric analysis of 850 café-au-lait macules (CALMs) publications from Web of Science Core Collection (2000–2025) using CiteSpace; no primary NF1 biological or clinical findings (PMC12671111 full text read; no ErratumIn; out of scope, 0 NF1 claims) | 41340880 | 0 | 2026-12-27 | 0 claims |
