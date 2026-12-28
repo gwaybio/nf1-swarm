@@ -16,16 +16,39 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted DNA sequencing",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "breast cancer",
+    "object_id": "MONDO:0007254"
+  },
   "bel_notation": null,
-  "related_nodes": [],
-  "notes": "Single-institution retrospective cohort at City of Hope (December 2013 to August 2023; Materials and Methods, Patient Selection: \"single-institutional retrospective review of patients with BC\"). Cohort demographics (Table 1): 50% non-Hispanic White, 26% Hispanic, 17% Asian, 6% African American, 1% other; subtypes: 65% HR+HER2-, 8% HR+HER2+, 4% HR-HER2+, 23% TNBC. Specimens (Results, Genomic Landscape of Breast Cancer Subtypes): \"935/1361 (69%) were FFPE from tumor biopsies and 426/1361 (31%) were liquid biopsies\" across multiple platforms (Tempus xT, Foundation One Medicine, HopeSeq, Ashion Analytics GEM ExTra, Exact Sciences Oncomap, Guardant); 230/1010 (23%) patients had multiple reports. VUS excluded (Fig. 3A legend: \"VUS not included\"). Limitations (Discussion, Limitations): retrospective physician-ordered genomic reports (potential sampling bias) and multiple sequencing platforms with different calling thresholds. NF1 was not further stratified by subtype, variant, or germline/somatic status.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-institution retrospective cohort at City of Hope (December 2013 to August 2023; Materials and Methods, Patient Selection: \"single-institutional retrospective review of patients with BC\"). Cohort demographics (Table 1): 50% non-Hispanic White, 26% Hispanic, 17% Asian, 6% African American, 1% other; subtypes: 65% HR+HER2-, 8% HR+HER2+, 4% HR-HER2+, 23% TNBC. Specimens (Results, Genomic Landscape of Breast Cancer Subtypes): \"935/1361 (69%) were FFPE from tumor biopsies and 426/1361 (31%) were liquid biopsies\" across multiple platforms (Tempus xT, Foundation One Medicine, HopeSeq, Ashion Analytics GEM ExTra, Exact Sciences Oncomap, Guardant); 230/1010 (23%) patients had multiple reports. VUS excluded (Fig. 3A legend: \"VUS not included\"). Limitations (Discussion, Limitations): retrospective physician-ordered genomic reports (potential sampling bias) and multiple sequencing platforms with different calling thresholds. NF1 was not further stratified by subtype, variant, or germline/somatic status. Grounding (2026-12-28, Otto): NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer), breast cancer -> MONDO:0007254 (SRI Name Resolver + SRI Node Normalizer), organism -> NCBITaxon:9606 (SRI Node Normalizer), evidence_type ECO:0000180 verified (clinical study evidence); RTX-KG2 edge check for NCBIGene:4763|MONDO:0007254 returned 0 matches.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
