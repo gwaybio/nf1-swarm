@@ -4241,3 +4241,4 @@
 | Liao J, Huang Y, Sun F et al. (2025) Nat Commun — Nf2-FAK signaling axis in mouse skeletal mesenchymal stem cells regulates cranial bone ossification and regeneration via Erk1/2 and p110-PI3K/Akt (PMC11903865 full text read; no ErratumIn; exclusively about NF2/neurofibromin 2/Merlin in murine cranial bone development and defect repair with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, figures, methods, or references; out of scope, 0 NF1 claims) | 40075076 | 0 | 2026-12-27 | 0 claims |
 | Que et al. (2025) | 40138602 | 1 | 2026-12-27 | pending_f30d0313 |
 | Chen et al. (2025) Lin Chuang Er Bi Yan Hou Tou Jing Wai Ke Za Zhi | 40166882 | 3 | 2026-12-27 | pending_c122cb87, pending_e30af3b4, pending_6b1eeeb8 |
+| Bartman M et al. (2025) J Neurosurg Case Lessons | 40127489 | 3 | 2026-12-27 | pending_0d42f9fe, pending_6cdc15d7, pending_95c161d3 |
