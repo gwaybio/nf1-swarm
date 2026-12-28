@@ -14,10 +14,36 @@
   "source_tier": "primary",
   "source_quote": "A 6-year-old boy was followed by our clinic due to epilepsy and neurofibromatosis type 1 (NF-1). The patient experienced generalised tonic–clonic seizures for the previous 3 years, which were controlled by 1.5 years of valproic aci and clonazepam treatments.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:39867",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:3756",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002069",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Single-patient case report (n=1). Source text contains a typographical error ('valproic aci' for valproic acid), preserved verbatim in source_quote.",
+  "notes": "Single-patient case report (n=1). Source text contains a typographical error ('valproic aci' for valproic acid), preserved verbatim in source_quote. | Grounded by Otto (2026-12-28): claim-only (semantic_triple=null per DESIGN.md A7 — combined two-drug regimen [valproic acid + clonazepam] controlling generalised tonic-clonic seizures in a patient with NF1 and epilepsy; a single Drug->Phenotype TREATS triple cannot faithfully represent a two-drug combination without falsely attributing seizure control to one drug alone). Entities (HAS_OBJECT): CHEBI:39867 (Valproic acid), CHEBI:3756 (Clonazepam), HP:0002069 (Bilateral tonic-clonic seizure), MONDO:0005027 (epilepsy), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB (checked 2026-12-28): 0 direct matches for CHEBI:39867 or CHEBI:3756 -> HP:0002069 or MONDO:0005027. Sources: SRI Name Resolver & SRI Node Normalizer via batch_ground_lookup.py (2026-12-28); edge_constraints.yaml v2.2; identifier_lookups.py (NCBITaxon, ECO).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +52,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

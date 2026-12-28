@@ -14,10 +14,26 @@
   "source_tier": "primary",
   "source_quote": "The patient has areas of hyperintensity in thalamuses, consistent with unidentified bright objects and global cerebellar hypoplasia.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010663",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Single-patient case report (n=1). Patient context from Description: 'A 6-year-old boy was followed by our clinic due to epilepsy and neurofibromatosis type 1 (NF-1).' Bilateral localisation and imaging sequence from Description ('signal variations in bilateral thalamuses') and Figure 1 caption ('Image of hyperintensity in bilateral thalamuses in T2-weighted fluid-attenuated inversion recovery cross-section (D)').",
+  "notes": "Single-patient case report (n=1). Patient context from Description: 'A 6-year-old boy was followed by our clinic due to epilepsy and neurofibromatosis type 1 (NF-1).' Bilateral localisation and imaging sequence from Description ('signal variations in bilateral thalamuses') and Figure 1 caption ('Image of hyperintensity in bilateral thalamuses in T2-weighted fluid-attenuated inversion recovery cross-section (D)'). | Grounded by Otto (2026-12-28): claim-only (semantic_triple=null per DESIGN.md A7 — HPO has no specific term for brain unidentified bright objects [UBOs] / bilateral thalamic T2-FLAIR hyperintensities; broad parents HP:0410263 [Brain imaging abnormality] and HP:0010663 [Abnormal thalamus morphology] are recorded in related_nodes without asserting a coarse direct HAS_PHENOTYPE edge that drops UBO specificity, consistent with C11182/C16375). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality), HP:0010663 (Abnormal thalamus morphology). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001897 (dorsal plus ventral thalamus), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB (checked 2026-12-28): 0 direct matches for MONDO:0018975 -> HP:0010663. Sources: SRI Name Resolver & SRI Node Normalizer via batch_ground_lookup.py (2026-12-28); edge_constraints.yaml v2.2; identifier_lookups.py (NCBITaxon, UBERON, OBI, ECO).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,22 +42,27 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thalamus",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001897",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "Brain MRI",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null
 }

@@ -14,10 +14,27 @@
   "source_tier": "primary",
   "source_quote": "Brain MRI showed global cerebellar hypoplasia and signal variations in bilateral thalamuses. Subarachnoid distance was found to be large in posterior fossa (figure 1).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001321",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Cerebellar hypoplasia",
+    "object_id": "HP:0001321"
+  },
   "bel_notation": null,
-  "notes": "Single-patient case report (n=1). Patient context from Description paragraph 1: 'A 6-year-old boy was followed by our clinic due to epilepsy and neurofibromatosis type 1 (NF-1).' Figure 1 caption specifies T1-weighted sagittal, T2-weighted axial, and coronal MRI cross-sections.",
+  "notes": "Single-patient case report (n=1). Patient context from Description paragraph 1: 'A 6-year-old boy was followed by our clinic due to epilepsy and neurofibromatosis type 1 (NF-1).' Figure 1 caption specifies T1-weighted sagittal, T2-weighted axial, and coronal MRI cross-sections. | Grounded by Otto (2026-12-28): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0001321 (Cerebellar hypoplasia; retained HPO Phenotype CURIE rather than Node Normalizer's MONDO:0008939 isolated cerebellar hypoplasia/agenesis). Accompanying MRI finding 'large posterior fossa subarachnoid distance' has no exact non-fetal HPO term and is preserved in claim_text/notes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002037 (cerebellum), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB (checked 2026-12-28): 0 direct matches for MONDO:0018975 -> HP:0001321. Sources: SRI Name Resolver & SRI Node Normalizer via batch_ground_lookup.py (2026-12-28); edge_constraints.yaml v2.2; identifier_lookups.py (NCBITaxon, UBERON, OBI, ECO).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,22 +43,27 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "cerebellum",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002037",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "Brain MRI",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null
 }
