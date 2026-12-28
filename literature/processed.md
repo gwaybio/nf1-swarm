@@ -4367,3 +4367,4 @@
 | Suryawanshi M, Saindani S, Suryawanshi R et al. (2023) Indian J Otolaryngol Head Neck Surg — case report of paranasal sinus (right maxillary sinus) MPNST in a 52-year-old female without NF1 (PMC10188762 HTML full text read; XML publisher-restricted; no ErratumIn; zero NF1 diagnosis, clinical features, family history, genetic testing, or primary NF1 biology/clinical outcomes reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 37206745 | 0 | 2026-12-27 | 0 claims |
 | Echeverry-Quiceno et al. (2023) | 37106005 | 4 | 2026-12-27 | 6539b248, 90041df8, 9025a026, ce51131a |
 | Ramanzini et al. (2023) | 37287651 | 2 | 2026-12-27 | 8dab721f, e9506ae6 |
+| Bouzid et al. (2023) Int J Surg Case Rep | 37105026 | 3 | 2026-12-27 | pending_aae2d6b2, pending_b4b55140, pending_31df7937 |
