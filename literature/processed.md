@@ -4372,3 +4372,4 @@
 | Narro-Donate et al. (2023) | 37089745 | 3 | 2026-12-27 | b3144bdf, 9e44e956, 0629984f |
 | Hsu SC, Chang SY, Hwang YT et al. (2023) Sci Rep | 37095178 | 3 | 2026-12-27 | 7bc3d8a5, 477819ea, 33539156 |
 | Hegde SS et al. (2023) Indian Dermatol Online J | 37089832 | 1 | 2026-12-27 | 035c8b1d |
+| Sharma A, Daigavane S (2023) Pan Afr Med J — single-paragraph Images in Clinical Medicine case of an 18-year-old male with 12-year history of orbito-facial/oro-facial plexiform neurofibromatosis presenting with inability to close the right eye and scleral show 2 days post right-eyelid debulking surgery and prior left-eye enucleation (PMC10066605 full text read; no ErratumIn; 0 references; never mentions NF1/neurofibromatosis type 1, reports no NF1 diagnostic criteria, genetic testing, histopathology, or management outcome; 0 extractable NF1 claims) | 37013203 | 0 | 2026-12-27 | 0 claims |
