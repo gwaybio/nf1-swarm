@@ -5354,3 +5354,4 @@
 | Ali RH, Almanabri M, Ali NY et al. (2025) | 38195220 | 3 | 2026-12-28 | 30bfc450, ec7410bb, d66f73aa |
 | Pleasant et al. (2025) Front Oncol | 40040729 | 1 | 2026-12-28 | pending_04352d20 |
 | Shahswar et al. (2025) Leukemia | 39779979 | 4 | 2026-12-28 | bbce327f, f327be69, cdb8e230, e6095784 |
+| Melli et al. (2025) Exp Ther Med | 39776888 | 1 | 2026-12-28 | pending_37b3c326 |
