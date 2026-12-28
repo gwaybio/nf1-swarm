@@ -4398,3 +4398,4 @@
 | Thomas IN Sr et al. (2022) — Cureus | 36237736 | 4 | 2026-12-27 | a4fbc154, dadf0ceb, 0f926781, 23085a88 |
 | McLarney BD, Parker JJ, Hsu S (2022) JAAD Case Rep — non-NF1 clinical case quiz of McCune-Albright syndrome (MAS) in a 5-year-old boy with jagged coast-of-Maine cafe-au-lait spots respecting the midline and bilateral proximal femoral fibrous dysplasia (PMC9494035 full text read; no ErratumIn; zero NF1 patients, genetic testing, or primary NF1 biology/clinical outcomes; NF1 mentioned only as multiple-choice differential diagnosis distractors citing one review article [Boyd et al. 2009, PMID:19539839]; out of scope, 0 NF1 claims) | 36159720 | 0 | 2026-12-27 | 0 claims |
 | Rao MS et al. (2022) Front Neurosci | 36188467 | 4 | 2026-12-27 | 6bc180dc, 59cc74df, 0e8f55c9, d88e0394 |
+| Deshpande MA, Deshpande AM (2022) — Pan Afr Med J | 36187036 | 2 | 2026-12-27 | 6d58f2a0, b42cc34b |
