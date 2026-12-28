@@ -4930,3 +4930,4 @@
 | Allibone et al. (1960) Arch Dis Child | 13855512 | 10 | 2026-12-28 | 97a57fa3, 3863e452, d4130239, 7ddba8fa, 74dee5db, 8f06b7ee, f80bbbb6, 7f6bae25, 02ecfd38, 8f130701 |
 | Dover (1950) Can Med Assoc J | 14778103 | 3 | 2026-12-28 | 942ca839, 7e2cb868, fe8e6232 |
 | ADDISON J, BATCHELOR JS (1950) | 14797678 | 5 | 2026-12-28 | 4666745d, 5907c40a, bd9fcffc, c7f4e63c, 9f603145 |
+| Alturkustani M, Ang LC (2012) Can J Neurol Sci | 22384505 | 4 | 2026-12-28 | 8145eae7, 0004ec7f, b3c47777, c35e4457 |
