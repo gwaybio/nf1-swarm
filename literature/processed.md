@@ -4936,3 +4936,4 @@
 | Nordin BE, Fraser R (1953) — Proc R Soc Med | 13055901 | 4 | 2026-12-28 | e33c07ec, 9ad24dd9, be9a87b5, 1e0ad831 |
 | Alesci et al. (2007) | 17525127 | 4 | 2026-12-28 | pending_47bf34eb, pending_018015d0, pending_034f989e, pending_51d7a407 |
 | Martiniova et al. (2009) J Magn Reson Imaging | 19243052 | 9 | 2026-12-28 | 64e516b4, 0d32c253, af876af6, 9196c09b, 36d4228a, aca431c8, 0751bc19, 0a3ea791, 7a2556f7 |
+| Ohta et al. (2006) | 16841334 | 2 | 2026-12-28 | cf8d8ad3, a00c518f |
