@@ -4320,3 +4320,4 @@
 | Zhang R, Zhan Y, Lang Z et al. (2024) Commun Biol — LncRNA-SNHG5 mediates hepatic stellate cell activation and liver fibrosis by interacting with NF2 (Merlin) and regulating the Hippo pathway and EMT in CCl4 mice, primary mouse HSCs, LX-2 cells, and CHB patients (PMC10912598 full text read; no ErratumIn; exclusively about NF2/neurofibromin 2 with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, full text, or 46 references; out of scope, 0 NF1 claims) | 38438584 | 0 | 2026-12-27 | 0 claims |
 | Stephens et al. (2024) | 38591341 | 1 | 2026-12-27 | 426c1138 |
 | Inkollu S, Faizi N, Kohlenberg J (2024) JCEM Case Rep | 38562988 | 3 | 2026-12-27 | a16859ca, 479519b8, c53fa8a3 |
+| Al-Ali et al. (2024) | 38562267 | 4 | 2026-12-27 | 295c84bf, ad5e390c, 367388ee, 8be96534 |
