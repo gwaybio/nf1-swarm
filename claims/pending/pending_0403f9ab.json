@@ -14,30 +14,53 @@
   "source_tier": "primary",
   "source_quote": "Further integration analysis of putative LDD‐causal cis‐eQTL and cis‐mQTL data prioritized 21 DNAm probes potentially regulating 7 neighboring genes: CREB1, BMP6, PTCH1, GLI1, MEG3, GALNS, and NF1 (p‐SMR‐multi <0.01, HEIDI p > 0.05) (Table S7).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "From Results (Integration of GWAS and BMP-related eQTL/mQTL data): 113 BMP-related DEGs from a 5-dataset GEO disc tissue meta-analysis (LDD n = 45 vs. healthy controls n = 94, p < 0.05; Table S3) were tested via three-step SMR using FinnGen (37,636 LDD cases, 270,964 controls) + UKBB (4,690 LDD cases, 356,504 controls) LDD GWAS, eQTLGen peripheral blood cis-eQTLs (n = 31,684), and BSGS (n = 614) + Lothian Birth Cohorts (n = 1,366) blood cis-mQTLs (genome-wide suggestive p < 1e-5, p-SMR-multi < 0.01, HEIDI p > 0.05). Supplementary Tables S3, S5, S7, and S12 (external validation in GWAS Catalog GCST90246169) were not accessible in PMC XML; gene-specific NF1 CpG probe IDs, betaSMR effect sizes/directions, and per-gene external validation status are not reported in the main text. No functional validation was performed for NF1.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0044339",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "From Results (Integration of GWAS and BMP-related eQTL/mQTL data): 113 BMP-related DEGs from a 5-dataset GEO disc tissue meta-analysis (LDD n = 45 vs. healthy controls n = 94, p < 0.05; Table S3) were tested via three-step SMR using FinnGen (37,636 LDD cases, 270,964 controls) + UKBB (4,690 LDD cases, 356,504 controls) LDD GWAS, eQTLGen peripheral blood cis-eQTLs (n = 31,684), and BSGS (n = 614) + Lothian Birth Cohorts (n = 1,366) blood cis-mQTLs (genome-wide suggestive p < 1e-5, p-SMR-multi < 0.01, HEIDI p > 0.05). Supplementary Tables S3, S5, S7, and S12 (external validation in GWAS Catalog GCST90246169) were not accessible in PMC XML; gene-specific NF1 CpG probe IDs, betaSMR effect sizes/directions, and per-gene external validation status are not reported in the main text. No functional validation was performed for NF1. Grounding (2026-12-28, Otto): NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer); lumbar disc degeneration -> MONDO:0044339 (lumbar disk degenerative disorder, SRI Name Resolver + Node Normalizer); organism -> NCBITaxon:9606; tissue -> UBERON:0000178 (blood, closest UBERON term for peripheral blood); assay_id left null (no exact OBI term for three-step SMR); evidence_type ECO:0000180 verified via identifier_lookups.py. RTX-KG2 edge check (NCBIGene:4763 | MONDO:0044339): 0 existing edges found.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "lumbar disc degeneration",
+    "object_id": "MONDO:0044339",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
