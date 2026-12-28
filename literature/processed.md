@@ -4098,3 +4098,4 @@
 | Ganesh et al. (2008) | 18292634 | 5 | 2026-12-27 | ef3ded92, 7c45be26, 18eabfee, 64b64d92, 29b19368 |
 | Mumoli et al. (2009) CMAJ | 19153396 | 3 | 2026-12-27 | 1d59abd0, 83fbd426, 9199898e |
 | Zawar V, Chuh A (2008) J Dermatol Case Rep | 21886710 | 2 | 2026-12-27 | a72c311b, c85e550c |
+| Behrens J, Ho DSK, Frojo G et al. (2018) Eplasty | 29623153 | 2 | 2026-12-27 | 5ccac82a, 09e01df4 |
