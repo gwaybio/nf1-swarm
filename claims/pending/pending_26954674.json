@@ -16,16 +16,55 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
-  "semantic_triple": null,
+  "tissue_id": "UBERON:0002097",
+  "semantic_triple": {
+    "subject": "dupilumab",
+    "subject_id": "UNII:420K487FSG",
+    "predicate": "TREATS",
+    "object": "pruritus",
+    "object_id": "HP:0000989"
+  },
   "bel_notation": null,
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, 30-year-old Caucasian woman with NF1 and severe refractory atopic dermatitis treated with subcutaneous dupilumab 600 mg loading dose followed by 300 mg every two weeks). Concomitant remission of severe atopic dermatitis occurred during the same period, which may confound pruritus attribution.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:420K487FSG",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000989",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004980",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, 30-year-old Caucasian woman with NF1 and severe refractory atopic dermatitis treated with subcutaneous dupilumab 600 mg loading dose followed by 300 mg every two weeks). Concomitant remission of severe atopic dermatitis occurred during the same period, which may confound pruritus attribution. | Grounded by Otto (2026-12-27): UNII:420K487FSG (Dupilumab) TREATS HP:0000989 (Pruritus); disease context MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1), and MONDO:0004980 (atopic eczema/dermatitis). Context: NCBITaxon:9606 (Homo sapiens), UBERON:0002097 (skin of body). ECO:0000180 verified (clinical study evidence). RTX-KG2 check (2026-12-27): 0 edges for UNII:420K487FSG -> HP:0000989, MONDO:0016755, MONDO:0018975, or MONDO:0004980. Sources: SRI Name Resolver & Node Normalizer (2026-12-27 via batch_ground_lookup.py), HPO, MONDO, UBERON, NCBITaxon, ECO, RTX-KG2.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
