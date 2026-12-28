@@ -12,21 +12,77 @@
   "source_date": "2024-10-11",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "uterine corpus sarcoma",
+    "object_id": "MONDO:0005210"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005210",
+      "name": "uterine corpus sarcoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23522",
+      "name": "KAT6B",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7994",
+      "name": "KAT6A",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:284058",
+      "name": "KANSL1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "name": "CDKN2A",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1030",
+      "name": "CDKN2B",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "CNV analysis did not identify significant alterations in the core KAT6B/A::KANSL1 cluster tumours. In contrast, CNV analysis identified various alterations in the outlier group, including deletions at the CDKN2A/B and NF1 loci in one case, a NF1 deletion in another, and CDKN2A/B deletions in another (Fig. 1b).",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "uterus",
+  "tissue_id": "UBERON:0000995",
   "assay": "Illumina Infinium EPIC (850k) BeadChip array-based copy number variation analysis",
-  "notes": "Array-based CNV analysis was performed on Illumina Infinium EPIC (850k) BeadChip data from FFPE tumour tissue using the R-package copynumber with manual inspection for gene deletions (Methods: DNA extraction and array-based analysis; Copy number analysis). Cohort denominators from Results (DNA methylation profiling of KAT6B/A::KANSL1 uterine sarcoma) and Table 1: n=13 profiled tumours (8 core cluster, 5 outliers); the two NF1 deep-deletion cases are Case 9 (KAT6B::KANSL1, Outlier LMO/LMS, GI=8, NF1 deep deletion) and Case 12 (KAT6B::KANSL1, Outlier ERMS, GI=300, CDKN2A/B and NF1 deep deletions).",
+  "notes": "Array-based CNV analysis was performed on Illumina Infinium EPIC (850k) BeadChip data from FFPE tumour tissue using the R-package copynumber with manual inspection for gene deletions (Methods: DNA extraction and array-based analysis; Copy number analysis). Cohort denominators from Results (DNA methylation profiling of KAT6B/A::KANSL1 uterine sarcoma) and Table 1: n=13 profiled tumours (8 core cluster, 5 outliers); the two NF1 deep-deletion cases are Case 9 (KAT6B::KANSL1, Outlier LMO/LMS, GI=8, NF1 deep deletion) and Case 12 (KAT6B::KANSL1, Outlier ERMS, GI=300, CDKN2A/B and NF1 deep deletions). Grounding (Otto, 2026-12-28): SRI Name Resolver + Node Normalizer (NCBITaxon:9606) resolved NF1 (NCBIGene:4763), KAT6B (NCBIGene:23522), KAT6A (NCBIGene:7994), KANSL1 (NCBIGene:284058), CDKN2A (NCBIGene:1029), CDKN2B (NCBIGene:1030), uterine sarcoma -> MONDO:0005210 (uterine corpus sarcoma; closest canonical MONDO term since KAT6B/A::KANSL1 fusion uterine sarcoma has no dedicated MONDO subtype), organism NCBITaxon:9606, and tissue UBERON:0000995 (uterus); assay_id left unset (no exact OBI term for Illumina Infinium EPIC 850k array-based CNV analysis). RTX-KG2 (queried 2026-12-28 via batch_ground_lookup.py): 0 existing edges between NCBIGene:4763 and MONDO:0005210 (and 0 for MONDO:0021353).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
