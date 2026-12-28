@@ -4073,3 +4073,4 @@
 | Sangolli PM (2012) Indian Dermatol Online J | 23130265 | 2 | 2026-12-27 | 7ec9a6e4, 0d700f23 |
 | Kamra et al. (2013) | 23653673 | 4 | 2026-12-27 | pending_47fd71ab, pending_4e7cedfa, pending_9608b29b, pending_18713b37 |
 | Ceponiene et al. (2013) BMJ Case Rep | 23975924 | 1 | 2026-12-27 | ffc2d93a |
+| Gold et al. (2013) BMJ Case Rep | 23661665 | 4 | 2026-12-27 | pending_290ea44b, pending_161116b0, pending_74160acd, pending_ce59fbf6 |
