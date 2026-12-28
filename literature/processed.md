@@ -4534,3 +4534,4 @@
 | Kang et al. (2021) | 32683805 | 24 | 2026-12-27 | a2c578fd, 6f6e3bbb, c40f63ca, cd378968, 9411adf7, 1b4a931c, d9a0d0be, fb321223, 2ee5a554, 11adb194, 352fb984, a3f6f2cd, 1fc70375, fa6b5d4c, be1278f8, 9d049dbc, 5a2177ce, 0cbb6883, d9fa824b, 1e7b0506, 2b88676a, 723470c4, 8bf82d22, 657d2b15 |
 | Parenrengi MA, Aji YK (2020) — Asian J Neurosurg | 32656142 | 2 | 2026-12-27 | pending_31f9f323, pending_3b38ed5e |
 | Im YJ et al. (2020) — Taehan Yongsang Uihakhoe Chi | 36238187 | 2 | 2026-12-27 | f0087a6e, 16ea2ab3 |
+| Terribas et al. (2020) — Neurooncol Adv | 32642733 | 20 | 2026-12-27 | ac41481f, fa7959c7, 15eb846c, ab3a7b6e, ae9a3157, 3f5b918a, 8f03bea2, 18612492, f701b4cc, 6ad3cd62, 384aa5cd, 134980bd, a9a5baf0, 0f0f21d8, 0bd73a6f, 8835f05e, ca220ed6, 313a536d, e7d74c97, 74a1df7a |
