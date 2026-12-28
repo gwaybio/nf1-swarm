@@ -12,11 +12,42 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27375",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:52172",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01884922",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,9 +59,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "assay": "MRI tumor response assessment per RANO criteria for low-grade glioma (central review)",
   "claim_text": "Among the 10 pediatric patients with NF1-associated refractory or recurrent low-grade glioma enrolled in the VINILO phase I trial (NCT01884922) of weekly vinblastine plus twice-daily nilotinib, 2 achieved a partial response and 7 achieved stable disease.",
   "source_quote": "Among patients with NF1 (n = 10), 2 had partial response and 7 had stable disease.",
-  "notes": "Subgroup of N = 35 enrolled pediatric/AYA patients in VINILO phase I trial (NCT01884922); Table 1 footnote a notes n = 10 NF1 patients excluding one patient with NF1 mosaicism. Exploratory efficacy endpoint across all 4 dose levels; best response evaluated every 3 cycles by centrally reviewed MRI per RANO LGG criteria (Methods, Tumor Evaluations)."
+  "notes": "Subgroup of N = 35 enrolled pediatric/AYA patients in VINILO phase I trial (NCT01884922); Table 1 footnote a notes n = 10 NF1 patients excluding one patient with NF1 mosaicism. Exploratory efficacy endpoint across all 4 dose levels; best response evaluated every 3 cycles by centrally reviewed MRI per RANO LGG criteria (Methods, Tumor Evaluations). | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null per DESIGN.md A7 — exploratory phase I subgroup response counts [2 PR, 7 SD in n=10 NF1 patients] under dual-agent vinblastine + nilotinib combination therapy; single-agent TREATS cannot be attributed to either drug alone). Entities (HAS_OBJECT): CHEBI:27375 (vinblastine/vincaleukoblastine; SRI NN also lists UNII:5V9KLZ54CY), CHEBI:52172 (nilotinib), MONDO:0018975 (neurofibromatosis type 1), MONDO:0021637 (low grade glioma), CLINICALTRIALS:NCT01884922 (VINILO). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id omitted (no OBI term for RANO LGG MRI response assessment), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-27): 0 direct edges for CHEBI:27375 -> MONDO:0021637, UNII:5V9KLZ54CY -> MONDO:0021637, or CHEBI:52172 -> MONDO:0021637. Sources: SRI Name Resolver & SRI Node Normalizer (accessed 2026-12-27 via batch_ground_lookup.py), NCBI Taxonomy & EBI OLS4 (UBERON, ECO via identifier_lookups.py), RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1."
 }

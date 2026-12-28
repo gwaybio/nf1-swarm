@@ -12,11 +12,37 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27375",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:52172",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01884922",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,9 +54,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "assay": "MRI tumor response assessment per RANO criteria for low-grade glioma (central review)",
   "claim_text": "Among the 18 pediatric patients with refractory or recurrent low-grade glioma in the VINILO phase I trial who had previously received vinblastine, combination therapy with vinblastine plus nilotinib resulted in minor response in 3 patients (16.7%), stable disease in 14 patients (77.8%), and progressive disease in 1 patient (5.6%).",
   "source_quote": "In the subgroup of 18 patients who had previously received vinblastine, 3 (16.7%) had minor response, 14 (77.8%) had stable disease, and 1 (5.6%) had progressive disease.",
-  "notes": "Subgroup of the 18/35 (51%) VINILO phase I patients with prior vinblastine exposure (Table 1); none had received prior nilotinib. Exploratory efficacy endpoint."
+  "notes": "Subgroup of the 18/35 (51%) VINILO phase I patients with prior vinblastine exposure (Table 1); none had received prior nilotinib. Exploratory efficacy endpoint. | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null per DESIGN.md A7 — exploratory subgroup tumor response rates [3 MR, 14 SD, 1 PD in n=18 prior-vinblastine patients] under dual-agent vinblastine + nilotinib combination therapy). Entities (HAS_OBJECT): CHEBI:27375 (vinblastine/vincaleukoblastine; SRI NN also lists UNII:5V9KLZ54CY), CHEBI:52172 (nilotinib), MONDO:0021637 (low grade glioma), CLINICALTRIALS:NCT01884922 (VINILO). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id omitted (no OBI term for RANO LGG MRI response assessment), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-27): 0 direct edges for CHEBI:27375 -> MONDO:0021637, UNII:5V9KLZ54CY -> MONDO:0021637, or CHEBI:52172 -> MONDO:0021637. Sources: SRI Name Resolver & SRI Node Normalizer (accessed 2026-12-27 via batch_ground_lookup.py), NCBI Taxonomy & EBI OLS4 (UBERON, ECO via identifier_lookups.py), RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1."
 }
