@@ -4163,3 +4163,4 @@
 | Rhee H, Kim S, Lee W et al. (2021) | 34678898 | 2 | 2026-12-27 | 7f045e19, b3df12db |
 | Ozgun et al. (2014) Kaohsiung J Med Sci | 24656164 | 3 | 2026-12-27 | 198f453e, 52a51ba1, 3b4ce407 |
 | Miao Y et al. (2018) | 30294610 | 3 | 2026-12-27 | b661a62b, 9cf3a063, aa8dc5d6 |
+| Lawrence et al. (2014) Nature | 24390350 | 1 | 2026-12-27 | f5e6d40d |
