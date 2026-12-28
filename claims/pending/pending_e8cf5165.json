@@ -12,12 +12,34 @@
   "source_year": 2019,
   "source_date": "2019-01-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, 44-year-old man with malignant posterior mediastinal paraganglioma, lung metastases, and bilateral adrenomedullary hyperplasia, without syndromic presentation). Normal liver tissue served as matched non-tumor control (Materials and methods, DNA preparation). Table II ('Summary of gene mutations') lists germline NF1 missense variant at chr17:29483021, c.81G>T, p.Gln27His (SIFT 0.27, PolyPhen-2 0, Grantham 24). Patient also harbored germline RET c.1311C>G (p.Asn437Lys), somatic NF1 c.3917G>A (p.Arg1306Gln), somatic FH c.310G>A (p.Ala104Thr), and CNVs.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002668",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, 44-year-old man with malignant posterior mediastinal paraganglioma, lung metastases, and bilateral adrenomedullary hyperplasia, without syndromic presentation). Normal liver tissue served as matched non-tumor control (Materials and methods, DNA preparation). Table II ('Summary of gene mutations') lists germline NF1 missense variant at chr17:29483021, c.81G>T, p.Gln27His (SIFT 0.27, PolyPhen-2 0, Grantham 24). Patient also harbored germline RET c.1311C>G (p.Asn437Lys), somatic NF1 c.3917G>A (p.Arg1306Gln), somatic FH c.310G>A (p.Ala104Thr), and CNVs. | Grounded by Otto on 2026-12-27: NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0000448 (paraganglioma; malignant posterior mediastinal paraganglioma has no specific MONDO term; HP:0002668 Paraganglioma included for Phenotype label). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO, not UBERON; anatomical site posterior mediastinum is UBERON:0008822); assay_id left null (targeted NGS panel preserved in assay text). Variant c.81G>T not normalized by variant_normalizer.py because paper does not state transcript reference_sequence. RTX-KG2c check (2026-12-27): 0 direct edges for NCBIGene:4763 -> MONDO:0000448 and NCBIGene:4763 -> HP:0002668. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-27), identifier_lookups.py (ECO:0000180 verified), RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "paraganglioma",
+    "object_id": "MONDO:0000448"
+  },
   "source_tier": "primary",
   "source_quote": "Table II shows that germline heterozygous variants in NF1 (p.Gln27His; c.81G>T) and RET (p.Asn437Lys: c.1311C>G) were found.",
   "bel_notation": null,
@@ -26,11 +48,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "posterior mediastinal paraganglioma",
   "assay": "semiconductor-based next-generation sequencing (Ion Ampliseq Comprehensive Cancer Panel)",
   "variant": {

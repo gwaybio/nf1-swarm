@@ -12,12 +12,34 @@
   "source_year": 2019,
   "source_date": "2019-01-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, 44-year-old man with malignant posterior mediastinal paraganglioma; macrodissected FFPE tumor tissue vs. matched normal liver control). Materials and methods ('Semiconductor-based next-generation sequencing') states: 'Recurrent genomic regions with CNVs were identified using copy numbers greater than 3 and less than 1 for gains and losses, respectively.' Co-occurred with copy number gains encompassing c-kit and RET, losses encompassing FH and SDHB, and germline/somatic point mutations in NF1, RET, and FH.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002668",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, 44-year-old man with malignant posterior mediastinal paraganglioma; macrodissected FFPE tumor tissue vs. matched normal liver control). Materials and methods ('Semiconductor-based next-generation sequencing') states: 'Recurrent genomic regions with CNVs were identified using copy numbers greater than 3 and less than 1 for gains and losses, respectively.' Co-occurred with copy number gains encompassing c-kit and RET, losses encompassing FH and SDHB, and germline/somatic point mutations in NF1, RET, and FH. | Grounded by Otto on 2026-12-27: NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0000448 (paraganglioma; malignant posterior mediastinal paraganglioma has no specific MONDO term; HP:0002668 Paraganglioma included for Phenotype label). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO, not UBERON; anatomical site posterior mediastinum is UBERON:0008822); assay_id left null (targeted NGS CNV workflow preserved in assay text). RTX-KG2c check (2026-12-27): 0 direct edges for NCBIGene:4763 -> MONDO:0000448 and NCBIGene:4763 -> HP:0002668. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-27), identifier_lookups.py (ECO:0000180 verified), RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "paraganglioma",
+    "object_id": "MONDO:0000448"
+  },
   "source_tier": "primary",
   "source_quote": "CNV analysis using sequencing data detected copy number gains encompassing c-kit, NF1, and RET and copy number losses encompassing FH and SDHB.",
   "bel_notation": null,
@@ -26,11 +48,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "posterior mediastinal paraganglioma",
   "assay": "semiconductor-based next-generation sequencing CNV analysis (Ion Reporter software 5.0 tumor-normal workflow)"
 }
