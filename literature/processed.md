@@ -4141,3 +4141,4 @@
 | Hudgi AR et al. (2021) Cureus | 34336521 | 4 | 2026-12-27 | 558133bc, 29b59aef, bd4e04bf, 3eb12473 |
 | Van den Berge et al. (2020) | 33200110 | 2 | 2026-12-27 | f318ca20, a5593459 |
 | Rais G, Maidi M, Rais F (2020) J Med Cases — sporadic non-NF1 intrathoracic right phrenic nerve MPNST case report in a 77-year-old woman (PMC8383559 full text read; no ErratumIn; patient explicitly had no clinical evidence or signs of NF1/Von Recklinghausen disease; no NF1 genetic/molecular testing or primary NF1 biology/outcomes reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 34434380 | 0 | 2026-12-27 | 0 claims |
+| Bogusławska et al. (2022) — Pol Arch Intern Med | 35785935 | 5 | 2026-12-27 | e9e0266a, bacc7f1f, 8fc1c983, 216f1d3d, c2a233a7 |
