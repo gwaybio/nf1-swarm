@@ -4385,3 +4385,4 @@
 | Ganguli MP, Thomas J, Kile MR et al. (2022) — Cureus | 36514670 | 3 | 2026-12-27 | fd9e0c3f, 145453ad, 6b50d711 |
 | Bakhuizen et al. (2023) JAMA Netw Open | 36735256 | 1 | 2026-12-27 | pending_823da3c6 |
 | Woo J, Lee JM, Shim J (2022) Medicine (Baltimore) | 36596051 | 3 | 2026-12-27 | c2b8818a, 14aab1bc, 89702869 |
+| Jia Z, Yang S, Li M et al. (2022) iScience — novel NF2 c.770-784del (p.257-261del) splicing/LLPS mutant in a Han Chinese neurofibromatosis type 2 family and IOMM-Lee/HEK293T/xenograft models (PMC9589172 full text read; no ErratumIn; exclusively about NF2/neurofibromin 2/Merlin and Hippo/LATS/YAP pathway with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, figures, methods, or references; out of scope, 0 NF1 claims) | 36300003 | 0 | 2026-12-27 | 0 claims |
