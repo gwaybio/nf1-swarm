@@ -13,10 +13,26 @@
   "source_date": "2025-12-01",
   "source_quote": "The analysis revealed that: high IFI44 tumors showed NF1 mutation predominance; low IFI44 tumors exhibited frequent IDH1, NOTCH1, and CIC mutations (Figure 4L). These findings were validated in the TCGA cohort (Figure 4M) and align with established molecular classifications, where IDH1 mutations define prognostically favorable subgroups [48].",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10561",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Patients in CGGA_mRNAseq_693 and TCGA (GBM+LGG) were split into high and low IFI44 expression groups by median expression level, and somatic mutation counts were visualized with ComplexHeatmap (Methods, Gene mutation analysis; Results, Figures 4L and 4M). Exact NF1 mutation percentages, group sample sizes, and statistical test p-values for NF1 enrichment were not reported in the text, so evidence_strength is capped at 2.",
+  "notes": "Patients in CGGA_mRNAseq_693 and TCGA (GBM+LGG) were split into high and low IFI44 expression groups by median expression level, and somatic mutation counts were visualized with ComplexHeatmap (Methods, Gene mutation analysis; Results, Figures 4L and 4M). Exact NF1 mutation percentages, group sample sizes, and statistical test p-values for NF1 enrichment were not reported in the text, so evidence_strength is capped at 2. [Otto 2026-12-28] Grounded via SRI Name Resolver + SRI Node Normalizer (nf1_core_cache for NF1): NF1=NCBIGene:4763, IFI44=NCBIGene:10561, glioma=MONDO:0021042, human=NCBITaxon:9606. Left semantic_triple=null (claim-only, DESIGN.md A7) because no predicate in edge_constraints.yaml v2.2 cleanly models expression-stratified somatic mutation predominance (high-IFI44 vs low-IFI44 associated with NF1 mutation predominance in glioma). Left tissue_id unset (tumor identity belongs in MONDO, not UBERON/CL) and assay_id unset (no exact OBI match for ComplexHeatmap cohort mutation visualization). RTX-KG2 check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0021042, NCBIGene:4763|NCBIGene:10561, and NCBIGene:10561|MONDO:0021042.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -28,11 +44,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glioma",
   "assay": "somatic mutation analysis of RNA-seq and genomic cohorts (ComplexHeatmap)"
 }
