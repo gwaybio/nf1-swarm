@@ -4144,3 +4144,4 @@
 | Bogusławska et al. (2022) — Pol Arch Intern Med | 35785935 | 5 | 2026-12-27 | e9e0266a, bacc7f1f, 8fc1c983, 216f1d3d, c2a233a7 |
 | Teasdale S, Reda E (2015) Endocrinol Diabetes Metab Case Rep | 26273474 | 7 | 2026-12-27 | b67c9099, f26c17cb, cc03cab0, b4291fe3, 5fc45802, 69feb157, 9254f0b9 |
 | Takakura et al. (2011) Case Rep Gastroenterol | 21712945 | 5 | 2026-12-27 | 3df0b824, 6641c298, 8327b3dd, 4c5c0517, 5515894d |
+| Stefano PC, Apa SN, Lanoël AM et al. (2016) — An Bras Dermatol | 27192529 | 3 | 2026-12-27 | pending_3c6da6ab, pending_0cf87cd9, pending_27484075 |
