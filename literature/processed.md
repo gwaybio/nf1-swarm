@@ -5167,3 +5167,4 @@
 | Vanoli A et al. (2026) Endocr Pathol | 42730891 | 4 | 2026-12-28 | 4a1592cc, ac58fb39, c10c9bf2, 4f926db1 |
 | Martínez Rueda SC et al. (2026) J Clin Res Pediatr Endocrinol | 41988663 | 2 | 2026-12-28 | 6c980f30, f132a922 |
 | Turtinen et al. (2026) Int J Cancer | 42132347 | 2 | 2026-12-28 | 0fb00283, bf254b73 |
+| Wang J, Xiu J, Battaglin F et al. (2026) — Oncogene | 42436343 | 2 | 2026-12-28 | pending_af1c14a4, pending_1e21f0b2 |
