@@ -8,7 +8,28 @@
   "source_date": "2012-07-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:40303",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71952",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +60,7 @@
   "cell_line": "MPC",
   "assay": "CellTiter 96 AQueous One Solution Cell Proliferation Assay (MTS)",
   "source_quote": "Lovastatin was added 24 h before the combination treatment for 48 h. In MPC cells, we observed a significant additive effect for the combination of 10 μM lovastatin with 50 or 100 nM NVP-BEZ235 (P≤0·001; Fig. 5A and B).",
-  "notes": "Discussion notes 10 μM lovastatin plus 50 nM NVP-BEZ235 reduced MPC cell viability by 95% vs 75% (lovastatin alone) and 78% (NVP-BEZ235 alone)."
+  "notes": "Discussion notes 10 μM lovastatin plus 50 nM NVP-BEZ235 reduced MPC cell viability by 95% vs 75% (lovastatin alone) and 78% (NVP-BEZ235 alone). | Otto grounding (2026-12-28): CURIEs resolved via SRI Name Resolver + SRI Node Normalizer (NVP-AEW541=PUBCHEM.COMPOUND:11476171, NVP-BEZ235/dactolisib=CHEBI:71952, lovastatin=CHEBI:40303, pheochromocytoma=MONDO:0008233, NF1=NCBIGene:4763); context IDs via EBI OLS4 (organism_id=NCBITaxon:10090). cell_type_id left null (tumor identity in MONDO); genotype_id left null (specific MGI allele not stated); cell_line_id left null (MPC has 4 Cellosaurus subclones CVCL_8477-8480 and paper does not specify which; MTT has no Cellosaurus entry). Claim-only (semantic_triple: null): two-drug combination additive viability effect (lovastatin + NVP-BEZ235 vs monotherapy); assay_id=OBI:0003583 (cell viability assay).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0003583"
 }
