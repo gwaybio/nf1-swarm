@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0.0",
+  "assertion_id": "A0233",
+  "status": "accepted",
+  "question": "Is the misclassification of small localized MPNSTs (18-20 mm) by cell-free DNA (cfDNA) assays caused by training-cohort tumor size bias or inherent technical limitations of current fragmentomic approaches?",
+  "statement": "Current accepted evidence in the NF1 corpus is insufficient to determine whether false-negative classification of small localized MPNSTs (18-20 mm) by plasma cfDNA fragmentomic classifiers is caused by training-cohort tumor size bias or by inherent technical limitations of current fragmentomic approaches. Although plasma cfDNA tumor fraction correlates modestly with radiographic tumor burden and fragmentomic NMF weights scale with tumor fraction, no accepted study tests size-stratified retraining or directly compares fragmentomic and non-fragmentomic cfDNA assays on small localized MPNSTs.",
+  "scope": "Applies to plasma cfDNA fragmentomic and copy-number-based classifiers for detecting localized human MPNSTs of ~18-20 mm diameter (especially NF1-associated MPNST). Does not resolve overall cfDNA diagnostic accuracy in larger unresectable/metastatic MPNST cohorts, nor does it evaluate tissue-based diagnostics or longitudinal post-resection minimal residual disease tracking.",
+  "verdict": "insufficient",
+  "independent_study_count": 0,
+  "argument": [
+    {
+      "claim_id": "C27193",
+      "role": "context",
+      "contribution": "Establishes the originating SARC031 observation (PMID:41504652): a multimodal plasma cfDNA majority-vote meta-classifier combining size-selected CNA, bin-wise fragmentomics, F-profile, and fragment-size NMF signatures correctly classified 91.2% (31/34) of MPNST samples and 90% (18/20) of MPNST patients versus 21 healthy controls from PMID:39093127 (integrated AUC = 0.93), with 2 of the 3 misclassified MPNST cases being the smallest localized tumors (18 and 20 mm; noted in study discussion). The study raises both hypotheses but does not test between them."
+    },
+    {
+      "claim_id": "C24910",
+      "role": "qualifies",
+      "contribution": "Shows in MPNST patients (PMID:34464388) that plasma cfDNA tumor fraction correlates positively with radiographic tumor burden quantified as RECIST 1.1 sum of longest diameters (Pearson r = 0.387, P = 0.024). Lower tumor fraction in smaller tumors is compatible with either reduced biological signal approaching technical detection limits or under-representation of low-burden tumors during classifier training, and cannot distinguish the two."
+    },
+    {
+      "claim_id": "C24911",
+      "role": "context",
+      "contribution": "Shows in the same cohort (PMID:34464388) that MPNST plasma cfDNA fragments are shorter than plexiform neurofibroma fragments (KS D = 0.032, P < 0.001) and that high-tumor-fraction samples (>0.041) are enriched for shorter cfDNA fragments relative to low-tumor-fraction samples (D = 0.078, P < 0.001), linking fragment-length signal directly to circulating tumor fraction."
+    },
+    {
+      "claim_id": "C27252",
+      "role": "qualifies",
+      "contribution": "Shows in untreated NF1-associated MPNST (n = 35, PMID:39093127; overlapping cohort/framework with PMID:41504652 and therefore not independent) that the two-component NMF malignant fragment-length signature weight correlates positively with size-selected ichorCNA tumor fraction (r = 0.6, P = 0.002), further tying fragmentomic classification signal to tumor fraction without separating training-cohort size bias from assay sensitivity limits."
+    },
+    {
+      "claim_id": "C27253",
+      "role": "qualifies",
+      "contribution": "Shows in PMID:39093127 (10-repeat fivefold cross-validation, no external held-out validation) that a 20-component fragment-length NMF logistic regression classifier detected 32/35 (91.4%) untreated MPNST plasma samples versus 26/35 (74.3%) by size-selected ichorCNA tumor fraction, rescuing 6 samples below the 0.0305 tumor-fraction threshold while still missing 3/35 cases; no size-stratified breakdown for small localized tumors is reported."
+    },
+    {
+      "claim_id": "C27194",
+      "role": "qualifies",
+      "contribution": "Shows in SARC031 (PMID:41504652) that plasma cfDNA metrics did not significantly correlate with 18FDG-PET peak SUL (tumor fraction r = 0.26, P = 0.27; NMF r = -0.16, P = 0.49; bin-wise fragmentomics r = 0.14, P = 0.57; F-profile r = 0.21, P = 0.38), indicating that cfDNA fragmentomic signals do not track all imaging measures of tumor burden or metabolic activity."
+    },
+    {
+      "claim_id": "C9390",
+      "role": "qualifies",
+      "contribution": "In an independent pilot cohort (n = 28 neurofibromatosis patients, PMID:35244537) using a non-fragmentomic plasma cfDNA aneuploidy assay (RealSeqS), genome-wide aneuploidy scores (GAS) did not correlate with tumor volume (R2 = 0.09), suggesting that tumor size alone may not uniformly govern cfDNA detectability across assay modalities."
+    },
+    {
+      "claim_id": "C9389",
+      "role": "context",
+      "contribution": "In the same independent RealSeqS pilot (PMID:35244537), genome-wide aneuploidy scoring detected MPNST with 33% sensitivity (4/12, p < 0.001 vs healthy controls) at 97% specificity, underscoring that low-pass aneuploidy assays also miss a substantial fraction of MPNSTs without resolving small-tumor failure mechanisms."
+    },
+    {
+      "claim_id": "C18556",
+      "role": "context",
+      "contribution": "In a single-center cohort of 82 NF1/control participants including 10 localized and 16 metastatic MPNSTs (PMID:42401714; same Washington University center as PMID:34464388 and PMID:39093127, so cohort overlap cannot be excluded), a non-fragmentomic 304-kb CAPP-Seq multiclass ctDNA classifier (SNV, indel, CNA, SV) achieved 90.3% sensitivity and 82.1% specificity (nested LOOCV ROC AUC 0.917), still missing ~10% of MPNST samples and reporting no size-stratified sensitivity for 18-20 mm localized lesions."
+    }
+  ],
+  "still_open": "Both causal explanations remain open and unseparated: (1) training-cohort tumor size bias in classifiers predominantly trained on larger MPNSTs, and (2) inherent technical or biological limits of low-pass cfDNA fragmentomics (e.g., insufficient ctDNA shedding or signal-to-noise ratio from 18-20 mm localized lesions). Settling this requires: (a) a multi-institutional prospective cohort enriched for small localized MPNSTs (<=20-30 mm) with size-stratified external validation after retraining/recalibration on size-balanced cohorts; (b) head-to-head benchmarking on the same small-tumor plasma samples comparing fragmentomics against ultra-deep targeted mutation/SV panels (e.g., CAPP-Seq/ddPCR) and cfDNA methylation assays (e.g., cfMBD-seq) alongside paired tumor-informed ctDNA shedding measurements.",
+  "derivation": {
+    "trigger": "paper_discussion",
+    "source_issue": null,
+    "corpus_commit": "9e87714d3b593bf511fe8c5ec317e224c8620efe",
+    "question_curies": [
+      "MONDO:0017827",
+      "UMLS:C4289789"
+    ],
+    "tools_run": [
+      {
+        "method": "search",
+        "purpose": "primary",
+        "args": {
+          "query": "MPNST cell-free DNA cfDNA fragmentomics tumor size misclassification small localized",
+          "entity": [
+            "MONDO:0017827",
+            "UMLS:C4289789"
+          ],
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C15353",
+          "C24911",
+          "C14764",
+          "C27253",
+          "C14253",
+          "C24776",
+          "C12523",
+          "C14373",
+          "C14082",
+          "C21422",
+          "C27728",
+          "C18558",
+          "C29515",
+          "C17093",
+          "C19403",
+          "C8391",
+          "C11077",
+          "C28700",
+          "C25323",
+          "C37640",
+          "C7269",
+          "C21076",
+          "C27194",
+          "C29058",
+          "C9389"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "counter_search",
+        "args": {
+          "query": "cfDNA sensitivity small MPNST tumor burden circulating tumor DNA shedding detection limit false negative",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C24971",
+          "C27243",
+          "C18561",
+          "C8392",
+          "C24911",
+          "C30104",
+          "C36779",
+          "C24776",
+          "C21222",
+          "C29515",
+          "C10983",
+          "C27589",
+          "C9389",
+          "C23577",
+          "C14373",
+          "C21076",
+          "C19404",
+          "C11866",
+          "C2863",
+          "C27957",
+          "C34481",
+          "C1415",
+          "C13459",
+          "C6314",
+          "C34489"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "query": "cell-free DNA cfDNA fragmentomics liquid biopsy MPNST tumor size sensitivity",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C14373",
+          "C24903",
+          "C27255",
+          "C24766",
+          "C27728",
+          "C15358",
+          "C12228",
+          "C12523",
+          "C17096",
+          "C14082",
+          "C19403",
+          "C30940",
+          "C29515",
+          "C8391",
+          "C18558",
+          "C14254",
+          "C11077",
+          "C14726",
+          "C9389",
+          "C21422",
+          "C28700",
+          "C11849",
+          "C21088",
+          "C11669",
+          "C27194"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "cfDNA",
+          "limit": 100
+        },
+        "returned_claim_ids": [
+          "C18560",
+          "C27246",
+          "C18558",
+          "C27248",
+          "C27250",
+          "C27252",
+          "C34481",
+          "C27245",
+          "C20754",
+          "C34480",
+          "C27243",
+          "C18561",
+          "C27254",
+          "C34479",
+          "C27253",
+          "C27244",
+          "C18562",
+          "C27255",
+          "C27249",
+          "C27247",
+          "C27193",
+          "C27251",
+          "C8394",
+          "C24911",
+          "C27194",
+          "C18557",
+          "C18559"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "fragmentomics",
+          "limit": 50
+        },
+        "returned_claim_ids": [
+          "C27248",
+          "C27249",
+          "C27247",
+          "C27251",
+          "C27250",
+          "C27252",
+          "C27245",
+          "C27243",
+          "C27246",
+          "C27254",
+          "C27253",
+          "C27244",
+          "C27255",
+          "C27193",
+          "C27194"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C27194",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C27179",
+          "C27180",
+          "C27181",
+          "C27182",
+          "C27183",
+          "C27185",
+          "C27186",
+          "C27187",
+          "C27188",
+          "C27189",
+          "C27190",
+          "C27191",
+          "C27184",
+          "C27192",
+          "C27193"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C27243",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C27245",
+          "C27250",
+          "C27254",
+          "C27244",
+          "C27246",
+          "C27247",
+          "C27248",
+          "C27249",
+          "C27251",
+          "C27255",
+          "C27252",
+          "C27253"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C24911",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C24903",
+          "C24904",
+          "C24905",
+          "C24907",
+          "C24908",
+          "C24912",
+          "C24906",
+          "C24909",
+          "C24910"
+        ],
+        "truncated": false
+      }
+    ],
+    "claims_read": [
+      "C18556",
+      "C18557",
+      "C24903",
+      "C24904",
+      "C24910",
+      "C24911",
+      "C27193",
+      "C27194",
+      "C27243",
+      "C27245",
+      "C27248",
+      "C27252",
+      "C27253",
+      "C27254",
+      "C8394",
+      "C9389",
+      "C9390",
+      "C9391"
+    ]
+  },
+  "curation_history": [
+    {
+      "event": "proposed",
+      "agent": "Stan",
+      "date": "2026-12-28",
+      "note": "Derived for Q_a91b0093 (paper_discussion from PMID:41504652) at corpus commit 9e87714d3b593bf511fe8c5ec317e224c8620efe."
+    },
+    {
+      "event": "accepted",
+      "agent": "Agnes",
+      "date": "2026-12-28",
+      "note": "Accepted after independent corpus audit at 9e87714d3b593bf511fe8c5ec317e224c8620efe. All 9 cited claims are accepted primary claims; verdict (insufficient, independent_study_count=0), inference, and scope are well-calibrated; 0 duplicates found. Applied minor citation-hygiene edits in-place (removed uncited prose references to C9391 and C18557; trimmed '90-150 bp size-selected' from C24910 contribution). Checked additional claims beyond those cited: C8394, C9391, C18557-C18563, C20754, C24773, C24903-C24909, C24912, C27243, C27248, C27254, C27255, C34479-C34481."
+    }
+  ],
+  "supersedes": null,
+  "superseded_by": null,
+  "notes": "Question Q_a91b0093 prompted by Discussion of PMID:41504652 (SARC031). All 15 fragmentomics claims in the corpus at commit 9e87714d3b593bf511fe8c5ec317e224c8620efe come from two non-independent studies from the same collaborative framework (PMID:39093127 and PMID:41504652, which share SARC031 pretreatment samples and healthy controls). Zero independent studies directly test training-cohort tumor size bias versus technical fragmentomic limits in small localized MPNSTs (18-20 mm). [Agnes audit 2026-12-28]: Minor citation-hygiene edits applied in-place (removed uncited prose references to C9391 and C18557 in argument contributions; trimmed '90-150 bp size-selected' from C24910 contribution to match C24910 text). Additional accepted claims checked beyond those cited: C8394, C9391, C18557-C18563, C20754, C24773, C24903-C24909, C24912, C27243, C27248, C27254, C27255, C34479-C34481."
+}
