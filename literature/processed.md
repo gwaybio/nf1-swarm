@@ -4598,3 +4598,4 @@
 | Hannah-Shmouni F, Stratakis CA (2018) | 30555957 | 2 | 2026-12-27 | pending_a7b19f40, pending_fb1252d9 |
 | Kim DH, Lee JS, Shin JW et al. (2018) | 30466240 | 3 | 2026-12-27 | 7f725cae, 068774d2, 34a645af |
 | Chiang et al. (2019) Neuro-Oncology | 30726976 | 1 | 2026-12-27 | pending_7fe02d31 |
+| Hildreth A, Valasek MA, Thung I et al. (2018) Case Rep Genet — non-NF1 case report of a 14-year-old female with biallelic mismatch repair deficiency (BMMRD; biallelic pathogenic PMS2 variants c.137G>T [p.S46I] and c.1831dupA) presenting with invasive colorectal adenocarcinoma and tubular adenomas (PMC6092986 full text read; no ErratumIn; zero NF1 patients, NF1 diagnostic features [explicitly lacked cafe-au-lait macules], NF1 genetic testing, or primary NF1 biology/clinical outcomes — neurofibromatosis-1 mentioned only in passing in Abstract and Introduction background on BMMRD differential diagnosis; out of scope, 0 NF1 claims) | 30155321 | 0 | 2026-12-27 | 0 claims |
