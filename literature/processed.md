@@ -5244,3 +5244,4 @@
 | Yu et al. (2025) Cell Commun Signal | 41469709 | 1 | 2026-12-28 | pending_60cfb918 |
 | Zhang Y, Xu J, Kumar ST et al. (2025) Biomolecules — multi-omics (ATAC-seq, RNA-seq, 4D-microDIA proteomics) study of intramuscular fat deposition and meat tenderness in Songliao black and Leixiang pigs (PMC12730270 full text read; no ErratumIn; NF1-halfsite/NFI homonym false positive — predicted ATAC-seq motif 'NF1-halfsite' / 'NF1-HALLSITE' refers to Nuclear Factor I [NFI] transcription factor binding sites, though authors conflated it in Discussion by citing neurofibromin structure paper Naschberger et al. 2021 Nature [PMID:34707297]; zero NF1 patients, models, neurofibromin-1 biology, or NF1 clinical outcomes; out of scope, 0 NF1 claims) | 41463391 | 0 | 2026-12-28 | 0 claims |
 | Nannini et al. (2025) Sci Rep | 41407759 | 2 | 2026-12-28 | e8f3ce46, bcf06177 |
+| Liu et al. (2025) eLife | 41400463 | 1 | 2026-12-28 | pending_c66c15bd |
