@@ -1,4 +1,4 @@
-"""Unit tests for scripts/close_graphed_issues.py and live --apply hook in scripts/build_graph.py."""
+"""Unit tests for scripts/close_graphed_issues.py."""
 from __future__ import annotations
 
 import importlib.util
@@ -17,7 +17,6 @@ def _load(name: str, rel_path: str):
 
 
 C = _load("close_graphed_issues", "scripts/close_graphed_issues.py")
-B = _load("build_graph", "scripts/build_graph.py")
 
 
 def test_select_closable_issues_strictly_filters_dirk_accepted_and_no_pending():
@@ -94,55 +93,6 @@ def test_close_graphed_issues_apply_closes_and_formats_comment(tmp_path: Path, m
     assert comment.startswith("[Kim] STATUS: CLOSED")
     assert "PMID:12345678" in comment
     assert "@" not in comment
-
-
-def test_build_graph_only_autocloses_on_live_apply(monkeypatch):
-    autoclose_calls = []
-    monkeypatch.setattr(B, "load_inputs", lambda: {})
-    monkeypatch.setattr(B, "make_plan", lambda inp: {"claims": [], "seed_files": [], "edges": [], "publications": {"11111111": {}}})
-    monkeypatch.setattr(B, "apply_plan", lambda tx, plan: {"names": {"seed": 0, "table": 0, "id only": []}})
-    monkeypatch.setattr(B, "verify", lambda tx, plan: [("ok", True, "")])
-    monkeypatch.setattr(B, "counts", lambda tx: {"total": {"nodes": 0, "edges": 0}})
-    monkeypatch.setattr(B, "print_report", lambda *a: None)
-    monkeypatch.setattr(B, "_autoclose_graphed_issues", lambda pmids: autoclose_calls.append(pmids))
-
-    class _Tx:
-        def commit(self): pass
-        def rollback(self): pass
-
-    class _Session:
-        def __enter__(self): return self
-        def __exit__(self, *a): pass
-        def begin_transaction(self): return _Tx()
-
-    class _Driver:
-        def session(self): return _Session()
-
-    # 1. Scratch port --apply --close-issues -> no autoclose
-    monkeypatch.setenv("NEO4J_URI", "bolt://localhost:7688")
-    monkeypatch.delenv("NF1_BUILD_LIVE", raising=False)
-    monkeypatch.setattr(B, "connect", lambda: (_Driver(), "bolt://localhost:7688"))
-    assert B.main(["--apply", "--close-issues"]) == 0
-    assert autoclose_calls == []
-
-    # 2. Live port dry run -> no autoclose
-    monkeypatch.setenv("NEO4J_URI", "bolt://localhost:7687")
-    monkeypatch.setenv("NF1_BUILD_LIVE", "1")
-    monkeypatch.setattr(B, "connect", lambda: (_Driver(), "bolt://localhost:7687"))
-    assert B.main([]) == 0
-    assert autoclose_calls == []
-
-    # 3. Live port --apply (default) -> no autoclose (decoupled to daily-health CI)
-    assert B.main(["--apply"]) == 0
-    assert autoclose_calls == []
-
-    # 4. Live port --apply --no-close-issues (backward-compatible no-op) -> no autoclose
-    assert B.main(["--apply", "--no-close-issues"]) == 0
-    assert autoclose_calls == []
-
-    # 5. Live port --apply --close-issues -> opt-in autoclose of built_pmids
-    assert B.main(["--apply", "--close-issues"]) == 0
-    assert autoclose_calls == [{"11111111"}]
 
 
 def test_close_graphed_issues_parallel_deterministic_order_and_error_handling(tmp_path: Path, monkeypatch):

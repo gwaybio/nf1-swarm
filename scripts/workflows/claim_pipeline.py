@@ -1,7 +1,7 @@
 """Antigravity `run_workflow` script: hands-off multi-paper NF1 claim extraction pipeline.
 
 Runs waves of `Dirk -> Otto -> [Archie] -> Rey` up to `max_papers` without bloating
-any coordinator context window and WITHOUT touching the live Neo4j graph (Kim is
+any coordinator context window and WITHOUT touching the LadybugDB knowledge graph (Kim is
 never invoked; live graph writes remain held per issue #180).
 
 Invoke from Antigravity via `run_workflow`:

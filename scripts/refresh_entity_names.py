@@ -4,7 +4,7 @@
 WHY:
   Claims reference biological entities by canonical CURIEs (e.g., NCBIGene:4763, HP:0000957,
   CHEBI:90227, CVCL_0030). Without a populated entity_names.csv, newly extracted entities enter
-  Neo4j, LadybugDB, README plots, and the MCP oracle as bare CURIEs ("id only").
+  LadybugDB, README plots, and the MCP oracle as bare CURIEs ("id only").
 
 WHAT:
   * Reuses load_inputs(validate=False) and make_plan() from scripts/build_graph.py (plus seed
@@ -20,7 +20,7 @@ WHAT:
 
 WHAT IT DELIBERATELY DOES NOT DO:
   * Does not overwrite existing names in entity_names.csv or modify seed Cypher files.
-  * Does not touch Neo4j, LadybugDB, or claim JSON files.
+  * Does not touch LadybugDB or claim JSON files.
   * Never crashes on transient external API failures: logs a warning and writes whatever resolved.
 
 USAGE:

@@ -4,7 +4,7 @@ Hands-off multi-paper NF1 claim extraction orchestrated in Python via Antigravit
 
 ## What It Does
 
-Runs a continuous sliding worker pool of **`Dirk -> Otto -> [Archie] -> Rey`** (`concurrency` parallel slots, immediately pulling the next paper as soon as any slot finishes) up to `max_papers` without bloating any coordinator LLM context window and **without writing to the derived knowledge graphs** (Kim is never called; LadybugDB and Neo4j rebuilds remain separate PI-approved steps):
+Runs a continuous sliding worker pool of **`Dirk -> Otto -> [Archie] -> Rey`** (`concurrency` parallel slots, immediately pulling the next paper as soon as any slot finishes) up to `max_papers` without bloating any coordinator LLM context window and **without writing to the derived knowledge graph** (Kim is never called; LadybugDB rebuilds remain separate PI-approved steps):
 
 1. **Continuous queue selection:** `scripts/claim_pipeline_queue.py list-ready` refills a shared queue of open, unprocessed `[DIRK]` GitHub issues (OA/PMC-ready by default, or an explicit `issues` list) with PMID-level deduplication (`seen_pmids`) across both `list-ready` and live queue refreshes so duplicate open issues for the same PMID are never dispatched concurrently.
 2. **Per-paper isolated pipeline** (wrapped in `try/except` so one failure never stops the wave):
@@ -20,7 +20,7 @@ Runs a continuous sliding worker pool of **`Dirk -> Otto -> [Archie] -> Rey`** (
 ## Prerequisites
 
 1. **Antigravity permissions:** Enable **Global Turbo** in Antigravity Settings before unattended runs. Under sandboxed `Request Review`, background subagents time out after 60s when creating sibling worktrees (`~/repos/nf1-swarm-*`), pushing over SSH, or hitting NCBI/OLS4/GitHub APIs. Repo-level hooks (`scripts/refuse_main_push.sh`, `scripts/enforce_coauthor.sh`) and claim validators remain active in Turbo.
-2. **Environment:** No Neo4j connection is required during extraction/curation — `scripts/reserve_claim_id.py` allocates atomic `C####+` / `R####+` IDs via a shared `flock`-guarded local counter under `<git-common-dir>` floored to `origin/main`. Set `NCBI_API_KEY` if available to raise PubMed E-utilities throughput from 3 req/s to 10 req/s.
+2. **Environment:** No external database connection is required during extraction/curation — `scripts/reserve_claim_id.py` allocates atomic `C####+` / `R####+` IDs via a shared `flock`-guarded local counter under `<git-common-dir>` floored to `origin/main`. Set `NCBI_API_KEY` if available to raise PubMed E-utilities throughput from 3 req/s to 10 req/s.
 3. **Shared checkout:** Confirm `/home/gway/repos/nf1-swarm` is on `main` and synced with `origin/main`.
 4. **Model choice:** Use your strongest reasoning model (e.g. Gemini 4 Neon High / Pro tier) and let `run_workflow` inherit it—fresh per-stage conversations keep context clean without dropping down to Flash for scientific extraction/grounding/curation.
 5. **Recommended local CLI tools:** Alongside `git`, `uv`, and `gh`, installing `ripgrep` (`rg`), `jq`, `poppler-utils` (`pdftotext`/`pdftoppm`), and `tesseract-ocr` (`tesseract`) avoids wasted shell fallback turns and enables local PDF extraction/OCR for scanned paywalled papers:
@@ -106,7 +106,7 @@ First unattended smoke test (`run_id: 20261210T193840Z_ed24bd`, `68b5377 -> 8295
 ### Operational Notes
 
 - **Recommended concurrency (`4–6`, up to ~`8` max):**
-  - Git and Neo4j are not the bottleneck; **NCBI E-utilities** caps requests at **3 req/s** without an `NCBI_API_KEY` (10 req/s with a free key), and EBI OLS4 / SRI Node Normalizer throttle bursty traffic above ~6–8 concurrent Ottos.
+  - Git and LadybugDB are not the bottleneck; **NCBI E-utilities** caps requests at **3 req/s** without an `NCBI_API_KEY` (10 req/s with a free key), and EBI OLS4 / SRI Node Normalizer throttle bursty traffic above ~6–8 concurrent Ottos.
   - Use **`concurrency=4` or `5`** without `NCBI_API_KEY`, or **`6–8`** with `NCBI_API_KEY` set.
 - **Fresh `origin/main` + local union deduplication (`--no-fetch`):**
   - Because the shared checkout syncs on a 5-minute cron while parallel workers push directly to `origin/main`, `list-ready`, `dedup-check`, and `queue-cited` run a best-effort `git fetch origin main` and **union `origin/main` with local files** (`claims/`, `literature/processed.md`, `literature/queue.md`) so recently processed PMIDs are never re-dispatched or re-queued.

@@ -56,7 +56,7 @@ jobs:
                   ;;
               esac
               case "$f" in
-                knowledge-graph/*|scripts/build_graph.py|.neo4j-version|scientific-governance/required-graph-assertions/*)
+                knowledge-graph/*|scripts/build_ladybug.py|scripts/build_graph.py|scientific-governance/required-graph-assertions/*)
                   graph_or_seeds=true
                   ;;
               esac
@@ -113,9 +113,9 @@ jobs:
           needs.changes.outputs.code_or_specs == 'true' ||
           needs.changes.outputs.graph_or_seeds == 'true'
         run: |
-          uv run --extra dev --extra ladybug --extra mcp pytest tests/test_build_ladybug.py tests/test_mcp_oracle.py -q
-          uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1_ci.lbug --no-validate
-          uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1_ci.lbug --check --no-validate
+          uv run --extra dev --extra mcp pytest tests/test_build_ladybug.py tests/test_mcp_oracle.py -q
+          uv run python scripts/build_ladybug.py --output /tmp/nf1_ci.lbug --no-validate
+          uv run python scripts/build_ladybug.py --output /tmp/nf1_ci.lbug --check --no-validate
           rm -f /tmp/nf1_ci.lbug /tmp/nf1_ci.lbug.*
 
       - name: Validate pending claims
@@ -211,102 +211,3 @@ jobs:
           curl -s -X POST "$WEBHOOK" \
             -H 'Content-Type: application/json' \
             -d "{\"content\": \"CI validate failed (claim_validator / schema check)\nRun: ${RUN_URL}\"}"
-
-  graph-health:
-    name: Graph assertions
-    needs: changes
-    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.graph_or_seeds == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: ci-graph-${{ github.ref }}
-      cancel-in-progress: true
-    env:
-      NEO4J_URI: bolt://localhost:7687
-      NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Read Neo4j version
-        # .neo4j-version is the single source of truth for the server version.
-        # services: image tags can't use env vars, so we start Neo4j manually.
-        run: echo "NEO4J_VERSION=$(cat .neo4j-version)" >> "$GITHUB_ENV"
-
-      - name: Cache Neo4j Docker image
-        id: cache-neo4j
-        uses: actions/cache@v6
-        with:
-          path: /tmp/neo4j-image.tar
-          key: neo4j-${{ env.NEO4J_VERSION }}-community
-
-      - name: Load or pull Neo4j image
-        run: |
-          if [ -f /tmp/neo4j-image.tar ]; then
-            echo "Loading Neo4j image from cache..."
-            docker load -i /tmp/neo4j-image.tar
-          else
-            echo "Pulling Neo4j image..."
-            docker pull neo4j:${{ env.NEO4J_VERSION }}-community
-            docker save neo4j:${{ env.NEO4J_VERSION }}-community -o /tmp/neo4j-image.tar
-          fi
-
-      - name: Start Neo4j
-        run: |
-          docker run -d --name neo4j \
-            -p 7687:7687 -p 7474:7474 \
-            -e NEO4J_AUTH=neo4j/${{ secrets.NEO4J_PASSWORD }} \
-            -e NEO4J_PLUGINS='["apoc"]' \
-            neo4j:${{ env.NEO4J_VERSION }}-community
-          echo "Waiting for Neo4j..."
-          for i in $(seq 1 30); do
-            docker exec neo4j cypher-shell -u neo4j -p "${{ secrets.NEO4J_PASSWORD }}" "RETURN 1" 2>/dev/null && echo "ready" && break
-            sleep 3
-          done
-
-      - uses: astral-sh/setup-uv@v7
-        with:
-          enable-cache: true
-
-      - name: Install dependencies
-        run: uv sync
-
-      - name: Bootstrap graph
-        env:
-          NF1_BUILD_LIVE: "1"   # the builder refuses port 7687 without it; this container is a throwaway
-        run: |
-          uv run python scripts/build_graph.py --apply --schema --no-close-issues
-
-      - name: Verify reserve_claim_id (APOC)
-        run: |
-          uv run python - << 'EOF'
-          import os
-          from neo4j import GraphDatabase
-          from scripts.reserve_claim_id import next_claim_id
-          d = GraphDatabase.driver(os.environ["NEO4J_URI"], auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
-          with d.session() as s:
-              before = s.run("MATCH (c:Counter {name: 'claim_id'}) RETURN c.value AS v").single()["v"]
-              cid = next_claim_id(s)
-              assert cid == f"C{before + 1:04d}", f"expected C{before + 1:04d}, got {cid}"
-              cid2 = next_claim_id(s)
-              assert cid2 == f"C{before + 2:04d}", f"expected C{before + 2:04d}, got {cid2}"
-              s.run("MATCH (c:Counter {name: 'claim_id'}) SET c.value = $before", before=before)
-          d.close()
-          print("reserve_claim_id end-to-end OK (apoc.lock.nodes succeeded)")
-          EOF
-
-      - name: Run graph assertions
-        run: uv run python scientific-governance/claim-validation-harness/approval_checker.py
-
-      - name: Run full test harness
-        run: uv run python scientific-governance/claim-validation-harness/claim_validator.py && uv run python scientific-governance/claim-validation-harness/approval_checker.py
-
-      - name: Notify Discord on failure
-        if: failure()
-        env:
-          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          curl -s -X POST "$WEBHOOK" \
-            -H 'Content-Type: application/json' \
-            -d "{\"content\": \"CI graph-health failed (approval_checker / graph assertions)\nRun: ${RUN_URL}\"}"

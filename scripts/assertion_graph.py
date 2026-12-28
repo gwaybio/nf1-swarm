@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Shared deterministic Assertion graph compiler & parity traversal helpers (H6).
+"""Deterministic Assertion graph compiler & Cypher traversal helpers for LadybugDB (H6).
 
-Compiles accepted Assertions from `assertions/accepted/*.json` into equivalent logical
-nodes and relationships in both LadybugDB (primary) and Neo4j (secondary mirror):
+Compiles accepted Assertions from `assertions/accepted/*.json` into nodes and relationships
+in LadybugDB:
 
   - Node:  (:Assertion {id, question, statement, scope, verdict, independent_study_count, status, corpus_commit})
   - Edge:  (:Assertion)-[:CITES_CLAIM {role, contribution}]->(:Claim)
@@ -11,8 +11,6 @@ nodes and relationships in both LadybugDB (primary) and Neo4j (secondary mirror)
 Design invariant (#5650 H6):
   - Never duplicates biological triples; Assertions connect strictly to Claim nodes.
   - Works identically for triple-bearing and claim-only claims.
-  - Identical Cypher queries yield equivalent logical IDs, roles, and source paths on both
-    LadybugDB and Neo4j.
 """
 
 from __future__ import annotations
@@ -37,7 +35,7 @@ def load_accepted_assertions(assertions_dir: Path = DEFAULT_ASSERTIONS_ACCEPTED)
 
 
 def make_assertion_plan(assertions: list[dict]) -> dict:
-    """Build a database-agnostic compilation plan for both LadybugDB and Neo4j."""
+    """Build a deterministic Assertion compilation plan for LadybugDB."""
     nodes: list[dict] = []
     cites_edges: list[dict] = []
     supersedes_edges: list[dict] = []
@@ -118,41 +116,7 @@ def apply_assertion_plan_ladybug(conn, plan: dict) -> dict[str, int]:
     }
 
 
-def apply_assertion_plan_neo4j(tx, plan: dict) -> dict[str, int]:
-    """Load the exact same Assertion plan into Neo4j inside an open transaction."""
-    if not plan["nodes"]:
-        return {"assertions": 0, "cites_claim": 0, "supersedes": 0}
-
-    tx.run(
-        "UNWIND $rows AS row "
-        "MERGE (a:Assertion {id: row.id}) "
-        "SET a.question = row.question, a.statement = row.statement, a.scope = row.scope, "
-        "a.verdict = row.verdict, a.independent_study_count = row.independent_study_count, "
-        "a.status = row.status, a.corpus_commit = row.corpus_commit",
-        rows=plan["nodes"],
-    )
-    if plan["cites_edges"]:
-        tx.run(
-            "UNWIND $rows AS row "
-            "MATCH (a:Assertion {id: row.assertion_id}), (c:Claim {claim_id: row.claim_id}) "
-            "CREATE (a)-[:CITES_CLAIM {role: row.role, contribution: row.contribution}]->(c)",
-            rows=plan["cites_edges"],
-        )
-    if plan["supersedes_edges"]:
-        tx.run(
-            "UNWIND $rows AS row "
-            "MATCH (a:Assertion {id: row.newer_id}), (b:Assertion {id: row.older_id}) "
-            "CREATE (a)-[:SUPERSEDES]->(b)",
-            rows=plan["supersedes_edges"],
-        )
-    return {
-        "assertions": len(plan["nodes"]),
-        "cites_claim": len(plan["cites_edges"]),
-        "supersedes": len(plan["supersedes_edges"]),
-    }
-
-
-# Equivalent Cypher traversal queries valid on BOTH LadybugDB and Neo4j (H6 parity contract)
+# Parameterized Cypher traversal queries for LadybugDB (H6)
 CYPHER_ASSERTIONS_FOR_ENTITY = (
     "MATCH (a:Assertion)-[r:CITES_CLAIM]->(c:Claim)-[:HAS_SUBJECT|HAS_OBJECT]->(e {id: $entity_id}) "
     "RETURN DISTINCT a.id AS assertion_id, a.verdict AS verdict, a.status AS status, "

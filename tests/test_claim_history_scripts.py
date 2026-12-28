@@ -1,7 +1,7 @@
 """accept_claim, reject_claim and resurrect_claim write the curation_history events of DESIGN.md A4.
 
 Run:  uv run --extra dev pytest tests/test_claim_history_scripts.py -q
-Self-contained: a tmp claims tree and a fake Neo4j session.
+Self-contained: a tmp claims tree and an ignored legacy session arg.
 """
 import importlib.util
 import json

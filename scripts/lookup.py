@@ -7,7 +7,7 @@ without loading GitHub issues or large markdown files into context.
 Output is compact JSON — a few hundred bytes.
 
 The DB is auto-rebuilt if missing or stale (commit hash mismatch).
-Claim data lives in Neo4j, not here.
+Claim data lives in `claims/` and LadybugDB, not here.
 
 Usage:
     uv run python scripts/lookup.py --pmid 32187457

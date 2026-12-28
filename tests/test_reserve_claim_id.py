@@ -3,7 +3,7 @@
 Covers:
   - scripts/reserve_claim_id.py (format_claim_id, next_claim_id, accept_claim, reject_claim, resurrect_claim)
   - Floor initialization from existing C####+ / R####+ files and resurrected_from
-  - Zero Neo4j dependency (session=None and backward-compatible ignored session)
+  - Zero external database dependency (session=None and backward-compatible ignored session)
   - Concurrent accept_claim / reject_claim calls across threads and processes (zero collisions, strict monotonicity)
 
 Run:  uv run --extra dev pytest tests/test_reserve_claim_id.py -q
@@ -30,10 +30,10 @@ rci = _load("reserve_claim_id_script", "scripts/reserve_claim_id.py")
 
 
 class UnusedSession:
-    """Fails if anything tries to execute a Neo4j query."""
+    """Fails if anything tries to execute a query on an ignored legacy session."""
 
     def run(self, *args, **kwargs):
-        raise AssertionError("Neo4j session should not be called by local counter")
+        raise AssertionError("Legacy session argument should not be called by local counter")
 
 
 @pytest.fixture
@@ -107,8 +107,7 @@ def test_counter_path_isolated_in_tmp_tree(tree):
     assert lock_path.parent == tree
 
 
-def test_next_claim_id_session_none_and_ignored_legacy_session(tree, monkeypatch):
-    monkeypatch.delenv("NEO4J_PASSWORD", raising=False)
+def test_next_claim_id_session_none_and_ignored_legacy_session(tree):
     assert rci.next_claim_id() == "C0001"
     assert rci.next_claim_id(None) == "C0002"
     assert rci.next_claim_id(UnusedSession()) == "C0003"

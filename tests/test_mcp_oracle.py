@@ -1,7 +1,7 @@
 """Unit and integration tests for scripts/mcp_oracle.py (issue #1674).
 
 Run:
-  uv run --extra dev --extra ladybug --extra mcp pytest tests/test_mcp_oracle.py -q
+  uv run --extra dev --extra mcp pytest tests/test_mcp_oracle.py -q
 """
 from __future__ import annotations
 
@@ -78,58 +78,6 @@ def test_load_governance_schema_is_dynamic():
     assert "claim_text" in schema["claim_properties"]["required"]
 
 
-def test_neo4j_backend_requires_env_vars_and_uses_execute_read(monkeypatch):
-    schema = MO.load_governance_schema(ROOT)
-    monkeypatch.delenv("NEO4J_URI", raising=False)
-    monkeypatch.delenv("NEO4J_PASSWORD", raising=False)
-    with pytest.raises(RuntimeError, match="NEO4J_URI and NEO4J_PASSWORD"):
-        MO.Neo4jBackend(schema=schema)
-
-    # Mock Neo4j driver verifying execute_read() is called (never execute_write)
-    calls: list[str] = []
-
-    class _FakeResult:
-        def __init__(self, data):
-            self._data = data
-
-        def data(self):
-            return self._data
-
-    class _FakeTx:
-        def run(self, query, **params):
-            calls.append(query)
-            return _FakeResult([{"id": "NCBIGene:4763", "symbol": "NF1"}])
-
-    class _FakeSession:
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *args):
-            return False
-
-        def execute_read(self, fn):
-            return fn(_FakeTx())
-
-        def execute_write(self, fn):
-            raise AssertionError("Neo4jBackend must never call execute_write")
-
-    class _FakeDriver:
-        def session(self):
-            return _FakeSession()
-
-        def close(self):
-            pass
-
-    backend = MO.Neo4jBackend(schema=schema, driver=_FakeDriver())
-    res = backend.run_cypher_readonly("MATCH (g:Gene {symbol: 'NF1'}) RETURN g.id AS id, g.symbol AS symbol")
-    assert res["row_count"] == 1
-    assert res["rows"][0]["id"] == "NCBIGene:4763"
-    assert len(calls) == 1
-
-    with pytest.raises(MO.ReadOnlyViolationError):
-        backend.run_cypher_readonly("CREATE (n:Gene {id: 'NCBIGene:999'})")
-
-
 # --------------------------------------------------------------------------------------
 # LadybugDB integration tests (fixture .lbug with --fts)
 # --------------------------------------------------------------------------------------
@@ -163,7 +111,6 @@ def oracle_fixture(tmp_path_factory):
     assert res["ok"] is True
 
     service = MO.build_service(
-        backend="ladybug",
         db=db_path,
         root=ROOT,
         claims_dir=tmp / "claims" / "accepted",
@@ -328,7 +275,7 @@ def test_assertions_tools_empty_when_no_assertions_loaded(oracle_fixture):
 
 
 # --------------------------------------------------------------------------------------
-# Assertion MCP tools & LadybugDB <-> Neo4j parity tests (real A0001-A0005 + claim-only)
+# Assertion MCP tools tests (real A0001-A0005 + claim-only)
 # --------------------------------------------------------------------------------------
 @pytest.fixture(scope="module")
 def assertions_oracle_fixture(tmp_path_factory):
@@ -371,99 +318,38 @@ def assertions_oracle_fixture(tmp_path_factory):
     assert res["rep"]["assertions"]["assertions"] == len(assertion_files)
 
     lb_service = MO.build_service(
-        backend="ladybug",
         db=db_path,
         root=ROOT,
         claims_dir=tmp / "claims" / "accepted",
     )
 
-    # Wrap the live LadybugDB connection in a read-only fake Neo4j driver so Neo4jBackend executes
-    # its exact paired Cypher queries via execute_read() and we verify byte-for-byte parity.
-    class _FakeNeo4jResult:
-        def __init__(self, rows):
-            self._rows = rows
-
-        def data(self):
-            return self._rows
-
-    class _FakeNeo4jTx:
-        def __init__(self, lb_backend):
-            self._lb = lb_backend
-
-        def run(self, query, **params):
-            return _FakeNeo4jResult(self._lb._rows(query, params))
-
-    class _FakeNeo4jSession:
-        def __init__(self, lb_backend):
-            self._lb = lb_backend
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *args):
-            return False
-
-        def execute_read(self, fn):
-            return fn(_FakeNeo4jTx(self._lb))
-
-        def execute_write(self, fn):
-            raise AssertionError("Neo4jBackend must never call execute_write")
-
-    class _FakeNeo4jDriver:
-        def __init__(self, lb_backend):
-            self._lb = lb_backend
-
-        def session(self):
-            return _FakeNeo4jSession(self._lb)
-
-        def close(self):
-            pass
-
-    schema = MO.load_governance_schema(ROOT)
-    neo4j_backend = MO.Neo4jBackend(schema=schema, driver=_FakeNeo4jDriver(lb_service.backend))
-    neo4j_service = MO.NF1OracleService(
-        backend=neo4j_backend,
-        schema=schema,
-        claims_dir=tmp / "claims" / "accepted",
-        root=ROOT,
-    )
-
-    yield lb_service, neo4j_service, claim_only_cid, claim_only_entity
+    yield lb_service, claim_only_cid, claim_only_entity
     lb_service.backend.close()
-    neo4j_service.backend.close()
 
 
-def test_list_assertions_ladybug_neo4j_parity(assertions_oracle_fixture):
-    lb_svc, n4j_svc, _co_cid, _co_ent = assertions_oracle_fixture
+def test_list_assertions(assertions_oracle_fixture):
+    lb_svc, _co_cid, _co_ent = assertions_oracle_fixture
 
     lb_all = lb_svc.list_assertions(limit=25)
-    n4j_all = n4j_svc.list_assertions(limit=25)
-    assert lb_all == n4j_all
     assert lb_all["count"] >= 5
     aids = [a["assertion_id"] for a in lb_all["assertions"]]
     for expected in ("A0001", "A0002", "A0003", "A0004", "A0005"):
         assert expected in aids
 
-    # Verdict filter parity
+    # Verdict filter
     lb_conf = lb_svc.list_assertions(verdict="conflicting")
-    n4j_conf = n4j_svc.list_assertions(verdict="conflicting")
-    assert lb_conf == n4j_conf
     assert lb_conf["count"] >= 1
     assert all(a["verdict"] == "conflicting" for a in lb_conf["assertions"])
 
     # Limit clamping
     lb_lim = lb_svc.list_assertions(limit=2)
-    n4j_lim = n4j_svc.list_assertions(limit=2)
-    assert lb_lim == n4j_lim
     assert lb_lim["count"] == 2
 
 
-def test_get_assertion_returns_properties_and_evidence_with_parity(assertions_oracle_fixture):
-    lb_svc, n4j_svc, _co_cid, _co_ent = assertions_oracle_fixture
+def test_get_assertion_returns_properties_and_evidence(assertions_oracle_fixture):
+    lb_svc, _co_cid, _co_ent = assertions_oracle_fixture
 
     lb_a1 = lb_svc.get_assertion("A0001")
-    n4j_a1 = n4j_svc.get_assertion("A0001")
-    assert lb_a1 == n4j_a1
     assert lb_a1["found"] is True
     assert lb_a1["assertion"]["assertion_id"] == "A0001"
     assert lb_a1["assertion"]["verdict"] == "supported"
@@ -475,37 +361,29 @@ def test_get_assertion_returns_properties_and_evidence_with_parity(assertions_or
     assert first_ev["contribution"]
 
     # Missing assertion
-    assert lb_svc.get_assertion("A9999") == n4j_svc.get_assertion("A9999")
     assert lb_svc.get_assertion("A9999")["found"] is False
 
 
-def test_get_assertions_for_entity_covers_claim_only_and_parity(assertions_oracle_fixture):
-    lb_svc, n4j_svc, claim_only_cid, claim_only_entity = assertions_oracle_fixture
+def test_get_assertions_for_entity_covers_claim_only(assertions_oracle_fixture):
+    lb_svc, claim_only_cid, claim_only_entity = assertions_oracle_fixture
 
     lb_res = lb_svc.get_assertions_for_entity(claim_only_entity)
-    n4j_res = n4j_svc.get_assertions_for_entity(claim_only_entity)
-    assert lb_res == n4j_res
     assert lb_res["count"] >= 1
     assert any(r["claim_id"] == claim_only_cid for r in lb_res["assertions"])
     assert len(lb_res["assertion_ids"]) >= 1
 
     # Also test Selumetinib (CHEBI:90227) which underpins A0001
     lb_sel = lb_svc.get_assertions_for_entity("CHEBI:90227")
-    n4j_sel = n4j_svc.get_assertions_for_entity("CHEBI:90227")
-    assert lb_sel == n4j_sel
     assert "A0001" in lb_sel["assertion_ids"]
 
 
-def test_get_dependent_assertions_reverse_lookup_and_parity(assertions_oracle_fixture):
-    lb_svc, n4j_svc, claim_only_cid, _co_ent = assertions_oracle_fixture
+def test_get_dependent_assertions_reverse_lookup(assertions_oracle_fixture):
+    lb_svc, claim_only_cid, _co_ent = assertions_oracle_fixture
 
     lb_dep = lb_svc.get_dependent_assertions(claim_only_cid)
-    n4j_dep = n4j_svc.get_dependent_assertions(claim_only_cid)
-    assert lb_dep == n4j_dep
     assert lb_dep["count"] >= 1
     assert all(set(r.keys()) == {"assertion_id", "verdict", "status", "role"} for r in lb_dep["assertions"])
 
-    assert lb_svc.get_dependent_assertions("C9999999") == n4j_svc.get_dependent_assertions("C9999999")
     assert lb_svc.get_dependent_assertions("C9999999")["count"] == 0
 
 
@@ -573,44 +451,3 @@ def test_search_claims_rrf_delegates_to_group_claims(oracle_fixture, monkeypatch
     empty = service.search_claims_rrf(query="a", limit=5)
     assert empty["count"] == 0
     assert empty["claims"] == []
-
-
-def test_build_graph_apply_plan_hooks_assertion_plan_neo4j():
-    """Verify scripts/build_graph.py:apply_plan() invokes apply_assertion_plan_neo4j() when assertions exist."""
-    bg_spec = importlib.util.spec_from_file_location("build_graph_for_mcp", ROOT / "scripts" / "build_graph.py")
-    BG = importlib.util.module_from_spec(bg_spec)
-    bg_spec.loader.exec_module(BG)
-
-    ag = MO._load_assertion_graph()
-    a_plan = ag.make_assertion_plan(ag.load_accepted_assertions(ROOT / "assertions" / "accepted"))
-    assert len(a_plan["nodes"]) >= 5
-
-    queries: list[str] = []
-
-    class _FakeRes:
-        def consume(self):
-            return None
-
-        def data(self):
-            return []
-
-    class _FakeTx:
-        def run(self, query, **kwargs):
-            queries.append(query)
-            return _FakeRes()
-
-    minimal_plan = {
-        "seed_files": [],
-        "counters": {},
-        "entities": {},
-        "names": {},
-        "publications": {},
-        "claims": [],
-        "edges": [],
-        "edge_types": {},
-        "assertion_plan": a_plan,
-    }
-    rep = BG.apply_plan(_FakeTx(), minimal_plan)
-    assert rep["assertions"]["assertions"] == len(a_plan["nodes"])
-    assert any("MERGE (a:Assertion {id: row.id})" in q for q in queries)
-    assert any("MATCH (a:Assertion {id: row.assertion_id}), (c:Claim {claim_id: row.claim_id})" in q for q in queries)
