@@ -4543,3 +4543,4 @@
 | Baugh et al. (2020) Urol Case Rep | 32420035 | 3 | 2026-12-27 | 682cf738, 1e483200, 85bc7a2f |
 | Mikami et al. (2020) BMC Surg | 32423401 | 3 | 2026-12-27 | 07b3e96a, 768daba1, dabe3d11 |
 | Park SJ et al. (2020) | 36238611 | 2 | 2026-12-27 | d071e583, e348adfd |
+| Gripp KW, Baker L, Robbins KM et al. (2020) Eur J Hum Genet | 32499600 | 2 | 2026-12-27 | pending_cc32c58f, pending_8db81988 |
