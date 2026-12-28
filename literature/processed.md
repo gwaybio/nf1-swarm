@@ -4882,3 +4882,4 @@
 | Munar-Qués et al. (1999) J Med Genet (out-of-scope: FAP-I TTR Met 30) | 10465115 | 0 | 2026-12-28 | 0 claims |
 | Cranshaw JH et al. (2001) Thorax | 11413361 | 2 | 2026-12-28 | pending_fe64e948, pending_f81789ec |
 | Brunt LM, Lairmore TC, Doherty GM et al. (2002) Ann Surg | 11981218 | 1 | 2026-12-28 | pending_cbbf6011 |
+| Ratner N, Bloom GS, Brady ST (1998) — J Neurosci | 9742142 | 1 | 2026-12-28 | pending_c6b167ed |
