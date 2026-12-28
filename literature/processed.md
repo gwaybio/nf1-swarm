@@ -4804,3 +4804,4 @@
 | Martínez-Quintana E, Rodríguez-González F (2012) Mol Syndromol — narrative review of LEOPARD syndrome (PTPN11, RAF1, BRAF; PMC3507272 HTML full text read, PMC XML publisher-restricted; no ErratumIn; zero NF1 patients, NF1 experiments, or primary NF1 data; NF1 mentioned only in passing as a RASopathy/differential diagnosis citing only 3 NF1 review/guideline articles [PMIDs 19149284, 17105749, 21457932]; 0 primary NF1 references among all 76 references; out of scope, 0 NF1 claims) | 23239957 | 0 | 2026-12-28 | 0 claims |
 | Ponti G et al. (2012) Hered Cancer Clin Pract | 23107377 | 1 | 2026-12-28 | pending_2ede44f3 |
 | Torres-Martin M et al. (2013) Int J Oncol | 23354516 | 1 | 2026-12-28 | pending_c485db0f |
+| Garcia-Linares et al. (2012) | 22916147 | 5 | 2026-12-28 | e1d05017, e98cb29d, 703632b7, e305281a, 2943c4d8 |
