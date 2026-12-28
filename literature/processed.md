@@ -4637,3 +4637,4 @@
 | Hu et al. (2016) — J Craniofac Surg | 27526236 | 4 | 2026-12-27 | e806e99f, 48f6881c, 566da16d, a91c506f |
 | Zhang X, Hu C, Li D et al. (2024) | 37938540 | 10 | 2026-12-27 | 0ba0465a, cc1dafcd, e5a2269a, f079a01f, 574fd684, d1ec7fa1, 1fe0c0ba, 143d6d2c, 3744848f, 7fe09c8f |
 | Ciscato et al. (2020) EMBO Rep | 32383545 | 2 | 2026-12-27 | 9fd87e6c, 58ff2c73 |
+| Kınış V et al. (2013) Kulak Burun Bogaz Ihtis Derg | 23834137 | 3 | 2026-12-27 | 1881b126, f49d929f, a90d92f9 |
