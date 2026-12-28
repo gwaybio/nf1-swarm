@@ -4189,3 +4189,4 @@
 | Ates K, Ozturk M, Esener Z et al. (2025) Mol Syndromol | 41496802 | 3 | 2026-12-27 | 747af592, 3974845f, fabb5433 |
 | Kamgar et al. (2026) Cancer Res | 41134578 | 9 | 2026-12-27 | 627c0dad, 15e44158, e986b156, afc7378e, a0c00ecf, c7c2e7e8, 8f630374, c82cbde7, 3e96a238 |
 | Huang et al. (2025) Front Med (Lausanne) | 41346988 | 5 | 2026-12-27 | pending_3627c13b, pending_174cc7fb, pending_bcd0c722, pending_16fb2d0a, pending_6454f65a |
+| Al-Asad RK, Montigny DJ, O'Malley JT et al. (2025) Front Neurol — immunohistochemical histopathology of postmortem human temporal bone cochleae in NF2-associated schwannomatosis (NF2-SWN; 3 NF2-SWN patients vs 9 controls; TUJ1+ SGNs, SOX10+ Schwann cells, IBA1+ macrophage ramification; PMC12394883 full text read; no ErratumIn; zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, table, or references; out of scope, 0 NF1 claims) | 40895102 | 0 | 2026-12-27 | 0 claims |
