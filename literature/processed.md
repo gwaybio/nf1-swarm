@@ -4139,3 +4139,4 @@
 | Chong et al. (2017) | 29326771 | 4 | 2026-12-27 | pending_9b09a0e5, pending_504c1554, pending_adf62dd9, pending_1160ced9 |
 | Chung et al. (2021) Malays Orthop J | 34966502 | 6 | 2026-12-27 | a33bfb9f, 5d805ed6, 7b29059d, c7d1718f, 2552e309, ddf02faf |
 | Hudgi AR et al. (2021) Cureus | 34336521 | 4 | 2026-12-27 | 558133bc, 29b59aef, bd4e04bf, 3eb12473 |
+| Van den Berge et al. (2020) | 33200110 | 2 | 2026-12-27 | f318ca20, a5593459 |
