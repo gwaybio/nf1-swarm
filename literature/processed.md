@@ -5246,3 +5246,4 @@
 | Nannini et al. (2025) Sci Rep | 41407759 | 2 | 2026-12-28 | e8f3ce46, bcf06177 |
 | Liu et al. (2025) eLife | 41400463 | 1 | 2026-12-28 | pending_c66c15bd |
 | Zhang et al. (2025) Eur J Med Res | 41351026 | 1 | 2026-12-28 | pending_ff117e52 |
+| Daugs et al. (2025) Int J Cancer | 40857049 | 3 | 2026-12-28 | e33022ef, 5445d58d, ce8ca225 |
