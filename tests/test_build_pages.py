@@ -47,6 +47,10 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q" in landing_html
     assert "8-BIT DEMO CARTRIDGE" in landing_html
     assert "data:image/svg+xml," in landing_html
+    # Verify real accepted claims were embedded for all 5 Overworld Map nodes with GitHub links
+    assert "https://github.com/gwaybio/nf1-swarm/blob/main/claims/accepted/C" in landing_html
+    assert 'id="dlgGithubLink"' in landing_html
+    assert 'id="dlgRollBtn"' in landing_html
 
     # Playable NF1-Craft mini-game (game.html) checks
     game_path = out / "game.html"

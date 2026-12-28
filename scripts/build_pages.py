@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import shutil
 import sys
@@ -862,6 +863,104 @@ def extract_landing_stats(markdown_text: str, claim_stats: list[StatItem]) -> di
     return vals
 
 
+def collect_overworld_claims(
+    source_root: Path,
+    repo_url: str,
+    max_per_node: int = 12,
+) -> dict[str, list[dict[str, object]]]:
+    """Collect real accepted claims from claims/accepted/ for the 5 Overworld Map nodes."""
+    buckets: dict[str, list[dict[str, object]]] = {
+        "nf1": [],
+        "protein": [],
+        "ras": [],
+        "tumor": [],
+        "drug": [],
+    }
+    seen_pmids: dict[str, set[str]] = {k: set() for k in buckets}
+    accepted_dir = source_root / "claims" / "accepted"
+    if not accepted_dir.is_dir():
+        return buckets
+
+    def _classify(data: dict) -> list[str]:
+        text = (data.get("claim_text") or "").lower()
+        triple = data.get("semantic_triple") or {}
+        node_ids = {
+            str(n.get("identifier") or "")
+            for n in (data.get("related_nodes") or [])
+            if isinstance(n, dict)
+        }
+        if isinstance(triple, dict):
+            node_ids.add(str(triple.get("subject_id") or ""))
+            node_ids.add(str(triple.get("object_id") or ""))
+        hits: list[str] = []
+        if "selumetinib" in text or "CHEBI:90227" in node_ids or "PUBCHEM.COMPOUND:10127622" in node_ids:
+            hits.append("drug")
+        if "plexiform neurofibroma" in text or "HP:0009732" in node_ids:
+            hits.append("tumor")
+        if any(tok in text for tok in ("ras/mapk", "ras-gtp", "mapk", "mek1", "mek2", "erk1", "erk2", "ras activation", "ras signaling")):
+            hits.append("ras")
+        if "neurofibromin" in text or "UniProtKB:P21359" in node_ids:
+            hits.append("protein")
+        if "NCBIGene:4763" in node_ids or "nf1 gene" in text or "nf1 mutation" in text:
+            hits.append("nf1")
+        return hits
+
+    # Scan early foundational claims first, then stride across the corpus for era diversity
+    all_files = sorted(accepted_dir.glob("C*.json"))
+    if not all_files:
+        return buckets
+    n = len(all_files)
+    ordered_indices: list[int] = list(range(min(400, n)))
+    if n > 400:
+        step = max(1, (n - 400) // 1600)
+        ordered_indices.extend(range(400, n, step))
+
+    for idx in ordered_indices:
+        if all(len(v) >= max_per_node for v in buckets.values()):
+            break
+        fpath = all_files[idx]
+        try:
+            data = json.loads(fpath.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(data, dict):
+            continue
+        cid = str(data.get("claim_id") or fpath.stem)
+        ctext = str(data.get("claim_text") or "").strip()
+        if not ctext or len(ctext) > 420:
+            continue
+        strength = int(data.get("evidence_strength") or 2)
+        if strength < 3:
+            continue
+        pmid_raw = str(data.get("source_pmid") or "").replace("PMID:", "").strip()
+        year = data.get("source_year") or ""
+        quote = str(data.get("source_quote") or "").strip()
+        if len(quote) > 220:
+            quote = quote[:217].rstrip() + "..."
+        hits = _classify(data)
+        for key in hits:
+            if len(buckets[key]) >= max_per_node:
+                continue
+            if pmid_raw and pmid_raw in seen_pmids[key]:
+                continue
+            if pmid_raw:
+                seen_pmids[key].add(pmid_raw)
+            buckets[key].append(
+                {
+                    "id": cid,
+                    "text": ctext,
+                    "quote": quote,
+                    "strength": strength,
+                    "year": str(year),
+                    "pmid": pmid_raw,
+                    "url": f"{repo_url}/blob/main/claims/accepted/{fpath.name}",
+                }
+            )
+            break  # Keep each sampled claim in one primary bucket for variety
+
+    return buckets
+
+
 def build_site(
     *,
     readme_path: Path = DEFAULT_README,
@@ -945,6 +1044,8 @@ def build_site(
     nerd_path = output_dir / "nerd.html"
     if landing_template_path is not None and Path(landing_template_path).is_file():
         landing_stats = extract_landing_stats(markdown_text, doc.stats)
+        overworld_claims = collect_overworld_claims(source_root, repo_url)
+        overworld_claims_json = json.dumps(overworld_claims, ensure_ascii=False).replace("</", "<\\/")
         landing_replacements = {
             "{{SITE_URL}}": html.escape(site_url, quote=True),
             "{{OG_IMAGE_URL}}": html.escape(og_image_url, quote=True),
@@ -957,6 +1058,7 @@ def build_site(
             "{{TOTAL_NODES}}": html.escape(landing_stats["total_nodes"], quote=False),
             "{{TOTAL_EDGES}}": html.escape(landing_stats["total_edges"], quote=False),
             "{{UPDATED_DATE}}": html.escape(landing_stats["updated_date"], quote=False),
+            "{{OVERWORLD_CLAIMS_JSON}}": overworld_claims_json,
         }
         landing_html = Path(landing_template_path).read_text(encoding="utf-8")
         for placeholder, value in landing_replacements.items():

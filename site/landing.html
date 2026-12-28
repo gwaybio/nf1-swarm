@@ -735,12 +735,24 @@
 
           <div class="dialogue-box">
             <div class="dialogue-top pixel-font">
-              <span id="dlgTitle" class="c-gold">NF1 GENE (CLONED 1990)</span>
+              <span id="dlgTitle" class="c-gold">NF1 GENE // REAL ACCEPTED CLAIM</span>
               <span id="dlgStat" class="c-mint">STRENGTH: ★★★★★</span>
             </div>
             <p id="dlgBody" class="dialogue-body">
-              Loss-of-function variants in the NF1 tumor suppressor gene cause Neurofibromatosis type 1. In our graph, this hub connects thousands of verified findings across human cohorts, mouse models, and cell lines.
+              Loading a real accepted scientific claim from the NF1 knowledge graph...
             </p>
+            <p id="dlgQuote" style="font-size: 12.5px; color: var(--ink-muted); font-style: italic; margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--peach);"></p>
+            <div class="pixel-font" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(244, 239, 230, 0.2); font-size: 11px;">
+              <a id="dlgGithubLink" href="{{REPO_URL}}/tree/main/claims/accepted" target="_blank" rel="noopener noreferrer" class="side-badge" style="border-color: var(--cyan); color: var(--cyan);">
+                🔎 LEARN MORE ON GITHUB ↗
+              </a>
+              <a id="dlgPubmedLink" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer" class="side-badge pink" style="display: none;">
+                📄 PUBMED ↗
+              </a>
+              <button id="dlgRollBtn" type="button" class="side-badge pixel-font" title="Draw another real accepted claim for this node">
+                🎲 ROLL ANOTHER CLAIM
+              </button>
+            </div>
             <span class="blink-cursor dialogue-cursor pixel-font">▼</span>
           </div>
         </div>
@@ -891,52 +903,113 @@
         cheeseStatus.textContent = cheeseOn ? "MAX" : "CHILL";
       });
 
-      // 2. Interactive 8-Bit Overworld Dialogue Inspector
-      var nodes = {
-        nf1: {
-          title: "NF1 GENE (CLONED 1990)",
-          stat: "STRENGTH: ★★★★★",
-          body: "Loss-of-function variants in the NF1 tumor suppressor gene cause Neurofibromatosis type 1. In our graph, this hub connects thousands of verified findings across human cohorts, mouse models, and cell lines."
-        },
-        protein: {
-          title: "NEUROFIBROMIN (RAS-GAP)",
-          stat: "CLASS: TUMOR SUPPRESSOR",
-          body: "NF1 encodes neurofibromin — a giant protein that acts like a brake pedal on cell growth by switching active RAS-GTP back off. Foundational 1990 biochemistry papers are right here with verbatim quotes."
-        },
-        ras: {
-          title: "RAS / MAPK SIGNALING PATHWAY",
-          stat: "HUB: HIGH ACTIVITY",
-          body: "When neurofibromin is lost, RAS stays locked ON, supercharging MEK/ERK signaling. Context tags let scientists distinguish what happens in Schwann cells vs. astrocytes vs. neurons."
-        },
-        tumor: {
-          title: "PLEXIFORM NEUROFIBROMA",
-          stat: "CLINICAL PHENOTYPE",
-          body: "Benign but often disfiguring and painful nerve-sheath tumors that can transform into aggressive MPNSTs. Every clinical cohort and imaging claim stays linked to its exact source paper."
-        },
-        drug: {
-          title: "SELUMETINIB (MEK1/2 INHIBITOR)",
-          stat: "STATUS: FDA-APPROVED",
-          body: "By blocking MEK downstream of hyperactive RAS, selumetinib shrinks inoperable plexiform neurofibromas in children with NF1 — bridging 1990 molecular biology to modern clinical trials."
-        }
+      // 2. Interactive 8-Bit Overworld Dialogue Inspector (Real Accepted Claims + Randomized Scientific Framing)
+      var overworldClaims = {{OVERWORLD_CLAIMS_JSON}};
+      var nodeMeta = {
+        nf1: { label: "NF1 GENE", fallbackTitle: "NF1 GENE (NCBIGene:4763)" },
+        protein: { label: "NEUROFIBROMIN", fallbackTitle: "NEUROFIBROMIN (UniProtKB:P21359)" },
+        ras: { label: "RAS / MAPK PATHWAY", fallbackTitle: "RAS / MAPK SIGNALING" },
+        tumor: { label: "PLEXIFORM NEUROFIBROMA", fallbackTitle: "PLEXIFORM NEUROFIBROMA (HP:0009732)" },
+        drug: { label: "SELUMETINIB", fallbackTitle: "SELUMETINIB (MEK1/2 INHIBITOR)" }
       };
+      var styleFrames = [
+        function (c, m) { return "📜 FIELD RECEIPT (" + (c.year || "NF1") + ") // " + m.label + " · " + c.id; },
+        function (c, m) { return "🔬 LAB LOG " + c.id + " // " + m.label + (c.year ? " (" + c.year + ")" : ""); },
+        function (c, m) { return "🧪 VERIFIED CLAIM " + c.id + " // " + m.label; },
+        function (c, m) { return "⚡ SWARM EXTRACT " + c.id + " // " + m.label + (c.year ? " · " + c.year : ""); },
+        function (c, m) { return "🧬 ARCHIVE ENTRY (" + (c.year || "PRIMARY") + ") // " + c.id; }
+      ];
+      var leadPhrases = [
+        "From the primary literature: ",
+        "Receipt-backed finding: ",
+        "Compiled into the graph: ",
+        "Extracted & fact-checked: ",
+        "Directly from the source paper: "
+      ];
 
       var mapBtns = document.querySelectorAll(".map-node");
       var dlgTitle = document.getElementById("dlgTitle");
       var dlgStat = document.getElementById("dlgStat");
       var dlgBody = document.getElementById("dlgBody");
+      var dlgQuote = document.getElementById("dlgQuote");
+      var dlgGithubLink = document.getElementById("dlgGithubLink");
+      var dlgPubmedLink = document.getElementById("dlgPubmedLink");
+      var dlgRollBtn = document.getElementById("dlgRollBtn");
+
+      var currentNodeKey = "nf1";
+      var lastClaimIdByNode = {};
+
+      function renderStars(n) {
+        var s = Math.max(1, Math.min(5, Number(n) || 3));
+        return "STRENGTH: " + "★".repeat(s) + "☆".repeat(5 - s) + " (" + s + "/5)";
+      }
+
+      function showRandomClaimForNode(nodeKey) {
+        currentNodeKey = nodeKey;
+        var pool = (overworldClaims && overworldClaims[nodeKey]) || [];
+        var meta = nodeMeta[nodeKey] || { label: nodeKey.toUpperCase(), fallbackTitle: nodeKey.toUpperCase() };
+        if (!pool.length) {
+          dlgTitle.textContent = meta.fallbackTitle;
+          dlgStat.textContent = "LIVE REPO CLAIMS";
+          dlgBody.textContent = "Explore verified NF1 claims for " + meta.label + " directly in the open GitHub repository.";
+          dlgQuote.style.display = "none";
+          dlgGithubLink.href = "{{REPO_URL}}/tree/main/claims/accepted";
+          dlgGithubLink.textContent = "🔎 BROWSE ACCEPTED CLAIMS ON GITHUB ↗";
+          dlgPubmedLink.style.display = "none";
+          return;
+        }
+
+        // Pick a random claim (avoiding immediate repeat when pool has > 1)
+        var candidates = pool.length > 1
+          ? pool.filter(function (c) { return c.id !== lastClaimIdByNode[nodeKey]; })
+          : pool;
+        var claim = candidates[Math.floor(Math.random() * candidates.length)];
+        lastClaimIdByNode[nodeKey] = claim.id;
+
+        var frameFn = styleFrames[Math.floor(Math.random() * styleFrames.length)];
+        var lead = leadPhrases[Math.floor(Math.random() * leadPhrases.length)];
+
+        dlgTitle.textContent = frameFn(claim, meta);
+        dlgStat.textContent = renderStars(claim.strength);
+        dlgBody.textContent = lead + claim.text;
+
+        if (claim.quote) {
+          dlgQuote.textContent = "“" + claim.quote + "”";
+          dlgQuote.style.display = "block";
+        } else {
+          dlgQuote.style.display = "none";
+        }
+
+        dlgGithubLink.href = claim.url;
+        dlgGithubLink.textContent = "🔎 INSPECT " + claim.id + " ON GITHUB ↗";
+
+        if (claim.pmid) {
+          dlgPubmedLink.href = "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(claim.pmid) + "/";
+          dlgPubmedLink.textContent = "📄 PUBMED PMID:" + claim.pmid + " ↗";
+          dlgPubmedLink.style.display = "inline-block";
+        } else {
+          dlgPubmedLink.style.display = "none";
+        }
+      }
 
       mapBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
           mapBtns.forEach(function (b) { b.classList.remove("active"); });
           btn.classList.add("active");
-          var item = nodes[btn.getAttribute("data-node")];
-          if (!item) return;
-          dlgTitle.textContent = item.title;
-          dlgStat.textContent = item.stat;
-          dlgBody.textContent = item.body;
+          showRandomClaimForNode(btn.getAttribute("data-node"));
           if (audioOn) playBlip(523.25);
         });
       });
+
+      if (dlgRollBtn) {
+        dlgRollBtn.addEventListener("click", function () {
+          showRandomClaimForNode(currentNodeKey);
+          if (audioOn) playBlip(659.25);
+        });
+      }
+
+      // Initialize with a real accepted claim right away!
+      showRandomClaimForNode("nf1");
 
       // 3. Built-in Web Audio API 8-Bit Lofi Synth
       var audioCtx = null;
