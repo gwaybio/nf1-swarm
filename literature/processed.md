@@ -4353,3 +4353,4 @@
 | Salem et al. (2023) Surg Neurol Int | 37560595 | 4 | 2026-12-27 | pending_6a54e81b, pending_4fc0310a, pending_a4e78e21, pending_b1afe32b |
 | Grünberger et al. (2023) J Clin Med | 37568383 | 7 | 2026-12-27 | pending_e510fafd, pending_da8adeb8, pending_04dc696c, pending_1bd76718, pending_4bbc236f, pending_c507ca7c, pending_b90082b5 |
 | Nery et al. (2023) | 37560581 | 2 | 2026-12-27 | fce5a94e, 56859f24 |
+| Wang Y et al. (2023) — Medicine (Baltimore) | 37478251 | 2 | 2026-12-27 | pending_acc147b7, pending_9804b208 |
