@@ -4639,3 +4639,4 @@
 | Ciscato et al. (2020) EMBO Rep | 32383545 | 2 | 2026-12-27 | 9fd87e6c, 58ff2c73 |
 | Kınış V et al. (2013) Kulak Burun Bogaz Ihtis Derg | 23834137 | 3 | 2026-12-27 | 1881b126, f49d929f, a90d92f9 |
 | Sharma A, Sengupta P, Das AK (2013) J Lab Physicians | 24701108 | 2 | 2026-12-27 | d67b6185, 82c04ffe |
+| Mahalle et al. (2016) J Dent (Shiraz) | 27840843 | 3 | 2026-12-27 | ab5de245, b6e7ac8f, aae6ba59 |
