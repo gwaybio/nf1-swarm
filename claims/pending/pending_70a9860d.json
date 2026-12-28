@@ -7,7 +7,18 @@
   "source_year": 2026,
   "source_date": "2026-04-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tubo-ovarian high-grade serous carcinoma",
   "pending_id": "70a9860d",
   "claim_text": "In the independent OTTA high-grade serous carcinoma cohort (n=5666), low tumor NF1 mRNA expression (lowest quantile) is associated with significantly longer overall survival compared to higher NF1 mRNA expression (2nd to 5th quantiles; median OS 4.18 vs 3.56 years, P<0.0001).",
@@ -32,5 +49,5 @@
   "knowledge_level": "statistical_association",
   "assay": "NanoString mRNA expression profiling",
   "source_quote": "In the independent OTTA cohort with NF1 mRNA expression and survival data available (n = 5666), low NF1 expression (lowest quantile) was associated with improved survival compared to high expression (2nd to 5th quantiles) (median OS 4.18 vs. 3.56 years, P < 0.0001; Supplementary Figs. 1 and 8c).",
-  "notes": "Independent multi-center OTTA validation cohort (n=5666; Methods 'mRNA expression data by NanoString' and 'Statistical analyses', Supplementary Figs. 1 and 8c). Right-censored at 10 years from diagnosis with left truncation for delayed enrollment."
+  "notes": "Independent multi-center OTTA validation cohort (n=5666; Methods 'mRNA expression data by NanoString' and 'Statistical analyses', Supplementary Figs. 1 and 8c). Right-censored at 10 years from diagnosis with left truncation for delayed enrollment. [Otto 2026-12-28] Grounded via batch_ground_lookup.py (SRI Name Resolver/Node Normalizer, NF1 core cache, RTX-KG2) & EBI OLS4 (NCBIGene, MONDO, NCBITaxon): NF1=NCBIGene:4763, tubo-ovarian HGSC=MONDO:0005211 (ovarian serous adenocarcinoma, closest MONDO term), organism_id=NCBITaxon:9606; tissue_id left null (tumor identity belongs in MONDO); assay_id left null (NanoString mRNA profiling preserved in assay text). Claim-only (semantic_triple: null) per DESIGN.md A7: measured clinical survival outcome (OS) has no clean Biolink predicate. RTX-KG2 check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0005211."
 }

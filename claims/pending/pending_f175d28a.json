@@ -7,7 +7,23 @@
   "source_year": 2026,
   "source_date": "2026-04-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tubo-ovarian high-grade serous carcinoma",
   "pending_id": "f175d28a",
   "claim_text": "In a high-grade serous carcinoma cohort enriched for long-term survivors (n=658), NF1 protein loss detected by immunohistochemistry occurs in 13.37% (88/658) of patients and is associated with significantly longer overall survival compared to retained NF1 protein expression (median OS 4.70 vs 3.58 years, P=0.028).",
@@ -31,6 +53,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "assay": "immunohistochemistry using C-terminal NF1 antibody clone NFC",
+  "assay_id": "OBI:0001986",
   "source_quote": "NF1 protein expression was assessed by IHC in a larger cohort enriched for long-term survivors (n = 658; Supplementary Fig. 1). NF1 protein loss was observed in 13.37% (n = 88/658) of patients and was associated with improved survival compared to retained NF1 expression (median OS 4.70 vs. 3.58 years, P = 0.028; Supplementary Fig. 8a).",
-  "notes": "FFPE tissue microarrays stained with C-terminal NF1 antibody (clone NFC, SIGMA #MABE1820; Methods 'Immunohistochemistry (IHC)'). Cohort enriched for long-term survivors (n=658; Supplementary Fig. 1 and 8a). Survival compared by log-rank test."
+  "notes": "FFPE tissue microarrays stained with C-terminal NF1 antibody (clone NFC, SIGMA #MABE1820; Methods 'Immunohistochemistry (IHC)'). Cohort enriched for long-term survivors (n=658; Supplementary Fig. 1 and 8a). Survival compared by log-rank test. [Otto 2026-12-28] Grounded via batch_ground_lookup.py (SRI Name Resolver/Node Normalizer, NF1 core cache, RTX-KG2) & EBI OLS4 (UniProtKB, NCBIGene, MONDO, NCBITaxon, OBI): Neurofibromin/NF1 protein=UniProtKB:P21359, NF1=NCBIGene:4763, tubo-ovarian HGSC=MONDO:0005211 (ovarian serous adenocarcinoma, closest MONDO term), organism_id=NCBITaxon:9606, assay_id=OBI:0001986 (immunohistochemistry); tissue_id left null (tumor identity belongs in MONDO). Claim-only (semantic_triple: null) per DESIGN.md A7: measured clinical survival outcome (OS) and IHC protein loss prevalence have no clean Biolink predicate. RTX-KG2 check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0005211."
 }

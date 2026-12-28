@@ -7,7 +7,33 @@
   "source_year": 2026,
   "source_date": "2026-04-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:672",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:675",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +45,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tubo-ovarian high-grade serous carcinoma",
   "pending_id": "8ab4fd96",
   "claim_text": "In the high-grade serous carcinoma immunohistochemistry cohort (n=658), NF1 protein loss among non-carriers of germline BRCA pathogenic variants is associated with longer median overall survival compared to retained NF1 protein expression (median OS 5.01 vs 3.36 years).",
@@ -31,6 +63,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "immunohistochemistry using C-terminal NF1 antibody clone NFC",
+  "assay_id": "OBI:0001986",
   "source_quote": "NF1 loss also was associated with a longer survival among non-carriers (median OS 5.01 years NF1 loss vs. 3.36 years NF1 retained; Supplementary Fig. 8b).",
-  "notes": "Subgroup of non-carriers of germline BRCA pathogenic variants within the n=658 IHC cohort enriched for long-term survivors; no subgroup P-value or subgroup sample size reported in main text (Supplementary Fig. 8b)."
+  "notes": "Subgroup of non-carriers of germline BRCA pathogenic variants within the n=658 IHC cohort enriched for long-term survivors; no subgroup P-value or subgroup sample size reported in main text (Supplementary Fig. 8b). [Otto 2026-12-28] Grounded via batch_ground_lookup.py (SRI Name Resolver/Node Normalizer, NF1 core cache, RTX-KG2) & EBI OLS4 (UniProtKB, NCBIGene, MONDO, NCBITaxon, OBI): Neurofibromin/NF1 protein=UniProtKB:P21359, NF1=NCBIGene:4763, BRCA1=NCBIGene:672, BRCA2=NCBIGene:675, tubo-ovarian HGSC=MONDO:0005211 (ovarian serous adenocarcinoma, closest MONDO term), organism_id=NCBITaxon:9606, assay_id=OBI:0001986 (immunohistochemistry); tissue_id left null (tumor identity belongs in MONDO). Claim-only (semantic_triple: null) per DESIGN.md A7: measured clinical survival outcome (OS) in germline BRCA non-carrier subgroup has no clean Biolink predicate. RTX-KG2 check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0005211, NCBIGene:4763|NCBIGene:672, and NCBIGene:4763|NCBIGene:675."
 }

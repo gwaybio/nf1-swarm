@@ -7,7 +7,23 @@
   "source_year": 2026,
   "source_date": "2026-04-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:672",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tubo-ovarian high-grade serous carcinoma",
   "pending_id": "02f197b5",
   "claim_text": "In the independent OTTA high-grade serous carcinoma cohort, low tumor NF1 mRNA expression (lowest quantile) has no survival benefit in germline BRCA1 pathogenic variant carriers compared to higher NF1 mRNA expression (median OS 5.41 vs 5.65 years).",
@@ -32,5 +54,5 @@
   "knowledge_level": "observation",
   "assay": "NanoString mRNA expression profiling",
   "source_quote": "Consistent with the other cohorts, gBRCA2pv-carriers with low NF1 expression (n = 36) showed an improved survival (median OS 6.42 years NF1 low vs. 5.66 years NF1 high), while there was no effect in gBRCA1pv-carriers (median OS 5.41 years NF1 low vs. 5.65 years NF1 high, Supplementary Fig. 8 d).",
-  "notes": "Subgroup of gBRCA1pv-carriers in the OTTA cohort (n=5666); no subgroup P-value or subgroup sample size reported in main text (Supplementary Fig. 8d). Split from gBRCA2pv contrast sharing the same quote."
+  "notes": "Subgroup of gBRCA1pv-carriers in the OTTA cohort (n=5666); no subgroup P-value or subgroup sample size reported in main text (Supplementary Fig. 8d). Split from gBRCA2pv contrast sharing the same quote. [Otto 2026-12-28] Grounded via batch_ground_lookup.py (SRI Name Resolver/Node Normalizer, NF1 core cache, RTX-KG2) & EBI OLS4 (NCBIGene, MONDO, NCBITaxon): NF1=NCBIGene:4763, BRCA1=NCBIGene:672, tubo-ovarian HGSC=MONDO:0005211 (ovarian serous adenocarcinoma, closest MONDO term), organism_id=NCBITaxon:9606; tissue_id left null (tumor identity belongs in MONDO); assay_id left null (NanoString mRNA profiling preserved in assay text). Claim-only (semantic_triple: null) per DESIGN.md A7: null measured clinical survival outcome (OS) in gBRCA1pv subgroup has no clean Biolink predicate. RTX-KG2 check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0005211 and NCBIGene:4763|NCBIGene:672."
 }

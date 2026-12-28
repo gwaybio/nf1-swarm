@@ -7,7 +7,28 @@
   "source_year": 2026,
   "source_date": "2026-04-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:672",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tubo-ovarian high-grade serous carcinoma",
   "pending_id": "32346d30",
   "claim_text": "In the high-grade serous carcinoma immunohistochemistry cohort, NF1 protein loss in germline BRCA1 pathogenic variant carriers (n=21) is not associated with improved overall survival compared to retained NF1 protein expression (median OS 4.74 vs 4.69 years).",
@@ -31,6 +58,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "immunohistochemistry using C-terminal NF1 antibody clone NFC",
+  "assay_id": "OBI:0001986",
   "source_quote": "Although there were few patients with NF1 protein loss and germline BRCA1 (n = 21) or BRCA2 (n = 6) pathogenic variants, NF1 loss was associated with better survival in gBRCA2pv-carriers (median OS 8.05 years NF1 loss vs. 5.72 years NF1 retained) but not in gBRCA1pv-carriers (median OS 4.74 years NF1 loss vs. 4.69 years NF1 retained; Supplementary Fig. 8b).",
-  "notes": "Small subgroup (n=21 gBRCA1pv-carriers with NF1 protein loss) within the n=658 IHC cohort; no subgroup P-value reported in main text (Supplementary Fig. 8b). Split from gBRCA2pv contrast sharing the same quote."
+  "notes": "Small subgroup (n=21 gBRCA1pv-carriers with NF1 protein loss) within the n=658 IHC cohort; no subgroup P-value reported in main text (Supplementary Fig. 8b). Split from gBRCA2pv contrast sharing the same quote. [Otto 2026-12-28] Grounded via batch_ground_lookup.py (SRI Name Resolver/Node Normalizer, NF1 core cache, RTX-KG2) & EBI OLS4 (UniProtKB, NCBIGene, MONDO, NCBITaxon, OBI): Neurofibromin/NF1 protein=UniProtKB:P21359, NF1=NCBIGene:4763, BRCA1=NCBIGene:672, tubo-ovarian HGSC=MONDO:0005211 (ovarian serous adenocarcinoma, closest MONDO term), organism_id=NCBITaxon:9606, assay_id=OBI:0001986 (immunohistochemistry); tissue_id left null (tumor identity belongs in MONDO). Claim-only (semantic_triple: null) per DESIGN.md A7: null measured clinical survival outcome (OS) in gBRCA1pv subgroup has no clean Biolink predicate. RTX-KG2 check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0005211 and NCBIGene:4763|NCBIGene:672."
 }
