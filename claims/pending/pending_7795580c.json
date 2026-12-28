@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005864",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "7795580c",
@@ -29,7 +55,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tibia",
+  "tissue_id": "UBERON:0000979",
   "source_quote": "All patients were classified as Crawford type IV, 9 (50%) with pseudarthrosis of the fibula and 13 (72.2%) with NF1.",
-  "notes": "Cohort demographics from Methods and Materials (\"We retrospectively analyzed 18 patients with CPT... with an average age of 6.2 years (3.5–11.2 years)\") and Table 1 (\"Associated with NF1, n (%) | 13 (72.2%)\"; \"Fibular pseudoarthrosis, n (%) | 9 (50%)\"). Individual patient NF1 status confirmed in Table 3 (13/18 Y, 5/18 N)."
+  "notes": "Cohort demographics from Methods and Materials (\"We retrospectively analyzed 18 patients with CPT... with an average age of 6.2 years (3.5–11.2 years)\") and Table 1 (\"Associated with NF1, n (%) | 13 (72.2%)\"; \"Fibular pseudoarthrosis, n (%) | 9 (50%)\"). Individual patient NF1 status confirmed in Table 3 (13/18 Y, 5/18 N). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — multi-phenotype cohort prevalence observation combining NF1 prevalence [13/18] and concomitant fibular pseudarthrosis [9/18] in Crawford type IV CPT; cannot be collapsed cleanly onto a single Biolink triple). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis), HP:0005864 (Pseudoarthrosis; parent HPO term for fibular pseudarthrosis, which has no specific HPO term). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000979 (tibia), evidence_type=ECO:0000180 verified. RTX-KG2c check: MONDO:0018975 <-> HP:0009736 (0 edges), MONDO:0018975 <-> MONDO:0017462 (0 edges). Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py, EBI OLS4 / NCBI Taxonomy / ECO via scripts/identifier_lookups.py, RTX-KG2c PloverDB, edge_constraints.yaml v2.2."
 }
