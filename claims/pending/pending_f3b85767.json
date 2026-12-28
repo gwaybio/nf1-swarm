@@ -13,12 +13,39 @@
   "source_date": "2020-08-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results (RGBARG Is a Highly Active Dual Specificity Ras/Rap GAP; Figures 5M and 5N) and STAR Methods (GAP and GEF biochemistry): recombinant His-NF1 GAP (AA 2530-3158) and MBP-His-RGBARG GAP (AA 1717-2045) purified from E. coli Rosetta cells; linear rates of GDP production measured by reversed-phase C18 HPLC against Ras superfamily members (RasB, RasG, RasS, RasD, Rap; Figure 5M explicitly plots RasG). Both NF1 and RGBARG lacked isoform specificity across the tested Ras proteins.",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:W6K4Y2",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15064",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q55CR5",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results (RGBARG Is a Highly Active Dual Specificity Ras/Rap GAP; Figures 5M and 5N) and STAR Methods (GAP and GEF biochemistry): recombinant His-NF1 GAP (AA 2530-3158) and MBP-His-RGBARG GAP (AA 1717-2045) purified from E. coli Rosetta cells; linear rates of GDP production measured by reversed-phase C18 HPLC against Ras superfamily members (RasB, RasG, RasS, RasD, Rap; Figure 5M explicitly plots RasG). Both NF1 and RGBARG lacked isoform specificity across the tested Ras proteins. | Grounded by Otto (2026-12-27): semantic_triple UniProtKB:W6K4Y2 INHIBITS UniProtKB:P15064 (Protein -> Protein per edge_constraints.yaml v2.2; RasGAP-stimulated GTP hydrolysis converts active RasG-GTP to inactive RasG-GDP; RasG is explicitly named in claim_text and plotted in Figure 5M, while other tested isoforms RasB/RasS/RasD/Rap and the 75% lower activity relative to RGBARG are noted in claim_text/notes). Entities: UniProtKB:W6K4Y2 (HAS_SUBJECT; Dictyostelium discoideum neurofibromin / axeB, strain DdB, ENA HF565448.1 / CCP42396.1; UniParc:UPI0003EC98AF, inactive in UniProtKB and no NCBIGene ID because axeB is deleted in the AX4 reference genome), UniProtKB:P15064 (HAS_OBJECT; Dictyostelium discoideum Ras-like protein rasG, NCBIGene:8629223), UniProtKB:Q55CR5 (HAS_OBJECT; Dictyostelium discoideum RGBARG / DDB_G0269934, NCBIGene:8617373, comparator), GO:0007265 (HAS_OBJECT; Ras protein signal transduction). Context: organism_id=NCBITaxon:44689 (Dictyostelium discoideum); assay_id left null (no exact OBI term for reversed-phase C18 HPLC GDP/GTP hydrolysis assay); evidence_type=ECO:0000181 verified. RTX-KG2c check (2026-12-27): 0 edges for UniProtKB:W6K4Y2|UniProtKB:P15064 and UniProtKB:Q55CR5|UniProtKB:P15064. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27), UniProtKB REST API (2026-12-27), EBI OLS4 (GO/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Dictyostelium discoideum neurofibromin (axeB)",
+    "subject_id": "UniProtKB:W6K4Y2",
+    "predicate": "INHIBITS",
+    "object": "Ras-like protein rasG",
+    "object_id": "UniProtKB:P15064"
+  },
   "source_quote": "Consistent with the inability of RGBARGR1792K-GFP to rescue the knockout, the RGBARG RasGAP domain was active against all GTPases tested (Figures 5M and 5N). The RasGAP domain of NF1 was also active against each Ras but with 75% less activity than RGBARG in each case.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +53,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Dictyostelium discoideum",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:44689",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
