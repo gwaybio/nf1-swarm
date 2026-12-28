@@ -14,7 +14,38 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "When stratifying samples by mutational status (considering BRAF-, NRAS-, NF1-, KIT-mutated and multi-hit, which included one sample with mutations in more than one of these drivers), we did not observe any significant differences in SCNA among groups (measured by global copy number alteration score (GCS); Methods) (Fig. 2b,c).",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5958711",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,14 +54,20 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glabrous skin",
   "assay": "whole-exome sequencing; ASCAT and CNApp global copy number alteration score",
-  "notes": "Mexican acral melanoma cohort; 47 samples (one per patient) passed stringent copy number QC for GCS comparison across genomic subgroups (two-sided Wilcoxon-Mann-Whitney tests; Results 'Somatic copy number landscapes', Fig. 2b,c, Methods 'Somatic DNA copy number calling'). Null result (no significant difference observed, not equivalence) in small stratified subgroups.",
+  "notes": "Mexican acral melanoma cohort; 47 samples (one per patient) passed stringent copy number QC for GCS comparison across genomic subgroups (two-sided Wilcoxon-Mann-Whitney tests; Results 'Somatic copy number landscapes', Fig. 2b,c, Methods 'Somatic DNA copy number calling'). Null result (no significant difference observed, not equivalence) in small stratified subgroups. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical comparison of global SCNA burden across driver-gene subgroups; no Biolink predicate fits). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:673 (BRAF), NCBIGene:4893 (NRAS), NCBIGene:3815 (KIT), UMLS:C5958711 (Acral Melanoma (neoplasm), biolink:Disease), HP:0012056 (Cutaneous melanoma, Phenotype, included to satisfy genetic_association Phenotype label in claim_contract.yaml v3.0). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left null (glabrous skin has no exact UBERON term; UMLS:C1180283), assay_id left null (composite WES + ASCAT/CNApp), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-28): 0 edges for NCBIGene:4763->UMLS:C5958711 and NCBIGene:4763->MONDO:0003865. Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (MONDO/UBERON), scripts/identifier_lookups.py (ECO/NCBITaxon), RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }

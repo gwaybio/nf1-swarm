@@ -14,8 +14,30 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "When including only one sample per patient, with primaries being selected preferentially, the most frequently mutated genes were NRAS (14% of samples; Q-value < 4.97 × 10−10), KIT (14% of samples not counting deletions, as they are unlikely to be activating; Q-value = 4.97 × 10−10), BRAF (13%, Q-value = 3.86 × 10−7) and NF1 (9%, Q-value = 0.0001) (Fig. 1a and Supplementary Table 3).",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5958711",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acral melanoma",
+    "object_id": "UMLS:C5958711"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,14 +45,21 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glabrous skin",
   "assay": "whole-exome sequencing",
-  "notes": "Mexican tertiary referral hospital cohort (n=92 patients, 123 FFPE acral melanoma tumours; 90% of 80 genotyped patients had predominantly Amerindian ancestry; Results 'Ancestry and clinical characteristics' and 'Sex and ancestry link to somatic profile'). One sample per patient prioritizing primaries (Fig. 1a, Supplementary Table 3). Somatic SNVs called by >=2 of 3 callers (cgpCaVEMan, Mutect2, Varscan2), indels by cgpPindel, positive selection by dNdScv (global Q < 0.1; Methods).",
+  "assay_id": "OBI:0002118",
+  "notes": "Mexican tertiary referral hospital cohort (n=92 patients, 123 FFPE acral melanoma tumours; 90% of 80 genotyped patients had predominantly Amerindian ancestry; Results 'Ancestry and clinical characteristics' and 'Sex and ancestry link to somatic profile'). One sample per patient prioritizing primaries (Fig. 1a, Supplementary Table 3). Somatic SNVs called by >=2 of 3 callers (cgpCaVEMan, Mutect2, Varscan2), indels by cgpPindel, positive selection by dNdScv (global Q < 0.1; Methods). | Grounded by Otto (2026-12-28): NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION UMLS:C5958711 (Acral Melanoma (neoplasm), biolink:Disease; distinct from histologic subtype MONDO:0003865 acral lentiginous melanoma). HP:0012056 (Cutaneous melanoma, Phenotype, HAS_OBJECT) included to satisfy genetic_association Phenotype label in claim_contract.yaml v3.0. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay), tissue_id left null (glabrous skin has no exact UBERON term; UMLS:C1180283), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-28): 0 edges for NCBIGene:4763->UMLS:C5958711 and NCBIGene:4763->MONDO:0003865. Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (MONDO/UBERON), scripts/identifier_lookups.py (ECO/OBI/NCBITaxon), RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
