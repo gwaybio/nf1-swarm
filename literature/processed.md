@@ -4659,3 +4659,4 @@
 | Däuth et al. (2003) | 12944559 | 4 | 2026-12-27 | c3abb887, 6e3b5237, 0a9c5940, e56b4af8 |
 | Malcolm & Lopes (2002) | 12408239 | 2 | 2026-12-27 | pending_e53eacd5, pending_49f224c0 |
 | Plank JR, Pardej SK, Raman MM et al. (2025) medRxiv — superseded preprint (UpdateIn Biol Psychiatry Cogn Neurosci Neuroimaging 2026 PMID:41905474, already processed with 5 accepted claims C19115-C19119; 0 duplicate claims extracted) | 41001496 | 0 | 2026-12-28 | 0 claims |
+| Miller AH, Yang Y, Schmidt N et al. (2025) bioRxiv — superseded preprint (UpdateIn Dis Model Mech 2026 PMID:41582719, issue #7581 already processed with 12 accepted claims C32974-C32985; 0 duplicate claims extracted) | 40501799 | 0 | 2026-12-28 | 0 claims |
