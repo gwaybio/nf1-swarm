@@ -4309,3 +4309,4 @@
 | Nasiroglu Imga N, Deniz MS, Tural Balsak BO et al. (2024) Kaohsiung J Med Sci — single-center retrospective cohort of 33 surgically excised pheochromocytomas (7 hereditary including NF1, VHL, MEN2A; 26 sporadic) | 38747189 | 1 | 2026-12-27 | pending_f7e922d8 |
 | Saini L, Mukherjee S, Gunasekaran PK et al. (2024) — J Neurosci Rural Pract | 38746526 | 4 | 2026-12-27 | 293a6b00, 53ff0d71, 2c5950e4, 83f3e78b |
 | Valeri AL, Alayli A, Gordon J et al. (2024) Surg Neurol Int | 38741995 | 4 | 2026-12-27 | 17022181, 06a6e4dd, c818e3b9, c5beab32 |
+| Chen JJ (2024) Cureus — sporadic non-NF1 palatal solitary neurofibroma treated with liquid nitrogen cryotherapy (case report; 45-year-old woman explicitly without clinical signs of NF1; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; out of scope, 0 NF1 claims) | 38711700 | 0 | 2026-12-27 | 0 claims |
