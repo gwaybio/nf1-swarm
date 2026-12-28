@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
@@ -19,11 +30,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "whole-exome sequencing",
+  "assay_id": "OBI:0002118",
   "pending_id": "a5ee64c8",
   "claim_text": "In human lung adenocarcinoma (n=660), somatic NF1 mutations are not completely mutually exclusive with alterations in other RTK/Ras/Raf pathway genes.",
   "claim_type": "genetic_association",
@@ -34,5 +53,5 @@
   "independence_flags": [
     "cohort_overlap: 660 lung ADC cohort combines 274 previously unpublished cases with 227 TCGA cases (PMID:25079552) and 159 Imielinski et al. cases (PMID:22980975)"
   ],
-  "notes": "Full text read from PMC4884143 XML (Nat Genet 2016 Jun;48(6):607-616; epub 2016-05-09; PMID:27158780; DOI:10.1038/ng.3564). PubMed XML erratum check (2026-12-27): no ErratumIn. Results (\"Identifying Ras/Raf/RTK drivers in lung ADC\", para 2): 660 lung ADCs were stratified into oncogene-positive (n=418) and oncogene-negative (n=242) groups; NF1-altered tumors were excluded from the oncogene-positive group because NF1 mutations were not entirely mutually exclusive with alterations in other Ras/Raf/RTK genes."
+  "notes": "Full text read from PMC4884143 XML (Nat Genet 2016 Jun;48(6):607-616; epub 2016-05-09; PMID:27158780; DOI:10.1038/ng.3564). PubMed XML erratum check (2026-12-27): no ErratumIn. Results (\"Identifying Ras/Raf/RTK drivers in lung ADC\", para 2): 660 lung ADCs were stratified into oncogene-positive (n=418) and oncogene-negative (n=242) groups; NF1-altered tumors were excluded from the oncogene-positive group because NF1 mutations were not entirely mutually exclusive with alterations in other Ras/Raf/RTK genes. Grounding (Otto, 2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7) because edge_constraints.yaml v2.2 has no Biolink predicate for incomplete mutual exclusivity of somatic mutations across a composite set of RTK/Ras/Raf pathway genes. Grounded entities: NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer), lung adenocarcinoma -> MONDO:0005061 (SRI Name Resolver + SRI Node Normalizer); context: human -> NCBITaxon:9606, lung -> UBERON:0002048 (EBI OLS4), whole-exome sequencing -> OBI:0002118 (exome sequencing assay, EBI OLS4); ECO:0000180 verified via identifier_lookups.py. RTX-KG2 edge check (NCBIGene:4763|MONDO:0005061): 0 matches returned."
 }

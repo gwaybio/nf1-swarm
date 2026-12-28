@@ -8,9 +8,27 @@
   "source_date": "2016-05-09",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "lung adenocarcinoma",
+    "object_id": "MONDO:0005061",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
@@ -19,11 +37,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "whole-exome sequencing",
+  "assay_id": "OBI:0002118",
   "pending_id": "fdcfafa5",
   "claim_text": "NF1 is significantly somatically mutated in human lung adenocarcinoma (n=660 tumor/normal paired exomes; MutSig2CV q < 0.1).",
   "claim_type": "genetic_association",
@@ -34,5 +60,5 @@
   "independence_flags": [
     "cohort_overlap: 660 lung ADC cohort combines 274 previously unpublished cases with 227 TCGA cases (PMID:25079552) and 159 Imielinski et al. cases (PMID:22980975)"
   ],
-  "notes": "Full text read from PMC4884143 XML (Nat Genet 2016 Jun;48(6):607-616; epub 2016-05-09; PMID:27158780; DOI:10.1038/ng.3564). PubMed XML erratum check (2026-12-27): no ErratumIn (only CommentIn PMID:29531901). Results (\"Comparison of somatically altered genes\", para 1; Figure 1a; Supplementary Table 5 not embedded in PMC XML): 660 lung adenocarcinoma/normal paired exomes (274 previously unpublished, 227 TCGA PMID:25079552, 159 Imielinski et al. PMID:22980975); MutSig2CV q-value < 0.1 after excluding low-expression genes (<6.16 log2 FPKM). Split from lung SqCC context into a separate claim sharing the verbatim quote."
+  "notes": "Full text read from PMC4884143 XML (Nat Genet 2016 Jun;48(6):607-616; epub 2016-05-09; PMID:27158780; DOI:10.1038/ng.3564). PubMed XML erratum check (2026-12-27): no ErratumIn (only CommentIn PMID:29531901). Results (\"Comparison of somatically altered genes\", para 1; Figure 1a; Supplementary Table 5 not embedded in PMC XML): 660 lung adenocarcinoma/normal paired exomes (274 previously unpublished, 227 TCGA PMID:25079552, 159 Imielinski et al. PMID:22980975); MutSig2CV q-value < 0.1 after excluding low-expression genes (<6.16 log2 FPKM). Split from lung SqCC context into a separate claim sharing the verbatim quote. Grounding (Otto, 2026-12-27): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer); lung adenocarcinoma -> MONDO:0005061 (SRI Name Resolver + SRI Node Normalizer); context: human -> NCBITaxon:9606, lung -> UBERON:0002048 (EBI OLS4), whole-exome sequencing -> OBI:0002118 (exome sequencing assay, EBI OLS4); ECO:0000180 verified via identifier_lookups.py. Predicate GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition, edge_constraints.yaml v2.2). RTX-KG2 edge check (NCBIGene:4763|MONDO:0005061): 0 matches returned."
 }
