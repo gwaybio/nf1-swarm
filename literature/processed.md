@@ -4329,3 +4329,4 @@
 | Withayasuk et al. (2024) | 38396452 | 2 | 2026-12-27 | d314c108, 5ee77071 |
 | Ramírez-Melo et al. (2024) Front Oncol | 38414749 | 12 | 2026-12-27 | e0395d67, 8f6a48bf, 2bbfe71b, da26445a, 1694f025, de65dffc, 3be56029, 820cafbd, 41a34123, e520ed4c, 9c2145da, 251b9f73 |
 | Al Shareef NS, Almomen A, Alawadhi R et al. (2024) Cureus | 38380221 | 4 | 2026-12-27 | 3239a65e, 43d4221d, 530bdc07, 0021242d |
+| Vengurlekar V, Shetty O, Gurav M et al. (2023) South Asian J Cancer — BRAF (n=74) and NRAS (n=38) mutation analysis in 88 malignant melanoma cases from a tertiary cancer referral center in India (PMC10733062 full text read; no ErratumIn; NF1 was not tested or analyzed in this cohort and is mentioned only in background [Abstract/Introduction citing TCGA/Nissan et al. 2014] and Conclusion as a future marker; out of scope, 0 NF1 claims) | 38130275 | 0 | 2026-12-27 | 0 claims |
