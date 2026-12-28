@@ -5121,3 +5121,4 @@
 | Schulz A, Kyselyova A, Baader SL et al. (2014) Brain — preclinical and human sural nerve biopsy study of neuronal merlin (NF2) regulating axonal NRG1 type III and Schwann cell ERBB2 expression in NF2 mouse models and 7 NF2 patients (PMC3914471 full text read; no ErratumIn; exclusively NF2/merlin biology and NF2 polyneuropathy/schwannoma, zero mentions of NF1, neurofibromin, or neurofibromatosis type 1 anywhere in text; 0 cited primary NF1 PMIDs among 34 references; out of scope, 0 NF1 claims) | 24309211 | 0 | 2026-12-28 | 0 claims |
 | Zhang Y, Li J, Wang R et al. (2014) Sci Rep | 25418354 | 1 | 2026-12-28 | e935467e |
 | Koelsche et al. 2014 (J Exp Clin Cancer Res) | 24726063 | 5 | 2026-12-28 | 0503460f, 3a19d179, b9106f06, 48ff6911, dea12bf7 |
+| Hoogstraat et al. (2014) Genome Res | 24221193 | 1 | 2026-12-28 | 0096d184 |
