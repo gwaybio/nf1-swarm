@@ -9,7 +9,38 @@
   "source_year": 2026,
   "source_date": "2026-02-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1441",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:57531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1589",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +52,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "bone marrow",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002371",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +79,5 @@
   "claim_type": "phenotype_association",
   "source_quote": "She was diagnosed with NF1 based on clinical criteria and positive genetic testing. Next-generation sequencing (NGS) panel for inherited bone marrow failure syndromes came positive for: heterozygous missense likely pathogenic variant on NF1 gene, in addition to coinheritance of multiple germline mutations: heterozygous frameshift that’s likely pathogenic CSF3R colony stimulating factor 3 receptor and heterozygous nonsense pathogenic HACE1 Mutation and heterozygous nonsense pathogenic CYP21A2 mutation. Bone marrow evaluation confirmed severe aplastic anemia (Fig. 1).",
   "assay": "Next-generation sequencing (NGS) panel for inherited bone marrow failure syndromes; bone marrow evaluation",
-  "notes": "Single pediatric case report (Case presentation: \"A previously healthy 11-year-old female who had skin hyper pigmentation and multiple café au lait macules since birth\"; \"persistent bone marrow hypocellularity with < 10% cellularity\"). No HGVS variant notation reported. Authors note the NF1-SAA co-occurrence may be coincidental and classify the heterozygous CSF3R variant as of uncertain clinical contribution."
+  "notes": "Single pediatric case report (Case presentation: \"A previously healthy 11-year-old female who had skin hyper pigmentation and multiple café au lait macules since birth\"; \"persistent bone marrow hypocellularity with < 10% cellularity\"). No HGVS variant notation reported. Authors note the NF1-SAA co-occurrence may be coincidental and classify the heterozygous CSF3R variant as of uncertain clinical contribution. Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer live API, ECO verified via identifier_lookups.py): MONDO:0018975 (neurofibromatosis type 1), HP:0001915 (aplastic anemia; normalizes to MONDO:0015909; no dedicated MONDO/HP term for severe aplastic anemia, UMLS:C1883018 / EFO:0006927), NCBIGene:4763 (NF1), NCBIGene:1441 (CSF3R), NCBIGene:57531 (HACE1), NCBIGene:1589 (CYP21A2), NCBITaxon:9606 (Homo sapiens), UBERON:0002371 (bone marrow). Left claim-only (semantic_triple: null, DESIGN.md A7): single-case co-occurrence with four coinherited germline variants that authors note may be coincidental. RTX-KG2 (2026-12-27): 0 edges for MONDO:0018975|MONDO:0015909, NCBIGene:4763|MONDO:0015909, MONDO:0018975|HP:0001915, and NCBIGene:4763|HP:0001915."
 }
