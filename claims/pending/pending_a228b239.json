@@ -16,21 +16,55 @@
   "source_quote": "The current 1-month illness of a mass in the right breast, associated with multiple axillary ipsilateral masses (6 adenopathies), with a tumor size of 3.5 × 3 × 2 cm, was biopsied finding an infiltrating ductal carcinoma, poorly differentiated grade III bloom Richardson, negative hormone receptors, Her2 positive (+++), and Ki67 80%. It was staged as IIB.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004953",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0034752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2064",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4288",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Patient NF1 diagnosis anchored in Case Report paragraph 1: \"We report the case of a 55-year-old female patient with a past medical history of neurofibromatosis type 1 (NF1) (Fig. 1).\"",
+  "notes": "Patient NF1 diagnosis anchored in Case Report paragraph 1: \"We report the case of a 55-year-old female patient with a past medical history of neurofibromatosis type 1 (NF1) (Fig. 1).\" | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — Disease-Disease co-occurrence of NF1 and invasive ductal breast carcinoma has no Disease->Disease predicate in edge_constraints.yaml v2.2; axillary lymphadenopathy is secondary to the breast carcinoma). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004953 (invasive ductal breast carcinoma; HP:0003002 also normalizes to MONDO:0004989 Disease), HP:0034752 (Axillary lymphadenopathy), NCBIGene:2064 (ERBB2/HER2), NCBIGene:4288 (MKI67/Ki67). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000310 (breast; laterality kept in text), assay_id=OBI:0002650 (biopsy). Sources: SRI Name Resolver + Node Normalizer, EBI OLS4 (UBERON, OBI), RTX-KG2 checked 2026-12-27 (0 matches for MONDO:0018975|MONDO:0004953 and MONDO:0018975|HP:0003002; empty response may reflect absence of direct edge or lookup limitation).",
   "tissue": "right breast",
-  "assay": "biopsy"
+  "tissue_id": "UBERON:0000310",
+  "assay": "biopsy",
+  "assay_id": "OBI:0002650"
 }
