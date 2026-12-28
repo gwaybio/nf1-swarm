@@ -5276,3 +5276,4 @@
 | Mahdouani et al. (2025) | 41013697 | 1 | 2026-12-28 | pending_947e73cb |
 | Zhang B, Zhang S, Guo Z et al. (2025) Transl Psychiatry — Nesfatin-1 (NF-1) ameliorates Aβ1-42-induced endothelial senescence and BBB dysfunction via VEGF-R1 in bEnd.3 cells and Tg APPswe/PSEN1dE9 AD mice (PMC12408809 full text read; no ErratumIn; NF-1 abbreviation-collision false positive — refers exclusively to the neuropeptide Nesfatin-1 derived from nucleobindin 2, zero mentions of neurofibromatosis type 1, neurofibromin, or the NF1 gene in full text or all 34 references; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 40903459 | 0 | 2026-12-28 | 0 claims |
 | Fazel M, Varnier R, Vanacker H et al. (2025) — Cancer | 40911493 | 2 | 2026-12-28 | 0e2b848a, 4b516864 |
+| Tanabe et al. (2025) J Cancer Res Clin Oncol | 40931253 | 2 | 2026-12-28 | pending_fdafc434, pending_54b61848 |
