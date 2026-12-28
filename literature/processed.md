@@ -5095,3 +5095,4 @@
 | Choudhary et al. (2017) — Plexiform Neurofibroma Overlying Giant Cafe-au-lait Macule | 28405569 | 2 | 2026-12-28 | dacd2437, badf2fc7 |
 | Traoré B, Fofana Y (2017) — Pan Afr Med J | 28491213 | 2 | 2026-12-28 | pending_fd466769, pending_89d43740 |
 | Mukherjee N, Almeida A, Partyka KA et al. (2016) Oncotarget — preclinical melanoma study testing GSI-I plus ABT-737 in BRAF-mutant, NRAS-mutant, and Triple-WT (BRAF/NRAS/NF1 wild-type) melanoma cell lines and 9 relapsed patient samples (PMC5356684 full text read; no ErratumIn; zero NF1-mutant cell lines, zero NF1-mutant patient samples, and zero NF1/neurofibromin functional or clinical findings; NF1 mentioned only as background melanoma mutation frequency and in defining Triple-WT status; 1 cited primary NF1-relevant melanoma genomics PMID verified [26091043]; out of scope, 0 NF1 claims) | 27829238 | 0 | 2026-12-28 | 0 claims |
+| Koczkowska et al. (2017) | 27629806 | 2 | 2026-12-28 | 7f483710, 7772ee58 |
