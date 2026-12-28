@@ -5033,3 +5033,4 @@
 | Hrycaj SM, Szczepanski JM, Zhao L et al. (2022) Histopathology | 36102613 | 3 | 2026-12-28 | pending_7f79048a, pending_f508806a, pending_fb422f3a |
 | Aluai-Cunha et al. (2022) Vet Sci | 35878362 | 5 | 2026-12-28 | 521004f1, 665ae685, 6a2eb1f8, f33539e0, f780d457 |
 | Yu K et al. (2022) Front Oncol | 35734600 | 5 | 2026-12-28 | 3bc3edda, b758c20f, 5c3fe91f, b5aefffc, 130c91d4 |
+| Hashimoto et al. (2022) | 35328286 | 7 | 2026-12-28 | 8f7d4b56, 6aa39a0c, 79854e17, dbfaba34, 03dee2f4, 1c857ba3, 1f130dfd |
