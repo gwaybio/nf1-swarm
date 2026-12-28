@@ -14,22 +14,46 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Pathogenic germline variants and somatic second hits were found in NF1, RB1, TP53, EXT2, and SDHC, in patients with a malignant peripheral nerve sheath tumor and GIST, leiomyosarcoma, leiomyosarcoma, secondary peripheral chondrosarcoma, and GIST, respectively.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "paired germline and tumor whole genome sequencing, tumor whole transcriptome sequencing, and DNA methylation analysis",
-  "notes": "Prospective cohort of 312 patients with mesenchymal tumors suspicious for sarcoma (including 40 GISTs) at Karolinska University Hospital (2022-2023). Per Table 1 (PMC11592761), Case 364 had wild-type GIST with germline NF1 NM_000267 c.6792C>A (p.Tyr2264Ter) and somatic NF1 SNV second hit c.3723_3730dup (p.Val1244GlufsTer25). Note: Conclusions text lists SDHC where Table 1 and Discussion identify SDHA for the non-NF1 GIST case; NF1 findings are consistent across text and Table 1.",
+  "notes": "Prospective cohort of 312 patients with mesenchymal tumors suspicious for sarcoma (including 40 GISTs) at Karolinska University Hospital (2022-2023). Per Table 1 (PMC11592761), Case 364 had wild-type GIST with germline NF1 NM_000267 c.6792C>A (p.Tyr2264Ter) and somatic NF1 SNV second hit c.3723_3730dup (p.Val1244GlufsTer25). Note: Conclusions text lists SDHC where Table 1 and Discussion identify SDHA for the non-NF1 GIST case; NF1 findings are consistent across text and Table 1. Grounding (otto, 2026-12-28): NF1 -> NCBIGene:4763, gastrointestinal stromal tumor -> MONDO:0011719, organism -> NCBITaxon:9606 via SRI Name Resolver / Node Normalizer (2026-12-28). RTX-KG2 check for NCBIGene:4763|MONDO:0011719 returned 0 matches (note: empty response may reflect incomplete lookup).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
