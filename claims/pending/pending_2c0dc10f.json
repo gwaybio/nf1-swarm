@@ -8,7 +8,38 @@
   "source_date": "2023-12-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:134492522",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +50,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
@@ -32,7 +68,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000916",
   "variant": null,
   "pending_id": "2c0dc10f",
   "claim_text": "Treatment with 10 uM FT895 for 24 h significantly increased intracellular reactive oxygen species (ROS) levels in human MPNST cell lines S462TY, STS26T, and T265, with a modest elevation in ST8814 cells, compared with DMSO control as measured by DCFDA flow cytometry.",
@@ -43,5 +79,5 @@
   "cell_line": null,
   "assay": "2',7'-dichlorodihydrofluorescein diacetate (DCFDA) flow cytometry (FACSverse)",
   "source_quote": "Upon subjecting four different MPNST cell lines to a 24 h treatment of 10 μM FT895, a discernible shift in the 2′-7′-DCFDA peak denoting the cells with accumulated ROS became evident (Figure 1a). Further analysis to determine the mean fluorescent intensity revealed a significant increase in ROS levels in S462TY, STS26T, and T265 cells, while a modest elevation of ROS in ST8814 cells after treatment (Figure 1b).",
-  "notes": "Section 2.1, Figure 1a-b; Methods 4.1 (S462TY, T265, and ST8814 are NF1-associated MPNST lines; STS26T is sporadic with no known NF1 mutation) and 4.2 (10 uM FT895 vs DMSO for 24 h, 1 uM DCFDA for 20 min); Methods 4.9 (Student's t-test, p < 0.05; exact p-values and n not reported in text)."
+  "notes": "Section 2.1, Figure 1a-b; Methods 4.1 (S462TY, T265, and ST8814 are NF1-associated MPNST lines; STS26T is sporadic with no known NF1 mutation) and 4.2 (10 uM FT895 vs DMSO for 24 h, 1 uM DCFDA for 20 min); Methods 4.9 (Student's t-test, p < 0.05; exact p-values and n not reported in text). [Otto 2026-12-27: Grounded via SRI Node Normalizer / Name Resolver, PubChem/ChEMBL, Cellosaurus, NCBI Taxonomy, EBI OLS4 (OBI/ECO), and RTX-KG2 (0 existing edges for FT895/SIS17 vs MPNST/HDAC11/PINK1/PRKN/XBP1/SLC2A1). FT895=PUBCHEM.COMPOUND:134492522 (CHEMBL4126661); ROS=CHEBI:26523 (non-Drug chemical, omitted from related_nodes); MPNST=MONDO:0017827. Claim-only (semantic_triple=null): no Biolink predicate in edge_constraints.yaml fits drug-induced intracellular ROS elevation.]"
 }
