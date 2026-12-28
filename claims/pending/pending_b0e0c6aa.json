@@ -11,7 +11,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "At study entry, pediatric NF1-associated optic pathway glioma patients (n=22) have substantially smaller intracranial tumor volume on T2-weighted MRI (median 0.99 ml, IQR 0.1 to 2.46 ml) than pediatric sporadic optic pathway glioma patients (n=13; median 10.73 ml, IQR 2.05 to 31.94 ml).",
@@ -28,8 +49,10 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway",
   "assay": "T2-weighted magnetic resonance imaging",
+  "assay_id": "OBI:0002985",
   "source_quote": "The median volume was 0.99 ml (IQR 0.1; 2.46 ml) in NF1 + OPG and 10.73 ml (2.05; 31.94 ml) in spOPG at study entry.",
-  "notes": "Intracranial tumor was present in 106/182 MRI datasets (58%) of 16/22 NF1+OPG patients (73%) versus 114/116 MRI datasets (98%) of 12/13 spOPG patients (93%); median modified Dodge tumor extension score was also lower in NF1+OPG (6, IQR 1.25–10) than in spOPG (11, IQR 9–11) (Results, 'Tumor characteristics')."
+  "notes": "Intracranial tumor was present in 106/182 MRI datasets (58%) of 16/22 NF1+OPG patients (73%) versus 114/116 MRI datasets (98%) of 12/13 spOPG patients (93%); median modified Dodge tumor extension score was also lower in NF1+OPG (6, IQR 1.25–10) than in spOPG (11, IQR 9–11) (Results, 'Tumor characteristics'). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — comparative quantitative MRI tumor volume observation between NF1-OPG and sporadic OPG has no faithful Biolink predicate per DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), HP:0009734 (Optic nerve glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway); assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c PloverDB checked 2026-12-27: 0 edges for MONDO:0018975|MONDO:0016167, MONDO:0018975|HP:0009734. Sources: SRI Name Resolver + Node Normalizer (accessed 2026-12-27); EBI OLS4 (MONDO, HPO, OBI, ECO accessed 2026-12-27)."
 }

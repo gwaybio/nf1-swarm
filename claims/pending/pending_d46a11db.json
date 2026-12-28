@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000587",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "In a pediatric optic pathway glioma cohort, pathological intraorbital optic nerve enlargement (>3.0 mm width on T2-weighted MRI) is common in NF1-associated OPG (262/364 optic nerves, 72%; median 4.32 mm, IQR 2.97 to 6.08 mm) and rare in sporadic OPG (13/232 optic nerves, 6%; median 1.7 mm, IQR 1.55 to 2.53 mm).",
@@ -28,8 +54,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic nerve",
+  "tissue_id": "UBERON:0000941",
   "assay": "T2-weighted magnetic resonance imaging",
+  "assay_id": "OBI:0002985",
   "source_quote": "spOPG patients rarely had an intraorbital tumor (pathological optic nerve width in only 13/232 (6%) optic nerves; median 1.7 mm, IQR 1.55; 2.53 mm), whereas the optic nerves were commonly enlarged in NF1 + OPG patients (262/364 (72%) optic nerves; median 4.32 mm, IQR 2.97; 6.08 mm).",
-  "notes": "Pathological optic nerve width was defined as >3.0 mm (Materials and Methods, 'Tumor load measurements'). Cohort comprised 22 NF1+OPG patients (182 MRI datasets, 364 optic nerves) and 13 spOPG patients (116 MRI datasets, 232 optic nerves); 45 of 596 optic nerves across all MRIs could not be measured at maximal width due to artifacts (Results, 'Tumor characteristics')."
+  "notes": "Pathological optic nerve width was defined as >3.0 mm (Materials and Methods, 'Tumor load measurements'). Cohort comprised 22 NF1+OPG patients (182 MRI datasets, 364 optic nerves) and 13 spOPG patients (116 MRI datasets, 232 optic nerves); 45 of 596 optic nerves across all MRIs could not be measured at maximal width due to artifacts (Results, 'Tumor characteristics'). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — comparative prevalence of quantitative intraorbital optic nerve enlargement in NF1-OPG vs sporadic OPG cannot be faithfully collapsed to a single Biolink triple without losing cohort specificity per DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), HP:0009734 (Optic nerve glioma), HP:0000587 (Abnormal optic nerve morphology). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000941 (cranial nerve II / optic nerve); assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c PloverDB checked 2026-12-27: 0 edges for MONDO:0018975|MONDO:0016167, MONDO:0018975|HP:0009734, MONDO:0016167|HP:0000587. Sources: SRI Name Resolver + Node Normalizer (accessed 2026-12-27); EBI OLS4 (MONDO, HPO, UBERON, OBI, ECO accessed 2026-12-27)."
 }
