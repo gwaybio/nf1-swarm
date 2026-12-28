@@ -4794,3 +4794,4 @@
 | Matsumoto T, Samuel MD, Bollinger T et al. (2013) — Evol Appl | 23467626 | 3 | 2026-12-28 | 58b73c69, c861ab0d, 0478f5cf |
 | Rustagi T, Badve S, Parekh AN (2012) Case Rep Orthop — non-NF1 case report of a sporadic foraminal lumbar L5 nerve root schwannoma (neurilemoma) mimicking lumbar disc prolapse/sciatica in a 40-year-old male plumber treated with L5 laminectomy, foraminotomy, tumor excision, and L5-S1 instrumented posterolateral fusion (PMC3504226 full text read; no ErratumIn; zero NF1 patients, NF1 genetics, neurofibromin biology, or primary NF1 clinical outcomes; NF1 mentioned only once in passing in an uncited background sentence in the Abstract; out of scope, 0 NF1 claims) | 23259107 | 0 | 2026-12-28 | 0 claims |
 | Zhao Y, Sun Y (2013) Cell Res | 23567558 | 1 | 2026-12-28 | pending_b1bb729a |
+| Mosier AD et al. (2012) J Radiol Case Rep | 23365700 | 1 | 2026-12-28 | pending_d7fae82e |
