@@ -5344,3 +5344,4 @@
 | Guo G, Zhang Z, Zhang J et al. (2025) — Cancer Med | 40022576 | 4 | 2026-12-28 | pending_d2f2485d, pending_97828673, pending_c1cbf911, pending_fae480c6 |
 | Zhang J, Liu G, Wang D et al. (2025) | 40042315 | 2 | 2026-12-28 | 68dd74fe, e85e8ee7 |
 | Lepage M, Uhrhammer N, Molnar I et al. (2025) | 40022545 | 1 | 2026-12-28 | pending_21373d1a |
+| Dundr et al. (2025) Virchows Arch | 39627614 | 2 | 2026-12-28 | pending_be8374f7, pending_f0c61dc4 |
