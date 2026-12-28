@@ -8,11 +8,29 @@
   "source_date": "2026-06-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0858997",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "cancer of unknown primary site",
+    "object_id": "MONDO:0858997",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "claim_text": "The recurrent somatic NF1 frameshift mutation p.K191Nfs*10 was detected in circulating cell-free DNA in 18% of patients with cancer of unknown primary (CUP) in a 39-patient retrospective cohort profiled with a 92-gene targeted sequencing panel.",
@@ -29,12 +52,14 @@
   "knowledge_level": "observation",
   "source_quote": "Frameshift mutations in CREBBP (K1497Nfs22) and NF1 (K191Nfs10) were each identified in 18% of patients, while CIC G729Wfs15 occurred in six patients (15%).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "plasma",
+  "tissue_id": "UBERON:0001969",
   "assay": "92-gene targeted next-generation sequencing of circulating cell-free DNA (Agilent SureSelect XT / Illumina NextSeq 500)",
   "variant": {
     "text": "p.K191Nfs*10",
     "reference_sequence": "not stated"
   },
-  "notes": "From Results (\"Recurrent somatic alterations and pathway classification\") and Table 2. Written as \"NF1 (K191Nfs10)\" in text and \"p.K191Nfs*10\" in Table 2 (aligned to GRCh38; RefSeq transcript not stated). Table 2 lists 7 of 39 CUP patients (17.95%, rounded to 18%) carrying NF1 p.K191Nfs*10: CUP#033 (VAF 2.65%), CUP#062 (3.58%), CUP#063 (4.70%), CUP#064 (6.52%), CUP#095 (2.56%), CUP#124 (3.33%), and CUP#126 (3.77%), all annotated in OncoKB as Likely Loss-of-function, Likely Oncogenic, Tier I. Two of these patients (CUP#033 and CUP#124) had inadequate tumor tissue DNA for diagnostic testing. In Discussion, the authors note that this N-terminal NF1 frameshift is predicted to cause complete loss of neurofibromin function. Single-center retrospective cohort (N=39); Supplementary Table 1 and Supplementary Table 2 not included in PMC full text.",
+  "notes": "From Results (\"Recurrent somatic alterations and pathway classification\") and Table 2. Written as \"NF1 (K191Nfs10)\" in text and \"p.K191Nfs*10\" in Table 2 (aligned to GRCh38; RefSeq transcript not stated). Table 2 lists 7 of 39 CUP patients (17.95%, rounded to 18%) carrying NF1 p.K191Nfs*10: CUP#033 (VAF 2.65%), CUP#062 (3.58%), CUP#063 (4.70%), CUP#064 (6.52%), CUP#095 (2.56%), CUP#124 (3.33%), and CUP#126 (3.77%), all annotated in OncoKB as Likely Loss-of-function, Likely Oncogenic, Tier I. Two of these patients (CUP#033 and CUP#124) had inadequate tumor tissue DNA for diagnostic testing. In Discussion, the authors note that this N-terminal NF1 frameshift is predicted to cause complete loss of neurofibromin function. Single-center retrospective cohort (N=39); Supplementary Table 1 and Supplementary Table 2 not included in PMC full text. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28; nf1_core_cache + MONDO): NF1=NCBIGene:4763, cancer of unknown primary site=MONDO:0858997; context IDs verified via identifier_lookups.py (NCBITaxon:9606, UBERON:0001969, ECO:0000180). variant_normalizer.py could not normalize p.K191Nfs*10 because the paper does not state the RefSeq transcript. RTX-KG2 check (2026-12-28): NCBIGene:4763|MONDO:0858997 returned 0 existing edges.",
   "pending_id": "c817c58e"
 }
