@@ -8,7 +8,38 @@
   "source_date": "2021-07-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002142",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9NZQ7",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01579",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +50,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
@@ -31,7 +67,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "4b83261c",
   "claim_text": "Across human soft tissue sarcoma biopsy specimens (n=22: 10 UPS, 9 MFS, 3 MPNST), the immunohistochemical PD-L1 positivity rate shows a strong positive Pearson correlation with the IFN-gamma positivity rate (R=0.60).",
@@ -43,5 +79,5 @@
   "tissue": "soft tissue sarcoma biopsy specimen (UPS, MFS, MPNST)",
   "assay": "immunohistochemistry",
   "source_quote": "Moreover, the correlation between the PD-L1 and IFN-γ positivity rates was also strong (R=0.60, Figure 3E).",
-  "notes": "Results and Figure 3E; pooled retrospective cohort (UPS n=10, MFS n=9, MPNST n=3; total n=22). No p-value reported for Pearson R; MPNST-only correlation was not reported separately."
+  "notes": "Results and Figure 3E; pooled retrospective cohort (UPS n=10, MFS n=9, MPNST n=3; total n=22). No p-value reported for Pearson R; MPNST-only correlation was not reported separately. | Grounded by Otto (2026-12-28): claim-only (semantic_triple=null per DESIGN.md A7 — statistical Pearson correlation between PD-L1 and IFN-gamma IHC positivity rates across pooled soft tissue sarcoma subtypes has no faithful Biolink predicate in edge_constraints.yaml v2.2). Entities: MONDO:0018078 (soft tissue sarcoma), MONDO:0002142 (undifferentiated pleomorphic sarcoma), MONDO:0019202 (myxofibrosarcoma), MONDO:0017827 (malignant peripheral nerve sheath tumor), UniProtKB:Q9NZQ7 (PD-L1/CD274; NCBIGene:29126), UniProtKB:P01579 (IFN-gamma/IFNG; NCBIGene:3458). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=null (composite: tumor cells and lymphocytes), tissue_id=null (tumor identity in MONDO), assay_id=OBI:0001986 (immunohistochemistry), ECO:0000180 verified. RTX-KG2 check (2026-12-28): 0 direct edges for NCBIGene:29126->NCBIGene:3458, UniProtKB:Q9NZQ7->UniProtKB:P01579, NCBIGene:29126->MONDO:0018078, and NCBIGene:3458->MONDO:0018078. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-28 via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 ECO/OBI), RTX-KG2c PloverDB."
 }

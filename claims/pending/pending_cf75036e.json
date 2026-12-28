@@ -8,7 +8,33 @@
   "source_date": "2021-07-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002142",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9NZQ7",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +45,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
@@ -43,5 +74,5 @@
   "tissue": "soft tissue sarcoma biopsy specimen (UPS, MFS, MPNST)",
   "assay": "immunohistochemistry; Kaplan-Meier survival analysis",
   "source_quote": "The EFS rate was 0% in both PD-L1 positive (n=13) and negative patients (n=9) (Figure 6C), with no significant difference (p=0.76). The OS rates were 76.3% and 100% in PD-L1 positive (n=13) and negative patients (n=9), respectively (Figure 6D), with no significant difference (p=0.18).",
-  "notes": "Results and Figure 6C-D; pooled cohort (UPS n=10, MFS n=9, MPNST n=3; total n=22). Cutoff defined in Abstract as positive >10% vs negative <10%. Non-significance in small cohort does not establish equivalence."
+  "notes": "Results and Figure 6C-D; pooled cohort (UPS n=10, MFS n=9, MPNST n=3; total n=22). Cutoff defined in Abstract as positive >10% vs negative <10%. Non-significance in small cohort does not establish equivalence. | Grounded by Otto (2026-12-28): claim-only (semantic_triple=null per DESIGN.md A7 — measured clinical survival outcomes EFS/OS and null statistical finding). Entities: MONDO:0018078 (soft tissue sarcoma), MONDO:0002142 (undifferentiated pleomorphic sarcoma), MONDO:0019202 (myxofibrosarcoma), MONDO:0017827 (malignant peripheral nerve sheath tumor), UniProtKB:Q9NZQ7 (PD-L1/CD274; NCBIGene:29126). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=null, tissue_id=null (tumor identity in MONDO), assay_id=null (composite: immunohistochemistry + Kaplan-Meier survival analysis), ECO:0000180 verified. RTX-KG2 check (2026-12-28): 0 direct edges for NCBIGene:29126->MONDO:0018078 and NCBIGene:29126->MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-28 via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 ECO), RTX-KG2c PloverDB."
 }

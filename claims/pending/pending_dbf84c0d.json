@@ -8,7 +8,23 @@
   "source_date": "2021-07-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9NZQ7",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15116",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
@@ -31,7 +52,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "dbf84c0d",
   "claim_text": "In human malignant peripheral nerve sheath tumor (MPNST) biopsy specimens (n=3), immunohistochemical staining was positive for PD-L1 but negative for PD-1.",
@@ -43,5 +64,5 @@
   "tissue": "malignant peripheral nerve sheath tumor biopsy specimen",
   "assay": "immunohistochemistry",
   "source_quote": "There was positive staining for the immune checkpoint molecules in every STS type except for PD-1 in MPNST.",
-  "notes": "Retrospective single-center IHC cohort (Abstract/Materials and Methods): UPS (n=10), MFS (n=9), MPNST (n=3); positivity defined as >10% positive cells vs <10% negative. NF1 genetic status of MPNST cases was not assessed (Discussion: \"next-generation sequencing was not used\")."
+  "notes": "Retrospective single-center IHC cohort (Abstract/Materials and Methods): UPS (n=10), MFS (n=9), MPNST (n=3); positivity defined as >10% positive cells vs <10% negative. NF1 genetic status of MPNST cases was not assessed (Discussion: \"next-generation sequencing was not used\"). | Grounded by Otto (2026-12-28): claim-only (semantic_triple=null per DESIGN.md A7 — IHC protein expression profile positive for PD-L1 and negative for PD-1 in MPNST biopsy specimens has no faithful Biolink predicate in edge_constraints.yaml v2.2). Entities: MONDO:0017827 (malignant peripheral nerve sheath tumor), UniProtKB:Q9NZQ7 (PD-L1/CD274; NCBIGene:29126), UniProtKB:Q15116 (PD-1/PDCD1; NCBIGene:5133). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=null (composite: tumor cells and lymphocytes), tissue_id=null (tumor identity in MONDO), assay_id=OBI:0001986 (immunohistochemistry), ECO:0000180 verified. RTX-KG2 check (2026-12-28): 0 direct edges for NCBIGene:29126->MONDO:0017827 and NCBIGene:5133->MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-28 via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 ECO/OBI), RTX-KG2c PloverDB."
 }
