@@ -12,7 +12,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0700219",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +32,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "claim_text": "In a patient with a radiation-induced intracranial sellar MPNST treated with gross-total resection and adjuvant proton therapy, rapid cerebrospinal fluid dissemination still occurred and led to death within months.",
@@ -30,7 +46,9 @@
   "knowledge_level": "observation",
   "source_quote": "In our case, gross-total resection was followed by proton therapy as adjuvant treatment, which potentially offered a low toxicity rate. Despite these interventions, rapid CSF dissemination led to the patient’s death within a short time, emphasizing the aggressive nature of MPNST with CSF spread.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "sellar region",
+  "tissue_id": "UBERON:0003689",
   "assay": "clinical follow-up and neuroimaging",
-  "notes": "Single case report (n=1, 37-year-old female without NF1/NF2). Gross-total resection was performed in August 2023 and adjuvant proton therapy in fall 2023; post-proton MRI showed no local sellar recurrence, but CSF dissemination led to acute hydrocephalus, intraspinal metastasis, generalized paralysis, and death at the end of May 2024 (~2 months after acute hydrocephalus)."
+  "notes": "Single case report (n=1, 37-year-old female without NF1/NF2). Gross-total resection was performed in August 2023 and adjuvant proton therapy in fall 2023; post-proton MRI showed no local sellar recurrence, but CSF dissemination led to acute hydrocephalus, intraspinal metastasis, generalized paralysis, and death at the end of May 2024 (~2 months after acute hydrocephalus). [Otto 2026-12-28] Claim-only (semantic_triple: null, DESIGN.md A7): single-case clinical outcome of CSF dissemination and death despite surgical resection and adjuvant proton therapy; no Biolink predicate in edge_constraints.yaml v2.2 models surgical/proton-therapy outcomes or mortality. Grounded via SRI Name Resolver + Node Normalizer (2026-12-28): MPNST=MONDO:0017827, CSF dissemination/leptomeningeal metastasis=MONDO:0700219 (neoplastic meningitis), organism=NCBITaxon:9606, tissue=UBERON:0003689 (sella turcica). RTX-KG2 (2026-12-28): 0 edges between MONDO:0017827 and MONDO:0700219."
 }
