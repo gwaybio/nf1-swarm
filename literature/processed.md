@@ -4521,3 +4521,4 @@
 | Kim JW, Jung JH, Baek HJ et al. (2020) | 33118343 | 1 | 2026-12-27 | pending_15d43f58 |
 | Singh D et al. (2020) Cell Transplant | 33356508 | 10 | 2026-12-27 | 8596f0a3, 2edf81d6, db42a3d8, 71ceb7fb, c7af82db, 1e3d1b43, c9be54f4, df52d34f, 9caa651d, f9d5e86c |
 | Jin et al. (2020) | 33193405 | 10 | 2026-12-27 | fe943e9b, d3fb831f, a8aea0c6, 62089740, 79c343df, 9b14ab05, e0a9d149, 08d96341, ee22e788, b7a03a96 |
+| Johnson M, Cook L, Rapisarda F, Bonomi R, Betal D (2020) J Surg Case Rep | 33133500 | 5 | 2026-12-27 | pending_eb798eeb, pending_bd3d16c6, pending_71cfef51, pending_dbcdbdc0, pending_e45d199f |
