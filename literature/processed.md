@@ -5224,3 +5224,4 @@
 | Martins et al. (2026) Sci Rep | 41781451 | 17 | 2026-12-28 | 6080402f, 28583dc0, 137e251b, c2431461, af8e13c8, dfae4c8d, ec54fd09, 6a3b41d8, b18b16bb, 56f64d4e, a42df24e, 5c1f30f3, 471a861a, 83991174, cf929780, 8ff273e0, fe2e97fb |
 | Yu et al. (2026) BMC Med | 41709299 | 3 | 2026-12-28 | pending_d15441cd, pending_92297144, pending_33d607d7 |
 | Sun et al. (2026) Front Immunol | 41782876 | 19 | 2026-12-28 | 70c3b352, afc6e54a, 45b4fdd2, 547c0c79, 19be1273, 65348335, 7cbec2fe, 5cb9370a, 03c60153, b293ee74, 14270b65, 8de6475e, d3d159f5, 15608d71, 39020dfb, 48b08637, 046f52b1, 6f43cd32, d49b6999 |
+| Nurkhabinov et al. (2026) Biomedicines | 41751294 | 2 | 2026-12-28 | cc2d3781, 540ada6e |
