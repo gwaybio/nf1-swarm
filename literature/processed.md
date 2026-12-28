@@ -4124,3 +4124,4 @@
 | De Martino L et al. (2022) Diagnostics (Basel) | 35328218 | 7 | 2026-12-27 | pending_2bb12104, pending_edaa6124, pending_86d4c60d, pending_1b7fca71, pending_93512d2d, pending_5b0a59ee, pending_1dde3a38 |
 | Buckley et al. (2020) Curr Biol | 32531280 | 4 | 2026-12-27 | 1d212c66, a32a0867, 733bcbdf, f3b85767 |
 | Wojtkowiak JW, Sane KM, Kleinman M et al. (2011) — J Pharmacol Exp Ther | 21228063 | 7 | 2026-12-27 | pending_ac718f4f, pending_0b5347a5, pending_8e5907c4, pending_7118eb22, pending_7e93780d, pending_e95ebce6, pending_4cdcb738 |
+| Campbell JD, Alexandrov A, Kim J et al. (2016) — Nat Genet | 27158780 | 4 | 2026-12-27 | fdcfafa5, fde780d6, a5ee64c8, bad8e68b |
