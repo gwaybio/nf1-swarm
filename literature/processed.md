@@ -4664,3 +4664,4 @@
 | Zugail AS, Benadiba S, Ferlicot S et al. (2017) — Urol Case Rep | 28736721 | 4 | 2026-12-28 | 62a7fbba, 312a2011, dfd7dd71, 2a03561d |
 | Roy P, Chakraborty S, Das S, Roy A (2015) — Indian J Dermatol | 26538701 | 3 | 2026-12-28 | e18067eb, 06bd537e, 3f2ead43 |
 | Noreña-Rengifo et al. (2021) Radiol Case Rep | 33224401 | 2 | 2026-12-28 | pending_03330084, pending_51a727c8 |
+| Broly E et al. (2019) — BMC Oral Health | 31464607 | 5 | 2026-12-28 | c61b9484, 3930585e, e4e666ac, 9284844f, 5817e4d9 |
