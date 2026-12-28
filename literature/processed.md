@@ -5265,3 +5265,4 @@
 | van Opijnen et al. (2025) NPJ Genom Med | 41168197 | 2 | 2026-12-28 | 0ff9dcfb, cb00c06a |
 | Montalban-Bravo et al. (2025) Blood Adv | 40644618 | 6 | 2026-12-28 | d6fbc3d9, 3c9a2208, 2ab3dc64, 5744f560, fc776d7c, adac9ac2 |
 | Zhai et al. (2025) | 41228249 | 10 | 2026-12-28 | pending_832820b7, pending_dde74785, pending_55007706, pending_8704c5b6, pending_ee7976dc, pending_29a3d297, pending_1a0be26c, pending_ef54e5d3, pending_25561c60, pending_b897ca96 |
+| Fernández-Gajardo et al. (2025) | 41044136 | 2 | 2026-12-28 | 7b80d72c, d7b25164 |
