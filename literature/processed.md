@@ -4658,3 +4658,4 @@
 | Welander J, Andreasson A, Juhlin CC et al. (2014) — J Clin Endocrinol Metab | 24694336 | 1 | 2026-12-27 | pending_3ede3c7c |
 | Däuth et al. (2003) | 12944559 | 4 | 2026-12-27 | c3abb887, 6e3b5237, 0a9c5940, e56b4af8 |
 | Malcolm & Lopes (2002) | 12408239 | 2 | 2026-12-27 | pending_e53eacd5, pending_49f224c0 |
+| Plank JR, Pardej SK, Raman MM et al. (2025) medRxiv — superseded preprint (UpdateIn Biol Psychiatry Cogn Neurosci Neuroimaging 2026 PMID:41905474, already processed with 5 accepted claims C19115-C19119; 0 duplicate claims extracted) | 41001496 | 0 | 2026-12-28 | 0 claims |
