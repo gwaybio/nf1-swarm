@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "Of 411 patients with tumors (203 with preexisting tumors and 208 with new tumors diagnosed during follow-up), 134 (32.6%) harbored causative germline P/LP variants in genes such as NF1 (13.1%), TSC2 (5.8%), RB1 (4.6%) and WT1 (3.2%).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Neoplasm",
+    "object_id": "HP:0002664"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,7 +40,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +58,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Cohort context: 75,602 pediatric patients (<3 years old at genetic testing) referred between January 2016 and January 2025 for suspected hereditary disorders, analyzed across 139 tumor susceptibility genes (Results: General characteristics; Methods: Statistics and reproducibility)."
+  "notes": "Cohort context: 75,602 pediatric patients (<3 years old at genetic testing) referred between January 2016 and January 2025 for suspected hereditary disorders, analyzed across 139 tumor susceptibility genes (Results: General characteristics; Methods: Statistics and reproducibility). Grounded 2026-12-28 (Otto): NF1=NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer), Neoplasm=HP:0002664 (SRI Node Normalizer canonical MONDO:0005070; Phenotype label per genetic_association contract), human=NCBITaxon:9606, ECO:0000180 verified via identifier_lookups.py; assay_id left null (compound CES/WES). RTX-KG2 check (NCBIGene:4763|HP:0002664 and NCBIGene:4763|MONDO:0005070): 0 edges returned."
 }

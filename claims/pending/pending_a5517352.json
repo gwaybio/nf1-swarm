@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "In the 411 tumor cases, a total of 227 P/LP or VUS-LP germline variants across 50 pediatric cancer-predisposition genes were involved. Among these genes, the NF1 gene was observed in 83 patients (20.2%), the TSC2 gene in 26 patients (6.3%), the RB1 gene in 19 patients (4.6%) and the WT1 gene in 13 patients (3.2%).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Neoplasm",
+    "object_id": "HP:0002664"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,7 +40,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +58,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Includes both P/LP and VUS-LP (variants of uncertain significance leaning toward likely pathogenic) across 203 preexisting and 208 follow-up tumor cases in the 75,602-patient cohort (Results: The correlation between phenotype and germline genotype in patients with tumors)."
+  "notes": "Includes both P/LP and VUS-LP (variants of uncertain significance leaning toward likely pathogenic) across 203 preexisting and 208 follow-up tumor cases in the 75,602-patient cohort (Results: The correlation between phenotype and germline genotype in patients with tumors). Grounded 2026-12-28 (Otto): NF1=NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer), Neoplasm=HP:0002664 (SRI Node Normalizer canonical MONDO:0005070; Phenotype label per genetic_association contract), human=NCBITaxon:9606, ECO:0000180 verified via identifier_lookups.py; assay_id left null (compound CES/WES). RTX-KG2 check (NCBIGene:4763|HP:0002664 and NCBIGene:4763|MONDO:0005070): 0 edges returned."
 }

@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "The P/LP variants were most frequently found in NF1 (49 cases), followed by TSC2 (6), WT1 (6), PTPN11 (3) and TSC1 (3). Notably, these 76 patients accounted for 38.9% (49/126), 6.8% (6/88), 42.9% (6/14), 18.8% (3/16) and 4.7% (3/64) of all P/LP variant carriers for the respective genes in the entire follow-up cohort.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Neoplasm",
+    "object_id": "HP:0002664"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,7 +40,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +58,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Follow-up cohort context: 64,187 of 75,399 tumor-free patients (<3 years old at testing) had follow-up data through 31 May 2025, with 208 newly diagnosed tumor cases including 76 P/LP carriers (Results: Germline variations of pediatric cancer-predisposition genes; Methods: Statistics and reproducibility). None of the 13 malignant follow-up tumors in P/LP carriers involved NF1 (all 13 involved WT1, PTPN11, APC, GATA2, MSH6, RET, or SUFU); authors note brain tumors were underrepresented due to short follow-up (Discussion)."
+  "notes": "Follow-up cohort context: 64,187 of 75,399 tumor-free patients (<3 years old at testing) had follow-up data through 31 May 2025, with 208 newly diagnosed tumor cases including 76 P/LP carriers (Results: Germline variations of pediatric cancer-predisposition genes; Methods: Statistics and reproducibility). None of the 13 malignant follow-up tumors in P/LP carriers involved NF1 (all 13 involved WT1, PTPN11, APC, GATA2, MSH6, RET, or SUFU); authors note brain tumors were underrepresented due to short follow-up (Discussion). Grounded 2026-12-28 (Otto): NF1=NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer), Neoplasm=HP:0002664 (SRI Node Normalizer canonical MONDO:0005070; Phenotype label per genetic_association contract), human=NCBITaxon:9606, ECO:0000180 verified via identifier_lookups.py; assay_id left null (compound CES/WES with clinical follow-up). RTX-KG2 check (NCBIGene:4763|HP:0002664 and NCBIGene:4763|MONDO:0005070): 0 edges returned."
 }
