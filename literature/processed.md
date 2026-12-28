@@ -4643,3 +4643,4 @@
 | Yao X, Wang B, Su Y et al. (2024) Mol Neurobiol | 38436832 | 12 | 2026-12-27 | 3541691d, cc38a067, bd1c15eb, 9b8ee7b3, 3493dfc4, ed1e9aaf, f6605bb5, c6eab2b0, 6eea7bdf, 4738e525, 2a4eb589, 29423dc5 |
 | Benelli et al. (2015) | 25883013 | 2 | 2026-12-27 | b78c37c6, ad5026b0 |
 | Marocchio et al. (2006) J Oral Sci | 17023749 | 6 | 2026-12-27 | 13e2265d, 0bdd9a60, 797546a8, 3b951fc6, abdfddbd, 20b88e36 |
+| Morales F B, Soriano B H (2022) — Andes Pediatr | 37906893 | 2 | 2026-12-27 | pending_b05b3f2a, pending_5b02dcb8 |
