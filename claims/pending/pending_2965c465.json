@@ -17,19 +17,57 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "abdominal aorta",
+  "tissue_id": "UBERON:0001516",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004974",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001920",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005044",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019297",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003235",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single-patient case report from a conference poster abstract (PMC12045166, article-type=abstract; full text unavailable beyond abstract and two preoperative MRI figure captions). Radiological examination showed coarctation from the distal celiac artery to the iliac bifurcation including the superior mesenteric artery (SMA) and left renal artery. Note: original abstract contains typo '17-yearold' and abbreviation '10 kt'.",
+  "notes": "Single-patient case report from a conference poster abstract (PMC12045166, article-type=abstract; full text unavailable beyond abstract and two preoperative MRI figure captions). Radiological examination showed coarctation from the distal celiac artery to the iliac bifurcation including the superior mesenteric artery (SMA) and left renal artery. Note: original abstract contains typo '17-yearold' and abbreviation '10 kt'. Grounding (2026-12-27, Otto, SRI Name Resolver + Node Normalizer): Claim-only (semantic_triple: null) because this case-report presentation bundles five distinct NF1 manifestations (abdominal aortic coarctation HP:0004974, renal artery stenosis HP:0001920, hypertension MONDO:0005044 [from HP:0000822], lymphedema MONDO:0019297 [from HP:0001004], optic glioma MONDO:0003235 [from HP:0009734]) without a single unambiguous triple (flagging multi-phenotype bundling for curation). Context: NCBITaxon:9606 (human), UBERON:0001516 (abdominal aorta). RTX-KG2 check (2026-12-27): 0 direct edges returned for MONDO:0018975 with HP:0004974, HP:0001920, MONDO:0005044, MONDO:0019297, or MONDO:0003235.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
