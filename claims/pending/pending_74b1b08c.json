@@ -16,23 +16,76 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "physical examination",
   "variant": {
     "text": "c.5592_5596delTTTAA (p.Asn1864Lysfs*26)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31330341_31330345del",
+    "mane_c_hgvs": "NM_001042492.3:c.5655_5659del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Asn1885LysfsTer26)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000470",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000475",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000316",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000506",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001480",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
-  "notes": "Single-patient case report (n=1, 16-year-old female; Table 1 reports heterozygous NF1 NM_000267.3 c.5592_5596delTTTAA). Case presentation specifies height 145.9 cm, weight 54 kg, and 'multiple axillary, inguinal, and palmar freckles', with no subcutaneous or plexiform neurofibromata, no Lisch's nodules on slit lamp examination, and no cardiac abnormality on electrocardiogram.",
+  "notes": "Single-patient case report (n=1, 16-year-old female; Table 1 reports heterozygous NF1 NM_000267.3 c.5592_5596delTTTAA). Case presentation specifies height 145.9 cm, weight 54 kg, and 'multiple axillary, inguinal, and palmar freckles', with no subcutaneous or plexiform neurofibromata, no Lisch's nodules on slit lamp examination, and no cardiac abnormality on electrocardiogram. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null, DESIGN.md A7) because this multi-object physical-exam observation bundles 7 distinct dysmorphic/cutaneous phenotypes (flagged for Rey/Dirk as unsplit multi-object claim). Entities: MONDO:0011035 (neurofibromatosis-Noonan syndrome), NCBIGene:4763 (NF1), HP:0004322 (Short stature), HP:0000470 (Short neck), HP:0000475 (Broad neck), HP:0000316 (Hypertelorism), HP:0000506 (Telecanthus; SRI Node Normalizer maps to MONDO:0008537, HP:0000506 kept for Phenotype), HP:0001480 (Freckling); 'pointed pinna' and 'characteristic facies' left unmapped to avoid over-specifying HPO terms. Variant normalized from NM_000267.3:c.5592_5596delTTTAA via VariantValidator 4.0.1.dev7+gbdab9c72f. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (no exact OBI term for physical examination), evidence_type=ECO:0000180 verified. RTX-KG2 check: N/A (multi-object claim-only). Sources (2026-12-27): SRI Name Resolver & Node Normalizer, scripts/batch_ground_lookup.py, scripts/identifier_lookups.py, VariantValidator 4.0.1.dev7+gbdab9c72f, edge_constraints.yaml v2.2, node_schemas.yaml v2.1.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

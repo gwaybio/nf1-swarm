@@ -16,23 +16,53 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "whole genome sequencing",
+  "assay_id": "OBI:0002117",
   "variant": {
     "text": "c.5592_5596delTTTAA (p.Asn1864Lysfs*26)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31330341_31330345del",
+    "mane_c_hgvs": "NM_001042492.3:c.5655_5659del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Asn1885LysfsTer26)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis-Noonan syndrome",
+    "object_id": "MONDO:0011035"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
-  "notes": "Single-patient case report (n=1, 16-year-old female). Quote is from Table 1 ('Whole genome sequencing report'); Case presentation states 'Due to strong clinical suspicion, whole genome sequencing was done (Table 1).' Discussion notes no detectable PTPN11 mutation ('only a mutation in the neurofibromin gene (NF1) on chromosome 17q11 was found').",
+  "notes": "Single-patient case report (n=1, 16-year-old female). Quote is from Table 1 ('Whole genome sequencing report'); Case presentation states 'Due to strong clinical suspicion, whole genome sequencing was done (Table 1).' Discussion notes no detectable PTPN11 mutation ('only a mutation in the neurofibromin gene (NF1) on chromosome 17q11 was found'). | Grounded by Otto (2026-12-27): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0011035 (neurofibromatosis-Noonan syndrome; OMIM:601321, DOID:0111683). Variant normalized from NM_000267.3:c.5592_5596delTTTAA via VariantValidator 4.0.1.dev7+gbdab9c72f (Dirk's concatenated c./p. text preserved). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002117 (whole genome sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2 check (2026-12-27): 0 direct edges returned for NCBIGene:4763|MONDO:0011035 and NCBIGene:4763|DOID:0111683. Sources (2026-12-27): SRI Name Resolver & Node Normalizer, scripts/batch_ground_lookup.py, scripts/identifier_lookups.py, VariantValidator 4.0.1.dev7+gbdab9c72f, RTX-KG2c PloverDB, edge_constraints.yaml v2.2, node_schemas.yaml v2.1.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

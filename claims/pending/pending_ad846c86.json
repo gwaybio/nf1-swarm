@@ -16,23 +16,57 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "hormonal profiling",
   "variant": {
     "text": "c.5592_5596delTTTAA (p.Asn1864Lysfs*26)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31330341_31330345del",
+    "mane_c_hgvs": "NM_001042492.3:c.5655_5659del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Asn1885LysfsTer26)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis-Noonan syndrome",
+    "subject_id": "MONDO:0011035",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hypogonadotropic hypogonadism",
+    "object_id": "HP:0000044"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000044",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
-  "notes": "Single-patient case report (n=1, 16-year-old female with Neurofibromatosis-Noonan syndrome; Table 1 reports heterozygous NF1 NM_000267.3 c.5592_5596delTTTAA). Case presentation subsequently diagnoses these findings as 'hypogonadotropic hypogonadism'.",
+  "notes": "Single-patient case report (n=1, 16-year-old female with Neurofibromatosis-Noonan syndrome; Table 1 reports heterozygous NF1 NM_000267.3 c.5592_5596delTTTAA). Case presentation subsequently diagnoses these findings as 'hypogonadotropic hypogonadism'. | Grounded by Otto (2026-12-27): MONDO:0011035 (neurofibromatosis-Noonan syndrome; OMIM:601321) HAS_PHENOTYPE [biolink:has_phenotype] HP:0000044 (Hypogonadotropic hypogonadism; SRI Node Normalizer maps HP:0000044 to MONDO:0018555, HP:0000044 kept for Phenotype range); NCBIGene:4763 (NF1) linked as HAS_OBJECT. Variant normalized from NM_000267.3:c.5592_5596delTTTAA via VariantValidator 4.0.1.dev7+gbdab9c72f. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (no exact OBI term for hormonal profiling), evidence_type=ECO:0000180 verified. RTX-KG2 check (2026-12-27): 0 direct edges returned for DOID:0111683|HP:0000044. Sources (2026-12-27): SRI Name Resolver & Node Normalizer, scripts/batch_ground_lookup.py, scripts/identifier_lookups.py, VariantValidator 4.0.1.dev7+gbdab9c72f, RTX-KG2c PloverDB, edge_constraints.yaml v2.2, node_schemas.yaml v2.1.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
