@@ -4681,3 +4681,4 @@
 | Sabra H, Brunner M, Mandati V et al. (2017) J Biol Chem — primary study of beta1 integrin-dependent Rac1/group I PAK (PAK1) signaling mediating YAP1 nuclear localization and cell proliferation via Ser-518 phosphorylation of NF2/merlin (neurofibromin 2) and LATS1/2 in mouse mesenchymal cells and MEFs (PMC5702661 full text read; no ErratumIn; 100% NF2/merlin study with zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 in abstract, full text, MeSH, or all 54 references; queued due to abstract phrasing 'merlin (neurofibromin 2, NF2)'; out of scope, 0 NF1 claims) | 28972170 | 0 | 2026-12-28 | 0 claims |
 | Chebib N, Combemale P, Jullien D, Cottin V (2017) — BMJ Case Rep | 28951514 | 2 | 2026-12-28 | 2691e683, e7934576 |
 | Hansen et al. (2017) Res Rep Urol | 28721348 | 3 | 2026-12-28 | pending_19525663, pending_4a7b6911, pending_2fe70ed1 |
+| Kudesia et al. (2014) J Clin Diagn Res | 25584230 | 2 | 2026-12-28 | pending_71368dfd, pending_5ccf290c |
