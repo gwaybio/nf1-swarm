@@ -8,17 +8,39 @@
   "source_date": "2021-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:86287577",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q12931",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "honokiol bis-dichloroacetate",
+    "subject_id": "PUBCHEM.COMPOUND:86287577",
+    "predicate": "TARGETS",
+    "object": "TRAP1",
+    "object_id": "UniProtKB:Q12931"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,10 +48,11 @@
   "claim_text": "Induced-fit docking on molecular dynamics conformations of human TRAP1 predicts that honokiol bis-dichloroacetate (HDCA) binds a putative M-domain allosteric pocket distinct from the ATP-binding site, forming hydrophobic contacts, pi-pi stacking with TYR459, and pi-cation interactions.",
   "claim_type": "molecular_function",
   "evidence_strength": 2,
-  "evidence_type": "ECO:0000044",
+  "evidence_type": "ECO:0007672",
   "knowledge_level": "prediction",
   "organism": "human",
   "assay": "induced fit docking (IFD) on molecular dynamics (MD) trajectory of TRAP1",
   "source_quote": "In contrast, the use of an induced fit docking (IFD) protocol permitted structural reorganizations in the binding site that allowed HDCA to be optimally accommodated. The hydrophobic nature of the molecule fits well the large hydrophobic zone of the pocket where the carbonyl groups can also engage in additional hydrogen bonding with different residues of the protein and halogen bonding between the Cl atoms and the amino groups of the protein backbone. A pi-pi stacking interaction is frequently observed between the ligand and the TYR459 as well as a pi-cation interaction is seen with the residue forming the positive charged area of the binding pocket (Fig. 1B, C).",
-  "notes": "Full text read from PMC8020504 HTML (Antioxid Redox Signal 2021 Mar 1; Epub 2020-06-23; print PubDate 2021-03-01 used for source_date). PubMed XML erratum check (PMID:32438819): 0 CommentsCorrections / no ErratumIn. Results > Fig. 1B, C and Fig. 2; Materials and Methods > Induced fit docking (Schrodinger Glide 2019-1 / Prime). Rigid docking failed due to steric clashes; IFD accommodated HDCA in the M-domain allosteric site."
+  "notes": "Full text read from PMC8020504 HTML (Antioxid Redox Signal 2021 Mar 1; Epub 2020-06-23; print PubDate 2021-03-01 used for source_date). PubMed XML erratum check (PMID:32438819): 0 CommentsCorrections / no ErratumIn. Results > Fig. 1B, C and Fig. 2; Materials and Methods > Induced fit docking (Schrodinger Glide 2019-1 / Prime). Rigid docking failed due to steric clashes; IFD accommodated HDCA in the M-domain allosteric site. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer, PubChem PUG-REST, EBI OLS4 (GO, CL), Cellosaurus API, and RTX-KG2 (2026-12-27): honokiol bis-dichloroacetate (HDCA) -> PUBCHEM.COMPOUND:86287577 (Drug); human TRAP1 -> UniProtKB:Q12931 (Protein); human -> NCBITaxon:9606. Updated evidence_type from ECO:0000044 (sequence similarity evidence) to ECO:0007672 (computational evidence) per claim_contract.yaml because induced-fit docking on MD trajectories is computational modeling, not sequence homology. Triple: PUBCHEM.COMPOUND:86287577 TARGETS UniProtKB:Q12931 (knowledge_level: prediction). RTX-KG2 check (2026-12-27): PUBCHEM.COMPOUND:86287577|UniProtKB:Q12931 (0 matches).",
+  "organism_id": "NCBITaxon:9606"
 }

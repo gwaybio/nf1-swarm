@@ -8,17 +8,55 @@
   "source_date": "2021-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:86287577",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P07900",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q12931",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:64153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:556075",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "honokiol bis-dichloroacetate",
+    "subject_id": "PUBCHEM.COMPOUND:86287577",
+    "predicate": "INHIBITS",
+    "object": "HSP90AA1",
+    "object_id": "UniProtKB:P07900",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +70,6 @@
   "construct": "recombinant human Hsp90alpha",
   "assay": "enzyme-coupled NADH absorbance ATPase assay",
   "source_quote": "Unlike radicicol and 17-AAG, the HDCA inhibitory effect was highly selective for TRAP1 over Hsp90, as HDCA could not inhibit Hsp90 activity (Fig. 3A).",
-  "notes": "Full text read from PMC8020504 HTML (Antioxid Redox Signal 2021 Mar 1; Epub 2020-06-23; print PubDate 2021-03-01 used for source_date). PubMed XML erratum check (PMID:32438819): 0 CommentsCorrections / no ErratumIn. Results > Fig. 3A: 450 ng recombinant human Hsp90alpha with 1 mM ATP, n = 4; radicicol and 17-AAG served as positive controls."
+  "notes": "Full text read from PMC8020504 HTML (Antioxid Redox Signal 2021 Mar 1; Epub 2020-06-23; print PubDate 2021-03-01 used for source_date). PubMed XML erratum check (PMID:32438819): 0 CommentsCorrections / no ErratumIn. Results > Fig. 3A: 450 ng recombinant human Hsp90alpha with 1 mM ATP, n = 4; radicicol and 17-AAG served as positive controls. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer, PubChem PUG-REST, EBI OLS4 (GO, CL), Cellosaurus API, and RTX-KG2 (2026-12-27): honokiol bis-dichloroacetate (HDCA) -> PUBCHEM.COMPOUND:86287577 (Drug); human Hsp90alpha (HSP90AA1) -> UniProtKB:P07900 (Protein; NCBIGene:3320); human TRAP1 -> UniProtKB:Q12931 (Protein); 17-AAG -> CHEBI:64153 (Drug); radicicol -> CHEBI:556075 (Drug); human -> NCBITaxon:9606. Triple: PUBCHEM.COMPOUND:86287577 INHIBITS UniProtKB:P07900 (result_polarity: negative). RTX-KG2 check (2026-12-27): PUBCHEM.COMPOUND:86287577|UniProtKB:P07900 (0 matches).",
+  "organism_id": "NCBITaxon:9606"
 }
