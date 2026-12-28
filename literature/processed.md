@@ -5263,3 +5263,4 @@
 | Samimi K, Saini AS, Cullison K et al. (2025) J Neurooncol | 41212363 | 3 | 2026-12-28 | pending_d59d570a, pending_7cdb5240, pending_05885363 |
 | Glembocki et al. (2025) | 40923514 | 1 | 2026-12-28 | pending_055cf1c6 |
 | van Opijnen et al. (2025) NPJ Genom Med | 41168197 | 2 | 2026-12-28 | 0ff9dcfb, cb00c06a |
+| Montalban-Bravo et al. (2025) Blood Adv | 40644618 | 6 | 2026-12-28 | d6fbc3d9, 3c9a2208, 2ab3dc64, 5744f560, fc776d7c, adac9ac2 |
