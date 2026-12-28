@@ -4542,3 +4542,4 @@
 | Langenderfer L, Giesey R, Rothbaum R et al. (2020) JAAD Case Rep — non-NF1 dermatology quiz/case report of congenital segmental Darier disease (ATP2A2, type 2 forward mosaicism) in a 3-month-old female infant (PMC7200436 full text read; no ErratumIn; zero NF1 patients, NF1 biology, or clinical outcomes; 'mosaic neurofibromatosis type 1' appears only as an incorrect multiple-choice distractor in Question 1E and keyword; out of scope, 0 NF1 claims) | 32382641 | 0 | 2026-12-27 | 0 claims |
 | Baugh et al. (2020) Urol Case Rep | 32420035 | 3 | 2026-12-27 | 682cf738, 1e483200, 85bc7a2f |
 | Mikami et al. (2020) BMC Surg | 32423401 | 3 | 2026-12-27 | 07b3e96a, 768daba1, dabe3d11 |
+| Park SJ et al. (2020) | 36238611 | 2 | 2026-12-27 | d071e583, e348adfd |
