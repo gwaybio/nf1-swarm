@@ -4749,3 +4749,4 @@
 | Imperiale A, Moussallieh FM, Roche P et al. (2015) Neoplasia | 25622899 | 3 | 2026-12-28 | 1dc51098, 9adc49df, c670367c |
 | Bianchi et al. (2015) Hum Genome Var | 27081556 | 5 | 2026-12-28 | a6530005, f7c4818e, 3e142c39, e401e0e9, ad862d4e |
 | Mazdar A, Asseban M, Aboussalah H et al. (2014) Pan Afr Med J — non-NF1 case report of an isolated benign urinary bladder schwannoma in a 50-year-old woman without von Recklinghausen disease (PMC4231244 full text read; no ErratumIn; zero NF1 patients, NF1 biology, or primary NF1 clinical outcomes; NF1 mentioned only in background/differential diagnosis; 6 cited primary NF1 PMIDs extracted; out of scope, 0 NF1 claims) | 25400851 | 0 | 2026-12-28 | 0 claims |
+| Hassani KI, Aggouri Y (2014) — Pan Afr Med J | 25419298 | 2 | 2026-12-28 | 07dd5076, f1261f56 |
