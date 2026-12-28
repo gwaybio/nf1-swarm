@@ -4061,3 +4061,4 @@
 | Kar et al. (2015) — Becker's nevus with neurofibromatosis type 1 | 25745321 | 2 | 2026-12-27 | pending_1724ab26, pending_fa02c95b |
 | Montemurro et al. (2014) Evid Based Spine Care J | 25364327 | 3 | 2026-12-27 | 5596b492, 34b54e2a, 545d9a4b |
 | Dailey AT (2014) Evid Based Spine Care J — Commentary on C2 neurofibroma resection hydrocephalus | 25278888 | 2 | 2026-12-27 | ccad32f5, ce884da2 |
+| Saijo H, Hayashida K, Morooka S et al. (2014) Case Rep Dermatol | 24707252 | 6 | 2026-12-27 | 5e6bb823, 89da1b9f, 88934654, b2290375, d79ea254, 3c7d47e8 |
