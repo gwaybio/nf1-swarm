@@ -8,7 +8,23 @@
   "source_date": "2012-07-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5918",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,15 +35,20 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "Schwann cell",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0002573",
   "tissue": "plexiform neurofibroma",
   "tissue_id": null,
   "genotype": null,
@@ -43,5 +64,5 @@
   "knowledge_level": "observation",
   "source_quote": "Quantitative RTPCR targeting RARRES1 mRNA in total cell lysates showed a 150 fold higher level of RARRES1 expression in NF1 Schwann cells relative to normal Schwann cells (Figure 3).",
   "assay": "quantitative real-time RT-PCR (normalized to actin)",
-  "notes": "Section 2.4.1 (Figure 3). Total cell lysates of primary plexiform neurofibroma Schwann cells vs normal human primary Schwann cells; PrimerBank RARRES1 primers, ABI PRISM 7900."
+  "notes": "Section 2.4.1 (Figure 3). Total cell lysates of primary plexiform neurofibroma Schwann cells vs normal human primary Schwann cells; PrimerBank RARRES1 primers, ABI PRISM 7900. [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (2026-12-28; NCBIGene:5918 RARRES1; MONDO:0003304 plexiform neurofibroma; MONDO:0018975 NF1) and identifier_lookups.py (NCBITaxon:9606, CL:0002573; tissue_id left null as tumor identity is in MONDO). Claim-only (semantic_triple: null): differential mRNA expression observation with no matching Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check: 0 edges for NCBIGene:5918|MONDO:0003304 and NCBIGene:5918|MONDO:0018975."
 }

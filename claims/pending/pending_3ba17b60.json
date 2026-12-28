@@ -8,7 +8,23 @@
   "source_date": "2012-07-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q7Z7G0",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,15 +35,20 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "Schwann cell",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0002573",
   "tissue": "plexiform neurofibroma",
   "tissue_id": null,
   "genotype": null,
@@ -43,5 +64,5 @@
   "knowledge_level": "observation",
   "source_quote": "These include the target of Nesh-SH3 protein also known as TARSH. This protein was approximately 19-fold higher in the CM of NF1 Schwann cells relative to normal Schwann cells.",
   "assay": "SDS-PAGE, in-gel tryptic digestion, and LC-MS/MS label-free secretome profiling (ProteoIQ)",
-  "notes": "Section 2.6 (also noted in Section 2.2, Table 3 unavailable in full text XML). Wilcoxon rank sum test p <= 0.05 without multiple-testing correction; 4 NF1 cultures (3 patients) vs 2 normal Schwann cell batches."
+  "notes": "Section 2.6 (also noted in Section 2.2, Table 3 unavailable in full text XML). Wilcoxon rank sum test p <= 0.05 without multiple-testing correction; 4 NF1 cultures (3 patients) vs 2 normal Schwann cell batches. [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (2026-12-28; UniProtKB:Q7Z7G0 -> NCBIGene:25890 ABI3BP/TARSH; MONDO:0003304 plexiform neurofibroma; MONDO:0018975 NF1) and identifier_lookups.py (NCBITaxon:9606, CL:0002573; tissue_id left null as tumor identity is in MONDO). Claim-only (semantic_triple: null): differential protein secretion observation with no matching Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check: 0 edges for NCBIGene:25890|MONDO:0003304."
 }
