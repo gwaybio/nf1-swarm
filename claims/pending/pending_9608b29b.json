@@ -14,8 +14,29 @@
   "source_tier": "primary",
   "source_quote": "A diagnosis of diffuse neurofibroma was made. Although, immunohistochemically, the tumour was positive for S-100 protein, the diagnosis was obvious on light microscopy.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report of a 27-year-old female without clinical NF1 (Case Report). The S-100 positivity sentence immediately follows the histopathological diagnosis of the floor-of-mouth diffuse neurofibroma; Discussion also notes 'Immunohistochemically, the tumour is positive for anti-S 100 protein.'",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0432361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C0027758",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report of a 27-year-old female without clinical NF1 (Case Report). The S-100 positivity sentence immediately follows the histopathological diagnosis of the floor-of-mouth diffuse neurofibroma; Discussion also notes 'Immunohistochemically, the tumour is positive for anti-S 100 protein.' | Grounded by Otto on 2026-12-27: claim-only (semantic_triple=null; immunohistochemical biomarker positivity in a tumor has no faithful Biolink predicate in edge_constraints.yaml, DESIGN.md A7). Entities: UMLS:C0432361 (Diffuse neurofibroma; SRI canonical biolink:Disease for NCIT:C8426 / SNOMEDCT:254242006; absent from MONDO/HPO), HP:0001067 (Neurofibroma; closest HPO parent phenotype), UMLS:C0027758 (S100 Proteins; SRI canonical biolink:Protein for NCIT:C29924 / MESH:D009418 — S-100 IHC antibody recognizes the S100 protein family without resolving a specific subunit such as S100B vs S100A1), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0003679 (mouth floor), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2c check (2026-12-27): 0 edges for MONDO:0018975 -> UMLS:C0432361. Sources: SRI Name Resolver & Node Normalizer, EBI OLS4 (MONDO, HPO, NCIT, UBERON, OBI, ECO), NCBI Taxonomy, RTX-KG2c PloverDB (queried 2026-12-27).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +47,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "floor of mouth",
-  "assay": "immunohistochemistry"
+  "tissue_id": "UBERON:0003679",
+  "assay": "immunohistochemistry",
+  "assay_id": "OBI:0001986"
 }
