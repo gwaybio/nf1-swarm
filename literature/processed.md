@@ -5220,3 +5220,4 @@
 | Yao ZG, Li XL, Wen WJ et al. (2026) — Acta Neuropathol Commun | 41782063 | 3 | 2026-12-28 | 6e34ecc1, 97a7839f, 4fffaab0 |
 | Kang et al. (2026) J Korean Med Sci | 41807027 | 4 | 2026-12-28 | 490315f8, 787a24fa, 9fbb2862, 561b9c7b |
 | Ekinci et al. (2026) | 41898157 | 2 | 2026-12-28 | 39ace865, e2106d6f |
+| Yatawara L, Hewavithana B, Ramanayake AP et al. (2026) — Breast Cancer (Auckl) | 41783385 | 2 | 2026-12-28 | c11b6be8, 12ac966e |
