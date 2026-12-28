@@ -5218,3 +5218,4 @@
 | Wan J et al. (2026) Clin Cancer Res | 41460204 | 3 | 2026-12-28 | 7d7f0cc9, 03a850ee, ba6e4181 |
 | Akyerli et al. (2026) | 41828669 | 2 | 2026-12-28 | pending_39cc6f86, pending_ee78c77e |
 | Yao ZG, Li XL, Wen WJ et al. (2026) — Acta Neuropathol Commun | 41782063 | 3 | 2026-12-28 | 6e34ecc1, 97a7839f, 4fffaab0 |
+| Kang et al. (2026) J Korean Med Sci | 41807027 | 4 | 2026-12-28 | 490315f8, 787a24fa, 9fbb2862, 561b9c7b |
