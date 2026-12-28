@@ -4150,3 +4150,4 @@
 | Thavaraputta S et al. (2019) BMJ Case Rep | 30635305 | 5 | 2026-12-27 | c8ee2c5b, a5a885aa, 32902290, abd74efd, dcb0d6af |
 | Hales et al. (2018) | 29527480 | 8 | 2026-12-27 | pending_085ad9b5, pending_2d8b6416, pending_9e12bb79, pending_351a2fdb, pending_402e334a, pending_08893dd9, pending_226ad9fd, pending_db140bd4 |
 | Fukunaga S, Takedatsu H, Mitsuyama K et al. (2018) | 28674264 | 2 | 2026-12-27 | a00dcb6e, 0183c520 |
+| Leslie MD, Cheung KY (1987) — Postgrad Med J | 3118347 | 2 | 2026-12-27 | 453955bf, ee9a82b6 |
