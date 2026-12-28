@@ -5286,3 +5286,4 @@
 | Zhai Y, Fearon ER, Cho KR (2025) Cancers (Basel) | 40940856 | 6 | 2026-12-28 | 1f7162fe, acc5a13a, 5c9fbafc, b777b844, a1722992, 05760cb5 |
 | Guo X, Jia W, Yang X et al. (2025) Transl Oncol | 40494174 | 2 | 2026-12-28 | pending_9d84dd3b, pending_d127f91d |
 | Li Y, Yang H, Zhang X et al. (2025) — Front Endocrinol (Lausanne) | 40822952 | 2 | 2026-12-28 | 696cc751, 864ec880 |
+| Ruhle B et al. (2025) Clin Endocrinol (Oxf) | 40235160 | 1 | 2026-12-28 | 3bcdf86b |
