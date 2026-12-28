@@ -8,32 +8,63 @@
   "source_date": "2025-08-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1060171",
+      "name": "diffuse midline glioma, H3 K27-altered",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3021",
+      "name": "H3-3B",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "diffuse midline glioma, H3 K27-altered",
+    "object_id": "MONDO:1060171",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "central nervous system",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001017",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
   "pending_id": "4b6cbfac",
   "claim_text": "In a retrospective institutional cohort of 9 human H3F3B p.K27I-mutant diffuse midline gliomas analyzed by targeted next-generation sequencing (GENESEEQ PRIME Solid Tumor Panel), somatic NF1 mutations were observed in 3 of 9 tumors.",
@@ -43,5 +74,5 @@
   "knowledge_level": "observation",
   "source_quote": "Our data showed, besides H3F3B p.K27I mutation, PPM1D was the most frequently mutated gene (5 cases), and TP53 mutation was observed in three cases. NF1 mutation was observed in three cases.",
   "assay": "targeted next-generation sequencing (GENESEEQ PRIME Solid Tumor Panel)",
-  "notes": "Retrospective consultation archive cohort (2019-2025) of 9 H3F3B p.K27I-mutant DMG patients from Xuanwu Hospital, Sanbo Brain Hospital, and Southwest Hospital (Methods 'Sample collection', 'NGS analysis': GENESEEQ PRIME Solid Tumor Panel on Illumina HiSeq 4000). Table 1 identifies the 3 institutional NF1-mutant cases as P_001 (pons, anaplastic astrocytoma, co-mutated with PPM1D), P_007 (medulla, anaplastic astrocytoma), and P_009 (spinal cord, diffuse astrocytoma, co-mutated with PPM1D)."
+  "notes": "Retrospective consultation archive cohort (2019-2025) of 9 H3F3B p.K27I-mutant DMG patients from Xuanwu Hospital, Sanbo Brain Hospital, and Southwest Hospital (Methods 'Sample collection', 'NGS analysis': GENESEEQ PRIME Solid Tumor Panel on Illumina HiSeq 4000). Table 1 identifies the 3 institutional NF1-mutant cases as P_001 (pons, anaplastic astrocytoma, co-mutated with PPM1D), P_007 (medulla, anaplastic astrocytoma), and P_009 (spinal cord, diffuse astrocytoma, co-mutated with PPM1D). [Otto 2026-12-28] Grounded via SRI Name Resolver / Node Normalizer and EBI OLS4 (MONDO, UBERON, NCBITaxon, OBI, ECO). NF1 -> NCBIGene:4763 (NCBITaxon:9606); H3F3B -> NCBIGene:3021 (canonical HGNC symbol H3-3B, NCBITaxon:9606); H3F3B p.K27I-mutant DMG -> parent WHO entity MONDO:1060171 (diffuse midline glioma, H3 K27-altered). Context: NCBITaxon:9606, UBERON:0001017, OBI:0000626 (DNA sequencing assay). RTX-KG2 check (NCBIGene:4763|MONDO:1060171 and NCBIGene:4763|MONDO:0021042): 0 existing edges."
 }
