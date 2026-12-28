@@ -5392,3 +5392,4 @@
 | Vasseur et al. (2024) Mol Cancer | 39363320 | 4 | 2026-12-28 | 0a0f89d2, a4383327, 309fa1e4, af70b75e |
 | Gammall J, Lai AG (2024) | 39277826 | 2 | 2026-12-28 | pending_bf54afee, pending_065c2c09 |
 | Ambriz-Barrera et al. (2024) | 39264897 | 2 | 2026-12-28 | 55fc2e92, 9c4a02d6 |
+| Sudhakar et al. (2024) | 38904222 | 8 | 2026-12-28 | 77eeb723, 4ea99116, d24efcd9, 267c7f08, 315050ad, 453899b7, 57f7d337, 95e8d08e |
