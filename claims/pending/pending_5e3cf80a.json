@@ -8,7 +8,18 @@
   "source_date": "2024-09-03",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT05203250",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,11 +32,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +61,5 @@
   "knowledge_level": "observation",
   "assay": "Kaplan-Meier survival analysis",
   "source_quote": "After a median follow-up time of 23 months (range, 3-100 months), the OS, LRFS, and PFS median time were 33.2 months (95% CI, 21.4-NA), 17.03 months (95% CI, 9.87-NA), and 14.40 months (95% CI, 6.03-NA), respectively. The 1-year and 2-year OS were 82.38% (95% CI, 68.09%-99.67%) and 61.51% (95% CI, 43.49%-86.99%), respectively; the 1-year and 2-year LRFS rates were 65.07% (95% CI, 47.05%-89.99%) and 48.80% (95% CI, 30.80%-77.33%), respectively; and the 1-year and 2-year PFS rates were 56.37% (95% CI, 38.41%-82.73%) and 40.99% (95% CI, 24.19%-69.47%), respectively.",
-  "notes": "Retrospective mono-institutional cohort (CNAO, July 2013-December 2020; NCT05203250) of n=23 MPNST patients (13 incompletely resected, 8 recurrent, 2 unresectable; 5 NF1 [21.7%], 4 radiation-induced [17.4%]; Results/Table 1). Text reports median CIRT prescribed total dose 69.8 Gy (RBE; range 54-76.8) in median 16 fractions (range 15-22), whereas Table 1 lists total dose median 73.6 Gy (RBE; IQR 6.4). Updates prior pilot of 13 patients (PMID:30711975)."
+  "notes": "Retrospective mono-institutional cohort (CNAO, July 2013-December 2020; NCT05203250) of n=23 MPNST patients (13 incompletely resected, 8 recurrent, 2 unresectable; 5 NF1 [21.7%], 4 radiation-induced [17.4%]; Results/Table 1). Text reports median CIRT prescribed total dose 69.8 Gy (RBE; range 54-76.8) in median 16 fractions (range 15-22), whereas Table 1 lists total dose median 73.6 Gy (RBE; IQR 6.4). Updates prior pilot of 13 patients (PMID:30711975). | Grounded by Otto (2026-12-27): Claim-only (semantic_triple: null per DESIGN.md A7: measured clinical survival outcomes [OS, LRFS, PFS] and carbon ion radiation therapy [UMLS:C3494442, biolink:Procedure] is a radiation modality, not a Drug). Nodes: MONDO:0017827 (malignant peripheral nerve sheath tumor; verified canonical via SRI Node Normalizer), CLINICALTRIALS:NCT05203250. Context: organism_id=NCBITaxon:9606; assay_id=null (Kaplan-Meier survival analysis preserved in assay text). RTX-KG2c check (MONDO:0018975|MONDO:0017827): 0 edges. Sources (accessed 2026-12-27): SRI Name Resolver, SRI Node Normalizer, edge_constraints.yaml v2.2, RTX-KG2c."
 }
