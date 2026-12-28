@@ -5206,3 +5206,4 @@
 | Sherman et al. (2026) J Natl Cancer Inst | 41512289 | 1 | 2026-12-28 | c5c4e66d |
 | Urbas et al. (2026) — Hered Cancer Clin Pract | 41987237 | 4 | 2026-12-28 | pending_4152757d, pending_acce88df, pending_e669b3dc, pending_06eb7375 |
 | Russolillo et al. (2026) Am J Dermatopathol | 41650285 | 3 | 2026-12-28 | pending_41016c69, pending_a08e76d0, pending_a6ddd1c6 |
+| Fagbohun et al. (2026) | 41963310 | 2 | 2026-12-28 | pending_80f8eb0a, pending_dccc82d3 |
