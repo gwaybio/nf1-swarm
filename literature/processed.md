@@ -5208,3 +5208,4 @@
 | Russolillo et al. (2026) Am J Dermatopathol | 41650285 | 3 | 2026-12-28 | pending_41016c69, pending_a08e76d0, pending_a6ddd1c6 |
 | Fagbohun et al. (2026) | 41963310 | 2 | 2026-12-28 | pending_80f8eb0a, pending_dccc82d3 |
 | Zwimpfer et al. (2026) Nat Commun | 41922350 | 11 | 2026-12-28 | 4948d474, f1a9e0d0, 5837eefe, 45780205, f175d28a, b6872f84, 32346d30, 8ab4fd96, 70a9860d, 4a0c3c13, 02f197b5 |
+| Dos Santos et al. (2026) | 41921813 | 4 | 2026-12-28 | 9d575a2c, 94a8f969, 645d79da, 48047ce1 |
