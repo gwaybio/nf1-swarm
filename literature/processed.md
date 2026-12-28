@@ -5090,3 +5090,4 @@
 | Shim J, Choi JH, Park MH et al. (2017) Oncotarget | 28903419 | 6 | 2026-12-28 | 74777f85, 7ee4d4a3, 1371844e, b109c0ab, fcd6c2f0, 9fab352f |
 | Fukushima et al. (2017) PLoS One | 28558056 | 13 | 2026-12-28 | bd58027a, abec5526, bb2f0549, ad674149, c95a8c86, 5895c417, eac460ca, f358b2e8, a757b4ba, 4eec0f06, b4393ac8, 3b1391cd, eb18a39f |
 | Liang WS, Hendricks W, Kiefer J et al. (2017) Genome Res | 28373299 | 6 | 2026-12-28 | 5246d502, 29031cec, 736759aa, eb492adf, e7a489ac, ff4556a4 |
+| Schaefer et al. (2017) Nat Commun | 28270683 | 8 | 2026-12-28 | 504aaa7a, 9aba18b0, 7e71367e, c0d72754, 782a09bf, 10f5eaf2, cea15320, d62e10a0 |
