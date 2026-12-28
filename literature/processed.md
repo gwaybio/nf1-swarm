@@ -5281,3 +5281,4 @@
 | Liu DD, Gao D, Womack-Gambrel NL et al. (2025) | 40749669 | 7 | 2026-12-28 | d2c05e14, e18e3398, 79b7bcf2, 79f468c6, 0f247545, c8dd8b48, 534ac533 |
 | Cheng L et al. (2025) Acta Neuropathol Commun | 40849656 | 2 | 2026-12-28 | 4b6cbfac, 6cdc15fa |
 | Van Tung N et al. (2025) Diagnostics (Basel) | 40941673 | 3 | 2026-12-28 | pending_95df8044, pending_5a8a320a, pending_6a4d5aa7 |
+| Oksa et al. (2025) Leukemia | 40634509 | 1 | 2026-12-28 | 590dcf5a |
