@@ -14,9 +14,37 @@
   "source_tier": "primary",
   "source_quote": "Across all patients who underwent NGS panel testing, 172 pathogenic and 72 likely pathogenic variations were identified. The top 10 genes with the highest numbers of variations were as follows: PIK3CA with 107 variations, KRAS with 29 variations, NF1 with 29 variations, TP53 with 26 variations, EGFR with 14 variations, PTEN with 12 variations, BRAF with 8 variations, KIT with 4 variations, CDKN2A with 3 variations, SMARCA4 with 2 variations, and ATM with 1 variation.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "non-small cell lung carcinoma",
+    "object_id": "MONDO:0005233",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5290",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +53,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "QIAseq Targeted DNA Lung Cancer NGS panel (72 genes, Illumina MiniSEQ)",
-  "notes": "Single-center retrospective cohort (n=98 operated NSCLC patients with PIK3CA mutations; 51 adenocarcinoma, 47 squamous cell carcinoma; 77 smokers, 21 non-smokers; Aydin Adnan Menderes University Hospital, Jan 2019-Jun 2024; Section 2.2 and Section 3). Variants classified per ASCO/AMP/CAP/ACMG guidelines on FFPE surgical resection specimens using QIAseq Targeted DNA Lung Cancer panel (72 genes) aligned to GRCh38 (Section 2.3). Note: sentence says \"top 10 genes\" but lists 11 (PIK3CA plus 10 co-mutated genes); patient-level NF1 prevalence is not separately stated because individual variants are in Supplementary Table S1 (not included in PMC text)."
+  "notes": "Single-center retrospective cohort (n=98 operated NSCLC patients with PIK3CA mutations; 51 adenocarcinoma, 47 squamous cell carcinoma; 77 smokers, 21 non-smokers; Aydin Adnan Menderes University Hospital, Jan 2019-Jun 2024; Section 2.2 and Section 3). Variants classified per ASCO/AMP/CAP/ACMG guidelines on FFPE surgical resection specimens using QIAseq Targeted DNA Lung Cancer panel (72 genes) aligned to GRCh38 (Section 2.3). Note: sentence says \"top 10 genes\" but lists 11 (PIK3CA plus 10 co-mutated genes); patient-level NF1 prevalence is not separately stated because individual variants are in Supplementary Table S1 (not included in PMC text). Grounding (Otto, 2026-12-28): resolved via SRI Name Resolver / Node Normalizer & nf1_core_cache (NCBIGene:4763 NF1, NCBIGene:5290 PIK3CA, NCBIGene:3845 KRAS, MONDO:0005233 non-small cell lung carcinoma, NCBITaxon:9606 Homo sapiens, UBERON:0002048 lung); ECO:0000180 verified via identifier_lookups.py; assay_id left null (commercial targeted NGS panel without exact OBI term). RTX-KG2 edge check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0005233."
 }
