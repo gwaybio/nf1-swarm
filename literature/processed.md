@@ -4942,3 +4942,4 @@
 | Huang WK, Wang SY, Yeh CN et al. (2026) Curr Treat Options Oncol | 43033335 | 1 | 2026-12-28 | df810c2f |
 | Yu MC, Hsi AH, Adnan A et al. (2026) J Neurooncol | 42918957 | 6 | 2026-12-28 | 80f3de9b, 5b3857af, bd2c5219, 60cb992b, fff6f2e9, 4cf91123 |
 | Damodharan S, Tonsgard J (2026) — Fam Cancer | 43066852 | 18 | 2026-12-28 | e70bf20b, da5ab105, ee786183, 51e16b9b, 648693ac, d7dd302b, a6109ba9, d06e0c29, c1e23a27, dd9853fd, a82d8627, 59ce356b, e6716031, e983fcba, ca1f735c, 07a4eaa2, 83fac173, 1c3cc61c |
+| Citrigno L, Altomare E, Cerantonio A et al. (2026) Curr Issues Mol Biol | 43088480 | 11 | 2026-12-28 | 47c2310c, da65aa30, f19ac4a5, 51b0dcc9, 812de702, 2dc337cd, 505f2f30, cad38ebf, fd64bea4, 3ebcc0da, d2e65e2a |
