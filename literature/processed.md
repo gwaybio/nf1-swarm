@@ -4242,3 +4242,4 @@
 | Que et al. (2025) | 40138602 | 1 | 2026-12-27 | pending_f30d0313 |
 | Chen et al. (2025) Lin Chuang Er Bi Yan Hou Tou Jing Wai Ke Za Zhi | 40166882 | 3 | 2026-12-27 | pending_c122cb87, pending_e30af3b4, pending_6b1eeeb8 |
 | Bartman M et al. (2025) J Neurosurg Case Lessons | 40127489 | 3 | 2026-12-27 | pending_0d42f9fe, pending_6cdc15d7, pending_95c161d3 |
+| Rathore R, Ahuja S, Gautam A et al. (2025) Indian J Otolaryngol Head Neck Surg | 40226249 | 3 | 2026-12-27 | pending_91c02481, pending_85e6a34c, pending_f953df53 |
