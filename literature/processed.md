@@ -4501,3 +4501,4 @@
 | Krawczyk et al. (2021) Diagnostics (Basel) 11(4):598 | 33810575 | 7 | 2026-12-27 | 7661a87f, d1721cd8, fbab4eba, 5e13f254, 9a90c256, 060b2703, 7310eb4d |
 | Cartwright & Corsar (2021) — BMJ Case Rep | 33827870 | 1 | 2026-12-27 | 3067c3b3 |
 | Lum SG, Baki MM, Yunus MRM (2022) — Braz J Otorhinolaryngol | 33707119 | 5 | 2026-12-27 | pending_b5b478ed, pending_fd769095, pending_6651cc29, pending_51e8adc9, pending_a37e693c |
+| Orlandi V et al. (2021) Ital J Pediatr | 33663580 | 3 | 2026-12-27 | pending_c3041600, pending_67af0433, pending_59641562 |
