@@ -4674,3 +4674,4 @@
 | Kiss NB et al. (2013) Endocr Relat Cancer | 23154831 | 1 | 2026-12-28 | 6673d229 |
 | de Blank PM et al. (2016) — Cancer | 26755438 | 5 | 2026-12-28 | 8764fafb, 05d9cbde, 050a00a6, 863485ca, bac4ea54 |
 | Singh et al. (2017) | 29033684 | 4 | 2026-12-28 | f532d6c6, 70e16ab6, 019a438b, 0e8a8afc |
+| Zhou H, Sun D, Liu Y et al. (2020) — Int J Clin Exp Pathol (out of scope: KIT-mutant multiple GISTs, non-NF1) | 32782703 | 0 | 2026-12-28 | 0 claims |
