@@ -5305,3 +5305,4 @@
 | Ju et al. (2023) Cell Death Dis | 37626035 | 13 | 2026-12-28 | 6aab22d4, a95621d8, 314f9271, 124038c7, db39bf2f, 65214e0a, 942fd44d, c4d30791, f013b2a2, c3ada9da, 3522a3a4, ba6bffdd, 4c4dc96d |
 | Liu et al. (2021) Front Neurol | 34589042 | 10 | 2026-12-28 | df72555f, 832d22ab, 3dfaab12, eb219d0d, 5e61e35f, f90cdc73, 4f14529a, 9f44fd16, dea33288, a3eb314f |
 | Newell F, Johansson PA, Wilmott JS et al. (2022) Cancer Discov | 36098958 | 13 | 2026-12-28 | 13e9dcea, 140e1b4c, 16990465, 19bdc929, 36dfa101, 44bf671f, 53295c6d, 62cfc357, 70288b09, b87b1a3e, c57848d7, e81d6f4f, f25979d5 |
+| Hagi et al. (2016) Oncol Lett | 27588138 | 4 | 2026-12-28 | 9da19e70, c7d4f361, 22364034, 9a9b0df6 |
