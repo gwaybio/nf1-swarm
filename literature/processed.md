@@ -4384,3 +4384,4 @@
 | Chen JW et al. (2023) Mol Oncol | 36892268 | 3 | 2026-12-27 | pending_cc8d8439, pending_69866745, pending_17de88b6 |
 | Ganguli MP, Thomas J, Kile MR et al. (2022) — Cureus | 36514670 | 3 | 2026-12-27 | fd9e0c3f, 145453ad, 6b50d711 |
 | Bakhuizen et al. (2023) JAMA Netw Open | 36735256 | 1 | 2026-12-27 | pending_823da3c6 |
+| Woo J, Lee JM, Shim J (2022) Medicine (Baltimore) | 36596051 | 3 | 2026-12-27 | c2b8818a, 14aab1bc, 89702869 |
