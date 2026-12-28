@@ -8,7 +8,32 @@
   "source_date": "2026-11-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "name": "KRAS",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "name": "non-small cell lung carcinoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_5136",
+      "name": "HCC515",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,14 +44,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_5136",
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +73,5 @@
   "cell_line": "HCC515",
   "tissue": "lung",
   "assay": "3D spheroid area assay in ultra-low attachment plates (ImageJ)",
-  "notes": "From Fig. 3J and Methods (siRNA Transfection): HCC515 cells (KRASG13D) plated in ULA plates after reverse transfection with 25 nmol/L pooled siNF1 vs siNTC; relative spheroid area measured at 96 h and 144 h (n=3 biological repeats; unpaired Student t test). Exact relative areas and p-values are plotted in Fig. 3J (inaccessible in plain-text extraction)."
+  "notes": "From Fig. 3J and Methods (siRNA Transfection): HCC515 cells (KRASG13D) plated in ULA plates after reverse transfection with 25 nmol/L pooled siNF1 vs siNTC; relative spheroid area measured at 96 h and 144 h (n=3 biological repeats; unpaired Student t test). Exact relative areas and p-values are plotted in Fig. 3J (inaccessible in plain-text extraction). Grounding (2026-12-28, SRI Name Resolver + Node Normalizer, Cellosaurus API): NF1=NCBIGene:4763, KRAS=NCBIGene:3845, NSCLC=MONDO:0005233, HCC515=CVCL_5136, human=NCBITaxon:9606, lung=UBERON:0002048; assay_id left null (no exact OBI term for 3D spheroid area assay). Claim-only (semantic_triple: null per DESIGN.md A7) because 3D spheroid proliferation is a measured cellular functional outcome with no fitting Biolink edge predicate in edge_constraints.yaml. RTX-KG2 check (2026-12-28): 0 edges returned for NCBIGene:4763|MONDO:0005233 (may reflect lookup/endpoint emptiness or absence)."
 }
