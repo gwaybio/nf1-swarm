@@ -4168,3 +4168,4 @@
 | Al Momani LA et al. (2018) | 30148007 | 3 | 2026-12-27 | pending_cbfd0aad, pending_000bf800, pending_a09d5b60 |
 | Alshikho et al. (2016) Am J Case Rep — Zollinger-Ellison syndrome associated with NF1 | 27292293 | 2 | 2026-12-27 | pending_7bb958d6, pending_dbedd6fa |
 | Williams TD, Kay RR (2018) | 29440238 | 9 | 2026-12-27 | pending_29b005c4, pending_3b8837b2, pending_3cc2434f, pending_3eb639cc, pending_65cdec4e, pending_8ba58a40, pending_a70d9827, pending_e5f2d655, pending_ef4cefe1 |
+| Kim et al. (2021) — JCO Precis Oncol | 34095712 | 1 | 2026-12-27 | pending_7d00fa30 |
