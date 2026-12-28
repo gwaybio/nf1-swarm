@@ -5046,3 +5046,4 @@
 | Shi et al. (2021) — Clin Transl Med | 34047476 | 1 | 2026-12-28 | ab145852 |
 | Hashimoto et al. (2021) | 34218652 | 7 | 2026-12-28 | dbf84c0d, 5d1d25a1, f051ab2b, be77123a, 4b83261c, cf75036e, 3fa8c549 |
 | Cisarova K et al. (2020) | 33383577 | 5 | 2026-12-28 | 2dd0906e, 9953c2d7, c7d19795, 4b81e851, bd441dad |
+| Pedro et al. 2021 (Front Oncol) | 33768010 | 7 | 2026-12-28 | aecdc340, 5e845ac9, 9bfec278, 95894cbc, 9b6eaba1, 989ecdb7, b3e23da9 |
