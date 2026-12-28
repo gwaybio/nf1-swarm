@@ -10,11 +10,29 @@
   "source_year": 2024,
   "source_date": "2024-12-06",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0037003",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant phyllodes tumor",
+    "object_id": "MONDO:0037003",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -22,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +66,5 @@
   "claim_text": "Known or likely pathogenic NF1 genomic alterations were identified in 35.6% of human malignant phyllodes tumors profiled by 324-gene hybrid capture next-generation sequencing.",
   "knowledge_level": "observation",
   "source_quote": "The most commonly altered genes in this cohort, including all genes with a mutational frequency of \u22655% were TERT-promoter (69.7%), CDKN2A (45.9%), TP53 (37.8%), NF1 (35.6%), CDKN2B (33.3%), MED12 (28.9%), MTAP (27.7%), KMT2D (22.2%), PIK3CA (20.0%), PTEN (18.5%), RB1 (18.5%), EGFR (17.0%), SETD2 (8.9%), NRAS (8.1%), BRAF (7.4%), BCOR (5.2%); notably distinct in frequency from the breast carcinoma cohort (Figures 1 and 2, Table 2).",
-  "notes": "Cohort denominator and count from Results (\"We identified 135 consecutive cases of MPT; 94 (69.6%) were classified as being presumed localized/locally recurrent (L/LR) and 41 (30.4%) were definitively metastatic\"; \"All patients were female with a median age of 54 years (range 14-86)\") and Table 2 (\"NF1 | 48 | 35.6\"). Methods (\"Materials and methods\") specify FFPE samples with >=20% tumor nuclei sequenced on Foundation Medicine 324-gene hybrid capture NGS assay detecting substitutions, indels, CNAs, and select rearrangements; \"Only known or likely pathogenic alterations were included for analysis in this study. Variants of unknown significance were excluded\". Specimen sites included localized/locally recurrent (breast N=69, chest wall N=10, soft tissue N=9, skin N=3, lymph node N=3) and metastatic sites (lung N=30, bone N=4, liver N=2, peritoneum N=1, pleura N=1, other intra-abdominal N=3). Discussion notes limitations: single-sample pathology review may include some borderline phyllodes tumors, no paired primary/metastatic samples, and minimal clinical outcome data."
+  "notes": "Cohort denominator and count from Results (\"We identified 135 consecutive cases of MPT; 94 (69.6%) were classified as being presumed localized/locally recurrent (L/LR) and 41 (30.4%) were definitively metastatic\"; \"All patients were female with a median age of 54 years (range 14-86)\") and Table 2 (\"NF1 | 48 | 35.6\"). Methods (\"Materials and methods\") specify FFPE samples with >=20% tumor nuclei sequenced on Foundation Medicine 324-gene hybrid capture NGS assay detecting substitutions, indels, CNAs, and select rearrangements; \"Only known or likely pathogenic alterations were included for analysis in this study. Variants of unknown significance were excluded\". Specimen sites included localized/locally recurrent (breast N=69, chest wall N=10, soft tissue N=9, skin N=3, lymph node N=3) and metastatic sites (lung N=30, bone N=4, liver N=2, peritoneum N=1, pleura N=1, other intra-abdominal N=3). Discussion notes limitations: single-sample pathology review may include some borderline phyllodes tumors, no paired primary/metastatic samples, and minimal clinical outcome data. Grounding (Otto, 2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer); malignant phyllodes tumor -> MONDO:0037003 (SRI Name Resolver + SRI Node Normalizer; female breast-origin cohort, cf. MONDO:0002489 malignant breast phyllodes tumor); organism -> NCBITaxon:9606; assay_id left null (specific 324-gene Foundation Medicine hybrid-capture NGS assay preserved in assay text). RTX-KG2 (checked 2026-12-28): 0 existing edges for NCBIGene:4763 -> MONDO:0037003."
 }

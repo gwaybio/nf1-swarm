@@ -10,7 +10,23 @@
   "source_year": 2024,
   "source_date": "2024-12-06",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0037003",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004989",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,11 +38,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "claim_text": "Known or likely pathogenic NF1 genomic alterations are significantly more frequent in human malignant phyllodes tumors (35.6%, 48/135) than in human breast carcinoma (6.6%, 2,954/44,798; Fisher's Exact Test P < 0.001) on 324-gene hybrid capture next-generation sequencing.",
   "knowledge_level": "statistical_association",
   "source_quote": "Frequency of genomic alterations identified in 135 cases of malignant phyllodes tumors. Gene | Mutations in phyllodes cohort (N = 135) | Mutations in phyllodes cohort (%) | Mutations in breast cohort (N = 44 798) | Mutations in breast cohort (%) | P-value TERT * | 76 | 69.7 | 467 | 1.1 | <.001 CDKN2A | 62 | 45.9 | 3137 | 7.0 | <.001 TP53 | 51 | 37.8 | 23315 | 52.0 | <.001 NF1 | 48 | 35.6 | 2954 | 6.6 | <.001",
-  "notes": "Table 2 (\"Frequency of genomic alterations identified in 135 cases of malignant phyllodes tumors\") compares the 135-case MPT cohort against all 44,798 breast carcinoma cases in the Foundation Medicine clinical database. Materials and methods state: \"Factors from MPT were compared to all cases of breast carcinoma in the clinical database. Fisher's Exact Tests were used to test for differences between groups\" and \"Only known or likely pathogenic alterations were included for analysis in this study.\" Results prose (\"Genomic alterations and immune biomarker frequencies in MPT cohort\") states NF1 (35.6%) and other >=5%-frequency altered genes were \"notably distinct in frequency from the breast carcinoma cohort (Figures 1 and 2, Table 2).\""
+  "notes": "Table 2 (\"Frequency of genomic alterations identified in 135 cases of malignant phyllodes tumors\") compares the 135-case MPT cohort against all 44,798 breast carcinoma cases in the Foundation Medicine clinical database. Materials and methods state: \"Factors from MPT were compared to all cases of breast carcinoma in the clinical database. Fisher's Exact Tests were used to test for differences between groups\" and \"Only known or likely pathogenic alterations were included for analysis in this study.\" Results prose (\"Genomic alterations and immune biomarker frequencies in MPT cohort\") states NF1 (35.6%) and other >=5%-frequency altered genes were \"notably distinct in frequency from the breast carcinoma cohort (Figures 1 and 2, Table 2).\" Grounding (Otto, 2026-12-28): Claim-only (semantic_triple: null, DESIGN.md A7) because this is a comparative alteration-frequency finding between two disease cohorts (malignant phyllodes tumors vs breast carcinoma) with no clean binary Biolink predicate. NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer); malignant phyllodes tumor -> MONDO:0037003 (SRI Name Resolver + SRI Node Normalizer; cf. MONDO:0002489); breast carcinoma -> MONDO:0004989 (SRI Name Resolver + SRI Node Normalizer); organism -> NCBITaxon:9606; assay_id left null (specific 324-gene Foundation Medicine hybrid-capture NGS assay preserved in assay text). RTX-KG2 (checked 2026-12-28): 0 existing edges for NCBIGene:4763 -> MONDO:0037003 and 0 for NCBIGene:4763 -> MONDO:0004989."
 }
