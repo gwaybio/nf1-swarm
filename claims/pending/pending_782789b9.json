@@ -12,7 +12,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:30590",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +32,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "claim_text": "MPNSTs from homozygous tp53del/del and tp53M214K/M214K zebrafish share highly significant overlap in differentially expressed genes compared to whole wild-type CG1 fish (p = 4e-321 for up-regulated genes; p = 5e-182 for down-regulated genes, one-sided Fisher's exact test), confirming loss-of-function activity of the tp53M214K allele.",
@@ -30,7 +46,9 @@
   "knowledge_level": "statistical_association",
   "source_quote": "As may be expected, we found significant overlap in expression between homozygous tp53 deletion and point-mutant MPNSTs when compared to whole fish (p=4e-321 for up-regulated genes and p=5e-182 for down-regulated genes, one-sided Fisher’s exact test (Figure 3—source data 4), confirming the previously described loss-of-function activity for tp53M214K (Berghmans et al., 2005).",
   "organism": "zebrafish",
+  "organism_id": "NCBITaxon:7955",
   "genotype": "CG1 tp53del/del and tp53M214K/M214K",
   "assay": "poly(A)+ RNA-sequencing and DESeq2 differential expression analysis (log2FC >= 2, FDR < 0.05)",
-  "notes": "Four tp53M214K/M214K homozygous mutant MPNST samples compared with tp53del/del MPNSTs relative to three wild-type whole CG1 zebrafish controls using a one-sided Fisher's exact test on genes expressed in at least 4 of 15 samples (Methods: 'Comparison of tp53del/del and tp53M214K/M214K MPNST'). Authors also noted allele-specific expression differences between deletion and point-mutant MPNSTs (Figure 3—source data 4)."
+  "assay_id": "OBI:0002571",
+  "notes": "Four tp53M214K/M214K homozygous mutant MPNST samples compared with tp53del/del MPNSTs relative to three wild-type whole CG1 zebrafish controls using a one-sided Fisher's exact test on genes expressed in at least 4 of 15 samples (Methods: 'Comparison of tp53del/del and tp53M214K/M214K MPNST'). Authors also noted allele-specific expression differences between deletion and point-mutant MPNSTs (Figure 3—source data 4). | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null, DESIGN.md A7 — transcriptome-wide DEG overlap between homozygous tp53del/del and tp53M214K/M214K zebrafish MPNSTs confirming loss-of-function activity of tp53M214K; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): NCBIGene:30590 (zebrafish tp53), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:7955 (Danio rerio), assay_id=OBI:0002571 (polyA-selected RNA sequencing assay; DESeq2 differential expression analysis retained in assay text), genotype_id omitted (zebrafish; MGI only), evidence_type=ECO:0000179 verified. RTX-KG2c PloverDB checked 2026-12-28: 0 edges for NCBIGene:30590 -> MONDO:0017827 (and 0 for human ortholog NCBIGene:7157 -> MONDO:0017827). Sources: SRI Name Resolver, SRI Node Normalizer, local bmt Biolink v4.4.4, edge_constraints.yaml v2.2, OBI (2026-11-03), RTX-KG2c PloverDB (via scripts/batch_ground_lookup.py, 2026-12-28)."
 }
