@@ -4414,3 +4414,4 @@
 | North RY, Snyder R, Slopis JM et al. (2021) J Neurosurg Case Lessons — two-patient case report of surgical decompression of common peroneal neuropathy at the fibular tunnel in schwannomatosis (PMC9245758 full text read; no ErratumIn; both patients had schwannomatosis without NF1; NF1 mentioned only in background/discussion as a distinct syndrome and hypothetical analogy; out of scope, 0 NF1 claims) | 35854908 | 0 | 2026-12-27 | 0 claims |
 | Yin XQ, Yin XH, Yu YQ et al. (2022) — Front Oncol | 35936718 | 9 | 2026-12-27 | 0e6c4fb9, 639cdfbc, a8bdc89e, 862b5c0f, 2ed71854, 90be4f41, 27c9173e, b94e6335, a661def0 |
 | Matthews et al. (2022) J Med Genet | 35858754 | 8 | 2026-12-27 | 41d7dded, 3eabef24, 33801fbb, 50d2af33, 6f772a91, 36a36170, 57c5ba35, 9d481920 |
+| Komatsu et al. (2022) — J Surg Case Rep | 35919699 | 6 | 2026-12-27 | d96803c1, 86cf4492, 3b825800, d48d1561, 169e2293, 7bf23c4a |
