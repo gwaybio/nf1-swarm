@@ -10,7 +10,38 @@
   "source_date": "2022-06-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P18828",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12578",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:85993",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,14 +52,22 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "C57BL/6 mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "tissue": "sciatic nerve malignant peripheral nerve sheath tumor",
+  "tissue_id": "UBERON:0001322",
   "genotype": "CRISPR/Cas9-edited Nf1, Ink4a, Arf",
+  "genotype_id": null,
   "construct": null,
   "variant": null,
   "pending_id": "8b570e70",
@@ -36,6 +75,8 @@
   "claim_type": "molecular_function",
   "source_quote": "In a murine MPNST, plasmacyte markers were evaluated (Fig. 2c, d; Table 1). CD138 immunostaining had widespread localization to most cancer cells, obscuring any plasmacytes (Fig. 2c).",
   "cell_type": "neoplastic MPNST cells",
+  "cell_type_id": null,
   "assay": "immunohistochemistry (CD138/syndecan-1, clone 281-2, DAB chromogen)",
-  "notes": "Methods (para 1): archival tissue blocks from n=1 wild-type C57BL/6 mouse with a sciatic nerve MPNST induced by \"CRISPR/Cas9 editing of Nf1, Ink4a and Arf genes\" and treated with \"Palbociclib (100 mg/kg) and Mirdametinib (1 mg/kg), daily oral gavage\" for 15 days prior to harvest. Qualitative evaluation by a boarded veterinary pathologist in a post-examination masked manner (Methods, para 3). Evidence strength 2 (preliminary) reflects n=1 animal and prior drug exposure."
+  "assay_id": "OBI:0001986",
+  "notes": "Methods (para 1): archival tissue blocks from n=1 wild-type C57BL/6 mouse with a sciatic nerve MPNST induced by \"CRISPR/Cas9 editing of Nf1, Ink4a and Arf genes\" and treated with \"Palbociclib (100 mg/kg) and Mirdametinib (1 mg/kg), daily oral gavage\" for 15 days prior to harvest. Qualitative evaluation by a boarded veterinary pathologist in a post-examination masked manner (Methods, para 3). Evidence strength 2 (preliminary) reflects n=1 animal and prior drug exposure. [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (2026-12-28) and EBI OLS4/identifier_lookups.py (2026-12-28): UniProtKB:P18828 (mouse syndecan-1/CD138; normalizes to NCBIGene:20969; human ortholog NCBIGene:6382), MONDO:0017827 (MPNST), NCBIGene:18015 (mouse Nf1), NCBIGene:12578 (mouse Cdkn2a/Ink4a-Arf), CHEBI:85993 (palbociclib), CHEBI:88249 (mirdametinib); context IDs NCBITaxon:10090, UBERON:0001322 (sciatic nerve), OBI:0001986 (immunohistochemistry); cell_type_id null (neoplastic MPNST cells captured by MONDO:0017827); genotype_id null (somatic CRISPR/Cas9 editing without MGI allele). Left semantic_triple null (claim-only, DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml v2.2 represents IHC localization/marker-specificity obscuring plasmacyte detection. RTX-KG2 check (2026-12-28): 0 edges returned for (NCBIGene:6382|NCBIGene:20969|NCBIGene:4763, MONDO:0017827)."
 }
