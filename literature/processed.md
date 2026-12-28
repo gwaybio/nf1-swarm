@@ -4732,3 +4732,4 @@
 | Vira et al. (2015) Case Rep Ophthalmol | 26078749 | 3 | 2026-12-28 | a77d0e86, 1cbc4fc1, e3907c99 |
 | Jensen AD et al. (2015) Radiat Oncol | 25943106 | 6 | 2026-12-28 | 39631e5c, 051600e5, bc9fa042, 39c4ddb4, bf0ebe62, cdc465ac |
 | Jia WX et al. (2015) — Ther Clin Risk Manag | 25960657 | 3 | 2026-12-28 | 119b6370, e71c67a7, 60c307b9 |
+| Spatola et al. (2015) BMC Neurol | 25884655 | 3 | 2026-12-28 | 601febe1, 84e2fb44, 21e9dda0 |
