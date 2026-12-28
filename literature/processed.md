@@ -4966,3 +4966,4 @@
 | Lingo et al. (2026) — EBioMedicine | 42541926 | 15 | 2026-12-28 | 80b80c77, 4e332730, 3fe739fb, 134d9944, 55dbbc39, d18f2159, d1b29534, 211362c0, 6dbe242c, 331f03ca, 66a248ce, 1c5fe470, 1ee00626, d9f377b1, 953fa99c |
 | Masheter HC (1963) Br Med J | 14063082 | 4 | 2026-12-28 | 744da420, d7b5888e, 3a9990b7, d2be47a6 |
 | Voigt et al. (2026) | 42512296 | 7 | 2026-12-28 | pending_b049cb6d, pending_026c9f05, pending_65abdab7, pending_e91e6623, pending_da7c17a3, pending_7d82129f, pending_946b4279 |
+| Zhu et al. (2026) J Clin Invest | 41766654 | 17 | 2026-12-28 | 7648cdae, 18380baa, ad84b8fa, 1cfc79a6, 6e823359, 5e0fc53e, 79ecca96, 7f461245, 0faf6325, 05fb47bf, 729cfb45, 70d015ba, 07b0fc89, c74fd912, e586db8d, 51216c48, 0d9fe9ce |
