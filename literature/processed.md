@@ -5231,3 +5231,4 @@
 | Wallander et al. (2026) | 41320126 | 1 | 2026-12-28 | 8ad88d0b |
 | Abdelhamed et al. (2026) Case Rep Genet | 41624216 | 2 | 2026-12-28 | b381b72f, 9bad3a45 |
 | Mao Y, Gide TN, Maher NG et al. (2026) — NPJ Precis Oncol | 41571736 | 6 | 2026-12-28 | c55fe89c, 18b49668, 355912a6, 8ab6cea0, 79d67c5b, 7ff6b40e |
+| Diaz et al. (2026) | 41595212 | 6 | 2026-12-28 | 0d0c3987, ac0aa3b0, af13463e, d83643fe, 1cc95884, 1ebe3328 |
