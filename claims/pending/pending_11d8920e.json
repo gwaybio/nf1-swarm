@@ -6,7 +6,18 @@
   "source_year": 2025,
   "source_date": "2025-07-07",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017824",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -16,15 +27,27 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.3883A>G p.(Thr1295Ala)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31235930A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.3883A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.(Thr1295Ala)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "11d8920e",
@@ -34,6 +57,7 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "In addition, variants in RUNX2 p.(Gln68_Gln71dup) in case 9 and NF1 p.(Thr1295Ala) in case 17 were reported as “conflicting classifications of pathogenicity” in the ClinVar database. All these variants, except for the one in TINF2, were shared among the relatives in pertinent families.",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "whole exome sequencing and Sanger sequencing",
-  "notes": "Table 1 classifies NM_000267.3:c.3883 A > G p.(Thr1295Ala) as ACMG VUS and ClinVar \"Conflicting classifications of pathogenicity\". Table 3 lists index Case 17 (F, age 22, 12 mm Knosp grade 1 PRL-secreting adenoma) and affected maternal aunt (F, age 43, GH-secreting adenoma), with no additional candidate variants identified in Case 17."
+  "notes": "Table 1 classifies NM_000267.3:c.3883 A > G p.(Thr1295Ala) as ACMG VUS and ClinVar \"Conflicting classifications of pathogenicity\". Table 3 lists index Case 17 (F, age 22, 12 mm Knosp grade 1 PRL-secreting adenoma) and affected maternal aunt (F, age 43, GH-secreting adenoma), with no additional candidate variants identified in Case 17. Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (NCBIGene:4763, MONDO:0017824), EBI OLS4/identifier_lookups.py (NCBITaxon:9606, UBERON:0000178, ECO:0000180), and VariantValidator 4.0.1.dev7+gbdab9c72f (normalized from NM_000267.3:c.3883A>G to NC_000017.11:g.31235930A>G / MANE Select NM_001042492.3:c.3883A>G, NP_001035957.1:p.(Thr1295Ala)). Claim-only (semantic_triple: null, DESIGN.md A7): familial variant sharing and ClinVar pathogenicity classification have no fitting Biolink predicate. assay_id omitted for compound assay. RTX-KG2 check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0017824."
 }
