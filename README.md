@@ -26,11 +26,11 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 | 54122 | 11143 | 190678 | 2239 | 149934 |
 <!-- GRAPH_STATS_END -->
 
-> **What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, their source `Publication` nodes, and all biological entities.
+> **What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, curated `Assertion` nodes, their source `Publication` nodes, and all biological entities.
 >
 > **What are entities?** Standardized, CURIE-keyed biological concepts across ontology labels (`Gene`, `Protein`, `Disease`, `Phenotype`, `Drug`, `Pathway`, `CellLine`, `AnimalModel`, `Mutation`, `ClinicalTrial`, and `Dataset`).
 >
-> **What are edges?** Every directed relationship in the graph: typed biological edges between entities, entity links from claims to entities, and `EXTRACTED_FROM` provenance edges connecting each `Claim` to its source `Publication`.
+> **What are edges?** Every directed relationship in the graph: typed biological edges between entities, entity links from claims to entities, `EXTRACTED_FROM` provenance edges connecting each `Claim` to its source `Publication`, and `CITES_CLAIM` / `SUPERSEDES` edges linking `Assertion` nodes to their underlying claims and superseded versions.
 >
 > **What are typed edges?** Biolink semantic relationships directly between two biological entities (e.g., `TREATS`, `INHIBITS`, `HAS_PHENOTYPE`, `GENE_ASSOCIATED_WITH_CONDITION`), coalesced from triple-bearing accepted claims (preserving positive and negative polarity separately) plus curated seed edges.
 >
@@ -86,7 +86,7 @@ Each agent performs one narrow cognitive step, every output is checked mechanica
 ## The harnessing system
 
 Scientific trust comes from the harness around the agents, not from trusting any single model output.
-`nf1-swarm` enforces rigor across three coupled harnesses: **GitHub**, **claim derivation**, and **graph construction**.
+`nf1-swarm` enforces rigor across four coupled harnesses: **GitHub**, **claim derivation**, **graph construction**, and **Assertion synthesis**.
 
 ### 1. Harnessing GitHub as the operational backbone
 
@@ -106,13 +106,23 @@ Claims pass sequentially through a four-stage derivation and verification pipeli
 - **Ontology grounding via [RTX-KG2 (Chamberlain et al., *BMC Bioinformatics* 2023)](https://doi.org/10.1186/s12859-023-05311-2) and standardized vocabularies:** Otto resolves every entity and Biolink predicate against RTX-KG2 (which integrates 73+ biomedical knowledge sources — including [SemMedDB (Kilicoglu & Shin, 2012)](https://doi.org/10.1093/bioinformatics/bts591), [SemRep (Kilicoglu, 2020)](https://doi.org/10.1186/s12859-020-3517-7), UniProt, DrugBank, ChEMBL, OMIM, Reactome, and [HPO (Gargano et al., 2024)](https://doi.org/10.1093/nar/gkad1005)) alongside the SRI Node Normalizer, HGNC, and EBI OLS4. *Why this is essential:* without canonical CURIEs (e.g., `NCBIGene:4763`, `MONDO:0018975`, `HP:0000957`), findings from 1989 and 2023 use incompatible synonyms and cannot join in a single graph or interoperate with external translational graphs. Whenever no Biolink predicate fits cleanly, Otto leaves `semantic_triple: null` rather than forcing an inaccurate edge.
 - **Forensic verification and PI curation:** **Archie** independently audits flagged claims against raw tables, figures, supplementary spreadsheets, scanned pages, and PubMed errata — surfacing internal paper contradictions and expressions of concern directly to the human PI while letting verified `SUPPORTED` claims proceed per-claim to Rey. **Rey** performs final curation (`C####+` accepted or `R####+` rejected) only after `claim_validator.py`, `check_cited_pmids.py`, and `check_claim_folders.py` pass with zero failures (CI runs the full `pytest` suite on `main`).
 
-### 3. Graph construction and Assertions
+### 3. Deterministic graph construction
 
-- **Deterministic property graphs ([LadybugDB](https://github.com/LadybugDB/ladybug) primary + [Neo4j](https://neo4j.com/) secondary mirror):** Accepted claims are compiled into **13 node types** (`Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `CellLine`, `AnimalModel`, `Dataset`) and **19 typed relationship types** governed by `scientific-governance/scientific-claim-rules/`. *Why this is essential:* unlike flat tables or embedding-only vector stores, a native property graph supports exact multi-hop mechanistic traversal (e.g., *Drug* → *Pathway* → *Gene* → *CellType* → *Phenotype*) with full claim-level provenance on every edge. **Kim** builds the primary single-file embedded LadybugDB graph (`knowledge-graph/nf1_kg.lbug`, with BM25 full-text search and all 14 verification checks in ~35–40s, zero Docker) via `scripts/build_ladybug.py`, and mirrors the exact same deterministic build plan into the secondary live Neo4j instance (`bolt://localhost:7687`) via `scripts/build_graph.py` (running transactional `--apply` directly on PI-approved routine syncs and reserving rolled-back dry runs for schema changes or unapproved previews). Closing completed `[DIRK]` issues is decoupled from `--apply` and runs nightly at 1:00 AM MST (`08:00 UTC`) in `.github/workflows/daily-health.yml` via `scripts/close_graphed_issues.py` (politely paced at up to 250 issues/night with automatic secondary rate-limit abort).
-- **Assertions:** Stan answers a scientific question from the accepted claims that bear on it, giving the conclusion, its scope, what remains uncertain, and a verdict (`established`, `supported`, `conflicting`, `refuted`, `insufficient`) saying how sure we are. **Agnes** judges whether the conclusion follows from those claims and accepts or returns it.
-  See [how Assertions are derived](METHODS.md#deriving-assertions).
+- **Property graphs ([LadybugDB](https://github.com/LadybugDB/ladybug) primary + [Neo4j](https://neo4j.com/) secondary mirror):** Accepted claims and curated Assertions are compiled into **14 node types** (`Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `Assertion`, `CellLine`, `AnimalModel`, `Dataset`) and **19 typed Biolink relationship types** plus `CITES_CLAIM` and `SUPERSEDES` provenance edges governed by `scientific-governance/scientific-claim-rules/`. *Why this is essential:* unlike flat tables or embedding-only vector stores, a native property graph supports exact multi-hop mechanistic traversal (e.g., *Drug* → *Pathway* → *Gene* → *CellType* → *Phenotype*) with full claim-level provenance on every edge. **Kim** builds the primary single-file embedded LadybugDB graph (`knowledge-graph/nf1_kg.lbug`, with BM25 full-text search and all 14 verification checks in ~35–40s, zero Docker) via `scripts/build_ladybug.py`, and mirrors the exact same deterministic build plan into the secondary live Neo4j instance (`bolt://localhost:7687`) via `scripts/build_graph.py` (running transactional `--apply` directly on PI-approved routine syncs and reserving rolled-back dry runs for schema changes or unapproved previews). Closing completed `[DIRK]` issues is decoupled from `--apply` and runs nightly at 1:00 AM MST (`08:00 UTC`) in `.github/workflows/daily-health.yml` via `scripts/close_graphed_issues.py` (politely paced at up to 250 issues/night with automatic secondary rate-limit abort).
 
-### 4. How an agent uses the harness
+### 4. Harnessing Assertions
+
+![nf1-swarm Assertion Harness](docs/assertion_harness.png)
+
+If accepted **Claims** are the genomic *exons* of the NF1 literature (atomic, paper-level facts), **Assertions** are the spliced *transcripts*: curated, question-level scientific answers synthesized across multiple accepted claims. Because cross-paper synthesis has different failure modes than single-paper extraction (cherry-picking, citing unverified claims, fabricating PMIDs, or hiding uncertainty behind arbitrary numeric scores), Assertions run through their own dedicated harness:
+
+- **Dual-channel question intake (`questions/` + `[QUESTION]` issues):** Bulk questions mined from paper Discussions (`H7b`) and constitutive Assertion waves are recorded git-natively in `questions/backlog.jsonl` (validated against `questions/schema.json`, **zero GitHub API calls**), while `[QUESTION]` GitHub issues (`.github/ISSUE_TEMPLATE/question.yml`) stay reserved for human PI, researcher, and `NF1-Craft` player queries.
+- **Grounded retrieval + adversarial synthesis (Stan, `H8`):** Starting strictly from `claims/accepted/C####+.json` pinned at a `corpus_commit` SHA (never pending, secondary, or rejected claims, and never citing other Assertions as evidence), **Stan** runs a mandatory primary grounded paper-diverse RRF search (`scripts/group_claims.py search`) plus a distinct adversarial `counter_search` looking for contradictory or null findings, then drafts a bounded conclusion, scope, uncertainty summary, and categorical verdict (`established`, `supported`, `conflicting`, `refuted`, or `insufficient` — numeric `confidence_score` fields are forbidden).
+- **Deterministic spine + premise audit (`H2`, `H9`):** `scientific-governance/claim-validation-harness/assertion_validator.py` (enforced via pre-commit and CI against PR-only `assertion_contract.yaml` and `assertions/schema.json`) mechanically verifies every cited `claim_id` against the pinned `corpus_commit`, blocks fabricated PMIDs, enforces verdict/study-count rules, and requires both search logs. Whenever a cited claim's underlying quote or numbers are disputed, **Archie** (`H9`) authenticates the premise directly against the raw source paper before synthesis proceeds.
+- **Independent PI curation & software-owned IDs (Agnes):** **Agnes** independently audits whether Stan's conclusion follows from the cited claims, checks scope and verdict calibration, and uses `scripts/reserve_assertion_id.py` to accept (`assertions/accepted/A####.json`), reject (`assertions/rejected/AR####.json`), or return the draft to Stan on the same `pending_<8hex>` ID with full `curation_history`. Accepted `verdict: insufficient` findings live in `assertions/accepted/` clearly labeled by verdict to document verified NF1 knowledge gaps.
+- **Graph compilation & interactive MCP (`H6`):** `scripts/assertion_graph.py` compiles accepted Assertions into both LadybugDB and Neo4j via `(:Assertion)-[:CITES_CLAIM {role, contribution}]->(:Claim)` (never directly to triples, preventing double-counting and supporting claim-only findings) and `(:Assertion)-[:SUPERSEDES]->(:Assertion)` as new papers update earlier verdicts. Batch Assertion waves stay on deterministic CLI tools (`group_claims.py --rev`, `evidence_packet.py`), while `scripts/mcp_oracle.py` exposes 5 read-only Assertion and RRF tools for interactive human and app queries. See [how Assertions are derived](METHODS.md#deriving-assertions).
+
+### 5. How an agent uses the harness
 
 ```mermaid
 flowchart TD
@@ -155,7 +165,7 @@ flowchart TD
 | **Stan** | Answers scientific questions from accepted claims as Assertions, with a scope and a verdict |
 | **Kim** | Deterministically builds and verifies the LadybugDB (primary) & Neo4j (secondary) knowledge graphs (`scripts/build_ladybug.py`, `scripts/build_graph.py`) |
 | **Rey** | PI/senior curator — final accept/reject curation (`C####+` / `R####+`) and schema rulings |
-| **Agnes** | Curator of Assertions — judges whether a derived conclusion follows from the accepted claims it cites, and its scope, verdict and novelty (design stage) |
+| **Agnes** | Curator of Assertions — independently audits Stan's conclusions, scope, study counts, and verdicts (`A####` / `AR####` / return) |
 | **Emily** | Scientific infrastructure engineer — validator, claim tooling, grounding/fetch code, seeds, databases |
 | **Milo** | GitHub and agentic-harness engineer (DevOps) — workflows, hooks, README stats automation, harness PRs, git-first retrieval |
 
@@ -275,7 +285,7 @@ Merge the `nf1-swarm-oracle` entry below into your client's `"mcpServers"` objec
 }
 ```
 
-- **Claude Desktop:** Edit your config file — macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`; Windows: `%APPDATA%\Claude\claude_desktop_config.json`; Linux: `~/.config/Claude/claude_desktop_config.json` — merge the `"mcpServers"` block above, then fully quit and restart Claude Desktop. Click the **Search & Tools** (hammer/sliders) icon in a new chat to confirm all 6 `nf1-swarm-oracle` tools are listed.
+- **Claude Desktop:** Edit your config file — macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`; Windows: `%APPDATA%\Claude\claude_desktop_config.json`; Linux: `~/.config/Claude/claude_desktop_config.json` — merge the `"mcpServers"` block above, then fully quit and restart Claude Desktop. Click the **Search & Tools** (hammer/sliders) icon in a new chat to confirm all 11 `nf1-swarm-oracle` tools are listed.
 - **Cursor / Antigravity:** Paste the same `"mcpServers"` block into `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project-local) for Cursor, or into Antigravity's MCP server configuration (`mcp_config.json`), then reload MCP servers.
 - **Quick test prompt:** After restarting your client, paste: *"Using the nf1-swarm oracle, what evidence links selumetinib to plexiform neurofibroma, including adverse events as of 2020 vs. today? Cite claim IDs, PMIDs, and verbatim quotes."*
 
@@ -283,9 +293,14 @@ Merge the `nf1-swarm-oracle` entry below into your client's `"mcpServers"` objec
 |------|---------|
 | `resolve_entity(query, label?, limit?)` | Map free-text names, NF1 abbreviations (`pNF`, `MPNST`, `ERK`), or CURIEs to canonical graph entities |
 | `search_claims(query, entity_curies?, min_strength?, as_of_year?, limit?)` | BM25 full-text search over accepted claims with entity, strength, and temporal filters + verbatim quotes |
+| `search_claims_rrf(query, limit?)` | Grounded paper-diverse Reciprocal Rank Fusion (H8) search over accepted claims with CURIE matching |
 | `get_entity_neighborhood(curie, as_of_year?, limit?)` | Return typed Biolink summary edges + linked claims and `reinforced_by`/`contradicted_by` provenance |
 | `find_paths(source_curie, target_curie, max_hops?, limit?)` | Bounded multi-hop biological paths (`1–4` hops) with supporting `claim_id`s per hop |
-| `get_schema()` | Dynamic governance node labels, Biolink edge types, `Claim` properties, and live graph counts |
+| `list_assertions(verdict?, limit?)` | List curated Assertions (`A####`) in the compiled graph, optionally filtered by categorical verdict |
+| `get_assertion(assertion_id)` | Return full Assertion details, cited `Claim` provenance (`CITES_CLAIM`), and `SUPERSEDES` lineage |
+| `get_assertions_for_entity(curie, limit?)` | Find curated Assertions whose cited claims reference a canonical entity CURIE |
+| `get_dependent_assertions(claim_id)` | Identify every Assertion citing a given `Claim` (for re-evaluation when a claim changes) |
+| `get_schema()` | Dynamic governance node labels, Biolink edge types, `Claim`/`Assertion` properties, and live graph counts |
 | `run_cypher_readonly(query, limit?)` | Strictly read-only Cypher escape hatch (rejects all write/DDL clauses) with a row cap |
 
 ## Quick start
@@ -325,6 +340,16 @@ nf1-swarm/
 ├── METHODS.md                   # FETA extraction, RTX-KG2 grounding, and Assertion derivation methodology
 ├── CITATION.cff                 # Full reference list for all methods used
 │
+├── assertions/
+│   ├── pending/                 # Draft Assertions awaiting Agnes curation (Stan deposits pending_<hex>.json)
+│   ├── accepted/                # Agnes-accepted Assertions (A####.json, including labeled insufficient gaps)
+│   ├── rejected/                # Agnes-rejected Assertions (AR####.json), preserved for auditability
+│   └── schema.json              # JSON Schema for all Assertions (PR-only)
+│
+├── questions/
+│   ├── backlog.jsonl            # Git-native queue of Discussion-mined (H7b) & wave questions (0 GitHub API calls)
+│   └── schema.json              # JSON Schema for question intake
+│
 ├── claims/
 │   ├── pending/                 # Primary claims awaiting curation (Dirk deposits, Otto grounds, Rey curates)
 │   ├── secondary/               # Review-sourced secondary leads (excluded from graph & README stats)
@@ -355,13 +380,16 @@ nf1-swarm/
 │   └── claim_pipeline_runs_log.jsonl # Append-only JSONL log of batch pipeline runs
 │
 ├── scripts/
+│   ├── assertion_graph.py       # Deterministic Assertion -> LadybugDB & Neo4j compiler (CITES_CLAIM / SUPERSEDES)
 │   ├── build_ladybug.py         # Primary zero-Docker embedded LadybugDB graph builder + verification checks
 │   ├── build_graph.py           # Secondary deterministic full-graph rebuild for Neo4j from accepted claims + seeds
 │   ├── build_pages.py           # Static GitHub Pages builder driven by README.md
 │   ├── claim_pipeline_queue.py  # GitHub issue queue selection, union dedup, and file-locked push helper
 │   ├── close_graphed_issues.py  # Politely close graphed [DIRK] issues (run nightly by daily-health.yml)
-│   ├── mcp_oracle.py            # Read-only MCP oracle server over LadybugDB (default) or Neo4j
+│   ├── mcp_oracle.py            # Read-only MCP oracle server over LadybugDB (default) or Neo4j (11 tools)
 │   ├── plot_graph_overview.py   # Knowledge graph hairball & composition figure generator
+│   ├── question_queue.py        # Git-native question backlog & [QUESTION] intake helper (H7b)
+│   ├── reserve_assertion_id.py  # Atomic file-locked A#### / AR#### Assertion ID allocator and lifecycle helper
 │   ├── reserve_claim_id.py      # Atomic file-locked C#### / R#### claim ID allocator and lifecycle helper
 │   ├── update_stats.py          # README live KPI stats & provenance.csv generator
 │   ├── plot_scope_drift.py      # PubMed-MeSH 100-paper scope drift health-check figure generator
