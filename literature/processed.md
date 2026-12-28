@@ -5157,3 +5157,4 @@
 | Langrate et al. (2026) Cancers (Basel) | 43173815 | 1 | 2026-12-28 | 3abcc06d |
 | Wang JW et al. (2026) Biomed J | 42177946 | 1 | 2026-12-28 | f216ab39 |
 | Arranz-Ledo M et al. (2026) | 43091428 | 4 | 2026-12-28 | ac40e024, bd71df82, 3e8d1e5a, 6d14ca74 |
+| Orlova et al. (2026) Clin Genet | 42393925 | 9 | 2026-12-28 | c635a70a, c5c22713, 225251d8, c9416212, 01f2a7b6, f30a3955, 2e7c2909, 46710898, ab9e7f9d |
