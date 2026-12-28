@@ -5029,3 +5029,4 @@
 | Palmerini et al. (2022) — Front Oncol | 36568164 | 1 | 2026-12-28 | pending_4998bcdf |
 | Meyerholz et al. (2022) BMC Res Notes | 35752869 | 2 | 2026-12-28 | pending_8b570e70, pending_6b834de3 |
 | Dai et al. (2022) — World J Clin Cases | 36158022 | 6 | 2026-12-28 | 13fa4f78, 103d487e, d8c50d2f, 123e8b9a, dd008c3d, 490c6471 |
+| Gu et al. (2022) eLife | 36111780 | 13 | 2026-12-28 | 30f19881, fcfcbb67, f6d10a05, 6c86abcc, cc1e1a78, a4fda7e4, 0fe62d40, 0db71a53, 69c2c804, 77f1d654, 55ea0d88, 52fa0885, e753d692 |
