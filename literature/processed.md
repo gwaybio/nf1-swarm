@@ -4870,3 +4870,4 @@
 | Warren C, James LA, Ramsden RT et al. (2003) J Med Genet — CGH study of 76 vestibular schwannomas (66 sporadic, 10 NF2-related; PMC1735326 XML publisher-restricted; PubMed abstract, MeSH, Europe PMC annotations, and all 48 references checked; no ErratumIn; zero NF1 patients, tumors, or primary NF1 data; NF1 mentioned only in passing for 17q gain in NF1-associated MPNSTs; 3 cited primary NF1 PMIDs extracted [7624147, 10379866, 10398430]; out of scope, 0 NF1 claims) | 14627667 | 0 | 2026-12-28 | 0 claims |
 | Hong SJ, Gokulrangan G, Schöneich C (2007) — Exp Gerontol | 17481840 | 1 | 2026-12-28 | pending_540729da |
 | Jeng TC et al. (2005) — Malays J Med Sci | 22605960 | 2 | 2026-12-28 | bde244fa, 9601da85 |
+| Che Z, Nam W, Park WS et al. (2006) — Yonsei Med J | 16642559 | 8 | 2026-12-28 | pending_a7ab43d4, pending_96233cc3, pending_8d7a6f34, pending_9efe4498, pending_94032049, pending_ad3d369a, pending_8450dafe, pending_710ceae4 |
