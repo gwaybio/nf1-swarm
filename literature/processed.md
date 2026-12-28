@@ -4100,3 +4100,4 @@
 | Zawar V, Chuh A (2008) J Dermatol Case Rep | 21886710 | 2 | 2026-12-27 | a72c311b, c85e550c |
 | Behrens J, Ho DSK, Frojo G et al. (2018) Eplasty | 29623153 | 2 | 2026-12-27 | 5ccac82a, 09e01df4 |
 | Trevelyan et al. (2001) Postgrad Med J | 11123396 | 2 | 2026-12-27 | ec43d715, fb615e64 |
+| Hanemann CO, Hayward C, Hilton DA (2007) | 17878201 | 5 | 2026-12-27 | d8f693ad, 3fab23fc, 25e6c36c, 41edf0eb, 0b44e101 |
