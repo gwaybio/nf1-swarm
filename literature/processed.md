@@ -4152,3 +4152,4 @@
 | Fukunaga S, Takedatsu H, Mitsuyama K et al. (2018) | 28674264 | 2 | 2026-12-27 | a00dcb6e, 0183c520 |
 | Leslie MD, Cheung KY (1987) — Postgrad Med J | 3118347 | 2 | 2026-12-27 | 453955bf, ee9a82b6 |
 | Ahn et al. (2016) — Case Rep Gastroenterol | 27920660 | 4 | 2026-12-27 | 3b73eacd, 57335410, 5d7c997c, 050e5de3 |
+| Mishra PK et al. (2015) J Clin Diagn Res | 25738048 | 2 | 2026-12-27 | be3f2296, be502bfe |
