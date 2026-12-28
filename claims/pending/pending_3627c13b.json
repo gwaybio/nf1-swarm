@@ -13,12 +13,39 @@
   "source_date": "2025-11-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case report of a 61-year-old man fulfilling 1997 NIH diagnostic criteria for NF1 with coexisting steroid-dependent ulcerative colitis (General information, Physical examination, Histopathological examination). Colonoscopy identified 'a 1.8 cm elevated lesion in the cecum with mild surface erythema' (Colonoscopy), and the following sentence notes 'The lesion was composed of a neurofibroma with focal chronic inflammation' (Histopathological examination).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005101",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10721",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case report of a 61-year-old man fulfilling 1997 NIH diagnostic criteria for NF1 with coexisting steroid-dependent ulcerative colitis (General information, Physical examination, Histopathological examination). Colonoscopy identified 'a 1.8 cm elevated lesion in the cecum with mild surface erythema' (Colonoscopy), and the following sentence notes 'The lesion was composed of a neurofibroma with focal chronic inflammation' (Histopathological examination). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer + nf1_core_cache; MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma; retained as Phenotype for HAS_PHENOTYPE, SRI normalizes to MONDO:0016755), MONDO:0005101 (ulcerative colitis), UniProtKB:P10721 (KIT/CD117; SRI normalizes to NCBIGene:3815), NCBITaxon:9606 (Homo sapiens), UBERON:0001153 (caecum), CL:0000097 (mast cell). S100 is a protein family and left ungrounded as a single protein; compound H&E + IHC assay left without single OBI assay_id. RTX-KG2 checked for MONDO:0018975|HP:0001067 and MONDO:0018975|MONDO:0005101 (0 matches returned).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "source_quote": "Examination of intestinal tissue from the cecum showed abnormal architecture on H&E staining (Figure 3A). S100 positivity supported the presence of neurofibroma, and scattered CD117 staining indicated mast cell participation.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +53,20 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "cecum",
+  "tissue_id": "UBERON:0001153",
   "cell_type": "mast cell",
+  "cell_type_id": "CL:0000097",
   "assay": "hematoxylin and eosin staining and immunohistochemistry (S100, CD117)"
 }
