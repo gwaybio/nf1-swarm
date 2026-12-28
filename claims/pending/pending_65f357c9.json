@@ -14,8 +14,39 @@
   "source_date": "2024-12-18",
   "source_quote": "In all patients assessed, NF1 and RB1 mutations co-occurred with BRCAm in 33.5% (55/164) and 44.3% (39/88) of cases, respectively. Although both NF1 and RB1 mutations are known to co-occur with BRCAm (where GIS is predominantly high) [24], median GIS was high in tumors with NF1 and RB1 mutations in both BRCAm (RB1, median GIS 65; IQR 51–71; NF1, median GIS 59; IQR 48–66) and non-BRCAm (RB1, median GIS 55; IQR 33–69; NF1, median GIS 50; IQR 28–60) states, across gene alteration subtypes.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Methods (Study design, participants, and tumor samples; Definitions and assays): pooled analysis of archival tumor samples from SOLO1, PAOLA-1, Study 19, SOLO2, OPINION, and LIGHT (n = 2147 total sequenced); prevalence is not reflective of an all-comer population because SOLO1, SOLO2, OPINION, and LIGHT prospectively selected for biomarkers (Discussion); co-occurrence with TP53 not considered.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:672",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:675",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C48189",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008170",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:83766",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Methods (Study design, participants, and tumor samples; Definitions and assays): pooled analysis of archival tumor samples from SOLO1, PAOLA-1, Study 19, SOLO2, OPINION, and LIGHT (n = 2147 total sequenced); prevalence is not reflective of an all-comer population because SOLO1, SOLO2, OPINION, and LIGHT prospectively selected for biomarkers (Discussion); co-occurrence with TP53 not considered. [Otto 2026-12-28] Claim-only (semantic_triple: null): compound somatic mutation co-occurrence prevalence (NF1 with BRCA1/2) plus descriptive median GIS in a biomarker-selected cohort; no Biolink predicate in edge_constraints.yaml fits cleanly. Grounded via SRI Name Resolver + Node Normalizer (batch_ground_lookup.py) and EBI OLS4 (genomic instability not in HPO/EFO; NCIT:C48189 'Genomic Instability' used per Phenotype prefix rules; SRI canonical equiv UMLS:C0919532). NF1=NCBIGene:4763, BRCA1=NCBIGene:672, BRCA2=NCBIGene:675, Genomic Instability=NCIT:C48189, ovarian cancer=MONDO:0008170, olaparib=CHEBI:83766 (trial cohort context only). Context: organism_id=NCBITaxon:9606; tissue_id omitted (tumor identity in MONDO:0008170); assay_id omitted (no single OBI term for Myriad MyChoice CDx / FoundationOne). ECO:0000180 verified via identifier_lookups.py. RTX-KG2 check: NCBIGene:4763|NCBIGene:672 (0 matches), NCBIGene:4763|MONDO:0008170 (0 matches), NCBIGene:4763|UMLS:C0919532 (0 matches).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +57,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovarian tumor",
   "assay": "Myriad MyChoice CDx next-generation sequencing-based tumor test (and FoundationOne assay for Study 19)"
 }
