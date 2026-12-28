@@ -4918,3 +4918,4 @@
 | Lean JS (1980) Br J Ophthalmol | 6770889 | 1 | 2026-12-28 | pending_8e49a2ad |
 | Kennedy RE (1982) — Trans Am Ophthalmol Soc | 6820739 | 2 | 2026-12-28 | f9b9946f, bce80aa9 |
 | Swift TR (1971) J Neurol Neurosurg Psychiatry | 5003511 | 1 | 2026-12-28 | 40cbc832 |
+| Fledelius H, Eldrup-Jorgensen P (1977) — Br J Ophthalmol | 403930 | 2 | 2026-12-28 | 006a720d, 97a8f1d7 |
