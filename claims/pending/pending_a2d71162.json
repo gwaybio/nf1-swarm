@@ -12,7 +12,26 @@
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "name": "Pain",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007340",
+      "name": "Lower limb muscle weakness",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,13 +42,20 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "retroperitoneal space",
+  "tissue_id": "UBERON:0003693",
   "pending_id": "a2d71162",
   "claim_type": "clinical_outcome",
   "claim_text": "Both patients with retroperitoneal MPNST treated with surgical resection and adjuvant chemoradiotherapy experienced relevant pain relief, whereas one patient with preexisting severe lower-extremity paresis had postoperative motor deterioration following prognostic resection of the donor nerve root.",
   "source_quote": "Both patients requiring adjuvant treatment with chemoradiotherapy due to a malignant diagnosis (MPNST) reported relevant pain relief. One of them had preexisting severe paresis in the lower extremities and exhibited a motor deterioration postoperatively due to resection of the donor nerve root for prognostic purposes.",
-  "notes": "From Results ('Outcome in the postoperative inpatient and outpatient setting'). Methods ('Intraoperative setting and surgical technique') states extensive resection including the tumor capsule was performed for MPNSTs; Results notes both MPNST patients had known NF1."
+  "notes": "From Results ('Outcome in the postoperative inpatient and outpatient setting'). Methods ('Intraoperative setting and surgical technique') states extensive resection including the tumor capsule was performed for MPNSTs; Results notes both MPNST patients had known NF1. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (MONDO, HPO, UBERON, NCBITaxon; queried 2026-12-28). Claim-only (semantic_triple: null): measured clinical outcomes (pain relief and postoperative motor deterioration) after surgery and generic adjuvant chemoradiotherapy for MPNST; no Biolink predicate fits. Lower-extremity paresis mapped to HP:0007340 (Lower limb muscle weakness)."
 }
