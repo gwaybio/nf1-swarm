@@ -4996,3 +4996,4 @@
 | Noguchi T, Ariga S, Moku R et al. (2025) — JCO Precis Oncol | 39823560 | 4 | 2026-12-28 | 6cc1c928, 3745b950, f26b309e, 47c528fc |
 | Lee J, Choi E, Kim H et al. (2025) | 40002695 | 14 | 2026-12-28 | ed576f56, d50f47e4, b8004b65, c29a718a, b607a46a, e2863833, ef8f9c9a, 91a55e48, d252f2da, 1f296422, 629f389d, f3cf382c, ac76db8a, 0f77fc61 |
 | Lin X, Chang X, Zhang Y et al. (2024) — NPJ Syst Biol Appl | 39521772 | 4 | 2026-12-28 | ee335b36, 2f2e4ec0, dcc0a33b, 856c2767 |
+| Wu CC, Miwa Y, Nakata M et al. (2024) J Vet Med Sci — veterinary retrospective series of 14 pet domestic rabbits (Oryctolagus cuniculus) with sporadic subcutaneous MPNSTs treated surgically (PMC10849850 full text read; no ErratumIn; zero mentions of NF1, neurofibromatosis, neurofibromin, or NF1 genetic testing/biology; immunohistochemistry not performed; 0 NF1 references among all 15 veterinary oncology references; out of scope, 0 NF1 claims) | 37952973 | 0 | 2026-12-28 | 0 claims |
