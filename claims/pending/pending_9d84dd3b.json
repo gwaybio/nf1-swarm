@@ -13,8 +13,41 @@
   "source_tier": "primary",
   "source_quote": "Interestingly, we observed only JAK2 V617F mutation (VAF: 93.1 %) was acquired at the beginning in one patient with post PV-MF, and eventually progressed to AML with NF1 and ZRSR2 mutations (VAF values: 49.1 % and 40.4 %, respectively) after 20 months (Fig. 5C).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0044903",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3717",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -22,15 +55,22 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "leukocyte",
+  "cell_type_id": "CL:0000738",
   "tissue": "bone marrow and peripheral blood",
   "assay": "targeted next-generation sequencing (38-gene Illumina NovaSeq panel, VAF >= 1%)",
-  "notes": "Single-patient clonal evolution observation (n=1 post-PV MF patient; Fig. 5C) from a retrospective cohort of 1004 newly diagnosed BCR-ABL-negative MPN patients (206 profiled by 38-gene targeted NGS panel including NF1; 188 with clinical follow-up, median 47 months). Note a minor internal discrepancy in the paper: Results state \"only JAK2 V617F mutation (VAF: 93.1 %) was acquired at the beginning\", whereas Discussion states \"whose NF1 and ZRSR2 mutations were low frequency at diagnosis and more frequent in subsequent samples\". Specific NF1 HGVS variant not reported.",
+  "notes": "Single-patient clonal evolution observation (n=1 post-PV MF patient; Fig. 5C) from a retrospective cohort of 1004 newly diagnosed BCR-ABL-negative MPN patients (206 profiled by 38-gene targeted NGS panel including NF1; 188 with clinical follow-up, median 47 months). Note a minor internal discrepancy in the paper: Results state \"only JAK2 V617F mutation (VAF: 93.1 %) was acquired at the beginning\", whereas Discussion states \"whose NF1 and ZRSR2 mutations were low frequency at diagnosis and more frequent in subsequent samples\". Specific NF1 HGVS variant not reported. Grounding (2026-12-28, SRI Name Resolver + Node Normalizer): NF1=NCBIGene:4763, JAK2=NCBIGene:3717, ZRSR2=NCBIGene:8233, acute myeloid leukemia=MONDO:0018874, post-PV MF grounded to parent MONDO:0044903 (myelofibrosis; no MONDO term for post-polycythemia vera myelofibrosis, UMLS:C3805232); organism_id=NCBITaxon:9606, cell_type_id=CL:0000738; tissue_id omitted (composite bone marrow and peripheral blood). RTX-KG2 check (NCBIGene:4763|MONDO:0018874): 0 matches.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
