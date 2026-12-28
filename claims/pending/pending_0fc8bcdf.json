@@ -14,7 +14,48 @@
   "source_date": "2025-06-27",
   "source_quote": "Grade 4 thrombocytopenia was observed in three patients who received platelet transfusion. The most common non-hematological side effects were nausea and vomiting, which occurred in all patients.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5864",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:4911",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002049",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002018",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002013",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,13 +64,19 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Common Terminology Criteria for Adverse Events (CTCAE) 5.0",
-  "notes": "Results (Toxicity) also notes that two patients in their 70s or older experienced prolonged general fatigue and appetite loss requiring postponement and discontinuation after two courses (and Abstract notes 3 patients discontinued neoadjuvant chemotherapy due to patient preference). Table III is image-only in PMC XML.",
+  "notes": "Results (Toxicity) also notes that two patients in their 70s or older experienced prolonged general fatigue and appetite loss requiring postponement and discontinuation after two courses (and Abstract notes 3 patients discontinued neoadjuvant chemotherapy due to patient preference). Table III is image-only in PMC XML. Grounding (2026-12-27, SRI Name Resolver + Node Normalizer + RTX-KG2): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), CHEBI:5864 (Ifosfamide), CHEBI:31355 (Carboplatin), CHEBI:4911 (Etoposide), MONDO:0002049 (thrombocytopenia; HP:0001873 normalizes here in SRI), HP:0002018 (Nausea), HP:0002013 (Vomiting), NCBITaxon:9606 (Homo sapiens). Claim-only (semantic_triple: null): multi-agent (3-drug ICE) and multi-adverse-event toxicity profile cannot be reduced to a single-drug HAS_ADVERSE_EVENT triple in edge_constraints.yaml v2.2. RTX-KG2 check (CHEBI:5864|MONDO:0017827, CHEBI:31355|MONDO:0017827, CHEBI:4911|MONDO:0017827): 0 edges.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
