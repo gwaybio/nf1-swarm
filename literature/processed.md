@@ -5307,3 +5307,4 @@
 | Newell F, Johansson PA, Wilmott JS et al. (2022) Cancer Discov | 36098958 | 13 | 2026-12-28 | 13e9dcea, 140e1b4c, 16990465, 19bdc929, 36dfa101, 44bf671f, 53295c6d, 62cfc357, 70288b09, b87b1a3e, c57848d7, e81d6f4f, f25979d5 |
 | Hagi et al. (2016) Oncol Lett | 27588138 | 4 | 2026-12-28 | 9da19e70, c7d4f361, 22364034, 9a9b0df6 |
 | Nishida T, Naito Y, Takahashi T et al. (2024) — Cancer Sci — PMID:38178783 | 38178783 | 8 | 2026-12-28 | 797c5d3c, a4d3c7b8, 98a74e50, 031776f0, 3587cbf4, b1d95bce, 309019e9, a13e2ade |
+| Dono A et al. (2021) Neurooncol Adv | 34131647 | 1 | 2026-12-28 | 5d37f99d |
