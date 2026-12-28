@@ -14,7 +14,18 @@
   "source_tier": "primary",
   "source_quote": "Frame shift deletions were identified in genes such as AKT2 (100%), DAXX (28.6%), EGFR (20%), FGF3 (50%), FGFR4 (33.3%), JUN (40%), NF1 (21.2%), RASA1 (50%), RPS6KA4 (14.3%), TGFBR2 (41.7%), and TP53 (6.4%), indicating potential disruptions in protein structure.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +36,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +59,5 @@
   "assay": "somatic variant classification in cBioPortal and GENIE BPC CRC v2.0-open-access datasets",
   "assay_id": null,
   "variant": null,
-  "notes": "Cohort context anchored in Results, paragraph 12 opening sentence: \"Analysis of MAPK pathway alterations in H/L EOCRC patients revealed a diverse spectrum of mutation types, as summarized in Table S3.\" In Table 2, 16/138 H/L EOCRC patients had NF1 mutations; exact per-mutation denominator counts for the 21.2% figure are in Supplementary Table S3 (not embedded in PMC XML, hosted externally on MDPI)."
+  "notes": "Cohort context anchored in Results, paragraph 12 opening sentence: \"Analysis of MAPK pathway alterations in H/L EOCRC patients revealed a diverse spectrum of mutation types, as summarized in Table S3.\" In Table 2, 16/138 H/L EOCRC patients had NF1 mutations; exact per-mutation denominator counts for the 21.2% figure are in Supplementary Table S3 (not embedded in PMC XML, hosted externally on MDPI). Grounding (2026-12-28, Otto): claim-only (semantic_triple: null; descriptive variant-class frequency observation with no clean Biolink predicate); NF1 -> NCBIGene:4763 (nf1_core_cache, SRI Node Normalizer), colorectal adenocarcinoma -> MONDO:0005008 (SRI Name Resolver + SRI Node Normalizer), human -> NCBITaxon:9606 (nf1_core_cache, SRI Node Normalizer); tissue_id left null (tumor identity belongs in MONDO, not UBERON); RTX-KG2 edge check for NCBIGene:4763|MONDO:0005008 returned 0 matches."
 }
