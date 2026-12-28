@@ -4225,3 +4225,4 @@
 | Ouyang X, Li Y, Li X et al. (2025) | 40438280 | 5 | 2026-12-27 | 69940308, 93020280, 7a78a145, 3a1bbd14, 52d4f1d2 |
 | Ahmed S, Fernandez Olivera M, Hulsman L et al. (2025) — Plast Reconstr Surg Glob Open | 40406628 | 4 | 2026-12-27 | pending_35999efb, pending_d6ded303, pending_fef55907, pending_97900fa1 |
 | Athar ZM, Arshad M, Davis G et al. (2025) | 40351908 | 3 | 2026-12-27 | a0be7eee, 213d7f03, e401e769 |
+| Washington CC, M De Leon K, Cooley Coleman JA et al. (2025) J Community Genet — abstract-only (PMC12401793 publisher XML restricted) | 40448891 | 2 | 2026-12-27 | 59fb3921, 5f680cd4 |
