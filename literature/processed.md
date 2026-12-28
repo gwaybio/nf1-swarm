@@ -4216,3 +4216,4 @@
 | Papadoulas et al. (2025) | 40620737 | 5 | 2026-12-27 | 6045f026, dc27e366, dbc40064, d9c2dde0, 2597627a |
 | Zhang HC, Quan-Shi, Zhang X et al. (2025) Am J Transl Res — isolated non-NF1 true anterior thoracic meningocele with severe kyphoscoliosis in a 15-year-old female (PMC12170365 full text read; no ErratumIn; patient explicitly had no stigmata of neurofibromatosis or café-au-lait spots; no NF1 genetic testing or primary NF1 biology/outcomes reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 40535678 | 0 | 2026-12-27 | 0 claims |
 | Ishibayashi et al. (2025) — Surg Case Rep | 40511449 | 5 | 2026-12-27 | pending_6fb72e75, pending_892a6fea, pending_3e53638f, pending_8dc20377, pending_1c079003 |
+| Wasa J et al. (2025) | 40579009 | 10 | 2026-12-27 | 193c3888, bf243ed8, 4c0b5375, 1050564c, 137c1e4c, d5541b34, 62ec8f96, 2114b65e, 20323be1, 0fc8bcdf |
