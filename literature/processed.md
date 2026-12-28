@@ -5260,3 +5260,4 @@
 | Lee JK, Jang JH, Kim DR et al. (2025) | 41275043 | 1 | 2026-12-28 | pending_1c8ac7d3 |
 | Lin F et al. (2025) — Genes Chromosomes Cancer | 41273219 | 1 | 2026-12-28 | pending_6dc3b0c1 |
 | Distel LV, Hildebrand LS, Kuhlmann LCF et al. (2025) | 41210219 | 2 | 2026-12-28 | pending_728d0533, pending_49976113 |
+| Samimi K, Saini AS, Cullison K et al. (2025) J Neurooncol | 41212363 | 3 | 2026-12-28 | pending_d59d570a, pending_7cdb5240, pending_05885363 |
