@@ -4834,3 +4834,4 @@
 | Bitel CL et al. (2010) | 21139978 | 2 | 2026-12-28 | 4004a3d3, 7fe6b89e |
 | van Veghel-Plandsoen et al. (2011) Eur J Hum Genet | 21487440 | 2 | 2026-12-28 | c21feb8f, 5981dd73 |
 | Kitagawa M, Koh T, Nakagawa N et al. (2010) Case Rep Gastroenterol | 21103203 | 4 | 2026-12-28 | pending_a95f4c9f, pending_b1133fad, pending_78c6f714, pending_fbdc96d5 |
+| Siegel DH et al. (2011) Br J Dermatol | 21062266 | 10 | 2026-12-28 | pending_ab79d4d7, pending_ef3faee9, pending_cb495403, pending_25950fdc, pending_1837914f, pending_aea71d79, pending_f3381cea, pending_67990438, pending_0832782a, pending_c6fcd4be |
