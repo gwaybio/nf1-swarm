@@ -5253,3 +5253,4 @@
 | Wang C, Cheng B, Yang S et al. (2025) World J Surg Oncol | 41291737 | 3 | 2026-12-28 | pending_3bccd554, pending_69a07b07, pending_7aeae7e7 |
 | Andreeva et al. (2025) | 41373618 | 2 | 2026-12-28 | pending_83d704dc, pending_c53d496f |
 | Takanashi N, Tajima T, Seto C et al. (2025) Clin Case Rep — sporadic abdominal wall schwannoma case report (71M) and 9-case ultrasonography target sign literature review (PMC12568368 full text read; no ErratumIn; NF1 mentioned only twice to exclude NF1/NF2 clinical features; zero NF1 patients, biology, or clinical outcomes; 0 cited primary NF1 PMIDs among all 16 references; out of scope, 0 NF1 claims) | 41170338 | 0 | 2026-12-28 | 0 claims |
+| Panian et al. (2025) Oncologist | 41124032 | 2 | 2026-12-28 | 975a7000, dfa0f580 |
