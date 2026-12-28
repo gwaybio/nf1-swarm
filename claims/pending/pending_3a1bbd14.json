@@ -13,10 +13,29 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Fundus examination revealed bilateral papilledema and iris hamartomas, consistent with fundus changes in neurofibromatosis.",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0001085",
+      "label": "Phenotype",
+      "name": "Papilledema",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0009737",
+      "label": "Phenotype",
+      "name": "Lisch nodules",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Single case report (n=1, 31-year-old female with clinically diagnosed NF1). Same Case Presentation paragraph also reports intraocular pressure 13 mm Hg (right) and 14 mm Hg (left), scattered yellow iris nodules bilaterally, scattered retinal yellow mass lesions (~1 PD diameter) bilaterally with right macular involvement on fundus photography, and bilateral peripheral visual field defects on perimetry.",
+  "notes": "Single case report (n=1, 31-year-old female with clinically diagnosed NF1). Same Case Presentation paragraph also reports intraocular pressure 13 mm Hg (right) and 14 mm Hg (left), scattered yellow iris nodules bilaterally, scattered retinal yellow mass lesions (~1 PD diameter) bilaterally with right macular involvement on fundus photography, and bilateral peripheral visual field defects on perimetry. Grounding (Otto, 2026-12-27): MONDO:0018975 (neurofibromatosis type 1), HP:0001085 (Papilledema), and HP:0009737 (Lisch nodules / iris hamartomas) resolved via nf1_core_cache, SRI Name Resolver/Node Normalizer, and EBI OLS4 (HPO/MONDO); context IDs NCBITaxon:9606 and UBERON:0000970 (eye) verified via identifier_lookups.py (assay 'fundus examination' preserved as text without OBI mapping). RTX-KG2 checks for MONDO:0018975|HP:0001085 and MONDO:0018975|HP:0009737 returned 0 matches. Left semantic_triple null (claim-only per DESIGN.md A7) because the claim reports two co-equal ocular phenotypes (papilledema and iris hamartomas) in a single-patient observation.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +44,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "eye",
+  "tissue_id": "UBERON:0000970",
   "assay": "fundus examination"
 }
