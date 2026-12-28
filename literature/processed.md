@@ -4841,3 +4841,4 @@
 | Emrecan B, Onem G, Susam I (2010) Tex Heart Inst J | 20548826 | 2 | 2026-12-28 | pending_381c7ad4, pending_d1510a89 |
 | Rauen KA et al. (2010) | 20014119 | 3 | 2026-12-28 | pending_b3be4b4a, pending_74237b24, pending_66ac7570 |
 | Axelrad ME, Schwartz DD, Fehlis JE et al. (2009) Am J Med Genet A — longitudinal cognitive, adaptive, and behavioral study of 18 HRAS-confirmed Costello syndrome patients (PMC2787985 full text read; no ErratumIn; zero NF1 patients, NF1 biology, or primary NF1 clinical outcomes; NF1 mentioned only twice in passing in abstract/Introduction as another RASopathy; 0 primary NF1 references among all 18 references; out of scope, 0 NF1 claims) | 19919001 | 0 | 2026-12-28 | 0 claims |
+| Woon CY (2010) | 20624860 | 4 | 2026-12-28 | 724306af, 545488d5, 51a3fec8, 4ddd8f82 |
