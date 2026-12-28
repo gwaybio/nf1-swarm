@@ -8,7 +8,28 @@
   "source_date": "2024-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4437",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007886",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "A germline NF1 c.3461A>G variant of uncertain significance co-occurring with MSH3 c.1721G>A was identified in a 47-year-old female patient with a sporadic left pheochromocytoma and uterine leiomyomas.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
@@ -34,6 +61,6 @@
     "text": "c.3461A>G",
     "reference_sequence": "not stated"
   },
-  "notes": "Reported in Table 6 (Clinical characteristics and carrier status of the patients with VUS) within the sporadic group (n=52); no family history or clinical NF1 features reported. Table 6 lists a single protein change p.Asn1154Ile alongside both c.3461A>G and c.1721G>A (note: NF1 c.3461A>G would encode Ser rather than Ile at codon 1154; reported verbatim from Table 6 without alteration).",
+  "notes": "Reported in Table 6 (Clinical characteristics and carrier status of the patients with VUS) within the sporadic group (n=52); no family history or clinical NF1 features reported. Table 6 lists a single protein change p.Asn1154Ile alongside both c.3461A>G and c.1721G>A (note: NF1 c.3461A>G would encode Ser rather than Ile at codon 1154; reported verbatim from Table 6 without alteration). Grounding (Otto, 2026-12-28): Claim-only (semantic_triple: null, DESIGN.md A7) because the observation reports co-occurring germline NF1 and MSH3 variants of uncertain significance in a sporadic case with pheochromocytoma and uterine leiomyomas. Resolved via SRI Name Resolver + SRI Node Normalizer (2026-12-28) — NF1 (NCBIGene:4763), MSH3 (NCBIGene:4437), pheochromocytoma (MONDO:0008233), uterine corpus leiomyoma (MONDO:0007886), human (NCBITaxon:9606). Variant c.3461A>G not normalized via variant_normalizer.py because reference_sequence is not stated in the paper. RTX-KG2 check for NCBIGene:4763|MONDO:0008233 returned 0 matches (may reflect empty/unavailable endpoint).",
   "pending_id": "b2e0b8e1"
 }
