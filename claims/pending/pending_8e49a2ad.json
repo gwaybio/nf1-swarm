@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -32,16 +32,37 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0270748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
-  "notes": "Full text unavailable, extracted from abstract (PMC1043668 XML download disallowed by publisher; PMC PDF gated). Single clinical case report (n=1, 23-year-old man). Paper title ('The Sylvian aqueduct syndrome and neurofibromatosis.') and MeSH indexing link the case to neurofibromatosis (NF1).",
+  "notes": "Full text unavailable, extracted from abstract (PMC1043668 XML download disallowed by publisher; PMC PDF gated). Single clinical case report (n=1, 23-year-old man). Paper title ('The Sylvian aqueduct syndrome and neurofibromatosis.') and MeSH indexing link the case to neurofibromatosis (NF1). Grounded 2026-12-28 via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache: Sylvian aqueduct syndrome -> UMLS:C0270748 (Disease; Parinaud syndrome = MONDO:0022220 not substituted to preserve exact terminology), cutaneous neurofibromata -> HP:0001067 (Phenotype, Neurofibroma; Node Normalizer canonical MONDO:0016755), neurofibromatosis -> MONDO:0021061 (Disease; general term retained over MONDO:0018975 NF1 because the 1980 title/abstract does not explicitly specify type 1), organism -> NCBITaxon:9606 (Homo sapiens). Left claim-only (semantic_triple: null, DESIGN.md A7) because the claim describes temporal presentation order of clinical features in a single case report and no Biolink predicate in edge_constraints.yaml v2.2 captures 'initial presentation preceding subsequent phenotype'. RTX-KG2 check (2026-12-28): 0 edges returned for MONDO:0018975|HP:0001067 and MONDO:0021061|HP:0001067.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
