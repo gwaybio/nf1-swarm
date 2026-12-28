@@ -5071,3 +5071,4 @@
 | Yi D, Xu L, Luo J et al. (2019) — Hum Genomics | 30630526 | 2 | 2026-12-28 | pending_0962be24, pending_fa9ade2b |
 | Takata et al. (2019) Nat Commun | 31175295 | 5 | 2026-12-28 | ece8b528, 0d955165, 6c6da5a5, 44a9f408, 2f005309 |
 | van IJzendoorn et al. (2019) PLoS Comput Biol | 30785874 | 7 | 2026-12-28 | 93e399cf, 48251627, 490944f1, 420cb10c, c813c2e1, a3529000, a0efbc83 |
+| Taoka K, Arai S, Kataoka K et al. (2018) Sci Rep | 30367142 | 2 | 2026-12-28 | c95b9af9, 1b09857a |
