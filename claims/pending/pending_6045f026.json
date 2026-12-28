@@ -6,7 +6,28 @@
   "source_year": 2025,
   "source_date": "2025-06-02",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031649",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031625",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:4000067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "agent_type": "text_mining_agent",
@@ -15,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "6045f026",
@@ -25,8 +51,9 @@
   "knowledge_level": "observation",
   "source_tier": "primary",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "infrarenal abdominal aorta; inferior mesenteric artery; right common iliac artery",
   "assay": "computed tomography angiography (CTA)",
   "source_quote": "Computed tomography angiography (CTA) revealed an aortic rupture with gross extravasation of contrast media, 3.7 cm below the renal arteries, leading to a pseudoaneurysm and a large retroperitoneal hematoma (Figure 2). The abdominal aorta was locally ectatic near the rupture site and above the bifurcation; the right common iliac artery (CIA) was 3 cm in diameter (Figures 2, 3). It was obvious that aortic rupture was due to spontaneous avulsion of the inferior mesenteric artery (IMA) (Figure 4).",
-  "notes": "Single case report (n=1). Case presentation context: \"His past medical history included arterial hypertension, dyslipidemia and NF1 diagnosed in childhood.\" Patient was an active smoker (25 pack-years) who discontinued torasemide, olmesartan, and rosuvastatin 6 months prior; pain began after lifting a heavy object; ascending thoracic aorta was 4 cm in diameter."
+  "notes": "Single case report (n=1). Case presentation context: \"His past medical history included arterial hypertension, dyslipidemia and NF1 diagnosed in childhood.\" Patient was an active smoker (25 pack-years) who discontinued torasemide, olmesartan, and rosuvastatin 6 months prior; pain began after lifting a heavy object; ascending thoracic aorta was 4 cm in diameter. Grounding (otto, 2026-12-27): SRI Name Resolver + Node Normalizer (MONDO, HPO, NCBITaxon). Claim-only (semantic_triple: null) because this is a composite multi-finding single-case vascular observation (spontaneous IMA avulsion causing infrarenal aortic rupture, pseudoaneurysm, retroperitoneal hematoma, focal abdominal aortic ectasia, and right common iliac artery aneurysm) with confounding vascular risk factors; no single Biolink predicate captures the composite event. Retroperitoneal hematoma (UMLS:C0341512), abdominal aortic ectasia (UMLS:C2921070), and spontaneous IMA avulsion lack canonical HPO/MONDO terms. tissue_id left null (multi-tissue). RTX-KG2 edge checks: MONDO:0018975->HP:0031649 (0 matches), MONDO:0018975->HP:0031625 (0 matches), MONDO:0018975->HP:4000067 (0 matches)."
 }
