@@ -5185,3 +5185,4 @@
 | Mao C, Chen G, Tang J et al. (2026) — Hum Mutat | 42369209 | 6 | 2026-12-28 | cae1caf2, 237525bf, 8b3485da, 401e032c, af3c0497, d3ae6e83 |
 | Dayem Ullah et al. (2026) | 42315506 | 2 | 2026-12-28 | dd9a2d16, 20ac3789 |
 | Zambrano et al. (2026) — Cancers (Basel) | 42352496 | 1 | 2026-12-28 | pending_ebe6b41d |
+| Wu R, Fang S, Zhang Y et al. (2026) | 42299598 | 2 | 2026-12-28 | f520f8ed, 0fe55bd2 |
