@@ -13,8 +13,33 @@
   "source_date": "2023-07-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case 2: 27-year-old female \"recorded to have NF1 syndrome 6 years ago\" with recurrent multifocal MPNST; pre-chemotherapy right lower limb MRI showed \"a large multi-lobulated mass measuring approximately 9.1 × 6.8 × 15.4 cm, encircling the popliteal fossa vascular component\" (Case Description, Case 2).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
+      "name": "Doxorubicin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5864",
+      "name": "Ifosfamide",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case 2: 27-year-old female \"recorded to have NF1 syndrome 6 years ago\" with recurrent multifocal MPNST; pre-chemotherapy right lower limb MRI showed \"a large multi-lobulated mass measuring approximately 9.1 × 6.8 × 15.4 cm, encircling the popliteal fossa vascular component\" (Case Description, Case 2). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — two-drug combination chemotherapy regimen of doxorubicin plus ifosfamide cannot be reduced to a single-drug TREATS triple without misattributing combination failure to an individual agent). Entities: CHEBI:28748 (Doxorubicin), CHEBI:5864 (Ifosfamide), MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002103 (hindlimb; right laterality preserved in text), assay_id=OBI:0002985 (magnetic resonance imaging assay). Sources: SRI Name Resolver + Node Normalizer (2026-12-27), EBI OLS4 (MONDO/UBERON/OBI/ECO), RTX-KG2c checked 2026-12-27 (0 edges returned for CHEBI:28748|MONDO:0017827 and CHEBI:5864|MONDO:0017827).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +51,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "right lower limb",
-  "assay": "MRI"
+  "tissue_id": "UBERON:0002103",
+  "assay": "MRI",
+  "assay_id": "OBI:0002985"
 }

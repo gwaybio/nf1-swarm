@@ -13,12 +13,37 @@
   "source_date": "2023-07-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case 1: 50-year-old male \"with cutaneous stigmata of neurofibromatosis type I since birth\" (Case Description, Case 1). Cervical mass in right carotid space C1-T1 (4.8 x 4.9 cm) and lumbar mass at L2/L3 neural foramen extending to L1/L2 (6.2 x 2.9 x 5.9 cm); 22 cervical lymph nodes resected and negative.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "name": "Malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case 1: 50-year-old male \"with cutaneous stigmata of neurofibromatosis type I since birth\" (Case Description, Case 1). Cervical mass in right carotid space C1-T1 (4.8 x 4.9 cm) and lumbar mass at L2/L3 neural foramen extending to L1/L2 (6.2 x 2.9 x 5.9 cm); 22 cervical lymph nodes resected and negative. | Grounded by Otto on 2026-12-27: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100697 (Malignant peripheral nerve sheath tumor); MONDO:0017827 (malignant peripheral nerve sheath tumor) also linked as HAS_OBJECT. Context: organism_id=NCBITaxon:9606; tissue_id left null (compound anatomical site: cervical carotid space and lumbar spine); assay_id left null (no exact OBI term for histopathology). Sources: SRI Name Resolver + Node Normalizer (2026-12-27), EBI OLS4 (HPO/MONDO/ECO), RTX-KG2c checked 2026-12-27 (0 edges returned for MONDO:0018975|HP:0100697 and MONDO:0018975|MONDO:0017827).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Malignant peripheral nerve sheath tumor",
+    "object_id": "HP:0100697"
+  },
   "bel_notation": null,
   "source_quote": "Re-assessment of the cervical and lumbar lesion re-confirmed the diagnosis of MPNST grade II with negative lymph nodes in the neck.",
   "curation_history": [
@@ -26,11 +51,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "cervical carotid space and lumbar spine",
   "assay": "histopathology"
 }
