@@ -5309,3 +5309,4 @@
 | Nishida T, Naito Y, Takahashi T et al. (2024) — Cancer Sci — PMID:38178783 | 38178783 | 8 | 2026-12-28 | 797c5d3c, a4d3c7b8, 98a74e50, 031776f0, 3587cbf4, b1d95bce, 309019e9, a13e2ade |
 | Dono A et al. (2021) Neurooncol Adv | 34131647 | 1 | 2026-12-28 | 5d37f99d |
 | Wang C, Ju C, Du D et al. (2025) — Cell Mol Biol Lett | 40158127 | 15 | 2026-12-28 | pending_a5ab58e1, pending_1eef34ee, pending_4fa5970d, pending_2ac1e96c, pending_e687a645, pending_570e6914, pending_d9f2a21a, pending_1d944549, pending_a87aa124, pending_836b4619, pending_9d0d5363, pending_fb45117e, pending_4ae4d6dc, pending_b2fb1a27, pending_9fedad17 |
+| Papp E et al. (2018) | 30485824 | 3 | 2026-12-28 | dbbdf233, 743b01ab, 0b57d0c5 |
