@@ -5162,3 +5162,4 @@
 | Semba et al. (2026) — Cancer Sci | 42584468 | 2 | 2026-12-28 | 5b2397af, 4dc5b28d |
 | Mazurenko et al. (2026) — Cancers (Basel) | 42938834 | 4 | 2026-12-28 | eb491394, e9372e20, 6f7b6205, 82eb57fd |
 | Pérez-García J, García-Criado F, Pazos F et al. (2026) iScience — bioinformatics/NLP methods paper introducing py-semtools and a Django web portal for HPO-based semantic literature retrieval from PubMed/PMC using Sentence Transformers (all-mpnet-base-v2), TF-IDF, BM25, and OntoGPT (PMC13495350 full text read; no ErratumIn; NF1 used solely as one of five RASopathies in a text-mining retrieval benchmark/case study with zero primary NF1 patients, biological experiments, or clinical outcome findings; 3 cited primary NF1 PMIDs verified [29659143, 7501563, 26178382]; out of scope, 0 NF1 claims) | 42631054 | 0 | 2026-12-28 | 0 claims |
+| Lee GWS et al. (2026) Neurooncol Adv | 42891017 | 2 | 2026-12-28 | pending_6d9c4e1e, pending_d70b3537 |
