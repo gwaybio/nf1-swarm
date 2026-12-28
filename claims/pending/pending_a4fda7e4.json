@@ -14,7 +14,18 @@
   "source_tier": "primary",
   "source_quote": "However, four out of seven mice in the NIR-III (0.5 W cm–2, 5 min) group had tumor recurrence after 15 days. In comparison, the tumors in the NIR-III (1 W cm–2, 5 min) group were completely eradicated (Figure 6b and c).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,16 +34,23 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "STS26T",
+  "cell_line_id": "CVCL_8917",
   "cell_type": null,
   "tissue": "subcutaneous xenograft tumor",
   "assay": "in vivo xenograft tumor volume measurement",
-  "notes": "Subcutaneous STS26T xenografts (~100 mm3 at treatment start; n=7/group: control, 0.5 W cm-2 5 min, 1 W cm-2 5 min; Methods 'In vivo PTT', Figure 6a-e). The 1 W cm-2 5 min group also achieved the best overall survival and recurrence-free survival (log-rank test, Figure 6d-e).",
+  "notes": "Subcutaneous STS26T xenografts (~100 mm3 at treatment start; n=7/group: control, 0.5 W cm-2 5 min, 1 W cm-2 5 min; Methods 'In vivo PTT', Figure 6a-e). The 1 W cm-2 5 min group also achieved the best overall survival and recurrence-free survival (log-rank test, Figure 6d-e). | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — photothermal agent-free 1650 nm NIR-III laser hyperthermia is a physical modality, not a Drug, and reports in vivo eradication vs recurrence across power densities). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), CVCL_8917 (STS-26T). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_8917, tissue_id left null (subcutaneous xenograft tumor), assay_id left null (tumor volume measurement), evidence_type=ECO:0000179 verified. RTX-KG2c check: N/A (physical laser modality; no Drug node). Sources (2026-12-28): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); Cellosaurus, NCBI Taxonomy, ECO (via identifier_lookups.py).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }

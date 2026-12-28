@@ -14,7 +14,18 @@
   "source_tier": "primary",
   "source_quote": "In the 5 min group, the 0.25 W cm–2 NIR-III laser induced a 25% reduction in cell viability, while lasers with higher power density all exhibited a strong killing effect. In the 10 min group, NIR-III irradiation caused maximum cell death regardless of the power density.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,16 +34,24 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "STS26T",
+  "cell_line_id": "CVCL_8917",
   "cell_type": null,
   "tissue": null,
   "assay": "CCK-8 cell viability assay",
-  "notes": "CCK-8 assay in adherent STS26T cells (10,000 cells/well, 96-well plate, n=3, Figure 4a) irradiated at 0.25, 0.5, 0.75, 1, 1.25, or 1.5 W cm-2 for 5 or 10 min without photothermal agents (Methods 'Cell viability assays').",
+  "assay_id": "OBI:0003583",
+  "notes": "CCK-8 assay in adherent STS26T cells (10,000 cells/well, 96-well plate, n=3, Figure 4a) irradiated at 0.25, 0.5, 0.75, 1, 1.25, or 1.5 W cm-2 for 5 or 10 min without photothermal agents (Methods 'Cell viability assays'). | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — photothermal agent-free 1650 nm NIR-III laser hyperthermia is a physical modality, not a Drug, and reports power/duration cell viability outcomes). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), CVCL_8917 (STS-26T; note Cellosaurus currently annotates STS-26T as melanoma reflecting later reclassification, whereas Gu et al. 2022 treats it as sporadic MPNST). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8917, assay_id=OBI:0003583 (cell viability assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: N/A (physical laser modality; no Drug node). Sources (2026-12-28): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); Cellosaurus, NCBI Taxonomy, OBI, ECO (via identifier_lookups.py).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }

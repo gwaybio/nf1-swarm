@@ -14,7 +14,28 @@
   "source_tier": "primary",
   "source_quote": "Notably, STS26T cells exhibited stronger resistance to NIR-III laser treatment than S462 cells, as demonstrated by flow cytometric analysis (Figure 7—figure supplement 3).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,16 +44,23 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": null,
   "tissue": null,
   "assay": "Annexin V-FITC/propidium iodide (PI) flow cytometry",
-  "notes": "Annexin V-FITC/PI flow cytometry in STS26T and S462 cells seeded in 24-well culture plates (2x10^5 cells in 400 uL medium/well; Methods 'Flow cytometry', Figure 7—figure supplement 3). cell_line left null because the claim directly compares two cell lines (STS26T vs S462).",
+  "assay_id": "OBI:0000916",
+  "notes": "Annexin V-FITC/PI flow cytometry in STS26T and S462 cells seeded in 24-well culture plates (2x10^5 cells in 400 uL medium/well; Methods 'Flow cytometry', Figure 7—figure supplement 3). cell_line left null because the claim directly compares two cell lines (STS26T vs S462). | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — comparative cell-line resistance to physical 1650 nm NIR-III laser modality, not a Drug). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), CVCL_8917 (STS-26T), CVCL_1Y70 (S462). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id left null (compares two lines), assay_id=OBI:0000916 (flow cytometry assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: N/A (physical laser modality; comparative cell-line resistance). Sources (2026-12-28): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); Cellosaurus, NCBI Taxonomy, OBI, ECO (via identifier_lookups.py).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
