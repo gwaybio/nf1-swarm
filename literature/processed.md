@@ -4571,3 +4571,4 @@
 | Serrano et al. (2019), Surg Neurol Int | 31528415 | 3 | 2026-12-27 | f4c1f16c, b5f52c77, 4d0a1472 |
 | Semionov et al. (2019) | 31544369 | 5 | 2026-12-27 | cbf578ad, fbc44554, 5c7817da, 98a9daf3, d4637076 |
 | Morita D, Nemoto H, Togo T et al. (2019) — J Surg Case Rep | 31579506 | 3 | 2026-12-27 | 935068d5, f16f3e8a, 94e5eefa |
+| Liu et al. (2019) Oncol Lett | 31452757 | 1 | 2026-12-27 | pending_66f5cef1 |
