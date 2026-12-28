@@ -4663,3 +4663,4 @@
 | Maruyama M, Fushiki H, Watanabe Y (2011) Case Rep Otolaryngol — sporadic non-NF1 case report of a solitary neurofibroma of the floor of the mouth (50 x 70 mm) excised via cervical approach in a 51-year-old female with no manifestations or family history of von Recklinghausen disease (VRD/NF1) and no cafe au lait spots (PMC3420410 full text read; no ErratumIn; zero NF1 patients, NF1 biology, or primary NF1 clinical outcomes; VRD mentioned only as background/exclusion and citing Stewart & Bailey 1992 [PMID:1550807]; out of scope, 0 NF1 claims) | 22937377 | 0 | 2026-12-28 | 0 claims |
 | Zugail AS, Benadiba S, Ferlicot S et al. (2017) — Urol Case Rep | 28736721 | 4 | 2026-12-28 | 62a7fbba, 312a2011, dfd7dd71, 2a03561d |
 | Roy P, Chakraborty S, Das S, Roy A (2015) — Indian J Dermatol | 26538701 | 3 | 2026-12-28 | e18067eb, 06bd537e, 3f2ead43 |
+| Noreña-Rengifo et al. (2021) Radiol Case Rep | 33224401 | 2 | 2026-12-28 | pending_03330084, pending_51a727c8 |
