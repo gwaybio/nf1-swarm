@@ -13,8 +13,33 @@
   "source_date": "2010-09-08",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "name": "Gastrointestinal stroma tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "name": "gastrointestinal stromal tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -22,15 +47,22 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "duodenum",
+  "tissue_id": "UBERON:0002114",
   "assay": "computed tomography and histological examination",
   "source_quote": "Here, we report a rare case of a patient with a duodenal gastrointestinal stromal tumor with extramural growth that mimicked a pancreatic neuroendocrine tumor. In this case, the gastrointestinal stromal tumor was also associated with neurofibromatosis type 1 (also known as von Recklinghausen's disease).",
-  "notes": "Single clinical case report (n=1). Case presentation: 'A 60-year-old Japanese woman with a history of rheumatoid arthritis and NF1'; CT showed a 'hypervascular tumor measuring 14 mm in diameter in the pancreas head' connected to the duodenal wall via a stalk; a second small jejunal GIST was also found during surgery ('duodenal and jejunal GISTs of uncommitted type').",
+  "notes": "Single clinical case report (n=1). Case presentation: 'A 60-year-old Japanese woman with a history of rheumatoid arthritis and NF1'; CT showed a 'hypervascular tumor measuring 14 mm in diameter in the pancreas head' connected to the duodenal wall via a stalk; a second small jejunal GIST was also found during surgery ('duodenal and jejunal GISTs of uncommitted type'). | Grounded by Otto on 2026-12-28: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100723 (Gastrointestinal stroma tumor; SRI Node Normalizer maps HP:0100723 to canonical MONDO:0011719 gastrointestinal stromal tumor, also linked as Disease). Pancreatic neuroendocrine tumor is a radiologic mimic/differential diagnosis rather than a condition present in the patient, so omitted from related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002114 (duodenum); assay_id omitted (composite multi-modality assay: computed tomography + histological examination). RTX-KG2c check (2026-12-28): 0 direct edges for MONDO:0018975 -> HP:0100723 and MONDO:0018975 -> MONDO:0011719. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-28), EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py 2026-12-28), RTX-KG2c PloverDB (2026-12-28).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
