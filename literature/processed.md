@@ -5032,3 +5032,4 @@
 | Gu et al. (2022) eLife | 36111780 | 13 | 2026-12-28 | 30f19881, fcfcbb67, f6d10a05, 6c86abcc, cc1e1a78, a4fda7e4, 0fe62d40, 0db71a53, 69c2c804, 77f1d654, 55ea0d88, 52fa0885, e753d692 |
 | Hrycaj SM, Szczepanski JM, Zhao L et al. (2022) Histopathology | 36102613 | 3 | 2026-12-28 | pending_7f79048a, pending_f508806a, pending_fb422f3a |
 | Aluai-Cunha et al. (2022) Vet Sci | 35878362 | 5 | 2026-12-28 | 521004f1, 665ae685, 6a2eb1f8, f33539e0, f780d457 |
+| Yu K et al. (2022) Front Oncol | 35734600 | 5 | 2026-12-28 | 3bc3edda, b758c20f, 5c3fe91f, b5aefffc, 130c91d4 |
