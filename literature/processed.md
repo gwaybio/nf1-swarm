@@ -4833,3 +4833,4 @@
 | Kumar CA et al. (2011) Ann Saudi Med | 21293068 | 4 | 2026-12-28 | f4531ee0, eec85c04, 137c718a, 64d8ddf9 |
 | Bitel CL et al. (2010) | 21139978 | 2 | 2026-12-28 | 4004a3d3, 7fe6b89e |
 | van Veghel-Plandsoen et al. (2011) Eur J Hum Genet | 21487440 | 2 | 2026-12-28 | c21feb8f, 5981dd73 |
+| Kitagawa M, Koh T, Nakagawa N et al. (2010) Case Rep Gastroenterol | 21103203 | 4 | 2026-12-28 | pending_a95f4c9f, pending_b1133fad, pending_78c6f714, pending_fbdc96d5 |
