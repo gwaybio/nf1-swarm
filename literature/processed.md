@@ -5228,3 +5228,4 @@
 | Kawamura M, Sadato D, Haruta M et al. (2026) — EJHaem | 41584902 | 2 | 2026-12-28 | 7cdd8954, 3fef685d |
 | Varty et al. (2026) | 41711155 | 2 | 2026-12-28 | 77f9252a, 973c1a80 |
 | Krishnan A, Baviskar Y, Chatterjee A et al. (2026) — Cancer Med | 41640172 | 11 | 2026-12-28 | 1add3563, 9fe3394f, 588f7cad, 4c4723c2, 710812a1, b8269b4f, f0653b04, 69330bbf, dd07c208, 9b96b2a1, 59a04194 |
+| Wallander et al. (2026) | 41320126 | 1 | 2026-12-28 | 8ad88d0b |
