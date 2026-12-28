@@ -8,7 +8,28 @@
   "source_date": "2025-12-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:11200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018310",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "ce8ca225",
@@ -29,11 +55,12 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "whole exome sequencing (WES)",
   "variant": {
     "text": "c.4137dup p.(Ala1380Serfs*15)",
     "reference_sequence": "ENST00000358273.8"
   },
   "source_quote": "One 11.4‐year‐old girl, LPP_20, diagnosed with LCH, carried two LP/PVs: NF1(ENST00000358273.8):c.4137dup p.(Ala1380Serfs*15) and CHEK2(ENST00000382580.6):c.1165C>T p.(Arg389Cys). She had no typical neurofibromatosis type 1‐related symptoms, but a positive family history of late‐onset cancers, including breast cancer and acute and chronic myeloid leukemias.",
-  "notes": "Patient LPP_20 in Results; Results and Figure 1 legend state she carried two distinct heterozygous likely pathogenic variants (in NF1 and CHEK2). Methods state physical positions follow GRCh38 (hg38). Lack of tumor material precluded second-hit variant analysis."
+  "notes": "Patient LPP_20 in Results; Results and Figure 1 legend state she carried two distinct heterozygous likely pathogenic variants (in NF1 and CHEK2). Methods state physical positions follow GRCh38 (hg38). Lack of tumor material precluded second-hit variant analysis. [Otto grounding 2026-12-28] Grounded via SRI Name Resolver / Node Normalizer and NF1 core cache: NF1 -> NCBIGene:4763, CHEK2 -> NCBIGene:11200, Langerhans cell histiocytosis -> MONDO:0018310, neurofibromatosis type 1 -> MONDO:0018975, human -> NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py. Left semantic_triple: null (claim-only, DESIGN.md A7) because this is a single-patient observational case report of co-occurring NF1 and CHEK2 germline variants in LCH without NF1 manifestations or second-hit analysis, so no direct gene-disease association predicate fits cleanly. Variant normalization via scripts/variant_normalizer.py could not run because reference_sequence ENST00000358273.8 is an Ensembl transcript rather than a versioned RefSeq accession (Dirk's variant text and reference_sequence preserved unchanged). RTX-KG2 checks (2026-12-28) for NCBIGene:4763|MONDO:0018310 and NCBIGene:11200|MONDO:0018310 each returned 0 matches."
 }
