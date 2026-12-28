@@ -4676,3 +4676,4 @@
 | Singh et al. (2017) | 29033684 | 4 | 2026-12-28 | f532d6c6, 70e16ab6, 019a438b, 0e8a8afc |
 | Zhou H, Sun D, Liu Y et al. (2020) — Int J Clin Exp Pathol (out of scope: KIT-mutant multiple GISTs, non-NF1) | 32782703 | 0 | 2026-12-28 | 0 claims |
 | Abaloun Y, Ajhoun Y (2017) Pan Afr Med J | 28979620 | 1 | 2026-12-28 | pending_c43b3a21 |
+| Işikay S (2013) BMJ Case Rep | 24311430 | 4 | 2026-12-28 | a70c055f, ff9be1a2, 5e60f150, 11eab7d1 |
