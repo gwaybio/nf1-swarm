@@ -251,11 +251,46 @@ def test_search_fused_ordering(tmp_path, monkeypatch):
 
 
 def test_search_signal_keys(tmp_path, monkeypatch):
-    """search() returns signals dict with exactly lexical, semantic, graph_ppr keys."""
+    """search() returns signals dict including lexical, semantic, graph_ppr, and H8 grounding keys."""
     monkeypatch.setattr(g, "_cache_dir", lambda: tmp_path)
     c = g.Corpus(RECORDS)
     _, signals = g.search(c, "kinase binding", "d" * 40)
-    assert set(signals.keys()) == {"lexical", "semantic", "graph_ppr"}
+    assert {"lexical", "semantic", "graph_ppr", "entity_sibling", "grounded_entities", "grounding_gaps"} <= set(signals.keys())
+
+
+def test_search_entity_grounding_and_sibling_gap_propagation(tmp_path, monkeypatch):
+    """H8: grounded entities pull same-paper ungrounded siblings and flag them in grounding_gaps."""
+    monkeypatch.setattr(g, "_cache_dir", lambda: tmp_path)
+    mini = {
+        "C100": {
+            "claim_id": "C100",
+            "claim_text": "Lovastatin improved alertness in NF1 adults.",
+            "source_title": "Lovastatin study",
+            "source_pmid": "PMID:24088225",
+            "related_nodes": [{"identifier": "CHEBI:40303"}, {"identifier": "MONDO:0018975"}],
+        },
+        "C101": {
+            "claim_id": "C101",
+            "claim_text": "Adults showed impaired paired associative stimulation at baseline.",
+            "source_title": "Lovastatin study",
+            "source_pmid": "PMID:24088225",
+            "related_nodes": [{"identifier": "MONDO:0018975"}],  # Missing CHEBI:40303!
+        },
+        "C102": {
+            "claim_id": "C102",
+            "claim_text": "Unrelated dermal neurofibroma observation.",
+            "source_title": "Cutaneous NF1",
+            "source_pmid": "PMID:99999999",
+            "related_nodes": [{"identifier": "MONDO:0018975"}],
+        },
+    }
+    c = g.Corpus(mini)
+    found, signals = g.search(c, "lovastatin cognition", "e" * 40, explicit_entities=["CHEBI:40303"])
+    ids = [cid for cid, _ in found]
+    assert "CHEBI:40303" in signals["grounded_entities"]
+    assert ids[0] == "C100"
+    assert {cid for cid, _ in signals["entity_sibling"]} == {"C100", "C101"}
+    assert any(gap["claim_id"] == "C101" and gap["missing_entity"] == "CHEBI:40303" for gap in signals["grounding_gaps"])
 
 
 def test_rrf_fuse_tie_breaks_by_number():

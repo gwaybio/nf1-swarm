@@ -42,17 +42,17 @@ Record which of these prompted the work. A question you cannot answer is itself 
 
 ## Find the claims
 
-You choose and run the tools. `uv run python scripts/group_claims.py <method> --rev <commit>` returns the same group every time for the same method, arguments and commit:
+You start every question with **`search --query "..." [--entity CURIE ...]`** (the required primary retrieval route, enforced mechanically by `assertion_validator.py`), plus at least one distinct adversarial `counter_search`. `uv run python scripts/group_claims.py <method> --rev <commit>` returns the same group every time for the same method, arguments and commit:
 
 | Method | Groups claims by | Useful for |
 |---|---|---|
-| `text --query` | words in the claim and paper title | starting from a question |
+| `search --query` *(required primary)* | fused BM25 + semantic (SVD) + graph PPR + grounded entity/sibling propagation | starting every question, bridging synonyms, and surfacing `grounding_gaps` |
+| `text --query` | words in the claim and paper title | narrow lexical follow-up only |
 | `entities --claim` or `--entity` | shared drugs, genes, phenotypes and other identifiers | the same subject across papers |
 | `study --claim` | same paper, then same trial | how results within one study limit each other |
 | `paths --claim` | one or two relationships away in the graph | mechanisms that span papers |
 | `similar --claim` | closest wording and entities | neighbours of one claim |
 | `cluster` | the whole corpus split into similar groups | covering ground without choosing a starting claim |
-| `search --query` | fused lexical + semantic (TF-IDF/SVD) + graph (PPR) ranking | when your question uses different words than the claims; prefer over `text` when a synonym gap is likely |
 
 Most claims have no triple, so `paths` alone misses most of the evidence. A group is only a lead: being grouped does not make claims related, comparable or independent. Read the full records with `uv run python scripts/evidence_packet.py --rev <commit> <IDs...>`, which also returns other claims from the same papers.
 

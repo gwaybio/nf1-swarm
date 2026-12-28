@@ -17,6 +17,7 @@ Then read the full records with scripts/evidence_packet.py.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import os
@@ -430,25 +431,128 @@ def _rrf_fuse(ranked_lists, k=RRF_K):
     return sorted(scores, key=lambda cid: (-round(scores[cid], 12), number(cid)))
 
 
-def _extract_query_entities(c, query):
-    """Return entity CURIEs mentioned verbatim in the query string."""
-    # Match standard CURIE patterns: PREFIX:digits or PREFIX:word
+_ENTITY_NAME_CACHE: dict[Path, list[tuple[str, str]]] = {}
+
+
+def _load_entity_names(root: Path = ROOT) -> list[tuple[str, str]]:
+    """Load (lowercase_name, curie) pairs from knowledge-graph/seeds/entity_names.csv."""
+    csv_path = root / "knowledge-graph" / "seeds" / "entity_names.csv"
+    if csv_path in _ENTITY_NAME_CACHE:
+        return _ENTITY_NAME_CACHE[csv_path]
+    pairs: list[tuple[str, str]] = []
+    if csv_path.is_file():
+        with open(csv_path, encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                cid = (row.get("id") or "").strip()
+                name = (row.get("name") or "").strip().lower()
+                if cid and len(name) >= 4:
+                    pairs.append((name, cid))
+        # Prefer longer (more specific) names first
+        pairs.sort(key=lambda p: (-len(p[0]), p[1]))
+    _ENTITY_NAME_CACHE[csv_path] = pairs
+    return pairs
+
+
+def _extract_query_entities(c, query, explicit_entities=(), root=ROOT):
+    """Return non-hub entity CURIEs from explicit --entity flags, verbatim CURIEs, and entity_names.csv."""
+    found: list[str] = []
+    seen: set[str] = set()
+
+    def _add(curie: str) -> None:
+        if curie in c.by_entity and curie not in seen and len(c.by_entity[curie]) <= HUB_CLAIMS:
+            seen.add(curie)
+            found.append(curie)
+
+    for e in explicit_entities or ():
+        _add(e)
+
     curie_pat = re.compile(r"\b([A-Za-z][A-Za-z0-9_]+:[A-Za-z0-9_./-]+)\b")
-    candidates = curie_pat.findall(query)
-    # Only keep those actually in the corpus entity index
-    return [e for e in candidates if e in c.by_entity]
+    for e in curie_pat.findall(query or ""):
+        _add(e)
+
+    q_lower = (query or "").lower()
+    if q_lower:
+        for name, curie in _load_entity_names(root):
+            if curie in seen or curie not in c.by_entity:
+                continue
+            if len(c.by_entity[curie]) > HUB_CLAIMS:
+                continue
+            if name in q_lower and re.search(rf"(?<![a-z0-9]){re.escape(name)}(?![a-z0-9])", q_lower):
+                _add(curie)
+
+    return found
 
 
-def search(c, query, commit, lexical_top=200):
-    """Fused retrieval: Lexical (BM25) + Semantic (TF-IDF/SVD) + Graph (PPR).
+def _entity_and_sibling_signal(c, query_entities, lex_rank=None):
+    """Rank claims matching grounded query entities + same-paper sibling propagation + grounding gaps."""
+    if not query_entities:
+        return [], []
+    scores = defaultdict(float)
+    gaps: list[dict[str, str]] = []
+    seen_gaps: set[tuple[str, str]] = set()
+    lex_rank = lex_rank or {}
 
-    Fused with Reciprocal Rank Fusion (score = sum(1/(60+rank)) across three signals).
-    Hub entities (e.g. MONDO:0018975 with ~17k claims) are down-weighted by specificity
-    (IDF-like edge weight) rather than discarded, so the seed can propagate through them
-    at reduced strength. See SearchIndex docstring for the mathematical justification.
+    for ent in query_entities:
+        w = c.weight(ent)
+        carriers = c.by_entity.get(ent, set())
+        carrier_sources = set()
+        for cid in carriers:
+            scores[cid] += w
+            carrier_sources |= c.sources(cid)
+        # Propagate to sibling claims in the same paper (recovers ungrounded siblings like C17457-C17460)
+        for src in carrier_sources:
+            for sib in c.by_source.get(src, set()):
+                if sib not in carriers:
+                    scores[sib] += 0.85 * w
+                    gkey = (sib, ent)
+                    if gkey not in seen_gaps:
+                        seen_gaps.add(gkey)
+                        gaps.append({"claim_id": sib, "paper": c.paper(sib), "missing_entity": ent})
 
-    commit is used as a cache key; pass the resolved 40-char commit hash.
-    lexical_top: how many BM25 hits to use as PPR seeds (more = richer seed, slower PPR).
+    # Tie-break equal entity weights by lexical relevance rather than raw claim number
+    ranked = sorted(
+        scores.items(),
+        key=lambda kv: (-round(kv[1], 9), lex_rank.get(kv[0], 10**9), number(kv[0])),
+    )
+    gaps.sort(key=lambda g: (number(g["claim_id"]), g["missing_entity"]))
+    return ranked, gaps
+
+
+def _interleave_by_paper(c, ranked_ids, per_round=2):
+    """Interleave ranked claims by paper so one large paper cannot monopolize top-K results.
+
+    Preserves relative order within each paper and orders papers by their best-scoring claim.
+    """
+    by_paper: dict[str, list[str]] = {}
+    paper_order: list[str] = []
+    for cid in ranked_ids:
+        p = c.paper(cid)
+        if p not in by_paper:
+            by_paper[p] = []
+            paper_order.append(p)
+        by_paper[p].append(cid)
+
+    out: list[str] = []
+    offset = 0
+    while True:
+        added = False
+        for p in paper_order:
+            chunk = by_paper[p][offset:offset + per_round]
+            if chunk:
+                out.extend(chunk)
+                added = True
+        if not added:
+            break
+        offset += per_round
+    return out
+
+
+def search(c, query, commit, explicit_entities=(), lexical_top=200, root=ROOT):
+    """Fused retrieval: Lexical (BM25) + Semantic (TF-IDF/SVD) + Graph (PPR) + Grounded Entity/Sibling.
+
+    Fused with Reciprocal Rank Fusion (score = sum(1/(60+rank))). Grounded query entities
+    (via --entity or entity_names.csv) seed PPR, boost matching claims and same-paper siblings,
+    and surface ungrounded siblings as `grounding_gaps`.
     """
     # Signal 1: Lexical (BM25)
     lex = text(c, query)   # [(claim_id, "score N.NN"), ...]
@@ -459,19 +563,33 @@ def search(c, query, commit, lexical_top=200):
     # Signal 2: Semantic (TF-IDF + SVD)
     sem = [(cid, score) for cid, score in idx.semantic_scores(query)]
 
-    # Signal 3: Graph PPR seeded from query entities + lexical top hits
-    query_entities = _extract_query_entities(c, query)
+    # Grounded query entities (Step 2 / H8)
+    lex_rank_pre = {cid: i + 1 for i, (cid, _) in enumerate(lex)}
+    query_entities = _extract_query_entities(c, query, explicit_entities=explicit_entities, root=root)
+    ent_ranked, grounding_gaps = _entity_and_sibling_signal(c, query_entities, lex_rank=lex_rank_pre)
+
+    # Signal 3: Graph PPR seeded from grounded entities + lexical top hits
     seed_claims = [cid for cid, _ in lex[:lexical_top]]
     ppr = [(cid, score) for cid, score in idx.ppr_scores(query_entities, seed_claims)]
 
-    fused = _rrf_fuse([lex, sem, ppr])
-    # Build why string carrying per-signal ranks for transparency
+    ranked_lists = [lex, sem, ppr]
+    if ent_ranked:
+        # Weight grounded entity + sibling signal strongly so exact drugs/phenotypes beat generic NF1 noise
+        ranked_lists.extend([ent_ranked, ent_ranked])
+
+    fused_raw = _rrf_fuse(ranked_lists)
+    fused = _interleave_by_paper(c, fused_raw, per_round=1)
+    fused_pos = {cid: i for i, cid in enumerate(fused)}
+    grounding_gaps.sort(key=lambda g: (fused_pos.get(g["claim_id"], 10**9), number(g["claim_id"])))
     lex_rank = {cid: i + 1 for i, (cid, _) in enumerate(lex)}
     sem_rank = {cid: i + 1 for i, (cid, _) in enumerate(sem)}
     ppr_rank = {cid: i + 1 for i, (cid, _) in enumerate(ppr)}
+    ent_rank = {cid: i + 1 for i, (cid, _) in enumerate(ent_ranked)}
     result = []
     for cid in fused:
         parts = []
+        if cid in ent_rank:
+            parts.append(f"ent#{ent_rank[cid]}")
         if cid in lex_rank:
             parts.append(f"lex#{lex_rank[cid]}")
         if cid in sem_rank:
@@ -479,7 +597,14 @@ def search(c, query, commit, lexical_top=200):
         if cid in ppr_rank:
             parts.append(f"ppr#{ppr_rank[cid]}")
         result.append((cid, "search " + " ".join(parts)))
-    return result, {"lexical": lex, "semantic": sem, "graph_ppr": ppr}
+    return result, {
+        "lexical": lex,
+        "semantic": sem,
+        "graph_ppr": ppr,
+        "entity_sibling": ent_ranked,
+        "grounded_entities": query_entities,
+        "grounding_gaps": grounding_gaps,
+    }
 
 
 def main(argv=None):
@@ -528,10 +653,14 @@ def main(argv=None):
                             "first_claim": c.records[g[0]]["claim_text"]} for g in found[a.offset:a.offset + a.limit]]
     elif a.method == "search":
         t0 = time.monotonic()
-        found, signals = search(c, a.query, commit)
+        found, signals = search(c, a.query, commit, explicit_entities=a.entity)
         elapsed = time.monotonic() - t0
         out["total"] = len(found)
         out["wall_seconds"] = round(elapsed, 2)
+        if signals.get("grounded_entities"):
+            out["grounded_entities"] = signals["grounded_entities"]
+        if signals.get("grounding_gaps"):
+            out["grounding_gaps"] = signals["grounding_gaps"][:50]
         if len(found) > a.offset + a.limit:
             out["truncated"] = (
                 f"returned {a.limit} of {len(found)} (offset {a.offset}); "
