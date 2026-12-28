@@ -15,18 +15,51 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Brainstem glioma",
+    "object_id": "HP:0010796"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010796",
+      "name": "Brainstem glioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002315",
+      "name": "Headache",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brainstem",
+  "tissue_id": "UBERON:0002298",
   "assay": "magnetic resonance imaging",
-  "notes": "Section 2 (Case Report): Observed in 'A 44-year-old man' with childhood 'brown spots and freckles', 'common skin nodules on his whole body', and 'diagnosed with neurofibromatosis' (Section 1 specifies Neurofibromatosis Type 1).",
+  "assay_id": "OBI:0002985",
+  "notes": "Section 2 (Case Report): Observed in 'A 44-year-old man' with childhood 'brown spots and freckles', 'common skin nodules on his whole body', and 'diagnosed with neurofibromatosis' (Section 1 specifies Neurofibromatosis Type 1). | Grounded by Otto (2026-12-27): semantic_triple MONDO:0018975 HAS_PHENOTYPE (biolink:has_phenotype) HP:0010796 (Brainstem glioma; normalizes in SRI Node Normalizer to MONDO:0002911 brain stem glioma); presenting symptom HP:0002315 (Headache) included as HAS_OBJECT. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002298 (brainstem), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-27): 0 direct edges for MONDO:0018975 -> HP:0010796, MONDO:0002911, MONDO:0003153, or HP:0002315. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON & ECO updated 2026-12-18); NCBI Taxonomy via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
