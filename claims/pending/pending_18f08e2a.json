@@ -16,32 +16,54 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "astrocytoma (excluding glioblastoma)",
+    "object_id": "MONDO:0019781"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019781",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "cerebral hemisphere",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001869",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "UCSF500 targeted next-generation DNA sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
-  "notes": "Single-institution cohort of 205 IDH-mutant astrocytomas from 172 patients profiled with UCSF500 targeted NGS (Results, 'Novel RAS-MAPK Pathway Alterations in IDH-Mutant Astrocytomas Associated With High-Grade Features': 'Through genomic profiling of 205 IDH-mutant astrocytomas from 172 patients, we identified genetic alterations of the RAS-MAPK signaling pathway in 27 tumors (13%)'). All variants were confirmed somatic by paired tumor-normal sequencing, longitudinal profiling, or probable somatic VAF in tumor-only sequencing.",
+  "notes": "Single-institution cohort of 205 IDH-mutant astrocytomas from 172 patients profiled with UCSF500 targeted NGS (Results, 'Novel RAS-MAPK Pathway Alterations in IDH-Mutant Astrocytomas Associated With High-Grade Features': 'Through genomic profiling of 205 IDH-mutant astrocytomas from 172 patients, we identified genetic alterations of the RAS-MAPK signaling pathway in 27 tumors (13%)'). All variants were confirmed somatic by paired tumor-normal sequencing, longitudinal profiling, or probable somatic VAF in tumor-only sequencing. | Grounded by Otto (2026-12-28): NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0019781 (astrocytoma (excluding glioblastoma); closest pan-grade MONDO parent since MONDO splits IDH-mutant astrocytoma into grade-specific classes MONDO:0956994/0956995/0956981). Context: NCBITaxon:9606, UBERON:0001869 (cerebral hemisphere), OBI:0000626 (DNA sequencing). RTX-KG2c check (2026-12-28): 0 edges for NCBIGene:4763 -> MONDO:0019781 (and 0 for grade-specific MONDO:0956994/0956995/0956981). Sources: SRI Name Resolver & Node Normalizer (Babel/Biolink v4.4.3 via batch_ground_lookup.py), identifier_lookups.py (ECO/OBI/UBERON/NCBITaxon), checked 2026-12-28.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
