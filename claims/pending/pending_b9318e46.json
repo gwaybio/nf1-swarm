@@ -13,15 +13,43 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "RASA2",
+    "subject_id": "NCBIGene:5922",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5922",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "b9318e46",
   "claim_text": "In whole-exome sequencing of 102 human NF1-mutant melanomas analyzed with MutSig2CV, MutPanning, and OncodriveFML combined via Brown's method (FDR q < 0.01), RASA2 was identified as a significantly mutated gene (one of 24 SMGs, and one of only two previously implicated RASopathy genes reaching SMG significance alongside SPRED1).",
   "claim_type": "genetic_association",
@@ -29,6 +57,7 @@
   "evidence_strength": 4,
   "knowledge_level": "statistical_association",
   "assay": "whole-exome sequencing",
+  "assay_id": "OBI:0002118",
   "source_quote": "Through our approach, we identified 24 SMGs in NF1 melanomas (FDR q < 0.01, Supplementary Figures 16–18). Of the RASopathy genes previously implicated in NF1 melanomas 10,36, RASA2 and SPRED1 were the only ones classified as SMGs.",
-  "notes": "Harmonized WES cohort of 102 NF1-mutant melanomas (Results: NF1-mutant subtype). SMGs required combined Brown's method FDR q < 0.01 across MutSig2CV, MutPanning, and OncodriveFML plus melanocyte/malignant melanoma expression filtering (Methods: Mutational significance analysis)."
+  "notes": "Harmonized WES cohort of 102 NF1-mutant melanomas (Results: NF1-mutant subtype). SMGs required combined Brown's method FDR q < 0.01 across MutSig2CV, MutPanning, and OncodriveFML plus melanocyte/malignant melanoma expression filtering (Methods: Mutational significance analysis). | Grounded by Otto (2026-12-28): NCBIGene:5922 (RASA2, Gene) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0005105 (melanoma, Disease); additional HAS_OBJECT context: NCBIGene:4763 (NF1, Gene). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay), ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: NCBIGene:5922 -> MONDO:0005105 returned 0 matches (empty response may reflect endpoint/lookup unavailability). Sources (2026-12-28): batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB), identifier_lookups.py (NCBI Taxonomy, EBI OLS4 OBI & ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
