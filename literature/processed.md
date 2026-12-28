@@ -4985,3 +4985,4 @@
 | Liu SJ, Casey-Clyde T, Cho NW et al. (2024) Nat Commun — epigenetic reprogramming in sporadic vestibular schwannoma and NF2-mutant HEI-193 cells (no NF1 patients, models, genes, or biology; out of scope, 0 NF1 claims) | 38216587 | 0 | 2026-12-28 | 0 claims |
 | Lavasani M, Pollett JB, Usas A et al. (2013) — PLoS One | 24349213 | 9 | 2026-12-28 | de8d9cdd, 66d7f7fa, 7a134964, c9b66be2, 372c5592, 49ea9b77, d55a6952, f6d399c0, 858d6fe5 |
 | Newell F, Wilmott JS, Johansson PA et al. (2020) — Nat Commun | 33067454 | 11 | 2026-12-28 | 53b111d7, 0a433c62, 6afc676c, 52053307, 5e0cc481, 7c0b3c4b, b0da89d0, 950f7080, c2051649, d21b31c8, e2a1dac7 |
+| Kohlmeyer JL et al. (2021) Oncotarget | 33456709 | 10 | 2026-12-28 | 02c92319, 39be9d2c, 8e5ccab7, ed2804a8, 6ea51212, a5829035, 14e9bb39, 95c0bffa, 271839d4, c0249a99 |
