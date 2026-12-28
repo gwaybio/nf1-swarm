@@ -4381,3 +4381,4 @@
 | Malhotra G, Bhattacharjee A, Nagtode T et al. (2022) Cureus — sporadic non-NF1 cervical soft tissue tumor diagnosed as MPNST on FNAC and suggestive of schwannoma on postoperative histopathology in a 61-year-old ASA class 1 male (PMC9720048 full text read; no ErratumIn; zero NF1 diagnosis, clinical features, family history, genetic testing, or primary NF1 biology/clinical outcomes reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 36475191 | 0 | 2026-12-27 | 0 claims |
 | Kobayashi M et al. (2023) J Neurol Surg Rep | 36654681 | 3 | 2026-12-27 | d4004c6f, 0746feff, 9db54a95 |
 | Warden et al. (2023) BMJ Case Rep | 36977508 | 1 | 2026-12-27 | pending_cae0fd97 |
+| Chen JW et al. (2023) Mol Oncol | 36892268 | 3 | 2026-12-27 | pending_cc8d8439, pending_69866745, pending_17de88b6 |
