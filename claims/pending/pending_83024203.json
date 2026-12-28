@@ -16,14 +16,35 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P34810",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003306",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,14 +55,19 @@
   "genotype_id": null,
   "construct": null,
   "assay": "immunohistochemical staining",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Table 4 also reports a positive Spearman correlation between CD68 and CD16a across all 38 neurogenic tumors (rho = 0.612, p < 0.001)."
+  "notes": "Table 4 also reports a positive Spearman correlation between CD68 and CD16a across all 38 neurogenic tumors (rho = 0.612, p < 0.001). | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null — statistical correlation between IHC protein expression levels in ANNUBP; no Biolink predicate in edge_constraints.yaml captures non-causal expression correlation). Entities: UniProtKB:P34810 (CD68, normalizes to NCBIGene:968), UniProtKB:P08637 (CD16a/FcγRIIIA, normalizes to NCBIGene:2214 FCGR3A), MONDO:0003306 (atypical neurofibroma; closest MONDO term to ANNUBP, exact NCIT:C178255 / UMLS:C5552715 absent from MONDO/HPO), HP:0001067 (Neurofibroma; closest HPO term). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity in MONDO, not UBERON), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2c check (2026-12-28): 0 edges for NCBIGene:968|NCBIGene:2214. Sources: SRI Name Resolver & Node Normalizer (batch_ground_lookup.py, 2026-12-28); OLS4 & NCBI Taxonomy (identifier_lookups.py, 2026-12-28); RTX-KG2c PloverDB (2026-12-28)."
 }
