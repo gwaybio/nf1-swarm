@@ -4907,3 +4907,4 @@
 | Uren et al. (1988) | 3128317 | 1 | 2026-12-28 | pending_69ba3523 |
 | Pollard et al. (1989) | 2506538 | 3 | 2026-12-28 | d4f64c6c, 8e8132a9, 5c5b5674 |
 | Ijaduola et al. (1988) J Natl Med Assoc | 3150463 | 5 | 2026-12-28 | 942e56d5, 97c1e1f5, b670d919, 2b97dfc8, a4b71ca7 |
+| Hasanreisoğlu et al. (1988) Br J Ophthalmol | 3126795 | 1 | 2026-12-28 | pending_56546789 |
