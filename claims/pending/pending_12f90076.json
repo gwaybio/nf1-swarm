@@ -10,7 +10,26 @@
   "source_date": "2024-10-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P16234",
+      "name": "PDGFRalpha (PDGFRA)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018078",
+      "name": "Soft tissue sarcoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "Malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,10 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "primary tumor tissue",
   "pending_id": "12f90076",
   "claim_text": "High tumor PDGFRalpha expression by immunohistochemistry is associated with significantly reduced 5-year relapse-free survival (43% vs 70%, p=0.03) in pediatric high-grade non-rhabdomyosarcoma soft tissue sarcoma (n=96, including 12 MPNST) in univariate analysis, without significant impact on overall survival or event-free survival.",
@@ -32,5 +57,5 @@
   "knowledge_level": "statistical_association",
   "assay": "immunohistochemistry (IRS scoring) and log-rank survival analysis",
   "source_quote": "In univariate analysis, the impact of angiogenic markers on survival outcome was only observed in tumors with high expression of PDGFRα in which a significant reduction in RFS was observed versus patients with low expression (43% vs 70%, CI 95%, P=0.03). None of the other markers had an impact on OS or EFS.",
-  "notes": "Whole-cohort univariate survival analysis across heterogeneous pediatric high-grade NRSTS (n=96, median age 11 yr, median follow-up 71.06 months; includes n=12 MPNST [12.5%], NF1 status not reported; Results and Table 3: PDGFRalpha high n=31 vs low n=65; 5-yr RFS 43% vs 70%, p=0.03; 5-yr OS 56% vs 61%, p=0.9; 5-yr EFS 47% vs 56%, p=0.4). PDGFRalpha was not significant in multivariate Cox regression for OS (Table 4: HR=1, p=0.9) or EFS (Table 5: HR=1.42, p=0.8; text p=0.25). FFPE primary tumor sections stained with rabbit monoclonal anti-PDGFRalpha (D13C6, 1:100, Cell Signaling)."
+  "notes": "Whole-cohort univariate survival analysis across heterogeneous pediatric high-grade NRSTS (n=96, median age 11 yr, median follow-up 71.06 months; includes n=12 MPNST [12.5%], NF1 status not reported; Results and Table 3: PDGFRalpha high n=31 vs low n=65; 5-yr RFS 43% vs 70%, p=0.03; 5-yr OS 56% vs 61%, p=0.9; 5-yr EFS 47% vs 56%, p=0.4). PDGFRalpha was not significant in multivariate Cox regression for OS (Table 4: HR=1, p=0.9) or EFS (Table 5: HR=1.42, p=0.8; text p=0.25). FFPE primary tumor sections stained with rabbit monoclonal anti-PDGFRalpha (D13C6, 1:100, Cell Signaling). Grounding (Otto, 2026-12-28, SRI Name Resolver + SRI Node Normalizer + RTX-KG2 via batch_ground_lookup.py): UniProtKB:P16234 (normalizes to NCBIGene:5156 PDGFRA), MONDO:0018078 (soft tissue sarcoma; closest MONDO term for NRSTS), MONDO:0017827 (malignant peripheral nerve sheath tumor), RTX-KG2 edges=0 for NCBIGene:5156|MONDO:0018078 and NCBIGene:5156|MONDO:0017827; organism_id=NCBITaxon:9606; tissue_id and assay_id left null. Claim-only (semantic_triple: null, DESIGN.md A7): measured clinical survival outcome (5-yr RFS/OS/EFS prognostic association)."
 }
