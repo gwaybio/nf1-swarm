@@ -12,7 +12,23 @@
   "source_date": "1993-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20936",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016049",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "Plasma membrane-targeted ras GAP is growth inhibitory to NIH 3T3 fibroblasts and COS cells. This growth inhibition correlates with GAP catalytic activity, since the plasma membrane-targeted C-terminal catalytic domain or the GAP-related domain of neurofibromin is inhibitory, whereas the similarly targeted N-terminal domain is not.",
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +53,5 @@
   "genotype": null,
   "construct": "plasma membrane-targeted GAP-related domain of neurofibromin",
   "assay": null,
-  "notes": "Full text unavailable, extracted from abstract (PMC359563 XML download disallowed by publisher; PMC web page gated by reCAPTCHA; EuropePMC PDF returned HTTP 403). Abstract states plasma membrane-targeted ras GAP is growth inhibitory to NIH 3T3 fibroblasts and COS cells and that the plasma membrane-targeted GAP-related domain of neurofibromin is inhibitory, without specifying in the abstract whether the neurofibromin construct was tested in NIH 3T3 cells, COS cells, or both; organism and cell_line are therefore left null."
+  "notes": "Full text unavailable, extracted from abstract (PMC359563 XML download disallowed by publisher; PMC web page gated by reCAPTCHA; EuropePMC PDF returned HTTP 403). Abstract states plasma membrane-targeted ras GAP is growth inhibitory to NIH 3T3 fibroblasts and COS cells and that the plasma membrane-targeted GAP-related domain of neurofibromin is inhibitory, without specifying in the abstract whether the neurofibromin construct was tested in NIH 3T3 cells, COS cells, or both; organism and cell_line are therefore left null. [Otto 2026-12-28] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (batch_ground_lookup.py, 2026-12-28): neurofibromin -> UniProtKB:P21359 (canonical NCBIGene:4763), ras GAP (RASA1) -> UniProtKB:P20936 (canonical NCBIGene:5921), cell growth -> GO:0016049. Left semantic_triple: null (claim-only, DESIGN.md A7) because the active agent is an engineered plasma membrane-targeted GAP-related domain construct rather than endogenous full-length neurofibromin and no Biolink predicate in edge_constraints.yaml v2.2 cleanly encodes membrane-targeted domain-construct inhibition of mammalian cell growth. RTX-KG2 check (2026-12-28): 0 matches for UniProtKB:P21359|GO:0016049, UniProtKB:P21359|GO:0008283, and UniProtKB:P21359|UniProtKB:P20936."
 }
