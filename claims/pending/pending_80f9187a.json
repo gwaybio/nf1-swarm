@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "One EMPNST (case #10) harbored 2 heterozygous SMARCB1 nonsense mutations (p.R40* and p.Y248*) consistent with biallelic SMARCB1 inactivation, as well as an additional NF1 frameshift mutation (p.E2195fs).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case observation (case #10) in the 16-EMPNST cohort. NF1 transcript/protein reference sequence was not stated in the paper text (SMARCB1 reference NM_003073 was given separately).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6598",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004540",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case observation (case #10) in the 16-EMPNST cohort. NF1 transcript/protein reference sequence was not stated in the paper text (SMARCB1 reference NM_003073 was given separately). Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (NCBIGene:4763 NF1, NCBIGene:6598 SMARCB1 [NCBITaxon:9606], MONDO:0004540 epithelioid malignant peripheral nerve sheath tumor, NCBITaxon:9606). Claim-only (semantic_triple: null): multi-gene mutation co-occurrence (NF1 p.E2195fs + two SMARCB1 nonsense mutations) in a single tumor has no clean Biolink predicate in edge_constraints.yaml. variant_normalizer.py (2026-12-27): CANNOT NORMALIZE p.E2195fs without reference sequence (left unmodified). RTX-KG2 check (2026-12-27): 0 existing edges for NCBIGene:4763|MONDO:0004540 and NCBIGene:6598|MONDO:0004540. tissue_id left null.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
