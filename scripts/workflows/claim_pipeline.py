@@ -15,6 +15,7 @@ Invoke from Antigravity via `run_workflow`:
             "queue_oa_only": False,       # False -> open [DIRK] issues for both OA and paywalled cited primaries
             "primary_only": False,        # set True to skip review/guideline issues
             "auto_queue_cited": True,     # dedup & open [DIRK] issues for newly cited primaries
+            "auto_queue_questions": False, # optional H7b: record Discussion open_questions & open [QUESTION] issues
             "max_new_issues_per_paper": 20,
             "include_archie": True,       # auto-verify flagged errata / quote disputes
             "model_config": "",           # optional YAML path (defaults to scripts/workflows/stage_models.yaml)
@@ -39,6 +40,7 @@ from pathlib import Path
 
 REPO = Path(WORKSPACES[0]) if WORKSPACES else Path("/home/gway/repos/nf1-swarm")
 QUEUE_CLI = REPO / "scripts" / "claim_pipeline_queue.py"
+QUESTION_QUEUE_CLI = REPO / "scripts" / "question_queue.py"
 
 MAX_PAPERS = int(args.get("max_papers", 100))
 CONCURRENCY = max(1, int(args.get("concurrency", 3)))
@@ -46,7 +48,9 @@ OA_ONLY = bool(args.get("oa_only", True))
 QUEUE_OA_ONLY = bool(args.get("queue_oa_only", False))
 PRIMARY_ONLY = bool(args.get("primary_only", False))
 AUTO_QUEUE_CITED = bool(args.get("auto_queue_cited", True))
+AUTO_QUEUE_QUESTIONS = bool(args.get("auto_queue_questions", False))
 MAX_NEW_PER_PAPER = int(args.get("max_new_issues_per_paper", 20))
+MAX_NEW_QUESTIONS_PER_PAPER = int(args.get("max_new_questions_per_paper", 5))
 INCLUDE_ARCHIE = bool(args.get("include_archie", True))
 EXPLICIT_ISSUES = [int(x) for x in args.get("issues", [])]
 DRY_RUN = bool(args.get("dry_run", False))
@@ -105,6 +109,12 @@ START_SHA = git_rev_parse("origin/main")
 
 def run_queue_cli(*cli_args: str) -> dict | list:
     cmd = ["uv", "run", "python", str(QUEUE_CLI), "--repo-root", str(REPO), *cli_args]
+    res = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, check=True)
+    return json.loads(res.stdout)
+
+
+def run_question_queue_cli(*cli_args: str) -> dict | list:
+    cmd = ["uv", "run", "python", str(QUESTION_QUEUE_CLI), "--repo-root", str(REPO), *cli_args]
     res = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, check=True)
     return json.loads(res.stdout)
 
@@ -173,6 +183,18 @@ DIRK_SCHEMA = {
         "primary_pending_ids": {"type": "array", "items": {"type": "string"}},
         "secondary_pending_ids": {"type": "array", "items": {"type": "string"}},
         "cited_primary_pmids": {"type": "array", "items": {"type": "string"}},
+        "open_questions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "question": {"type": "string"},
+                    "discussion_quote": {"type": ["string", "null"]},
+                    "source_year": {"type": ["integer", "null"]},
+                },
+                "required": ["question", "discussion_quote"],
+            },
+        },
         "needs_archie": {"type": "boolean"},
         "archie_reason": {"type": "string"},
         "summary": {"type": "string"},
@@ -248,6 +270,7 @@ async def process_one_paper(item: dict) -> dict:
         "title": title,
         "stages": {},
         "cited_primary_pmids": [],
+        "open_questions": [],
         "final_status": "unknown",
     }
 
@@ -273,6 +296,13 @@ async def process_one_paper(item: dict) -> dict:
         else:
             fetch_step = f"- Fetch PMC XML / `literature/fetcher.py` (or check `{REPO / 'literature' / 'paywalled_pdfs'}` if a local PDF exists)."
 
+        open_questions_step = (
+            "\n   - Optionally capture any explicit open scientific questions raised in the Discussion/Conclusion into `open_questions` "
+            "(each `{question, discussion_quote, source_year}` with a verbatim quote; return `[]` if none)."
+            if AUTO_QUEUE_QUESTIONS
+            else ""
+        )
+
         dirk_prompt = f"""You are Dirk (nf1-swarm). Read .hermes/profiles/dirk/SOUL.md and .hermes/agentic_harness/skills/role_skills/dirk/nf1-extract-claims/SKILL.md (AGENTS.md is already in your rules; load `references/` only if needed for a review/consensus paper or edge case).
 
 Task: Process GitHub Issue #{issue_num} (PMID:{pmid}, paper_type={paper_type}):
@@ -285,7 +315,7 @@ Steps:
    Extract claims following FETA Stage 1 and DESIGN.md Part A:
    - Primary papers: primary claims (`semantic_triple: null`, `bel_notation: null`, `related_nodes: []`, verbatim `source_quote`, `source_date`, `curation_history` using `date +%F`).
    - Review/guideline papers: secondary lead claims (`source_tier: secondary`, `evidence_type: ECO:0000033`, strength <= 2, verified `cited_pmids`, saved to `claims/secondary/pending_<hex>.json`) plus any adopted consensus recommendations (`ECO:0000034`, strength <= 2, saved to `claims/pending/pending_<hex>.json`).
-   - Also extract all cited primary NF1 PMIDs (verified via PubMed) so the workflow can deduplicate and queue them.
+   - Also extract all cited primary NF1 PMIDs (verified via PubMed) so the workflow can deduplicate and queue them.{open_questions_step}
 3. In ONE chained command inside `{dirk_wt}`, validate ONLY your new claim files (`claim_validator.py <your_new_files...>`), run `check_cited_pmids.py` and `check_claim_folders.py`, commit ONLY your new claim files (`claim(dirk): <short title> (PMID {pmid}, issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`; do NOT edit `literature/processed.md`), and push/record/remove the worktree via:
    `uv run python {QUEUE_CLI} push-worktree --worktree {dirk_wt} --remove --record-paper "<ShortCitation>" --record-pmid {pmid} --record-claim-count <N> --record-claim-ids <ids...> --record-date $(date +%F)`
 
@@ -300,6 +330,7 @@ Do NOT run `gh issue comment` (the workflow posts `[Dirk] STATUS:` automatically
         )
         result["stages"]["dirk"] = dirk_out
         result["cited_primary_pmids"] = dirk_out.get("cited_primary_pmids", [])
+        result["open_questions"] = dirk_out.get("open_questions") or []
         await asyncio.to_thread(post_issue_comment, issue_num, "Dirk", dirk_out.get("summary", ""))
 
         # Unsettled until a stage proves otherwise, so every early exit reports the IDs to retry.
@@ -489,6 +520,7 @@ seen_pmids: set[str] = set()
 pending_queue: list[dict] = []
 all_results: list[dict] = []
 total_queued_issues: list[dict] = []
+total_queued_questions: list[dict] = []
 dispatched_count = 0
 
 
@@ -608,6 +640,37 @@ def maybe_auto_queue(r: dict) -> None:
         log(f"  WARNING: Auto-queue from #{r['issue_number']} failed (continuing): {exc}")
 
 
+def maybe_auto_queue_questions(r: dict) -> None:
+    if not (AUTO_QUEUE_QUESTIONS and r.get("open_questions")):
+        return
+    with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
+        json.dump(r["open_questions"], tf, ensure_ascii=False)
+        q_input_path = tf.name
+    try:
+        rec_res = run_question_queue_cli(
+            "record-mined",
+            "--input", q_input_path,
+            "--source-pmid", str(r["pmid"]),
+        )
+        recorded = rec_res.get("recorded", []) if isinstance(rec_res, dict) else []
+        if not recorded:
+            return
+        q_args = ["queue-questions", "--max-new", str(MAX_NEW_QUESTIONS_PER_PAPER)]
+        if _ISSUES_CACHE_PATH is not None and _ISSUES_CACHE_PATH.is_file():
+            q_args.extend(["--issues-json", str(_ISSUES_CACHE_PATH)])
+        q_res = run_question_queue_cli(*q_args)
+        created = q_res.get("created", []) if isinstance(q_res, dict) else []
+        total_queued_questions.extend(created)
+        log(
+            f"  Auto-queue questions from #{r['issue_number']}: "
+            f"{len(recorded)} recorded, {len(created)} [QUESTION] issues opened"
+        )
+    except Exception as exc:
+        log(f"  WARNING: Auto-queue questions from #{r['issue_number']} failed (continuing): {exc}")
+    finally:
+        Path(q_input_path).unlink(missing_ok=True)
+
+
 if DRY_RUN:
     phase("Dry run")
     while True:
@@ -627,6 +690,10 @@ else:
     async def _run_auto_queue_bg(r: dict) -> None:
         async with _auto_queue_lock:
             await asyncio.to_thread(maybe_auto_queue, r)
+
+    async def _run_auto_queue_questions_bg(r: dict) -> None:
+        async with _auto_queue_lock:
+            await asyncio.to_thread(maybe_auto_queue_questions, r)
 
     async def pop_next_candidate_async() -> tuple[dict | None, int]:
         """Thread-safe async pop: refills queue off the event loop under _queue_lock."""
@@ -671,6 +738,8 @@ else:
             )
             if AUTO_QUEUE_CITED and r.get("cited_primary_pmids"):
                 _auto_queue_tasks.append(asyncio.create_task(_run_auto_queue_bg(r)))
+            if AUTO_QUEUE_QUESTIONS and r.get("open_questions"):
+                _auto_queue_tasks.append(asyncio.create_task(_run_auto_queue_questions_bg(r)))
 
     await parallel(list(range(worker_count)), worker_slot)
 
@@ -711,6 +780,7 @@ summary = {
         "queue_oa_only": QUEUE_OA_ONLY,
         "primary_only": PRIMARY_ONLY,
         "auto_queue_cited": AUTO_QUEUE_CITED,
+        "auto_queue_questions": AUTO_QUEUE_QUESTIONS,
         "max_new_issues_per_paper": MAX_NEW_PER_PAPER,
         "include_archie": INCLUDE_ARCHIE,
         "model_config": str(MODEL_CONFIG_PATH.relative_to(REPO)) if MODEL_CONFIG_PATH.is_relative_to(REPO) else str(MODEL_CONFIG_PATH),
@@ -725,6 +795,8 @@ summary = {
     "rejected_ids": rejected_ids,
     "new_issues_queued": len(total_queued_issues),
     "queued_issues": total_queued_issues,
+    "new_questions_queued": len(total_queued_questions),
+    "queued_questions": total_queued_questions,
     "held_or_blocked": [
         {
             "issue_number": r["issue_number"],

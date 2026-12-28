@@ -1,0 +1,798 @@
+#!/usr/bin/env python3
+"""Deterministic question mining, deduplication, and [QUESTION] queue CLI (H7b).
+
+Captures candidate open scientific questions (e.g. from paper Discussion/Conclusion
+sections) into `questions/backlog.jsonl` and promotes well-formed, deduplicated
+candidates to `[QUESTION]` GitHub issues for Stan without coupling Stan/Agnes
+synchronously into `claim_pipeline.py`.
+
+Subcommands:
+  - record-mined:    validate candidate questions against `questions/schema.json`,
+                     deduplicate against `questions/backlog.jsonl` and accepted
+                     Assertions (`assertions/accepted/A*.json`), and append unique
+                     candidates to `questions/backlog.jsonl`.
+  - queue-questions: promote `candidate` entries from `questions/backlog.jsonl`
+                     (or an explicit `--questions` JSON file) to `[QUESTION]`
+                     GitHub issues (`--label question,stan`), deduplicating
+                     against open/closed `[QUESTION]` issues and accepted Assertions.
+  - list-ready:      list open `[QUESTION]` GitHub issues ready for Stan.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from jsonschema import Draft7Validator
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_BACKLOG_REL = Path("questions") / "backlog.jsonl"
+DEFAULT_SCHEMA_REL = Path("questions") / "schema.json"
+DEFAULT_ASSERTIONS_DIR_REL = Path("assertions") / "accepted"
+DEFAULT_ISSUE_FETCH_LIMIT = 10000
+DEFAULT_ASSERTION_SIMILARITY = 0.55
+DEFAULT_ISSUE_SIMILARITY = 0.60
+DEFAULT_MIN_QUESTION_LENGTH = 15
+
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+try:
+    from group_claims import tokens as _group_tokens  # type: ignore[import-not-found]
+except Exception:  # pragma: no cover - stdlib fallback
+    _group_tokens = None
+
+try:
+    from find_similar_assertions import wording as _assertion_wording  # type: ignore[import-not-found]
+except Exception:  # pragma: no cover - stdlib fallback
+    _assertion_wording = None
+
+_TOKEN_RE = re.compile(r"[a-z0-9]+(?:[-'][a-z0-9]+)*")
+_STOPWORDS = frozenset(
+    "a an and are as at be by for from has have in into is it its of on or that the their these this to was were "
+    "what which with about does do how why whether can could should would not no than then there them they we you".split()
+)
+_INTERROGATIVE_RE = re.compile(
+    r"^(?:does|do|did|is|are|was|were|can|could|will|would|should|has|have|had|"
+    r"what|which|who|whom|whose|when|where|why|how|whether)\b",
+    re.IGNORECASE,
+)
+_PMID_DIGITS_RE = re.compile(r"^(?:PMID:\s*)?(\d{5,9})$", re.IGNORECASE)
+_BODY_PMID_RE = re.compile(r"\bPMID[:\s]+(\d{5,9})\b", re.IGNORECASE)
+_QUESTION_PREFIX_RE = re.compile(r"^\[QUESTION\]\s*", re.IGNORECASE)
+_AT_HANDLE_RE = re.compile(r"@([A-Za-z0-9_-]+)")
+
+
+def tokenize(text: str) -> list[str]:
+    """Tokenize text consistently with `scripts/group_claims.py`."""
+    if _group_tokens is not None:
+        return list(_group_tokens(text))
+    return [t for t in _TOKEN_RE.findall((text or "").lower()) if t not in _STOPWORDS]
+
+
+def cosine_similarity(text_a: str, text_b: str) -> float:
+    """Token cosine similarity in [0.0, 1.0]."""
+    x = Counter(tokenize(text_a))
+    y = Counter(tokenize(text_b))
+    size = math.sqrt(sum(v * v for v in x.values()) * sum(v * v for v in y.values()))
+    return sum(x[t] * y[t] for t in x) / size if size else 0.0
+
+
+def normalize_question(text: str) -> str:
+    """Normalize question text for deterministic exact-match deduplication."""
+    cleaned = re.sub(r"\s+", " ", (text or "").strip().lower())
+    cleaned = cleaned.strip("\"'`")
+    cleaned = re.sub(r"[^\w\s-]", "", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def normalize_pmid(raw: str | None) -> str | None:
+    """Normalize a PMID string to `PMID:<digits>` when valid; return None if blank."""
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if not s:
+        return None
+    m = _PMID_DIGITS_RE.match(s)
+    if m:
+        return f"PMID:{m.group(1)}"
+    return s
+
+
+def make_question_id(question: str, source_pmid: str | None = None) -> str:
+    """Return a deterministic `Q_<8hex>` identifier for a candidate question."""
+    key = f"{normalize_question(question)}|{normalize_pmid(source_pmid) or ''}"
+    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()[:8]
+    return f"Q_{digest}"
+
+
+def strip_at_handles(text: str) -> str:
+    """Remove `@` prefixes before handles so GitHub never sends mention emails."""
+    return _AT_HANDLE_RE.sub(r"\1", text or "")
+
+
+def is_well_formed_question(
+    question: str,
+    *,
+    min_length: int = DEFAULT_MIN_QUESTION_LENGTH,
+) -> tuple[bool, str | None]:
+    """Check basic well-formedness: minimum length, enough words, and `?` or interrogative."""
+    q = (question or "").strip()
+    if len(q) < min_length:
+        return False, f"too_short (<{min_length} chars)"
+    words = _TOKEN_RE.findall(q.lower())
+    if len(words) < 3:
+        return False, "too_few_words (<3 words)"
+    if not (q.endswith("?") or _INTERROGATIVE_RE.match(q)):
+        return False, "not_interrogative_or_missing_question_mark"
+    return True, None
+
+
+def load_schema_validator(schema_path: Path) -> Draft7Validator:
+    """Load `questions/schema.json` into a Draft-07 validator."""
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    return Draft7Validator(schema)
+
+
+def load_backlog(backlog_path: Path) -> list[dict[str, Any]]:
+    """Read existing records from `questions/backlog.jsonl` (empty list if absent)."""
+    if not backlog_path.is_file():
+        return []
+    records: list[dict[str, Any]] = []
+    for line_no, raw_line in enumerate(backlog_path.read_text(encoding="utf-8").splitlines(), start=1):
+        line = raw_line.strip()
+        if not line:
+            continue
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Invalid JSON in {backlog_path}:{line_no}: {exc}") from exc
+        if isinstance(obj, dict):
+            records.append(obj)
+    return records
+
+
+def write_backlog_atomic(backlog_path: Path, records: list[dict[str, Any]]) -> None:
+    """Atomically rewrite `questions/backlog.jsonl`."""
+    backlog_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".backlog_", suffix=".jsonl", dir=str(backlog_path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            for rec in records:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        os.replace(tmp_name, backlog_path)
+    except Exception:
+        Path(tmp_name).unlink(missing_ok=True)
+        raise
+
+
+def append_backlog(backlog_path: Path, records: list[dict[str, Any]]) -> None:
+    """Append new JSONL records to `questions/backlog.jsonl`."""
+    if not records:
+        return
+    backlog_path.parent.mkdir(parents=True, exist_ok=True)
+    with backlog_path.open("a", encoding="utf-8") as fh:
+        for rec in records:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def load_accepted_assertions(repo_root: Path) -> list[dict[str, Any]]:
+    """Load accepted Assertions (`assertions/accepted/A*.json`)."""
+    adir = repo_root / DEFAULT_ASSERTIONS_DIR_REL
+    if not adir.is_dir():
+        return []
+    out: list[dict[str, Any]] = []
+    for path in sorted(adir.glob("A*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(data, dict):
+            out.append(data)
+    return out
+
+
+def match_accepted_assertion(
+    question: str,
+    assertions: list[dict[str, Any]],
+    *,
+    min_similarity: float = DEFAULT_ASSERTION_SIMILARITY,
+) -> dict[str, Any] | None:
+    """Return the best-matching accepted Assertion if similarity >= `min_similarity`, else None."""
+    norm_q = normalize_question(question)
+    best: dict[str, Any] | None = None
+    best_score = 0.0
+
+    for a in assertions:
+        aid = str(a.get("assertion_id") or a.get("id") or "")
+        a_question = str(a.get("question") or "")
+        a_statement = str(a.get("statement") or "")
+        a_scope = str(a.get("scope") or "")
+
+        if norm_q and norm_q == normalize_question(a_question):
+            return {"assertion_id": aid, "similarity": 1.0, "question": a_question}
+
+        score_q = cosine_similarity(question, a_question) if a_question else 0.0
+        if _assertion_wording is not None and (a_statement or a_scope):
+            score_w = _assertion_wording(
+                {"statement": question, "scope": ""},
+                {"statement": a_statement, "scope": a_scope},
+            )
+        else:
+            score_w = cosine_similarity(question, f"{a_statement} {a_scope}") if (a_statement or a_scope) else 0.0
+        score = max(score_q, score_w)
+        if score >= min_similarity and score > best_score:
+            best_score = score
+            best = {"assertion_id": aid, "similarity": round(score, 3), "question": a_question}
+    return best
+
+
+def _prepare_candidate_record(
+    raw: dict[str, Any],
+    *,
+    default_source_pmid: str | None = None,
+    default_source_year: int | None = None,
+    default_trigger: str = "paper_discussion",
+    today_iso: str | None = None,
+) -> dict[str, Any]:
+    """Fill standard defaults for omitted fields while preserving explicit values for validation."""
+    rec = dict(raw)
+    if "source_pmid" not in rec:
+        rec["source_pmid"] = default_source_pmid
+    if isinstance(rec.get("source_pmid"), str):
+        rec["source_pmid"] = normalize_pmid(rec["source_pmid"])
+    if "source_year" not in rec:
+        rec["source_year"] = default_source_year
+    if "discussion_quote" not in rec:
+        rec["discussion_quote"] = None
+    if "trigger" not in rec:
+        rec["trigger"] = default_trigger
+    if "status" not in rec:
+        rec["status"] = "candidate"
+    if "github_issue" not in rec:
+        rec["github_issue"] = None
+    if "created_date" not in rec:
+        rec["created_date"] = today_iso or date.today().isoformat()
+    if "question_id" not in rec:
+        q_text = rec.get("question") if isinstance(rec.get("question"), str) else ""
+        sp = rec.get("source_pmid") if isinstance(rec.get("source_pmid"), str) else None
+        rec["question_id"] = make_question_id(q_text, sp)
+    return rec
+
+
+def record_mined_questions(
+    candidates: list[dict[str, Any]],
+    *,
+    repo_root: Path = REPO_ROOT,
+    backlog_path: Path | None = None,
+    schema_path: Path | None = None,
+    default_source_pmid: str | None = None,
+    default_source_year: int | None = None,
+    default_trigger: str = "paper_discussion",
+    assertion_similarity: float = DEFAULT_ASSERTION_SIMILARITY,
+    dry_run: bool = False,
+    today_iso: str | None = None,
+) -> dict[str, Any]:
+    """Validate, deduplicate, and append mined candidate questions to `questions/backlog.jsonl`."""
+    bpath = backlog_path or (repo_root / DEFAULT_BACKLOG_REL)
+    spath = schema_path or (repo_root / DEFAULT_SCHEMA_REL)
+    validator = load_schema_validator(spath)
+    existing = load_backlog(bpath)
+    assertions = load_accepted_assertions(repo_root)
+
+    seen_ids: set[str] = {str(r.get("question_id")) for r in existing if r.get("question_id")}
+    seen_pairs: set[tuple[str, str | None]] = {
+        (normalize_question(str(r.get("question") or "")), normalize_pmid(r.get("source_pmid")))
+        for r in existing
+    }
+    seen_questions: dict[str, str] = {
+        normalize_question(str(r.get("question") or "")): str(r.get("question_id") or "")
+        for r in existing
+        if r.get("question")
+    }
+
+    recorded: list[dict[str, Any]] = []
+    duplicates: list[dict[str, Any]] = []
+    invalid: list[dict[str, Any]] = []
+
+    for idx, raw in enumerate(candidates):
+        if not isinstance(raw, dict):
+            invalid.append({"index": idx, "errors": ["candidate must be a JSON object"]})
+            continue
+
+        rec = _prepare_candidate_record(
+            raw,
+            default_source_pmid=default_source_pmid,
+            default_source_year=default_source_year,
+            default_trigger=default_trigger,
+            today_iso=today_iso,
+        )
+        errors = sorted(
+            (f"{'/'.join(str(p) for p in e.absolute_path) or '<root>'}: {e.message}" for e in validator.iter_errors(rec))
+        )
+        if errors:
+            invalid.append({"index": idx, "question": rec.get("question"), "errors": errors})
+            continue
+
+        qid = rec["question_id"]
+        norm_q = normalize_question(rec["question"])
+        norm_pmid = normalize_pmid(rec.get("source_pmid"))
+        reasons: list[str] = []
+
+        if qid in seen_ids:
+            reasons.append(f"in_backlog_id:{qid}")
+        if (norm_q, norm_pmid) in seen_pairs:
+            reasons.append(f"in_backlog_question_pmid:{norm_pmid or 'none'}")
+        elif norm_q in seen_questions:
+            reasons.append(f"in_backlog_question:{seen_questions[norm_q]}")
+
+        assertion_hit = match_accepted_assertion(
+            rec["question"],
+            assertions,
+            min_similarity=assertion_similarity,
+        )
+        if assertion_hit is not None:
+            reasons.append(
+                f"covered_by_assertion:{assertion_hit['assertion_id']}(sim={assertion_hit['similarity']})"
+            )
+
+        if reasons:
+            duplicates.append({"question_id": qid, "question": rec["question"], "reasons": reasons})
+            continue
+
+        seen_ids.add(qid)
+        seen_pairs.add((norm_q, norm_pmid))
+        seen_questions[norm_q] = qid
+        recorded.append(rec)
+
+    if not dry_run and recorded:
+        append_backlog(bpath, recorded)
+
+    return {
+        "checked": len(candidates),
+        "recorded": recorded,
+        "duplicates": duplicates,
+        "invalid": invalid,
+        "backlog_path": str(bpath),
+        "dry_run": dry_run,
+    }
+
+
+def _issue_labels(issue: dict[str, Any]) -> set[str]:
+    labels: set[str] = set()
+    for lbl in issue.get("labels") or []:
+        if isinstance(lbl, dict) and lbl.get("name"):
+            labels.add(str(lbl["name"]).strip().lower())
+        elif isinstance(lbl, str) and lbl.strip():
+            labels.add(lbl.strip().lower())
+    return labels
+
+
+def _is_question_issue(issue: dict[str, Any]) -> bool:
+    title = (issue.get("title") or "").strip()
+    if _QUESTION_PREFIX_RE.match(title):
+        return True
+    return "question" in _issue_labels(issue)
+
+
+def _extract_markdown_section(body: str, heading_prefix: str) -> str:
+    """Extract the body under a `### <heading_prefix>...` GitHub Issue Form section."""
+    if not body:
+        return ""
+    pattern = re.compile(
+        rf"^###\s+{re.escape(heading_prefix)}[^\n]*\n+(.*?)(?=\n###\s+|\Z)",
+        re.IGNORECASE | re.MULTILINE | re.DOTALL,
+    )
+    m = pattern.search(body)
+    if not m:
+        return ""
+    text = m.group(1).strip()
+    if text.lower() in ("_no response_", "none", "n/a"):
+        return ""
+    return text
+
+
+def parse_question_issue(issue: dict[str, Any]) -> dict[str, Any]:
+    """Extract structured question metadata from a `[QUESTION]` GitHub issue."""
+    title = (issue.get("title") or "").strip()
+    body = issue.get("body") or ""
+    q_section = _extract_markdown_section(body, "Scientific question")
+    trigger_raw = _extract_markdown_section(body, "Source / trigger")
+    context = _extract_markdown_section(body, "Additional context")
+    question_text = q_section or _QUESTION_PREFIX_RE.sub("", title).strip()
+    trigger = trigger_raw.split()[0].strip() if trigger_raw else ""
+
+    pmid_match = _BODY_PMID_RE.search(context or body)
+    source_pmid = f"PMID:{pmid_match.group(1)}" if pmid_match else None
+
+    return {
+        "issue_number": int(issue["number"]),
+        "state": (issue.get("state") or "OPEN").upper(),
+        "title": title,
+        "question": question_text,
+        "trigger": trigger or None,
+        "source_pmid": source_pmid,
+        "labels": sorted(_issue_labels(issue)),
+        "url": issue.get("url") or "",
+    }
+
+
+def fetch_github_issues(
+    repo_root: Path,
+    *,
+    state: str = "all",
+    limit: int = DEFAULT_ISSUE_FETCH_LIMIT,
+) -> list[dict[str, Any]]:
+    """Fetch GitHub issues via `gh issue list`."""
+    res = subprocess.run(
+        [
+            "gh",
+            "issue",
+            "list",
+            "--state",
+            state,
+            "--limit",
+            str(limit),
+            "--json",
+            "number,title,state,labels,body,url",
+        ],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    data = json.loads(res.stdout)
+    return data if isinstance(data, list) else []
+
+
+def format_question_issue(rec: dict[str, Any]) -> tuple[str, str]:
+    """Format a `[QUESTION]` GitHub issue title and body matching `.github/ISSUE_TEMPLATE/question.yml`."""
+    question = strip_at_handles(str(rec.get("question") or "").strip())
+    short_title = question if len(question) <= 180 else question[:177].rstrip() + "..."
+    title = f"[QUESTION] {short_title}"
+    trigger = strip_at_handles(str(rec.get("trigger") or "paper_discussion").strip())
+
+    ctx_lines: list[str] = []
+    if rec.get("question_id"):
+        ctx_lines.append(f"- Question ID: `{rec['question_id']}`")
+    if rec.get("source_pmid"):
+        year_part = f" ({rec['source_year']})" if rec.get("source_year") else ""
+        ctx_lines.append(f"- Source: {normalize_pmid(rec['source_pmid'])}{year_part}")
+    if rec.get("discussion_quote"):
+        quote = strip_at_handles(str(rec["discussion_quote"]).strip())
+        ctx_lines.append("- Verbatim Discussion/Conclusion quote:")
+        ctx_lines.append(f"> {quote}")
+
+    context_block = "\n".join(ctx_lines) if ctx_lines else "_No response_"
+    body = (
+        f"### Scientific question\n\n"
+        f"{question}\n\n"
+        f"### Source / trigger\n\n"
+        f"{trigger}\n\n"
+        f"### Additional context or references (optional)\n\n"
+        f"{context_block}\n"
+    )
+    return title, body
+
+
+def _match_existing_question_issue(
+    question: str,
+    parsed_issues: list[dict[str, Any]],
+    *,
+    min_similarity: float = DEFAULT_ISSUE_SIMILARITY,
+) -> dict[str, Any] | None:
+    norm_q = normalize_question(question)
+    best: dict[str, Any] | None = None
+    best_score = 0.0
+    for iss in parsed_issues:
+        iss_q = iss["question"]
+        if norm_q and norm_q == normalize_question(iss_q):
+            return {"issue_number": iss["issue_number"], "state": iss["state"], "similarity": 1.0}
+        score = cosine_similarity(question, iss_q)
+        if score >= min_similarity and score > best_score:
+            best_score = score
+            best = {
+                "issue_number": iss["issue_number"],
+                "state": iss["state"],
+                "similarity": round(score, 3),
+            }
+    return best
+
+
+def queue_questions(
+    *,
+    repo_root: Path = REPO_ROOT,
+    backlog_path: Path | None = None,
+    candidates: list[dict[str, Any]] | None = None,
+    issues: list[dict[str, Any]] | None = None,
+    max_new: int = 10,
+    min_length: int = DEFAULT_MIN_QUESTION_LENGTH,
+    assertion_similarity: float = DEFAULT_ASSERTION_SIMILARITY,
+    issue_similarity: float = DEFAULT_ISSUE_SIMILARITY,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Promote well-formed, deduped candidate questions to `[QUESTION]` GitHub issues."""
+    bpath = backlog_path or (repo_root / DEFAULT_BACKLOG_REL)
+    from_backlog = candidates is None
+    backlog_records = load_backlog(bpath) if from_backlog else []
+    target_items = (
+        [r for r in backlog_records if r.get("status") == "candidate"]
+        if from_backlog
+        else list(candidates or [])
+    )
+
+    all_issues = list(issues) if issues is not None else fetch_github_issues(repo_root, state="all")
+    parsed_q_issues = [parse_question_issue(i) for i in all_issues if _is_question_issue(i)]
+    assertions = load_accepted_assertions(repo_root)
+
+    created: list[dict[str, Any]] = []
+    duplicates: list[dict[str, Any]] = []
+    skipped_malformed: list[dict[str, Any]] = []
+    backlog_dirty = False
+
+    for rec in target_items:
+        if len(created) >= max_new:
+            break
+        q_text = str(rec.get("question") or "").strip()
+        qid = rec.get("question_id") or make_question_id(q_text, rec.get("source_pmid"))
+
+        ok, reason = is_well_formed_question(q_text, min_length=min_length)
+        if not ok:
+            skipped_malformed.append({"question_id": qid, "question": q_text, "reason": reason})
+            continue
+
+        dup_reasons: list[str] = []
+        issue_hit = _match_existing_question_issue(
+            q_text,
+            parsed_q_issues,
+            min_similarity=issue_similarity,
+        )
+        if issue_hit is not None:
+            dup_reasons.append(
+                f"existing_issue:#{issue_hit['issue_number']}({issue_hit['state']},sim={issue_hit['similarity']})"
+            )
+
+        assertion_hit = match_accepted_assertion(
+            q_text,
+            assertions,
+            min_similarity=assertion_similarity,
+        )
+        if assertion_hit is not None:
+            dup_reasons.append(
+                f"covered_by_assertion:{assertion_hit['assertion_id']}(sim={assertion_hit['similarity']})"
+            )
+
+        if dup_reasons:
+            duplicates.append({"question_id": qid, "question": q_text, "reasons": dup_reasons})
+            if from_backlog and not dry_run:
+                rec["status"] = "duplicate"
+                backlog_dirty = True
+            continue
+
+        issue_title, body = format_question_issue(rec)
+        if dry_run:
+            entry = {
+                "question_id": qid,
+                "title": issue_title,
+                "labels": ["question", "stan"],
+                "body": body,
+                "dry_run": True,
+            }
+            created.append(entry)
+            parsed_q_issues.append(
+                {
+                    "issue_number": 0,
+                    "state": "OPEN",
+                    "title": issue_title,
+                    "question": q_text,
+                    "trigger": rec.get("trigger"),
+                    "source_pmid": rec.get("source_pmid"),
+                    "labels": ["question", "stan"],
+                    "url": "",
+                }
+            )
+            continue
+
+        with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tf:
+            tf.write(body)
+            tf_path = tf.name
+        try:
+            res = subprocess.run(
+                [
+                    "gh",
+                    "issue",
+                    "create",
+                    "--title",
+                    issue_title,
+                    "--label",
+                    "question,stan",
+                    "--body-file",
+                    tf_path,
+                ],
+                cwd=repo_root,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            url = res.stdout.strip().splitlines()[-1]
+            m_num = re.search(r"/(\d+)\s*$", url)
+            issue_num = int(m_num.group(1)) if m_num else None
+            created.append(
+                {
+                    "question_id": qid,
+                    "title": issue_title,
+                    "issue_number": issue_num,
+                    "url": url,
+                }
+            )
+            parsed_q_issues.append(
+                {
+                    "issue_number": issue_num or 0,
+                    "state": "OPEN",
+                    "title": issue_title,
+                    "question": q_text,
+                    "trigger": rec.get("trigger"),
+                    "source_pmid": rec.get("source_pmid"),
+                    "labels": ["question", "stan"],
+                    "url": url,
+                }
+            )
+            if from_backlog:
+                rec["status"] = "queued"
+                rec["github_issue"] = issue_num
+                backlog_dirty = True
+        finally:
+            Path(tf_path).unlink(missing_ok=True)
+
+    if from_backlog and backlog_dirty and not dry_run:
+        write_backlog_atomic(bpath, backlog_records)
+
+    return {
+        "checked": len(target_items),
+        "created": created,
+        "duplicates": duplicates,
+        "skipped_malformed": skipped_malformed,
+        "dry_run": dry_run,
+    }
+
+
+def list_ready_questions(
+    issues: list[dict[str, Any]],
+    *,
+    limit: int = 25,
+) -> list[dict[str, Any]]:
+    """List open `[QUESTION]` GitHub issues ready for Stan, sorted by issue number."""
+    ready: list[dict[str, Any]] = []
+    for iss in sorted(issues, key=lambda x: int(x.get("number", 0))):
+        if (iss.get("state") or "OPEN").upper() != "OPEN":
+            continue
+        if not _is_question_issue(iss):
+            continue
+        ready.append(parse_question_issue(iss))
+        if len(ready) >= limit:
+            break
+    return ready
+
+
+def _load_json_input(path_arg: str) -> list[dict[str, Any]]:
+    raw_text = sys.stdin.read() if path_arg == "-" else Path(path_arg).read_text(encoding="utf-8")
+    data = json.loads(raw_text)
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        if isinstance(data.get("open_questions"), list):
+            return data["open_questions"]
+        if isinstance(data.get("questions"), list):
+            return data["questions"]
+        return [data]
+    raise ValueError("Input JSON must be a list of question objects or a single object.")
+
+
+def _load_issues_json(path: Path) -> list[dict[str, Any]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError(f"Expected JSON list in {path}")
+    return data
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="NF1 Question Mining & Queue CLI (H7b)")
+    parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
+    parser.add_argument("--backlog", type=Path, default=None)
+    parser.add_argument("--schema", type=Path, default=None)
+
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_rec = sub.add_parser("record-mined", help="Validate, dedup, and append candidate questions to backlog.jsonl")
+    p_rec.add_argument("--input", required=True, help="Path to JSON file of candidate dicts (or '-' for stdin)")
+    p_rec.add_argument("--source-pmid", default=None, help="Default source PMID if omitted on candidate items")
+    p_rec.add_argument("--source-year", type=int, default=None, help="Default source year if omitted on candidate items")
+    p_rec.add_argument(
+        "--trigger",
+        default="paper_discussion",
+        choices=["paper_discussion", "corpus_disagreement", "asked_pi", "asked_user"],
+    )
+    p_rec.add_argument("--assertion-similarity", type=float, default=DEFAULT_ASSERTION_SIMILARITY)
+    p_rec.add_argument("--dry-run", action="store_true")
+
+    p_q = sub.add_parser("queue-questions", help="Promote candidate questions to [QUESTION] GitHub issues")
+    p_q.add_argument("--questions", type=Path, default=None, help="Optional JSON file of candidate questions")
+    p_q.add_argument("--issues-json", type=Path, default=None, help="Cached GitHub issues JSON for offline/testing")
+    p_q.add_argument("--max-new", type=int, default=10)
+    p_q.add_argument("--min-length", type=int, default=DEFAULT_MIN_QUESTION_LENGTH)
+    p_q.add_argument("--assertion-similarity", type=float, default=DEFAULT_ASSERTION_SIMILARITY)
+    p_q.add_argument("--issue-similarity", type=float, default=DEFAULT_ISSUE_SIMILARITY)
+    p_q.add_argument("--dry-run", action="store_true")
+
+    p_list = sub.add_parser("list-ready", help="List open [QUESTION] GitHub issues ready for Stan")
+    p_list.add_argument("--limit", type=int, default=25)
+    p_list.add_argument("--issues-json", type=Path, default=None, help="Cached GitHub issues JSON for offline/testing")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    repo_root: Path = args.repo_root.resolve()
+
+    if args.command == "record-mined":
+        candidates = _load_json_input(args.input)
+        res = record_mined_questions(
+            candidates,
+            repo_root=repo_root,
+            backlog_path=args.backlog,
+            schema_path=args.schema,
+            default_source_pmid=args.source_pmid,
+            default_source_year=args.source_year,
+            default_trigger=args.trigger,
+            assertion_similarity=args.assertion_similarity,
+            dry_run=args.dry_run,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "queue-questions":
+        explicit_candidates = _load_json_input(str(args.questions)) if args.questions else None
+        issues = _load_issues_json(args.issues_json) if args.issues_json else None
+        res = queue_questions(
+            repo_root=repo_root,
+            backlog_path=args.backlog,
+            candidates=explicit_candidates,
+            issues=issues,
+            max_new=args.max_new,
+            min_length=args.min_length,
+            assertion_similarity=args.assertion_similarity,
+            issue_similarity=args.issue_similarity,
+            dry_run=args.dry_run,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "list-ready":
+        issues = (
+            _load_issues_json(args.issues_json)
+            if args.issues_json
+            else fetch_github_issues(repo_root, state="open")
+        )
+        res = list_ready_questions(issues, limit=args.limit)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+
+    parser.error(f"Unknown command: {args.command}")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
