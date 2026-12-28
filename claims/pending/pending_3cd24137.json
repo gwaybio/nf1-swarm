@@ -13,13 +13,40 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Case 28 presented with characteristic features of neurofibromatosis 1, carried NF1 p.Ala1450Ser, and had a family history of early-onset breast cancer.",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003251",
+      "name": "Male infertility",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "name": "breast cancer",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "whole blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "whole-exome sequencing and Sanger sequencing",
   "variant": {
     "text": "c.4348G>T (p.Ala1450Ser)",
@@ -28,12 +55,17 @@
   "independence_flags": [
     "ESTAND case 28 originally reported in Juchnewitsch et al. (2024), PMID:38654924"
   ],
-  "notes": "ESTAND cohort (522 infertile men vs 323 fertile controls screened across 157 hereditary cancer genes by whole-exome sequencing of whole-blood DNA and Sanger confirmation; Materials and methods, Results). Table 2 reports case 28 (48-year-old man; oligozoospermia with total sperm count 8.4 x 10^6/ejaculate; testis volume 8+12=20 ml; FSH 36.3 IU/l, LH 9.8 IU/l, testosterone 12.2 nmol/l, PSA 2.6 ug/l) as heterozygous for NF1: c.4348G>T (p.Ala1450Ser) (hg38; Franklin: P; ClinVar: LP, VUS; final ACMG classification: LP) with \"RASopathy-linked conditions (patient); early-onset breast cancer (niece)*\"; 1/522 infertile men vs 0/323 fertile controls carried LP/P NF1 variants. Table 2 footnote d notes ESTAND case 28 was originally reported in Juchnewitsch et al. (2024) (PMID:38654924).",
+  "notes": "ESTAND cohort (522 infertile men vs 323 fertile controls screened across 157 hereditary cancer genes by whole-exome sequencing of whole-blood DNA and Sanger confirmation; Materials and methods, Results). Table 2 reports case 28 (48-year-old man; oligozoospermia with total sperm count 8.4 x 10^6/ejaculate; testis volume 8+12=20 ml; FSH 36.3 IU/l, LH 9.8 IU/l, testosterone 12.2 nmol/l, PSA 2.6 ug/l) as heterozygous for NF1: c.4348G>T (p.Ala1450Ser) (hg38; Franklin: P; ClinVar: LP, VUS; final ACMG classification: LP) with \"RASopathy-linked conditions (patient); early-onset breast cancer (niece)*\"; 1/522 infertile men vs 0/323 fertile controls carried LP/P NF1 variants. Table 2 footnote d notes ESTAND case 28 was originally reported in Juchnewitsch et al. (2024) (PMID:38654924). [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (nf1_core_cache/sri_name_resolver, 2026-12-28) and identifier_lookups.py (EBI OLS4/NCBI Taxonomy/ECO): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), HP:0003251 (Male infertility; Node Normalizer maps to MONDO:0005372, retained as HPO Phenotype for genetic_association), MONDO:0007254 (breast cancer); context NCBITaxon:9606 (Homo sapiens), UBERON:0000178 (blood); assay_id omitted for combined WES + Sanger sequencing; ECO:0000180 verified. Left semantic_triple: null (claim-only, DESIGN.md A7) because this is a single-patient multi-phenotype case observation (male infertility, NF1 features, and family history of early-onset breast cancer in a niece) for a specific un-normalized germline variant. variant_normalizer.py could not normalize c.4348G>T (p.Ala1450Ser) because reference_sequence is not stated and c.4348 > c.4110 is ambiguous between NM_000267 and NM_001042492.3 (left Dirk's variant fields unchanged). RTX-KG2 check (batch_ground_lookup.py, 2026-12-28) returned 0 matches for NCBIGene:4763|MONDO:0018975, NCBIGene:4763|HP:0003251, and NCBIGene:4763|MONDO:0007254 (empty response may reflect API/lookup unavailability).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
