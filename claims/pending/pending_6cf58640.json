@@ -8,7 +8,28 @@
   "source_date": "2026-08-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5925",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "6cf58640",
   "claim_text": "Pathogenic or likely pathogenic NF1 mutations occur as recurrent secondary genomic alterations in adult NTRK-rearranged sarcomas, identified in 2 cases alongside recurrent TERT promoter and RB1 mutations (2 cases each) in a retrospective referral cohort of 19 tumors.",
   "claim_type": "genetic_association",
@@ -31,5 +58,5 @@
   "knowledge_level": "observation",
   "assay": "targeted 592-gene DNA panel or whole-exome sequencing",
   "source_quote": "Recurrent alterations were uncommon. Mutations involving the TERT promoter, NF1, and RB1 were each identified in two cases, whereas other pathogenic or likely pathogenic variants occurred in isolated tumors (Figure 1).",
-  "notes": "Retrospective Caris Life Sciences referral cohort of 19 adult NTRK-rearranged sarcomas (Section 2.1.1 and Section 3.3.2; per-case alteration calls are displayed in Figure 1)."
+  "notes": "Retrospective Caris Life Sciences referral cohort of 19 adult NTRK-rearranged sarcomas (Section 2.1.1 and Section 3.3.2; per-case alteration calls are displayed in Figure 1). Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (NCBIGene:4763 NF1, NCBIGene:7015 TERT, NCBIGene:5925 RB1, MONDO:0005089 sarcoma, NCBITaxon:9606 human). Left claim-only (semantic_triple: null): multi-gene cohort recurrence observation (NF1, TERT promoter, RB1 mutations in 2/19 cases each) in adult NTRK-rearranged sarcomas (no dedicated MONDO term for this molecular subtype); no single Biolink predicate in edge_constraints.yaml fits cleanly without losing subtype specificity. RTX-KG2 check: NCBIGene:4763|MONDO:0005089 (0 matches), NCBIGene:7015|MONDO:0005089 (0 matches), NCBIGene:5925|MONDO:0005089 (0 matches)."
 }
