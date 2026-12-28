@@ -4088,3 +4088,4 @@
 | Steib JP, Bouchaïb J, Walter A et al. (2010) — Eur Spine J | 20449613 | 2 | 2026-12-27 | 80855d27, 976ab2e3 |
 | Ibrahim LF, Brenner C, McMenamin J et al. (2011) — BMJ Case Rep | 22698902 | 3 | 2026-12-27 | b8433139, cf0d9d75, aefba637 |
 | Aboutaleb et al. (2009) Int Semin Surg Oncol | 19852778 | 3 | 2026-12-27 | 16b2dd24, 5eb816c2, 0a597f77 |
+| Alabraba E, Bramhall S, O'Sullivan B et al. (2009) World J Surg Oncol — pancreatic insulinoma co-existing with gastric GIST in a 76-year-old woman explicitly without neurofibromatosis-1 (PMC2651171 full text read; no ErratumIn; GIST mutation analysis failed due to insufficient DNA quality; no primary NF1 biology or NF1 clinical outcomes reported; NF1 mentioned only in background/Table 1/discussion citing prior literature; out of scope, 0 NF1 claims) | 19216788 | 0 | 2026-12-27 | 0 claims |
