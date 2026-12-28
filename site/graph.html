@@ -532,9 +532,20 @@
   let panX = 0, panY = 0;
   let zoom = 1.15;
   let selectedIdx = null;
+  let selectedEdge = null;
   let hoverIdx = null;
+  let hoverEdge = null;
   let dragging = false, dragMoved = false, lastX = 0, lastY = 0;
   let projected = [];
+
+  const SHORT_PRED = {
+    GENE_ASSOCIATED_WITH_CONDITION: "GENE_ASSOC",
+    BENEFICIAL_IN_MODELS_OF: "MODEL_BENEFIT",
+    HAS_PHENOTYPE: "PHENOTYPE"
+  };
+  function shortPred(p) {
+    return SHORT_PRED[p] || p;
+  }
 
   const canvas = document.getElementById("graphCanvas");
   const ctx = canvas.getContext("2d");
@@ -736,12 +747,13 @@
       ctx.stroke();
 
       const focusIdx = selectedIdx !== null ? selectedIdx : hoverIdx;
+      const focusEdge = hoverEdge !== null ? hoverEdge : selectedEdge;
       const neighbors = getNeighborSet(focusIdx);
       const isSub = isPredSubset();
       const activeSubsetNodes = isSub ? new Set() : null;
       let visNodes = 0, visEdges = 0;
 
-      // Edges (colored by triple predicate; glow brightly when subset-filtered or focused)
+      // Edges (colored by triple predicate; glow brightly when subset-filtered, hovered, or focused)
       for (let i = 0; i < GRAPH.edges.length; i++) {
         const e = GRAPH.edges[i];
         if (!isNodeVisible(e.s) || !isNodeVisible(e.t)) continue;
@@ -753,18 +765,19 @@
         }
 
         const ps = projected[e.s], pt = projected[e.t];
-        const isHit = focusIdx !== null && (e.s === focusIdx || e.t === focusIdx);
-        const dimmed = focusIdx !== null && !isHit;
+        const isEdgeFocus = focusEdge !== null && focusEdge.ei === e.ei;
+        const isHit = isEdgeFocus || (focusIdx !== null && (e.s === focusIdx || e.t === focusIdx));
+        const dimmed = (focusIdx !== null || focusEdge !== null) && !isHit;
         const pCol = predColor(e.p);
 
         if ((isSub && !dimmed) || isHit) {
-          // Soft outer neon glow pass so filtered triples pop unmistakably
+          // Soft outer neon glow pass so filtered/hovered triples pop unmistakably
           ctx.beginPath();
           ctx.moveTo(ps.sx, ps.sy);
           ctx.lineTo(pt.sx, pt.sy);
           ctx.strokeStyle = pCol;
-          ctx.globalAlpha = isHit ? 0.34 : 0.24;
-          ctx.lineWidth = Math.min(4.8 + Math.log2(e.n + 1) * 0.9, 8.5);
+          ctx.globalAlpha = isEdgeFocus ? 0.48 : (isHit ? 0.34 : 0.24);
+          ctx.lineWidth = Math.min((isEdgeFocus ? 6.5 : 4.8) + Math.log2(e.n + 1) * 0.9, 9.5);
           ctx.stroke();
         }
 
@@ -773,8 +786,8 @@
         ctx.lineTo(pt.sx, pt.sy);
         ctx.strokeStyle = pCol;
         if (isHit) {
-          ctx.globalAlpha = 0.96;
-          ctx.lineWidth = Math.min(1.8 + Math.log2(e.n + 1) * 0.65, 4.2);
+          ctx.globalAlpha = isEdgeFocus ? 1.0 : 0.96;
+          ctx.lineWidth = Math.min((isEdgeFocus ? 2.6 : 1.8) + Math.log2(e.n + 1) * 0.65, 4.6);
         } else if (isSub && !dimmed) {
           ctx.globalAlpha = 0.9;
           ctx.lineWidth = Math.min(1.6 + Math.log2(e.n + 1) * 0.55, 3.8);
@@ -821,7 +834,8 @@
 
         const isSel = p.idx === selectedIdx;
         const isHov = p.idx === hoverIdx;
-        const inHood = (!neighbors || neighbors.has(p.idx)) && (!activeSubsetNodes || activeSubsetNodes.has(p.idx));
+        const inEdgeFocus = focusEdge !== null && (p.idx === focusEdge.s || p.idx === focusEdge.t);
+        const inHood = (inEdgeFocus || (!neighbors && focusEdge === null) || (neighbors && neighbors.has(p.idx))) && (!activeSubsetNodes || activeSubsetNodes.has(p.idx));
         const col = TYPE_COLORS[n.t] || "#94a3b8";
 
         ctx.globalAlpha = inHood ? (mode === "3d" ? Math.max(0.55, Math.min(1, 0.78 + p.z * 0.32)) : 1) : 0.11;
@@ -843,13 +857,72 @@
         ctx.strokeStyle = isSel || isHov ? "#f4efe6" : "#090714";
         ctx.stroke();
 
-        const showLabel = isSel || isHov || (selectedIdx !== null && inHood && p.r >= 3.2) || (isSub && inHood && activeSubsetNodes.size <= 55) || (selectedIdx === null && inHood && n.d >= 65);
+        const showLabel = isSel || isHov || inEdgeFocus || (selectedIdx !== null && inHood && p.r >= 3.2) || (isSub && inHood && activeSubsetNodes.size <= 55) || (selectedIdx === null && focusEdge === null && inHood && n.d >= 65);
         if (showLabel) {
           ctx.globalAlpha = inHood ? 0.98 : 0.14;
-          ctx.font = (isSel || isHov || isSub ? "700 " : "500 ") + "12px ui-monospace, Menlo, Consolas, monospace";
+          ctx.font = (isSel || isHov || inEdgeFocus || isSub ? "700 " : "500 ") + "12px ui-monospace, Menlo, Consolas, monospace";
           ctx.fillStyle = "#f4efe6";
           const lbl = n.l.length > 26 ? n.l.slice(0, 24) + "…" : n.l;
           ctx.fillText(lbl, p.sx + p.r + 5, p.sy + 4);
+        }
+      }
+
+      // Collision-checked midpoint edge pills:
+      // - When a single edge is hovered/selected: always show its crisp pill
+      // - When a node is clicked: show up to 8 strongest connected triples (>= 72px long), skipping collisions
+      const labelEdges = [];
+      if (focusEdge !== null && isNodeVisible(focusEdge.s) && isNodeVisible(focusEdge.t)) {
+        labelEdges.push(focusEdge);
+      } else if (selectedIdx !== null) {
+        const soloPred = activePreds.size === 1;
+        const conn = (adj[selectedIdx] || [])
+          .map(a => a.edge)
+          .filter(e => isNodeVisible(e.s) && isNodeVisible(e.t) && predMatches(e.p))
+          .sort((a, b) => b.n - a.n);
+        for (let i = 0; i < conn.length && labelEdges.length < 8; i++) {
+          const e = conn[i];
+          const ps = projected[e.s], pt = projected[e.t];
+          if (Math.hypot(pt.sx - ps.sx, pt.sy - ps.sy) >= 72) {
+            labelEdges.push(e);
+          }
+        }
+      }
+
+      if (labelEdges.length) {
+        const placed = [];
+        const soloPred = activePreds.size === 1 && focusEdge === null;
+        ctx.font = "700 10px ui-monospace, Menlo, Consolas, monospace";
+        for (let i = 0; i < labelEdges.length; i++) {
+          const e = labelEdges[i];
+          const ps = projected[e.s], pt = projected[e.t];
+          const mx = (ps.sx + pt.sx) * 0.5;
+          const my = (ps.sy + pt.sy) * 0.5;
+          const txt = soloPred ? `${e.n}` : `${shortPred(e.p)} · ${e.n}`;
+          const tw = ctx.measureText(txt).width;
+          const bw = tw + 10, bh = 16;
+          const bx = mx - bw * 0.5, by = my - bh * 0.5;
+
+          // Skip if colliding with an already-placed pill
+          let hits = false;
+          for (let j = 0; j < placed.length; j++) {
+            const b = placed[j];
+            if (bx < b.x + b.w + 4 && bx + bw + 4 > b.x && by < b.y + b.h + 4 && by + bh + 4 > b.y) {
+              hits = true;
+              break;
+            }
+          }
+          if (hits) continue;
+          placed.push({ x: bx, y: by, w: bw, h: bh });
+
+          const pCol = predColor(e.p);
+          ctx.globalAlpha = 0.92;
+          ctx.fillStyle = "#0e0b1e";
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.strokeStyle = pCol;
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(bx, by, bw, bh);
+          ctx.fillStyle = pCol;
+          ctx.fillText(txt, bx + 5, by + 11.5);
         }
       }
 
@@ -875,6 +948,63 @@
     return best;
   }
 
+  function findHitEdge(mx, my) {
+    let best = null, bestDist = 7.5;
+    for (let i = 0; i < GRAPH.edges.length; i++) {
+      const e = GRAPH.edges[i];
+      if (!isNodeVisible(e.s) || !isNodeVisible(e.t)) continue;
+      if (!predMatches(e.p)) continue;
+      if (selectedIdx !== null && e.s !== selectedIdx && e.t !== selectedIdx) continue;
+      const ps = projected[e.s], pt = projected[e.t];
+      const dx = pt.sx - ps.sx, dy = pt.sy - ps.sy;
+      const len2 = dx * dx + dy * dy;
+      if (len2 < 256) continue;
+      const t = ((mx - ps.sx) * dx + (my - ps.sy) * dy) / len2;
+      if (t < 0.08 || t > 0.92) continue;
+      const px = ps.sx + t * dx, py = ps.sy + t * dy;
+      const dist = Math.hypot(mx - px, my - py);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = e;
+      }
+    }
+    return best;
+  }
+
+  function selectEdge(e) {
+    selectedEdge = e;
+    selectedIdx = null;
+    if (!e) {
+      btnClearSel.style.display = "none";
+      return;
+    }
+    btnClearSel.style.display = "inline";
+    const ns = GRAPH.nodes[e.s], nt = GRAPH.nodes[e.t];
+    const pCol = predColor(e.p);
+    const repoUrl = (GRAPH.meta && GRAPH.meta.repo_url) || "{{REPO_URL}}";
+    const ghUrl = e.id ? `${repoUrl}/blob/main/claims/accepted/${e.id}.json` : `${repoUrl}/tree/main/claims/accepted`;
+    inspectorBody.innerHTML = `
+      <div class="card">
+        <div class="pixel-font" style="font-size:10px;color:${pCol};font-weight:800;margin-bottom:6px;">⚡ SELECTED TRIPLE</div>
+        <div class="edge-arrow">
+          <button type="button" data-idx="${ns.idx}" class="hop-btn">${ns.l}</button>
+          <span class="pred-tag pixel-font" style="color:${pCol}">→ ${e.p} →</span>
+          <button type="button" data-idx="${nt.idx}" class="hop-btn">${nt.l}</button>
+        </div>
+        <div class="card-meta pixel-font">${e.n} claim${e.n > 1 ? "s" : ""} · strength ${e.st}/5 ${e.id ? "· " + e.id : ""}</div>
+        ${e.tx ? `<p style="margin-top:8px;color:var(--ink-soft);">${e.tx}</p>` : ""}
+        ${e.q ? `<p class="quote-text">"${e.q}"</p>` : ""}
+        <div class="link-pills pixel-font">
+          <a href="${ghUrl}" target="_blank" rel="noopener noreferrer" class="link-pill">🔎 CLAIM ON GITHUB ↗</a>
+          ${e.pm ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${e.pm}/" target="_blank" rel="noopener noreferrer" class="link-pill pink">📄 PMID:${e.pm} ↗</a>` : ""}
+        </div>
+      </div>
+    `;
+    inspectorBody.querySelectorAll(".hop-btn").forEach(b => {
+      b.onclick = () => selectNode(Number(b.dataset.idx));
+    });
+  }
+
   canvas.addEventListener("pointerdown", e => {
     dragging = true; dragMoved = false;
     lastX = e.clientX; lastY = e.clientY;
@@ -897,6 +1027,7 @@
       const hit = findHit(mx, my);
       hoverIdx = hit;
       if (hit !== null) {
+        hoverEdge = null;
         const n = GRAPH.nodes[hit];
         tooltip.style.display = "block";
         tooltip.innerHTML = `<div style="font-weight:700;color:var(--gold)">${n.l}</div><div class="pixel-font" style="font-size:11px;color:var(--ink-muted)">${n.t} · ${n.id} · deg ${n.d}</div>`;
@@ -904,15 +1035,35 @@
         tooltip.style.top = Math.max(10, my - 12) + "px";
         canvas.style.cursor = "pointer";
       } else {
-        tooltip.style.display = "none";
-        canvas.style.cursor = "grab";
+        const eHit = findHitEdge(mx, my);
+        hoverEdge = eHit;
+        if (eHit !== null) {
+          const ns = GRAPH.nodes[eHit.s], nt = GRAPH.nodes[eHit.t];
+          const pCol = predColor(eHit.p);
+          tooltip.style.display = "block";
+          tooltip.innerHTML = `<div style="font-weight:700;color:var(--ink)">${ns.l} <span class="pixel-font" style="color:${pCol}">→ ${eHit.p} →</span> ${nt.l}</div><div class="pixel-font" style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${eHit.n} claim${eHit.n > 1 ? "s" : ""} · click to inspect</div>`;
+          tooltip.style.left = Math.min(mx + 14, W - 265) + "px";
+          tooltip.style.top = Math.max(10, my - 12) + "px";
+          canvas.style.cursor = "pointer";
+        } else {
+          tooltip.style.display = "none";
+          canvas.style.cursor = "grab";
+        }
       }
     }
   });
   canvas.addEventListener("pointerup", e => {
     if (!dragMoved) {
       const rect = canvas.getBoundingClientRect();
-      selectNode(findHit(e.clientX - rect.left, e.clientY - rect.top));
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const nHit = findHit(mx, my);
+      if (nHit !== null) {
+        selectNode(nHit);
+      } else {
+        const eHit = findHitEdge(mx, my);
+        if (eHit !== null) selectEdge(eHit);
+        else { selectedEdge = null; selectNode(null); }
+      }
     }
     dragging = false;
   });
@@ -923,6 +1074,7 @@
 
   function selectNode(idx) {
     selectedIdx = idx;
+    selectedEdge = null;
     if (idx === null || !GRAPH.nodes[idx]) {
       btnClearSel.style.display = "none";
       return;
@@ -992,7 +1144,8 @@
   btnFlow.onclick = () => { showFlow = !showFlow; syncButtons(); };
   btnReset.onclick = () => {
     rotY = 0.45; rotX = 0.22; panX = 0; panY = 0; zoom = 1.15;
-    selectedIdx = null; activePreds.clear(); renderPredPills();
+    selectedIdx = null; selectedEdge = null; hoverEdge = null;
+    activePreds.clear(); renderPredPills();
     maxNodes = 120; depthSelect.value = "120";
     activeTypes = new Set(TYPES); renderPills();
     btnClearSel.style.display = "none";
