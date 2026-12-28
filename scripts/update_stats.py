@@ -288,14 +288,13 @@ def build_stats_block(
     pending: int,
     papers: int,
     updated: str,
-    assertions: int = 0,
 ) -> str:
     papers_cell = format_papers_processed(papers)
     return "\n".join([
         "<!-- STATS_START -->",
-        "| 🧬 Accepted claims | 💡 Assertions | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |",
-        "|:-----------------:|:-------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|",
-        f"| {accepted} | {assertions} | {triples} | {pending} | {papers_cell} | {updated} |",
+        "| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |",
+        "|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|",
+        f"| {accepted} | {triples} | {pending} | {papers_cell} | {updated} |",
         "<!-- STATS_END -->",
     ])
 
@@ -344,7 +343,7 @@ def main() -> int:
     updated         = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
     gstats          = compute_graph_stats(REPO_ROOT)
 
-    new_stats_block     = build_stats_block(accepted, triples, pending, papers, updated, assertions=assertions)
+    new_stats_block     = build_stats_block(accepted, triples, pending, papers, updated)
     new_assertion_block = build_assertion_stats_block(verdict_counts)
     new_graph_block     = build_graph_stats_block(gstats)
     new_text = re.sub(

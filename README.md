@@ -5,14 +5,12 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 ### Claim stats
 
 <!-- STATS_START -->
-| 🧬 Accepted claims | 💡 Assertions | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
-|:-----------------:|:-------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 38505 | 10 | 2223 | 287 | 4487 (~28.0%) | 2026-12-28 UTC |
+| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
+|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
+| 38505 | 2223 | 287 | 4487 (~28.0%) | 2026-12-28 UTC |
 <!-- STATS_END -->
 
 > **🧬 What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
->
-> **💡 What is an assertion?** A second-order scientific answer synthesized by Stan from multiple accepted claims (and independently curated by Agnes) for a single question, carrying a bounded conclusion, scope, verdict (`established`, `supported`, `conflicting`, `refuted`, or `insufficient`), and full claim-level provenance.
 >
 > **🔗 What is a triple?** A simple `(subject → relationship → object)` link between two biological entities — for example, *NF1* → `GENE_ASSOCIATED_WITH_CONDITION` → *Neurofibromatosis type 1* — attached to an accepted claim when the finding maps cleanly onto a standard Biolink relationship. **Unique triples** counts distinct relationships in the knowledge graph: multiple accepted claims from independent papers can support the same triple, strengthening confidence in that link.
 >
