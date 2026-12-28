@@ -5388,3 +5388,4 @@
 | Staunton et al. (2024) | 39427038 | 3 | 2026-12-28 | pending_1ac2044c, pending_57c4ed10, pending_7a7993f1 |
 | Hirose et al. (2024) | 39366967 | 2 | 2026-12-28 | 70d4358a, c7ebd0ac |
 | Rodríguez-Lima O, García-Gutiérrez P, Jiménez L et al. (2024) PLoS One — characterization of the Taenia solium Tstbp1 core promoter, Inr/DPE functionality, and TsTAF6-TsTAF9 binding (PMC11361659 full text read; no ErratumIn; NF1 homonym false positive — 'NF1' refers exclusively to a Patch 1.0-predicted Nuclear Factor 1 transcription factor binding site at -192 bp in the Tstbp1 proximal promoter; zero mentions of neurofibromatosis type 1, neurofibromin, or the NF1 tumor suppressor gene in full text or all 51 references; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 39208271 | 0 | 2026-12-28 | 0 claims |
+| Karbe et al. (2024) — Childs Nerv Syst | 38918262 | 5 | 2026-12-28 | 5b2d2bee, e4e2213d, 39792aa3, 12a33175, 022ad715 |
