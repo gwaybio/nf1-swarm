@@ -14,10 +14,27 @@
   "source_tier": "primary",
   "source_quote": "This patient did not meet the clinical diagnostic criteria for LS, as none of his relatives had similar skin findings. The molecular diagnosis was determined through multi-gene panel testing, using next-generation sequencing techniques, and a heterozygous variant was detected in the SPRED1 gene: c.304dup, p.(Thr102Asnfs*7).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0012669",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "NCBIGene:161742",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Legius syndrome",
+    "object_id": "MONDO:0012669"
+  },
   "bel_notation": null,
-  "notes": "Single pediatric case report (11-year-old male, n=1). Discussion notes that 'The detected genetic mutation, c.304dup, p.(Thr102Asnfs*7), is a nucleotide duplication that induces a loss-of-function mutation in the SPRED1 gene' and that absence of café-au-lait macules in parents suggests a de novo diagnosis.",
+  "notes": "Single pediatric case report (11-year-old male, n=1). Discussion notes that 'The detected genetic mutation, c.304dup, p.(Thr102Asnfs*7), is a nucleotide duplication that induces a loss-of-function mutation in the SPRED1 gene' and that absence of café-au-lait macules in parents suggests a de novo diagnosis. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (2026-12-27) & nf1_core_cache: SPRED1 = NCBIGene:161742 (Gene), Legius syndrome = MONDO:0012669 (Disease), human = NCBITaxon:9606. RTX-KG2 check (NCBIGene:161742 -> MONDO:0012669): 0 matching edges returned (may reflect endpoint coverage). Variant not normalized (reference sequence not stated in paper; variant_normalizer.py also targets NF1 transcripts).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
