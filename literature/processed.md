@@ -4102,3 +4102,4 @@
 | Trevelyan et al. (2001) Postgrad Med J | 11123396 | 2 | 2026-12-27 | ec43d715, fb615e64 |
 | Hanemann CO, Hayward C, Hilton DA (2007) | 17878201 | 5 | 2026-12-27 | d8f693ad, 3fab23fc, 25e6c36c, 41edf0eb, 0b44e101 |
 | Ghoneim et al. (2020) | 32518783 | 3 | 2026-12-27 | pending_47f1c21a, pending_6d9879fb, pending_0f8e7b54 |
+| Tabrizi et al. (2020) Surg J (N Y) | 32939396 | 2 | 2026-12-27 | 7367cb6d, 0e7c90b2 |
