@@ -7,7 +7,28 @@
   "source_year": 2023,
   "source_date": "2023-04-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011834",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016820",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,7 +62,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.6579+18A>G",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31337600A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.6642+18A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
   "pending_id": "38d520ad",
   "claim_text": "Whole-genome sequencing identified the pathogenic deep intronic NF1 variant c.6579+18A>G (NM_000267.3) in a pediatric patient with clinically suspected NF1 and Moyamoya angiopathy (individual 95540).",
@@ -46,5 +78,5 @@
   "knowledge_level": "observation",
   "assay": "whole-genome sequencing",
   "source_quote": "Whole-genome sequencing allowed additionally the detection of the pathogenic c.6579 + 18A > G variant in individual 95540, while no clear pathogenic variant was found in patient 94488.",
-  "notes": "Individual 95540 from the 88-patient pediatric MMA cohort (Methods: 'A search for deep intronic NF1 variants in individuals 94488 and 95540 was performed by whole-genome sequencing using the TruSeq PCR-free workflow on a NovaSeq 6000'; transcript NM_000267.3 specified in Methods)."
+  "notes": "Individual 95540 from the 88-patient pediatric MMA cohort (Methods: 'A search for deep intronic NF1 variants in individuals 94488 and 95540 was performed by whole-genome sequencing using the TruSeq PCR-free workflow on a NovaSeq 6000'; transcript NM_000267.3 specified in Methods). | Grounded by Otto on 2026-12-27: claim-only (semantic_triple=null; single-patient WGS detection of deep intronic NF1 variant c.6579+18A>G in an individual with clinically suspected NF1 and MMA, DESIGN.md A7). Entities: NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), HP:0011834 (Moyamoya phenomenon), MONDO:0016820 (Moyamoya disease). Variant normalized via VariantValidator v4.0.1.dev7+gbdab9c72f (2026-12-27): NC_000017.11:g.31337600A>G, MANE Select NM_001042492.3:c.6642+18A>G / NP_001035957.1:p.?. Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 check (2026-12-27): 0 edges returned for NCBIGene:4763|MONDO:0018975, NCBIGene:4763|HP:0011834, and NCBIGene:4763|MONDO:0016820. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py 2026-12-27); VariantValidator v4.0.1.dev7+gbdab9c72f."
 }

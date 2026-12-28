@@ -7,7 +7,28 @@
   "source_year": 2023,
   "source_date": "2023-04-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011834",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016820",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:57674",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +40,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "cerebral vasculature",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0008998",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "knowledge_level": "observation",
   "assay": "brain magnetic resonance imaging (MRI)",
   "source_quote": "Of these, 8 patients (4 of whom had NF1; 1 with NF1 and an additional RNF213 predicted deleterious variant [82059]) received an incidental MMA diagnosis at MRI while one (68632) was a symptomatic NF1 patient who carried an additional possibly deleterious RNF213 variant as well.",
-  "notes": "4 of 15 NF1 patients in the cohort were diagnosed incidentally on brain MRI in the asymptomatic phase (Discussion: '26% of the NF1 cases were detected by imaging in the asymptomatic phase'; Results: '8 (9%) were diagnosed with MMA incidentally when brain MRI was performed because of a different underlying disorder')."
+  "notes": "4 of 15 NF1 patients in the cohort were diagnosed incidentally on brain MRI in the asymptomatic phase (Discussion: '26% of the NF1 cases were detected by imaging in the asymptomatic phase'; Results: '8 (9%) were diagnosed with MMA incidentally when brain MRI was performed because of a different underlying disorder'). | Grounded by Otto on 2026-12-27: claim-only (semantic_triple=null; clinical/natural-history observation of incidental brain MRI MMA diagnosis frequency in NF1, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0011834 (Moyamoya phenomenon), MONDO:0016820 (Moyamoya disease), NCBIGene:57674 (RNF213). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0008998 (vasculature of brain); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 check (2026-12-27): 0 edges returned for MONDO:0018975|HP:0011834, MONDO:0018975|MONDO:0016820, NCBIGene:57674|HP:0011834, and NCBIGene:57674|MONDO:0016820. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py 2026-12-27); EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py 2026-12-27)."
 }
