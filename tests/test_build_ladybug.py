@@ -206,3 +206,52 @@ def test_build_handles_embedded_newlines_in_claim_and_publication_fields(mini_ro
     finally:
         conn.close()
         db.close()
+
+
+def test_build_and_check_with_accepted_assertions_and_drift(mini_root: Path, tmp_path: Path):
+    """All 14 checks and --check pass with accepted Assertions loaded, and --check detects assertion drift."""
+    claim_files = sorted((mini_root / "claims" / "accepted").glob("*.json"))
+    c0 = json.loads(claim_files[0].read_text())["claim_id"]
+    c1 = json.loads(claim_files[1].read_text())["claim_id"]
+
+    assertions_dir = mini_root / "assertions" / "accepted"
+    assertions_dir.mkdir(parents=True)
+    a1_path = assertions_dir / "A0001.json"
+    a1 = {
+        "schema_version": "1.0.0",
+        "assertion_id": "A0001",
+        "status": "accepted",
+        "question": "Does selumetinib affect NF1 phenotypes?",
+        "statement": "Test assertion linking two real claims.",
+        "scope": "Test scope.",
+        "verdict": "supported",
+        "independent_study_count": 2,
+        "argument": [
+            {"claim_id": c0, "role": "supports", "contribution": "First claim contribution."},
+            {"claim_id": c1, "role": "qualifies", "contribution": "Second claim contribution."},
+        ],
+        "still_open": "Replication.",
+        "derivation": {"trigger": "asked_pi", "corpus_commit": "0000000", "tools_run": [], "claims_read": [c0, c1]},
+        "curation_history": [{"event": "accepted", "agent": "Agnes", "date": "2026-12-28"}],
+    }
+    a1_path.write_text(json.dumps(a1), encoding="utf-8")
+
+    out = tmp_path / "nf1_with_assertions.lbug"
+    res = LB.build_database(out, root=mini_root, validate=False, fts=False)
+    assert res["ok"] is True
+    assert len(res["checks"]) == 14
+    assert all(ok for _, ok, _ in res["checks"])
+    assert res["rep"]["assertions"] == {"assertions": 1, "cites_claim": 2, "supersedes": 0}
+    assert res["counts"]["nodes by label"]["Assertion"] == 1
+    assert res["counts"]["relationships by type"]["CITES_CLAIM"] == 2
+
+    chk = LB.check_database(out, root=mini_root, validate=False)
+    assert chk["ok"] is True
+    assert chk["same"] is True
+
+    # Mutate assertion statement -> --check must detect drift
+    a1["statement"] = a1["statement"] + " [drift]"
+    a1_path.write_text(json.dumps(a1), encoding="utf-8")
+    chk_drift = LB.check_database(out, root=mini_root, validate=False)
+    assert chk_drift["ok"] is False
+    assert chk_drift["same"] is False

@@ -88,21 +88,21 @@ def test_ladybug_assertion_graph_and_paired_traversals(tmp_path: Path):
     db = lbug.Database(str(tmp_path / "test_assertions.lbug"))
     conn = lbug.Connection(db)
 
-    conn.execute("CREATE NODE TABLE Claim(id STRING PRIMARY KEY)")
+    conn.execute("CREATE NODE TABLE Claim(claim_id STRING PRIMARY KEY)")
     conn.execute("CREATE NODE TABLE Publication(pmid STRING PRIMARY KEY)")
     conn.execute("CREATE NODE TABLE Drug(id STRING PRIMARY KEY)")
     conn.execute("CREATE REL TABLE EXTRACTED_FROM(FROM Claim TO Publication)")
     conn.execute("CREATE REL TABLE HAS_SUBJECT(FROM Claim TO Drug)")
     conn.execute("CREATE REL TABLE HAS_OBJECT(FROM Claim TO Drug)")
 
-    conn.execute("CREATE (:Claim {id: 'C0001'}), (:Claim {id: 'C0002'})")
+    conn.execute("CREATE (:Claim {claim_id: 'C0001'}), (:Claim {claim_id: 'C0002'})")
     conn.execute("CREATE (:Publication {pmid: 'PMID:24088225'}), (:Publication {pmid: 'PMID:27158000'})")
     conn.execute("CREATE (:Drug {id: 'CHEBI:40303'})")
     # C0001 is claim-only (HAS_OBJECT only), C0002 has HAS_SUBJECT
-    conn.execute("MATCH (c:Claim {id:'C0001'}), (p:Publication {pmid:'PMID:24088225'}) CREATE (c)-[:EXTRACTED_FROM]->(p)")
-    conn.execute("MATCH (c:Claim {id:'C0002'}), (p:Publication {pmid:'PMID:27158000'}) CREATE (c)-[:EXTRACTED_FROM]->(p)")
-    conn.execute("MATCH (c:Claim {id:'C0001'}), (d:Drug {id:'CHEBI:40303'}) CREATE (c)-[:HAS_OBJECT]->(d)")
-    conn.execute("MATCH (c:Claim {id:'C0002'}), (d:Drug {id:'CHEBI:40303'}) CREATE (c)-[:HAS_SUBJECT]->(d)")
+    conn.execute("MATCH (c:Claim {claim_id:'C0001'}), (p:Publication {pmid:'PMID:24088225'}) CREATE (c)-[:EXTRACTED_FROM]->(p)")
+    conn.execute("MATCH (c:Claim {claim_id:'C0002'}), (p:Publication {pmid:'PMID:27158000'}) CREATE (c)-[:EXTRACTED_FROM]->(p)")
+    conn.execute("MATCH (c:Claim {claim_id:'C0001'}), (d:Drug {id:'CHEBI:40303'}) CREATE (c)-[:HAS_OBJECT]->(d)")
+    conn.execute("MATCH (c:Claim {claim_id:'C0002'}), (d:Drug {id:'CHEBI:40303'}) CREATE (c)-[:HAS_SUBJECT]->(d)")
 
     plan = ag.make_assertion_plan(_sample_assertions())
     counts = ag.apply_assertion_plan_ladybug(conn, plan)
@@ -122,8 +122,8 @@ def test_ladybug_assertion_graph_and_paired_traversals(tmp_path: Path):
     while res2.has_next():
         rows2.append(tuple(res2.get_next()))
     assert rows2 == [
-        ("A0001", "C0001", "supports", "PMID:24088225"),
-        ("A0001", "C0002", "challenges", "PMID:27158000"),
+        ("A0001", "C0001", "supports", "Improved phasic alertness (claim-only).", "PMID:24088225"),
+        ("A0001", "C0002", "challenges", "No primary cognitive benefit in RCT.", "PMID:27158000"),
     ]
 
     # 3. Reverse lookup: changed Claim -> dependent Assertions

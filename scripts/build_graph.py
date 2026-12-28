@@ -96,6 +96,14 @@ def _validator():
     return mod
 
 
+def _assertion_graph():
+    p = Path(__file__).resolve().parent / "assertion_graph.py"
+    spec = importlib.util.spec_from_file_location("nf1_assertion_graph", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def load_inputs(root=ROOT, validate=True):
     root = Path(root)
     node_schemas = yaml.safe_load((SPECS / "node_schemas.yaml").read_text())["node_schemas"]
@@ -125,8 +133,10 @@ def load_inputs(root=ROOT, validate=True):
             for row in csv.DictReader(fh):
                 if row["name"].strip():
                     names[row["id"]] = row["name"].strip()
+    assertions = _assertion_graph().load_accepted_assertions(root / "assertions" / "accepted")
     return {"root": root, "node_schemas": node_schemas, "edge_types": edge_types, "claims": claims, "names": names,
-            "seeds": sorted((root / "knowledge-graph" / "seeds").glob("0*.cypher")), "counters": counter_floor(root)}
+            "seeds": sorted((root / "knowledge-graph" / "seeds").glob("0*.cypher")), "counters": counter_floor(root),
+            "assertions": assertions}
 
 
 def counter_floor(root):
@@ -218,9 +228,10 @@ def make_plan(inp):
     for (s, pred, o, pol), members in sorted(edges.items()):
         summary.append({"subject": s, "predicate": pred, "object": o, "polarity": pol, "slabel": entities[s], "olabel": entities[o],
                         "claim_ids": sorted(m[0] for m in members), "first_reported": min(m[1] for m in members)})
+    assertion_plan = _assertion_graph().make_assertion_plan(inp.get("assertions") or [])
     return {"entities": dict(sorted(entities.items())), "publications": dict(sorted(pubs.items())), "claims": claims,
             "edges": summary, "entity_labels": entity_labels, "edge_types": et, "names": inp["names"],
-            "counters": inp["counters"], "seed_files": inp["seeds"]}
+            "counters": inp["counters"], "seed_files": inp["seeds"], "assertion_plan": assertion_plan}
 
 
 # ---------------------------------------------------------------------------------------------------- database
@@ -312,6 +323,9 @@ def apply_plan(tx, plan):
         if spec.get("biolink_predicate") and pred not in LINK_TYPES:
             props = {"biolink_predicate": spec["biolink_predicate"], **(spec.get("qualifier_slots") or {})}
             run(f"MATCH ()-[r:{pred}]->() SET r += $props", props=props)
+    assertion_plan = plan.get("assertion_plan")
+    if assertion_plan and assertion_plan.get("nodes"):
+        rep["assertions"] = _assertion_graph().apply_assertion_plan_neo4j(tx, assertion_plan)
     return rep
 
 
@@ -350,9 +364,9 @@ def verify(tx, plan):
     add("a claim with no triple is on no edge", listed == with_triple)
     add("no duplicate entity id", _scalar(tx, "MATCH (n) WHERE n.id IS NOT NULL WITH n.id AS i, count(*) AS k WHERE k > 1 RETURN count(*)") == 0)
     add("no duplicate edge on (subject, type, object, polarity)", _scalar(
-        tx, "MATCH (a)-[e]->(b) WHERE type(e) <> 'HAS_SUBJECT' AND type(e) <> 'HAS_OBJECT' WITH a, b, type(e) AS t, e.result_polarity AS p, count(*) AS k WHERE k > 1 RETURN count(*)") == 0)
+        tx, "MATCH (a)-[e]->(b) WHERE NOT type(e) IN ['HAS_SUBJECT', 'HAS_OBJECT', 'CITES_CLAIM', 'SUPERSEDES'] WITH a, b, type(e) AS t, e.result_polarity AS p, count(*) AS k WHERE k > 1 RETURN count(*)") == 0)
     add("every edge between entities has a result_polarity", _scalar(
-        tx, "MATCH ()-[r]->() WHERE NOT type(r) IN ['HAS_SUBJECT', 'HAS_OBJECT', 'EXTRACTED_FROM'] AND r.result_polarity IS NULL RETURN count(r)") == 0)
+        tx, "MATCH ()-[r]->() WHERE NOT type(r) IN ['HAS_SUBJECT', 'HAS_OBJECT', 'EXTRACTED_FROM', 'CITES_CLAIM', 'SUPERSEDES'] AND r.result_polarity IS NULL RETURN count(r)") == 0)
     add("every entity node has an id", _scalar(tx, "MATCH (n) WHERE NOT n:Claim AND NOT n:Publication AND NOT n:Counter AND n.id IS NULL RETURN count(n)") == 0)
     ctr = {r["n"]: r["v"] for r in tx.run("MATCH (c:Counter) RETURN c.name AS n, c.value AS v").data()}
     add("counters at or above the highest id in the claim folders", all(ctr.get(k, -1) >= v for k, v in plan["counters"].items()), str(ctr))

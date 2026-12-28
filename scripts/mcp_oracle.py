@@ -19,13 +19,18 @@ WHAT:
         fallback when the FTS index is absent.
       - Neo4jBackend (optional): connects via NEO4J_URI and NEO4J_PASSWORD strictly from the
         environment (no defaults) and executes every query inside read-only execute_read transactions.
-  * Exposes 6 deterministic, read-only MCP tools returning strict JSON dicts (never prose):
+  * Exposes 11 deterministic, read-only MCP tools returning strict JSON dicts (never prose):
       1. resolve_entity(query, label=None, limit=10)
       2. search_claims(query, entity_curies=None, min_strength=None, as_of_year=None, limit=20)
       3. get_entity_neighborhood(curie, as_of_year=None, limit=25)
       4. find_paths(source_curie, target_curie, max_hops=3, limit=10)
       5. get_schema()
       6. run_cypher_readonly(query, limit=50)
+      7. list_assertions(verdict=None, status="accepted", limit=25)
+      8. get_assertion(assertion_id)
+      9. get_assertions_for_entity(entity_id)
+     10. get_dependent_assertions(claim_id)
+     11. search_claims_rrf(query, entities=None, rev="HEAD", limit=25)
 
 WHAT IT DELIBERATELY DOES NOT DO:
   * Never mutates LadybugDB, Neo4j, claim JSON files, seeds, or GitHub issues.
@@ -47,6 +52,7 @@ USAGE:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -63,6 +69,66 @@ SPECS_DIR = ROOT / "scientific-governance" / "scientific-claim-rules"
 DEFAULT_DB = ROOT / "knowledge-graph" / "nf1_kg.lbug"
 DEFAULT_CLAIMS_DIR = ROOT / "claims" / "accepted"
 SRI_NAME_RESOLVER_URL = "https://name-resolution-sri.renci.org/lookup"
+
+_ASSERTION_GRAPH_MOD: Any | None = None
+_GROUP_CLAIMS_MOD: Any | None = None
+
+_CYPHER_GET_ASSERTION = (
+    "MATCH (a:Assertion {id: $assertion_id}) "
+    "RETURN a.id AS assertion_id, a.question AS question, a.statement AS statement, "
+    "a.scope AS scope, a.verdict AS verdict, "
+    "a.independent_study_count AS independent_study_count, "
+    "a.status AS status, a.corpus_commit AS corpus_commit"
+)
+
+
+def _load_assertion_graph():
+    """Import scripts/assertion_graph.py without relying on sys.path."""
+    global _ASSERTION_GRAPH_MOD
+    if _ASSERTION_GRAPH_MOD is None:
+        p = Path(__file__).resolve().parent / "assertion_graph.py"
+        spec = importlib.util.spec_from_file_location("nf1_assertion_graph", p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _ASSERTION_GRAPH_MOD = mod
+    return _ASSERTION_GRAPH_MOD
+
+
+def _load_group_claims():
+    """Import scripts/group_claims.py without relying on sys.path."""
+    global _GROUP_CLAIMS_MOD
+    if _GROUP_CLAIMS_MOD is None:
+        p = Path(__file__).resolve().parent / "group_claims.py"
+        spec = importlib.util.spec_from_file_location("nf1_group_claims", p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _GROUP_CLAIMS_MOD = mod
+    return _GROUP_CLAIMS_MOD
+
+
+def _build_list_assertions_query(
+    verdict: str | None = None,
+    status: str | None = "accepted",
+) -> tuple[str, dict[str, Any]]:
+    """Build a parameterized Cypher query valid on both LadybugDB and Neo4j for listing Assertions."""
+    clauses: list[str] = []
+    params: dict[str, Any] = {}
+    if status is not None:
+        clauses.append("a.status = $status")
+        params["status"] = status
+    if verdict is not None:
+        clauses.append("a.verdict = $verdict")
+        params["verdict"] = verdict
+    where = ("WHERE " + " AND ".join(clauses) + " ") if clauses else ""
+    query = (
+        f"MATCH (a:Assertion) {where}"
+        "RETURN a.id AS assertion_id, a.question AS question, a.statement AS statement, "
+        "a.scope AS scope, a.verdict AS verdict, "
+        "a.independent_study_count AS independent_study_count, "
+        "a.status AS status, a.corpus_commit AS corpus_commit "
+        "ORDER BY a.id"
+    )
+    return query, params
 
 # Common NF1 domain abbreviations expanded during entity resolution
 ENTITY_SYNONYMS: dict[str, str] = {
@@ -293,6 +359,24 @@ class GraphBackend(Protocol):
 
     def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]:
         """Validate and execute a strictly read-only Cypher query, returning `{columns, rows, row_count, truncated}`."""
+        ...
+
+    def list_assertions(
+        self, verdict: str | None = None, status: str = "accepted", limit: int = 25
+    ) -> list[dict[str, Any]]:
+        """List Assertion nodes filtered by optional `verdict` and `status`."""
+        ...
+
+    def get_assertion(self, assertion_id: str) -> dict[str, Any]:
+        """Fetch one Assertion node and its cited Claim + Publication evidence."""
+        ...
+
+    def get_assertions_for_entity(self, entity_id: str) -> list[dict[str, Any]]:
+        """Find Assertions linked to `entity_id` via 2-hop CITES_CLAIM -> HAS_SUBJECT|HAS_OBJECT."""
+        ...
+
+    def get_dependent_assertions(self, claim_id: str) -> list[dict[str, Any]]:
+        """Reverse lookup: find Assertions citing `claim_id`."""
         ...
 
     def close(self) -> None:
@@ -656,13 +740,13 @@ class LadybugBackend:
         existing_nodes = self._existing_node_tables()
         existing_rels = self._existing_rel_tables()
         nodes_by_label: dict[str, int] = {}
-        for lbl in self.schema["all_node_labels"]:
+        for lbl in sorted(set(self.schema["all_node_labels"]) | {"Assertion"}):
             if lbl in existing_nodes:
                 n = int(self._single(f"MATCH (n:{lbl}) RETURN count(n)"))
                 if n:
                     nodes_by_label[lbl] = n
         edges_by_type: dict[str, int] = {}
-        for pred in sorted(set(self.schema["edge_types"]) | {"ASSOCIATED_WITH"}):
+        for pred in sorted(set(self.schema["edge_types"]) | {"ASSOCIATED_WITH", "CITES_CLAIM", "SUPERSEDES"}):
             if pred in existing_rels:
                 n = int(self._single(f"MATCH ()-[r:{pred}]->() RETURN count(r)"))
                 if n:
@@ -684,6 +768,54 @@ class LadybugBackend:
         truncated = len(rows_raw) > limit
         rows = [dict(zip(cols, r)) for r in rows_raw[:limit]]
         return {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated}
+
+    def list_assertions(
+        self, verdict: str | None = None, status: str = "accepted", limit: int = 25
+    ) -> list[dict[str, Any]]:
+        """List Assertion nodes in LadybugDB filtered by optional `verdict` and `status`."""
+        if "Assertion" not in self._existing_node_tables():
+            return []
+        q, params = _build_list_assertions_query(verdict=verdict, status=status)
+        return self._rows(q, params)[:limit]
+
+    def get_assertion(self, assertion_id: str) -> dict[str, Any]:
+        """Fetch an Assertion and its cited claims + source PMIDs via `CYPHER_ASSERTION_TO_SOURCES`."""
+        if "Assertion" not in self._existing_node_tables():
+            return {"found": False, "assertion_id": assertion_id, "assertion": None, "evidence_count": 0, "evidence": []}
+        rows = self._rows(_CYPHER_GET_ASSERTION, {"assertion_id": assertion_id})
+        if not rows:
+            return {"found": False, "assertion_id": assertion_id, "assertion": None, "evidence_count": 0, "evidence": []}
+        evidence: list[dict[str, Any]] = []
+        if "CITES_CLAIM" in self._existing_rel_tables():
+            ag = _load_assertion_graph()
+            for r in self._rows(ag.CYPHER_ASSERTION_TO_SOURCES, {"assertion_id": assertion_id}):
+                evidence.append({
+                    "claim_id": r["claim_id"],
+                    "role": r["role"],
+                    "contribution": r["contribution"],
+                    "pmid": _format_pmid(r["pmid"]),
+                })
+        return {
+            "found": True,
+            "assertion_id": assertion_id,
+            "assertion": rows[0],
+            "evidence_count": len(evidence),
+            "evidence": evidence,
+        }
+
+    def get_assertions_for_entity(self, entity_id: str) -> list[dict[str, Any]]:
+        """2-hop lookup from entity CURIE to Assertions via `CYPHER_ASSERTIONS_FOR_ENTITY`."""
+        if "Assertion" not in self._existing_node_tables() or "CITES_CLAIM" not in self._existing_rel_tables():
+            return []
+        ag = _load_assertion_graph()
+        return self._rows(ag.CYPHER_ASSERTIONS_FOR_ENTITY, {"entity_id": entity_id})
+
+    def get_dependent_assertions(self, claim_id: str) -> list[dict[str, Any]]:
+        """Reverse lookup from Claim ID to dependent Assertions via `CYPHER_DEPENDENT_ASSERTIONS_FOR_CLAIM`."""
+        if "Assertion" not in self._existing_node_tables() or "CITES_CLAIM" not in self._existing_rel_tables():
+            return []
+        ag = _load_assertion_graph()
+        return self._rows(ag.CYPHER_DEPENDENT_ASSERTIONS_FOR_CLAIM, {"claim_id": claim_id})
 
     def close(self) -> None:
         """Close the LadybugDB connection and database handle."""
@@ -960,6 +1092,46 @@ class Neo4jBackend:
         cols = list(rows[0].keys()) if rows else []
         return {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated}
 
+    def list_assertions(
+        self, verdict: str | None = None, status: str = "accepted", limit: int = 25
+    ) -> list[dict[str, Any]]:
+        """List Assertion nodes in Neo4j filtered by optional `verdict` and `status` via `execute_read()`."""
+        q, params = _build_list_assertions_query(verdict=verdict, status=status)
+        return self._read(q, params)[:limit]
+
+    def get_assertion(self, assertion_id: str) -> dict[str, Any]:
+        """Fetch an Assertion and its cited claims + source PMIDs via `CYPHER_ASSERTION_TO_SOURCES`."""
+        rows = self._read(_CYPHER_GET_ASSERTION, {"assertion_id": assertion_id})
+        if not rows:
+            return {"found": False, "assertion_id": assertion_id, "assertion": None, "evidence_count": 0, "evidence": []}
+        ag = _load_assertion_graph()
+        evidence = [
+            {
+                "claim_id": r["claim_id"],
+                "role": r["role"],
+                "contribution": r["contribution"],
+                "pmid": _format_pmid(r["pmid"]),
+            }
+            for r in self._read(ag.CYPHER_ASSERTION_TO_SOURCES, {"assertion_id": assertion_id})
+        ]
+        return {
+            "found": True,
+            "assertion_id": assertion_id,
+            "assertion": rows[0],
+            "evidence_count": len(evidence),
+            "evidence": evidence,
+        }
+
+    def get_assertions_for_entity(self, entity_id: str) -> list[dict[str, Any]]:
+        """2-hop lookup from entity CURIE to Assertions via `CYPHER_ASSERTIONS_FOR_ENTITY`."""
+        ag = _load_assertion_graph()
+        return self._read(ag.CYPHER_ASSERTIONS_FOR_ENTITY, {"entity_id": entity_id})
+
+    def get_dependent_assertions(self, claim_id: str) -> list[dict[str, Any]]:
+        """Reverse lookup from Claim ID to dependent Assertions via `CYPHER_DEPENDENT_ASSERTIONS_FOR_CLAIM`."""
+        ag = _load_assertion_graph()
+        return self._read(ag.CYPHER_DEPENDENT_ASSERTIONS_FOR_CLAIM, {"claim_id": claim_id})
+
     def close(self) -> None:
         """Close the Neo4j driver if this adapter owns it."""
         if self._owns_driver:
@@ -977,11 +1149,13 @@ class NF1OracleService:
         backend: GraphBackend,
         schema: dict[str, Any],
         claims_dir: Path | None = DEFAULT_CLAIMS_DIR,
+        root: Path = ROOT,
     ):
         """Initialize the oracle service with a read-only `GraphBackend`, governance schema, and optional claims dir."""
         self.backend = backend
         self.schema = schema
         self.claims_dir = Path(claims_dir) if claims_dir and Path(claims_dir).is_dir() else None
+        self.root = Path(root)
 
     def resolve_entity(
         self,
@@ -1162,12 +1336,100 @@ class NF1OracleService:
         lim = max(1, min(int(limit), 200))
         return self.backend.run_cypher_readonly(query=query, limit=lim)
 
+    def list_assertions(
+        self, verdict: str | None = None, status: str = "accepted", limit: int = 25
+    ) -> dict[str, Any]:
+        """List Assertions filtered by optional `verdict` and `status` (`limit` clamped to `1..100`)."""
+        lim = max(1, min(int(limit), 100))
+        rows = self.backend.list_assertions(verdict=verdict, status=status, limit=lim)
+        return {
+            "filters": {"verdict": verdict, "status": status},
+            "count": len(rows),
+            "assertions": rows,
+        }
+
+    def get_assertion(self, assertion_id: str) -> dict[str, Any]:
+        """Return one Assertion's properties plus cited claims (`role`, `contribution`, `pmid`)."""
+        return self.backend.get_assertion(assertion_id=assertion_id)
+
+    def get_assertions_for_entity(self, entity_id: str) -> dict[str, Any]:
+        """Return Assertions linked to `entity_id` via 2-hop CITES_CLAIM -> HAS_SUBJECT|HAS_OBJECT."""
+        rows = self.backend.get_assertions_for_entity(entity_id=entity_id)
+        return {
+            "entity_id": entity_id,
+            "count": len(rows),
+            "assertion_ids": sorted({r["assertion_id"] for r in rows}),
+            "assertions": rows,
+        }
+
+    def get_dependent_assertions(self, claim_id: str) -> dict[str, Any]:
+        """Reverse lookup: return Assertions citing `claim_id`."""
+        rows = self.backend.get_dependent_assertions(claim_id=claim_id)
+        return {
+            "claim_id": claim_id,
+            "count": len(rows),
+            "assertions": rows,
+        }
+
+    def search_claims_rrf(
+        self,
+        query: str,
+        entities: list[str] | None = None,
+        rev: str = "HEAD",
+        limit: int = 25,
+    ) -> dict[str, Any]:
+        """Run H8 fused lexical + semantic + graph PPR + entity/sibling RRF search via `group_claims.search()`."""
+        lim = max(1, min(int(limit), 100))
+        gc = _load_group_claims()
+        explicit = list(entities or [])
+        if not gc.tokens(query):
+            return {
+                "query": query,
+                "entities": explicit,
+                "rev": rev,
+                "revision": None,
+                "total": 0,
+                "count": 0,
+                "grounded_entities": [],
+                "grounding_gaps": [],
+                "claims": [],
+            }
+        commit, records = gc.load(rev, root=self.root)
+        corpus = gc.Corpus(records)
+        found, signals = gc.search(
+            corpus,
+            query,
+            commit,
+            explicit_entities=tuple(explicit),
+            root=self.root,
+        )
+        page = found[:lim]
+        return {
+            "query": query,
+            "entities": explicit,
+            "rev": rev,
+            "revision": commit,
+            "total": len(found),
+            "count": len(page),
+            "grounded_entities": signals.get("grounded_entities", []),
+            "grounding_gaps": signals.get("grounding_gaps", [])[:50],
+            "claims": [
+                {
+                    "claim_id": cid,
+                    "paper": corpus.paper(cid),
+                    "why": why,
+                    "claim_text": corpus.records[cid].get("claim_text"),
+                }
+                for cid, why in page
+            ],
+        }
+
 
 # --------------------------------------------------------------------------------------
 # FastMCP Server Registration
 # --------------------------------------------------------------------------------------
 def create_mcp_server(service: NF1OracleService):
-    """Build and return a FastMCP server exposing all 6 read-only NF1 oracle tools."""
+    """Build and return a FastMCP server exposing all 11 read-only NF1 oracle tools."""
     try:
         from mcp.server.fastmcp import FastMCP
     except ImportError as exc:
@@ -1240,6 +1502,40 @@ def create_mcp_server(service: NF1OracleService):
         """Execute a strictly read-only Cypher query against the active graph backend with a row cap (rejects all write/DDL clauses)."""
         return service.run_cypher_readonly(query=query, limit=limit)
 
+    @mcp.tool()
+    def list_assertions(
+        verdict: str | None = None,
+        status: str = "accepted",
+        limit: int = 25,
+    ) -> dict[str, Any]:
+        """List curated NF1 Assertions filtered by optional verdict and status."""
+        return service.list_assertions(verdict=verdict, status=status, limit=limit)
+
+    @mcp.tool()
+    def get_assertion(assertion_id: str) -> dict[str, Any]:
+        """Return one Assertion's properties plus its cited claims with role, contribution, and source PMID."""
+        return service.get_assertion(assertion_id=assertion_id)
+
+    @mcp.tool()
+    def get_assertions_for_entity(entity_id: str) -> dict[str, Any]:
+        """Return Assertions linked to an entity CURIE via 2-hop CITES_CLAIM -> HAS_SUBJECT|HAS_OBJECT (covers claim-only claims)."""
+        return service.get_assertions_for_entity(entity_id=entity_id)
+
+    @mcp.tool()
+    def get_dependent_assertions(claim_id: str) -> dict[str, Any]:
+        """Reverse lookup: return all Assertions that cite a given Claim ID."""
+        return service.get_dependent_assertions(claim_id=claim_id)
+
+    @mcp.tool()
+    def search_claims_rrf(
+        query: str,
+        entities: list[str] | None = None,
+        rev: str = "HEAD",
+        limit: int = 25,
+    ) -> dict[str, Any]:
+        """Search accepted claims with H8 fused lexical + semantic + graph PPR + grounded entity/sibling RRF retrieval."""
+        return service.search_claims_rrf(query=query, entities=entities, rev=rev, limit=limit)
+
     return mcp
 
 
@@ -1258,7 +1554,7 @@ def build_service(
         adapter = Neo4jBackend(schema=schema)
     else:
         raise ValueError(f"Unsupported backend: {backend!r} (choose 'ladybug' or 'neo4j')")
-    return NF1OracleService(backend=adapter, schema=schema, claims_dir=claims_dir)
+    return NF1OracleService(backend=adapter, schema=schema, claims_dir=claims_dir, root=root)
 
 
 def main(argv: list[str] | None = None) -> int:

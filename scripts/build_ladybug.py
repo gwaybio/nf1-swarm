@@ -98,6 +98,15 @@ def _load_build_graph():
     return mod
 
 
+def _load_assertion_graph():
+    """Import scripts/assertion_graph.py without relying on sys.path."""
+    p = Path(__file__).resolve().parent / "assertion_graph.py"
+    spec = importlib.util.spec_from_file_location("nf1_assertion_graph", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def _require_ladybug():
     try:
         import ladybug as lb
@@ -357,6 +366,14 @@ def apply_plan(conn, plan: dict, inp: dict, layout: dict, csv_dir: Path, bg) -> 
             params[k] = v
         conn.execute(f"MATCH ()-[r:{pred}]->() SET " + ", ".join(sets), params)
 
+    # 10. Load accepted Assertions (H6: Assertion nodes + CITES_CLAIM + SUPERSEDES edges)
+    ag = _load_assertion_graph()
+    assertion_plan = plan.get("assertion_plan")
+    if assertion_plan is None:
+        assertions = ag.load_accepted_assertions(Path(inp["root"]) / "assertions" / "accepted")
+        assertion_plan = ag.make_assertion_plan(assertions)
+    rep["assertions"] = ag.apply_assertion_plan_ladybug(conn, assertion_plan)
+
     return rep
 
 
@@ -526,20 +543,48 @@ def canonical(conn, layout: dict) -> dict[str, list[str]]:
     for r in _rows(conn, "MATCH (c:Claim)-[:VALIDATED_IN]->(e) RETURN c.claim_id AS cid, label(e) AS el, e.id AS eid"):
         rels.append(j(["Claim", r["cid"], "VALIDATED_IN", {}, r["el"], r["eid"]]))
 
+    # Layer 3 Assertion nodes & edges (when present)
+    tables = _rows(conn, "CALL show_tables() RETURN name, type")
+    existing_node_tables = {t["name"] for t in tables if t["type"] == "NODE"}
+    existing_rel_tables = {t["name"] for t in tables if t["type"] == "REL"}
+    if "Assertion" in existing_node_tables:
+        a_cols = ("id", "question", "statement", "scope", "verdict", "independent_study_count", "status", "corpus_commit")
+        ret = ", ".join(f"a.{c} AS {c}" for c in a_cols)
+        for row in _rows(conn, f"MATCH (a:Assertion) RETURN {ret}"):
+            props = {k: v for k, v in row.items() if v is not None}
+            nodes.append(j([["Assertion"], props]))
+    if "CITES_CLAIM" in existing_rel_tables:
+        for r in _rows(
+            conn,
+            "MATCH (a:Assertion)-[e:CITES_CLAIM]->(c:Claim) "
+            "RETURN a.id AS aid, e.role AS role, e.contribution AS contribution, c.claim_id AS cid",
+        ):
+            ep = {"role": r["role"], "contribution": r["contribution"]}
+            rels.append(j(["Assertion", r["aid"], "CITES_CLAIM", ep, "Claim", r["cid"]]))
+    if "SUPERSEDES" in existing_rel_tables:
+        for r in _rows(conn, "MATCH (a:Assertion)-[:SUPERSEDES]->(b:Assertion) RETURN a.id AS aid, b.id AS bid"):
+            rels.append(j(["Assertion", r["aid"], "SUPERSEDES", {}, "Assertion", r["bid"]]))
+
     return {"nodes": sorted(nodes), "rels": sorted(rels)}
 
 
 def counts(conn, layout: dict) -> dict:
+    tables = _rows(conn, "CALL show_tables() RETURN name, type")
+    existing_node_tables = {t["name"] for t in tables if t["type"] == "NODE"}
+    existing_rel_tables = {t["name"] for t in tables if t["type"] == "REL"}
+
     by_label = {}
     total_nodes = 0
-    for lbl in sorted(layout["node_cols"]):
+    node_labels = sorted(set(layout["node_cols"]) | ({"Assertion"} & existing_node_tables))
+    for lbl in node_labels:
         n = _single(conn, f"MATCH (n:{lbl}) RETURN count(n)")
         if n:
             by_label[lbl] = n
             total_nodes += n
     by_rel = {}
     total_edges = 0
-    for pred in sorted(layout["rel_tables"]):
+    rel_names = sorted(set(layout["rel_tables"]) | ({"CITES_CLAIM", "SUPERSEDES"} & existing_rel_tables))
+    for pred in rel_names:
         n = _single(conn, f"MATCH ()-[r:{pred}]->() RETURN count(r)")
         if n:
             by_rel[pred] = n

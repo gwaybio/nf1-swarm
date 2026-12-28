@@ -101,7 +101,7 @@ def apply_assertion_plan_ladybug(conn, plan: dict) -> dict[str, int]:
         )
     for e in plan["cites_edges"]:
         conn.execute(
-            "MATCH (a:Assertion {id: $assertion_id}), (c:Claim {id: $claim_id}) "
+            "MATCH (a:Assertion {id: $assertion_id}), (c:Claim {claim_id: $claim_id}) "
             "CREATE (a)-[:CITES_CLAIM {role: $role, contribution: $contribution}]->(c)",
             e,
         )
@@ -134,7 +134,7 @@ def apply_assertion_plan_neo4j(tx, plan: dict) -> dict[str, int]:
     if plan["cites_edges"]:
         tx.run(
             "UNWIND $rows AS row "
-            "MATCH (a:Assertion {id: row.assertion_id}), (c:Claim {id: row.claim_id}) "
+            "MATCH (a:Assertion {id: row.assertion_id}), (c:Claim {claim_id: row.claim_id}) "
             "CREATE (a)-[:CITES_CLAIM {role: row.role, contribution: row.contribution}]->(c)",
             rows=plan["cites_edges"],
         )
@@ -156,18 +156,19 @@ def apply_assertion_plan_neo4j(tx, plan: dict) -> dict[str, int]:
 CYPHER_ASSERTIONS_FOR_ENTITY = (
     "MATCH (a:Assertion)-[r:CITES_CLAIM]->(c:Claim)-[:HAS_SUBJECT|HAS_OBJECT]->(e {id: $entity_id}) "
     "RETURN DISTINCT a.id AS assertion_id, a.verdict AS verdict, a.status AS status, "
-    "c.id AS claim_id, r.role AS role "
-    "ORDER BY a.id, c.id"
+    "c.claim_id AS claim_id, r.role AS role "
+    "ORDER BY a.id, c.claim_id"
 )
 
 CYPHER_ASSERTION_TO_SOURCES = (
     "MATCH (a:Assertion {id: $assertion_id})-[r:CITES_CLAIM]->(c:Claim)-[:EXTRACTED_FROM]->(p:Publication) "
-    "RETURN a.id AS assertion_id, c.id AS claim_id, r.role AS role, p.pmid AS pmid "
-    "ORDER BY c.id"
+    "RETURN a.id AS assertion_id, c.claim_id AS claim_id, r.role AS role, "
+    "r.contribution AS contribution, p.pmid AS pmid "
+    "ORDER BY c.claim_id"
 )
 
 CYPHER_DEPENDENT_ASSERTIONS_FOR_CLAIM = (
-    "MATCH (a:Assertion)-[r:CITES_CLAIM]->(c:Claim {id: $claim_id}) "
+    "MATCH (a:Assertion)-[r:CITES_CLAIM]->(c:Claim {claim_id: $claim_id}) "
     "RETURN a.id AS assertion_id, a.verdict AS verdict, a.status AS status, r.role AS role "
     "ORDER BY a.id"
 )
