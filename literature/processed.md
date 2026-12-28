@@ -4187,3 +4187,4 @@
 | Bekiesińska-Figatowska et al. (2025) — Pol J Radiol | 41584556 | 4 | 2026-12-27 | 32b3d97d, a32e0b6f, b27ac8de, 838e72ab |
 | Fuentes Bolanos et al. (2026) Cancer | 41457435 | 2 | 2026-12-27 | 4bbd9e76, 4615c4ca |
 | Ates K, Ozturk M, Esener Z et al. (2025) Mol Syndromol | 41496802 | 3 | 2026-12-27 | 747af592, 3974845f, fabb5433 |
+| Kamgar et al. (2026) Cancer Res | 41134578 | 9 | 2026-12-27 | 627c0dad, 15e44158, e986b156, afc7378e, a0c00ecf, c7c2e7e8, 8f630374, c82cbde7, 3e96a238 |
