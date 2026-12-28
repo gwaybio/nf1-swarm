@@ -14,7 +14,32 @@
   "source_tier": "primary",
   "source_quote": "Given the known association of neurofibromatosis with pheochromocytoma, a biochemical workup was pursued and confirmed this diagnosis. The patient underwent a laparoscopic adrenalectomy, with gross pathological exams revealing two tumor nodules and with a histological exam revealing an intermixed “cancer to cancer metastasis” involving pheochromocytoma and sarcoma, consistent with MPNST( Figure 2).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "Neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "name": "Pheochromocytoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "name": "Pheochromocytoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "Malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,14 +48,21 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "adrenal gland",
+  "tissue_id": "UBERON:0002369",
   "assay": "biochemical workup and histological examination",
-  "notes": "Case report (n=1; 40-year-old woman with NF1). Laparoscopic adrenalectomy showed two left adrenal gland tumor nodules with an intermixed collision tumor of pheochromocytoma and MPNST (Figure 2).",
+  "notes": "Case report (n=1; 40-year-old woman with NF1). Laparoscopic adrenalectomy showed two left adrenal gland tumor nodules with an intermixed collision tumor of pheochromocytoma and MPNST (Figure 2). | Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (MONDO:0018975, MONDO:0008233, MONDO:0017827), EBI OLS4 / identifier_lookups (HP:0002666, NCBITaxon:9606, UBERON:0002369, ECO:0000180). assay_id left null (composite biochemical + histological workup). Claim-only (semantic_triple: null): intermixed cancer-to-cancer metastasis (MPNST metastasizing into pheochromocytoma) has no fitting Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check (MONDO:0018975|MONDO:0008233, MONDO:0018975|HP:0002666): 0 matches returned.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
