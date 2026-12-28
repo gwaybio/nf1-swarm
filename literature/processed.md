@@ -4356,3 +4356,4 @@
 | Wang Y et al. (2023) — Medicine (Baltimore) | 37478251 | 2 | 2026-12-27 | pending_acc147b7, pending_9804b208 |
 | Kessler T, Schrimpf D, Doerner L et al. (2023) — Clin Cancer Res | 37494539 | 5 | 2026-12-27 | 7b7211be, 42fd9ab6, 78d46180, ac5ffb57, 654061e4 |
 | Shah et al. (2023) Ann Med Surg (Lond) | 37363496 | 3 | 2026-12-27 | b8402510, 4b15dc5d, 264350c9 |
+| Kenanidis E et al. (2023) Cureus | 37398794 | 5 | 2026-12-27 | pending_d9458806, pending_fb986c72, pending_d2bb86f8, pending_eb13d544, pending_4603f335 |
