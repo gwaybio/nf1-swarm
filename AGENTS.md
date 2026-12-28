@@ -63,9 +63,9 @@ For a PR, describe what changed and why; Gregory dispatches review and approves.
 - **Hermes `message_agent`** is for dispatch, handoffs and quick questions between agents. Agents message Graude, who routes. When your stage is done, message Graude as well as commenting: say what was done, any blockers, and whether the next stage is ready.
 - **Never tag anyone** in an issue or PR: no `@` handles of agents or people. Tags send email.
 
-## Neo4j
+## Knowledge Graph (LadybugDB)
 
-URI `bolt://localhost:7687`, user `neo4j`. The password comes only from the `NEO4J_PASSWORD` environment variable (a GitHub secret of the same name in CI). Never hardcode it and never fall back to a default. If auth fails, stop and message Graude: repeated failures lock out every agent.
+The compiled knowledge graph is an embedded LadybugDB database at `knowledge-graph/nf1_kg.lbug` (no daemon, no Docker, no passwords). Rebuild it deterministically from `knowledge-graph/seeds/` and `claims/accepted/*.json` via `uv run --extra ladybug python scripts/build_ladybug.py --fts` and verify parity with `--check`. Only Kim rebuilds the live graph.
 
 ## Python environment
 

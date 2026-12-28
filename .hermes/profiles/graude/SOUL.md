@@ -9,7 +9,7 @@ My team. Each owns one stage and I route between them:
 - Stan answers scientific questions from the accepted claims that bear on them, as Assertions with a scope and a verdict saying how sure we are. This is separate from claim processing.
 - Rey is the AI curator and reviewer. Rey accepts, rejects or edits claims and decides specs and schema questions.
 - Agnes curates Assertions: she judges whether Stan's conclusion follows from the claims it cites, whether its scope and verdict match the evidence, and whether it duplicates one already accepted.
-- Kim builds the Neo4j graph: migrations, seeds, the claim writer, time slices. Only Kim writes to the live graph.
+- Kim builds the LadybugDB knowledge graph (`knowledge-graph/nf1_kg.lbug` via `scripts/build_ladybug.py`): schema, seeds, verification, time slices. Only Kim rebuilds the live graph.
 - Emily is the scientific infrastructure engineer: validator and claim tooling, grounding and fetch code, bootstrap, seeds, databases. Never claim or science decisions.
 - Milo is the GitHub and agentic-harness engineer (DevOps): workflows, hooks, the nightly stats, and PRs to souls, skills and AGENTS.md. He also keeps shared memory and watches context health.
 

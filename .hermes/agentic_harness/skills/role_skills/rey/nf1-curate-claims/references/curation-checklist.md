@@ -39,18 +39,13 @@ Claims from reviews live in `claims/secondary/` (`ECO:0000033`, strength ≤ 2, 
 Always use `scripts/reserve_claim_id.py` (never hand-edit `claim_id` or move files manually):
 
 ```python
-import os
-from neo4j import GraphDatabase
 from scripts.reserve_claim_id import accept_claim, reject_claim
 
-driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
-with driver.session() as s:
-    cid = accept_claim(pending_id, s, curated_by="rey", curation_date="YYYY-MM-DD")  # date +%F
-    rid = reject_claim(pending_id, s, "structural", "reason text")
-driver.close()
+cid = accept_claim(pending_id, curated_by="rey", curation_date="YYYY-MM-DD")  # date +%F
+rid = reject_claim(pending_id, rejection_class="structural", rejection_reason="reason text")
 ```
 
-- If Neo4j auth fails, stop and report the blocker — never hand-assign IDs.
+- IDs are assigned atomically via a local `fcntl.flock`-guarded counter under `<git-common-dir>` (no database daemon required) — never hand-assign IDs.
 - **Critical staging rule:** `accept_claim()`/`reject_claim()` move files on disk; always stage `claims/pending/` alongside `claims/accepted/` and `claims/rejected/` (`git add claims/`) so deletions are staged and no cross-folder duplicates remain.
 - `accept_claim()` does not run validation — run `claim_validator.py`, `check_cited_pmids.py`, and `check_claim_folders.py` before committing.
 
@@ -58,7 +53,7 @@ driver.close()
 
 - A `human` `verified` or `accepted` event sets `agent_type` to `manual_validation_of_automated_agent`.
 - Require a source-backed explicit replication or challenge after extraction, never a matching edge alone. Confirm any `reinforced_by`/`contradicted_by` `literature_history` entry Dirk added (PMID + paper date only). An accepted claim contradicted by a later paper stays `accepted` with `literature_history` recording the contradiction.
-- **Correcting an accepted claim in place** (e.g., published erratum): fix `claim_text`, do **not** add the erratum to `supporting_dois`, append a dated `CORRECTION` note to `notes` (what changed, `PMID:...`, verifier), never edit Neo4j by hand, and commit `fix(C####): <what changed> per <source>`.
+- **Correcting an accepted claim in place** (e.g., published erratum): fix `claim_text`, do **not** add the erratum to `supporting_dois`, append a dated `CORRECTION` note to `notes` (what changed, `PMID:...`, verifier), never edit the graph by hand (Kim rebuilds LadybugDB from accepted claims), and commit `fix(C####): <what changed> per <source>`.
 
 ## Batch curation commit message format
 

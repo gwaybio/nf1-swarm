@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Approval checker — PROTECTED (human-owned).
 
-Captures or checks the graph state against approval snapshots.
+Captures or checks the compiled LadybugDB graph state against approval snapshots.
 
 Usage:
-    uv run python approval_checker.py --capture --output \
+    uv run --extra ladybug python approval_checker.py --capture --output \
         scientific-governance/approved-graph-snapshots/snapshot_YYYYMMDD.json
-    uv run python approval_checker.py --capture   # print JSON to stdout (does not touch any file)
-    uv run python approval_checker.py --check
-    uv run python approval_checker.py             # just run assertions
+    uv run --extra ladybug python approval_checker.py --capture   # print JSON to stdout (does not touch any file)
+    uv run --extra ladybug python approval_checker.py --check
+    uv run --extra ladybug python approval_checker.py --db /path/to/nf1_kg.lbug --check
+    uv run --extra ladybug python approval_checker.py             # just run assertions
 
 Prefer --output over shell redirection: `--capture > snapshot.json` truncates an existing
 snapshot before the checker runs, so a failed capture would destroy it. --output writes a
@@ -25,34 +26,46 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).parent.parent.parent
 ASSERTIONS_PATH = REPO_ROOT / "scientific-governance" / "required-graph-assertions" / "graph_assertions" / "seed_state.yaml"
 APPROVED_DIR = REPO_ROOT / "scientific-governance" / "approved-graph-snapshots"
+DEFAULT_DB_PATH = REPO_ROOT / "knowledge-graph" / "nf1_kg.lbug"
 
 
-def get_driver():
-    uri, password = os.environ.get("NEO4J_URI"), os.environ.get("NEO4J_PASSWORD")
-    if not uri or not password:
-        missing = " and ".join(v for v, x in (("NEO4J_URI", uri), ("NEO4J_PASSWORD", password)) if not x)
-        print(f"WARNING: {missing} not set in the environment (no default): not connecting.", file=sys.stderr)
+def resolve_db_path(db_path: Path | None = None) -> Path:
+    if db_path is not None:
+        return Path(db_path)
+    env_path = os.environ.get("NF1_LADYBUG_PATH")
+    if env_path:
+        return Path(env_path)
+    return DEFAULT_DB_PATH
+
+
+def get_connection(db_path: Path | None = None):
+    path = resolve_db_path(db_path)
+    if not path.exists():
+        print(f"WARNING: LadybugDB database not found at {path}: not connecting.", file=sys.stderr)
         return None
     try:
-        from neo4j import GraphDatabase
-        return GraphDatabase.driver(uri, auth=("neo4j", password))
+        import ladybug as lb
+        db = lb.Database(str(path), read_only=True)
+        conn = lb.Connection(db)
+        return db, conn
     except Exception as e:
-        print(f"WARNING: Neo4j unavailable: {e}")
+        print(f"WARNING: LadybugDB unavailable: {e}", file=sys.stderr)
         return None
 
 
-def run_assertions(driver):
+def run_assertions(conn):
     spec = yaml.safe_load(ASSERTIONS_PATH.read_text())
     results = {}
-    with driver.session() as session:
-        for a in spec["assertions"]:
-            count = session.run(a["cypher"]).single()["n"]
-            results[a["id"]] = {
-                "description": a["description"],
-                "count": count,
-                "expected_min": a["expected_min"],
-                "passed": count >= a["expected_min"],
-            }
+    for a in spec["assertions"]:
+        res = conn.execute(a["cypher"])
+        row = res.get_next()
+        count = row[0] if row is not None else 0
+        results[a["id"]] = {
+            "description": a["description"],
+            "count": count,
+            "expected_min": a["expected_min"],
+            "passed": count >= a["expected_min"],
+        }
     return results
 
 
@@ -83,24 +96,32 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--db", type=Path, default=None, metavar="PATH",
+                        help="path to LadybugDB file (default: $NF1_LADYBUG_PATH or knowledge-graph/nf1_kg.lbug)")
     parser.add_argument("--output", type=Path, metavar="PATH",
                         help="with --capture: atomically write the snapshot to PATH instead of stdout")
     args = parser.parse_args()
     if args.output and not args.capture:
         parser.error("--output requires --capture")
 
-    driver = get_driver()
-    if driver is None:
+    handle = get_connection(args.db)
+    if handle is None:
         if args.capture:
             # A skipped capture must never look like a successful one: callers redirect
             # stdout into a snapshot file, so say nothing on stdout and fail.
-            print("ERROR: cannot capture a snapshot — Neo4j is not running.", file=sys.stderr)
+            print("ERROR: cannot capture a snapshot — LadybugDB is unavailable.", file=sys.stderr)
             return 2
-        print("Skipping approval checks (Neo4j not running).")
+        print("Skipping approval checks (LadybugDB unavailable).")
         return 0
 
-    results = run_assertions(driver)
-    driver.close()
+    db, conn = handle
+    try:
+        results = run_assertions(conn)
+    finally:
+        if hasattr(conn, "close"):
+            conn.close()
+        if hasattr(db, "close"):
+            db.close()
 
     if args.capture:
         if args.output:

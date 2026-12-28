@@ -7,7 +7,7 @@
 #   Layer 1: (Entity) -[:PREDICATE {claim_ids, biolink_predicate, ...}]-> (Entity)
 #   Layer 2: (Claim) -[:HAS_SUBJECT]-> (Entity), (Claim) -[:HAS_OBJECT]-> (Entity)
 #
-# Neo4j labels are short uppercase for Cypher readability.
+# Graph edge labels are short uppercase for Cypher readability.
 # Each edge carries a biolink_predicate property for Translator/RTX-KG2 interop.
 #
 # Coalescing key: (subject_id, predicate, object_id, result_polarity).
@@ -164,7 +164,7 @@ retired_edges:
       rejected: EXEMPT  # already rejected; re-grounding (migration 008) will fix
 
 # --- Edge properties ---
-# These properties are written on Layer 1 direct edges in Neo4j.
+# These properties are written on Layer 1 direct edges in the LadybugDB graph.
 edge_properties:
 
   result_polarity:
@@ -200,7 +200,7 @@ edge_properties:
     maintained_by: stan
 
 # --- Predicate mapping table ---
-# Neo4j label → Biolink predicate mapping for validator and migration scripts.
+# Graph edge label → Biolink predicate mapping for validator and graph builder scripts.
 # Each entry is EITHER a string (simple mapping) or an object (qualified mapping).
 # bmt CI check validates every biolink_predicate value and qualifier value.
 # Qualifiers live here, NOT in claim JSON — Kim writes them at graph-write time.

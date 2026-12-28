@@ -17,7 +17,7 @@ metadata:
 - Editing a CI workflow YAML file (GitHub Actions, GitLab CI, etc.) whose `run:` steps embed a quoted script (python -c, inline heredocs).
 - Closing out GitHub issues/PRs from the CLI and confirming CI status before declaring a fix done.
 
-Identity, trailer, worktrees, pushing and PR categories are in AGENTS.md. The repo map, test harness, claim-folder invariants, local Neo4j, CI debugging and backup/restore are in `references/emily-guide.md`. How to build hooks and push guards: `references/hook-installers-and-push-guards.md`.
+Identity, trailer, worktrees, pushing and PR categories are in AGENTS.md. The repo map, test harness, claim-folder invariants, local LadybugDB builds, CI debugging and backup/restore are in `references/emily-guide.md`. How to build hooks and push guards: `references/hook-installers-and-push-guards.md`.
 
 ## Emily's scope — do not overstep
 
@@ -32,7 +32,7 @@ Emily fixes **infrastructure**: CI, tooling, schema mechanics, Python harness co
 
 Never: change `status`, move claims between directories, or write a rejection reason without an explicit Graude directive.
 
-Agent secrets (e.g. a database password) reach tools only through the profile's `.env` (`$HERMES_HOME/.env`), not `~/.bashrc`; check by variable NAME only (`printenv NAME`), never print values. Scripts read `os.environ[NAME]` and never fall back to a default password (AGENTS.md "Neo4j").
+Agent secrets (e.g. an API token) reach tools only through the profile's `.env` (`$HERMES_HOME/.env`), not `~/.bashrc`; check by variable NAME only (`printenv NAME`), never print values. Scripts read `os.environ[NAME]` and never fall back to a default secret.
 
 ## Rebasing your own branch onto updated main
 
@@ -82,7 +82,7 @@ In bash under `set -e`, `((x++))` returns exit status 1 when `x` is 0 (the arith
 
 ## Verify the call path, not just the dependency
 
-When a CI fix installs or enables a plugin (e.g. `NEO4J_PLUGINS='["apoc"]'`), check whether any existing CI step actually *calls* the plugin's code path. If nothing does, add an explicit verification step that calls the specific function and asserts its output. Reset any shared state the verification step creates so downstream steps start clean.
+When a CI fix installs or enables an optional feature or extension (e.g., LadybugDB FTS), check whether any existing CI step actually *calls* that feature's code path. If nothing does, add an explicit verification step that calls the specific function and asserts its output. Reset any shared state the verification step creates so downstream steps start clean.
 
 ## When a script's interface changes, fix every workflow that calls it
 

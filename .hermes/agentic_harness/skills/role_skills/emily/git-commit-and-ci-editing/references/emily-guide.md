@@ -41,14 +41,14 @@ cd ~/repos/nf1-swarm
 uv run bash scientific-governance/claim-validation-harness/run_tests.sh
 ```
 
-**You must prefix with `uv run`** (or activate the venv first) — the script
-itself calls bare `python3`, which won't have `neo4j`/`jsonschema`/`pyyaml`
-installed unless you're inside the uv-managed venv.
+**You must prefix with `uv run --extra ladybug`** (or activate the venv first) — the script
+itself calls `uv run python`, and `approval_checker.py` needs `ladybug` (plus `jsonschema`/`pyyaml`
+from the uv-managed venv).
 
-`run_tests.sh` runs both steps (claim validator, then graph assertions), counts
-each as passed or failed independently, and exits non-zero if either failed. The
-graph-assertions step skips with a pass when Neo4j is not running. CI calls the two
-scripts directly rather than through `run_tests.sh`.
+`run_tests.sh` runs claim validation, assertion validation, and graph assertions, counting
+each as passed or failed independently, and exits non-zero if any failed. The
+graph-assertions step skips with a pass when the compiled `.lbug` file is absent or
+`ladybug` is unavailable. CI calls the scripts directly rather than through `run_tests.sh`.
 
 ## Claim folder invariants
 
@@ -56,23 +56,13 @@ scripts directly rather than through `run_tests.sh`.
 and in only one folder. The rules and the reason are in `claims/README.md`. Tests:
 `uv run --extra dev pytest tests -q`.
 
-## Local Neo4j for testing
+## Local LadybugDB for testing
 
 ```bash
-sudo systemctl start neo4j      # community 5.26, APOC + GDS already installed
-# bolt://localhost:7687, neo4j/<password from secrets>
-uv run python scripts/build_graph.py --apply --schema --no-close-issues
-```
-
-Check APOC is actually loaded before debugging a `reserve_claim_id.py`
-failure — it's a server plugin, not a pip package, so `pyproject.toml` can
-never fix a missing-APOC error:
-```bash
-uv run python -c "
-from neo4j import GraphDatabase
-d = GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j', os.environ['NEO4J_PASSWORD']))
-print(d.session().run('RETURN apoc.version() AS v').single()['v'])
-"
+# Embedded database (no daemon, Docker, or credentials needed):
+uv run --extra ladybug python scripts/build_ladybug.py --fts
+uv run --extra ladybug python scripts/build_ladybug.py --check
+uv run --extra ladybug python scientific-governance/claim-validation-harness/approval_checker.py --check
 ```
 
 ## CI debugging
@@ -100,10 +90,6 @@ gh run view <run_id> --repo gwaybio/nf1-swarm --log | grep -i <step name or erro
   ```
   This catches YAML-escaping bugs (e.g. wrong backslash count in an embedded
   `python -c "..."` string) before they cost you a CI round-trip.
-- The CI Neo4j container both jobs spin up needs
-  `-e NEO4J_PLUGINS='["apoc"]'` to auto-download APOC at startup — without it,
-  anything using `apoc.lock.nodes()` (i.e. `reserve_claim_id.py`) fails only
-  in CI, never locally (your dev Neo4j already has the plugin installed).
 
 ## Pitfalls specific to this shared-checkout swarm
 
@@ -112,9 +98,8 @@ gh run view <run_id> --repo gwaybio/nf1-swarm --log | grep -i <step name or erro
   re-run `git status --short` before your next attempt — the hook may have
   "restored" files with trivial whitespace fixes applied, which you'll now
   see as unstaged changes to files you never touched.
-- **Verify end-to-end, not just "doesn't error."** For `reserve_claim_id.py`
-  specifically: a green bootstrap step proves the Counter node seeded
-  correctly, but proves nothing about whether `apoc.lock.nodes()` actually
-  works, since `bootstrap.py` never calls `next_claim_id()`. Add an explicit
-  verification step (see `ci.yml`'s "Verify reserve_claim_id (APOC)" step)
-  rather than trusting an unrelated step's green checkmark.
+- **Verify end-to-end, not just "doesn't error."** For graph builds and ID
+  reservation (`scripts/reserve_claim_id.py`, local `fcntl.flock` counter)
+  specifically, add an explicit verification step that exercises the real
+  code path and asserts its output rather than trusting an unrelated step's
+  green checkmark.

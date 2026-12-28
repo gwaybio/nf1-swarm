@@ -23,7 +23,7 @@ Route immediately when a stage completes cleanly; do not ask Gregory whether to 
 |---|---|
 | Dirk commits claims to `pending/` | Dispatch Otto to ground them |
 | Otto reports grounded claims ("Ready for Rey") | Dispatch Rey with the batch |
-| Rey accepts claims | Hold for next graph rebuild (LadybugDB primary via `scripts/build_ladybug.py --fts` + `--check`; secondary Neo4j mirror via direct `scripts/build_graph.py --apply` after Gregory approves routine sync, or dry-run first for schema changes / unapproved previews) |
+| Rey accepts claims | Hold for next graph rebuild (embedded LadybugDB via `uv run --extra ladybug python scripts/build_ladybug.py --fts` + `--check`) |
 | Kim rebuilds the graph | End the claim pipeline. Do not dispatch Stan. |
 | Rey rejects (`rejection_class: structural`) | Dispatch Otto to re-ground after any schema fix lands |
 | Rey rejects (`rejection_class: biological`) | Stop (only accepted claims enter the graph; DESIGN.md G5a) |
@@ -64,8 +64,8 @@ A `[DIRK]` issue stays OPEN until every primary claim from that paper is `accept
 - **Rey's rejections expose schema gaps, not Dirk/Otto failures:** open an Emily issue on systematic patterns.
 - **Stan and Agnes (outside the claim pipeline):** Stan starts on a question from Gregory or from you, never on a graph build or paper count. Give him one question, or a wave target with the commit to read claims at; he chooses the retrieval tools. Expect a verdict (`established`, `supported`, `conflicting`, `refuted`, `insufficient`) and a scope, not a score, and expect some questions to come back as gaps. Route finished Assertions to Agnes, who did not write them; a conflict between two accepted Assertions goes to Gregory. Route a disputed premise to Archie, and a pattern of claim problems to Rey.
 - **Errata:** check `<PMID>[pmid] AND erratum[pt]` before accepting numerical claims; route unresolved discrepancies to Archie.
-- **Dedup:** SQLite (`scripts/lookup.py --pmid`) for papers; Neo4j for claims (no Paper nodes in Neo4j). Review articles are discovery leads (`claims/secondary/`), not primary claim sources.
-- **Live graph writes:** LadybugDB (`scripts/build_ladybug.py --fts` + `--check`) is primary; Neo4j (`scripts/build_graph.py`) is the secondary mirror. For Gregory-approved routine syncs (no schema changes), Kim builds/checks LadybugDB first and runs `NF1_BUILD_LIVE=1 ... scripts/build_graph.py --apply` directly (`--apply` verifies transactionally and rolls back on failure). Require a rolled-back dry run with before/after counts for schema changes (`--schema`) or unapproved previews; schema and data are separate steps. On Neo4j auth lockout, stop all agents immediately.
+- **Dedup:** SQLite (`scripts/lookup.py --pmid`) for papers; LadybugDB (`nf1_kg.lbug`) for claims (no Paper nodes in the graph). Review articles are discovery leads (`claims/secondary/`), not primary claim sources.
+- **Live graph rebuilds:** Embedded LadybugDB (`nf1_kg.lbug`, gitignored default output of `uv run --extra ladybug python scripts/build_ladybug.py --fts` + `--check`) is the sole compiled knowledge graph backend (no daemon, Docker, or credentials). For routine rebuilds, Kim runs `build_ladybug.py --fts` and `--check` (atomic temp build with all 14 verification checks). For schema changes or unapproved previews, build to a temporary `--output` path first and send the report to Gregory before updating the live `.lbug` file.
 
 ### Working with Gregory
 - **A question is not a dispatch** (even a leading one). Answer each item, propose what you would change, and wait.

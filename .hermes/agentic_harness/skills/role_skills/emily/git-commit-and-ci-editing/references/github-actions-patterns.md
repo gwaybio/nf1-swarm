@@ -25,25 +25,25 @@ jobs:
       cancel-in-progress: true
 ```
 
-## Caching a Docker image across runs
+## Caching a Docker image across runs (general pattern)
 
-Pulling fresh each run adds ~60–120s. Cache as a tar file; place immediately
+If a workflow ever requires a Docker image, pulling fresh each run adds ~60–120s. Cache as a tar file; place immediately
 after the step that sets the image tag in `$GITHUB_ENV`:
 
 ```yaml
-- name: Cache Neo4j Docker image
+- name: Cache Docker image
   uses: actions/cache@v4
   with:
-    path: /tmp/neo4j-image.tar
-    key: neo4j-${{ env.NEO4J_VERSION }}-community
+    path: /tmp/service-image.tar
+    key: service-${{ env.IMAGE_VERSION }}
 
-- name: Load or pull Neo4j image
+- name: Load or pull Docker image
   run: |
-    if [ -f /tmp/neo4j-image.tar ]; then
-      docker load -i /tmp/neo4j-image.tar
+    if [ -f /tmp/service-image.tar ]; then
+      docker load -i /tmp/service-image.tar
     else
-      docker pull neo4j:${{ env.NEO4J_VERSION }}-community
-      docker save neo4j:${{ env.NEO4J_VERSION }}-community -o /tmp/neo4j-image.tar
+      docker pull example/service:${{ env.IMAGE_VERSION }}
+      docker save example/service:${{ env.IMAGE_VERSION }} -o /tmp/service-image.tar
     fi
 ```
 

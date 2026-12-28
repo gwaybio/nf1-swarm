@@ -160,12 +160,12 @@ When a dependency is optional but only needed for type annotations, `try/except 
 from __future__ import annotations
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-    from neo4j import Session  # only imported by type checker, never at runtime
+    import ladybug as lb  # only imported by type checker, never at runtime
 
-def accept_claim(pending_id: str, session: Session) -> str:
+def run_assertions(conn: lb.Connection) -> dict:
     ...
 ```
-Also guard against None returns: `neo4j.Result.single()` returns `Optional[Record]`. Subscripting directly crashes; always check and raise a clear error.
+Also guard against empty query results: check `res.has_next()` or `row is not None` before subscripting a returned row.
 
 ## String-keyed caches: use full-text keys, not truncated prefixes
 Truncating a cache key to N characters causes silent collisions when two distinct inputs share an N-character prefix:
