@@ -13,20 +13,44 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Within the primary tumors, an average of 11.1 mutations per patient were detected, with the most frequently occurring being TERT (43%), EGFR amplification (41%), TP53 (38%), PTEN (30%), and NF1 (24%) (Figure 1C).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "primary glioblastoma tumor tissue",
   "assay": "targeted next-generation sequencing (Illumina NovaSeq6000; VarDict v.1.5.7, InterVar, CNVkit dx1.1, Factera v1.4.4)",
-  "notes": "Prospective observational cohort of n = 37 pathologically confirmed glioblastoma (GBM) patients enrolled October 2019 to June 2023 (Results, \"Clinical and Pathological Features and Postsurgical Follow-Up of TISF-ctDNA Detection\": \"The study population encompassed 37 patients with GBM who had undergone surgery\"; Methods, \"Somatic Variant Detection in Primary Tumors and TISF-ctDNA\"). Variant count numerator not explicitly stated in text; percentage reported as 24% in Figure 1C.",
+  "notes": "Prospective observational cohort of n = 37 pathologically confirmed glioblastoma (GBM) patients enrolled October 2019 to June 2023 (Results, \"Clinical and Pathological Features and Postsurgical Follow-Up of TISF-ctDNA Detection\": \"The study population encompassed 37 patients with GBM who had undergone surgery\"; Methods, \"Somatic Variant Detection in Primary Tumors and TISF-ctDNA\"). Variant count numerator not explicitly stated in text; percentage reported as 24% in Figure 1C. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (accessed 2026-12-28) and edge_constraints.yaml v2.2: NF1 = NCBIGene:4763 (Gene), glioblastoma = MONDO:0018177 (Disease), human = NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py. tissue_id left unset because tumor identity belongs in MONDO rather than UBERON. RTX-KG2 check for NCBIGene:4763|MONDO:0018177 returned 0 matches (may reflect absence or endpoint behavior).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
