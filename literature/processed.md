@@ -5311,3 +5311,4 @@
 | Wang C, Ju C, Du D et al. (2025) — Cell Mol Biol Lett | 40158127 | 15 | 2026-12-28 | pending_a5ab58e1, pending_1eef34ee, pending_4fa5970d, pending_2ac1e96c, pending_e687a645, pending_570e6914, pending_d9f2a21a, pending_1d944549, pending_a87aa124, pending_836b4619, pending_9d0d5363, pending_fb45117e, pending_4ae4d6dc, pending_b2fb1a27, pending_9fedad17 |
 | Papp E et al. (2018) | 30485824 | 3 | 2026-12-28 | dbbdf233, 743b01ab, 0b57d0c5 |
 | Horton et al. (2022) — J Clin Endocrinol Metab | 35026032 | 3 | 2026-12-28 | c87dfed4, e3795571, 9a584154 |
+| Heatley SL et al. (2022) — Front Oncol | 35515133 | 7 | 2026-12-28 | 6a5bdbca, 2c272115, 12bce3c4, e5ea755a, 32bdb0d9, ba9bde6e, c89ceecb |
