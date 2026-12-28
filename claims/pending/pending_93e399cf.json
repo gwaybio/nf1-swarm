@@ -8,7 +8,18 @@
   "source_date": "2019-02-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018078",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,7 +49,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001271",
   "variant": null,
   "pending_id": "93e399cf",
   "claim_text": "In TCGA soft tissue sarcoma RNA-seq data (n = 5 MPNSTs), a deep neural network trained on GTEx normal tissue transcriptomes found that malignant peripheral nerve sheath tumor (MPNST) gene expression profiles closely resemble normal nervous system tissues (brain and nerve).",
@@ -43,5 +59,5 @@
   "knowledge_level": "observation",
   "assay": "RNA-seq; deep neural network classification",
   "source_quote": "Interestingly, we found large similarities between MPNST and SS, showing expression patterns very similar to tissue derived from the nervous system (brain and nerve).",
-  "notes": "Results (Soft tissue sarcomas show different molecular profiles; Table 1, Fig 1a): 206 revised TCGA soft tissue sarcomas including 5 MPNSTs compared against 9,662 GTEx v7 normal samples across 31 tissue types using a Keras/TensorFlow deep neural network trained on GTEx principal components (98% training prediction accuracy). Small MPNST sample size (n = 5)."
+  "notes": "Results (Soft tissue sarcomas show different molecular profiles; Table 1, Fig 1a): 206 revised TCGA soft tissue sarcomas including 5 MPNSTs compared against 9,662 GTEx v7 normal samples across 31 tissue types using a Keras/TensorFlow deep neural network trained on GTEx principal components (98% training prediction accuracy). Small MPNST sample size (n = 5). Grounding (Otto, 2026-12-28): Claim-only (semantic_triple=null; transcriptomic similarity to normal nervous system tissues has no fitting Biolink predicate in edge_constraints.yaml). Grounded via SRI Name Resolver + Node Normalizer (2026-12-28) and EBI OLS4 (2026-12-28): MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018078 (soft tissue sarcoma), NCBITaxon:9606 (Homo sapiens), OBI:0001271 (transcription profiling by RNA sequencing assay)."
 }
