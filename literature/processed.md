@@ -4729,3 +4729,4 @@
 | Fernandes A, Ferreira AM, Serra P et al. (2015) BMJ Case Rep — non-NF1 case report of sporadic, isolated diffuse intestinal ganglioneuromatosis in a 66-year-old man (PMC4593261 XML publisher-restricted, abstract + 21 PubMed references reviewed; no ErratumIn; NF1 mentioned only in generic background sentence; 10 cited primary NF1 PMIDs extracted; out of scope, 0 NF1 claims) | 26424825 | 0 | 2026-12-28 | 0 claims |
 | Helfand et al. (2015) | 26114065 | 2 | 2026-12-28 | pending_0cb9fa76, pending_af51b613 |
 | Warrington NM, Sun T, Rubin JB (2015) Front Pharmacol — Targeting brain tumor cAMP: the case for sex-specific therapeutics | 26283963 | 3 | 2026-12-28 | pending_1654e7b1, pending_a7666609, pending_5d426e28 |
+| Vira et al. (2015) Case Rep Ophthalmol | 26078749 | 3 | 2026-12-28 | a77d0e86, 1cbc4fc1, e3907c99 |
