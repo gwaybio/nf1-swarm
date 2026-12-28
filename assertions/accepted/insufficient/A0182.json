@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0.0",
+  "assertion_id": "A0182",
+  "status": "accepted",
+  "question": "Does the DUSP1/6 inhibitor BCI inhibit dual-specificity phosphatases other than DUSP1 and DUSP6?",
+  "statement": "Accepted claims in the current NF1 corpus are insufficient to determine whether the DUSP1/6 inhibitor BCI inhibits dual-specificity phosphatases other than DUSP1 and DUSP6. All eight accepted claims involving BCI come from a single preclinical NF1/MPNST study (PMID:30936125) that evaluates cellular and xenograft responses to BCI alongside DUSP1/DUSP6 shRNA knockdown without directly assaying BCI binding or enzymatic inhibition across other DUSP family members.",
+  "scope": "Applies to the accepted NF1 literature corpus at commit 9e87714d3b593bf511fe8c5ec317e224c8620efe, where BCI (CHEBI:143126) is studied only in human NF1-deficient Schwann/MPNST cell lines and mouse MPNST xenografts (PMID:30936125); does not address biochemical phosphatase selectivity panels or structural studies outside the accepted corpus.",
+  "verdict": "insufficient",
+  "independent_study_count": 0,
+  "argument": [
+    {
+      "claim_id": "C20914",
+      "role": "context",
+      "contribution": "Shows that 2-4 uM BCI significantly inhibits proliferation of NF1-deleted human MPNST cell lines (ST8814 and S462.TY) more strongly than NF1-wild-type iHSC-1lambda Schwann cells and sporadic STS26T cells (PMID:30936125), establishing BCI cellular activity without testing enzymatic selectivity against other DUSPs."
+    },
+    {
+      "claim_id": "C20915",
+      "role": "context",
+      "contribution": "Shows that 2 uM BCI for 24 hours increases TP53 and p-ATM (1.5- to 2-fold), reduces phospho-RB, and induces cleaved PARP and cleaved caspase-3 in NF1-deficient ST8814 and S462.TY MPNST cells (PMID:30936125), a cellular pharmacodynamic readout that does not isolate inhibition solely to DUSP1 and DUSP6."
+    },
+    {
+      "claim_id": "C20916",
+      "role": "context",
+      "contribution": "Shows that pharmacological JNK inhibition (JNK-IN-8 or SP600125) antagonizes BCI anti-proliferative activity in ST8814 MPNST cells (combination index 1.2-3.9; PMID:30936125), indicating BCI acts via JNK activation, which does not exclude inhibition of other JNK-regulating DUSPs."
+    },
+    {
+      "claim_id": "C20910",
+      "role": "qualifies",
+      "contribution": "Shows that shRNA knockdown of DUSP1 (28-43% reduction), DUSP6 (40-51% reduction), or both (further 30% reduction) reduces ST8814 MPNST cell proliferation (PMID:30936125); while genetic phenocopy is consistent with on-target DUSP1/DUSP6 inhibition, cellular phenocopy cannot exclude off-target BCI inhibition of other DUSP family members."
+    },
+    {
+      "claim_id": "C20913",
+      "role": "qualifies",
+      "contribution": "Shows that silencing DUSP1, DUSP6, or both in ST8814 MPNST cells increases p53 and p-ATM and induces apoptosis (64% increase in PARP cleavage and increased TUNEL-positive cells; PMID:30936125), paralleling BCI pro-apoptotic signaling (C20915) without directly profiling BCI against other DUSPs."
+    }
+  ],
+  "still_open": "Whether BCI binds or inhibits dual-specificity phosphatases outside DUSP1 and DUSP6 (for example, DUSP2, DUSP4, DUSP5, DUSP7, DUSP8, DUSP9, DUSP10, or DUSP16) remains unresolved in the accepted corpus. Settling this requires direct biochemical selectivity profiling (e.g., IC50 or Ki panels across recombinant human DUSP phosphatase domains), structural or mutagenesis analyses of the allosteric binding site across DUSP paralogs, and genetic rescue experiments (such as BCI-resistant DUSP1/DUSP6 mutants or DUSP1/DUSP6 double-knockout cells tested for residual BCI activity).",
+  "derivation": {
+    "trigger": "paper_discussion",
+    "source_issue": null,
+    "corpus_commit": "9e87714d3b593bf511fe8c5ec317e224c8620efe",
+    "question_curies": [
+      "CHEBI:143126",
+      "NCBIGene:1843",
+      "NCBIGene:1848"
+    ],
+    "tools_run": [
+      {
+        "method": "search",
+        "purpose": "primary",
+        "args": {
+          "entity": [
+            "CHEBI:143126"
+          ],
+          "query": "BCI DUSP",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C20916",
+          "C32966",
+          "C19487",
+          "C29121",
+          "C19387",
+          "C17380",
+          "C16012",
+          "C11344",
+          "C18558",
+          "C15990",
+          "C31606",
+          "C19398",
+          "C6033",
+          "C2340",
+          "C28978",
+          "C11300",
+          "C12552",
+          "C14528",
+          "C17945",
+          "C11992",
+          "C18035",
+          "C20137",
+          "C15866",
+          "C26570",
+          "C28705"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "primary",
+        "args": {
+          "entity": [
+            "NCBIGene:1843",
+            "NCBIGene:1848"
+          ],
+          "query": "DUSP1 DUSP6 DUSP5",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C20912",
+          "C19487",
+          "C12410",
+          "C28978",
+          "C25450",
+          "C31691",
+          "C8453",
+          "C23714",
+          "C32853",
+          "C0417",
+          "C28595",
+          "C10800",
+          "C29546",
+          "C30354",
+          "C38105",
+          "C8243",
+          "C18168",
+          "C29121",
+          "C16012",
+          "C32966",
+          "C31606",
+          "C18035",
+          "C8394",
+          "C12624",
+          "C34191"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "counter_search",
+        "args": {
+          "query": "BCI selective off-target allosteric binding DUSP5 DUSP4 DUSP2 DUSP7 DUSP9",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C26126",
+          "C25437",
+          "C13331",
+          "C37863",
+          "C28595",
+          "C28966",
+          "C34577",
+          "C33881",
+          "C37678",
+          "C34635",
+          "C5072",
+          "C31115",
+          "C20916",
+          "C29821",
+          "C8684",
+          "C23665",
+          "C6021",
+          "C12745",
+          "C5676",
+          "C10642",
+          "C11418",
+          "C1896",
+          "C22504",
+          "C6006",
+          "C18796"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "entities",
+        "purpose": "follow_up",
+        "args": {
+          "entity": [
+            "CHEBI:143126"
+          ],
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C20914",
+          "C20915",
+          "C20916",
+          "C20917",
+          "C20918",
+          "C20919",
+          "C20920",
+          "C20921"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "BCI",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C20916",
+          "C20917",
+          "C20919",
+          "C20915",
+          "C20920",
+          "C20921",
+          "C20914",
+          "C20918"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "text",
+        "purpose": "counter_search",
+        "args": {
+          "query": "DUSP5",
+          "limit": 25
+        },
+        "returned_claim_ids": [],
+        "truncated": false
+      },
+      {
+        "method": "text",
+        "purpose": "counter_search",
+        "args": {
+          "query": "benzylidene",
+          "limit": 25
+        },
+        "returned_claim_ids": [],
+        "truncated": false
+      },
+      {
+        "method": "text",
+        "purpose": "counter_search",
+        "args": {
+          "query": "DUSP4 DUSP2 DUSP7 DUSP8 DUSP9 DUSP10 DUSP16",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C13334",
+          "C8681",
+          "C25450",
+          "C28595",
+          "C26127"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C20916",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C20914",
+          "C20908",
+          "C20909",
+          "C20910",
+          "C20911",
+          "C20912",
+          "C20913",
+          "C20906",
+          "C20907",
+          "C20915",
+          "C20918",
+          "C20919",
+          "C20920",
+          "C20921",
+          "C20917"
+        ],
+        "truncated": false
+      }
+    ],
+    "claims_read": [
+      "C20906",
+      "C20907",
+      "C20908",
+      "C20909",
+      "C20910",
+      "C20911",
+      "C20912",
+      "C20913",
+      "C20914",
+      "C20915",
+      "C20916",
+      "C20917",
+      "C20918",
+      "C20919",
+      "C20920",
+      "C20921"
+    ]
+  },
+  "curation_history": [
+    {
+      "event": "proposed",
+      "agent": "Stan",
+      "date": "2026-12-28",
+      "note": "Derived for question Q_487fcdad (paper_discussion from PMID:30936125) at pinned corpus_commit 9e87714d3b593bf511fe8c5ec317e224c8620efe. Corpus contains 8 accepted BCI claims (all from PMID:30936125) and no biochemical selectivity assays across other DUSPs; verdict set to insufficient with 0 independent studies directly testing non-DUSP1/6 phosphatases."
+    },
+    {
+      "event": "accepted",
+      "agent": "Agnes",
+      "date": "2026-12-28",
+      "note": "Audited all 5 cited accepted primary claims from PMID:30936125 (C20910, C20913, C20914, C20915, C20916) and independently searched all accepted claims at 9e87714d3b593bf511fe8c5ec317e224c8620efe for BCI, CHEBI:143126, BCI-215, benzylidene, MKP, dual-specificity phosphatase, and DUSP paralogs (checked uncited PMID:30936125 claims C20906-C20909, C20911, C20912, C20917-C20921 plus non-PMID:30936125 DUSP claims C12345, C13334, C25450, C26127, C28595, C32853, C8681). Confirmed zero biochemical selectivity assays or non-PMID:30936125 BCI claims, and confirmed non-duplicate against A0144, A0155, A0160, and A0170. Verdict insufficient (independent_study_count=0) and scope are well-calibrated."
+    }
+  ],
+  "supersedes": null,
+  "superseded_by": null,
+  "notes": "Originating question ID: Q_487fcdad (paper_discussion from PMID:30936125). Follow-up lexical and entity searches for BCI synonyms ('benzylidene', 'MKP'), DUSP5, and other DUSP paralogs (DUSP2/4/7/8/9/10/16) confirmed no accepted claims directly assay BCI inhibition of dual-specificity phosphatases other than DUSP1 and DUSP6."
+}
