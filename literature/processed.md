@@ -4480,3 +4480,4 @@
 | Liu Y, Yang G, Zhu G et al. (2021) | 34446041 | 5 | 2026-12-27 | 3550a48c, 93525174, 5f957392, e5ee15fe, 07b390c1 |
 | Gorbounova I et al. (2021) — JPGN Rep | 37205972 | 3 | 2026-12-27 | 1796ad90, c706c777, a4973a03 |
 | Davidson A, Beddoes P, Patel J et al. (2021) | 34651129 | 1 | 2026-12-27 | pending_c22e73e2 |
+| Barbero et al. (2021) — J Cardiovasc Dev Dis | 34203668 | 3 | 2026-12-27 | 5e40f0e1, f30b7460, 3b186622 |
