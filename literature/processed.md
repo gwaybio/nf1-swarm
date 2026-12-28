@@ -4275,3 +4275,4 @@
 | Zhang X, Hu C, Sun S et al. (2024) | 39482412 | 11 | 2026-12-27 | pending_f1a3e734, pending_7bd7621b, pending_cbab9685, pending_73eb0f5e, pending_ed893b3d, pending_85ab74d8, pending_de9a7783, pending_01136769, pending_f28a4419, pending_56e7ee2d, pending_56e3dc37 |
 | Rosenthal J, Okoro C, Walker N et al. (2024) Radiol Case Rep — case report of 2 sporadic radiation-induced benign schwannomas (right psoas and right pelvic wall) 22 years after testicular cancer radiotherapy in a 49-year-old male without NF1 or any genetic syndrome (PMC11458921 full text read; no ErratumIn; zero NF1 patients, testing, or primary NF1 biology/clinical outcomes; out of scope, 0 NF1 claims) | 39380807 | 0 | 2026-12-27 | 0 claims |
 | Fiore MR, Chalaszczyk A, Barcellini A et al. (2024) | 39429980 | 7 | 2026-12-27 | 5e3cf80a, 679e4af8, a54f338c, 021bc2ca, 06138631, dd113b65, 14d17487 |
+| Shah H et al. (2024) | 39385882 | 2 | 2026-12-27 | c569c68b, ff7eb15d |
