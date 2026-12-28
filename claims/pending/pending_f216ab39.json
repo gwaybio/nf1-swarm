@@ -13,11 +13,28 @@
   "source_date": "2026-05-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0040679",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "urothelial carcinoma",
+    "object_id": "MONDO:0040679"
+  },
   "bel_notation": null,
   "source_quote": "We also observed frequent alterations in genes involved in the cell-cycle pathway, including TP53 (58%), NF1 (47%), and ATM (32%), as well as mutations in genes involved in oncogenic signaling pathways, such as ERBB2 (21%), PIK3CA (16%), FGFR3 (11%), and HRAS (11%). These mutated genes identified in our 19 UC specimens were predominantly observed in UC specimens with the AA mutational signature, but were infrequently detected in UC specimens with BKPyV integration alone (T7, L1, L3, and L5).",
   "curation_history": [
@@ -25,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +63,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "tumor-normal paired whole-genome sequencing (Illumina NovaSeq 6000, Mutect2 v2.2)",
-  "assay_id": null,
+  "assay_id": "OBI:0002117",
   "variant": null,
-  "notes": "Results (Fig. 3B heatmap image unavailable as text; specific NF1 variant types/positions not listed in text) and Abstract (\"Frequent somatic mutations were observed in genes related to ... cell-cycle regulation [TP53 (58%), NF1 (47%), ATM (32%)]\"). Cohort: 19 Taiwanese kidney transplant recipient UC specimens (5 fresh from Linkou Chang Gung Memorial Hospital, 14 frozen from Taipei Veterans General Hospital); tumor-normal paired WGS (60x tumor, 30x germline). BKPyV-only subgroup (no/very low SBS22): n = 4 (T7, L1, L3, L5), in which only KMT2D (L1) and HRAS (L5) mutations were found."
+  "notes": "Results (Fig. 3B heatmap image unavailable as text; specific NF1 variant types/positions not listed in text) and Abstract (\"Frequent somatic mutations were observed in genes related to ... cell-cycle regulation [TP53 (58%), NF1 (47%), ATM (32%)]\"). Cohort: 19 Taiwanese kidney transplant recipient UC specimens (5 fresh from Linkou Chang Gung Memorial Hospital, 14 frozen from Taipei Veterans General Hospital); tumor-normal paired WGS (60x tumor, 30x germline). BKPyV-only subgroup (no/very low SBS22): n = 4 (T7, L1, L3, L5), in which only KMT2D (L1) and HRAS (L5) mutations were found. | Otto grounding (2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer); urothelial carcinoma -> MONDO:0040679 (SRI Name Resolver + SRI Node Normalizer); organism_id -> NCBITaxon:9606 (Homo sapiens); assay_id -> OBI:0002117 (whole genome sequencing assay); evidence_type -> ECO:0000180 (clinical study evidence); tissue_id left null (tumor identity belongs in MONDO, not UBERON); aristolochic acid mutational signature (SBS22) and BK polyomavirus not mapped to separate entity nodes. RTX-KG2 check (NCBIGene:4763|MONDO:0040679): 0 matching edges."
 }
