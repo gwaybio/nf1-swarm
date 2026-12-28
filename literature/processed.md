@@ -4983,3 +4983,4 @@
 | Zhang X, Pu Z, Ran C et al. (2025) — Front Cell Neurosci | 40842566 | 19 | 2026-12-28 | caa6ede7, 27788b7e, 473dc3d1, 5699d51b, e8fe44c7, 2ac7a4f2, 828fb91f, 7da78454, 362a3c24, f7af9acc, 9a7b58d8, e76f3df5, 175d2f11, 722aa48b, 2c3b0ae1, 464298cc, a8082ad9, 253ff1fb, 302d2c62 |
 | Grübel N, Antoniadis G, Uerschels AK et al. (2024) Cancers (Basel) | 39061237 | 7 | 2026-12-28 | b2407fcc, 25cd481e, 382e27ca, e3fbed37, 70b80e9e, f29c5867, 7a2a51f7 |
 | Liu SJ, Casey-Clyde T, Cho NW et al. (2024) Nat Commun — epigenetic reprogramming in sporadic vestibular schwannoma and NF2-mutant HEI-193 cells (no NF1 patients, models, genes, or biology; out of scope, 0 NF1 claims) | 38216587 | 0 | 2026-12-28 | 0 claims |
+| Lavasani M, Pollett JB, Usas A et al. (2013) — PLoS One | 24349213 | 9 | 2026-12-28 | de8d9cdd, 66d7f7fa, 7a134964, c9b66be2, 372c5592, 49ea9b77, d55a6952, f6d399c0, 858d6fe5 |
