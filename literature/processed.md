@@ -5328,3 +5328,4 @@
 | Tien et al. (2025) | 40504161 | 14 | 2026-12-28 | d26427f1, 9438d63e, 2a9aa156, 7f857a0c, c4c76c67, 06390bdb, f90155a2, c95fd441, fcf42122, 07e014af, 5b5843a9, 713deb8a, 30c66cd5, e721bb01 |
 | Hinić et al. (2025) Eur J Hum Genet | 39979679 | 1 | 2026-12-28 | 587e5a69 |
 | Ciardiello D, Boscolo Bielo L, Napolitano S et al. (2025) — ESMO Open | 40107157 | 1 | 2026-12-28 | pending_aa5665a0 |
+| Liang Y, Maeda O, Nishida K et al. (2025) | 39888082 | 1 | 2026-12-28 | ce16f25c |
