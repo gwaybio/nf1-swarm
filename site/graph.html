@@ -169,8 +169,53 @@
       gap: 6px;
       cursor: pointer;
     }
-    .type-pill.off { opacity: 0.38; }
+    .type-pill.off { opacity: 0.35; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Triple Predicate Legend & Multi-Select Bar */
+    .triple-bar {
+      background: rgba(14, 11, 30, 0.94);
+      border-bottom: 2px solid rgba(244, 239, 230, 0.16);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      position: relative;
+      z-index: 24;
+    }
+    .triple-label {
+      color: var(--gold);
+      font-weight: 800;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .pred-pill {
+      padding: 4px 8px;
+      font-size: 11px;
+      background: #171230;
+      border: 1.5px solid rgba(244, 239, 230, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.08s steps(2), opacity 0.12s, box-shadow 0.12s;
+    }
+    .pred-pill:hover { transform: translate(-1px, -1px); }
+    .pred-pill.active-sub {
+      background: #251d4a;
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.25);
+      font-weight: 700;
+    }
+    .pred-pill.off { opacity: 0.3; }
+    .swatch-line {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .pred-count { color: var(--ink-muted); font-size: 10px; }
 
     /* Workspace Grid */
     .workspace {
@@ -359,14 +404,13 @@
       </select>
     </label>
 
-    <label>
-      PREDICATE:
-      <select id="predSelect" class="retro-select">
-        <option value="ALL">All predicates</option>
-      </select>
-    </label>
-
     <div id="typePills" class="type-pills"></div>
+  </div>
+
+  <!-- Color-Coded Triple Predicate Legend & Subset Filter -->
+  <div id="tripleBar" class="triple-bar pixel-font">
+    <span class="triple-label">⚡ TRIPLE LEGEND (CLICK TO FILTER):</span>
+    <div id="predPills" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"></div>
   </div>
 
   <main class="workspace">
@@ -386,9 +430,9 @@
       </div>
       <div id="inspectorBody" class="inspector-body">
         <div class="card">
-          <div class="card-title pixel-font" style="color:var(--gold);">CLICK ANY NODE TO INSPECT</div>
+          <div class="card-title pixel-font" style="color:var(--gold);">CLICK ANY NODE TO INSPECT TRIPLES</div>
           <p style="margin-top:6px;color:var(--ink-soft);">
-            Every edge in this 3D graph is backed by peer-reviewed, validator-checked NF1 claims with verbatim quotes and PubMed receipts.
+            Every triple (<span class="pixel-font" style="color:var(--peach);">subject → predicate → object</span>) in this 3D graph is backed by peer-reviewed, validator-checked NF1 claims with verbatim quotes and PubMed receipts. Click any predicate in the <strong>Triple Legend</strong> above to light up that subset.
           </p>
           <div class="quick-row pixel-font">
             <button type="button" data-focus="CHEBI:90227" class="quick-btn">Selumetinib</button>
@@ -416,15 +460,40 @@
     Other: "#94a3b8"
   };
 
+  const PRED_COLORS = {
+    TREATS: "#7bf1a8",
+    BENEFICIAL_IN_MODELS_OF: "#2dd4bf",
+    INHIBITS: "#ff6b9d",
+    ACTIVATES: "#ff9e64",
+    HAS_PHENOTYPE: "#ffd166",
+    GENE_ASSOCIATED_WITH_CONDITION: "#5ce1e6",
+    ENCODES: "#c084fc",
+    HOMOLOGOUS_TO: "#60a5fa",
+    INTERACTS_WITH: "#f472b6",
+    REGULATES: "#fb7185",
+    CAUSES: "#ef4444",
+    ASSOCIATED_WITH: "#a3e635",
+    PART_OF: "#818cf8"
+  };
+  const FALLBACK_PRED_PALETTE = ["#34d399", "#f472b6", "#fbbf24", "#38bdf8", "#fb923c", "#c084fc", "#a3e635", "#2dd4bf"];
+  function predColor(p) {
+    if (PRED_COLORS[p]) return PRED_COLORS[p];
+    let h = 0;
+    for (let i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) >>> 0;
+    return FALLBACK_PRED_PALETTE[h % FALLBACK_PRED_PALETTE.length];
+  }
+
   let GRAPH = { meta: { repo_url: "{{REPO_URL}}" }, nodes: [], edges: [] };
   let adj = [];
   let particles = [];
+  let allPreds = [];
+  let predCounts = {};
 
   let mode = "3d";
   let autoSpin = true;
   let showFlow = true;
   let maxNodes = 120;
-  let activePred = "ALL";
+  let activePreds = new Set(); // empty = ALL predicates active
   let activeTypes = new Set(TYPES);
   let rotY = 0.45, rotX = 0.22;
   let panX = 0, panY = 0;
@@ -443,13 +512,20 @@
   const searchInput = document.getElementById("searchInput");
   const searchResults = document.getElementById("searchResults");
   const depthSelect = document.getElementById("depthSelect");
-  const predSelect = document.getElementById("predSelect");
+  const predPills = document.getElementById("predPills");
   const typePills = document.getElementById("typePills");
   const btn3d = document.getElementById("btn3d");
   const btn2d = document.getElementById("btn2d");
   const btnSpin = document.getElementById("btnSpin");
   const btnFlow = document.getElementById("btnFlow");
   const btnReset = document.getElementById("btnReset");
+
+  function isPredSubset() {
+    return activePreds.size > 0;
+  }
+  function predMatches(p) {
+    return activePreds.size === 0 || activePreds.has(p);
+  }
 
   let W = 600, H = 500, DPR = 1;
   function resize() {
@@ -480,32 +556,65 @@
   }
   renderPills();
 
+  function renderPredPills() {
+    predPills.innerHTML = "";
+    const isSub = isPredSubset();
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "pred-pill pixel-font" + (!isSub ? " active-sub" : " off");
+    allBtn.style.borderColor = !isSub ? "var(--gold)" : "rgba(244,239,230,0.3)";
+    allBtn.innerHTML = `<span>ALL TRIPLES</span><span class="pred-count">(${GRAPH.edges.length})</span>`;
+    allBtn.onclick = () => {
+      activePreds.clear();
+      renderPredPills();
+      if (selectedIdx !== null) selectNode(selectedIdx);
+    };
+    predPills.appendChild(allBtn);
+
+    allPreds.forEach(p => {
+      const col = predColor(p);
+      const on = predMatches(p);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pred-pill pixel-font" + (isSub && on ? " active-sub" : (!on ? " off" : ""));
+      btn.style.borderColor = on ? col : "rgba(244,239,230,0.2)";
+      btn.innerHTML = `<span class="swatch-line" style="background:${col};box-shadow:0 0 6px ${col}"></span><span>${p}</span><span class="pred-count">(${predCounts[p] || 0})</span>`;
+      btn.onclick = () => {
+        if (!isSub) {
+          // Solo this predicate on first click
+          activePreds.add(p);
+        } else if (activePreds.has(p)) {
+          activePreds.delete(p);
+        } else {
+          activePreds.add(p);
+        }
+        renderPredPills();
+        if (selectedIdx !== null) selectNode(selectedIdx);
+      };
+      predPills.appendChild(btn);
+    });
+  }
+
   function initGraph(data) {
     GRAPH = data;
     GRAPH.nodes.forEach((n, i) => { n.idx = i; });
     adj = GRAPH.nodes.map(() => []);
-    const predSet = new Set();
+    predCounts = {};
     GRAPH.edges.forEach((e, i) => {
       e.ei = i;
-      predSet.add(e.p);
+      predCounts[e.p] = (predCounts[e.p] || 0) + 1;
       adj[e.s].push({ other: e.t, edge: e, dir: "out" });
       adj[e.t].push({ other: e.s, edge: e, dir: "in" });
     });
 
-    // Populate predicate dropdown
-    predSelect.innerHTML = '<option value="ALL">All predicates</option>';
-    Array.from(predSet).sort().forEach(p => {
-      const opt = document.createElement("option");
-      opt.value = p;
-      opt.textContent = p;
-      predSelect.appendChild(opt);
-    });
+    allPreds = Object.keys(predCounts).sort((a, b) => predCounts[b] - predCounts[a]);
+    renderPredPills();
 
-    // Ambient directional particles on top 220 edges
-    particles = GRAPH.edges.slice(0, 260).map((e, i) => ({
+    // Directional particles for all edges (draw loop filters intelligently)
+    particles = GRAPH.edges.map((e, i) => ({
       edge: e,
       t: (i * 0.137) % 1,
-      speed: 0.0022 + Math.min(e.n, 40) * 0.00008
+      speed: 0.0026 + Math.min(e.n, 40) * 0.00009
     }));
   }
 
@@ -518,7 +627,7 @@
     if (idx === null) return null;
     const s = new Set([idx]);
     (adj[idx] || []).forEach(a => {
-      if (activePred === "ALL" || a.edge.p === activePred) s.add(a.other);
+      if (predMatches(a.edge.p)) s.add(a.other);
     });
     return s;
   }
@@ -569,53 +678,76 @@
 
       const focusIdx = selectedIdx !== null ? selectedIdx : hoverIdx;
       const neighbors = getNeighborSet(focusIdx);
+      const isSub = isPredSubset();
+      const activeSubsetNodes = isSub ? new Set() : null;
       let visNodes = 0, visEdges = 0;
 
-      // Edges
+      // Edges (colored by triple predicate; glow brightly when subset-filtered or focused)
       for (let i = 0; i < GRAPH.edges.length; i++) {
         const e = GRAPH.edges[i];
         if (!isNodeVisible(e.s) || !isNodeVisible(e.t)) continue;
-        if (activePred !== "ALL" && e.p !== activePred) continue;
+        if (!predMatches(e.p)) continue;
         visEdges++;
+        if (activeSubsetNodes) {
+          activeSubsetNodes.add(e.s);
+          activeSubsetNodes.add(e.t);
+        }
 
         const ps = projected[e.s], pt = projected[e.t];
         const isHit = focusIdx !== null && (e.s === focusIdx || e.t === focusIdx);
         const dimmed = focusIdx !== null && !isHit;
+        const pCol = predColor(e.p);
+
+        if ((isSub && !dimmed) || isHit) {
+          // Soft outer neon glow pass so filtered triples pop unmistakably
+          ctx.beginPath();
+          ctx.moveTo(ps.sx, ps.sy);
+          ctx.lineTo(pt.sx, pt.sy);
+          ctx.strokeStyle = pCol;
+          ctx.globalAlpha = isHit ? 0.34 : 0.24;
+          ctx.lineWidth = Math.min(4.8 + Math.log2(e.n + 1) * 0.9, 8.5);
+          ctx.stroke();
+        }
 
         ctx.beginPath();
         ctx.moveTo(ps.sx, ps.sy);
         ctx.lineTo(pt.sx, pt.sy);
+        ctx.strokeStyle = pCol;
         if (isHit) {
-          ctx.strokeStyle = TYPE_COLORS[GRAPH.nodes[e.s].t] || "#5ce1e6";
-          ctx.globalAlpha = 0.88;
-          ctx.lineWidth = Math.min(1.3 + Math.log2(e.n + 1) * 0.55, 3.5);
+          ctx.globalAlpha = 0.96;
+          ctx.lineWidth = Math.min(1.8 + Math.log2(e.n + 1) * 0.65, 4.2);
+        } else if (isSub && !dimmed) {
+          ctx.globalAlpha = 0.9;
+          ctx.lineWidth = Math.min(1.6 + Math.log2(e.n + 1) * 0.55, 3.8);
         } else {
-          ctx.strokeStyle = "#b9b0d1";
-          ctx.globalAlpha = dimmed ? 0.05 : (maxNodes > 400 ? 0.14 : 0.22);
-          ctx.lineWidth = Math.min(0.6 + Math.log2(e.n + 1) * 0.3, 2.0);
+          ctx.globalAlpha = dimmed ? 0.05 : (maxNodes > 400 ? 0.24 : 0.38);
+          ctx.lineWidth = Math.min(0.8 + Math.log2(e.n + 1) * 0.32, 2.2);
         }
         ctx.stroke();
       }
 
       // Directional flow particles
       if (showFlow) {
+        let drawnParticles = 0;
         for (let i = 0; i < particles.length; i++) {
           const ptc = particles[i];
           const e = ptc.edge;
           if (!isNodeVisible(e.s) || !isNodeVisible(e.t)) continue;
-          if (activePred !== "ALL" && e.p !== activePred) continue;
+          if (!predMatches(e.p)) continue;
           ptc.t = (ptc.t + ptc.speed) % 1;
           const isHit = focusIdx !== null && (e.s === focusIdx || e.t === focusIdx);
           if (focusIdx !== null && !isHit) continue;
-          if (focusIdx === null && e.n < 5) continue;
+          if (!isSub && focusIdx === null && e.n < 5) continue;
+          if (drawnParticles > 420) continue;
+          drawnParticles++;
 
           const ps = projected[e.s], pt = projected[e.t];
           const px = ps.sx + (pt.sx - ps.sx) * ptc.t;
           const py = ps.sy + (pt.sy - ps.sy) * ptc.t;
-          ctx.globalAlpha = isHit ? 0.95 : 0.7;
-          ctx.fillStyle = TYPE_COLORS[GRAPH.nodes[e.s].t] || "#ffd166";
+          ctx.globalAlpha = (isHit || isSub) ? 0.98 : 0.78;
+          ctx.fillStyle = predColor(e.p);
           ctx.beginPath();
-          ctx.arc(px, py, isHit ? 2.6 : 1.9, 0, Math.PI * 2);
+          ctx.arc(px, py, (isHit || isSub) ? 2.9 : 2.0, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -630,32 +762,32 @@
 
         const isSel = p.idx === selectedIdx;
         const isHov = p.idx === hoverIdx;
-        const inHood = !neighbors || neighbors.has(p.idx);
+        const inHood = (!neighbors || neighbors.has(p.idx)) && (!activeSubsetNodes || activeSubsetNodes.has(p.idx));
         const col = TYPE_COLORS[n.t] || "#94a3b8";
 
-        ctx.globalAlpha = inHood ? (mode === "3d" ? Math.max(0.45, Math.min(1, 0.74 + p.z * 0.32)) : 1) : 0.12;
+        ctx.globalAlpha = inHood ? (mode === "3d" ? Math.max(0.55, Math.min(1, 0.78 + p.z * 0.32)) : 1) : 0.11;
 
-        if (isSel || isHov || (inHood && n.d >= 120)) {
+        if (isSel || isHov || (inHood && (isSub || n.d >= 120))) {
           ctx.beginPath();
-          ctx.arc(p.sx, p.sy, p.r + (isSel ? 5 : 3), 0, Math.PI * 2);
+          ctx.arc(p.sx, p.sy, p.r + (isSel ? 5.5 : 3.5), 0, Math.PI * 2);
           ctx.fillStyle = col;
-          ctx.globalAlpha = isSel ? 0.35 : 0.18;
+          ctx.globalAlpha = isSel ? 0.38 : (isSub ? 0.25 : 0.18);
           ctx.fill();
-          ctx.globalAlpha = 1;
+          ctx.globalAlpha = inHood ? 1 : 0.11;
         }
 
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
         ctx.fillStyle = col;
         ctx.fill();
-        ctx.lineWidth = isSel || isHov ? 2 : 0.8;
+        ctx.lineWidth = isSel || isHov || (isSub && inHood) ? 2 : 0.8;
         ctx.strokeStyle = isSel || isHov ? "#f4efe6" : "#090714";
         ctx.stroke();
 
-        const showLabel = isSel || isHov || (selectedIdx !== null && inHood && p.r >= 3.2) || (selectedIdx === null && n.d >= 65);
+        const showLabel = isSel || isHov || (selectedIdx !== null && inHood && p.r >= 3.2) || (isSub && inHood && activeSubsetNodes.size <= 55) || (selectedIdx === null && inHood && n.d >= 65);
         if (showLabel) {
-          ctx.globalAlpha = inHood ? 0.96 : 0.18;
-          ctx.font = (isSel || isHov ? "700 " : "500 ") + "12px ui-monospace, Menlo, Consolas, monospace";
+          ctx.globalAlpha = inHood ? 0.98 : 0.14;
+          ctx.font = (isSel || isHov || isSub ? "700 " : "500 ") + "12px ui-monospace, Menlo, Consolas, monospace";
           ctx.fillStyle = "#f4efe6";
           const lbl = n.l.length > 26 ? n.l.slice(0, 24) + "…" : n.l;
           ctx.fillText(lbl, p.sx + p.r + 5, p.sy + 4);
@@ -663,7 +795,8 @@
       }
 
       ctx.restore();
-      hudStats.textContent = `${mode.toUpperCase()} · ${visNodes} / ${GRAPH.meta.total_nodes || 0} entities · ${visEdges} / ${GRAPH.meta.total_edges || 0} typed edges`;
+      const activePredSummary = isSub ? ` · Filter: ${Array.from(activePreds).join(", ")}` : "";
+      hudStats.textContent = `${mode.toUpperCase()} · ${visNodes} / ${GRAPH.meta.total_nodes || 0} entities · ${visEdges} / ${GRAPH.meta.total_edges || 0} triples${activePredSummary}`;
     }
     requestAnimationFrame(draw);
   }
@@ -743,7 +876,7 @@
     const n = GRAPH.nodes[idx];
     const repoUrl = (GRAPH.meta && GRAPH.meta.repo_url) || "{{REPO_URL}}";
     const links = (adj[idx] || [])
-      .filter(a => activePred === "ALL" || a.edge.p === activePred)
+      .filter(a => predMatches(a.edge.p))
       .sort((a, b) => b.edge.n - a.edge.n);
 
     const col = TYPE_COLORS[n.t] || "#94a3b8";
@@ -753,16 +886,17 @@
           <span class="card-title">${n.l}</span>
           <span class="pixel-font" style="font-size:10px;padding:2px 6px;border:1px solid ${col};color:${col};">${n.t}</span>
         </div>
-        <div class="card-meta pixel-font">${n.id} · ${n.d} corpus links · ${links.length} typed edges</div>
+        <div class="card-meta pixel-font">${n.id} · ${n.d} corpus links · ${links.length} triples</div>
       </div>
     `;
 
     links.slice(0, 40).forEach(a => {
       const other = GRAPH.nodes[a.other];
       const e = a.edge;
+      const pCol = predColor(e.p);
       const arrow = a.dir === "out"
-        ? `<strong>${n.l}</strong> <span class="pred-tag pixel-font">→ ${e.p} →</span> <button type="button" data-idx="${other.idx}" class="hop-btn">${other.l}</button>`
-        : `<button type="button" data-idx="${other.idx}" class="hop-btn">${other.l}</button> <span class="pred-tag pixel-font">→ ${e.p} →</span> <strong>${n.l}</strong>`;
+        ? `<strong>${n.l}</strong> <span class="pred-tag pixel-font" style="color:${pCol}">→ ${e.p} →</span> <button type="button" data-idx="${other.idx}" class="hop-btn">${other.l}</button>`
+        : `<button type="button" data-idx="${other.idx}" class="hop-btn">${other.l}</button> <span class="pred-tag pixel-font" style="color:${pCol}">→ ${e.p} →</span> <strong>${n.l}</strong>`;
       const ghUrl = e.id ? `${repoUrl}/blob/main/claims/accepted/${e.id}.json` : `${repoUrl}/tree/main/claims/accepted`;
       html += `
         <div class="card">
@@ -799,14 +933,13 @@
   btnFlow.onclick = () => { showFlow = !showFlow; syncButtons(); };
   btnReset.onclick = () => {
     rotY = 0.45; rotX = 0.22; panX = 0; panY = 0; zoom = 1.15;
-    selectedIdx = null; activePred = "ALL"; predSelect.value = "ALL";
+    selectedIdx = null; activePreds.clear(); renderPredPills();
     maxNodes = 120; depthSelect.value = "120";
     activeTypes = new Set(TYPES); renderPills();
     btnClearSel.style.display = "none";
   };
   btnClearSel.onclick = () => selectNode(null);
   depthSelect.onchange = () => { maxNodes = Number(depthSelect.value); };
-  predSelect.onchange = () => { activePred = predSelect.value; if (selectedIdx !== null) selectNode(selectedIdx); };
 
   document.querySelectorAll(".quick-btn").forEach(b => {
     b.onclick = () => {

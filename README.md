@@ -38,7 +38,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 
 ![nf1-swarm Biological Entity Network](docs/graph_hairball.png)
 
-*Biological entity network showing typed Biolink relationships among genes, proteins, pathways, phenotypes, diseases, and drugs (omitting claim and publication star nodes for clarity).*
+*Biological entity network showing typed Biolink triples among genes, proteins, pathways, phenotypes, diseases, and drugs (omitting claim and publication star nodes for clarity). [Explore this knowledge graph interactively in 3D/2D →](https://gwaybio.github.io/nf1-swarm/graph.html)*
 
 ![nf1-swarm Knowledge Graph Composition](docs/graph_composition.png)
 

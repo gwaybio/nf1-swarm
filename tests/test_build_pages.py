@@ -64,6 +64,9 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "}}" not in graph_html
     assert 'href="./"' in graph_html
     assert 'fetch("graph_data.json")' in graph_html
+    assert 'id="predPills"' in graph_html
+    assert "TRIPLE LEGEND" in graph_html
+    assert "https://gwaybio.github.io/nf1-swarm/graph.html" in (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     import json as _json
     gdata = _json.loads(graph_data_path.read_text(encoding="utf-8"))
     assert gdata["meta"]["total_nodes"] > 100
