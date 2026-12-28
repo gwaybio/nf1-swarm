@@ -4963,3 +4963,4 @@
 | Baldo et al. 2026 (BMC Pediatr) | 42260435 | 9 | 2026-12-28 | 12129965, 543cefac, 0e08da76, e9052805, 3158f68c, 2aee80b3, a0c04eb4, 18ef13c2, 57c99073 |
 | Basurto-Lozada P, Vázquez-Cruz ME, Molina-Aguilar C et al. (2026) — Nature | 41708869 | 5 | 2026-12-28 | 8d5bd1ac, 12ac3d2e, 95b39d8a, 245128e0, 6b908a74 |
 | Ech-Cherif H, Bancroft S, Fuchs D et al. (2026) — Neoplasia | 42732649 | 8 | 2026-12-28 | pending_71642dfb, pending_10e9139a, pending_5bcbc659, pending_24674e05, pending_8f34eb9a, pending_27062586, pending_22d9e9d0, pending_a0635ac1 |
+| Lingo et al. (2026) — EBioMedicine | 42541926 | 15 | 2026-12-28 | 80b80c77, 4e332730, 3fe739fb, 134d9944, 55dbbc39, d18f2159, d1b29534, 211362c0, 6dbe242c, 331f03ca, 66a248ce, 1c5fe470, 1ee00626, d9f377b1, 953fa99c |
