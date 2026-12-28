@@ -19,29 +19,57 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "adrenal",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002369",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "germline genetic testing",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pheochromocytoma",
+    "object_id": "MONDO:0008233",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single-center retrospective cohort at UCLA Health (September 2012-September 2022; 224 patients with resected PPGL, of whom 109 completed germline genetic testing: 68 pheochromocytoma and 41 paraganglioma per Table 1B, \"Pheochromocytoma | 68 (62%)\"). Germline variants were classified as positive if pathogenic or likely pathogenic (P/LP) per commercial reports and ClinVar (Methods). Basic (<=14 PPGL genes including NF1) or expanded gene panels were used (Methods). No P/LP NF1 variants were reported among the 41 tested paraganglioma patients (Results, Pathogenic and Uncertain Variants by Tumour Type). One additional patient with a childhood clinical diagnosis of neurofibromatosis type 1 without documented genetic counselling or confirmatory germline testing was excluded from the cohort (Results, Characteristics of Study Population). Note minor paper discrepancies: Results reports 21% positivity for pheochromocytoma vs \"Twenty-two percent (14/68)\" in Abstract, gene counts listed in Results sum to 13, and the paper writes \"FH1\" for FH."
+  "notes": "Single-center retrospective cohort at UCLA Health (September 2012-September 2022; 224 patients with resected PPGL, of whom 109 completed germline genetic testing: 68 pheochromocytoma and 41 paraganglioma per Table 1B, \"Pheochromocytoma | 68 (62%)\"). Germline variants were classified as positive if pathogenic or likely pathogenic (P/LP) per commercial reports and ClinVar (Methods). Basic (<=14 PPGL genes including NF1) or expanded gene panels were used (Methods). No P/LP NF1 variants were reported among the 41 tested paraganglioma patients (Results, Pathogenic and Uncertain Variants by Tumour Type). One additional patient with a childhood clinical diagnosis of neurofibromatosis type 1 without documented genetic counselling or confirmatory germline testing was excluded from the cohort (Results, Characteristics of Study Population). Note minor paper discrepancies: Results reports 21% positivity for pheochromocytoma vs \"Twenty-two percent (14/68)\" in Abstract, gene counts listed in Results sum to 13, and the paper writes \"FH1\" for FH. | Grounded by Otto on 2026-12-28. Triple: NCBIGene:4763 (NF1, Gene) GENE_ASSOCIATED_WITH_CONDITION MONDO:0008233 (pheochromocytoma, Disease; result_polarity=positive). Related nodes: NCBIGene:4763 (Gene), MONDO:0008233 (Disease), HP:0002666 (Phenotype: Pheochromocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002369 (adrenal gland), assay_id=null (no exact OBI term for clinical germline gene-panel testing). Note: nf1_core_cache returned stale MONDO:0004975 (Alzheimer disease in SRI Node Normalizer); resolved via SRI Name Resolver + Node Normalizer to canonical MONDO:0008233. RTX-KG2c PloverDB check for NCBIGene:4763 -> MONDO:0008233 returned 0 edges on 2026-12-28 (empty response may reflect PloverDB endpoint/lookup issue rather than absence). Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-28), EBI OLS4 / NCBI Taxonomy via identifier_lookups.py (ECO:0000180, NCBITaxon:9606, UBERON:0002369), edge_constraints.yaml v2.2."
 }
