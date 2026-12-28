@@ -5199,3 +5199,4 @@
 | Park et al. (2026) — Oncol Res | 42232602 | 4 | 2026-12-28 | pending_c6317709, pending_04dcce33, pending_12a9330d, pending_4057b9cb |
 | Xie W, Zhang Y, Lu S et al. (2026) — NPJ Precis Oncol | 42151367 | 2 | 2026-12-28 | pending_837fe546, pending_76fb7bbe |
 | Bozhinovski et al. (2025) | 42147992 | 1 | 2026-12-28 | 2b947755 |
+| Zarka et al. (2026) Blood Neoplasia | 42058285 | 1 | 2026-12-28 | pending_4b6beaf6 |
