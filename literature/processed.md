@@ -4691,3 +4691,4 @@
 | Tesloianu et al. (2017) Anatol J Cardiol | 28484203 | 6 | 2026-12-28 | 6001e5a7, 996f1060, 6312b0b8, 9f31a335, 0a112956, c96d6804 |
 | Sriphrapradang et al. (2017) — Clin Med Insights Endocrinol Diabetes | 28469506 | 2 | 2026-12-28 | af59a1b1, b3447588 |
 | Mohan VK, Nisa N (2017) — Turk J Anaesthesiol Reanim | 28752008 | 3 | 2026-12-28 | pending_4f300c20, pending_1cd04f9d, pending_e316a292 |
+| Schupper et al. (2017) | 28406584 | 6 | 2026-12-28 | 0945675c, eae8bf33, f65058df, 74bd8399, 6c0c37e8, 50e56f48 |
