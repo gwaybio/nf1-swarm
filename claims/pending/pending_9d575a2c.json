@@ -8,22 +8,55 @@
   "source_date": "2026-03-30",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:60190",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "homogalacturonan",
+    "subject_id": "CHEBI:60190",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type": "melanoma cell",
   "cell_type_id": null,
@@ -43,5 +76,5 @@
   "genotype": "NF1, PTEN mutant",
   "assay": "Calcein-AM and propidium iodide fluorescence viability assay in pre-formed patient-derived organoids",
   "source_quote": "In contrast with the results observed using 2D in vitro results based on murine and human melanoma cell lines (Fig. 1 A), incubation with 500 μg/mL HG-PFP resulted in cell viability decrease of pre-formed NF1 gene mutant PDO (PDO 0431) (Fig. 6 A).",
-  "notes": "Table 1 lists PDO 0431 (female, untreated) gene mutations as 'NF1, PTEN'. Methods ('HG-PFP antimelanoma effect on human pre-clinical model') specify 500 ug/mL HG-PFP for 3 days on pre-formed organoids (~100 um) with Calcein-AM/PI live/dead fluorescence ratio across at least 10 organoids (Fig. 6 legend; Unpaired t-test with Welch's correction). Immune cells were no longer present after multiple passages. Single PDO line; exact fold-change and p-value not stated in text."
+  "notes": "Table 1 lists PDO 0431 (female, untreated) gene mutations as 'NF1, PTEN'. Methods ('HG-PFP antimelanoma effect on human pre-clinical model') specify 500 ug/mL HG-PFP for 3 days on pre-formed organoids (~100 um) with Calcein-AM/PI live/dead fluorescence ratio across at least 10 organoids (Fig. 6 legend; Unpaired t-test with Welch's correction). Immune cells were no longer present after multiple passages. Single PDO line; exact fold-change and p-value not stated in text. Grounding (otto, 2026-12-28): SRI Name Resolver + Node Normalizer (accessed 2026-12-28): CHEBI:60190 (homogalacturonan; note HG-PFP is a passion fruit peel homogalacturonan fraction), MONDO:0005105 (melanoma), NCBIGene:4763 (NF1), NCBIGene:5728 (PTEN), NCBITaxon:9606 (Homo sapiens). RTX-KG2 edge check (accessed 2026-12-28): CHEBI:60190|MONDO:0005105 (0 matches); NCBIGene:4763|MONDO:0005105 (0 matches); NCBIGene:5728|MONDO:0005105 (0 matches). cell_line_id null (primary PDO 0431, no Cellosaurus ID); cell_type_id null (tumor identity in MONDO, not CL); genotype_id null (human somatic mutations, no MGI allele)."
 }

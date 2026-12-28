@@ -8,22 +8,60 @@
   "source_date": "2026-03-30",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:60190",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "homogalacturonan",
+    "subject_id": "CHEBI:60190",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type": "melanoma cell",
   "cell_type_id": null,
@@ -43,5 +81,5 @@
   "genotype": "NRAS Q61R, NF1, PTEN mutant",
   "assay": "bright-field microscopy organoid number and area quantification",
   "source_quote": "For NRAS mutant PDOs (1662), HG-PFP (500 μg/mL) inhibited organoids growth and formation, evidenced by organoids reduction in area and number, respectively (Fig. 7 A–C).",
-  "notes": "Table 1 lists PDO 1662 (female, untreated) gene mutations as 'NRAS Q61R, NF1, PTEN' (co-mutated with NRAS Q61R and PTEN). Methods specify individualized cells (4 x 10^4 cells/well) exposed to 500 ug/mL HG-PFP for 5 days, with particles >= 2000 um^2 classified as organoids across at least 6 bright-field images analyzed by ImageJ (Fig. 7 legend; Unpaired t-test with Welch's correction). Immune cells were no longer present after multiple passages. Single PDO line; exact reductions and p-values not stated in text."
+  "notes": "Table 1 lists PDO 1662 (female, untreated) gene mutations as 'NRAS Q61R, NF1, PTEN' (co-mutated with NRAS Q61R and PTEN). Methods specify individualized cells (4 x 10^4 cells/well) exposed to 500 ug/mL HG-PFP for 5 days, with particles >= 2000 um^2 classified as organoids across at least 6 bright-field images analyzed by ImageJ (Fig. 7 legend; Unpaired t-test with Welch's correction). Immune cells were no longer present after multiple passages. Single PDO line; exact reductions and p-values not stated in text. Grounding (otto, 2026-12-28): SRI Name Resolver + Node Normalizer (accessed 2026-12-28): CHEBI:60190 (homogalacturonan; note HG-PFP is a passion fruit peel homogalacturonan fraction), MONDO:0005105 (melanoma), NCBIGene:4893 (NRAS), NCBIGene:4763 (NF1), NCBIGene:5728 (PTEN), NCBITaxon:9606 (Homo sapiens). RTX-KG2 edge check (accessed 2026-12-28): CHEBI:60190|MONDO:0005105 (0 matches); NCBIGene:4893|MONDO:0005105 (0 matches); NCBIGene:4763|MONDO:0005105 (0 matches); NCBIGene:5728|MONDO:0005105 (0 matches). cell_line_id null (primary PDO 1662, no Cellosaurus ID); cell_type_id null (tumor identity in MONDO, not CL); genotype_id null (human somatic mutations, no MGI allele)."
 }
