@@ -14,16 +14,39 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "endometrial cancer",
+    "object_id": "MONDO:0011962",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011962",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,5 +65,5 @@
   "evidence_type": "ECO:0000180",
   "assay": "cross-tissue transcriptome-wide association study (sCCA + ACAT)",
   "source_quote": "Cross-tissue TWAS identified 31 genes whose expression was significantly associated with EC after correction for multiple testing, with four genes (EIF2AK4, EVI2A, EVI2B, and NF1) also confirmed by gene colocalization in the OTG analysis.",
-  "notes": "Results ('Cis-regulated gene expression in association with EC') and Table 4 ('Significant genes identified by sCCA + ACAT'): NF1 Overall P = 4.23\u00d710\u22126, Min P (single-tissue TWAS) = 3.28\u00d710\u22126, FDR = 0.006 (FDR < 0.05). Methods ('GWAS data for EC', 'Cross-tissue TWAS analysis'): EC GWAS summary statistics from GCST006464 (12,906 EC cases and 108,979 controls of European ancestry; O'Mara et al. 2018, PMID:30093612) integrated with GTEx V8 pre-computed weights across 3 sCCA features and 22 tissues using FUSION and ACAT. Discussion notes that multi-tissue sCCA + ACAT does not report an overall effect size or direction, and no direct EC vs. control gene expression comparison was performed. Table S3 (single-tissue TWAS statistics) was not included in the PMC XML."
+  "notes": "Results ('Cis-regulated gene expression in association with EC') and Table 4 ('Significant genes identified by sCCA + ACAT'): NF1 Overall P = 4.23\u00d710\u22126, Min P (single-tissue TWAS) = 3.28\u00d710\u22126, FDR = 0.006 (FDR < 0.05). Methods ('GWAS data for EC', 'Cross-tissue TWAS analysis'): EC GWAS summary statistics from GCST006464 (12,906 EC cases and 108,979 controls of European ancestry; O'Mara et al. 2018, PMID:30093612) integrated with GTEx V8 pre-computed weights across 3 sCCA features and 22 tissues using FUSION and ACAT. Discussion notes that multi-tissue sCCA + ACAT does not report an overall effect size or direction, and no direct EC vs. control gene expression comparison was performed. Table S3 (single-tissue TWAS statistics) was not included in the PMC XML. Grounding (2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer), endometrial cancer -> MONDO:0011962 (SRI Name Resolver + Node Normalizer), human -> NCBITaxon:9606 (SRI Node Normalizer), evidence_type ECO:0000180 verified via identifier_lookups.py; RTX-KG2 check for NCBIGene:4763|MONDO:0011962 returned 0 matching edges."
 }
