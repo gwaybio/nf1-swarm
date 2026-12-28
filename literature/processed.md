@@ -4257,3 +4257,4 @@
 | Tackie JNO, Schandorf E, Bankah P et al. (2024) Ecancermedicalscience — sporadic non-NF1 left optic nerve glioma treated with definitive IMRT (54 Gy in 27 fractions) in an 11-year-old Ghanaian male (PMC11735130 full text read; no ErratumIn; patient explicitly had no evidence of stigmata of NF1; no NF1 genetic testing or primary NF1 biology/clinical outcomes reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 39816384 | 0 | 2026-12-27 | 0 claims |
 | Mirković et al. (2024) | 39859031 | 3 | 2026-12-27 | pending_e7c9f696, pending_3340d940, pending_399b18d5 |
 | Bary A, Keerthi MSS, Krishnan CK et al. (2026) — Indian J Orthop | 41909000 | 6 | 2026-12-27 | pending_ac3e219b, pending_70dc6eb7, pending_e0569464, pending_296e84af, pending_5eece4ff, pending_76aa793a |
+| Tsegaye H, Tigabu A (2025) | 39811049 | 3 | 2026-12-27 | pending_cc648fbd, pending_0d874421, pending_2b93a241 |
