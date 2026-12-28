@@ -4082,3 +4082,4 @@
 | Tavares AB, Viveiros FA, Cidade CN, Maciel J (2012) BMJ Case Rep — synchronous gastric GIST and well-differentiated pancreatic neuroendocrine carcinoma in a 64-year-old woman explicitly without neurofibromatosis type 1 (PMC4543145 full text read; no ErratumIn; no NF1 genetic testing or primary NF1 biology/clinical outcomes reported; NF1 mentioned only in background/Table 1/discussion citing prior literature; out of scope, 0 NF1 claims) | 22675144 | 0 | 2026-12-27 | 0 claims |
 | Skaribas I et al. (2011) J Med Case Rep | 21569290 | 4 | 2026-12-27 | pending_67f7f74c, pending_7f7a6e69, pending_d5f5204a, pending_15bcf64f |
 | Freitas et al. (2013) BMJ Case Rep | 23853185 | 4 | 2026-12-27 | 0ad2d65a, 17daca83, 93fd847f, 3ef5998e |
+| Fukuda et al. (2012) Ann Vasc Dis | 23555499 | 3 | 2026-12-27 | 58622677, 520b59cc, 44e34a04 |
