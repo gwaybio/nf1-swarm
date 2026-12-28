@@ -4822,3 +4822,4 @@
 | Fasano S, Brambilla R (2011) | 22131969 | 5 | 2026-12-28 | c634b18c, 43a24999, b9df9aa6, d89f9e25, 0b0fd87c |
 | Kato et al. (2011) J Med Case Rep | 22018031 | 4 | 2026-12-28 | b9ddbf75, 94634437, b1d8211a, 6578ae84 |
 | Malviya et al. (2012) Heart Asia | 27326022 | 6 | 2026-12-28 | pending_0f675f41, pending_7d328e54, pending_4cf6e403, pending_9a0df4db, pending_0c39c9c4, pending_1058d704 |
+| Kalamarides M, Acosta MT, Babovic-Vuksanovic D et al. (2012) Acta Neuropathol — 2011 Children's Tumor Foundation NF annual meeting report | 22083253 | 14 | 2026-12-28 | 168383e7, ef47c9a7, c68795bb, 3880de8e, 1410b81c, 0d5af09f, c51fdf4e, c86f8340, 542ef60d, b234b170, 67ab305e, f1edd118, 2d9a3c96, bce31e5e |
