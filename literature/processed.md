@@ -4933,3 +4933,4 @@
 | Alturkustani M, Ang LC (2012) Can J Neurol Sci | 22384505 | 4 | 2026-12-28 | 8145eae7, 0004ec7f, b3c47777, c35e4457 |
 | Lopez G, Torres K, Lev D (2011) Autophagy — 2-page Autophagic Punctum commentary summarizing Lopez et al. (2011) Cancer Res 71(1):185-196 (PMID:21084276, already processed with 40 accepted claims C16404-C16443); PMC3127223 HTML full text read, PMC XML publisher-restricted; no ErratumIn; zero new primary experimental data (0 claims) | 21224727 | 0 | 2026-12-28 | 0 claims |
 | Martiniova et al. (2009) Clin Exp Metastasis | 19169894 | 11 | 2026-12-28 | bb9ea496, e2a1fc2f, 1e7b0fff, 521969e1, ad48184a, 6758730b, 5f7b4218, 858f5ab8, e69987b8, 404c7215, 68d62a4b |
+| Nordin BE, Fraser R (1953) — Proc R Soc Med | 13055901 | 4 | 2026-12-28 | e33c07ec, 9ad24dd9, be9a87b5, 1e0ad831 |
