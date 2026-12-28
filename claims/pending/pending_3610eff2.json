@@ -11,12 +11,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:62837",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-419408",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "In 6-hour poly-L-lysine/laminin Transwell migration assays of serum-starved human sporadic STS-26T MPNST cells, 100 nM oleoyl-LPA maximally induces migration to approximately 200% of vehicle control.",
@@ -29,5 +55,8 @@
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "assay": "Transwell migration assay",
   "source_quote": "STS-26T cell migration was greatest with 100 nM oleoyl-LPA, which induced migration that was approximately 200% of what we observed in vehicle treated cells.",
-  "notes": "Results (Figure 1b): sporadic MPNST cell line; statistically significant, dose-dependent increase in Transwell migration over 6 h."
+  "notes": "Results (Figure 1b): sporadic MPNST cell line; statistically significant, dose-dependent increase in Transwell migration over 6 h. | Grounding (otto, 2026-12-27): SRI Name Resolver & Node Normalizer, UniProtKB, Reactome, EBI OLS4 (ChEBI, GO, OBI, CL, ECO), Cellosaurus, NCBITaxon:9606. RTX-KG2 edge check (2026-12-27): 0 existing edges for LPAR1/LPAR3/RRAS/NRG1/Y-27632-MPNST and Ki16425/oleoyl-LPA-LPAR1, Y-27632-ROCK1. Claim-only (semantic_triple: null): in vitro oleoyl-LPA migration assay readout in sporadic STS-26T MPNST cells; no Biolink predicate fits lipid-induced migration.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8917",
+  "assay_id": "OBI:0003820"
 }

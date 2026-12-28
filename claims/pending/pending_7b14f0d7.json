@@ -11,12 +11,43 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1902",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:62837",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "In human NF1-associated ST88-14 MPNST cells, lentiviral shRNA knockdown of LPAR1 drastically reduces baseline (vehicle) Transwell migration and prevents oleoyl-LPA-stimulated migration compared to non-targeting shRNA control.",
@@ -29,5 +60,8 @@
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "assay": "Transwell migration assay",
   "source_quote": "In both cell lines, knockdown of LPAR1 resulted in a drastic reduction in the migration of cells challenged with vehicle, while LPAR3 knockdown had no significant effect on migration (Figure 7a). Further, following LPAR1 knockdown, stimulation with oleoyl-LPA no longer resulted in increased cellular migration in either ST88-14 or STS-26T cells.",
-  "notes": "Results (Figure 7a, Figure S5): shRNA knockdown validated by qRT-PCR relative to non-targeting shRNA control."
+  "notes": "Results (Figure 7a, Figure S5): shRNA knockdown validated by qRT-PCR relative to non-targeting shRNA control. | Grounding (otto, 2026-12-27): SRI Name Resolver & Node Normalizer, UniProtKB, Reactome, EBI OLS4 (ChEBI, GO, OBI, CL, ECO), Cellosaurus, NCBITaxon:9606. RTX-KG2 edge check (2026-12-27): 0 existing edges for LPAR1/LPAR3/RRAS/NRG1/Y-27632-MPNST and Ki16425/oleoyl-LPA-LPAR1, Y-27632-ROCK1. Claim-only (semantic_triple: null): functional shRNA knockdown effect on in vitro cell migration in ST88-14 MPNST cells; no clean Biolink predicate in edge_constraints.yaml.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0003820"
 }

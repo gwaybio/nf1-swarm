@@ -11,12 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "Across 16 human MPNST cell lines, ENPP2 (autotaxin) mRNA expression is elevated only in NMS2 cells and decreased in the other 15 lines relative to non-neoplastic human Schwann cells, and whole exome sequencing detects no ENPP2 mutations in any of the 16 lines.",
@@ -28,5 +44,6 @@
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "assay": "RNA-Seq and whole exome sequencing",
   "source_quote": "In all the other MPNST cell lines, ENPP2 expression was decreased compared to non-neoplastic Schwann cells. Our whole exome sequencing analyses also showed no evidence of mutations in ENPP2 in any of the 16 MPNST cell lines.",
-  "notes": "Results (Figure S4): preceding sentence states 'We found elevated ENPP2 expression only in NMS2 cells (Figure S4).' DESeq2 RNA-Seq and paired-end WES across 16 MPNST cell lines."
+  "notes": "Results (Figure S4): preceding sentence states 'We found elevated ENPP2 expression only in NMS2 cells (Figure S4).' DESeq2 RNA-Seq and paired-end WES across 16 MPNST cell lines. | Grounding (otto, 2026-12-27): SRI Name Resolver & Node Normalizer, UniProtKB, Reactome, EBI OLS4 (ChEBI, GO, OBI, CL, ECO), Cellosaurus, NCBITaxon:9606. RTX-KG2 edge check (2026-12-27): 0 existing edges for LPAR1/LPAR3/RRAS/NRG1/Y-27632-MPNST and Ki16425/oleoyl-LPA-LPAR1, Y-27632-ROCK1. Claim-only (semantic_triple: null): observational ENPP2 mRNA expression profile and null WES mutation screen across 16 MPNST cell lines.",
+  "organism_id": "NCBITaxon:9606"
 }

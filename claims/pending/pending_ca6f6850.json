@@ -11,12 +11,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23566",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1902",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "RNA-Seq with DESeq2 analysis across 16 human MPNST cell lines (12 NF1-associated and 4 sporadic) shows that LPAR3 mRNA expression is significantly increased in 12 of 16 lines compared to non-neoplastic human Schwann cells, whereas LPAR1 mRNA is increased in only 4 lines (90.8TL, sNF02.2, sNF94.3, and sNF96.2).",
@@ -28,5 +54,7 @@
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "assay": "RNA-Seq",
   "source_quote": "The expression of LPAR1 transcripts was variable, with increased expression seen only in 90.8TL, sNF02.2, sNF94.3 and sNF96.2 lines (Figure 3b). In contrast, LPAR3 expression was significantly increased in 12 of the 16 MPNST cell lines that we examined (Figure 3b, asterisks); NSF1 and 2XSB cells were the only two MPNST lines that showed reduced LPAR3 expression.",
-  "notes": "Results (Figure 3a-b, Figure S1): 16 MPNST cell lines (ST88-14, 90.8TL, T265-2c, MPNST2, MPNST642, NMS2, NMS2-PC, NSF1, sNF02.2, S462, sNF94.3, sNF96.2, STS-26T, 2XSB, HS-PSS, HsSch2) compared to primary non-neoplastic human Schwann cells (which predominantly express LPAR1 and LPAR6); 3 biological replicates per line."
+  "notes": "Results (Figure 3a-b, Figure S1): 16 MPNST cell lines (ST88-14, 90.8TL, T265-2c, MPNST2, MPNST642, NMS2, NMS2-PC, NSF1, sNF02.2, S462, sNF94.3, sNF96.2, STS-26T, 2XSB, HS-PSS, HsSch2) compared to primary non-neoplastic human Schwann cells (which predominantly express LPAR1 and LPAR6); 3 biological replicates per line. | Grounding (otto, 2026-12-27): SRI Name Resolver & Node Normalizer, UniProtKB, Reactome, EBI OLS4 (ChEBI, GO, OBI, CL, ECO), Cellosaurus, NCBITaxon:9606. RTX-KG2 edge check (2026-12-27): 0 existing edges for LPAR1/LPAR3/RRAS/NRG1/Y-27632-MPNST and Ki16425/oleoyl-LPA-LPAR1, Y-27632-ROCK1. Claim-only (semantic_triple: null): multi-gene RNA-Seq differential expression profile across 16 MPNST cell lines vs Schwann cells.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001271"
 }

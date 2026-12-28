@@ -11,12 +11,43 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:62837",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-419408",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "claim_text": "In 6-hour poly-L-lysine/laminin Transwell migration assays of serum-starved human NF1-associated ST88-14 MPNST cells, 1 uM oleoyl-LPA in the lower chamber increases migration to over 300% of vehicle control in a chemotactic manner, whereas upper-chamber or dual-chamber placement only modestly increases migration.",
@@ -28,6 +59,9 @@
   "cell_line": "ST88-14",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "assay": "Transwell migration assay",
-  "source_quote": "We found that 1 μM oleoyl-LPA again produced migration that was over 300% compared to the vehicle control when it was present in the bottom chamber (Figure 2). In contrast, this same concentration of LPA only modestly increased migration when present in the top chamber only or when present in both chambers.",
-  "notes": "Results (Figures 1b and 2): 100 nM and 1 uM oleoyl-LPA both produced >300% migration in ST88-14 cells; checkerboard assay in Figure 2 confirms chemotaxis over chemokinesis."
+  "source_quote": "We found that 1 \u03bcM oleoyl-LPA again produced migration that was over 300% compared to the vehicle control when it was present in the bottom chamber (Figure 2). In contrast, this same concentration of LPA only modestly increased migration when present in the top chamber only or when present in both chambers.",
+  "notes": "Results (Figures 1b and 2): 100 nM and 1 uM oleoyl-LPA both produced >300% migration in ST88-14 cells; checkerboard assay in Figure 2 confirms chemotaxis over chemokinesis. | Grounding (otto, 2026-12-27): SRI Name Resolver & Node Normalizer, UniProtKB, Reactome, EBI OLS4 (ChEBI, GO, OBI, CL, ECO), Cellosaurus, NCBITaxon:9606. RTX-KG2 edge check (2026-12-27): 0 existing edges for LPAR1/LPAR3/RRAS/NRG1/Y-27632-MPNST and Ki16425/oleoyl-LPA-LPAR1, Y-27632-ROCK1. Claim-only (semantic_triple: null): in vitro oleoyl-LPA chemotactic migration assay readout in ST88-14 MPNST cells; no Biolink predicate fits lipid-induced chemotaxis.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0003820"
 }
