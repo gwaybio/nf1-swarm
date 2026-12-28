@@ -11,8 +11,29 @@
   "source_year": 2010,
   "source_date": "2010-10-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results text states: 'In all tumour types investigated both DAS and mSS signatures significantly correlate with All biomarkers (Table 2). Furthermore DAS and mSS never significantly correlate, suggesting that these two pathways are distinct signalling events at an individual tumour level.' Methods ('Correlations of senescence signature rankings') specifies Pearson correlations on ranked scores in Minitab v15 across n=16 MPNST samples from GSE17118. Nonsignificance between DAS and mSS (r = 0.245, p = 0.361) does not prove independence or zero correlation, particularly given n=16. NF1 mutation status is not stated.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0090398",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-2559582",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Dataset",
+      "identifier": "GEO:GSE17118",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results text states: 'In all tumour types investigated both DAS and mSS signatures significantly correlate with All biomarkers (Table 2). Furthermore DAS and mSS never significantly correlate, suggesting that these two pathways are distinct signalling events at an individual tumour level.' Methods ('Correlations of senescence signature rankings') specifies Pearson correlations on ranked scores in Minitab v15 across n=16 MPNST samples from GSE17118. Nonsignificance between DAS and mSS (r = 0.245, p = 0.361) does not prove independence or zero correlation, particularly given n=16. NF1 mutation status is not stated. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — intra-cohort correlation and null statistical correlation between ranked senescence gene-signature scores in MPNST; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), GO:0090398 (cellular senescence; closest term for overall/DAS senescence signalling), REACT:R-HSA-2559582 (Senescence-Associated Secretory Phenotype [SASP]; closest Reactome pathway for mSS), GEO:GSE17118 (Dataset). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity belongs in MONDO), assay_id=OBI:0001463 (transcription profiling by array assay), ECO:0000180 verified. RTX-KG2c PloverDB checked 2026-12-28: 0 edges for MONDO:0017827|GO:0090398 and MONDO:0017827|REACT:R-HSA-2559582. Sources (2026-12-28): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -27,11 +48,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumour",
-  "assay": "gene expression microarray analysis (GSE17118)"
+  "assay": "gene expression microarray analysis (GSE17118)",
+  "assay_id": "OBI:0001463"
 }
