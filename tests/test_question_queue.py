@@ -996,7 +996,7 @@ def test_list_unmined_oa_cli_and_dedup(tmp_path):
         "pmid,access_status,pmcid\n"
         "10000001,open_access,PMC1\n"
         "20000002,paywalled,\n"
-        "30000003,open_access,PMC3\n"
+        "30000003,open_access,\n"
         "40000004,open_access,PMC4\n"
         "40000004,open_access,PMC4\n"
         "50000005,open_access,PMC5\n",
@@ -1026,8 +1026,8 @@ def test_list_unmined_oa_cli_and_dedup(tmp_path):
     )
     out = json.loads(proc.stdout)
     assert out == [
-        {"pmid": "40000004", "source_issue": None},
-        {"pmid": "30000003", "source_issue": None},
+        {"pmid": "40000004", "pmcid": "PMC4", "source_issue": None},
+        {"pmid": "30000003", "pmcid": None, "source_issue": None},
     ]
 
 
@@ -1057,7 +1057,256 @@ def test_mine_closed_discussions_workflow_syntax_and_zero_github_api():
     source = wf_path.read_text(encoding="utf-8")
     compile(source, str(wf_path), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
     assert "list-unmined-oa" in source
-    assert "record-mined" in source
+    assert "record-mined-batch" in source
     assert "PaperFetcher" in source
+    assert "fullTextXML" in source
+    assert "transient_error" in source
+    assert "chunk_size" in source
+    assert "fetch_concurrency" in source
+    assert "fetch_delay" in source
     assert "is_verbatim_quote" in source
     assert "gh issue" not in source
+
+
+def test_record_mined_batch_atomic_backlog_ledger_and_cli(tmp_path):
+    backlog = tmp_path / "backlog.jsonl"
+    ledger = tmp_path / "mined_papers.csv"
+    batch_file = tmp_path / "batch.json"
+
+    outcomes = [
+        {
+            "source_pmid": "PMID:46000001",
+            "source_issue": 9971,
+            "source_year": 2026,
+            "status": "mined",
+            "questions": [
+                {
+                    "question": "Does intermittent trametinib dosing reduce dermatologic toxicity in pediatric NF1 OPG?",
+                    "discussion_quote": "Intermittent trametinib dosing schedules warrant prospective evaluation in pediatric NF1 OPG.",
+                    "source_year": 2026,
+                },
+                # Covered by accepted Assertion A0001 (should be deduped)
+                {
+                    "question": "Does selumetinib reduce pain in people with NF1 and plexiform neurofibromas?",
+                    "discussion_quote": "Whether selumetinib reduces PN pain remains under study.",
+                    "source_year": 2026,
+                },
+            ],
+        },
+        {
+            "source_pmid": "46000002",
+            "source_issue": None,
+            "source_year": 2025,
+            "status": "mined",
+            "questions": [
+                # Intra-batch duplicate of paper 1 question -> should be deduped, leaving 0 recorded -> no_questions
+                {
+                    "question": "Does intermittent trametinib dosing reduce dermatologic toxicity in pediatric NF1 OPG?",
+                    "discussion_quote": "Duplicate question from another paper.",
+                    "source_year": 2025,
+                },
+            ],
+        },
+        {
+            "source_pmid": "46000003",
+            "source_issue": None,
+            "source_year": 2024,
+            "status": "no_discussion",
+            "questions": [],
+        },
+        {
+            "source_pmid": "46000004",
+            "source_issue": None,
+            "source_year": 2024,
+            "status": "no_full_text",
+            "questions": [],
+        },
+    ]
+    batch_file.write_text(json.dumps(outcomes), encoding="utf-8")
+
+    # Dry run must not create backlog or ledger
+    dry_proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "--backlog",
+            str(backlog),
+            "record-mined-batch",
+            "--input",
+            str(batch_file),
+            "--ledger",
+            str(ledger),
+            "--dry-run",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    dry_out = json.loads(dry_proc.stdout)
+    assert dry_out["dry_run"] is True
+    assert dry_out["papers_processed"] == 4
+    assert len(dry_out["recorded"]) == 1
+    assert len(dry_out["duplicates"]) == 2
+    assert not backlog.exists()
+    assert not ledger.exists()
+
+    # Real run writes both files atomically
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "--backlog",
+            str(backlog),
+            "record-mined-batch",
+            "--input",
+            str(batch_file),
+            "--ledger",
+            str(ledger),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    out = json.loads(proc.stdout)
+    assert out["papers_processed"] == 4
+    assert len(out["recorded"]) == 1
+    assert len(out["ledger_updates"]) == 4
+
+    bl_rows = qq.load_backlog(backlog)
+    assert len(bl_rows) == 1
+    assert bl_rows[0]["source_pmid"] == "PMID:46000001"
+    assert bl_rows[0]["source_issue"] == 9971
+
+    by_pmid = {r["pmid"]: r for r in qq.load_mined_ledger(ledger)}
+    assert set(by_pmid.keys()) == {"46000001", "46000002", "46000003", "46000004"}
+    assert by_pmid["46000001"]["status"] == "mined"
+    assert by_pmid["46000001"]["question_count"] == "1"
+    assert by_pmid["46000002"]["status"] == "no_questions"
+    assert by_pmid["46000002"]["question_count"] == "0"
+    assert by_pmid["46000003"]["status"] == "no_discussion"
+    assert by_pmid["46000004"]["status"] == "no_full_text"
+
+
+def test_record_mined_batch_and_push_single_commit(tmp_path):
+    bare = tmp_path / "origin.git"
+    repo = tmp_path / "checkout"
+    lock_file = tmp_path / "push.lock"
+
+    subprocess.run(["git", "init", "--bare", "-b", "main", str(bare)], check=True, capture_output=True)
+    subprocess.run(["git", "init", "-b", "main", str(repo)], check=True, capture_output=True)
+    subprocess.run(["git", "remote", "add", "origin", str(bare)], cwd=repo, check=True, capture_output=True)
+
+    (repo / "questions").mkdir(parents=True)
+    (repo / "questions" / "schema.json").write_text(
+        (REPO / "questions" / "schema.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    init_env = {
+        "PATH": subprocess.os.environ.get("PATH", ""),
+        "GIT_AUTHOR_NAME": "Emily (nf1-swarm)",
+        "GIT_AUTHOR_EMAIL": "emily@nf1-swarm.bot",
+        "GIT_COMMITTER_NAME": "Emily (nf1-swarm)",
+        "GIT_COMMITTER_EMAIL": "emily@nf1-swarm.bot",
+    }
+    subprocess.run(["git", "add", "questions/schema.json"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "commit", "-m", "chore: seed schema\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>"],
+        cwd=repo,
+        env=init_env,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(["git", "push", "-u", "origin", "main"], cwd=repo, check=True, capture_output=True)
+
+    outcomes = [
+        {
+            "source_pmid": "47000001",
+            "source_issue": 9980,
+            "source_year": 2026,
+            "status": "mined",
+            "questions": [
+                {
+                    "question": "Does topical mirdametinib shrink cutaneous neurofibromas in adults with NF1?",
+                    "discussion_quote": "Topical MEK inhibition for cutaneous neurofibromas merits clinical trials.",
+                    "source_year": 2026,
+                }
+            ],
+        },
+        {
+            "source_pmid": "47000002",
+            "source_issue": None,
+            "source_year": 2025,
+            "status": "mined",
+            "questions": [
+                {
+                    "question": "Can circulating cell-free DNA detect early MPNST transformation in NF1 patients?",
+                    "discussion_quote": "Prospective validation of cfDNA biomarkers for early MPNST detection is needed.",
+                    "source_year": 2025,
+                }
+            ],
+        },
+        {
+            "source_pmid": "47000003",
+            "source_issue": None,
+            "source_year": 2024,
+            "status": "no_discussion",
+            "questions": [],
+        },
+    ]
+
+    res = qq.record_mined_batch_and_push(
+        outcomes,
+        repo_root=repo,
+        today_iso="2026-12-28",
+        lock_path=lock_file,
+        bot_name="Emily (nf1-swarm)",
+        bot_email="emily@nf1-swarm.bot",
+    )
+    assert res["pushed"] is True
+    assert res["pushed_sha"]
+    assert res["papers_processed"] == 3
+    assert len(res["recorded"]) == 2
+    assert len(res["ledger_updates"]) == 3
+
+    # Exactly 1 new commit on origin/main (2 total including seed commit)
+    commit_count = int(
+        subprocess.run(
+            ["git", "rev-list", "--count", "refs/heads/main"],
+            cwd=bare,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    )
+    assert commit_count == 2
+
+    # Both backlog.jsonl and mined_papers.csv updated in that single commit
+    changed_files = subprocess.run(
+        ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "refs/heads/main"],
+        cwd=bare,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.splitlines()
+    assert set(changed_files) == {"questions/backlog.jsonl", "questions/mined_papers.csv"}
+
+    # Source checkout clean and temp worktree removed
+    assert subprocess.run(["git", "status", "--porcelain"], cwd=repo, capture_output=True, text=True, check=True).stdout.strip() == ""
+    wt_list = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=repo, capture_output=True, text=True, check=True)
+    assert wt_list.stdout.count("worktree ") == 1
+
+    # Verify ledger content on origin/main
+    ledger_blob = subprocess.run(
+        ["git", "show", "refs/heads/main:questions/mined_papers.csv"],
+        cwd=bare,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "47000001,9980,2026-12-28,1," in ledger_blob
+    assert "47000002,,2026-12-28,1," in ledger_blob
+    assert "47000003,,2026-12-28,0,,no_discussion" in ledger_blob
