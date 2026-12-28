@@ -5256,3 +5256,4 @@
 | Panian et al. (2025) Oncologist | 41124032 | 2 | 2026-12-28 | 975a7000, dfa0f580 |
 | Rao Z, Han R, Sun T et al. (2025) BMC Genomics — whole-genome assembly (120.1 Mb) and resequencing of 209 wild Ophiocordyceps sinensis (Chinese cordyceps) fungal isolates from 37 locations in China (PMC12577404 full text read; no ErratumIn; NF1 mentioned only as an automatically annotated fungal gene [Neurofibromin (NF1)] among 22 candidate Fst/pi-ratio sweep genes in Sichuan SC2 with 4-SNP haplotypes GCAA/GTAG proposed as geographic origin markers for cordyceps isolates; zero NF1 disease, neurofibromin signaling/biology, or clinical outcomes studied; 0 cited primary NF1 PMIDs among all 70 references; out of scope, 0 NF1 claims) | 41168753 | 0 | 2026-12-28 | 0 claims |
 | Hallberg et al. (2025) | 40981433 | 6 | 2026-12-28 | b995263a, 74999eef, e222bcb0, 3e291997, 85a4d28e, be95d6ca |
+| Zimmermann et al. (2025) | 41300834 | 3 | 2026-12-28 | ae818bfb, 143e5b43, ea256129 |
