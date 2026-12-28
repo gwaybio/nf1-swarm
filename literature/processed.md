@@ -4849,3 +4849,4 @@
 | Denayer E, Brems H, de Cock P et al. (2009) — BMC Med Genet | 19772601 | 3 | 2026-12-28 | 5054bb28, 246352f5, 542f19f7 |
 | Tao et al. (2010) | 20434104 | 3 | 2026-12-28 | 960982f4, 1f60e4e2, 119347c3 |
 | Hensley et al. (2010) J Neurosci | 20181595 | 1 | 2026-12-28 | pending_8742da46 |
+| Chen ZA, Wang JL, Liu RT et al. (2009) Cytotechnology | 19789989 | 1 | 2026-12-28 | 7281bf7f |
