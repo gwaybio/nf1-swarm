@@ -4316,3 +4316,4 @@
 | Sing QY, Pai AA, Geeroms M et al. (2024) — JPRAS Open | 38726048 | 7 | 2026-12-27 | dd397495, 909e038a, 67f43fd6, d9b41917, 6c827d7c, c7e90a97, 3c4b9a5e |
 | LeFever et al. (2024) — J Craniovertebr Junction Spine | 38644911 | 4 | 2026-12-27 | 6fa233cd, db1ca6e5, c24ad6c0, f3b8cd47 |
 | Warn et al. (2024) | 38706877 | 2 | 2026-12-27 | 2186d9c7, b18d7791 |
+| Jawade S, Teltumde A (2024) Pan Afr Med J — single-paragraph Images in Clinical Medicine case of a 23-year-old female with lower-extremity/left-foot swelling after a bike accident (PMC11032079 full text read; no ErratumIn; 0 references; no NF1 diagnostic criteria, genetic testing, histopathology, or surgical outcome reported, and text internally contradicts itself by stating the initial diagnosis of plexiform neurofibroma was later overturned without giving a final diagnosis; NF1 mentioned only in uncited background sentences; 0 extractable NF1 claims) | 38646135 | 0 | 2026-12-27 | 0 claims |
