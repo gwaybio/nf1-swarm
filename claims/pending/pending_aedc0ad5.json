@@ -8,7 +8,28 @@
   "source_date": "2025-06-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:153572",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4884",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-195721",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -38,5 +64,9 @@
     "text": "c.2041C>T",
     "reference_sequence": "NM_000267"
   },
-  "notes": "Fig. 3E legend reports one-way ANOVA with multiple comparisons P < 0.001 / P < 0.0001 for %Ki67+ and P > 0.05 for %CC3+ vs scrambled shRNA (shScr). Dual knockdown of IRX2 and NPTX1 had no additional effect compared with single knockdown (Supplemental Fig. S4I)."
+  "notes": "Fig. 3E legend reports one-way ANOVA with multiple comparisons P < 0.001 / P < 0.0001 for %Ki67+ and P > 0.05 for %CC3+ vs scrambled shRNA (shScr). Dual knockdown of IRX2 and NPTX1 had no additional effect compared with single knockdown (Supplemental Fig. S4I). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — multi-gene shRNA knockdown proliferation/apoptosis readout in NF1-null NPCs). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:153572 (IRX2), NCBIGene:4884 (NPTX1), REACT:R-HSA-195721 (Signaling by WNT). Variant c.2041C>T not normalized (NM_000267 lacks RefSeq version). Sources (2026-12-27): SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py, Biolink/edge_constraints.yaml v2.2, claim_contract.yaml v3.0), EBI OLS4 (CL, UBERON, OBI, ECO), Cellosaurus API (BJFF.6=CVCL_VU02; JHH-NF1-PA1 absent), scripts/identifier_lookups.py, scripts/variant_normalizer.py, RTX-KG2 (0 edges returned via batch_ground_lookup.py).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_VU02",
+  "cell_type_id": "CL:0011020",
+  "assay_id": "OBI:0002174"
 }

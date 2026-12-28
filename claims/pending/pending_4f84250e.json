@@ -8,7 +8,38 @@
   "source_date": "2025-06-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:48607",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4884",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2932",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1499",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-195721",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -38,5 +74,9 @@
     "text": "c.2041C>T",
     "reference_sequence": "NM_000267"
   },
-  "notes": "Fig. 5G; similar results were observed with 2 uM GSK3beta inhibitor CHIR99021 for 24 h (Supplemental Fig. S6G). Concentration discrepancy noted: Results and Fig. 5G legend state 10 mM LiCl whereas Methods (Drug treatments) states 10 uM LiCl."
+  "notes": "Fig. 5G; similar results were observed with 2 uM GSK3beta inhibitor CHIR99021 for 24 h (Supplemental Fig. S6G). Concentration discrepancy noted: Results and Fig. 5G legend state 10 mM LiCl whereas Methods (Drug treatments) states 10 uM LiCl. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — GSK3beta inhibitor LiCl rescues beta-catenin protein abundance in shNPTX1 NF1-null NPCs; ACTIVATES excludes Drug subjects). Entities (HAS_OBJECT): CHEBI:48607 (lithium chloride), NCBIGene:4763 (NF1), NCBIGene:4884 (NPTX1), NCBIGene:2932 (GSK3B), NCBIGene:1499 (CTNNB1), REACT:R-HSA-195721 (Signaling by WNT). Variant c.2041C>T not normalized (NM_000267 lacks RefSeq version). Sources (2026-12-27): SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py, Biolink/edge_constraints.yaml v2.2, claim_contract.yaml v3.0), EBI OLS4 (CL, UBERON, OBI, ECO), Cellosaurus API (BJFF.6=CVCL_VU02; JHH-NF1-PA1 absent), scripts/identifier_lookups.py, scripts/variant_normalizer.py, RTX-KG2 (0 edges returned via batch_ground_lookup.py).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_VU02",
+  "cell_type_id": "CL:0011020",
+  "assay_id": "OBI:0000854"
 }

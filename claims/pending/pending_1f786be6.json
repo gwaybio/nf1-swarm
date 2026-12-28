@@ -8,7 +8,33 @@
   "source_date": "2025-06-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:153572",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4884",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5684996",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -38,5 +69,9 @@
     "text": "c.2041C>T",
     "reference_sequence": "NM_000267"
   },
-  "notes": "Fig. 3D legend reports two-tailed Student's t-test P < 0.01 and P < 0.001 vs DMSO vehicle controls. Identical results were obtained in NF1-null astrocytes (Supplemental Fig. S4E)."
+  "notes": "Fig. 3D legend reports two-tailed Student's t-test P < 0.01 and P < 0.001 vs DMSO vehicle controls. Identical results were obtained in NF1-null astrocytes (Supplemental Fig. S4E). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — multi-target mRNA downregulation by PD0325901 in NF1-null NPCs). Entities (HAS_OBJECT): CHEBI:88249 (mirdametinib/PD0325901), NCBIGene:4763 (NF1), NCBIGene:153572 (IRX2), NCBIGene:4884 (NPTX1), REACT:R-HSA-5684996 (MAPK1/MAPK3 signaling). Variant c.2041C>T not normalized (NM_000267 lacks RefSeq version). Sources (2026-12-27): SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py, Biolink/edge_constraints.yaml v2.2, claim_contract.yaml v3.0), EBI OLS4 (CL, UBERON, OBI, ECO), Cellosaurus API (BJFF.6=CVCL_VU02; JHH-NF1-PA1 absent), scripts/identifier_lookups.py, scripts/variant_normalizer.py, RTX-KG2 (0 edges returned via batch_ground_lookup.py).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_VU02",
+  "cell_type_id": "CL:0011020",
+  "assay_id": "OBI:0000911"
 }
