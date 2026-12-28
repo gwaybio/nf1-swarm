@@ -5384,3 +5384,4 @@
 | Öfverholm et al. (2024) | 39594770 | 3 | 2026-12-28 | 5493ea4f, b9b2a738, 6a7a4f14 |
 | Lee Y, Flores CC, Lefton M et al. (2024) | 39596296 | 1 | 2026-12-28 | pending_c6b099c9 |
 | Kommoss et al. (2024) | 39392508 | 1 | 2026-12-28 | pending_19a11bbe |
+| Hida T, Idogawa M, Kato J et al. (2024) Cancer Med | 39564955 | 4 | 2026-12-28 | c9909371, 25120d09, 47a1a55c, 9f76b42c |
