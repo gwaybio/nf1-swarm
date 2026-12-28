@@ -4084,3 +4084,4 @@
 | Freitas et al. (2013) BMJ Case Rep | 23853185 | 4 | 2026-12-27 | 0ad2d65a, 17daca83, 93fd847f, 3ef5998e |
 | Fukuda et al. (2012) Ann Vasc Dis | 23555499 | 3 | 2026-12-27 | 58622677, 520b59cc, 44e34a04 |
 | Mohd Ariff et al. (2011) Malays Orthop J | 25279032 | 3 | 2026-12-27 | pending_96bcc20c, pending_27951798, pending_e4b328a6 |
+| Krishnaswami et al. (2012) BMJ Case Rep | 23001093 | 2 | 2026-12-27 | pending_2e447566, pending_1ee5f80f |
