@@ -4776,3 +4776,4 @@
 | North et al. (2014) | 24386979 | 6 | 2026-12-28 | 41fa649c, ba33f792, a7f64607, a02d8b81, c3a9c26c, b181d56a |
 | Krishnamoorthy et al. (2013) J Clin Diagn Res | 24298539 | 3 | 2026-12-28 | pending_4185b2c0, pending_8c3471ac, pending_afbd7355 |
 | Shetty PK, Baliga SV, Balaiah K (2013) — Indian J Surg | 24426617 | 4 | 2026-12-28 | 3bc2fcb7, 864af505, f92cc476, 5440c716 |
+| Sousounis et al. (2013) — PLoS One | 24205087 | 5 | 2026-12-28 | 1414e190, 599f7fc1, 1f1b28a6, 32c670f7, 05aac658 |
