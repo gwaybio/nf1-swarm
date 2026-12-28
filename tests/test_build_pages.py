@@ -26,6 +26,8 @@ def test_build_site_from_repo_readme(tmp_path: Path):
 
     assert index_path == out / "index.html"
     assert index_path.is_file()
+    nerd_path = out / "nerd.html"
+    assert nerd_path.is_file()
     assert (out / ".nojekyll").is_file()
     assert (out / "assets" / "style.css").is_file()
     assert (out / "assets" / "app.js").is_file()
@@ -35,9 +37,21 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert (out / "literature" / "papers_by_field_cdf.png").is_file()
     assert (out / "literature" / "papers_by_access_stacked.png").is_file()
 
-    html_text = index_path.read_text(encoding="utf-8")
+    # Landing page (index.html) checks: zero placeholders, zero external CDNs, live links
+    landing_html = index_path.read_text(encoding="utf-8")
+    assert "{{" not in landing_html
+    assert "}}" not in landing_html
+    assert "tailwindcss" not in landing_html
+    assert 'href="nerd.html"' in landing_html
+    assert "https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q" in landing_html
+    assert "8-BIT DEMO CARTRIDGE" in landing_html
+    assert "data:image/svg+xml," in landing_html
+
+    # Nerdier README-mirror page (nerd.html) checks
+    html_text = nerd_path.read_text(encoding="utf-8")
     assert "{{" not in html_text
     assert "}}" not in html_text
+    assert 'href="./"' in html_text
     assert "data:image/svg+xml," in html_text
     assert 'property="og:image" content="https://gwaybio.github.io/nf1-swarm/docs/architecture.png"' in html_text
     assert 'data-lightbox-src="docs/architecture.png"' in html_text
@@ -55,7 +69,10 @@ def test_hero_kpi_cards_reflect_live_readme_stats_without_duplication(tmp_path: 
 
     out = tmp_path / "_site"
     index_path = bp.build_site(output_dir=out)
-    html_text = index_path.read_text(encoding="utf-8")
+    html_text = (out / "nerd.html").read_text(encoding="utf-8")
+    landing_html = index_path.read_text(encoding="utf-8")
+    # Landing page mirrors live accepted claims count from README.md
+    assert expected_stats[0].value in landing_html
 
     # Extract hero and article sections
     hero_match = re.search(r'<section class="hero".*?</section>', html_text, re.DOTALL)
@@ -90,7 +107,8 @@ def test_all_h2_headings_anchored_and_in_toc(tmp_path: Path):
     assert len(h2_titles) >= 10
 
     out = tmp_path / "_site"
-    html_text = bp.build_site(output_dir=out).read_text(encoding="utf-8")
+    bp.build_site(output_dir=out)
+    html_text = (out / "nerd.html").read_text(encoding="utf-8")
 
     toc_match = re.search(r'<aside class="toc-rail".*?</aside>', html_text, re.DOTALL)
     mobile_toc_match = re.search(r'<details class="mobile-toc">.*?</details>', html_text, re.DOTALL)
@@ -197,14 +215,14 @@ def test_graceful_fallback_without_stats_markers(tmp_path: Path):
         encoding="utf-8",
     )
     out = tmp_path / "_site"
-    index_path = bp.build_site(
+    bp.build_site(
         readme_path=sample_readme,
         template_path=REPO_ROOT / "site" / "template.html",
         assets_dir=REPO_ROOT / "site" / "assets",
         output_dir=out,
         repo="gwaybio/nf1-swarm",
     )
-    html_text = index_path.read_text(encoding="utf-8")
+    html_text = (out / "nerd.html").read_text(encoding="utf-8")
     assert "Demo Project" in html_text
     assert "A short lead description." in html_text
     assert 'class="kpi-grid"' not in html_text
@@ -236,13 +254,13 @@ def test_build_site_swaps_hairball_gif_when_provided_and_falls_back(tmp_path):
     fake_gif.write_bytes(b"GIF89a\x01\x00\x01\x00\x00\x00\x00;")
 
     out_with_gif = tmp_path / "_site_gif"
-    idx_gif = bp.build_site(output_dir=out_with_gif, hairball_gif=fake_gif)
-    html_gif = idx_gif.read_text(encoding="utf-8")
+    bp.build_site(output_dir=out_with_gif, hairball_gif=fake_gif)
+    html_gif = (out_with_gif / "nerd.html").read_text(encoding="utf-8")
     assert 'src="docs/graph_hairball_3d.gif"' in html_gif
     assert (out_with_gif / "docs" / "graph_hairball_3d.gif").is_file()
 
     out_no_gif = tmp_path / "_site_png"
-    idx_png = bp.build_site(output_dir=out_no_gif, hairball_gif=tmp_path / "missing.gif")
-    html_png = idx_png.read_text(encoding="utf-8")
+    bp.build_site(output_dir=out_no_gif, hairball_gif=tmp_path / "missing.gif")
+    html_png = (out_no_gif / "nerd.html").read_text(encoding="utf-8")
     assert 'src="docs/graph_hairball.png"' in html_png
     assert 'src="docs/graph_hairball_3d.gif"' not in html_png

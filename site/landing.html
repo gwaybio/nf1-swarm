@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nf1-swarm // Compiling the Entire History of NF1</title>
+  <meta name="description" content="An autonomous AI research swarm — guided by Gregory Way (Way Lab, CU Anschutz) — compiling nearly 90 years of Neurofibromatosis type 1 discoveries into one open, verifiable knowledge graph." />
+  <meta name="theme-color" content="#120f24" />
+
+  <!-- OpenGraph / Social previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="nf1-swarm // Compiling the Entire History of NF1" />
+  <meta property="og:description" content="An autonomous AI research swarm compiling nearly 90 years of NF1 discoveries into one open, fact-checked map of biology." />
+  <meta property="og:url" content="{{SITE_URL}}" />
+  <meta property="og:image" content="{{OG_IMAGE_URL}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="nf1-swarm // Compiling the Entire History of NF1" />
+  <meta name="twitter:description" content="An autonomous AI research swarm compiling nearly 90 years of NF1 discoveries into one open, fact-checked map of biology." />
+  <meta name="twitter:image" content="{{OG_IMAGE_URL}}" />
+
+  <link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg-top: #120f24;
+      --bg-mid: #1b1636;
+      --bg-bot: #24193d;
+      --ink: #f4efe6;
+      --ink-soft: #d8d1e8;
+      --ink-muted: #b9b0d1;
+      --gold: #ffd166;
+      --peach: #ff9e64;
+      --pink: #ff6b9d;
+      --cyan: #5ce1e6;
+      --mint: #7bf1a8;
+      --violet: #a78bfa;
+      --deep: #090714;
+      --panel: rgba(24, 20, 48, 0.92);
+      --panel-dark: #0e0b1e;
+      --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes floatPixel { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .pixel-font { font-family: var(--mono); letter-spacing: 0.04em; }
+    .blink-cursor { animation: blink 1s steps(1) infinite; }
+    .float-pixel { animation: floatPixel 3.2s steps(4) infinite; }
+    svg.pixel-art { shape-rendering: crispEdges; image-rendering: pixelated; display: block; }
+
+    /* Background Canvas + CRT Scanlines */
+    #lofiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .lofi-crt {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(18, 15, 36, 0.16) 3px,
+        rgba(0, 0, 0, 0) 4px
+      );
+    }
+
+    /* Cheese Toggle */
+    body.cheese-off .cheese-only { display: none !important; }
+    body.cheese-off .lofi-crt { opacity: 0; }
+    .chill-only { display: none; }
+    body.cheese-off .chill-only { display: inline; }
+
+    /* Top Ticker */
+    .ticker-bar {
+      position: relative;
+      z-index: 20;
+      background: #0d0a1a;
+      border-bottom: 2px solid rgba(255, 158, 100, 0.5);
+      overflow: hidden;
+      padding: 6px 0;
+      font-size: 12px;
+      color: var(--gold);
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 32s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding-right: 36px;
+      white-space: nowrap;
+    }
+
+    /* Sticky HUD Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(18, 15, 36, 0.86);
+      border-bottom: 2px solid rgba(244, 239, 230, 0.18);
+    }
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: #1e1840;
+      border: 2px solid var(--gold);
+      box-shadow: 3px 3px 0 var(--deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title { font-weight: 700; font-size: 16px; color: var(--ink); display: block; }
+    .brand-sub { font-size: 11px; color: var(--peach); display: block; line-height: 1.1; margin-top: 2px; }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hud-btn {
+      padding: 6px 11px;
+      font-size: 12px;
+      background: #1f1942;
+      border: 2px solid var(--mint);
+      color: var(--mint);
+      box-shadow: 3px 3px 0 var(--deep);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .hud-btn:hover { background: var(--mint); color: var(--bg-top); }
+    .hud-btn.gold { border-color: var(--gold); color: var(--gold); }
+    .hud-btn.gold:hover { background: var(--gold); color: var(--bg-top); }
+    .hud-btn.pink {
+      background: var(--pink);
+      border-color: var(--ink);
+      color: var(--bg-top);
+      font-weight: 700;
+    }
+    .hud-btn.pink:hover { filter: brightness(1.08); }
+
+    /* Main Containers */
+    main { position: relative; z-index: 20; }
+    .section { padding: 60px 20px; }
+    .container { max-width: 1024px; margin: 0 auto; }
+    .container-narrow { max-width: 860px; margin: 0 auto; }
+
+    /* NES Boxes & Buttons */
+    .nes-box {
+      background: var(--panel);
+      border: 3px solid var(--ink);
+      box-shadow: 0 0 0 3px var(--bg-top), 6px 6px 0 0 var(--deep), inset 0 0 0 2px rgba(255, 196, 130, 0.14);
+      padding: 24px;
+      transition: transform 0.14s steps(2), box-shadow 0.14s steps(2);
+    }
+    .nes-box:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 0 0 0 3px var(--bg-top), 8px 8px 0 0 var(--pink), inset 0 0 0 2px rgba(92, 225, 230, 0.25);
+    }
+    .nes-box-static {
+      background: rgba(22, 18, 44, 0.93);
+      border: 3px solid var(--ink);
+      box-shadow: 0 0 0 3px var(--bg-top), 6px 6px 0 0 var(--deep);
+      padding: 24px;
+    }
+    .nes-btn {
+      display: inline-block;
+      padding: 14px 26px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 3px solid var(--bg-top);
+      box-shadow:
+        inset -3px -3px 0 0 rgba(0, 0, 0, 0.28),
+        inset 3px 3px 0 0 rgba(255, 255, 255, 0.35),
+        4px 4px 0 0 var(--deep);
+      cursor: pointer;
+      transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+    }
+    .nes-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow:
+        inset -3px -3px 0 0 rgba(0, 0, 0, 0.28),
+        inset 3px 3px 0 0 rgba(255, 255, 255, 0.45),
+        6px 6px 0 0 var(--deep);
+    }
+    .nes-btn:active { transform: translate(2px, 2px); }
+    .nes-btn.gold { background: var(--gold); color: var(--bg-top); }
+    .nes-btn.cyan { background: var(--cyan); color: var(--bg-top); }
+    .nes-btn.mint { background: var(--mint); color: var(--bg-top); }
+    .nes-btn.dark { background: #261e4a; color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 64px 20px 72px; text-align: center; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #1d173d;
+      border: 2px solid var(--cyan);
+      box-shadow: 3px 3px 0 var(--deep);
+      color: var(--cyan);
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 6vw, 3.9rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .lofi-sunset {
+      display: block;
+      margin-top: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--peach) 38%, var(--pink) 72%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(3px 3px 0px var(--deep));
+    }
+    .hero-lead {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--ink-soft);
+      max-width: 670px;
+      margin: 0 auto 32px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    /* Quest HUD */
+    .quest-hud { max-width: 780px; margin: 0 auto; text-align: left; }
+    .quest-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .xp-track {
+      width: 100%;
+      height: 22px;
+      background: #0c0919;
+      border: 2px solid var(--ink);
+      padding: 2px;
+    }
+    .xp-fill {
+      height: 100%;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #7bf1a8 0px,
+        #7bf1a8 10px,
+        #48c78e 10px,
+        #48c78e 12px
+      );
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px dashed rgba(244, 239, 230, 0.2);
+    }
+    @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-val { font-size: 24px; font-weight: 700; line-height: 1.2; }
+    .kpi-lbl { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Section Headers & Grids */
+    .stage-label { font-size: 12px; margin-bottom: 8px; }
+    .section h2 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .section-intro { color: var(--ink-soft); max-width: 680px; margin-top: 10px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card-kicker { font-size: 12px; margin-bottom: 8px; }
+    .card-title { font-size: 18px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+    .card-body { font-size: 14px; color: var(--ink-soft); }
+
+    /* Overworld Map */
+    .map-card { margin-top: 32px; }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .side-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 10px;
+      background: #2b2154;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .side-badge:hover { background: var(--gold); color: var(--bg-top); }
+    .side-badge.pink { border-color: rgba(255, 107, 157, 0.85); color: var(--peach); }
+    .side-badge.pink:hover { background: var(--pink); color: var(--bg-top); }
+
+    .map-nodes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 0;
+      font-size: 12px;
+    }
+    .map-node {
+      border: 2px solid #94a3b8;
+      background: #171331;
+      color: var(--ink-soft);
+      padding: 10px 14px;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 0 var(--deep);
+      cursor: pointer;
+      transition: all 0.1s steps(2);
+    }
+    .map-node.active {
+      border-color: var(--gold);
+      background: #2b2154;
+      color: var(--gold);
+      box-shadow: 0 0 0 2px var(--bg-top), 4px 4px 0 0 var(--pink);
+      transform: translate(-2px, -2px);
+    }
+    .dialogue-box {
+      margin-top: 16px;
+      padding: 18px 20px;
+      background: var(--panel-dark);
+      border: 2px solid var(--ink);
+      position: relative;
+    }
+    .dialogue-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .dialogue-body { font-size: 14px; color: var(--ink); padding-right: 20px; }
+    .dialogue-cursor {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    /* Party Grid (Who We Are) */
+    .party-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    @media (min-width: 768px) { .party-grid { grid-template-columns: 3fr 2fr; } }
+    .party-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .player-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+    .avatar-frame {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      background: #261e4a;
+      border: 2px solid var(--gold);
+      box-shadow: 3px 3px 0 var(--deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px dashed rgba(244, 239, 230, 0.2);
+      font-size: 12px;
+    }
+    .outline-link {
+      padding: 8px 14px;
+      background: var(--bg-top);
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+      transition: background 0.12s, color 0.12s;
+    }
+    .outline-link:hover { background: var(--cyan); color: var(--bg-top); }
+    .outline-link.pink { border-color: var(--pink); color: var(--pink); }
+    .outline-link.pink:hover { background: var(--pink); color: var(--bg-top); }
+
+    .bot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 11px;
+      margin-top: 14px;
+    }
+    .bot-chip {
+      padding: 6px 9px;
+      background: var(--bg-top);
+      border: 1px solid rgba(244, 239, 230, 0.35);
+    }
+
+    /* Warp Zone */
+    .warp-box {
+      text-align: center;
+      border-color: var(--mint);
+      padding: 36px 24px;
+    }
+    .warp-pipe { display: flex; justify-content: center; margin-bottom: 16px; }
+    .warp-warn {
+      display: inline-block;
+      padding: 5px 12px;
+      background: var(--bg-top);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 20;
+      border-top: 2px solid rgba(244, 239, 230, 0.15);
+      padding: 28px 20px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .c-gold { color: var(--gold); }
+    .c-peach { color: var(--peach); }
+    .c-pink { color: var(--pink); }
+    .c-cyan { color: var(--cyan); }
+    .c-mint { color: var(--mint); }
+    .c-violet { color: var(--violet); }
+  </style>
+</head>
+<body>
+
+  <canvas id="lofiCanvas" aria-hidden="true"></canvas>
+  <div class="lofi-crt" aria-hidden="true"></div>
+
+  <!-- Top 8-Bit Quest Ticker -->
+  <div class="cheese-only ticker-bar pixel-font">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>★ WORLD 1-1: NF1-SWARM ONLINE</span>
+        <span class="c-mint">♥ {{ACCEPTED_CLAIMS}} VERIFIED CLAIMS</span>
+        <span class="c-cyan">📜 {{PAPERS_PROCESSED}} / 16,000 PAPERS READ ({{PAPERS_PCT}}%)</span>
+        <span class="c-pink">🕹️ 10 AI PARTY MEMBERS · 1 HUMAN PI</span>
+        <span class="c-peach">☕ LOFI BEATS TO COMPILE RARE-DISEASE HISTORY TO</span>
+      </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span>★ WORLD 1-1: NF1-SWARM ONLINE</span>
+        <span class="c-mint">♥ {{ACCEPTED_CLAIMS}} VERIFIED CLAIMS</span>
+        <span class="c-cyan">📜 {{PAPERS_PROCESSED}} / 16,000 PAPERS READ ({{PAPERS_PCT}}%)</span>
+        <span class="c-pink">🕹️ 10 AI PARTY MEMBERS · 1 HUMAN PI</span>
+        <span class="c-peach">☕ LOFI BEATS TO COMPILE RARE-DISEASE HISTORY TO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Cozy HUD Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon">
+          <svg class="pixel-art" width="28" height="28" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="2" height="2" fill="#ffd166"/>
+            <rect x="3" y="3" width="2" height="2" fill="#5ce1e6"/>
+            <rect x="11" y="3" width="2" height="2" fill="#ff6b9d"/>
+            <rect x="3" y="11" width="2" height="2" fill="#7bf1a8"/>
+            <rect x="11" y="11" width="2" height="2" fill="#ff9e64"/>
+            <rect x="5" y="5" width="2" height="2" fill="#5ce1e6" opacity="0.65"/>
+            <rect x="9" y="5" width="2" height="2" fill="#ff6b9d" opacity="0.65"/>
+            <rect x="5" y="9" width="2" height="2" fill="#7bf1a8" opacity="0.65"/>
+            <rect x="9" y="9" width="2" height="2" fill="#ff9e64" opacity="0.65"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title pixel-font">NF1-SWARM</span>
+          <span class="brand-sub pixel-font cheese-only">8-BIT SCIENCE QUEST</span>
+        </div>
+      </a>
+
+      <nav class="nav-links pixel-font" aria-label="Main sections">
+        <a href="#mission">01.Mission</a>
+        <a href="#building">02.Build</a>
+        <a href="#who">03.Party</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="lofiAudioBtn" type="button" class="hud-btn pixel-font" title="Play gentle 8-bit lofi chords">
+          🎵 LOFI: <span id="lofiStatus">OFF</span>
+        </button>
+        <button id="cheeseBtn" type="button" class="hud-btn gold pixel-font" title="Toggle retro 8-bit cheesiness">
+          🧀 <span id="cheeseStatus">MAX</span>
+        </button>
+        <a href="nerd.html" class="hud-btn pink pixel-font">
+          🤓 NERD SITE →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO // TITLE SCREEN -->
+    <section class="hero">
+      <div class="container-narrow">
+        <div class="hero-badge pixel-font">
+          <span class="blink-cursor">▶</span>
+          <span class="cheese-only">PRESS START // MIDNIGHT LOFI RARE-DISEASE LAB</span>
+          <span class="chill-only">OPEN-SCIENCE AI RESEARCH SWARM</span>
+        </div>
+
+        <h1>
+          Compiling Every Paper in
+          <span class="lofi-sunset">NF1 History.</span>
+        </h1>
+
+        <p class="hero-lead">
+          <strong class="c-gold">nf1-swarm</strong> is a cozy-but-relentless team of AI research agents — commanded by one human scientist — turning nearly 90 years of Neurofibromatosis type 1 papers into one open, fact-checked map of biology.
+        </p>
+
+        <div class="cta-row">
+          <a href="#mission" class="nes-btn gold pixel-font">▶ START QUEST</a>
+          <a href="nerd.html" class="nes-btn cyan pixel-font">🤓 ENTER NERDIER SITE →</a>
+        </div>
+
+        <!-- 8-Bit RPG Quest HUD -->
+        <div class="nes-box-static quest-hud">
+          <div class="quest-top pixel-font">
+            <span class="c-gold">⚔️ MAIN QUEST: READ ALL ~16,000 NF1 PAPERS (1938–PRESENT)</span>
+            <span class="c-mint">LVL {{PAPERS_LEVEL}} · {{PAPERS_PCT}}% CLEARED</span>
+          </div>
+
+          <div class="xp-track" role="progressbar" aria-valuenow="{{PAPERS_PCT}}" aria-valuemin="0" aria-valuemax="100" aria-label="NF1 papers compiled">
+            <div class="xp-fill" style="width: {{PAPERS_PCT}}%"></div>
+          </div>
+
+          <div class="kpi-grid pixel-font">
+            <div>
+              <div class="kpi-val c-gold">{{ACCEPTED_CLAIMS}}</div>
+              <div class="kpi-lbl">VERIFIED CLAIMS</div>
+            </div>
+            <div>
+              <div class="kpi-val c-cyan">{{PAPERS_PROCESSED}}</div>
+              <div class="kpi-lbl">PAPERS READ</div>
+            </div>
+            <div>
+              <div class="kpi-val c-pink">{{TOTAL_NODES}}</div>
+              <div class="kpi-lbl">GRAPH NODES</div>
+            </div>
+            <div>
+              <div class="kpi-val c-mint">{{TOTAL_EDGES}}</div>
+              <div class="kpi-lbl">GRAPH LINKS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 01 // THE MISSION -->
+    <section id="mission" class="section">
+      <div class="container">
+        <div class="stage-label pixel-font c-peach">STAGE 01 // THE MISSION</div>
+        <h2>90 years of discoveries shouldn't gather dust in PDFs.</h2>
+
+        <div class="grid-3">
+          <div class="nes-box">
+            <div class="card-kicker pixel-font c-cyan">[ ITEM 01: THE CONDITION ]</div>
+            <h3 class="card-title">What is NF1?</h3>
+            <p class="card-body">
+              Neurofibromatosis type 1 affects roughly <strong class="c-cyan">1 in 3,000 births</strong>. Variants in a single gene — <em>NF1</em> — cause wildly diverse effects across skin, nerves, eyes, bones, and learning, from benign tumors to aggressive cancers.
+            </p>
+          </div>
+
+          <div class="nes-box">
+            <div class="card-kicker pixel-font c-pink">[ ITEM 02: THE BOSS FIGHT ]</div>
+            <h3 class="card-title">16,000 Scattered Papers</h3>
+            <p class="card-body">
+              Since 1938, scientists have published ~16,000 NF1 studies. No human can read them all — and static review articles drop negative results, cell types, and exact experimental proof.
+            </p>
+          </div>
+
+          <div class="nes-box">
+            <div class="card-kicker pixel-font c-mint">[ ITEM 03: THE VICTORY ]</div>
+            <h3 class="card-title">One Open Map of NF1</h3>
+            <p class="card-body">
+              Our mission is to compile the <strong class="c-mint">entire history of NF1</strong> into one searchable, evidence-graded resource — so researchers, doctors, and families can connect clues faster.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 02 // WHAT WE'RE BUILDING -->
+    <section id="building" class="section">
+      <div class="container">
+        <div class="stage-label pixel-font c-cyan">STAGE 02 // WHAT WE'RE BUILDING</div>
+        <h2>A living knowledge graph where every fact has a receipt.</h2>
+        <p class="section-intro">
+          Instead of letting one chatbot guess, we built a disciplined assembly line of AI specialists checked by deterministic validators and human-owned rules.
+        </p>
+
+        <div class="grid-3">
+          <div class="nes-box">
+            <div class="card-kicker pixel-font c-gold">1. READ &amp; QUOTE</div>
+            <h3 class="card-title" style="color: var(--ink);">Verbatim receipts only</h3>
+            <p class="card-body">
+              Agents extract individual findings from full-text papers, attach the exact quote, grade evidence strength (1–5), and send tricky numbers to a dedicated fact-checker.
+            </p>
+          </div>
+
+          <div class="nes-box">
+            <div class="card-kicker pixel-font c-cyan">2. SNAP TOGETHER</div>
+            <h3 class="card-title" style="color: var(--ink);">Standardized biology IDs</h3>
+            <p class="card-body">
+              Every gene, protein, cell type, symptom, and drug gets a canonical biomedical ID — so a 1990 lab finding connects cleanly to a 2026 clinical trial.
+            </p>
+          </div>
+
+          <div class="nes-box">
+            <div class="card-kicker pixel-font c-mint">3. EXPLORE</div>
+            <h3 class="card-title" style="color: var(--ink);">Queryable research oracle</h3>
+            <p class="card-body">
+              Accepted claims compile into an open knowledge graph — ready to trace mechanisms, surface contradictions, and spotlight under-studied therapy leads.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive 8-Bit Overworld Map -->
+        <div class="nes-box-static map-card">
+          <div class="map-header">
+            <div>
+              <div class="pixel-font c-peach" style="font-size: 12px;">OVERWORLD MAP // CLICK A NODE TO INSPECT</div>
+              <h3 style="font-size: 18px; font-weight: 700; margin-top: 2px;">How decades of NF1 science link up in the graph</h3>
+            </div>
+            <a href="#game-coming-soon" id="cartridgeBadge" class="side-badge pixel-font" title="Mini-game cartridge slot (coming soon)">
+              🕹️ 8-BIT DEMO CARTRIDGE
+            </a>
+          </div>
+
+          <div class="map-nodes pixel-font">
+            <button data-node="nf1" type="button" class="map-node active">🧬 NF1 GENE</button>
+            <span class="c-peach">──▶</span>
+            <button data-node="protein" type="button" class="map-node">⚙️ NEUROFIBROMIN</button>
+            <span class="c-peach">──▶</span>
+            <button data-node="ras" type="button" class="map-node">🔥 RAS/MAPK</button>
+            <span class="c-peach">──▶</span>
+            <button data-node="tumor" type="button" class="map-node">🩺 PLEXIFORM NF</button>
+            <span class="c-mint">◀──</span>
+            <button data-node="drug" type="button" class="map-node">💊 SELUMETINIB</button>
+          </div>
+
+          <div class="dialogue-box">
+            <div class="dialogue-top pixel-font">
+              <span id="dlgTitle" class="c-gold">NF1 GENE (CLONED 1990)</span>
+              <span id="dlgStat" class="c-mint">STRENGTH: ★★★★★</span>
+            </div>
+            <p id="dlgBody" class="dialogue-body">
+              Loss-of-function variants in the NF1 tumor suppressor gene cause Neurofibromatosis type 1. In our graph, this hub connects thousands of verified findings across human cohorts, mouse models, and cell lines.
+            </p>
+            <span class="blink-cursor dialogue-cursor pixel-font">▼</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 03 // WHO WE ARE -->
+    <section id="who" class="section">
+      <div class="container">
+        <div class="stage-label pixel-font c-pink">STAGE 03 // WHO WE ARE</div>
+        <h2>Meet the party.</h2>
+
+        <div class="party-grid">
+          <!-- Player 1: Gregory Way -->
+          <div class="nes-box party-card">
+            <div>
+              <div class="player-head">
+                <div class="avatar-frame float-pixel">
+                  <svg class="pixel-art" width="48" height="48" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="4" y="2" width="8" height="2" fill="#5c3a21"/>
+                    <rect x="3" y="3" width="2" height="2" fill="#5c3a21"/>
+                    <rect x="4" y="4" width="8" height="5" fill="#f5cfa0"/>
+                    <rect x="4" y="5" width="3" height="2" fill="#120f24"/>
+                    <rect x="9" y="5" width="3" height="2" fill="#120f24"/>
+                    <rect x="7" y="5" width="2" height="1" fill="#120f24"/>
+                    <rect x="5" y="5" width="1" height="1" fill="#5ce1e6"/>
+                    <rect x="10" y="5" width="1" height="1" fill="#5ce1e6"/>
+                    <rect x="7" y="8" width="2" height="1" fill="#9c5a3c"/>
+                    <rect x="3" y="9" width="10" height="5" fill="#f4efe6"/>
+                    <rect x="6" y="9" width="4" height="5" fill="#5ce1e6"/>
+                    <rect x="12" y="11" width="3" height="3" fill="#ff9e64"/>
+                    <rect x="13" y="9" width="1" height="1" fill="#ffd166"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="pixel-font c-mint" style="font-size: 12px;">PLAYER 1 // HUMAN PI &amp; COMMANDER</div>
+                  <h3 style="font-size: 24px; font-weight: 900; margin-top: 2px;">Gregory Way, PhD</h3>
+                  <div class="pixel-font c-peach" style="font-size: 11px; margin-top: 2px;">WAY LAB · CU ANSCHUTZ MEDICAL CAMPUS</div>
+                </div>
+              </div>
+
+              <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 12px;">
+                I'm a computational biologist building open-source machine learning and cell-biology tools. <strong class="c-gold">nf1-swarm</strong> is my project exploring how harnessed AI agents — held to strict, human-owned scientific rules — can help map an entire rare disease in the open.
+              </p>
+              <p style="font-size: 14px; color: var(--ink-muted);">
+                Every schema, validator, and paper decision is public, versioned in git, and co-authored with me as PI.
+              </p>
+            </div>
+
+            <div class="link-row pixel-font">
+              <a href="https://www.waysciencelab.com/" target="_blank" rel="noopener noreferrer" class="outline-link">🌐 WAY LAB ↗</a>
+              <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer" class="outline-link pink">💻 GITHUB ↗</a>
+            </div>
+          </div>
+
+          <!-- AI Party + Nonchalant YouTube Shorts Side Badge -->
+          <div class="nes-box party-card">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                <div class="pixel-font c-pink" style="font-size: 12px;">AI PARTY // 10 SPECIALISTS</div>
+                <a
+                  href="https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="side-badge pink pixel-font"
+                  title="Watch bite-sized NF1-swarm YouTube Shorts"
+                >
+                  📺 CH.03 SHORTS ↗
+                </a>
+              </div>
+
+              <h3 class="card-title">The Pixel Swarm</h3>
+              <p class="card-body">Each bot has one narrow class and zero permission to skip validation:</p>
+
+              <div class="bot-grid pixel-font">
+                <div class="bot-chip c-cyan" style="border-color: rgba(92, 225, 230, 0.5);">🧭 GRAUDE · Lead</div>
+                <div class="bot-chip c-gold" style="border-color: rgba(255, 209, 102, 0.5);">📖 DIRK · Reader</div>
+                <div class="bot-chip c-peach" style="border-color: rgba(255, 158, 100, 0.5);">🏷️ OTTO · Tagger</div>
+                <div class="bot-chip c-pink" style="border-color: rgba(255, 107, 157, 0.5);">🔍 ARCHIE · Audit</div>
+                <div class="bot-chip c-mint" style="border-color: rgba(123, 241, 168, 0.5);">⚖️ REY · Curator</div>
+                <div class="bot-chip c-violet" style="border-color: rgba(167, 139, 250, 0.5);">🕸️ KIM · Graph</div>
+                <div class="bot-chip">🧪 STAN &amp; AGNES</div>
+                <div class="bot-chip">🛠️ EMILY &amp; MILO</div>
+              </div>
+            </div>
+
+            <p class="cheese-only pixel-font c-mint" style="font-size: 11px; margin-top: 18px; padding-top: 12px; border-top: 2px dashed rgba(244, 239, 230, 0.2);">
+              ★ 0 COFFEE CONSUMED · 100% SCHEMA-CHECKED
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WARP PIPE PORTAL // THE NERDIER SITE -->
+    <section id="warp-zone" class="section">
+      <div class="container-narrow">
+        <div class="nes-box-static warp-box">
+          <div class="warp-pipe">
+            <svg class="pixel-art float-pixel" width="64" height="56" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="16" height="5" fill="#22c55e"/>
+              <rect x="2" y="2" width="16" height="1" fill="#86efac"/>
+              <rect x="4" y="3" width="3" height="3" fill="#86efac"/>
+              <rect x="15" y="3" width="2" height="3" fill="#15803d"/>
+              <rect x="4" y="7" width="12" height="8" fill="#16a34a"/>
+              <rect x="6" y="7" width="2" height="8" fill="#4ade80"/>
+              <rect x="13" y="7" width="2" height="8" fill="#14532d"/>
+              <rect x="1" y="1" width="18" height="1" fill="#090714"/>
+              <rect x="1" y="7" width="18" height="1" fill="#090714"/>
+            </svg>
+          </div>
+
+          <div class="warp-warn pixel-font">⚠️ WARP ZONE: WORLD 9-9 (MAXIMUM NERDINESS AHEAD)</div>
+
+          <h2 style="margin-bottom: 12px;">
+            Ready for the <span class="lofi-sunset" style="display: inline;">Nerdier Site</span>?
+          </h2>
+
+          <p class="section-intro" style="margin: 0 auto 28px; max-width: 580px;">
+            Jump down the warp pipe to our full technical documentation — mirroring the GitHub README with live corpus plots, FETA extraction architecture, evidence rubrics, Biolink schemas, LadybugDB/Neo4j stats, and raw data.
+          </p>
+
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a href="nerd.html" class="nes-btn mint pixel-font">🤓 WARP TO NERDIER SITE →</a>
+            <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer" class="nes-btn dark pixel-font">💻 GITHUB REPO ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pixel-font">
+    <div class="footer-inner">
+      <span>NF1-SWARM · WAY LAB · OPEN SCIENCE</span>
+      <span class="cheese-only c-peach">INSERT COIN TO CONTINUE RESEARCH · {{UPDATED_DATE}}</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Cheese Level Toggle
+      var cheeseBtn = document.getElementById("cheeseBtn");
+      var cheeseStatus = document.getElementById("cheeseStatus");
+      var cheeseOn = true;
+      cheeseBtn.addEventListener("click", function () {
+        cheeseOn = !cheeseOn;
+        document.body.classList.toggle("cheese-off", !cheeseOn);
+        cheeseStatus.textContent = cheeseOn ? "MAX" : "CHILL";
+      });
+
+      // 2. Interactive 8-Bit Overworld Dialogue Inspector
+      var nodes = {
+        nf1: {
+          title: "NF1 GENE (CLONED 1990)",
+          stat: "STRENGTH: ★★★★★",
+          body: "Loss-of-function variants in the NF1 tumor suppressor gene cause Neurofibromatosis type 1. In our graph, this hub connects thousands of verified findings across human cohorts, mouse models, and cell lines."
+        },
+        protein: {
+          title: "NEUROFIBROMIN (RAS-GAP)",
+          stat: "CLASS: TUMOR SUPPRESSOR",
+          body: "NF1 encodes neurofibromin — a giant protein that acts like a brake pedal on cell growth by switching active RAS-GTP back off. Foundational 1990 biochemistry papers are right here with verbatim quotes."
+        },
+        ras: {
+          title: "RAS / MAPK SIGNALING PATHWAY",
+          stat: "HUB: HIGH ACTIVITY",
+          body: "When neurofibromin is lost, RAS stays locked ON, supercharging MEK/ERK signaling. Context tags let scientists distinguish what happens in Schwann cells vs. astrocytes vs. neurons."
+        },
+        tumor: {
+          title: "PLEXIFORM NEUROFIBROMA",
+          stat: "CLINICAL PHENOTYPE",
+          body: "Benign but often disfiguring and painful nerve-sheath tumors that can transform into aggressive MPNSTs. Every clinical cohort and imaging claim stays linked to its exact source paper."
+        },
+        drug: {
+          title: "SELUMETINIB (MEK1/2 INHIBITOR)",
+          stat: "STATUS: FDA-APPROVED",
+          body: "By blocking MEK downstream of hyperactive RAS, selumetinib shrinks inoperable plexiform neurofibromas in children with NF1 — bridging 1990 molecular biology to modern clinical trials."
+        }
+      };
+
+      var mapBtns = document.querySelectorAll(".map-node");
+      var dlgTitle = document.getElementById("dlgTitle");
+      var dlgStat = document.getElementById("dlgStat");
+      var dlgBody = document.getElementById("dlgBody");
+
+      var cartridgeBadge = document.getElementById("cartridgeBadge");
+      if (cartridgeBadge) {
+        cartridgeBadge.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (audioOn) playBlip(659.25);
+          dlgTitle.textContent = "🕹️ 8-BIT DEMO CARTRIDGE SLOT";
+          dlgStat.textContent = "STATUS: LOADING SOON";
+          dlgBody.textContent = "Blow on the cartridge and check back shortly — a playable NF1-swarm mini-game is being wired into this slot!";
+        });
+      }
+
+      mapBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          mapBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var item = nodes[btn.getAttribute("data-node")];
+          if (!item) return;
+          dlgTitle.textContent = item.title;
+          dlgStat.textContent = item.stat;
+          dlgBody.textContent = item.body;
+          if (audioOn) playBlip(523.25);
+        });
+      });
+
+      // 3. Built-in Web Audio API 8-Bit Lofi Synth
+      var audioCtx = null;
+      var audioOn = false;
+      var loopTimer = null;
+      var lofiBtn = document.getElementById("lofiAudioBtn");
+      var lofiStatus = document.getElementById("lofiStatus");
+      var chords = [
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 329.63],
+        [196.00, 246.94, 293.66, 329.63]
+      ];
+      var step = 0;
+
+      function playBlip(freq) {
+        if (!audioCtx) return;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      }
+
+      function playLofiStep() {
+        if (!audioCtx || !audioOn) return;
+        var chord = chords[Math.floor(step / 4) % chords.length];
+        var note = chord[step % chord.length];
+        var osc = audioCtx.createOscillator();
+        var filter = audioCtx.createBiquadFilter();
+        var gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(note, audioCtx.currentTime);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(950, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.055, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.65);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.68);
+        step++;
+      }
+
+      lofiBtn.addEventListener("click", function () {
+        var AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        audioOn = !audioOn;
+        lofiStatus.textContent = audioOn ? "ON" : "OFF";
+        if (audioOn) {
+          playLofiStep();
+          loopTimer = setInterval(playLofiStep, 480);
+        } else {
+          clearInterval(loopTimer);
+        }
+      });
+
+      // 4. Cozy Lofi Pixel Starfield Canvas
+      var canvas = document.getElementById("lofiCanvas");
+      var ctx = canvas.getContext("2d");
+      var w = (canvas.width = window.innerWidth);
+      var h = (canvas.height = window.innerHeight);
+      var palette = ["#ffd166", "#ff9e64", "#ff6b9d", "#5ce1e6", "#7bf1a8"];
+      var stars = [];
+      for (var i = 0; i < 48; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -0.15 - Math.random() * 0.25,
+          size: Math.random() > 0.6 ? 4 : 2,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      window.addEventListener("resize", function () {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        var g = ctx.createRadialGradient(w * 0.82, h * 0.16, 15, w * 0.82, h * 0.16, 260);
+        g.addColorStop(0, "rgba(255, 158, 100, 0.16)");
+        g.addColorStop(0.5, "rgba(255, 107, 157, 0.08)");
+        g.addColorStop(1, "rgba(18, 15, 36, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        var t = performance.now() * 0.002;
+        for (var j = 0; j < stars.length; j++) {
+          var s = stars[j];
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+          if (s.x < -10) s.x = w + 10;
+          if (s.x > w + 10) s.x = -10;
+          ctx.globalAlpha = 0.35 + 0.55 * Math.abs(Math.sin(t + s.phase));
+          ctx.fillStyle = s.color;
+          ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

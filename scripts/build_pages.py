@@ -23,12 +23,17 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_README = REPO_ROOT / "README.md"
 DEFAULT_TEMPLATE = REPO_ROOT / "site" / "template.html"
+DEFAULT_LANDING_TEMPLATE = REPO_ROOT / "site" / "landing.html"
 DEFAULT_ASSETS = REPO_ROOT / "site" / "assets"
 DEFAULT_OUTPUT = REPO_ROOT / "_site"
 DEFAULT_REPO = "gwaybio/nf1-swarm"
 
 STATS_BLOCK_RE = re.compile(
     r"<!--\s*STATS_START\s*-->(.*?)<!--\s*STATS_END\s*-->",
+    re.DOTALL,
+)
+GRAPH_STATS_BLOCK_RE = re.compile(
+    r"<!--\s*GRAPH_STATS_START\s*-->(.*?)<!--\s*GRAPH_STATS_END\s*-->",
     re.DOTALL,
 )
 FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})\s*([^\s`~]*).*$")
@@ -809,10 +814,58 @@ def derive_site_url(repo: str) -> str:
     return f"https://{repo}.github.io/"
 
 
+def extract_landing_stats(markdown_text: str, claim_stats: list[StatItem]) -> dict[str, str]:
+    """Extract live KPI values from README.md for the lofi 8-bit landing page."""
+    vals = {
+        "accepted_claims": "—",
+        "papers_processed": "—",
+        "papers_pct": "0.0",
+        "papers_level": "1",
+        "total_nodes": "—",
+        "total_edges": "—",
+        "updated_date": "2026",
+    }
+
+    for item in claim_stats:
+        lbl = item.label.lower()
+        if "accepted" in lbl:
+            vals["accepted_claims"] = item.value
+        elif "papers" in lbl:
+            m_num = re.search(r"([\d,]+)", item.raw_value)
+            if m_num:
+                raw_n = m_num.group(1).replace(",", "")
+                vals["papers_processed"] = f"{int(raw_n):,}" if raw_n.isdigit() else m_num.group(1)
+            m_pct = re.search(r"(\d+(?:\.\d+)?)\s*%", item.raw_value)
+            if m_pct:
+                pct_val = float(m_pct.group(1))
+                vals["papers_pct"] = f"{pct_val:.1f}"
+                vals["papers_level"] = str(max(1, int(pct_val)))
+        elif "updated" in lbl:
+            vals["updated_date"] = item.value
+
+    gmatch = GRAPH_STATS_BLOCK_RE.search(markdown_text)
+    if gmatch:
+        table_lines = [ln.strip() for ln in gmatch.group(1).strip().splitlines() if ln.strip().startswith("|")]
+        if len(table_lines) >= 3:
+            headers = _split_table_row(table_lines[0])
+            row_vals = _split_table_row(table_lines[2])
+            for h_raw, v_raw in zip(headers, row_vals):
+                h_clean = LEADING_EMOJI_RE.sub("", strip_inline_markdown(h_raw)).strip().lower()
+                v_clean = strip_inline_markdown(v_raw).strip()
+                fmt = f"{int(v_clean):,}" if v_clean.isdigit() else v_clean
+                if "total nodes" in h_clean:
+                    vals["total_nodes"] = fmt
+                elif "total edges" in h_clean:
+                    vals["total_edges"] = fmt
+
+    return vals
+
+
 def build_site(
     *,
     readme_path: Path = DEFAULT_README,
     template_path: Path = DEFAULT_TEMPLATE,
+    landing_template_path: Path | None = DEFAULT_LANDING_TEMPLATE,
     assets_dir: Path = DEFAULT_ASSETS,
     output_dir: Path = DEFAULT_OUTPUT,
     repo: str = DEFAULT_REPO,
@@ -885,9 +938,31 @@ def build_site(
         shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Write index.html and .nojekyll
+    # Write index.html (lofi 8-bit landing) + nerd.html (full README mirror) + .nojekyll
     index_path = output_dir / "index.html"
-    index_path.write_text(rendered_html, encoding="utf-8")
+    nerd_path = output_dir / "nerd.html"
+    if landing_template_path is not None and Path(landing_template_path).is_file():
+        landing_stats = extract_landing_stats(markdown_text, doc.stats)
+        landing_replacements = {
+            "{{SITE_URL}}": html.escape(site_url, quote=True),
+            "{{OG_IMAGE_URL}}": html.escape(og_image_url, quote=True),
+            "{{FAVICON_DATA_URI}}": make_favicon_data_uri(),
+            "{{REPO_URL}}": html.escape(repo_url, quote=True),
+            "{{ACCEPTED_CLAIMS}}": html.escape(landing_stats["accepted_claims"], quote=False),
+            "{{PAPERS_PROCESSED}}": html.escape(landing_stats["papers_processed"], quote=False),
+            "{{PAPERS_PCT}}": html.escape(landing_stats["papers_pct"], quote=True),
+            "{{PAPERS_LEVEL}}": html.escape(landing_stats["papers_level"], quote=False),
+            "{{TOTAL_NODES}}": html.escape(landing_stats["total_nodes"], quote=False),
+            "{{TOTAL_EDGES}}": html.escape(landing_stats["total_edges"], quote=False),
+            "{{UPDATED_DATE}}": html.escape(landing_stats["updated_date"], quote=False),
+        }
+        landing_html = Path(landing_template_path).read_text(encoding="utf-8")
+        for placeholder, value in landing_replacements.items():
+            landing_html = landing_html.replace(placeholder, value)
+        index_path.write_text(landing_html, encoding="utf-8")
+        nerd_path.write_text(rendered_html, encoding="utf-8")
+    else:
+        index_path.write_text(rendered_html, encoding="utf-8")
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     # Copy static site assets (CSS/JS)
