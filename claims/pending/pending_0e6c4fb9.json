@@ -8,11 +8,38 @@
   "source_date": "2022-07-21",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "lung adenocarcinoma",
+    "object_id": "MONDO:0005061"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,10 +47,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +75,5 @@
   "knowledge_level": "observation",
   "assay": "TCGA LUAD somatic SNV analysis (Synapse syn7824274; 7 deleterious SNV classes, n = 565)",
   "source_quote": "KRAS (SNV: 29.6%) was the most frequently mutated gene in the RTK/RAS pathway, EGFR (also known as ERBB1, 12.7%), and NF1 (11.5%) followed by KRAS.",
-  "notes": "Materials and Methods (Data Collection and Processing): processed SNV data from 565 TCGA LUAD tumor samples (Synapse ID: syn7824274), including missense, nonsense, frameshift insertion, frameshift deletion, splice site, in-frame deletion, and in-frame insertion variants. Exact per-gene counts in Table S4 (inaccessible in PMC XML) and Figure 1A-B."
+  "notes": "Materials and Methods (Data Collection and Processing): processed SNV data from 565 TCGA LUAD tumor samples (Synapse ID: syn7824274), including missense, nonsense, frameshift insertion, frameshift deletion, splice site, in-frame deletion, and in-frame insertion variants. Exact per-gene counts in Table S4 (inaccessible in PMC XML) and Figure 1A-B. Grounding (2026-12-27, Otto): NF1 (NCBIGene:4763), KRAS (NCBIGene:3845), EGFR (NCBIGene:1956), lung adenocarcinoma (MONDO:0005061), Homo sapiens (NCBITaxon:9606) via SRI Name Resolver + Node Normalizer (2026-12-27); tissue_id left null (tumor identity in MONDO). RTX-KG2 check (NCBIGene:4763|MONDO:0005061): 0 matches."
 }

@@ -8,7 +8,23 @@
   "source_date": "2022-07-21",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +36,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "knowledge_level": "statistical_association",
   "assay": "Differential mRNA expression analysis of 22 RTK/RAS downstream genes in TCGA LUAD",
   "source_quote": "Among the 22 RTK/RAS downstream genes ( Table S10 ), only phospholipase A2 group IVB (PLA2G3) was significantly downregulated in patients with KRAS\u2013NF1 co-mutation. Therefore, the effect of KRAS\u2013NF1 co-mutation on the mRNA expression of downstream receptors was minimal.",
-  "notes": "Results (Survival Relevance of the RTK/RAS Pathway in LUAD), Figure S8D and inaccessible Table S10. Note: paper text contains a gene-name/symbol mismatch writing \"phospholipase A2 group IVB (PLA2G3)\" (PLA2G3 encodes group III sPLA2 whereas PLA2G4B encodes group IVB)."
+  "notes": "Results (Survival Relevance of the RTK/RAS Pathway in LUAD), Figure S8D and inaccessible Table S10. Note: paper text contains a gene-name/symbol mismatch writing \"phospholipase A2 group IVB (PLA2G3)\" (PLA2G3 encodes group III sPLA2 whereas PLA2G4B encodes group IVB). Grounding (2026-12-27, Otto): Claim-only (semantic_triple: null; compound KRAS-NF1 co-mutation downstream mRNA expression). Grounded NF1 (NCBIGene:4763), KRAS (NCBIGene:3845), lung adenocarcinoma (MONDO:0005061), Homo sapiens (NCBITaxon:9606) via SRI Name Resolver + Node Normalizer (2026-12-27); tissue_id left null (tumor identity in MONDO). Unresolved gene identity flagged: PLA2G3 (NCBIGene:50487, group III) vs PLA2G4B (NCBIGene:100137049, group IVB) mismatch with inaccessible Table S10; neither added to related_nodes pending source resolution. RTX-KG2 check (NCBIGene:4763|MONDO:0005061): 0 matches."
 }
