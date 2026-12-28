@@ -4087,3 +4087,4 @@
 | Krishnaswami et al. (2012) BMJ Case Rep | 23001093 | 2 | 2026-12-27 | pending_2e447566, pending_1ee5f80f |
 | Steib JP, Bouchaïb J, Walter A et al. (2010) — Eur Spine J | 20449613 | 2 | 2026-12-27 | 80855d27, 976ab2e3 |
 | Ibrahim LF, Brenner C, McMenamin J et al. (2011) — BMJ Case Rep | 22698902 | 3 | 2026-12-27 | b8433139, cf0d9d75, aefba637 |
+| Aboutaleb et al. (2009) Int Semin Surg Oncol | 19852778 | 3 | 2026-12-27 | 16b2dd24, 5eb816c2, 0a597f77 |
