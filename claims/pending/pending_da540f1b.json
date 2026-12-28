@@ -8,7 +8,18 @@
   "source_year": 2023,
   "source_date": "2023-05-18",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P09104",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,15 +31,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "right hand palm",
+  "tissue_id": "UBERON:0008878",
   "pending_id": "da540f1b",
   "claim_type": "phenotype_association",
   "claim_text": "An excised low-grade (FNCLCC Grade 1) palmar right-hand malignant peripheral nerve sheath tumor in a 42-year-old woman (NF1 status not reported) was positive for S-100 and neuron-specific enolase (NSE) markers, excluding other spindle cell sarcomas.",
   "source_quote": "The histopathological analysis of the excised specimen revealed a 40x image showing monomorphic spindle cells arranged in interlacing fascicles, palisades, and whorls (Figure 5) which characteristically indicated MPNST (low grade), and Fédération Nationale des Centres de Lutte Contre le Cancer (FNCLCC) Grade 1 (score 3), with lymphovascular invasion, capsular invasion, and tumor necrosis present. The presence of S-100 and neuron-specific enolase (NSE) markers ruled out other spindle cell sarcomas.",
-  "notes": "Single case report (n=1, 42-year-old female; NF1 status not reported). Paper refers to S-100 and NSE as immunologic markers in Discussion. Source: Case presentation."
+  "notes": "Single case report (n=1, 42-year-old female; NF1 status not reported). Paper refers to S-100 and NSE as immunologic markers in Discussion. Source: Case presentation. [Otto 2026-12-27] Grounded MPNST to MONDO:0017827 (SRI Node Normalizer, 2026-12-27), neuron-specific enolase (NSE) protein marker to UniProtKB:P09104 (normalizes to NCBIGene:2026 ENO2 in SRI Node Normalizer, 2026-12-27), organism to NCBITaxon:9606 (Homo sapiens), and tissue to UBERON:0008878 (palmar part of manus; EBI OLS4, 2026-12-27). S-100 left ungrounded because the paper names the S100 protein family without specifying a subunit (e.g., S100B vs S100A1). RTX-KG2 edge check for NCBIGene:2026|MONDO:0017827 and UniProtKB:P09104|MONDO:0017827 returned 0 matches (2026-12-27). Left semantic_triple: null (claim-only per DESIGN.md A7: no Biolink predicate in edge_constraints.yaml fits tumor immunohistochemical marker positivity)."
 }
