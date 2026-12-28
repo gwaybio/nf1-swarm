@@ -4490,3 +4490,4 @@
 | Omar W, Ahmedou AB, Youssef O et al. (2021) — Ann Med Surg (Lond) | 34168868 | 3 | 2026-12-27 | 5c16dea8, d5f81b20, 15b48567 |
 | Barbach Y, Mernissi FZ (2021) Pan Afr Med J | 34104304 | 1 | 2026-12-27 | pending_809797f6 |
 | Li XS, He SQ, Chen XG et al. (2021) BMC Surg | 34030682 | 4 | 2026-12-27 | pending_58233727, pending_e3c7f65c, pending_f85e9044, pending_73fde4bc |
+| Yoshimura et al. (2021) Proc Jpn Acad Ser B Phys Biol Sci | 34121041 | 5 | 2026-12-27 | 36ed3810, fd005edc, a0bc1a2d, 1f764351, 8c6ab9a1 |
