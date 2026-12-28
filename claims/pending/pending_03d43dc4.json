@@ -9,9 +9,11 @@
   "knowledge_level": "observation",
   "source_quote": "There was loss of expression of SMARCA1 in 2 of 5 cases of MPNST (40%), shown in Figure 1C and 1D. No difference in nuclear features or morphology was noted between the positive and negative cases of MPNST.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "immunohistochemistry (anti-SNF2L monoclonal antibody, clone SNF 2C4)",
-  "notes": "Methodology: paraffin-embedded whole tissue sections from institutional archives (2008-2018) stained on Ventana Discovery with rat monoclonal anti-SMARCA1 (Anti-SNF2L antibody, clone SNF 2C4, MilliporeSigma, 1:100 dilution); 'SMARCA1 expression was evaluated in tumor cell nuclei' and 'considered intact when expressed in >5% of nuclei of tissue of interest, and lost when not expressed in >5% of nuclei.' Normal testis tissue used as positive control. NF1 syndrome status of the 5 MPNST cases was not reported.",
+  "assay_id": "OBI:0001986",
+  "notes": "Methodology: paraffin-embedded whole tissue sections from institutional archives (2008-2018) stained on Ventana Discovery with rat monoclonal anti-SMARCA1 (Anti-SNF2L antibody, clone SNF 2C4, MilliporeSigma, 1:100 dilution); 'SMARCA1 expression was evaluated in tumor cell nuclei' and 'considered intact when expressed in >5% of nuclei of tissue of interest, and lost when not expressed in >5% of nuclei.' Normal testis tissue used as positive control. NF1 syndrome status of the 5 MPNST cases was not reported. Grounding (2026-12-28): SMARCA1 protein -> UniProtKB:P28370 (normalizes to NCBIGene:6594 via SRI Node Normalizer); MPNST -> MONDO:0017827 (SRI Name Resolver / Node Normalizer); organism_id NCBITaxon:9606; assay_id OBI:0001986 (immunohistochemistry, EBI OLS4); tissue_id left unset (tumor identity captured in MONDO:0017827). Claim-only (semantic_triple: null): descriptive IHC expression-loss frequency (2/5, 40%) with null morphological difference has no clean Biolink predicate in edge_constraints.yaml. RTX-KG2 check (NCBIGene:6594|MONDO:0017827): 0 existing edges.",
   "source_pmid": "PMID:31093468",
   "source_doi": "DOI:10.4172/2157-7099.1000524",
   "source_title": "Loss of Expression of a Novel Chromatin Remodeler SMARCA1 in Soft Tissue Sarcoma.",
@@ -22,7 +24,20 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "UniProtKB:P28370",
+      "name": "SMARCA1",
+      "label": "Protein",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
