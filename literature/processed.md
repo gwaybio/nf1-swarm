@@ -5181,3 +5181,4 @@
 | Camacho et al. (2026) Pigment Cell Melanoma Res | 42449548 | 2 | 2026-12-28 | faed57df, c41e58f7 |
 | Corso G, Marino E, Fava F et al. (2026) — JAMA Netw Open | 42418202 | 1 | 2026-12-28 | c13c3625 |
 | Hu W et al. (2026) Acta Neuropathol Commun | 42380942 | 1 | 2026-12-28 | ae117ab0 |
+| Friedman BJ, Kis O, Shaw B et al. (2026) Virchows Arch | 41417041 | 2 | 2026-12-28 | pending_4e25c10b, pending_74560b73 |
