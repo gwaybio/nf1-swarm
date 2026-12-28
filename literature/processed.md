@@ -4605,3 +4605,4 @@
 | Bevans SL, Mayo TT, Pavlidakey PG et al. (2018) JAAD Case Rep — non-NF1 case report of a 42-year-old man with hereditary leiomyomatosis and renal cell cancer (HLRCC) syndrome (pathogenic germline FH p.Arg233His missense variant) presenting with painful dermatomal cutaneous leiomyomas initially mimicking NF1/segmental neurofibromatosis (PMC6031563 full text read; no ErratumIn; zero NF1 patients, NF1 biology, primary NF1 clinical outcomes, or primary NF1 references — NF1 discussed only as initial misdiagnosis/differential citing review PMID:24784952; out of scope, 0 NF1 claims) | 29984275 | 0 | 2026-12-27 | 0 claims |
 | Kok et al. (2019), JAMA Oncol | 30920605 | 4 | 2026-12-27 | 8d7afc04, 9e108752, e5aa5bc9, ca1f2535 |
 | Giudice et al. (2018) | 30271432 | 4 | 2026-12-27 | af5dd472, ce716a76, e2d80f43, c474af18 |
+| Qiao J, Xiao L, Xu L et al. (2018) BMC Musculoskelet Disord | 30068340 | 2 | 2026-12-27 | 2da799b9, ba9770c3 |
