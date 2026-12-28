@@ -8,11 +8,36 @@
   "source_date": "2020-09-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "CHEBI:131592",
+      "label": "Drug",
+      "name": "3-bromopyruvate",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0017827",
+      "label": "Disease",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "3-bromopyruvate",
+    "subject_id": "CHEBI:131592",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "157859cb",
@@ -30,8 +60,10 @@
   "knowledge_level": "statistical_association",
   "source_quote": "The viabilities of S462 and NSF1 cells were significantly reduced compared to BRGN control fibroblasts: viability decreases of S462 cells were significant in an agent concentration range of 20 to 120 μM (p ≤ 0.031). The corresponding concentration range for the NSF1 cells was 40 to 120 μM (p ≤ 0.017).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "NSF1",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "assay": "CellTiter-Blue cell viability assay",
-  "notes": "Results section (Fig. 1a-c); 8x10^3 cells in triplicates treated for 24 h in DMEM with 10% FBS; Mann-Whitney-Wilcoxon U test vs BRGN control fibroblasts."
+  "assay_id": "OBI:0003583",
+  "notes": "Results section (Fig. 1a-c); 8x10^3 cells in triplicates treated for 24 h in DMEM with 10% FBS; Mann-Whitney-Wilcoxon U test vs BRGN control fibroblasts. Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer and EBI OLS4 (OBI/NCBITaxon); RTX-KG2 check: 0 edges for CHEBI:131592 or CHEBI:131461 -> MONDO:0017827/MONDO:0018975; NSF1 has no exact Cellosaurus entry (likely typographical variant of NF1-MPNST line NFS-1, CVCL_1Y69; cell_line_id left ungrounded)."
 }
