@@ -11,13 +11,34 @@
   "source_tier": "primary",
   "source_quote": "An NRAS mutation (Q61L) was identified in one patient, and a NF1 mutation (Q948*).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:1060257",
+      "label": "Disease",
+      "name": "low-grade serous ovarian carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "low-grade serous ovarian carcinoma",
+    "object_id": "MONDO:1060257"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovary",
+  "tissue_id": "UBERON:0000992",
   "assay": "in-house 161-gene next-generation sequencing (NGS) panel on Illumina NextSeq 550Dx using FFPE tumor samples",
   "variant": {
     "text": "Q948*",
@@ -28,9 +49,14 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Results text (molecular details of gene alterations; summarized in Supplementary Table 1, which is not included in the PMC XML text). Single-center retrospective cohort of N=62 patients with low-grade serous ovarian cancer at National Cancer Center Korea (2010-2023). No transcript or reference sequence was stated for NF1 (Methods Data collection states hg19 transcripts only for BRCA1/BRCA2). Germline vs somatic status of NF1 Q948* was not reported; tumor DNA was sequenced from FFPE tissue. Note internal discrepancy in paper: Abstract states NF1 (3.7 %) while Results/Table 2/Discussion report n = 1 (1.6 %) of 62 patients.",
+  "notes": "Results text (molecular details of gene alterations; summarized in Supplementary Table 1, which is not included in the PMC XML text). Single-center retrospective cohort of N=62 patients with low-grade serous ovarian cancer at National Cancer Center Korea (2010-2023). No transcript or reference sequence was stated for NF1 (Methods Data collection states hg19 transcripts only for BRCA1/BRCA2). Germline vs somatic status of NF1 Q948* was not reported; tumor DNA was sequenced from FFPE tissue. Note internal discrepancy in paper: Abstract states NF1 (3.7 %) while Results/Table 2/Discussion report n = 1 (1.6 %) of 62 patients. [Otto 2026-12-28] Grounded via SRI Name Resolver/Node Normalizer (2026-12-28), nf1_core_cache, and EBI OLS4 MONDO/ECO/UBERON (2026-12-28): NCBIGene:4763 (NF1), MONDO:1060257 (low-grade serous ovarian carcinoma; verified non-obsolete in OLS4, consistent with accepted claims C27800/C33462), NCBITaxon:9606 (Homo sapiens), UBERON:0000992 (ovary), ECO:0000180 (clinical study evidence). Variant Q948* not normalized via scripts/variant_normalizer.py because no NF1 transcript/reference sequence was stated in the paper (kept Dirk's variant text/reference_sequence unchanged). RTX-KG2 edge check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:1060257, NCBIGene:4763|NCIT:C105556, NCBIGene:4763|MONDO:0005211, NCBIGene:4763|MONDO:0006046, NCBIGene:4763|MONDO:0008170.",
   "claim_id": null,
   "pending_id": "425ace67"
 }
