@@ -4984,3 +4984,4 @@
 | Grübel N, Antoniadis G, Uerschels AK et al. (2024) Cancers (Basel) | 39061237 | 7 | 2026-12-28 | b2407fcc, 25cd481e, 382e27ca, e3fbed37, 70b80e9e, f29c5867, 7a2a51f7 |
 | Liu SJ, Casey-Clyde T, Cho NW et al. (2024) Nat Commun — epigenetic reprogramming in sporadic vestibular schwannoma and NF2-mutant HEI-193 cells (no NF1 patients, models, genes, or biology; out of scope, 0 NF1 claims) | 38216587 | 0 | 2026-12-28 | 0 claims |
 | Lavasani M, Pollett JB, Usas A et al. (2013) — PLoS One | 24349213 | 9 | 2026-12-28 | de8d9cdd, 66d7f7fa, 7a134964, c9b66be2, 372c5592, 49ea9b77, d55a6952, f6d399c0, 858d6fe5 |
+| Newell F, Wilmott JS, Johansson PA et al. (2020) — Nat Commun | 33067454 | 11 | 2026-12-28 | 53b111d7, 0a433c62, 6afc676c, 52053307, 5e0cc481, 7c0b3c4b, b0da89d0, 950f7080, c2051649, d21b31c8, e2a1dac7 |
