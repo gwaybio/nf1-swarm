@@ -4077,3 +4077,4 @@
 | Gold et al. (2013) BMJ Case Rep | 23625679 | 3 | 2026-12-27 | pending_2be0c42f, pending_a481cf52, pending_2e4f1ac0 |
 | Desai et al. (2012) Case Rep Anesthesiol | 22649742 | 3 | 2026-12-27 | 1577ec95, d1e6b4f5, 20f20714 |
 | Lueangarun & Auewarakul (2012) J Med Case Rep | 22236362 | 4 | 2026-12-27 | pending_fb082553, pending_3639e313, pending_691394a5, pending_4e81732c |
+| Kim JH et al. (2011) J Korean Surg Soc — Giant retroperitoneal lymphangioma in NF1 | 22066082 | 2 | 2026-12-27 | 39d8f375, daca4845 |
