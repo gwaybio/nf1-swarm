@@ -5313,3 +5313,4 @@
 | Horton et al. (2022) — J Clin Endocrinol Metab | 35026032 | 3 | 2026-12-28 | c87dfed4, e3795571, 9a584154 |
 | Heatley SL et al. (2022) — Front Oncol | 35515133 | 7 | 2026-12-28 | 6a5bdbca, 2c272115, 12bce3c4, e5ea755a, 32bdb0d9, ba9bde6e, c89ceecb |
 | Monge C, Waldrup B, Carranza FG, Velazquez-Villarreal E (2025) | 40282501 | 5 | 2026-12-28 | pending_a485eae5, pending_5411a8bd, pending_b4bfaa76, pending_84807063, pending_b28f4d0c |
+| Choi DJ, Armstrong G, Lozzi B et al. (2023) | 37115922 | 7 | 2026-12-28 | f1799244, 46b601a7, 32631d4e, 46f65dec, a9ddb442, 90d6e495, 646ab0cc |
