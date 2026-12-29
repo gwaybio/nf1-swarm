@@ -5695,3 +5695,4 @@
 | Casto et al. (2021) Genes (Basel) | 33557156 | 3 | 2026-12-28 | pending_e70a7045, pending_2342a6bd, pending_ef0ffd1a |
 | Barreto-Duarte et al. (2021) PLoS One | 33395412 | 9 | 2026-12-28 | 9808b8bb, 067fe303, 9d8b0cd4, dcb45cc8, 5cd475c6, 61e6dd60, e701c285, 85a4f508, dcaee8db |
 | Năstase et al. (2021) — Exp Ther Med (review) | 33815603 | 6 | 2026-12-28 | pending_1c60f808, pending_f3f10f34, pending_278b5f4f, pending_94c2b843, pending_c09d9b36, pending_b76ae4c2 |
+| Li Q, Pan X, Li N et al. (2021) — Genes (Basel) | 33445426 | 2 | 2026-12-28 | 83b48099, b98a7dbc |
