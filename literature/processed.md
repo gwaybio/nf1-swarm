@@ -5621,3 +5621,4 @@
 | Yazıcı B, Kıvanç SA, Yayla U et al. (2019) Turk J Ophthalmol — sporadic non-NF1 palpebral tarsal solitary neurofibroma case report and literature review; out of scope, 0 NF1 claims | 31486611 | 0 | 2026-12-28 | 0 claims |
 | Patel et al. (2019) | 31801585 | 3 | 2026-12-28 | 444d8e6c, 1ab902b6, a61c7783 |
 | Newell et al. (2019) Nat Commun | 31320640 | 4 | 2026-12-28 | 7453d359, cb19eacc, 72862ef7, 98f14779 |
+| Rossi et al. (2019) Int J Mol Sci | 31683701 | 6 | 2026-12-28 | pending_694f17cf, pending_5def1073, pending_85244e2c, pending_fed188f5, pending_9c5393bb, pending_cb595233 |
