@@ -5417,3 +5417,4 @@
 | Sipilä et al. (2024) Genes Environ | 38711096 | 1 | 2026-12-28 | pending_84787953 |
 | Chen SH et al. (2024) Cancer Med | 38895905 | 1 | 2026-12-28 | pending_31908116 |
 | Lee Y, Seo SH, Kim J et al. (2024) | 38568469 | 1 | 2026-12-28 | 9858a103 |
+| Denu et al. (2024) Cancers | 38730662 | 2 | 2026-12-28 | e81a2003, 7c2a2d7e |
