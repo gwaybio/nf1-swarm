@@ -14,16 +14,33 @@
   "source_tier": "primary",
   "source_quote": "GBM on the other hand showed a very high genomic alteration frequency in EGFR (46%) and negative regulators of KRAS and PI3K, NF1 (8%), and PTEN (26%), making KRAS and its downstream effector PI3K/AKT a targetable driver of GBM ( Figure 5F ) (Excel Sheet 2, sub-sheet S2.1).",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +53,17 @@
   "assay": "cBioPortal genomic alteration frequency analysis of TCGA and cBioPortal glioblastoma datasets",
   "assay_id": null,
   "variant": null,
-  "notes": "Section 3.5.4 and Figure 5F (Excel Sheet 2, sub-sheet S2.1); Methods 2.6(i) states GBM datasets from TCGA combined with all GBM studies deposited at cBioPortal and Pan-Cancer Atlas were queried for percent genetic alterations. Exact cohort sample size N and alteration type breakdown are in inaccessible supplementary Excel Sheet 2, sub-sheet S2.1.",
+  "notes": "Section 3.5.4 and Figure 5F (Excel Sheet 2, sub-sheet S2.1); Methods 2.6(i) states GBM datasets from TCGA combined with all GBM studies deposited at cBioPortal and Pan-Cancer Atlas were queried for percent genetic alterations. Exact cohort sample size N and alteration type breakdown are in inaccessible supplementary Excel Sheet 2, sub-sheet S2.1. | Grounded by Otto on 2026-12-28: triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0018177 (glioblastoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite cBioPortal/TCGA database query), evidence_type=ECO:0000180 (clinical study evidence, verified via identifier_lookups.py). RTX-KG2 check (NCBIGene:4763 -> MONDO:0018177): 0 matches returned by batch_ground_lookup.py (note: empty response may reflect RTX-KG2 lookup unavailability). Sources (accessed 2026-12-28): nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2 (via scripts/batch_ground_lookup.py), and ECO lookup (via scripts/identifier_lookups.py); Biolink predicate per edge_constraints.yaml v2.2.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
