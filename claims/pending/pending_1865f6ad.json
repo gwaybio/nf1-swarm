@@ -7,7 +7,43 @@
   "source_year": 2026,
   "source_date": "2026-09-18",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50694",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006521",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000988",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +55,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "1865f6ad",
@@ -28,8 +69,10 @@
   "evidence_type": "ECO:0000034",
   "knowledge_level": "knowledge_assertion",
   "source_quote": "Postpubescent pediatric patients treated with MEK inhibitors are more likely to develop acneiform rash, especially during the first 2 cycles of mirdametinib treatment, due to maturation of sebaceous glands and changes in skin flora associated with puberty (24, 33, 41, 53). To mitigate this risk, proactive management strategies including oral doxycycline or minocycline at an anti-inflammatory dose (50 mg/day) may be considered for 3 months, starting concurrently with mirdametinib, to reduce the severity of dermatitis acneiform (53, 58, 59).",
-  "notes": "Adopted expert guidance from the ReNeu Scientific Steering Committee (full text PMC13631732, section 'Postpubescent pediatric patients'). Next sentence notes oral doxycycline is an option in patients over age 8 years due to dental staining risk in younger children.",
+  "notes": "Adopted expert guidance from the ReNeu Scientific Steering Committee (full text PMC13631732, section 'Postpubescent pediatric patients'). Next sentence notes oral doxycycline is an option in patients over age 8 years due to dental staining risk in younger children. Grounding (2026-12-28, SRI Name Resolver + Node Normalizer): mirdametinib=CHEBI:88249, doxycycline=CHEBI:50845, minocycline=CHEBI:50694, NF1=MONDO:0018975, plexiform neurofibroma=MONDO:0003304, dermatitis acneiform/acneiform rash=MONDO:0006521 (acneiform dermatitis) + HP:0000988 (Skin rash); context: human=NCBITaxon:9606, skin=UBERON:0002097; ECO:0000034 verified. Claim-only (semantic_triple: null, DESIGN.md A7): disjunctive prophylactic expert guidance (doxycycline or minocycline) has no clean single Biolink predicate. RTX-KG2 check (2026-12-28): 0 edges for CHEBI:88249, CHEBI:50845, or CHEBI:50694 with MONDO:0006521, and 0 edges for CHEBI:88249 with MONDO:0003304 or MONDO:0018975.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "source_tier": "primary"
 }
