@@ -73,3 +73,54 @@ def test_nf1_short_cli_help():
     assert res.returncode == 0, res.stderr
     assert "--preview" in res.stdout
     assert "--draft" in res.stdout
+
+
+def test_manifest_sync_and_staleness(tmp_path):
+    manifest = _import_shorts("manifest")
+    csv_path = tmp_path / "manifest.csv"
+    rows, counts = manifest.sync_manifest(REPO, csv_path, write=True)
+    assert counts["total"] >= 30
+    assert counts["added"] == counts["total"]
+    assert csv_path.is_file()
+    # A0001 (supported) is included; insufficient assertions are excluded
+    by_id = {r["assertion_id"]: r for r in rows}
+    assert "A0001" in by_id and by_id["A0001"]["status"] == "queued"
+    assert all(r["verdict"] != "insufficient" for r in rows)
+
+    # Update row to draft and verify second sync preserves status
+    updated = manifest.update_row(
+        "A0001",
+        status="draft",
+        story_path="shorts/stories/A0001.json",
+        manifest_path=csv_path,
+    )
+    assert updated["status"] == "draft"
+    rows2, counts2 = manifest.sync_manifest(REPO, csv_path, write=True)
+    assert counts2["added"] == 0
+    assert {r["assertion_id"]: r for r in rows2}["A0001"]["status"] == "draft"
+
+
+def test_graphic_agent_validates_and_renders_offline(tmp_path):
+    ga = _import_shorts("graphic_agent")
+    spec = {
+        "name": "placebo_bars",
+        "theme": "iris",
+        "description": "Two bars comparing treatment and placebo pain change.",
+        "shapes": [
+            {"type": "rounded_rect", "x0": 0.2, "y0": 0.25, "x1": 0.42, "y1": 0.85, "stroke": "accent", "fill": "accent", "width": 3},
+            {"type": "rounded_rect", "x0": 0.58, "y0": 0.45, "x1": 0.8, "y1": 0.85, "stroke": "muted", "fill": "secondary", "width": 3},
+            {"type": "line", "x0": 0.12, "y0": 0.85, "x1": 0.88, "y1": 0.85, "stroke": "ink", "width": 4},
+        ],
+    }
+    assert ga.validate_spec(spec)["name"] == "placebo_bars"
+    out_png = tmp_path / "bars.png"
+    ga.render_spec(spec, out_png, size=256)
+    assert out_png.is_file() and out_png.stat().st_size > 500
+
+    # Reject unsupported shape types and out-of-range coordinates
+    bad = dict(spec, shapes=[{"type": "eval", "x0": 0.1, "y0": 0.1, "x1": 0.2, "y1": 0.2}])
+    try:
+        ga.validate_spec(bad)
+        raise AssertionError("Expected ValueError for unsupported shape type")
+    except ValueError:
+        pass

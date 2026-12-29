@@ -18,6 +18,13 @@ uv sync --extra shorts
 
 # Run offline Layer 1 & Layer 2 validation unit tests
 uv run python -B -m unittest discover -s shorts/validation -p 'test_*.py' -v
+
+# Sync & inspect the Assertion-to-Short ledger (shorts/manifest.csv)
+uv run python shorts/manifest.py sync --write
+uv run python shorts/manifest.py next --limit 5
+
+# Request an on-demand custom icon/diagram from GPT-6.3 Astra
+uv run python shorts/graphic_agent.py --brief "two bars comparing selumetinib vs placebo pain drop" --theme iris --out-png /tmp/icon.png
 ```
 
 ## Evidence-first drafts
