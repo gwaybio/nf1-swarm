@@ -5772,3 +5772,4 @@
 | Chai et al. (2023) Brain Pathol | 36751054 | 2 | 2026-12-28 | efcc2b9c, 88522495 |
 | Weiler-Wichtl et al. (2023) J Clin Med | 36902689 | 7 | 2026-12-28 | be62d25d, deb7b3cb, d64db971, 6be63d8e, b5c4ff2f, 9e89fee0, eb2b63d4 |
 | Guo X et al. (2023) Front Oncol | 36998447 | 1 | 2026-12-28 | 92518e42 |
+| Eleveld et al. (2023) Front Oncol | 36895472 | 6 | 2026-12-28 | 740b9e3d, 9df5fc0f, 00915030, 04ad142d, bba54e04, fa05f447 |
