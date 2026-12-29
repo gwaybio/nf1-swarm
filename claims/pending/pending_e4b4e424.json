@@ -8,7 +8,28 @@
   "source_year": 2022,
   "source_date": "2022-03-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:80630",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:2S9ZZM9Q9V",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "NF1 status did not appeared to predict a more sustained disease stability after this regimen, unlike what is usually observed with standard chemotherapy [33, 34]. These patients responded not longer than non-NF1 patients despite differences in tumor vascularization on MRI [35, 36].",
-  "notes": "In Table 2 (Risk factor analyses for PFS), median PFS was 19.3 months (range 4.63-54.1) in NF1 patients (n=15) versus 18.3 months (range 2.3-75.9) in non-NF1 patients (n=57), p=0.9 (Kaplan-Meier analysis; 72-patient French SFCE cohort). Note verbatim typo 'did not appeared' in Research Square OA preprint text; PubMed abstract likewise states 'NF1 status... did not predict response.'"
+  "notes": "In Table 2 (Risk factor analyses for PFS), median PFS was 19.3 months (range 4.63-54.1) in NF1 patients (n=15) versus 18.3 months (range 2.3-75.9) in non-NF1 patients (n=57), p=0.9 (Kaplan-Meier analysis; 72-patient French SFCE cohort). Note verbatim typo 'did not appeared' in Research Square OA preprint text; PubMed abstract likewise states 'NF1 status... did not predict response.' | Grounded by Otto (2026-12-29): claim-only (semantic_triple=null per DESIGN.md A7 — null statistical association between NF1 status and PFS/disease stability after two-drug irinotecan-bevacizumab therapy). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0021637 (low grade glioma), CHEBI:80630 (Irinotecan), UNII:2S9ZZM9Q9V (Bevacizumab). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (Kaplan-Meier PFS analysis preserved in assay text); ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-29): 0 matches for CHEBI:80630|MONDO:0021637 and UNII:2S9ZZM9Q9V|MONDO:0021637. Sources (accessed 2026-12-29): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2), EBI OLS4 / ECO (via scripts/identifier_lookups.py), RTX-KG2c PloverDB."
 }
