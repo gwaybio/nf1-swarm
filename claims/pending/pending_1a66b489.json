@@ -14,27 +14,61 @@
   "source_tier": "primary",
   "source_quote": "Variants of unknown significance were identified in MITF (three variants), NF1, MAP2K2, KIT, CDKN2A, PTEN, EGFR, MYC, and PAX5. Most of them (7 out of 11) were considered deleterious in silico analyses (see Table 2).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Table 2 (\"Genetic variants identified in cutaneous melanoma samples\", column \"Group 3 (VUS, inconsistent in silico results)\", section \"Tumor suppressors\", bold \"NF1\" indicating Sanger validation without footnote b for unvalidated variants) reports \"chr17:29661894; NM_001042492.2:c.5851C > T (missense); p.Pro1951Ser\". Cohort denominator from Results (\"Out of 45 FFPE pre-treatment melanoma samples derived from primary or metastatic tumors, 37 passed our technical criteria\") and Methods (\"Patients and Control DNA\": \"BRAFV600-positive metastatic melanoma\").",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Table 2 (\"Genetic variants identified in cutaneous melanoma samples\", column \"Group 3 (VUS, inconsistent in silico results)\", section \"Tumor suppressors\", bold \"NF1\" indicating Sanger validation without footnote b for unvalidated variants) reports \"chr17:29661894; NM_001042492.2:c.5851C > T (missense); p.Pro1951Ser\". Cohort denominator from Results (\"Out of 45 FFPE pre-treatment melanoma samples derived from primary or metastatic tumors, 37 passed our technical criteria\") and Methods (\"Patients and Control DNA\": \"BRAFV600-positive metastatic melanoma\"). Grounding (2026-12-28, Otto): NF1 (NCBIGene:4763) and BRAF (NCBIGene:673) via NF1 core cache + SRI Node Normalizer; cutaneous melanoma (MONDO:0005012) via SRI Name Resolver (NCBITaxon:9606) + SRI Node Normalizer; human (NCBITaxon:9606); ECO:0000180 verified via identifier_lookups.py; tissue_id omitted (tumor identity belongs in MONDO). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (NM_001042492.2:c.5851C>T -> NC_000017.11:g.31334876C>T, MANE Select NM_001042492.3:c.5851C>T / NP_001035957.1:p.(Pro1951Ser)). RTX-KG2 edge check (NCBIGene:4763|MONDO:0005012 and NCBIGene:4763|MONDO:0005105): 0 matches returned.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "cutaneous melanoma",
+    "object_id": "MONDO:0005012"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "cutaneous melanoma",
   "assay": "Ion Torrent targeted next-generation sequencing (Ion AmpliSeq Custom Panel) and Sanger sequencing",
   "variant": {
     "text": "c.5851C>T (p.Pro1951Ser)",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31334876C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.5851C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Pro1951Ser)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   }
 }
