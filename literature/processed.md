@@ -5897,3 +5897,4 @@
 | Yu et al. (2025) Cell Oncol (Dordr) | 40172801 | 25 | 2026-12-28 | pending_91c52b54, pending_5a4a1b38, pending_a0bd7099, pending_a471434e, pending_e2b8e7a2, pending_5478492e, pending_3db0d19f, pending_e3cf2549, pending_a8518a11, pending_778d383b, pending_10da0025, pending_95a4b6f9, pending_3eba6b58, pending_b2b26f78, pending_21305d2d, pending_f625e3a3, pending_676c3d87, pending_0c578c35, pending_a06d22fb, pending_5b41a606, pending_6e8e1eb1, pending_ab1d6b2d, pending_ae0217e2, pending_c6ba27a2, pending_6bf86a51 |
 | Jing Y, Wang D, Wu C et al. (2025) | 39743526 | 8 | 2026-12-28 | 542ba6c0, 3d788a0d, 43c8dece, 5e9b3e4d, af23a7bf, 41be4d5e, 05d9d5b7, 1c00edd7 |
 | Zhang L, Xie J, Dai W et al. (2025) Front Pharmacol | 39981185 | 3 | 2026-12-29 | c7c0005f, b7cb4254, f3758787 |
+| Dinikina et al. (2025) — J Comp Eff Res | 39835668 | 5 | 2026-12-29 | 9564ae49, 50c8054e, 37d6557e, 071ae50d, 513488f4 |
