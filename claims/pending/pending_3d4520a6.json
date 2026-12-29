@@ -17,20 +17,48 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "UCSF500 targeted next-generation DNA sequencing",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5922",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Section 2.4 & 3.2 (Figure 2d,e, Figure S2): Pearson's correlation analysis with Bonferroni correction across the top 5% most commonly altered genes (30 candidate genes with >=40 alterations) in n = 254 cutaneous melanoma patients.",
+  "notes": "Section 2.4 & 3.2 (Figure 2d,e, Figure S2): Pearson's correlation analysis with Bonferroni correction across the top 5% most commonly altered genes (30 candidate genes with >=40 alterations) in n = 254 cutaneous melanoma patients. | Grounded by Otto (2026-12-28): claim-only (semantic_triple=null per DESIGN.md A7 — somatic co-mutation correlation between NF1 mutations and RASA2 loss in cutaneous melanoma; no Gene->Gene co-occurrence predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:5922 (RASA2), MONDO:0005012 (cutaneous melanoma), HP:0012056 (Cutaneous melanoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id left null (no exact OBI term for UCSF500 targeted NGS), evidence_type=ECO:0000180 verified. RTX-KG2c check via batch_ground_lookup.py (2026-12-28): 0 matches returned for NCBIGene:4763|NCBIGene:5922 and NCBIGene:4763|MONDO:0005012 (empty response may reflect endpoint limitation). Sources: SRI Name Resolver & Node Normalizer (batch_ground_lookup.py), NCBI Taxonomy & EBI OLS4 (identifier_lookups.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
