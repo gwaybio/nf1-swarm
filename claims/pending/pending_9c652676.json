@@ -10,22 +10,58 @@
   "source_date": "2020-12-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0017366",
+      "label": "Disease",
+      "name": "hereditary pheochromocytoma-paraganglioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002666",
+      "label": "Phenotype",
+      "name": "Pheochromocytoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002668",
+      "label": "Phenotype",
+      "name": "Paraganglioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "hereditary pheochromocytoma-paraganglioma",
+    "object_id": "MONDO:0017366"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -35,7 +71,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000695",
   "pending_id": "9c652676",
   "claim_text": "The novel germline NF1 frameshift variant c.6777del (p.Gly2260fs) was identified in a Korean patient with hereditary pheochromocytoma and paraganglioma (PPGL).",
   "claim_type": "genetic_association",
@@ -46,5 +82,5 @@
     "reference_sequence": "not stated"
   },
   "source_quote": "While most of the genes have already been reported in previous studies, four novel mutations were discovered in the present study: EPAS1 c.1250G>A (p.Gly417Glu), NF1 c.6215delA (p.His2072LeufsTer10), NF1 c.6777del (p.Gly2260fs), and SDHC exon 2–6 duplication.",
-  "notes": "Table 3 (Case no. 11): male, onset age 21 yr, NF1 exon 37, Sanger sequencing (pre-NGS period), benign left adrenal PCC (7.2 cm), symptomatic discovery, biochemically silent, no recurrence or metastasis; clinical NF1 syndrome (Results: \"two had NF type 1\"). RefSeq transcript not stated in paper."
+  "notes": "Table 3 (Case no. 11): male, onset age 21 yr, NF1 exon 37, Sanger sequencing (pre-NGS period), benign left adrenal PCC (7.2 cm), symptomatic discovery, biochemically silent, no recurrence or metastasis; clinical NF1 syndrome (Results: \"two had NF type 1\"). RefSeq transcript not stated in paper. Grounding (Otto, 2026-12-29): CURIEs resolved via SRI Name Resolver + Node Normalizer (NCBIGene:4763, MONDO:0017366, NCBITaxon:9606) and EBI OLS4 HPO/OBI (HP:0002666, HP:0002668, OBI:0000695). Variant c.6777del not normalized by variant_normalizer.py because reference_sequence is not stated (position >c.4110 is ambiguous between NM_000267 and MANE NM_001042492.3). RTX-KG2 TRAPI check (2026-12-29) for NCBIGene:4763 -> MONDO:0017366 returned 0 edges (empty response may reflect endpoint coverage/failure)."
 }
