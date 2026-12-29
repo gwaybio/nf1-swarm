@@ -14,34 +14,57 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "NF1 mutations dominated, with seven cases (29%) predominantly in the rectum.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mucosal melanoma",
+    "object_id": "MONDO:0000544",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000544",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "mucosa",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000344",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "targeted next-generation sequencing (44-gene custom panel, Illumina MiSeq)",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Retrospective population-based cohort from the Girona Cancer Registry (Spain, 1994–2018; 42 primary invasive mucosal melanoma cases excluding skin, eye/conjunctiva, CNS, and unknown primary). Section 2.3/3.2: 24/42 archived FFPE cases had sufficient DNA quality for targeted NGS (9 rectal, 5 nasal, 3 pharyngeal, 7 vulvovaginal) using a 44-gene custom panel (Gencardio Diagnostics, SureSelect XT HS, Illumina MiSeq 2x76 bp, aligned to GRCh37/hg19, Mutect2+Lancet, VAF > 10%, FFPE strand-bias filtered). Table 4 lists 7 distinct pathogenic somatic NF1 mutations across 7/24 cases (29.2%): 3/9 rectal (Y1401*, A1660*, splice donor), 2/5 nasal (F624V, splice acceptor), 0/3 pharyngeal, and 2/7 vulvovaginal (L1611T, I766*). Evidence strength 2 due to small sequenced sample size (n=24), acknowledged by the authors as a limitation (Section 4)."
+  "notes": "Retrospective population-based cohort from the Girona Cancer Registry (Spain, 1994–2018; 42 primary invasive mucosal melanoma cases excluding skin, eye/conjunctiva, CNS, and unknown primary). Section 2.3/3.2: 24/42 archived FFPE cases had sufficient DNA quality for targeted NGS (9 rectal, 5 nasal, 3 pharyngeal, 7 vulvovaginal) using a 44-gene custom panel (Gencardio Diagnostics, SureSelect XT HS, Illumina MiSeq 2x76 bp, aligned to GRCh37/hg19, Mutect2+Lancet, VAF > 10%, FFPE strand-bias filtered). Table 4 lists 7 distinct pathogenic somatic NF1 mutations across 7/24 cases (29.2%): 3/9 rectal (Y1401*, A1660*, splice donor), 2/5 nasal (F624V, splice acceptor), 0/3 pharyngeal, and 2/7 vulvovaginal (L1611T, I766*). Evidence strength 2 due to small sequenced sample size (n=24), acknowledged by the authors as a limitation (Section 4). Grounding (Otto, 2026-12-28): NCBIGene:4763 (NF1, nf1_core_cache + SRI Node Normalizer), MONDO:0000544 (mucosal melanoma, SRI Name Resolver + Node Normalizer); context IDs verified via identifier_lookups.py (NCBITaxon:9606 Homo sapiens, UBERON:0000344 mucosa, OBI:0000626 DNA sequencing assay, ECO:0000180 clinical study evidence). RTX-KG2 edge check (NCBIGene:4763|MONDO:0000544): 0 matching edges."
 }
