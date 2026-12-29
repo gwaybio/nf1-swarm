@@ -5449,3 +5449,4 @@
 | Carvalho NA et al. (2023) J Med Genet | 37536918 | 6 | 2026-12-28 | cbd04eb7, 4c6f0726, 664e7c28, dce6d917, 8f2fe6ae, c5708a75 |
 | Alturkustani M (2023) — Diagnostics (Basel) | 37998600 | 2 | 2026-12-28 | 8a0faba8, f507ddb9 |
 | Erdmann-Pham et al. (2023) Nat Commun | 37932252 | 2 | 2026-12-28 | 7c22f4a1, 561fba16 |
+| Loh JW, Lim AH, Chan JY et al. (2023) Ther Adv Med Oncol | 37920257 | 3 | 2026-12-28 | pending_b433a28b, pending_f898cd8b, pending_8f338fcf |
