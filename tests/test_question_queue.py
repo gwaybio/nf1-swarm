@@ -1703,3 +1703,277 @@ def test_validate_backlog_cli_pass_and_failure_modes(tmp_path):
     )
     assert schema_proc.returncode == 1
     assert "Invalid schema" in schema_proc.stderr
+
+
+def test_parse_question_issue_body_handles_form_fields_no_response_and_triggers():
+    full_body = (
+        "### Scientific question\n\n"
+        "Does mirdametinib reduce neuropathic pain in adults with NF1 plexiform neurofibromas?\n\n"
+        "### Source / trigger\n\n"
+        "asked_user (NF1-Craft / public web)\n\n"
+        "### Contributor name or handle (optional — for credit)\n\n"
+        "Jane Doe\n\n"
+        "### Contributor role, affiliation, or ORCID (optional — for credit)\n\n"
+        "Clinician / 0000-0002-1825-0097\n\n"
+        "### Additional context or references (optional)\n\n"
+        "ReNeu Phase 2b trial (PMID:39514789).\n"
+    )
+    parsed = qq.parse_question_issue_body(full_body, "[QUESTION] Ignored short title")
+    assert parsed == {
+        "question": "Does mirdametinib reduce neuropathic pain in adults with NF1 plexiform neurofibromas?",
+        "trigger": "asked_user",
+        "contributor_name": "Jane Doe",
+        "contributor_credentials": "Clinician / 0000-0002-1825-0097",
+        "context": "ReNeu Phase 2b trial (PMID:39514789).",
+    }
+
+    no_resp_body = (
+        "### Scientific question\n\n"
+        "Does trametinib stabilize optic pathway gliomas in NF1 toddlers?\n\n"
+        "### Source / trigger\n\n"
+        "asked_pi (Gregory Way)\n\n"
+        "### Contributor name or handle (optional — for credit)\n\n"
+        "_No response_\n\n"
+        "### Contributor role, affiliation, or ORCID (optional — for credit)\n\n"
+        "   \n\n"
+        "### Additional context or references (optional)\n\n"
+        "_No response_\n"
+    )
+    parsed_nr = qq.parse_question_issue_body(no_resp_body, "[QUESTION] Fallback")
+    assert parsed_nr["question"] == "Does trametinib stabilize optic pathway gliomas in NF1 toddlers?"
+    assert parsed_nr["trigger"] == "asked_pi"
+    assert parsed_nr["contributor_name"] is None
+    assert parsed_nr["contributor_credentials"] is None
+    assert parsed_nr["context"] is None
+
+    # Fallback to title stripped of [QUESTION] prefix and default trigger asked_user
+    parsed_fallback = qq.parse_question_issue_body("", "[QUESTION] Does cabozantinib shrink adult NF1 plexiform neurofibromas?")
+    assert parsed_fallback["question"] == "Does cabozantinib shrink adult NF1 plexiform neurofibromas?"
+    assert parsed_fallback["trigger"] == "asked_user"
+
+    # All other dropdown triggers normalize cleanly
+    for raw_trig, expected in (
+        ("asked_graude", "asked_graude"),
+        ("paper_discussion", "paper_discussion"),
+        ("corpus_disagreement", "corpus_disagreement"),
+        ("something_unexpected", "asked_user"),
+    ):
+        p = qq.parse_question_issue_body(f"### Source / trigger\n\n{raw_trig}\n", "[QUESTION] Valid NF1 question here?")
+        assert p["trigger"] == expected
+
+
+def test_ingest_question_issues_dedup_validation_and_cli_offline(tmp_path):
+    backlog = tmp_path / "backlog.jsonl"
+    # Seed backlog with one existing issue (#9001) and one existing text-only question
+    seed_rows = [
+        _valid_candidate(
+            question_id="Q_aaaa1111",
+            question="Does selumetinib improve airway obstruction in pediatric NF1 patients?",
+            status="ready",
+            github_issue=9001,
+            source_pmid=None,
+            source_year=None,
+            discussion_quote=None,
+            trigger="asked_user",
+        ),
+        _valid_candidate(
+            question_id="Q_bbbb2222",
+            question="Do NF1 patients have increased risk of breast cancer before age 50?",
+            status="raw",
+            github_issue=None,
+            source_pmid="PMID:31234567",
+            source_year=2020,
+            discussion_quote="Breast cancer risk before age 50 warrants clarification.",
+            trigger="paper_discussion",
+        ),
+    ]
+    qq.write_backlog_atomic(backlog, seed_rows)
+
+    issues = [
+        # Novel public question with contributor credit
+        {
+            "number": 9002,
+            "state": "OPEN",
+            "title": "[QUESTION] Mirdametinib pain reduction",
+            "createdAt": "2026-12-29T12:00:00Z",
+            "url": "https://github.com/gwaybio/nf1-swarm/issues/9002",
+            "body": (
+                "### Scientific question\n\n"
+                "Does mirdametinib reduce neuropathic pain in adults with NF1 plexiform neurofibromas?\n\n"
+                "### Source / trigger\n\n"
+                "asked_user (NF1-Craft / public web)\n\n"
+                "### Contributor name or handle (optional — for credit)\n\n"
+                "Alex Researcher\n\n"
+                "### Contributor role, affiliation, or ORCID (optional — for credit)\n\n"
+                "NF1 Researcher / 0000-0001-2345-6789\n\n"
+                "### Additional context or references (optional)\n\n"
+                "ReNeu clinical trial.\n"
+            ),
+        },
+        # Duplicate by github_issue number (#9001) even with different wording
+        {
+            "number": 9001,
+            "state": "OPEN",
+            "title": "[QUESTION] Completely different wording for already ingested issue 9001?",
+            "createdAt": "2026-12-29T12:01:00Z",
+            "body": "",
+        },
+        # Duplicate by normalized question text (casing & punctuation differ from Q_bbbb2222)
+        {
+            "number": 9003,
+            "state": "OPEN",
+            "title": "[QUESTION]   do NF1 patients have increased risk of breast cancer before age 50  ",
+            "createdAt": "2026-12-29T12:02:00Z",
+            "body": "### Source / trigger\n\nasked_graude\n",
+        },
+        # Invalid: question too short (<10 chars) -> fails schema validation
+        {
+            "number": 9004,
+            "state": "OPEN",
+            "title": "[QUESTION] Why NF1?",
+            "createdAt": "2026-12-29T12:03:00Z",
+            "body": "### Scientific question\n\nWhy NF1?\n",
+        },
+        # Closed issue -> ignored
+        {
+            "number": 9005,
+            "state": "CLOSED",
+            "title": "[QUESTION] Does closed issue get skipped by ingest_question_issues?",
+            "createdAt": "2026-12-29T12:04:00Z",
+            "body": "",
+        },
+    ]
+
+    # Dry run does not modify backlog
+    dry_res = qq.ingest_question_issues(
+        issues,
+        repo_root=REPO,
+        backlog_path=backlog,
+        dry_run=True,
+        today_iso="2026-12-29",
+    )
+    assert dry_res["dry_run"] is True
+    assert dry_res["checked"] == 4
+    assert len(dry_res["ingested"]) == 1
+    assert len(dry_res["duplicates"]) == 2
+    assert len(dry_res["invalid"]) == 1
+    assert len(qq.load_backlog(backlog)) == 2
+
+    # Real CLI run via --issues-json writes valid row
+    issues_file = tmp_path / "open_questions.json"
+    issues_file.write_text(json.dumps(issues), encoding="utf-8")
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--repo-root",
+            str(REPO),
+            "--backlog",
+            str(backlog),
+            "ingest-issues",
+            "--issues-json",
+            str(issues_file),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    out = json.loads(proc.stdout)
+    assert len(out["ingested"]) == 1
+    rec = out["ingested"][0]
+    assert rec["question_id"] == qq.make_question_id(rec["question"], None)
+    assert rec["status"] == "raw"
+    assert rec["github_issue"] == 9002
+    assert rec["created_date"] == "2026-12-29"
+    assert rec["trigger"] == "asked_user"
+    assert rec["contributor_name"] == "Alex Researcher"
+    assert rec["contributor_credentials"] == "NF1 Researcher / 0000-0001-2345-6789"
+    assert rec["context"] == "ReNeu clinical trial."
+
+    # Check duplicate reasons
+    dup_by_num = {d["issue_number"]: d["reasons"] for d in out["duplicates"]}
+    assert any("in_backlog_github_issue:#9001" in r for r in dup_by_num[9001])
+    assert any("in_backlog_question:Q_bbbb2222" in r for r in dup_by_num[9003])
+
+    # Entire updated backlog passes validate_backlog
+    val = qq.validate_backlog(repo_root=REPO, backlog_path=backlog)
+    assert val["ok"], val["errors"]
+    assert val["rows_checked"] == 3
+
+
+def test_ingest_question_issues_and_push_detached_worktree(tmp_path):
+    bare = tmp_path / "origin.git"
+    repo = tmp_path / "checkout"
+    lock_file = tmp_path / "push.lock"
+
+    subprocess.run(["git", "init", "--bare", "-b", "main", str(bare)], check=True, capture_output=True)
+    subprocess.run(["git", "init", "-b", "main", str(repo)], check=True, capture_output=True)
+    subprocess.run(["git", "remote", "add", "origin", str(bare)], cwd=repo, check=True, capture_output=True)
+
+    (repo / "questions").mkdir(parents=True)
+    (repo / "questions" / "schema.json").write_text(
+        (REPO / "questions" / "schema.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    init_env = {
+        "PATH": subprocess.os.environ.get("PATH", ""),
+        "GIT_AUTHOR_NAME": "Emily (nf1-swarm)",
+        "GIT_AUTHOR_EMAIL": "emily@nf1-swarm.bot",
+        "GIT_COMMITTER_NAME": "Emily (nf1-swarm)",
+        "GIT_COMMITTER_EMAIL": "emily@nf1-swarm.bot",
+    }
+    subprocess.run(["git", "add", "questions/schema.json"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "commit", "-m", "chore: seed schema\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>"],
+        cwd=repo,
+        env=init_env,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(["git", "push", "-u", "origin", "main"], cwd=repo, check=True, capture_output=True)
+
+    issues = [
+        {
+            "number": 9200,
+            "state": "OPEN",
+            "title": "[QUESTION] Does early MEK inhibition prevent scoliosis in NF1?",
+            "createdAt": "2026-12-29T08:00:00Z",
+            "body": (
+                "### Scientific question\n\n"
+                "Does early MEK inhibition prevent scoliosis progression in children with NF1?\n\n"
+                "### Source / trigger\n\n"
+                "asked_graude\n\n"
+                "### Contributor name or handle (optional — for credit)\n\n"
+                "_No response_\n"
+            ),
+        }
+    ]
+    res = qq.ingest_question_issues_and_push(
+        issues,
+        repo_root=repo,
+        today_iso="2026-12-29",
+        lock_path=lock_file,
+        bot_name="Emily (nf1-swarm)",
+        bot_email="emily@nf1-swarm.bot",
+    )
+    assert res["pushed"] is True
+    assert res["pushed_sha"]
+    assert len(res["ingested"]) == 1
+
+    # Source checkout stays clean
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=repo, capture_output=True, text=True, check=True)
+    assert status.stdout.strip() == ""
+    assert not (repo / "questions" / "backlog.jsonl").exists()
+
+    blob = subprocess.run(
+        ["git", "show", "refs/heads/main:questions/backlog.jsonl"],
+        cwd=bare,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    rows = [json.loads(line) for line in blob.splitlines() if line.strip()]
+    assert len(rows) == 1
+    assert rows[0]["github_issue"] == 9200
+    assert rows[0]["trigger"] == "asked_graude"
+    assert rows[0]["contributor_name"] is None

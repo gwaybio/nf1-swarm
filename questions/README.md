@@ -76,4 +76,7 @@ uv run python scripts/question_queue.py record-mined --source-pmid 43011762 --st
 
 # Score corpus readiness for all ready rows
 uv run python scripts/question_queue.py score-readiness --write
+
+# Ingest open public/PI [QUESTION] GitHub issues into questions/backlog.jsonl (with optional contributor credit)
+uv run python scripts/question_queue.py ingest-issues --push
 ```

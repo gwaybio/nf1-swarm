@@ -314,7 +314,17 @@ def test_assertion_pipeline_phase0_dirk_mining_args_and_wiring():
     assert '"dirk_mining": dirk_mining_summary' in src
     assert "list-unmined-oa" in src
     assert "Dirk Discussion Miner batch" in src
-    assert "gh issue" not in src
+    # Phase 0 Dirk mining itself must make zero GitHub issue API calls
+    dirk_fn_start = src.index("async def run_dirk_discussion_mining()")
+    dirk_fn_end = src.index("# ── Main workflow", dirk_fn_start)
+    assert "gh issue" not in src[dirk_fn_start:dirk_fn_end]
+
+    # Phase 0b GitHub [QUESTION] issue bridge defaults to False (0 GitHub API calls on bulk runs)
+    assert 'INGEST_GITHUB_QUESTIONS = bool(args.get("ingest_github_questions", False))' in src
+    assert '"ingest-issues"' in src
+    assert "_notify_and_close_question_issue" in src
+    assert '"gh", "issue", "comment"' in src
+    assert '"gh", "issue", "close"' in src
 
     # Ensure shared helper module exports all required symbols
     for sym in (

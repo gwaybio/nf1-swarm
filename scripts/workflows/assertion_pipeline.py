@@ -28,6 +28,7 @@ Invoke from Antigravity via `run_workflow`:
             "fetch_concurrency": 3,       # polite parallel fetch slots (NCBI/EPMC friendly)
             "fetch_delay": 0.4,           # seconds to pause per fetch slot
             "dirk_model": "flash",        # inherit | pro | flash | flash_lite
+            "ingest_github_questions": False,  # Phase 0b: ingest open [QUESTION] GitHub issues before Otto QC (False = 0 GitHub API calls)
             "run_otto_qc": True,          # Phase 1: run Otto Question QC on status: "raw" rows
             "max_questions": 5,           # max ready questions to process in Phase 2
             "concurrency": 5,             # parallel Assertion slots / Dirk batches
@@ -47,9 +48,11 @@ import asyncio
 import importlib.util
 import json
 import random
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -74,6 +77,7 @@ MINE_CHUNK_SIZE = max(1, int(args.get("mine_chunk_size", 100)))
 FETCH_CONCURRENCY = max(1, int(args.get("fetch_concurrency", 3)))
 FETCH_DELAY = max(0.0, float(args.get("fetch_delay", 0.4)))
 DIRK_MODEL = str(args.get("dirk_model") or "flash").strip()
+INGEST_GITHUB_QUESTIONS = bool(args.get("ingest_github_questions", False))
 
 MAX_QUESTIONS = max(1, int(args.get("max_questions", 5)))
 CONCURRENCY = max(1, int(args.get("concurrency", 5)))
@@ -876,6 +880,115 @@ async def run_dirk_discussion_mining() -> dict:
     }
 
 
+def _strip_at_handles(text: str) -> str:
+    """Remove leading '@' before handles so GitHub never sends mention emails."""
+    return re.sub(r"@([A-Za-z0-9_-]+)", r"\1", text or "")
+
+
+def _find_accepted_assertion_meta(assertion_id: str) -> tuple[str | None, str | None]:
+    """Locate `assertions/accepted/<verdict>/<assertion_id>.json` on origin/main and return `(verdict, rel_path)`."""
+    if not assertion_id:
+        return None, None
+    res = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", "origin/main", "assertions/accepted"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if res.returncode != 0:
+        return None, None
+    target_name = f"/{assertion_id}.json"
+    for path in res.stdout.splitlines():
+        if path.endswith(target_name):
+            parts = path.split("/")
+            verdict = parts[2] if len(parts) >= 4 else None
+            return verdict, path
+    return None, None
+
+
+def _notify_and_close_question_issue(item: dict, res: dict) -> dict:
+    """Best-effort, non-fatal `[Graude] STATUS:` comment + close on originating `[QUESTION]` GitHub issue."""
+    issue_num = item.get("github_issue")
+    aid = res.get("final_assertion_id")
+    outcome: dict = {
+        "question_id": item.get("question_id"),
+        "github_issue": issue_num,
+        "assertion_id": aid,
+        "commented": False,
+        "closed": False,
+        "error": None,
+    }
+    if not isinstance(issue_num, int) or isinstance(issue_num, bool) or issue_num < 1 or not aid:
+        return outcome
+
+    try:
+        verdict, rel_path = _find_accepted_assertion_meta(aid)
+        if not verdict:
+            rev = (res.get("stages") or {}).get("stan_revise") or {}
+            prop = (res.get("stages") or {}).get("stan_propose") or {}
+            verdict = rev.get("verdict") or prop.get("verdict") or "accepted"
+        if not rel_path:
+            rel_path = f"assertions/accepted/{verdict}/{aid}.json"
+
+        url = f"https://github.com/gwaybio/nf1-swarm/blob/main/{rel_path}"
+        question_clean = _strip_at_handles(str(item.get("question") or "").strip())
+        contrib_name = _strip_at_handles(str(item.get("contributor_name") or "").strip())
+        contrib_creds = _strip_at_handles(str(item.get("contributor_credentials") or "").strip())
+
+        lines = [
+            f"[Graude] STATUS: Curated Assertion `{aid}` accepted (verdict: `{verdict}`).",
+            "",
+            f"- **Question:** {question_clean}",
+            f"- **Assertion:** [`{rel_path}`]({url})",
+            f"- **Verdict:** `{verdict}`",
+        ]
+        if contrib_name and contrib_creds:
+            lines.extend(["", f"Thank you to {contrib_name} ({contrib_creds}) for contributing this question!"])
+        elif contrib_name:
+            lines.extend(["", f"Thank you to {contrib_name} for contributing this question!"])
+        elif contrib_creds:
+            lines.extend(["", f"Thank you ({contrib_creds}) for contributing this question!"])
+        comment_body = _strip_at_handles("\n".join(lines) + "\n")
+
+        with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tf:
+            tf.write(comment_body)
+            tf_path = tf.name
+        try:
+            c_proc = subprocess.run(
+                ["gh", "issue", "comment", str(issue_num), "--body-file", tf_path],
+                cwd=REPO,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            outcome["commented"] = c_proc.returncode == 0
+            if c_proc.returncode != 0:
+                outcome["error"] = f"comment failed (rc={c_proc.returncode}): {c_proc.stderr.strip()}"
+                log(f"WARNING: Failed to comment on GitHub issue #{issue_num} for {aid}: {outcome['error']}")
+                return outcome
+        finally:
+            Path(tf_path).unlink(missing_ok=True)
+
+        cl_proc = subprocess.run(
+            ["gh", "issue", "close", str(issue_num), "--reason", "completed"],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        outcome["closed"] = cl_proc.returncode == 0
+        if cl_proc.returncode != 0:
+            outcome["error"] = f"close failed (rc={cl_proc.returncode}): {cl_proc.stderr.strip()}"
+            log(f"WARNING: Failed to close GitHub issue #{issue_num} for {aid}: {outcome['error']}")
+        else:
+            log(f"Notified and closed GitHub issue #{issue_num} with curated Assertion {aid} ({verdict}).")
+    except Exception as exc:
+        outcome["error"] = f"{type(exc).__name__}: {exc}"
+        log(f"WARNING: Best-effort GitHub issue update failed for #{issue_num} ({aid}): {outcome['error']}")
+    return outcome
+
+
 # ── Main workflow ─────────────────────────────────────────────────────────────
 phase("Initialize")
 RUN_ID = f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:6]}"
@@ -892,6 +1005,37 @@ if MINE_PAPERS > 0 and not DRY_RUN:
         f"questions_recorded={dirk_mining_summary['questions_recorded']}, "
         f"commits_pushed={dirk_mining_summary['commits_pushed']}"
     )
+    subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
+
+github_ingest_result: dict | None = None
+if INGEST_GITHUB_QUESTIONS and not DRY_RUN:
+    phase("Phase 0b: Ingest GitHub [QUESTION] Issues")
+    ing_proc = subprocess.run(
+        [
+            "uv",
+            "run",
+            "python",
+            str(REPO / "scripts" / "question_queue.py"),
+            "ingest-issues",
+            "--push",
+        ],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if ing_proc.returncode == 0 and ing_proc.stdout.strip():
+        try:
+            github_ingest_result = json.loads(ing_proc.stdout)
+            log(
+                f"Ingested {len(github_ingest_result.get('ingested') or [])} GitHub [QUESTION] issue(s) "
+                f"(duplicates={len(github_ingest_result.get('duplicates') or [])}, "
+                f"pushed={github_ingest_result.get('pushed')}, sha={github_ingest_result.get('pushed_sha')})"
+            )
+        except json.JSONDecodeError:
+            log("Ingested GitHub [QUESTION] issues")
+    else:
+        log(f"WARNING: question_queue.py ingest-issues failed (rc={ing_proc.returncode}): {ing_proc.stderr.strip()}")
     subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
 
 otto_qc_result: dict | None = None
@@ -943,6 +1087,7 @@ log(
 all_results: list[dict] = []
 warm_cache_info: dict | None = None
 backlog_links_result: dict | None = None
+github_issue_notifications: list[dict] = []
 SCRATCH_DIR = Path(f"/tmp/nf1_assertions_{RUN_ID}")
 
 if DRY_RUN:
@@ -1047,6 +1192,22 @@ elif selected_questions:
                     log("Linked accepted assertions to questions/backlog.jsonl")
             else:
                 log(f"WARNING: question_queue.py link-assertions failed (rc={link_proc.returncode}): {link_proc.stderr.strip()}")
+
+        # Best-effort GitHub [QUESTION] issue comment + close for accepted Assertions with github_issue
+        _selected_by_qid = {str(q.get("question_id")): q for q in selected_questions if q.get("question_id")}
+        _accepted_with_issue = [
+            (_selected_by_qid[r["question_id"]], r)
+            for r in all_results
+            if r["final_status"] in ("accepted", "rey_accept")
+            and r.get("final_assertion_id")
+            and r.get("question_id") in _selected_by_qid
+            and isinstance(_selected_by_qid[r["question_id"]].get("github_issue"), int)
+            and not isinstance(_selected_by_qid[r["question_id"]].get("github_issue"), bool)
+        ]
+        if _accepted_with_issue:
+            subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
+            for q_item, a_res in _accepted_with_issue:
+                github_issue_notifications.append(_notify_and_close_question_issue(q_item, a_res))
     finally:
         shutil.rmtree(SCRATCH_DIR, ignore_errors=True)
 else:
@@ -1072,6 +1233,7 @@ summary = {
         "fetch_concurrency": FETCH_CONCURRENCY,
         "fetch_delay": FETCH_DELAY,
         "dirk_model": DIRK_MODEL,
+        "ingest_github_questions": INGEST_GITHUB_QUESTIONS,
         "max_questions": MAX_QUESTIONS,
         "concurrency": CONCURRENCY,
         "question_ids": EXPLICIT_QUESTION_IDS,
@@ -1086,9 +1248,11 @@ summary = {
         "dry_run": DRY_RUN,
     },
     "dirk_mining": dirk_mining_summary,
+    "github_question_ingest": github_ingest_result,
     "otto_qc": otto_qc_result,
     "warm_cache": warm_cache_info,
     "backlog_links": backlog_links_result,
+    "github_issue_notifications": github_issue_notifications,
     "missing_question_ids": missing_ids,
     "questions_attempted": len(all_results),
     "accepted_ids": [r["final_assertion_id"] for r in all_results if r["final_status"] in ("accepted", "rey_accept") and r.get("final_assertion_id")],

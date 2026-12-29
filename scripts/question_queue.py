@@ -29,6 +29,9 @@ Subcommands:
   - link-assertions: link accepted `assertion_id` values back onto matching rows
                      in `questions/backlog.jsonl` (and commit+push in one
                      detached-worktree commit when `--push` is passed).
+  - ingest-issues:   ingest open `[QUESTION]` GitHub issues (`.github/ISSUE_TEMPLATE/question.yml`)
+                     into `questions/backlog.jsonl` as `status: "raw"` rows with optional
+                     contributor credit, deduplicated by `github_issue` or normalized question text.
   - validate-backlog: validate `questions/schema.json` (Draft-07) and every non-empty
                       row in `questions/backlog.jsonl`, checking for duplicate
                       `question_id`s (exits 0 on pass, 1 on fail).
@@ -67,9 +70,17 @@ MINED_PAPER_STATUSES = ("mined", "no_questions", "no_discussion", "no_full_text"
 GENERIC_NF1_CURIES = frozenset({"MONDO:0018975", "NCBIGene:4763"})
 DEFAULT_PUSH_LOCK_PATH = Path("/tmp/nf1_swarm_push.lock")
 DEFAULT_ISSUE_FETCH_LIMIT = 10000
+DEFAULT_INGEST_ISSUE_LIMIT = 200
 DEFAULT_ASSERTION_SIMILARITY = 0.55
 DEFAULT_ISSUE_SIMILARITY = 0.60
 DEFAULT_MIN_QUESTION_LENGTH = 15
+VALID_TRIGGERS = (
+    "paper_discussion",
+    "corpus_disagreement",
+    "asked_pi",
+    "asked_user",
+    "asked_graude",
+)
 ALL_BACKLOG_STATUSES = (
     "raw",
     "ready",
@@ -1200,6 +1211,287 @@ def _extract_markdown_section(body: str, heading_prefix: str) -> str:
     return text
 
 
+def _normalize_trigger(raw: str, *, default: str = "asked_user") -> str:
+    """Normalize a GitHub Issue Form dropdown trigger string to a schema-valid trigger enum."""
+    cleaned = (raw or "").strip().lower()
+    if not cleaned:
+        return default
+    first_token = re.split(r"[\s(]+", cleaned, maxsplit=1)[0].strip()
+    if first_token in VALID_TRIGGERS:
+        return first_token
+    return default
+
+
+def parse_question_issue_body(body: str, title: str = "") -> dict[str, Any]:
+    """Parse GitHub Issue Form markdown produced by `.github/ISSUE_TEMPLATE/question.yml`.
+
+    Extracts:
+      - `question`: from `### Scientific question` (fallback: `title` stripped of `[QUESTION]` prefix)
+      - `trigger`: normalized from `### Source / trigger` (default `"asked_user"`)
+      - `contributor_name`: from `### Contributor name or handle...` (`None` if `_No response_` or blank)
+      - `contributor_credentials`: from `### Contributor role, affiliation, or ORCID...` (`None` if `_No response_` or blank)
+      - `context`: from `### Additional context or references...` (`None` if `_No response_` or blank)
+    """
+    q_section = _extract_markdown_section(body or "", "Scientific question")
+    question_text = q_section or _QUESTION_PREFIX_RE.sub("", (title or "").strip()).strip()
+    trigger_raw = _extract_markdown_section(body or "", "Source / trigger")
+    trigger = _normalize_trigger(trigger_raw, default="asked_user")
+    contributor_name = _extract_markdown_section(body or "", "Contributor name") or None
+    contributor_credentials = _extract_markdown_section(body or "", "Contributor role") or None
+    context = _extract_markdown_section(body or "", "Additional context") or None
+    return {
+        "question": question_text,
+        "trigger": trigger,
+        "contributor_name": contributor_name,
+        "contributor_credentials": contributor_credentials,
+        "context": context,
+    }
+
+
+def fetch_open_question_issues(
+    repo_root: Path,
+    *,
+    limit: int = DEFAULT_INGEST_ISSUE_LIMIT,
+) -> list[dict[str, Any]]:
+    """Fetch open `[QUESTION]` GitHub issues via `gh issue list --label question --state open`."""
+    res = subprocess.run(
+        [
+            "gh",
+            "issue",
+            "list",
+            "--label",
+            "question",
+            "--state",
+            "open",
+            "--limit",
+            str(limit),
+            "--json",
+            "number,title,body,url,createdAt",
+        ],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    data = json.loads(res.stdout)
+    return data if isinstance(data, list) else []
+
+
+def _extract_iso_date(raw_timestamp: str | None, fallback: str) -> str:
+    s = str(raw_timestamp or "").strip()
+    if len(s) >= 10 and re.match(r"^\d{4}-\d{2}-\d{2}$", s[:10]):
+        return s[:10]
+    return fallback
+
+
+def ingest_question_issues(
+    issues: list[dict[str, Any]] | None = None,
+    *,
+    repo_root: Path = REPO_ROOT,
+    backlog_path: Path | None = None,
+    schema_path: Path | None = None,
+    limit: int = DEFAULT_INGEST_ISSUE_LIMIT,
+    dry_run: bool = False,
+    today_iso: str | None = None,
+) -> dict[str, Any]:
+    """Ingest open `[QUESTION]` GitHub issues into `questions/backlog.jsonl` as `status: "raw"` rows.
+
+    Deduplicates against existing backlog rows by `github_issue` number OR normalized question text,
+    assigns deterministic `Q_<8hex>` IDs, and validates every row against `questions/schema.json`.
+    """
+    bpath = backlog_path or (repo_root / DEFAULT_BACKLOG_REL)
+    spath = schema_path or (repo_root / DEFAULT_SCHEMA_REL)
+    validator = load_schema_validator(spath)
+    existing = load_backlog(bpath)
+
+    raw_issues = list(issues) if issues is not None else fetch_open_question_issues(repo_root, limit=limit)
+    default_date = today_iso or date.today().isoformat()
+
+    seen_issues: set[int] = {
+        int(r["github_issue"])
+        for r in existing
+        if isinstance(r.get("github_issue"), int) and not isinstance(r.get("github_issue"), bool)
+    }
+    seen_ids: set[str] = {str(r.get("question_id")) for r in existing if r.get("question_id")}
+    seen_questions: dict[str, str] = {
+        normalize_question(str(r.get("question") or "")): str(r.get("question_id") or "")
+        for r in existing
+        if r.get("question")
+    }
+
+    ingested: list[dict[str, Any]] = []
+    duplicates: list[dict[str, Any]] = []
+    invalid: list[dict[str, Any]] = []
+    checked = 0
+
+    for iss in sorted(raw_issues, key=lambda x: int(x.get("number", 0)) if isinstance(x, dict) and str(x.get("number", "")).isdigit() else 0):
+        if not isinstance(iss, dict):
+            invalid.append({"issue_number": None, "errors": ["issue entry must be a JSON object"]})
+            continue
+        state = str(iss.get("state") or "OPEN").upper()
+        if state != "OPEN":
+            continue
+        checked += 1
+
+        raw_num = iss.get("number")
+        if not isinstance(raw_num, int) or isinstance(raw_num, bool) or raw_num < 1:
+            invalid.append({"issue_number": raw_num, "errors": [f"invalid or missing issue number: {raw_num!r}"]})
+            continue
+
+        parsed = parse_question_issue_body(str(iss.get("body") or ""), str(iss.get("title") or ""))
+        q_text = parsed["question"]
+        qid = make_question_id(q_text, None)
+        created_date = _extract_iso_date(iss.get("createdAt"), default_date)
+
+        rec: dict[str, Any] = {
+            "question_id": qid,
+            "question": q_text,
+            "source_pmid": None,
+            "source_year": None,
+            "discussion_quote": None,
+            "trigger": parsed["trigger"],
+            "status": "raw",
+            "github_issue": raw_num,
+            "created_date": created_date,
+            "contributor_name": parsed["contributor_name"],
+            "contributor_credentials": parsed["contributor_credentials"],
+            "context": parsed["context"],
+        }
+
+        errors = sorted(
+            f"{'/'.join(str(p) for p in e.absolute_path) or '<root>'}: {e.message}"
+            for e in validator.iter_errors(rec)
+        )
+        if errors:
+            invalid.append({"issue_number": raw_num, "question": q_text, "errors": errors})
+            continue
+
+        norm_q = normalize_question(q_text)
+        reasons: list[str] = []
+        if raw_num in seen_issues:
+            reasons.append(f"in_backlog_github_issue:#{raw_num}")
+        if qid in seen_ids:
+            reasons.append(f"in_backlog_id:{qid}")
+        elif norm_q in seen_questions:
+            reasons.append(f"in_backlog_question:{seen_questions[norm_q]}")
+
+        if reasons:
+            duplicates.append(
+                {
+                    "issue_number": raw_num,
+                    "question_id": qid,
+                    "question": q_text,
+                    "reasons": reasons,
+                }
+            )
+            continue
+
+        seen_issues.add(raw_num)
+        seen_ids.add(qid)
+        seen_questions[norm_q] = qid
+        ingested.append(rec)
+
+    if not dry_run and ingested:
+        append_backlog(bpath, ingested)
+
+    return {
+        "checked": checked,
+        "ingested": ingested,
+        "duplicates": duplicates,
+        "invalid": invalid,
+        "backlog_path": str(bpath),
+        "dry_run": dry_run,
+    }
+
+
+def ingest_question_issues_and_push(
+    issues: list[dict[str, Any]] | None = None,
+    *,
+    repo_root: Path = REPO_ROOT,
+    backlog_rel_path: Path = DEFAULT_BACKLOG_REL,
+    schema_rel_path: Path = DEFAULT_SCHEMA_REL,
+    limit: int = DEFAULT_INGEST_ISSUE_LIMIT,
+    dry_run: bool = False,
+    today_iso: str | None = None,
+    remote: str = "origin",
+    target_branch: str = "main",
+    lock_path: Path = DEFAULT_PUSH_LOCK_PATH,
+    max_retries: int = 3,
+    bot_name: str | None = None,
+    bot_email: str | None = None,
+) -> dict[str, Any]:
+    """Ingest open `[QUESTION]` GitHub issues in a detached worktree at `<remote>/<target_branch>` and push."""
+    raw_issues = list(issues) if issues is not None else fetch_open_question_issues(repo_root, limit=limit)
+    author_name, author_email = _resolve_bot_identity(bot_name, bot_email)
+    commit_env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": author_name,
+        "GIT_AUTHOR_EMAIL": author_email,
+        "GIT_COMMITTER_NAME": author_name,
+        "GIT_COMMITTER_EMAIL": author_email,
+        "UV_FROZEN": "1",
+    }
+
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with lock_path.open("w", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        tmp_parent = Path(tempfile.mkdtemp(prefix="nf1-qingest-"))
+        wt_dir = tmp_parent / "wt"
+        last_err = ""
+        try:
+            for attempt in range(1, max_retries + 1):
+                if wt_dir.exists():
+                    _git(repo_root, "worktree", "remove", "--force", str(wt_dir), check=False)
+                    shutil.rmtree(wt_dir, ignore_errors=True)
+                _git(repo_root, "fetch", remote, target_branch)
+                _git(repo_root, "worktree", "add", "--detach", str(wt_dir), f"{remote}/{target_branch}")
+
+                res = ingest_question_issues(
+                    raw_issues,
+                    repo_root=wt_dir,
+                    backlog_path=wt_dir / backlog_rel_path,
+                    schema_path=wt_dir / schema_rel_path,
+                    limit=limit,
+                    dry_run=dry_run,
+                    today_iso=today_iso,
+                )
+                if dry_run or not res["ingested"]:
+                    res["pushed"] = False
+                    res["pushed_sha"] = None
+                    res["backlog_path"] = str(backlog_rel_path)
+                    return res
+
+                _git(wt_dir, "add", str(backlog_rel_path))
+                diff_check = _git(wt_dir, "diff", "--cached", "--quiet", check=False)
+                if diff_check.returncode == 0:
+                    res["pushed"] = False
+                    res["pushed_sha"] = None
+                    res["backlog_path"] = str(backlog_rel_path)
+                    return res
+
+                subject = f"chore(questions): ingest {len(res['ingested'])} GitHub [QUESTION] issue(s)"
+                msg = f"{subject}\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>"
+                _git(wt_dir, "commit", "-m", msg, env=commit_env)
+                push = _git(wt_dir, "push", remote, f"HEAD:refs/heads/{target_branch}", check=False, env=commit_env)
+                if push.returncode == 0:
+                    pushed_sha = _git(wt_dir, "rev-parse", "HEAD").stdout.strip()
+                    res["pushed"] = True
+                    res["pushed_sha"] = pushed_sha
+                    res["backlog_path"] = str(backlog_rel_path)
+                    return res
+
+                last_err = (push.stderr or push.stdout).strip()
+                if "ERROR: this push would update main" in last_err or "pre-push" in last_err.lower():
+                    raise RuntimeError(f"Pre-push hook refused question ingest-issues push: {last_err}")
+                time.sleep(min(2.0 * attempt, 5.0))
+
+            raise RuntimeError(f"Failed to push question ingest-issues after {max_retries} attempts: {last_err}")
+        finally:
+            if wt_dir.exists():
+                _git(repo_root, "worktree", "remove", "--force", str(wt_dir), check=False)
+            shutil.rmtree(tmp_parent, ignore_errors=True)
+
+
 def parse_question_issue(issue: dict[str, Any]) -> dict[str, Any]:
     """Extract structured question metadata from a `[QUESTION]` GitHub issue."""
     title = (issue.get("title") or "").strip()
@@ -1833,7 +2125,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument(
         "--trigger",
         default="paper_discussion",
-        choices=["paper_discussion", "corpus_disagreement", "asked_pi", "asked_user"],
+        choices=list(VALID_TRIGGERS),
     )
     p_rec.add_argument(
         "--status",
@@ -1868,7 +2160,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.add_argument(
         "--trigger",
         default="paper_discussion",
-        choices=["paper_discussion", "corpus_disagreement", "asked_pi", "asked_user"],
+        choices=list(VALID_TRIGGERS),
     )
     p_batch.add_argument(
         "--ledger",
@@ -1947,6 +2239,24 @@ def build_parser() -> argparse.ArgumentParser:
         help="Update backlog.jsonl in an isolated detached worktree at origin/main and push in ONE commit",
     )
     p_link.add_argument("--dry-run", action="store_true")
+
+    p_ing = sub.add_parser(
+        "ingest-issues",
+        help="Ingest open [QUESTION] GitHub issues into questions/backlog.jsonl as status: raw rows",
+    )
+    p_ing.add_argument(
+        "--issues-json",
+        type=Path,
+        default=None,
+        help="Cached GitHub issues JSON for offline/testing (otherwise calls gh issue list --label question --state open)",
+    )
+    p_ing.add_argument("--limit", type=int, default=DEFAULT_INGEST_ISSUE_LIMIT)
+    p_ing.add_argument(
+        "--push",
+        action="store_true",
+        help="Append ingested issues in an isolated detached worktree at origin/main and push in ONE commit",
+    )
+    p_ing.add_argument("--dry-run", action="store_true")
 
     p_val = sub.add_parser(
         "validate-backlog",
@@ -2152,6 +2462,43 @@ def main(argv: list[str] | None = None) -> int:
                 repo_root=repo_root,
                 backlog_path=args.backlog,
                 schema_path=args.schema,
+                dry_run=args.dry_run,
+            )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "ingest-issues":
+        issues = _load_issues_json(args.issues_json) if args.issues_json else None
+        if args.push:
+            backlog_rel = DEFAULT_BACKLOG_REL
+            if args.backlog is not None:
+                backlog_rel = (
+                    args.backlog.resolve().relative_to(repo_root)
+                    if args.backlog.is_absolute()
+                    else args.backlog
+                )
+            schema_rel = DEFAULT_SCHEMA_REL
+            if args.schema is not None:
+                schema_rel = (
+                    args.schema.resolve().relative_to(repo_root)
+                    if args.schema.is_absolute()
+                    else args.schema
+                )
+            res = ingest_question_issues_and_push(
+                issues,
+                repo_root=repo_root,
+                backlog_rel_path=backlog_rel,
+                schema_rel_path=schema_rel,
+                limit=args.limit,
+                dry_run=args.dry_run,
+            )
+        else:
+            res = ingest_question_issues(
+                issues,
+                repo_root=repo_root,
+                backlog_path=args.backlog,
+                schema_path=args.schema,
+                limit=args.limit,
                 dry_run=args.dry_run,
             )
         print(json.dumps(res, indent=2, ensure_ascii=False))
