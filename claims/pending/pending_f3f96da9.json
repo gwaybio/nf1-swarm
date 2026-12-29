@@ -8,7 +8,62 @@
   "source_year": 2020,
   "source_date": "2020-04-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "name": "ERK1 and ERK2 cascade",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5683057",
+      "name": "MAPK family signaling cascades",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5594",
+      "name": "MAPK1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5595",
+      "name": "MAPK3",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63637",
+      "name": "vemurafenib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "name": "melanoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0132",
+      "name": "A-375",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,12 +75,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "A375",
+  "cell_line_id": "CVCL_0132",
   "cell_type": "melanoma cell",
   "pending_id": "f3f96da9",
   "claim_text": "In BRAFV600E-mutant A375 human melanoma cells, shRNA-mediated knockdown of NF1 elevates phosphorylated ERK1/2 (pERK1/2) levels after 18 hours of 3 uM vemurafenib treatment compared to non-targeting shRNA control cells, indicating sustained MAPK pathway activation.",
@@ -34,5 +96,6 @@
   "source_quote": "We demonstrated that resistance to vemurafenib was associated with a sustained activation of the MAPK pathway as shown by the elevated pERK1/2 level in A375 CUL3KD (Figure 3A) and NF1KD (Figure 3B) cells compared to A375 shNT cells after an 18-h treatment with vemurafenib.",
   "construct": "shRNA targeting NF1",
   "assay": "Western blot for p-ERK1/2 (T202/Y204) and total ERK1/2 after 18 h treatment with 3 uM vemurafenib",
-  "notes": "Results (Vemurafenib Resistance Is Associated With the Reestablishment of MAPK Signaling in CUL3KD Cells) and Figure 3A/B: western blot after 18 h treatment with DMSO or 3 uM vemurafenib. Note minor panel-letter swap in the paper: body text cites CUL3KD as Figure 3A and NF1KD as Figure 3B, whereas Figure 3 legend cites NF1KD as (A) and CUL3KD as (B). Qualitative western blot without reported quantification or replicate count for panels A-B."
+  "assay_id": "OBI:0000854",
+  "notes": "Results (Vemurafenib Resistance Is Associated With the Reestablishment of MAPK Signaling in CUL3KD Cells) and Figure 3A/B: western blot after 18 h treatment with DMSO or 3 uM vemurafenib. Note minor panel-letter swap in the paper: body text cites CUL3KD as Figure 3A and NF1KD as Figure 3B, whereas Figure 3 legend cites NF1KD as (A) and CUL3KD as (B). Qualitative western blot without reported quantification or replicate count for panels A-B. Grounding (Otto, 2026-12-28): SRI Name Resolver + Node Normalizer (NCBIGene:4763, GO:0070371, REACT:R-HSA-5683057, NCBIGene:5594, NCBIGene:5595, CHEBI:63637, MONDO:0005105, NCBIGene:673), NCBITaxon (NCBITaxon:9606), Cellosaurus (CVCL_0132), OBI (OBI:0000854), ECO (ECO:0000178). cell_type_id left null (tumor cell identity belongs in MONDO, not CL). RTX-KG2 check (2026-12-28): UniProtKB:P21359|REACT:R-HSA-5683057 (0 matches), UniProtKB:P21359|GO:0070371 (0 matches). Claim-only (semantic_triple: null, DESIGN.md A7): vemurafenib-conditioned NF1 shRNA knockdown effect on pERK1/2 and MAPK signaling; no single Biolink predicate in edge_constraints.yaml v2.2 cleanly encodes this drug-conditioned knockdown observation."
 }
