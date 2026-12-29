@@ -5487,3 +5487,4 @@
 | Fantes et al. (2002) J Med Genet | 11897815 | 4 | 2026-12-28 | 2e64b843, 65fe77de, 0b234c23, b324c28b |
 | Satomi et al. (2004) J Toxicol Sci | 15206577 | 1 | 2026-12-28 | dde84942 |
 | Shannon K (1998) — Environ Health Perspect | 9646040 | 20 | 2026-12-28 | 40c3659d, 066e0dc6, 8ea4e5d4, 852ae5be, 060a5b47, 761c2420, b9601d1b, fc66542f, b41d9fc7, 511949c2, a392a986, aaf7ffed, 51ca3cf8, 969445e5, 542bf929, f47bab93, a777fa00, 49f979d7, 3604891a, 23983fdf |
+| Gelsi-Boyer et al. (2008) BMC Cancer | 18925961 | 3 | 2026-12-28 | 083b1585, 13914ff0, 5b20d372 |
