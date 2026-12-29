@@ -410,6 +410,7 @@ nf1-swarm/
 │   └── queries/                 # Example read Cypher queries
 │
 ├── site/                        # Static GitHub Pages templates & interactive 3D/2D graph explorer (built by build_pages.py)
+├── shorts/                      # Evidence-first YouTube Shorts studio (`nf1-short` CLI, renderer, and 2-layer validator)
 │
 ├── logs/                        # Reproducible operational run logs
 │   └── claim_pipeline_runs_log.jsonl # Append-only JSONL log of batch pipeline runs
