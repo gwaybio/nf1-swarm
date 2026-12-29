@@ -5800,3 +5800,4 @@
 | Tabebi et al. (2023) Gene | 37062455 | 12 | 2026-12-28 | 541a83d5, a7dba68b, 697a9819, b31de77a, 7ed2589b, aa4d3790, 83733e1a, 3b40b90c, 8b070084, 3a4830af, ad6fcb44, 774c5eed |
 | Fuchi T et al. (1997) Intern Med | 9313104 | 4 | 2026-12-28 | 32105cc6, af6e5a08, dc1ffd0d, 761053e6 |
 | Şalvız et al. (2018) | 29738061 | 4 | 2026-12-28 | pending_367bb5ed, pending_d60b950c, pending_cd946063, pending_e54b93c2 |
+| Lai et al. (2009) | 19097187 | 10 | 2026-12-28 | 83690a89, 5dd58d6d, 32e59f08, c226a840, ea6274f8, a351b290, bad7a18b, 5ad28bfb, 04f473ad, f27bfc52 |
