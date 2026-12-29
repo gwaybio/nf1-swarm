@@ -5473,3 +5473,4 @@
 | Yuan P, Teng D, de Groot E et al. (2023) iScience | 37213225 | 17 | 2026-12-28 | d753deda, 4bc75cb5, 5be5c128, e1fe3043, 71269fc2, f5b8b681, 8b526875, bbf5411c, 4dc7430a, b2a31a0c, 943f972e, d981a77d, 6971cd0d, 8f2e2fde, c78ab4b6, 28a8da29, ee0636f4 |
 | Yang et al. (2016) Mol Biol Evol | 27401233 | 1 | 2026-12-28 | f6a4883d |
 | Alba-Pavón P, Alaña L, Gutierrez-Jimeno M et al. (2023) Sci Rep | 36805510 | 3 | 2026-12-28 | 486f26ce, a9b34c6e, eaf6b163 |
+| Zhao Y, Yu H, Ida CM et al. (2021) JAMA Netw Open | 33507258 | 5 | 2026-12-28 | 9fe321de, 741de924, 36575fc9, 743ccbf4, ac8d9b65 |
