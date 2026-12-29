@@ -5492,3 +5492,4 @@
 | Suzuki H, Takahashi K, Shibahara S (1995) — Tohoku J Exp Med | 7570581 | 7 | 2026-12-28 | 55f93ebe, c0a35dfa, dda0c162, b0f7cdcd, 3d58100e, e3efd025, e84721dd |
 | Gerber et al. (2009) — Neurofibromatosis | 19380279 | 8 | 2026-12-28 | 07d68a26, 3ad6d99e, 9b1557db, 1918ed00, e1c1f6c3, d6a5408b, 44ab6dd0, 389a29d6 |
 | Huang YH et al. (2008) | 18331998 | 2 | 2026-12-28 | 4156c9e8, 6c71f439 |
+| Rubio et al. (2007) | 17880527 | 3 | 2026-12-28 | 3c30866e, dc28a1e7, fab9f9ca |
