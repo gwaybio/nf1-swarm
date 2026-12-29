@@ -5501,3 +5501,4 @@
 | Castorina et al. (2010) Int J Oncol | 20811714 | 7 | 2026-12-28 | e2396596, 15f923e4, 9db5b124, b08b534b, eae26ac6, 90350a80, 81bd972f |
 | Pacak K (2011) Endocr Regul | 21615192 | 3 | 2026-12-28 | caf20a3e, 993d5a7e, ecfd484a |
 | Cosyns et al. (2011) Am J Med Genet A | 22052830 | 6 | 2026-12-28 | 6f158f87, 9d03f5d9, 2325a2dc, c228258b, f0381181, 554dc7d3 |
+| Kissil JL, Blakeley JO, Ferner RE et al. (2010) Am J Med Genet A — 2009 NF Conference proceedings | 20082461 | 24 | 2026-12-28 | b7a829df, 7b5df466, e2892651, b0e16662, 3b4f5643, 5a5f7a1b, c59e91fd, dd8c85d4, 912990ad, 99119da7, 7ce26247, 51552aec, 9a05da7e, ab4b3005, f564a78c, 5ee8631f, e9c222cc, 82c1be62, 256f67d2, a1deff5d, 05a006b1, 6f66227b, 7726ad57, 15847b75 |
