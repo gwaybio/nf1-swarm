@@ -5984,3 +5984,4 @@
 | Massironi et al. (2014) BMC Gastroenterol | 24961548 | 8 | 2026-12-29 | pending_2fcf9b24, pending_31772e29, pending_83eee693, pending_efbb194a, pending_b1805232, pending_03f83482, pending_d4a272a7, pending_ddb0e525 |
 | Ronen JA, Gavin M, Ruppert MD et al. (2019) Cureus | 31275775 | 1 | 2026-12-29 | pending_ae118aad |
 | McManus ML et al. (2027) Genet Med Open | 43249221 | 8 | 2026-12-29 | 021c4d7a, 0c8f76c7, 210605ff, 373eb1dd, 70c6de3a, a4409c4b, aa9bbbcc, ab76df2c |
+| Thomas et al. (2022) — Cureus | 36120213 | 7 | 2026-12-29 | 29b5c6eb, 4c3718b8, a3ce0bd2, c1f80cf8, 3c492130, f7f0dd12, 27dfe1eb |
