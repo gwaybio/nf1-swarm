@@ -8,7 +8,38 @@
   "source_date": "2024-10-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0858958",
+      "name": "high-grade astrocytoma with piloid features",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009592",
+      "name": "Astrocytoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018997",
+      "name": "Noonan syndrome",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03336931",
+      "name": "PRISM trial (NCT03336931)",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +51,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spinal cord",
+  "tissue_id": "UBERON:0002240",
   "claim_text": "In a paediatric spinal high-grade astrocytoma with piloid features (HGAP) from a 17-year-old boy with Noonan Syndrome (patient zccs1703, PRISM trial NCT03336931), the somatic NF1 intron 6 splice region variant NM_000267.3:c.655-6T>G was predicted to alter splicing by Introme and caused exon skipping in 6% (24/398) of tumour RNA-sequencing reads.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
@@ -33,8 +71,14 @@
   "assay": "whole genome sequencing (paired tumour-germline) and whole transcriptome sequencing",
   "variant": {
     "text": "c.655-6T>G",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31181704T>G",
+    "mane_c_hgvs": "NM_001042492.3:c.655-6T>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
-  "notes": "Case report (n=1, index patient zccs1703, PRISM trial NCT03336931). Table 1 (\"Molecular features of zccs1703\") specifies reference transcript NM_000267.3(NF1):c.655-6 T > G. Somatic origin confirmed by manual curation of germline WGS data (Supplemental Fig. 1, Genomic profile). Exon skipping shown by sashimi plot in Fig. 3a alongside pilocytic astrocytoma (zccs1693, zccs336) and H3/IDH-wildtype HGG (zccs1580) controls.",
+  "notes": "Case report (n=1, index patient zccs1703, PRISM trial NCT03336931). Table 1 (\"Molecular features of zccs1703\") specifies reference transcript NM_000267.3(NF1):c.655-6 T > G. Somatic origin confirmed by manual curation of germline WGS data (Supplemental Fig. 1, Genomic profile). Exon skipping shown by sashimi plot in Fig. 3a alongside pilocytic astrocytoma (zccs1693, zccs336) and H3/IDH-wildtype HGG (zccs1580) controls. Grounding (2026-12-28, Otto): Claim-only (semantic_triple: null, DESIGN.md A7) because the core finding is variant-induced exon skipping in 6% (24/398) of tumour RNA-seq reads, which has no clean predicate in edge_constraints.yaml. CURIEs resolved via SRI Name Resolver & Node Normalizer (NCBIGene:4763, MONDO:0858958, MONDO:0018997, HP:0009592) and verified via EBI OLS4 / identifier_lookups.py (NCBITaxon:9606, UBERON:0002240, ECO:0000180); assay_id omitted because assay text combines WGS and WTS. Variant NM_000267.3:c.655-6T>G normalized via VariantValidator 4.0.1.dev7+gbdab9c72f. RTX-KG2 edge check (2026-12-28): NCBIGene:4763|MONDO:0858958 = 0 matches.",
   "pending_id": "57c4ed10"
 }
