@@ -14,8 +14,45 @@
   "source_tier": "primary",
   "source_quote": "Four EPE-sensitive NRAS melanomas (63T, 83T, 120T and 60T), and three EPE-resistant melanomas (110T, 39T, 103T) were treated either with vemurafnib (1 µM, Vem), EPE or Scr peptides (10 µM). All melanoma cells selected were resistant to BRAF inhibition.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results (Fig. 1A,B): 39T is explicitly identified in Results as '39T – NF1 mutant' among the three EPE-resistant cell lines; cell viability measured by CellTiter-Glo after 96 h vs Scr peptide control (3 independent experiments). Source quote preserves original spelling 'vemurafnib' from Fig. 1B caption.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63637",
+      "name": "vemurafenib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005191",
+      "name": "metastatic melanoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "name": "ERK1 (MAPK3)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "name": "ERK2 (MAPK1)",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results (Fig. 1A,B): 39T is explicitly identified in Results as '39T – NF1 mutant' among the three EPE-resistant cell lines; cell viability measured by CellTiter-Glo after 96 h vs Scr peptide control (3 independent experiments). Source quote preserves original spelling 'vemurafnib' from Fig. 1B caption. | Grounding (Otto, 2026-12-28): SRI Name Resolver & Node Normalizer (accessed 2026-12-28), EBI OLS4 OBI (accessed 2026-12-28), Cellosaurus API (accessed 2026-12-28; 39T not found, cell_line_id left null). EPE peptide is an experimental synthetic peptide without a canonical Drug CURIE; semantic_triple left null (claim-only) for dual-agent monotherapy resistance in cell line 39T. RTX-KG2 check (2026-12-28): CHEBI:63637|MONDO:0005105 returned 0 matches. Context: organism_id=NCBITaxon:9606, assay_id=OBI:0003830 (cell viability assay using luciferase to detect ATP in the cell); cell_type_id/tissue_id left null (tumor identity in MONDO).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +63,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "39T",
   "cell_line_id": null,
   "cell_type": "melanoma cell",
@@ -42,6 +84,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "CellTiter-Glo cell viability assay",
-  "assay_id": null,
+  "assay_id": "OBI:0003830",
   "variant": null
 }
