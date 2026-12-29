@@ -5859,3 +5859,4 @@
 | Mrugala M, Adeyemi A, Johns J et al. (2026) — Neurooncol Adv | 41798680 | 14 | 2026-12-28 | 80fe2565, 114bc83e, c0b6a45b, 2816c20a, aa77f623, d8c59f98, eaea546b, 51855d40, 93ecb312, b9262f38, c8711265, 49c608ca, ea918828, 15cb6c85 |
 | Xu et al. (2026) — Discov Oncol | 41661389 | 6 | 2026-12-28 | a9797a0c, bf09cfb8, a5c1bfb1, 811cae43, aa1c0989, 39a16b93 |
 | Armstrong AE et al. (2026) Neuro Oncol | 41645458 | 24 | 2026-12-28 | 2f9b02dc, b54516b0, 48d756d1, 2ebc5d7a, 0eb5d390, d409dddd, caa7c619, 9125cf68, 4ab33057, 25fe756f, e04c77f1, 9db17c6e, 2003abb0, 095c541e, 194e3e93, 4067b662, 236779fb, c08d6f1d, fb6d2a6a, 2c4d5956, f6cc3040, 78425f37, 87877aaf, de12f3df |
+| Krückel et al. (2026) Arch Gynecol Obstet | 41528496 | 7 | 2026-12-28 | 543836eb, 45500163, 89340bfe, fd5e3886, b8ac73d9, 01d413d7, a7c62140 |
