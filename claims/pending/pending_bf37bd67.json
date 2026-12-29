@@ -7,7 +7,23 @@
   "source_year": 2020,
   "source_date": "2020-06-09",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +34,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +63,6 @@
   "knowledge_level": "knowledge_assertion",
   "source_tier": "primary",
   "source_quote": "Therapeutic interventions for NF1-associated LGGs, especially those of the visual pathway, should focus as much, if not more, on functional outcomes, such as vision, rather than solely on imaging measures tumor control or response.",
-  "notes": "Full text (PMC7283027), Section: Clinical Management and Therapeutic Approaches (Measures of Outcomes), Recommendations. Verbatim quote retains paper typo \"measures tumor control\" (missing \"of\"). Adopted expert consensus panel recommendation; ECO:0000034 capped at strength 2.",
+  "notes": "Full text (PMC7283027), Section: Clinical Management and Therapeutic Approaches (Measures of Outcomes), Recommendations. Verbatim quote retains paper typo \"measures tumor control\" (missing \"of\"). Adopted expert consensus panel recommendation; ECO:0000034 capped at strength 2. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — clinical outcome-measurement recommendation prioritizing functional visual outcomes over radiographic response; no Biolink predicate in edge_constraints.yaml v2.2 fits outcome-measurement recommendations). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0021637 (low grade glioma), MONDO:0016167 (optic pathway glioma; verified directly via SRI Node Normalizer, noting nf1_core_cache maps 'optic pathway glioma' to MONDO:0016686 diffuse astrocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (no exact UBERON term for entire visual pathway; UBERON:0001908 is strictly post-chiasmatic optic tract and UBERON:0002104 is broader visual system); ECO:0000034 verified. Sources (2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "pending_id": "bf37bd67"
 }
