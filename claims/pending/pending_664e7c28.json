@@ -14,16 +14,41 @@
   "source_tier": "primary",
   "source_quote": "For instance, well-known gene-subtype associations were observed in our series, as all RB1 carriers presented osteosarcomas (one with metachronous leiomyosarcoma and liposarcoma), all EXT1/2 carriers developed chondrosarcomas and two out of three patients with NF1 GPV were diagnosed with MPNST.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0017827",
+      "label": "Disease",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0005089",
+      "label": "Disease",
+      "name": "sarcoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +61,17 @@
   "assay": "multigene panel NGS and histopathological classification",
   "assay_id": null,
   "variant": null,
-  "notes": "Qualitative gene-subtype observation from 177 young Brazilian sarcoma patients (Results also states: 'there was an enrichment of TP53 GPV in leiomyosarcomas and of NF1 in MPNST'). Small NF1 carrier subgroup (n=3).",
+  "notes": "Qualitative gene-subtype observation from 177 young Brazilian sarcoma patients (Results also states: 'there was an enrichment of TP53 GPV in leiomyosarcomas and of NF1 in MPNST'). Small NF1 carrier subgroup (n=3). Grounding (2026-12-28): NCBIGene:4763 (NF1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0005089 (sarcoma), NCBITaxon:9606 (Homo sapiens) resolved via SRI Name Resolver / Node Normalizer and EBI OLS4 MONDO (2026-12-28); ECO:0000180 verified against ECO. tissue_id left null (no exact UBERON term for 'peripheral nerve sheath'). RTX-KG2 check (NCBIGene:4763|MONDO:0017827): 0 matches returned.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
