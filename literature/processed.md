@@ -6005,3 +6005,4 @@
 | Rai VR, Rathore H, Kumari M et al. (2024) — J Pak Med Assoc | 39279083 | 4 | 2026-12-29 | pending_13b689c7, pending_6ffa8f04, pending_9a013750, pending_08c88bf3 |
 | Stachowicz-Stencel et al. (2023) Acta Biochim Pol | 37717273 | 6 | 2026-12-29 | pending_bc91a60e, pending_0013b0df, pending_7c640665, pending_3fe87c50, pending_0e5b3014, pending_6c7a4f97 |
 | Vernet M, Bellocchi S, Danna J et al. (2023) — Vision Res | 36565661 | 7 | 2026-12-29 | 5e70b745, 61af0401, 6f8773b4, 037e05c0, b7f33ebd, 76d6d04d, ff2bbbf7 |
+| Velázquez-Ávila Y, Valenciano-Rodríguez CR (2021) — MEDICC Rev | 33974602 | 3 | 2026-12-29 | 9fc24cd8, 191cc5db, a032900e |
