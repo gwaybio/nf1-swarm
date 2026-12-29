@@ -8,7 +8,28 @@
   "source_date": "2000-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q02297",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P26051",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:25406",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-RNO-1227986",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +55,12 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "Sprague-Dawley rat",
+  "organism_id": "NCBITaxon:10116",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "tissue": "sciatic nerve",
+  "tissue_id": "UBERON:0001322",
   "assay": "cell death quantification in primary Schwann cell culture",
   "source_quote": "When Schwann cells were cultured in the presence of a 10-fold excess of rh-GGF2 (50 ng/ml) and treated with AS1 CD44, we observed significantly less cell death after 48 h (42 ± 12%; Fig. 6, D–F) compared with cultures treated with only 5 ng/ml rh-GGF2 (Fig. 6 C).",
-  "notes": "Results, 'Excess rh-GGF2 Rescues Schwann Cells with Low CD44 Expression from Apoptosis', Fig. 6D-F; baseline cell death at 5 ng/ml rh-GGF2 was 94 +/- 5% (Fig. 6C, preceding section)."
+  "notes": "Results, 'Excess rh-GGF2 Rescues Schwann Cells with Low CD44 Expression from Apoptosis', Fig. 6D-F; baseline cell death at 5 ng/ml rh-GGF2 was 94 +/- 5% (Fig. 6C, preceding section). | Grounded by Otto (2026-12-29): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative partial rescue of antisense CD44-induced cell death by excess rh-GGF2 has no matching Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): UniProtKB:Q02297 (NRG1_HUMAN / rh-GGF2), UniProtKB:P26051 (CD44_RAT), NCBIGene:25406 (rat Cd44), REACT:R-RNO-1227986 (Signaling by ERBB2, Rattus norvegicus). Context: organism_id=NCBITaxon:10116, cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0001322 (sciatic nerve), ECO:0000178 verified. RTX-KG2 (batch_ground_lookup.py): 0 matches returned for CD44-NRG1 and CD44-REACT:R-HSA-1227986 (empty response may reflect endpoint/query absence). Sources (accessed 2026-12-29): SRI Name Resolver & Node Normalizer, UniProtKB/Swiss-Prot, Reactome, NCBI Gene/Taxonomy, EBI OLS4 (CL, UBERON, ECO via identifier_lookups.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

@@ -8,7 +8,18 @@
   "source_date": "2000-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P26051",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:25406",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +45,10 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "Sprague-Dawley rat",
+  "organism_id": "NCBITaxon:10116",
   "tissue": "sciatic nerve",
+  "tissue_id": "UBERON:0001322",
   "assay": "immunohistochemistry with anti-CD44 monoclonal antibody 5G8",
   "source_quote": "CD44 expression was detected in axon–Schwann cell bundles, in endoneurium, and in the perineurium (Fig. 1 A). In adult nerves, however, staining was greatly reduced both in nerve bundles (Fig. 1 B) and in perineurium (data not shown).",
-  "notes": "Results, 'CD44 Expression Decreases with Age during Postnatal Peripheral Nerve Development', Fig. 1A-B; cryostat sections of P3 and adult Sprague-Dawley rat sciatic nerves stained with mouse anti-rat CD44 antibody 5G8. Paraffin sections (P1, P3, P5, P7; data not shown) also showed strong staining through P5 that diminished by P7."
+  "notes": "Results, 'CD44 Expression Decreases with Age during Postnatal Peripheral Nerve Development', Fig. 1A-B; cryostat sections of P3 and adult Sprague-Dawley rat sciatic nerves stained with mouse anti-rat CD44 antibody 5G8. Paraffin sections (P1, P3, P5, P7; data not shown) also showed strong staining through P5 that diminished by P7. | Grounded by Otto (2026-12-29): claim-only (semantic_triple: null per DESIGN.md A7 — developmental tissue expression/downregulation readout has no matching Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): UniProtKB:P26051 (CD44_RAT), NCBIGene:25406 (rat Cd44). Context: organism_id=NCBITaxon:10116 (Rattus norvegicus), tissue_id=UBERON:0001322 (sciatic nerve), ECO:0000179 verified. RTX-KG2 (batch_ground_lookup.py): 0 matches returned for checked CD44 pairs (empty response may reflect endpoint/query absence). Sources (accessed 2026-12-29): SRI Name Resolver & Node Normalizer, UniProtKB/Swiss-Prot, NCBI Gene/Taxonomy, EBI OLS4 (UBERON, ECO via identifier_lookups.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
