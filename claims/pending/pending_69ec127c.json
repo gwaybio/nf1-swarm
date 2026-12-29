@@ -14,8 +14,31 @@
   "source_tier": "primary",
   "source_quote": "Selumetinib therapy was initiated for unresectable plexiform neurofibromas, resulting in tumor reduction.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,11 +48,17 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brachial plexus and thoracic apex",
-  "notes": "Single pediatric case report (n=1, 6-year-old girl with NF-1). Case Report, Radiological Findings and Postoperative Course: unresectable plexiform neurofibromas were located at \"the bilateral brachial plexus and thoracic apex\"; \"She then began Selumetinib treatment for plexiform neurofibromas; the treatment was well tolerated with careful monitoring for adverse effects.\" Discussion: initiated \"Following confirmation of spinal fusion\" (8 months postoperatively). Quantitative tumor volume reduction, dosing, and treatment duration were not reported."
+  "notes": "Single pediatric case report (n=1, 6-year-old girl with NF-1). Case Report, Radiological Findings and Postoperative Course: unresectable plexiform neurofibromas were located at \"the bilateral brachial plexus and thoracic apex\"; \"She then began Selumetinib treatment for plexiform neurofibromas; the treatment was well tolerated with careful monitoring for adverse effects.\" Discussion: initiated \"Following confirmation of spinal fusion\" (8 months postoperatively). Quantitative tumor volume reduction, dosing, and treatment duration were not reported. Grounded 2026-12-29 via SRI Name Resolver + Node Normalizer (CHEBI:90227 Selumetinib, MONDO:0003304 plexiform neurofibroma, MONDO:0018975 neurofibromatosis type 1) and identifier_lookups.py (NCBITaxon:9606, ECO:0000180). tissue_id left null (composite anatomical region: brachial plexus and thoracic apex). RTX-KG2 edge check: CHEBI:90227|MONDO:0003304 returned 0 matches (CHEBI:90227|MONDO:0018975 also 0 matches)."
 }
