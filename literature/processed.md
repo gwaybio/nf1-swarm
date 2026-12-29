@@ -5557,3 +5557,4 @@
 | Zhang et al. (2016) Mol Med Rep — Molecular screening strategies for NF1-like syndromes with CALM (Review) | 27666661 | 14 | 2026-12-28 | pending_db35fad8, pending_3a297f92, pending_2d0c64b7, pending_471023ec, pending_8aca0ad4, pending_3e703bcd, pending_39c27704, pending_ad5430b5, pending_629ada8b, pending_a7df74e8, pending_2b181261, pending_7571184c, pending_df90c47d, pending_447a2f8e |
 | Abdolrahimzadeh et al. (2016) J Ophthalmol | 27493794 | 15 | 2026-12-28 | 4f837ec6, b0d595a7, d075e63f, 52ea492c, 70ec7408, 663b6f24, 4c738194, 275bc91c, bf299028, dc48689b, 97031f37, 0b656948, 8a72496e, 085e9070, b707b8da |
 | Sanjana NE, Wright J, Zheng K et al. (2016) — Science | 27708104 | 2 | 2026-12-28 | 32fd13ac, a5b5297a |
+| Veltman et al. (2016) eLife | 27960076 | 3 | 2026-12-28 | ed687e98, 136a34f8, 55e0d167 |
