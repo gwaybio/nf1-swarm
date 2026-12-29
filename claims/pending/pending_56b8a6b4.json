@@ -13,17 +13,33 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +59,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The abdomen and legs were the most affected regions, displaying the highest tumor volumes and counts, whereas the chest, head, and neck were less involved, consistent with previous findings [4].",
-  "notes": "Source quote from Unpaywall OA full text (arXiv:2502.15424v1, Section IV-A.2). Cohort demographics anchored in Section IV-A.1-2 and Table II (109 T2w WB-MRI scans from 74 NF1 patients acquired 2006-2020 at UKE Hamburg; manual annotations focused on plexiform neurofibromas). Ref [4] is Plotkin et al. (2012) PMID:22558206."
+  "notes": "Source quote from Unpaywall OA full text (arXiv:2502.15424v1, Section IV-A.2). Cohort demographics anchored in Section IV-A.1-2 and Table II (109 T2w WB-MRI scans from 74 NF1 patients acquired 2006-2020 at UKE Hamburg; manual annotations focused on plexiform neurofibromas). Ref [4] is Plotkin et al. (2012) PMID:22558206. [Otto 2026-12-29] Grounded via SRI Name Resolver + SRI Node Normalizer (MONDO:0018975 neurofibromatosis type 1, HP:0001067 Neurofibroma [normalizes to MONDO:0016755; kept as HP:0001067 Phenotype per phenotype_association contract], NCBITaxon:9606 Homo sapiens) and ECO (ECO:0000180 clinical study evidence). Claim-only (semantic_triple: null, DESIGN.md A7): natural-history anatomical distribution observation of tumor volumes and counts across body regions with no fitting Biolink predicate. assay_id left null (no exact OBI assay term for fat-suppressed T2-weighted WB-MRI). RTX-KG2 edge check (MONDO:0018975|HP:0001067 and MONDO:0018975|MONDO:0016755): 0 edges returned."
 }
