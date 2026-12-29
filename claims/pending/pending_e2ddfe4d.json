@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,18 +30,45 @@
   "assay": "clinically validated 81-gene NGS panel designed for the evaluation of myeloid neoplasms",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
-  "notes": "Results, 'p53 immunohistochemistry characteristics within clinical groups and diagnostics groups of AML' (preceding two sentences): 'evaluated somatic mutations detected on a clinically validated 81-gene NGS panel designed for the evaluation of myeloid neoplasms'; 'This analysis included 173 patients, 111 (64.2%) patients with FL, 38 (21.9%) salvage patients, and 24 (13.9%) ts-FL patients.' Exact per-gene NF1 comutation counts/percentages are displayed in Figure 4A-B (image-only) and are not numerically tabulated in the text. No ErratumIn in PubMed XML.",
+  "notes": "Results, 'p53 immunohistochemistry characteristics within clinical groups and diagnostics groups of AML' (preceding two sentences): 'evaluated somatic mutations detected on a clinically validated 81-gene NGS panel designed for the evaluation of myeloid neoplasms'; 'This analysis included 173 patients, 111 (64.2%) patients with FL, 38 (21.9%) salvage patients, and 24 (13.9%) ts-FL patients.' Exact per-gene NF1 comutation counts/percentages are displayed in Figure 4A-B (image-only) and are not numerically tabulated in the text. No ErratumIn in PubMed XML. Grounded 2026-12-28 (Otto): SRI Name Resolver + Node Normalizer (nf1_core_cache: NCBIGene:4763 NF1, NCBIGene:7157 TP53; SRI Name Resolver/Node Normalizer: MONDO:0018874 acute myeloid leukemia; NCBITaxon:9606 human; ECO:0000180 verified via identifier_lookups.py). assay_id left null (no exact OBI term for 81-gene myeloid neoplasm NGS panel). RTX-KG2 edge check (2026-12-28): NCBIGene:4763|MONDO:0018874 (0 matches), NCBIGene:4763|NCBIGene:7157 (0 matches).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
