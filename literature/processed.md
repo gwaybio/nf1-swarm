@@ -5614,3 +5614,4 @@
 | Jia et al. (2019) | 31008966 | 10 | 2026-12-28 | pending_dbb1bbd0, pending_35c85e19, pending_87205878, pending_a1b4dfcb, pending_5cb5e107, pending_4b9b3e3c, pending_fb9bd08f, pending_266431da, pending_9880f4ea, pending_3f48231d |
 | Flørenes et al. (2019) — Transl Oncol | 31096111 | 1 | 2026-12-28 | 1cf0f5e9 |
 | Holter MC, Hewitt LT, Koebele SV et al. (2019) PLoS Genet — Noonan Syndrome Raf1L613V mouse model; out of scope, 0 NF1 claims | 31017896 | 0 | 2026-12-28 | 0 claims |
+| Shuen AY, Lanni S, Panigrahi GB et al. (2019) — J Clin Oncol | 30608896 | 2 | 2026-12-28 | b8112f66, acb83b94 |
