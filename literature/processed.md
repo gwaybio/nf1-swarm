@@ -5735,3 +5735,4 @@
 | Chinoy A et al. (2022) | 35234161 | 17 | 2026-12-28 | ac7aee7b, 68c3ad48, 79450e79, ddc96cc2, cfbb6e22, b6f769c4, 22baf849, 720fbf7d, 6e0b1b54, 410e58f0, 16029613, a911e825, afa4caac, 22f1ecde, c0fb2f9b, d72f8ef4, ea144e75 |
 | Tashakori et al. (2022) Blood | 35390143 | 1 | 2026-12-28 | pending_e2ddfe4d |
 | Buccoliero et al. (2022) — Genes (Basel) | 35456430 | 2 | 2026-12-28 | 8552adda, 42d2e81a |
+| Decroocq et al. (2022) Leukemia | 35354920 | 19 | 2026-12-28 | 3f5c71c3, dd698dc1, 90613b06, 66ba03e3, 30fa74bf, 801b1b04, 8e9f6bd8, 297723e7, c24535e4, 82c3918f, bc7b1ad6, 5b548417, 8d9b1adb, a31acb94, 54d82507, 0f1f6f9a, a6824801, 4db116d5, c6bb1ab5 |
