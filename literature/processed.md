@@ -5832,3 +5832,4 @@
 | Vargas JV et al. (2026) Diagnostics (Basel) | 42449844 | 11 | 2026-12-28 | pending_45dbdd4f, pending_03977601, pending_a619e115, pending_86a265a1, pending_55429d44, pending_ed4b9b46, pending_938ea499, pending_e912a2e8, pending_7abfafea, pending_3e27e842, pending_f950d24c |
 | Zhang S, Yang G (2026) Int J Mol Med | 42464674 | 24 | 2026-12-28 | 25eb4eaa, cf51c964, 2df87ca5, 8031524a, 79c3c695, b97bf37b, 6b27dc8c, bbd347dd, 170f289b, d9c864a0, 43717a5d, a8671496, 38aa959b, 9e2d4cff, 50ed7332, 2839ea9c, 1e68a4d7, 098a952a, edef5173, 3d737d7b, 95a8abf6, 2256043c, 21298c11, 597ffd10 |
 | Alessa et al. (2026) Am J Case Rep | 42216437 | 8 | 2026-12-28 | dfd92955, 6ed57613, 04f5b0b5, 04b9938d, b83fc0af, 8e036185, 6d6e2236, 606a1d1e |
+| Handrup et al. (2026) Orphanet J Rare Dis | 42310813 | 11 | 2026-12-28 | 623acd23, 412eaca4, eb3d8ce1, 913271f1, 7c390c05, 0294beb6, 16fa64b7, 9522ca9d, d216aea6, 6c08d7ee, bb50e11f |
