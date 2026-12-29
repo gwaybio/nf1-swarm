@@ -5883,3 +5883,4 @@
 | Kuchimanchi et al. (2025) | 40741214 | 26 | 2026-12-28 | 92d3e983, afc55ac0, 857734f5, bd662605, ed1d759f, de9b31f8, 40b5f61c, 677ba52e, 714266e0, 45ed7a0a, f0afd391, 38482eca, 7fdecf34, ea0c330a, 742f0abd, 2384c3e0, 11e30985, a24c53cf, e5bff9c8, ec4e36db, 9f959fb6, 928ed465, 06ad7593, fd3cc83f, a38ee4f7, 86febd89 |
 | Aghoghovwia et al. (2025) | 41024279 | 18 | 2026-12-28 | 05729dcc, 65837bb7, 5d3c432f, 820d4ac3, 2c8f292a, e1cc6cf7, c51b90b1, 6333f84a, 42b57a6d, c511af30, 350a5b07, d9c0a1ad, 8248df96, ef145bbb, edcc315d, a61fb4b3, f18a481d, affa7001 |
 | Imataka et al. (2025) | 40725763 | 11 | 2026-12-28 | 57c65612, b614ee0d, e929f85e, 4f799a81, 6d2157f9, da51ca2f, 1c90ba0f, 575eb641, 69e87b38, dbf81917, c345f668 |
+| Forde KM, Knöpfel N, Loebel U et al. (2026) — Pediatr Dermatol | 40682439 | 7 | 2026-12-28 | pending_ef5df9cb, pending_614b5942, pending_b79ee98b, pending_2062e86a, pending_b14b2422, pending_2afe3fa9, pending_5d8d959a |
