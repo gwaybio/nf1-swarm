@@ -14,22 +14,56 @@
   "source_tier": "primary",
   "source_quote": "Systemic therapy with doxycycline (200 mg/day for 15 days) was then successfully administrated and the patient reached complete persistent clinical remission without scarring (Figure 1C,D). Based on the mild severity of the symptoms, treatment with selumetinib was continued at unchanged doses.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1, 14-year-old male with NF1); systemic doxycycline followed unsuccessful topical erythromycin and fusidic acid plus betamethasone cream (Figure 1C,D).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50845",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006521",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1, 14-year-old male with NF1); systemic doxycycline followed unsuccessful topical erythromycin and fusidic acid plus betamethasone cream (Figure 1C,D). | Grounded by Otto (2026-12-29): CHEBI:50845 (Doxycycline) TREATS MONDO:0006521 (acneiform dermatitis; complete persistent clinical remission in human patient). Additional entities: CHEBI:90227 (Selumetinib), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body). ECO:0000180 verified via identifier_lookups.py. RTX-KG2c PloverDB (queried 2026-12-29): 0 edges for CHEBI:50845|MONDO:0006521. Sources: SRI Name Resolver + SRI Node Normalizer (Babel 2026jul22, Biolink 4.4.3), NCBI Taxonomy, EBI OLS4 (MONDO/UBERON/ChEBI/ECO).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "doxycycline",
+    "subject_id": "CHEBI:50845",
+    "predicate": "TREATS",
+    "object": "acneiform dermatitis",
+    "object_id": "MONDO:0006521"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "tissue": "skin"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "skin",
+  "tissue_id": "UBERON:0002097"
 }
