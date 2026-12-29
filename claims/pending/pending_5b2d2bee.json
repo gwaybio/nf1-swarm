@@ -10,7 +10,18 @@
   "source_date": "2024-06-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +32,24 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic chiasm and hypothalamus",
+  "tissue_id": null,
   "assay": "retrospective medical record review",
+  "assay_id": null,
   "pending_id": "5b2d2bee",
   "claim_text": "In a two-center retrospective cohort of 63 pediatric patients undergoing surgical intervention for chiasmatic hypothalamic glioma (2004-2022), 8 patients (12.7%) had verified NF1, a lower proportion than in the HIT-LGG-1996 CHG cohort (27.3%) because surgical therapy is less often indicated in NF1.",
   "claim_type": "clinical_outcome",
   "source_quote": "The NF-1 ratio in our cohort was relatively small (12.7%) compared to the HIT 1996 study cohort (27.3%) since children were only included when surgical therapy was applied during the course of treatment, which is less often indicated in NF-1.",
-  "notes": "Two-center retrospective cohort (Charite Berlin n=43, Universitatsklinikum Tubingen n=20; 2004-2022; age <18 years; total n=63, NF-1 verified in n=8 [12.7%], Results and Table 1). Descriptive comparison to HIT-LGG-1996 (PMID:15565548); no formal statistical test reported."
+  "notes": "Two-center retrospective cohort (Charite Berlin n=43, Universitatsklinikum Tubingen n=20; 2004-2022; age <18 years; total n=63, NF-1 verified in n=8 [12.7%], Results and Table 1). Descriptive comparison to HIT-LGG-1996 (PMID:15565548); no formal statistical test reported. Grounding (2026-12-28, SRI Name Resolver + SRI Node Normalizer + RTX-KG2): claim-only (semantic_triple=null, DESIGN.md A7) because cohort proportion/surgical indication rate has no fitting Biolink predicate. NF1 -> MONDO:0018975; chiasmatic hypothalamic glioma -> MONDO:0016167 (optic pathway glioma, closest canonical MONDO term; no dedicated CHG MONDO term). Context: organism_id=NCBITaxon:9606; tissue_id=null (compound site: optic chiasm UBERON:0000959 + hypothalamus UBERON:0001898); assay_id=null. RTX-KG2 check (MONDO:0018975|MONDO:0016167): 0 matches."
 }
