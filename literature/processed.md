@@ -5752,3 +5752,4 @@
 | Higa N, Akahane T, Yokoyama S et al. (2022) | 36031351 | 2 | 2026-12-28 | 6a575375, 1d3248b1 |
 | Ma L, Liang B, Hu H et al. (2022) — Front Oncol | 35832562 | 4 | 2026-12-28 | 4160bb5e, 67f76a54, 4299a21f, 6cbc4106 |
 | Liu et al. (2022) Front Oncol | 35677169 | 16 | 2026-12-28 | db259adf, 7be36740, d3b197ca, fa18f144, 24ef8f0b, 4463c3cf, 01252e06, 4113a5f2, af883d1a, e253a0ed, 69f727c8, 4d560709, 537ee2e5, 0e88f66c, 76344c8f, 49a5b8d6 |
+| Magro G et al. (2022) | 35741273 | 12 | 2026-12-28 | 9182f2a5, a09217f6, 42ed26ec, 1529318c, ea5b35d6, ca3b4cd2, df431b6a, 4ba986f1, 366503ff, 3238752e, 120a0358, 06b1af6f |
