@@ -1,4 +1,6 @@
-# Per-stage model tier configuration for scripts/workflows/claim_pipeline.py
+# Per-stage model tier configuration for nf1-swarm workflows
+# (`scripts/workflows/claim_pipeline.py`, `scripts/workflows/assertion_pipeline.py`,
+# and `scripts/workflows/eval_harness.py`).
 #
 # Valid tiers (Antigravity run_workflow `agent(..., model=...)`):
 #   - inherit    : coordinator's active model (default)
@@ -6,11 +8,21 @@
 #   - flash      : lighter, faster model
 #   - flash_lite : lightest, fastest model
 #
+# Governance: before changing any stage's tier, run a repeatable model-tier
+# benchmark via `scripts/workflows/eval_harness.py` (`mode="model_tier"`) and
+# cite the resulting JSON under `experiments/model-tier-stability/data/`.
+# See `experiments/model-tier-stability/README.md` for the procedure.
+#
 # Override any single stage per-run via workflow Args (e.g. {"otto_model": "flash"}),
 # or point to an alternate YAML file via {"model_config": "path/to/file.yaml"}.
 
 stages:
+  # Claim pipeline (Dirk -> Otto -> [Archie] -> Rey)
   dirk: inherit
   otto: inherit
   archie: inherit
   rey: inherit
+  # Question QC & Assertion pipeline (Otto Question QC -> Stan -> Agnes)
+  otto_questions: inherit
+  stan: inherit
+  agnes: inherit

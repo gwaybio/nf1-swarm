@@ -9,8 +9,9 @@ Reusable Python workflow scripts orchestrated via Antigravity's `run_workflow` t
 | `assertion_pipeline.py` | Batch Assertion synthesis (`Stan -> Agnes`) over `ready` rows in `questions/backlog.jsonl` |
 | `mine_closed_discussions.py` | Batched Discussion/Conclusion open-question mining from processed OA papers (`questions/README.md`) |
 | `review_pr.py` | Local full-repo read-only Antigravity PR reviewer (`scripts/review_pr.py`) |
-| `eval_harness.py` | A/B behavioral evaluation harness for agent-harness PRs |
-| `stage_models.yaml` / `model_config.py` | Per-stage model configuration loader (`experiments/model-tier-stability/`) |
+| `eval_harness.py` | A/B behavioral harness eval (`mode="ab"`) and repeatable model-tier stability eval (`mode="model_tier"`) |
+| `model_tier_eval.py` | Stdlib-only scenario registry, `--dry-run` benchmark planner, and report validator CLI for `eval_harness.py` |
+| `stage_models.yaml` / `model_config.py` | Per-stage model configuration loader across all 7 active stages (`experiments/model-tier-stability/`) |
 
 ## Claim Pipeline (`claim_pipeline.py`)
 
@@ -161,3 +162,36 @@ Reviews PRs opened by **either Hermes or Antigravity** with full local repo cont
   # Validate a structured review JSON against the PR diff without posting
   uv run python scripts/review_pr.py post --pr 190 --review-json review.json --dry-run
   ```
+
+---
+
+## Behavioral & Model-Tier Evaluation (`eval_harness.py` + `model_tier_eval.py`)
+
+`scripts/workflows/eval_harness.py` runs isolated, read-only deterministic evaluations (30 golden scenarios across `dirk`, `otto`, `otto_questions`, `archie`, `rey`, `graude`, `stan`, and `agnes`) in two modes:
+
+### 1. Model-tier stability benchmark (`mode="model_tier"`)
+
+Compares candidate model tiers (`inherit`, `flash`, `flash_lite`, `pro`) across all seven active pipeline stages (`dirk`, `otto`, `otto_questions`, `archie`, `rey`, `stan`, `agnes`) and writes a timestamped JSON report under `experiments/model-tier-stability/data/` (never overwriting the protected Dec 2026 baselines `mutation_benchmark_results.json` or `replay_summary.json`).
+
+- **Inspect plan or validate reports from the terminal (zero LLM calls):**
+  ```bash
+  # Dry-run plan across all 7 stages
+  uv run python scripts/workflows/model_tier_eval.py --dry-run --ref origin/main --models inherit,flash,flash_lite --trials 3 --format markdown
+
+  # List configured stages, current stage_models.yaml tiers, and scenario counts
+  uv run python scripts/workflows/model_tier_eval.py --list-stages
+
+  # Validate a saved report JSON
+  uv run python scripts/workflows/model_tier_eval.py --validate-report experiments/model-tier-stability/data/mutation_benchmark_results.json
+  ```
+
+- **Run live via Antigravity (`run_workflow`):**
+  > Run `scripts/workflows/eval_harness.py` via `run_workflow` with `mode="model_tier"`, `ref="origin/main"`, `models=["inherit", "flash", "flash_lite"]`, `trials=3`, `write_output=True`.
+
+  *(Set `dry_run=True` to verify the plan inside `run_workflow` without spawning agents. Always cite the saved report under `experiments/model-tier-stability/data/` when updating `scripts/workflows/stage_models.yaml` — see `experiments/model-tier-stability/README.md`.)*
+
+### 2. A/B agent-harness PR evaluation (`mode="ab"`, default)
+
+Compares `base_ref` (default `origin/main`) vs `head_ref` for agentic-harness PRs:
+
+> Run `scripts/workflows/eval_harness.py` via `run_workflow` with `mode="ab"`, `base_ref="origin/main"`, `head_ref="origin/<branch>"`, `pr_number=<N>`, `post=False`.
