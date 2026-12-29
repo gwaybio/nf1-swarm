@@ -63,7 +63,8 @@ def check_srt(text, lines, lead, shots):
     for i, (cue, line) in enumerate(zip(cues, lines, strict=True)):
         index, timing, words = cue.split('\n', 2)
         start = (lead + (i-1)*6)*1000 if i else 0
-        end = start + (5810 if i else lead*1000-30)
+        tail = 400 if (not i and lead >= 5) else 0
+        end = start + (5810 if i else lead*1000 - tail - 30)
         a, b = timing.split(' --> ')
         m = re.fullmatch(r'00:(\d\d):([0-5]\d),(\d{3})', a)
         require(m and index == str(i+1) and norm(words) == line and b == narration.clock(end), f'cue {i+1}')
