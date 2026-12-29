@@ -5921,3 +5921,4 @@
 | Barut O et al. (2024) BMC Oral Health | 39004713 | 14 | 2026-12-29 | 381b82b6, f00d84e6, bc38e9cb, 5a4956fb, bbfa0338, ac78fe28, cc73444b, 40ff7bfc, 4785d45d, 9382c1ec, ecd11b39, 92c34369, bbfa0678, f6bd6b36 |
 | Cao et al. (2024) — Glob Med Genet | 39176108 | 5 | 2026-12-29 | pending_08b24b17, pending_e1005fb3, pending_7ced9fb5, pending_7b5c6d8d, pending_acda4474 |
 | Morais et al. (2024) Biomedicines | 38927491 | 1 | 2026-12-29 | pending_08d80ab9 |
+| Jo et al. (2024) Ann Lab Med | 39069753 | 3 | 2026-12-29 | 56f34a89, 9182b2ba, fa24afe2 |
