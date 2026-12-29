@@ -5853,3 +5853,4 @@
 | Schwartzbaum et al. (2026) Front Oncol | 41847710 | 13 | 2026-12-28 | 5fac510a, 31e592df, 6ee70ba6, 89a07748, 5d2b0e15, 28c6b87e, 6d611cee, 8451338e, e0538f1f, f9e5698f, 4962530b, f66a199d, a8d03e07 |
 | Kamath SK et al. (2026) BMC Musculoskelet Disord | 41787336 | 8 | 2026-12-28 | pending_b6ee777e, pending_4e473758, pending_0f2da76a, pending_e030a9b9, pending_c206dd17, pending_17fcaf38, pending_acf7dfb3, pending_49cf620a |
 | Palermo M, Sturiale CL (2026) — Eur J Neurol | 41704211 | 6 | 2026-12-28 | ba32fc0f, 399e5b41, dc8b8898, 2836113f, e6964cb2, 917b7fb0 |
+| Sasahara et al. (2026) Oral Maxillofac Surg | 41793483 | 5 | 2026-12-28 | 7f50ff15, 56b6832d, f6ad8f5a, bdd320f4, 23eeb18f |
