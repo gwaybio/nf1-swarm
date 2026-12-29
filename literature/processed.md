@@ -5440,3 +5440,4 @@
 | Kazandjian et al. (2024) — Cancers (Basel) | 38275886 | 1 | 2026-12-28 | 66da5909 |
 | van der Meulen et al. (2024) | 38312227 | 1 | 2026-12-28 | 7a9975fc |
 | Hrudka et al. (2024) Int J Mol Sci | 38542259 | 1 | 2026-12-28 | b3e739e8 |
+| Ross 2023 (Biochem J — AMPK-alpha2 missense mutations in skin cancers; out of scope, no primary NF1 findings) | 37962491 | 0 | 2026-12-28 | 0 claims |
