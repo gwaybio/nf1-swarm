@@ -5401,3 +5401,4 @@
 | Mai et al. (2024) NPJ Precis Oncol | 39069534 | 2 | 2026-12-28 | 9a591afe, 2f8f8d4a |
 | Ali et al. (2024) | 39199677 | 3 | 2026-12-28 | pending_19c81967, pending_76719e77, pending_f94cb29f |
 | Sisoudiya et al. (2024) NPJ Precis Oncol | 39033203 | 2 | 2026-12-28 | b83a1c82, c969239c |
+| Wintering et al. (2024) | 38152053 | 1 | 2026-12-28 | e9c19bfe |
