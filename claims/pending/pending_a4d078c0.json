@@ -10,9 +10,41 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "glioma",
+    "object_id": "MONDO:0021042"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1616",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6520",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,10 +53,15 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +80,5 @@
   "knowledge_level": "observation",
   "source_quote": "Case example of a male patient with a Glioma with NF-1 and DAXX alteration, suggestive of PAA.24 Baseline MRI scan (T2 weighted and contrast-enhanced T1 weighted sequences) at progression after CCNU alkylating chemotherapy and 6-month follow-up MRI scan (T2 weighted and contrast-enhanced T1 weighted sequences) following MEKi Selumetinib revealing partial response.",
   "assay": "T2-weighted and contrast-enhanced T1-weighted brain MRI; TruSight Oncology 500 NGS",
-  "notes": "Single-patient case report (n=1) from Figure 4 caption and Case Example. Case Example specifies \"IDH-wild-type, MGMT non-methylated glioma CNS WHO grade 3 (suggestive of PAA)\" in the left cerebellar hemisphere with \"a molecular alteration within the Death-associated protein 6 (DAXX) with a truncating NF1 mutation\", treated with selumetinib (ESCAT IIIA) after progression on radiochemotherapy/TMZ and 2 cycles of CCNU. Note internal age discrepancy in the paper: Table 1 lists this patient as age 47 (male, KPS 70), whereas Case Example text states \"62-year-old male patient\". Ref 24 refers to anaplastic astrocytoma with piloid features."
+  "notes": "Single-patient case report (n=1) from Figure 4 caption and Case Example. Case Example specifies \"IDH-wild-type, MGMT non-methylated glioma CNS WHO grade 3 (suggestive of PAA)\" in the left cerebellar hemisphere with \"a molecular alteration within the Death-associated protein 6 (DAXX) with a truncating NF1 mutation\", treated with selumetinib (ESCAT IIIA) after progression on radiochemotherapy/TMZ and 2 cycles of CCNU. Note internal age discrepancy in the paper: Table 1 lists this patient as age 47 (male, KPS 70), whereas Case Example text states \"62-year-old male patient\". Ref 24 refers to anaplastic astrocytoma with piloid features. | Grounded by Otto (2026-12-28): triple CHEBI:90227 (selumetinib) TREATS MONDO:0021042 (glioma) for clinical partial response on 6-month follow-up MRI. Related nodes: CHEBI:90227 (selumetinib, HAS_SUBJECT), MONDO:0021042 (glioma, HAS_OBJECT), NCBIGene:4763 (NF1, HAS_OBJECT), NCBIGene:1616 (DAXX, HAS_OBJECT), CHEBI:6520 (lomustine/CCNU, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO, not UBERON); evidence_type=ECO:0000180 verified. RTX-KG2 check (2026-12-28 via batch_ground_lookup.py): CHEBI:90227|MONDO:0021042 returned 0 matches (empty response may reflect lookup coverage). Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (batch_ground_lookup.py; ChEBI, MONDO, NCBI Gene, NCBITaxon, ECO; edge_constraints.yaml v2.2; claim_contract.yaml v3.0)."
 }

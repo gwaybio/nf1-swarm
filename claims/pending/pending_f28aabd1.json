@@ -10,9 +10,31 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "glioma",
+    "object_id": "MONDO:0021042"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,10 +43,15 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +70,5 @@
   "knowledge_level": "observation",
   "source_quote": "The MEK-inhibitor Selumetinib was recommended in a glioma patient with NF1 mutation based on preclinical and clinical study data showing durable response in pediatric low-grade glioma (ESCAT IIIA) leading to an ongoing remission over almost 1 year.26,41,42",
   "assay": "Follow-up MRI every 8-12 weeks (RANO criteria); TruSight Oncology 500 NGS",
-  "notes": "Single-patient outcome (n=1) from Discussion, corresponding to the patient in Table 1/Table 2 (\"Glioma with NF1 and DAXX alteration, suggestive of PAA (CNS WHO Grade 3)\") and Case Example (\"truncating NF1 mutation\" with DAXX alteration). Table 2 reports PFS1 = 54 days on prior CCNU, PFS2 = 343 days (ongoing) on selumetinib, and intra-individual PFS ratio = 6.35 (steroids at baseline: no; no regimen-limiting toxicity). Note internal age discrepancy: Table 1 lists age 47, whereas Case Example states 62-year-old male."
+  "notes": "Single-patient outcome (n=1) from Discussion, corresponding to the patient in Table 1/Table 2 (\"Glioma with NF1 and DAXX alteration, suggestive of PAA (CNS WHO Grade 3)\") and Case Example (\"truncating NF1 mutation\" with DAXX alteration). Table 2 reports PFS1 = 54 days on prior CCNU, PFS2 = 343 days (ongoing) on selumetinib, and intra-individual PFS ratio = 6.35 (steroids at baseline: no; no regimen-limiting toxicity). Note internal age discrepancy: Table 1 lists age 47, whereas Case Example states 62-year-old male. | Grounded by Otto (2026-12-28): triple CHEBI:90227 (selumetinib) TREATS MONDO:0021042 (glioma) for clinical ongoing remission lasting almost 1 year. Related nodes: CHEBI:90227 (selumetinib, HAS_SUBJECT), MONDO:0021042 (glioma, HAS_OBJECT), NCBIGene:4763 (NF1, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO, not UBERON); evidence_type=ECO:0000180 verified. RTX-KG2 check (2026-12-28 via batch_ground_lookup.py): CHEBI:90227|MONDO:0021042 returned 0 matches (empty response may reflect lookup coverage). Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (batch_ground_lookup.py; ChEBI, MONDO, NCBI Gene, NCBITaxon, ECO; edge_constraints.yaml v2.2; claim_contract.yaml v3.0)."
 }

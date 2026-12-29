@@ -10,9 +10,41 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioma",
+    "object_id": "MONDO:0021042"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009733",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,10 +53,15 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +80,5 @@
   "knowledge_level": "observation",
   "source_quote": "IDH1 mutation was the most common alteration (37%; 27/73 patients), followed by epidermal growth factor receptor (26%; 19/73 patients) and NF1 (11%; 8/73 patients) alterations.",
   "assay": "Targeted next-generation sequencing (TruSight Oncology 500, 523 genes; VAF >5%)",
-  "notes": "Retrospective single-center cohort of 73 consecutive recurrent glioma patients discussed at the LMU Munich Molecular Tumor Board (Jan 2020-Jun 2021). Methods (Molecular Pathology): \"Targeted NGS sequencing was performed using the TruSight Oncology 500 assay targeting 523 genes\" on fresh frozen and FFPE tumor tissue (recurrent tumor tissue used in 69/73, 95%; NGS successful in 72/73, 98.6%; VAF threshold >5%). Abstract/Results summary refers to these as \"NF1 mutation (8/73; 11%)\" and notes a molecular-based treatment recommendation could be made for all of them."
+  "notes": "Retrospective single-center cohort of 73 consecutive recurrent glioma patients discussed at the LMU Munich Molecular Tumor Board (Jan 2020-Jun 2021). Methods (Molecular Pathology): \"Targeted NGS sequencing was performed using the TruSight Oncology 500 assay targeting 523 genes\" on fresh frozen and FFPE tumor tissue (recurrent tumor tissue used in 69/73, 95%; NGS successful in 72/73, 98.6%; VAF threshold >5%). Abstract/Results summary refers to these as \"NF1 mutation (8/73; 11%)\" and notes a molecular-based treatment recommendation could be made for all of them. | Grounded by Otto (2026-12-28): triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0021042 (glioma). Related nodes: NCBIGene:4763 (NF1, HAS_SUBJECT), MONDO:0021042 (glioma, HAS_OBJECT), HP:0009733 (Glioma phenotype, HAS_OBJECT), NCBIGene:3417 (IDH1, HAS_OBJECT), NCBIGene:1956 (EGFR, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO, not UBERON); evidence_type=ECO:0000180 verified. RTX-KG2 check (2026-12-28 via batch_ground_lookup.py): NCBIGene:4763|MONDO:0021042 returned 0 matches (empty response may reflect lookup coverage). Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (batch_ground_lookup.py; NCBI Gene, MONDO, HP, NCBITaxon, ECO; edge_constraints.yaml v2.2; claim_contract.yaml v3.0)."
 }
