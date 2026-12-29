@@ -5836,3 +5836,4 @@
 | Chedid et al. (2026) Cureus | 42281676 | 3 | 2026-12-28 | 82cd6a51, f319e0c2, 6990a411 |
 | Boettcher et al. (2018) | 29334369 | 11 | 2026-12-28 | a2668c42, 444429d9, aab89d22, 9bc65614, 3b987427, 6b11dd7c, aaaee90b, 71385dcc, 32d9c4d9, a27f36dc, 175d1520 |
 | Monika F, Abu Mehsen S, Zhang L et al. (2026) — Cancers (Basel) | 42193013 | 13 | 2026-12-28 | pending_bcaf4ed6, pending_aae9c5f8, pending_ea146f90, pending_95275744, pending_01a05743, pending_095e9860, pending_07a96dfb, pending_1f90ab8f, pending_5bed6cc9, pending_9334f031, pending_c5b567b1, pending_9794152d, pending_d66f9115 |
+| Condliffe et al. (2026) Eur Respir Rev | 42128486 | 6 | 2026-12-28 | pending_6ff539c1, pending_6c7497f2, pending_1afaa5b0, pending_5c878ae7, pending_939ef165, pending_a79c71dc |
