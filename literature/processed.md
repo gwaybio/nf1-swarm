@@ -5638,3 +5638,4 @@
 | Olbryt M et al. (2020) Target Oncol | 31980996 | 2 | 2026-12-28 | 1a66b489, f3838b36 |
 | Vanneste M et al. (2020) Front Oncol | 32346533 | 3 | 2026-12-28 | pending_8e022c8d, pending_00b9c34d, pending_f3f96da9 |
 | Klesse LJ, Jordan JT, Radtke HB et al. (2020) Oncologist | 32272491 | 20 | 2026-12-28 | 57644e6b, fc3d7c34, 275eba4f, 27652b0c, 2cdabcb0, 4ea862f4, d34a4699, 7e31f191, d5e8883b, d05f5b03, 5c7e37f1, 273d1879, d83108fb, 0ab23510, cc6e2398, 014e6c1c, 36ead89a, bd6a4bb1, bde8d2a0, 9999c38e |
+| Coe BP, Witherspoon K, Rosenfeld JA et al. (2014) | 25217958 | 1 | 2026-12-28 | 65b82b81 |
