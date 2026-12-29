@@ -38,7 +38,7 @@ When full text is unavailable (`paper.full_text_source == "unavailable"`):
 1. Use abstract + methods section from abstract
 2. Note in claim JSON: `"notes": "Full text unavailable, extracted from abstract"`
 3. Assign evidence_strength conservatively (max 3 from abstract alone)
-4. Flag the PMID in `literature/queue.md` with `[PAYWALL]`
+4. Note the paywall / abstract-only status in your `[Dirk] STATUS:` comment on the `[DIRK]` GitHub issue (local PDFs live untracked in `literature/paywalled_pdfs/`).
 
 ## Paper types: primary research vs review articles
 
@@ -47,7 +47,7 @@ Every `[DIRK] Read:` issue says which type the paper is. They are handled differ
 | Type | What Dirk does | What Dirk does NOT do |
 |------|----------------|-----------------------|
 | **Primary research** (trial, cohort, case series, lab study, original data) | Extract falsifiable claims (workflow below) | |
-| **Review / guideline / GeneReviews / meta-analysis of other studies** | Extract claims as leads: a claim taken from a review stays in `claims/pending/` as a lead: `source_tier: secondary`, `evidence_type: ECO:0000033`, strength at most 2, and `cited_pmids` naming the primary paper (`PMID:...`), to be fact-checked against that paper later. Also list the primary papers it cites, with resolved PMIDs and DOIs (`literature/cite_resolver.py`), in a STATUS comment so they can be queued. | Accept or ground them: `accept_claim()` refuses a secondary claim, and Otto does not ground it. |
+| **Review / guideline / GeneReviews / meta-analysis of other studies** | Extract claims as leads: a claim taken from a review goes in `claims/secondary/` as a lead: `source_tier: secondary`, `evidence_type: ECO:0000033`, strength at most 2, and `cited_pmids` naming the primary paper (`PMID:...`), to be fact-checked against that paper later. Also list the primary papers it cites (verified via `scripts/verify_paper.py`) in a STATUS comment so they can be queued. | Accept or ground them: `accept_claim()` refuses a secondary claim, and Otto does not ground it. |
 
 Why: a review restates other people's findings. A claim extracted from it is second-hand and must not count as independent support, so it is held as a lead (issue 132) and Rey confirms it once the primary paper is read. The primary papers the review cites are where accepted claims come from. If a primary paper is paywalled, say so in the catalogue; do not fall back to the review's summary of it.
 

@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # pre-push hook: refuse a push to main on a remote that changes the agent harness (AGENTS.md,
 # .agents/, or anything under .hermes/: souls, skills, profile files) or scientific governance (the three
-# scientific-governance/ directories that define a correct claim, claims/schema.json, DESIGN.md,
-# .github/CODEOWNERS), or that deletes main. Everything else may be pushed to main (Gregory,
-# 2026-12-04: trust the engineering harness; keep things loose). Keep HARNESS_RE and CODEOWNERS in step.
+# scientific-governance/ directories that define a correct claim, claims/schema.json, assertions/schema.json,
+# benchmarks/mcp_oracle/questions/approved/, DESIGN.md, .github/CODEOWNERS), or that deletes main.
+# Everything else may be pushed to main (Gregory, 2026-12-04: trust the engineering harness; keep things loose).
+# Keep HARNESS_RE and CODEOWNERS in step.
 # Installed ONCE into the shared hooks dir ($(git rev-parse --git-common-dir)/hooks/pre-push),
-# which every worktree uses, by scripts/new_worktree.sh or scripts/install_hooks.sh.
+# which every worktree uses, by scripts/new_worktree.sh.
 # Source of truth: this file.
 #
 # It looks at the DESTINATION ref of every ref being pushed (git feeds them on stdin), so it
@@ -17,7 +18,7 @@
 # Bypass: `git push --no-verify` skips every pre-push hook; do not use it.
 set -u
 input="$(cat)"          # kept so a pre-push.local hook can receive the same refs
-HARNESS_RE='^(AGENTS\.md|\.agents/|\.hermes/|DESIGN\.md$|\.github/CODEOWNERS$|claims/schema\.json$|scientific-governance/(scientific-claim-rules|claim-validation-harness|approved-graph-snapshots)/)'
+HARNESS_RE='^(AGENTS\.md|\.agents/|\.hermes/|DESIGN\.md$|\.github/CODEOWNERS$|claims/schema\.json$|assertions/schema\.json$|benchmarks/mcp_oracle/questions/approved/|scientific-governance/(scientific-claim-rules|claim-validation-harness|approved-graph-snapshots)/)'
 ZERO=0000000000000000000000000000000000000000
 refused=()
 while read -r local_ref local_sha remote_ref remote_sha; do
@@ -48,7 +49,8 @@ fi
   echo "ERROR: this push would update main on '${1:-the remote}': ${refused[*]}"
   echo ""
   echo "  Changes to the agent harness (AGENTS.md, .agents/, .hermes/) and to scientific governance"
-  echo "  (scientific-governance/ rules, harness and snapshots, claims/schema.json, DESIGN.md, .github/CODEOWNERS)"
+  echo "  (scientific-governance/ rules, harness and snapshots, claims/schema.json, assertions/schema.json,"
+  echo "  benchmarks/mcp_oracle/questions/approved/, DESIGN.md, .github/CODEOWNERS)"
   echo "  reach main through a pull request. Everything else may be pushed to main."
   echo "  If you meant to push your branch: git push origin <branch>:<branch>"
   echo "  and remove the upstream:  git branch --unset-upstream"
