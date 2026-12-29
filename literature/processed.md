@@ -5479,3 +5479,4 @@
 | Evans HJ, Prosser J (1992) | 1336726 | 7 | 2026-12-28 | pending_7b731f64, pending_e01a3f27, pending_83ee127f, pending_168f4898, pending_89ee37d6, pending_1b21c4c8, pending_415cf983 |
 | Ogose et al. (1998) — Multiple schwannomas in the peripheral nerves | 9699832 | 3 | 2026-12-28 | bc8c79fd, d1d615b0, 5a5b2cb1 |
 | Burwell et al. (1982) Arch Dis Child | 6810767 | 3 | 2026-12-28 | pending_0decced9, pending_ef6a5c43, pending_369e9730 |
+| Kimura et al. 1995 (Endocr J) | 8556059 | 1 | 2026-12-28 | bd2296cd |
