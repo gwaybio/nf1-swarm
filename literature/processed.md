@@ -5874,3 +5874,4 @@
 | Giordano A, Canu L, Mastronardi M et al. (2025) — J Clin Med | 40869708 | 3 | 2026-12-28 | ac678190, f332a578, d19743fc |
 | Haefliger S, Ameline B, Blum V et al. (2025) | 41073541 | 3 | 2026-12-28 | a65f366e, 4ae49188, ba24a652 |
 | Tippner et al. (2025) | 41247561 | 12 | 2026-12-28 | abe91e10, eddb84b8, 36e03d58, 06aa1f9b, a4487bd1, b00d4532, 12548265, 5cfc90db, ccd182d9, a0d978ba, e620eb0f, 749fc868 |
+| Duval CJ, Bottone S, Schaffner-Reckinger E, Abankwa DK (2025) Biochem J | 41248180 | 13 | 2026-12-28 | 8c0087e4, ea4194f5, 935525e3, 57d1e85d, d2fa10e0, 0df25de0, 798de31d, b629977e, 8f729167, b041ac89, 0e65cfa1, acd2bc11, 09a19f54 |
