@@ -15,18 +15,42 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bone marrow",
+  "tissue_id": "UBERON:0002371",
   "assay": "chromosomal microarray (CytoScan HT-CMA 96F SNP-oligonucleotide microarray)",
   "source_quote": "NF1 17q11.2 11 5loss/ 1cnLOH/ 5gain",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "B-cell acute lymphoblastic leukemia",
+    "object_id": "MONDO:0004947"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004947",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Extracted from PMC10744257 Table 4 (caption: \"Genes that most often fall into areas of DNA copy number changes, their localization and type of events (deletion, cnLOH, duplication).\"; columns: \"Gene | Chr. Location | Count of Event | Type of Events\"; footnote 1: \"Genes for which 6 or more events were identified in the studied cohort are presented.\") and Section 2.7 (\"Next, we ranked genes by the frequency of occurrence of aberrant copy number (also including cnLOH) (Table 4 and Table S3).\"). Cohort (Materials and Methods): 36 adult patients with de novo Ph-negative B-ALL treated per RALL-2016m protocol (2019-2023); DNA isolated from bone marrow cells before therapy analyzed by CytoScan HT-CMA 96F SNP-oligonucleotide microarray (cutoff >=5 Mb plus focal leukemia/cancer-associated gene aberrations). In Table 2, patient 3 carried focal 17q11.2 cnLOH (17q11.2q11.2x2 hmz), while other chr17/17q11.2 events were large or whole-chromosome losses/gains. NF1 was not selected as a significant prognostic factor for overall survival in univariate, multivariate Cox, or Random Survival Forests analyses; supplementary tables/figures (Table S1, Table S3, Figure S1) are in an external zip archive not parsed in PMC XML."
+  "notes": "Extracted from PMC10744257 Table 4 (caption: \"Genes that most often fall into areas of DNA copy number changes, their localization and type of events (deletion, cnLOH, duplication).\"; columns: \"Gene | Chr. Location | Count of Event | Type of Events\"; footnote 1: \"Genes for which 6 or more events were identified in the studied cohort are presented.\") and Section 2.7 (\"Next, we ranked genes by the frequency of occurrence of aberrant copy number (also including cnLOH) (Table 4 and Table S3).\"). Cohort (Materials and Methods): 36 adult patients with de novo Ph-negative B-ALL treated per RALL-2016m protocol (2019-2023); DNA isolated from bone marrow cells before therapy analyzed by CytoScan HT-CMA 96F SNP-oligonucleotide microarray (cutoff >=5 Mb plus focal leukemia/cancer-associated gene aberrations). In Table 2, patient 3 carried focal 17q11.2 cnLOH (17q11.2q11.2x2 hmz), while other chr17/17q11.2 events were large or whole-chromosome losses/gains. NF1 was not selected as a significant prognostic factor for overall survival in univariate, multivariate Cox, or Random Survival Forests analyses; supplementary tables/figures (Table S1, Table S3, Figure S1) are in an external zip archive not parsed in PMC XML. Grounding (2026-12-28, SRI Name Resolver + SRI Node Normalizer + identifier_lookups.py): NF1 -> NCBIGene:4763 (Gene); Ph-negative B-cell acute lymphoblastic leukemia -> MONDO:0004947 (Disease, B-cell acute lymphoblastic leukemia; no separate MONDO term for Ph-negative subtype); human -> NCBITaxon:9606; bone marrow -> UBERON:0002371; evidence_type ECO:0000180 (clinical study evidence); assay_id left null (preserved analytical method text). RTX-KG2 (checked 2026-12-28): 0 existing edges between NCBIGene:4763 and MONDO:0004947 (and 0 for parent MONDO:0004967)."
 }
