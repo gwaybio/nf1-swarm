@@ -5850,3 +5850,4 @@
 | Park et al. (2026) Int J Mol Sci | 41898726 | 3 | 2026-12-28 | c8bac1b2, 00d26138, 873b53e8 |
 | Clissa PB, Sanabani SS (2026) | 41987183 | 25 | 2026-12-28 | 6b9b0dd4, 34050c4c, 98c5177f, 15936d94, bd233eeb, e9aced8d, 2a8cc18e, 0cd86247, 46f906db, 0a348185, 2d0b0529, aa788675, 5c7492d2, 2f920b04, 175e2f3c, 8e42b777, 09c6177a, 544848b3, 9e8ea88e, 0b48e7d7, 1f838839, 5e0356a0, dd8a0af1, d9427f5e, 264f028a |
 | Singh E, Meyers K, Coleman DM et al. (2026) — Curr Hypertens Rep | 41838309 | 21 | 2026-12-28 | cca44a1b, 05e578ff, d8d55c10, e03a5771, 2a47bafd, b0756653, 544236bb, 875b3dff, 31c1f270, 1cdadcdb, bbfb6eac, c79b5ac6, 085beea2, 3fdc6781, 6c602451, 869172a8, f903dd7a, 609a1baf, 4decd184, 86b0d280, 366a52ba |
+| Schwartzbaum et al. (2026) Front Oncol | 41847710 | 13 | 2026-12-28 | 5fac510a, 31e592df, 6ee70ba6, 89a07748, 5d2b0e15, 28c6b87e, 6d611cee, 8451338e, e0538f1f, f9e5698f, 4962530b, f66a199d, a8d03e07 |
