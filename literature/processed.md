@@ -5590,3 +5590,4 @@
 | Huguen et al. (2018) Acta Derm Venereol | 28971207 | 9 | 2026-12-28 | de34a558, 02028e5b, 5a3c26b3, 878b57c7, 670fcf1f, 8b6adeee, 18097bbb, 7284da0b, 597ab21b |
 | Yoshida et al. (2018) J Dermatol | 29498099 | 5 | 2026-12-28 | 0fdc59e6, c5a5808f, 1108b0b1, 69ed518d, 4e7bd88e |
 | Pekmezci et al. (2018) | 29880043 | 1 | 2026-12-28 | 8f686926 |
+| Ren et al. (2018) Medicine (Baltimore) | 29768331 | 6 | 2026-12-28 | 5d72eb9f, c67d07bf, 21a82e40, bd0af4f9, fef0a934, cbfbdbcf |
