@@ -12,8 +12,19 @@
   "source_year": 2026,
   "source_date": "2026-05-13",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Adopted consensus recommendation of the 2024-2025 ERS expert PH physician writing group (Dilemma 10, Suggested approach). Note: the paper spells NF1 as \"NF-1\" in this sentence.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005149",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Adopted consensus recommendation of the 2024-2025 ERS expert PH physician writing group (Dilemma 10, Suggested approach). Note: the paper spells NF1 as \"NF-1\" in this sentence. [Otto 2026-12-28] Grounded via batch_ground_lookup.py (SRI Name Resolver, SRI Node Normalizer, NF1 core cache, RTX-KG2; accessed 2026-12-28; MONDO/NCBITaxon/ECO; edge_constraints.yaml v2.2). Entities: neurofibromatosis type 1 -> MONDO:0018975 (Disease), pulmonary hypertension -> MONDO:0005149 (Disease; HP:0002092 is specifically 'Pulmonary arterial hypertension' and normalizes to MONDO:0005149, so MONDO:0005149 is used to avoid narrowing Group 5 PH to Group 1 PAH). Context grounded: organism_id=NCBITaxon:9606 (Homo sapiens). Claim-only (semantic_triple: null, DESIGN.md A7): clinical classification and management consensus recommendation (Group 5 PH classification, expert PH centre care, early lung transplant consideration); no Biolink predicate in edge_constraints.yaml v2.2 fits Disease -> Disease classification or clinical management recommendations. RTX-KG2 edge check: 0 matches for MONDO:0018975|MONDO:0005149 and 0 matches for MONDO:0018975|HP:0002092.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +37,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
