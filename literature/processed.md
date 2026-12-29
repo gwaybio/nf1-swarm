@@ -5421,3 +5421,4 @@
 | Kandarpa et al. (2024) Clin Cancer Res | 38386293 | 2 | 2026-12-28 | 64a9d13c, b5b5b1a9 |
 | Xiao et al. (2024) Discov Oncol | 38679635 | 4 | 2026-12-28 | bda454c5, 16a32725, 1a70ca29, 61ee4c64 |
 | Erdogdu et al. (2024) J Pers Med | 38673061 | 2 | 2026-12-28 | pending_5e228a88, pending_dfe56b01 |
+| Juchnewitsch AG et al. (2024) Front Endocrinol (Lausanne) | 38654924 | 3 | 2026-12-28 | f1b2a608, 9f515a21, 7e335ef4 |
