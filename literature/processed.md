@@ -5704,3 +5704,4 @@
 | Bockaert et al. (2021) Fac Rev | 34195691 | 3 | 2026-12-28 | pending_3a36b9bd, pending_5ce0a4f4, pending_367b841a |
 | Chi X, Ji T, Li J et al. (2021) Cancer Manag Res | 34234554 | 1 | 2026-12-28 | 5b623f54 |
 | Copley-Merriman C et al. (2021) — Adolesc Health Med Ther | 34040477 | 14 | 2026-12-28 | 45fa8188, 471eb6b4, 4b342f66, 702accda, 74ad8b48, 7cc0477f, 82fd51ce, 94d7467e, aa2d3ff8, cca1970b, e4041512, e6fa4b31, efde7b07, ff4f8b7b |
+| Gardrat S, Houy A, Brooks K et al. (2021) — Cancers (Basel) | 34359736 | 3 | 2026-12-28 | 68a455b1, 19b3fe42, 2673b78a |
