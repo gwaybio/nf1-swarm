@@ -5611,3 +5611,4 @@
 | Cammarata-Scalisi et al. (2018) Bol Med Hosp Infant Mex | 30250319 | 5 | 2026-12-28 | 1ee3b02d, ca2a54c7, 02f60983, eb593789, 74d0f989 |
 | Shahjehan et al. (2019) | 31139561 | 1 | 2026-12-28 | 9acf3253 |
 | Rosenbaum E et al. (2019) Oncologist | 31213500 | 2 | 2026-12-28 | 83f4092f, 282e928f |
+| Jia et al. (2019) | 31008966 | 10 | 2026-12-28 | pending_dbb1bbd0, pending_35c85e19, pending_87205878, pending_a1b4dfcb, pending_5cb5e107, pending_4b9b3e3c, pending_fb9bd08f, pending_266431da, pending_9880f4ea, pending_3f48231d |
