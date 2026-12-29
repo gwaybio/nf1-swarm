@@ -5424,3 +5424,4 @@
 | Juchnewitsch AG et al. (2024) Front Endocrinol (Lausanne) | 38654924 | 3 | 2026-12-28 | f1b2a608, 9f515a21, 7e335ef4 |
 | Dos Santos et al. (2019) Sci Rep | 31548566 | 5 | 2026-12-28 | 45c1b919, 4c0d48e2, 6c2e5cc5, ceb6bd48, 611e09c1 |
 | Diaz M, Rana S, Silva Correia CE et al. (2023) | 37346983 | 2 | 2026-12-28 | 38a24917, f65715f3 |
+| Vuong HG et al. (2021) — J Neurooncol | 34796414 | 2 | 2026-12-28 | a4cd4ab2, 31cff3ae |
