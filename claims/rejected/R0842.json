@@ -1,6 +1,6 @@
 {
-  "claim_id": null,
-  "pending_id": "903006c2",
+  "claim_id": "R0842",
+  "pending_id": null,
   "resurrected_from": null,
   "claim_text": "Treatment of human lung squamous cell carcinoma (LUSC) cells with cancer-associated fibroblast-derived extracellular vesicles (CAFs-EVs) inhibits NF1 protein expression and increases MEK1 and ERK1/2 phosphorylation in the MAPK signaling pathway, as measured by ELISA.",
   "claim_type": "pathway_interaction",
@@ -13,7 +13,7 @@
   "source_year": 2020,
   "source_date": "2020-05-22",
   "source_quote": "Then, the expression of NF1, MEK1 and ERK1/2, and the extent of MEK1 and ERK1/2 phosphorylation in cells, were detected by ELISAs. It was identified that CAFs-EVs treatment could inhibit NF1 protein expression and increase the extent of MEK1 and ERK1/2 phosphorylation.",
-  "status": "pending",
+  "status": "rejected",
   "semantic_triple": null,
   "bel_notation": null,
   "related_nodes": [
@@ -77,6 +77,13 @@
       "event": "grounded",
       "date": "2026-12-25",
       "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-29",
+      "agent": "rey",
+      "rejection_class": "structural",
+      "reason": "PI-authorized final adjudication following Archie verification (2026-12-25, PMID:32467987/PMC7307814): unverifiable assay provenance and scope. Neither Results prose (\"in cells\") nor Fig. 5F legend identifies which LUSC cell line(s) (H520, SK-MES-1, or both) were assayed by ELISA, and no quantitative ELISA values or exact p-values are reported. Fig. 5F is directly coupled with the compromised miR-369 inhibitor arm (pending 957d2c6f) inside a manuscript with multiple template-contamination and reagent-integrity defects (APC 3-UTR in Fig. 5D caption, colorectal HT29/SW116 lines in metastasis Methods, misidentified miR-369 inhibitor/primer sequences, misattributed Ref 30)."
     }
   ],
   "notes": "Methods (Cell culture and grouping; ELISAs): human LUSC cell lines H520 and SK-MES-1 co-cultured with 20 uM CAFs-EVs vs PBS; NF1, MEK1, pMEK1, ERK1/2, and pERK1/2 protein levels measured by ELISA (Fig. 5F; Results prose says 'in cells' without reporting per-line numbers or p-values). Flagged for Archie verification due to methodological discrepancies elsewhere in the manuscript. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer + EBI OLS4 MONDO/OBI): NF1=UniProtKB:P21359, MEK1/MAP2K1=UniProtKB:Q02750, ERK1/MAPK3=UniProtKB:P27361, ERK2/MAPK1=UniProtKB:P28482, MAPK signaling pathway=REACT:R-HSA-5683057, squamous cell lung carcinoma=MONDO:0005097, human=NCBITaxon:9606, ELISA=OBI:0000661; cell_type_id left null (tumor identity grounded in MONDO:0005097). Claim-only (semantic_triple=null): CAFs-EVs are extracellular vesicles (not a Drug/Protein subject in edge_constraints.yaml) and claim combines multiple molecular readouts. RTX-KG2 check: 0 edges for UniProtKB:P21359|UniProtKB:Q02750 and UniProtKB:P21359|REACT:R-HSA-5683057."
