@@ -5839,3 +5839,4 @@
 | Condliffe et al. (2026) Eur Respir Rev | 42128486 | 6 | 2026-12-28 | pending_6ff539c1, pending_6c7497f2, pending_1afaa5b0, pending_5c878ae7, pending_939ef165, pending_a79c71dc |
 | Sorte G, Cantone M, Bella R et al. (2026) — Int J Mol Sci | 42196405 | 3 | 2026-12-28 | c91befa9, 6ade481f, cb793008 |
 | Zhao Z, Li J, Wu S (2026) — Am J Case Rep | 42030226 | 5 | 2026-12-28 | pending_55e25a28, pending_88f600bc, pending_600edcdb, pending_f6ce63c3, pending_1810bb11 |
+| Hauer et al. (2018) | 29758562 | 2 | 2026-12-28 | pending_857058cd, pending_f8fbe6e6 |
