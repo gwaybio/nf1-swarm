@@ -5687,3 +5687,4 @@
 | Riccardi et al. (2020) Cancers (Basel) | 33066259 | 28 | 2026-12-28 | pending_01d12266, pending_0c9fba2f, pending_32a75d0b, pending_3f070339, pending_41d71b86, pending_4603eb97, pending_5803de2a, pending_607e3bad, pending_688dc20a, pending_7bba6378, pending_8a2fcd5c, pending_8c2ad416, pending_9429803d, pending_96704064, pending_a15d822e, pending_a2b426b4, pending_a9f76b04, pending_ade89532, pending_af19bc20, pending_c3a01223, pending_c64a79d4, pending_d353754c, pending_d44a5e38, pending_d6d47049, pending_d6e49d0c, pending_e87daa2e, pending_ea5ea7c4, pending_f8c973e1 |
 | Swiatek et al. (2021) | 32935226 | 2 | 2026-12-28 | a8218b60, ccc7a75c |
 | Chyrchel et al. (2021) | 33394578 | 2 | 2026-12-28 | 11d21498, b4579fee |
+| Vaubel et al. (2021) Brain Pathol | 32619305 | 4 | 2026-12-28 | pending_83ff52e6, pending_9cc27129, pending_0646fe8d, pending_68061599 |
