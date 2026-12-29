@@ -5537,3 +5537,4 @@
 | Phi et al. (2015) J Korean Neurosurg Soc | 26180607 | 13 | 2026-12-28 | d551c899, c83a6b8f, fb456d7c, 9c3680fd, 1c1193a0, f9c0bbc8, a13b3ad2, 33921451, 6766b647, a1063732, 435e9b24, b0981d4e, c3df816b |
 | Gao L, Song H, Mu K et al. (2015) — Eur J Med Res | 26392076 | 3 | 2026-12-28 | pending_1e4fb978, pending_3a6e1a0c, pending_ab9fc471 |
 | Abdolrahimzadeh et al. (2015) Biomed Res Int | 26451378 | 3 | 2026-12-28 | pending_b38169b7, pending_ee90a9b1, pending_de197e6f |
+| Tzili et al. (2015) Pan Afr Med J | 26405492 | 8 | 2026-12-28 | pending_6495ef45, pending_65b4d94c, pending_a855342d, pending_c1ea4725, pending_7e7f7705, pending_618fbc38, pending_386834d5, pending_51ea22af |
