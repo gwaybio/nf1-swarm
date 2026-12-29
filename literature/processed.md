@@ -5405,3 +5405,4 @@
 | Huang X, Zeng J, Luo Y et al. (2024) — Diagn Pathol | 39054516 | 2 | 2026-12-28 | pending_3e1fbb57, pending_637bb0bc |
 | Darabi et al. (2024) — J Am Coll Surg | 38651727 | 2 | 2026-12-28 | e6c13028, f3451007 |
 | Huang RJ, Huang YS, An N et al. (2024) — ESMO Open | 38981309 | 1 | 2026-12-28 | pending_d032f9f4 |
+| Guerrini-Rousseau et al. (2024) | 39233831 | 3 | 2026-12-28 | 22d6ab72, fedefbc3, 182e8765 |
