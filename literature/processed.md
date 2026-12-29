@@ -5517,3 +5517,4 @@
 | Ouyang H et al. (2014) Oncogene | 24096486 | 3 | 2026-12-28 | 60e5b0c9, 78df4bc3, f42b0b3a |
 | D'Amico et al. (2013) Neurochem Res | 23242790 | 4 | 2026-12-28 | 69e57c1d, 8861fcba, 2f80d63e, 6caace31 |
 | Crona et al. (2014) PLoS One | 24466223 | 5 | 2026-12-28 | ef111dfe, a719cd24, 632815a8, 7be7bff5, c26f94d5 |
+| Carvalho et al. (2014) Acta Neuropathol Commun | 24548782 | 1 | 2026-12-28 | pending_335a18c2 |
