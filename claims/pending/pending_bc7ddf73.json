@@ -14,10 +14,26 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Furthermore, the PD-L1 expression in patients with BRCA1 or NF1 mutations was higher than in those with wild-type (WT) tumors (BRCA1, p = .06; NF1, p = .035) (Figure 2c–d).",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9NZQ7",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005580",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Cohort: 139 histologically confirmed Chinese ESCC patients at the First Hospital of Jilin University (2019-2022) with FFPE tumor tissue and matched blood controls (Patient information, Materials and methods). PD-L1 expression measured as combined positive score (CPS) by anti-PD-L1 22C3 IHC (PD-L1 expression; Results). Continuous comparison by Mann-Whitney U test (Statistical analysis). Exact NF1-mutant group size and per-group CPS medians/ranges are not reported in text (shown in Figure 2d); graded strength 2.",
+  "notes": "Cohort: 139 histologically confirmed Chinese ESCC patients at the First Hospital of Jilin University (2019-2022) with FFPE tumor tissue and matched blood controls (Patient information, Materials and methods). PD-L1 expression measured as combined positive score (CPS) by anti-PD-L1 22C3 IHC (PD-L1 expression; Results). Continuous comparison by Mann-Whitney U test (Statistical analysis). Exact NF1-mutant group size and per-group CPS medians/ranges are not reported in text (shown in Figure 2d); graded strength 2. Grounding (Otto, 2026-12-28; SRI Name Resolver + Node Normalizer via batch_ground_lookup.py, ECO verified via identifier_lookups.py): NF1=NCBIGene:4763 (Gene), PD-L1/CD274=UniProtKB:Q9NZQ7 (Protein; IHC protein expression, normalizes to NCBIGene:29126), ESCC=MONDO:0005580 (Disease), organism_id=NCBITaxon:9606, tissue_id=UBERON:0001043, assay_id=null (compound NGS+IHC assay). Claim-only (semantic_triple: null, DESIGN.md A7): no Biolink predicate in edge_constraints.yaml v2.2 captures a statistical comparison of continuous protein expression between somatic-mutant and wild-type tumors within a cancer cohort. RTX-KG2 (2026-12-28): 0 existing edges for NCBIGene:4763|MONDO:0005580, NCBIGene:4763|NCBIGene:29126, and NCBIGene:4763|UniProtKB:Q9NZQ7.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "esophagus",
+  "tissue_id": "UBERON:0001043",
   "assay": "543-gene targeted next-generation sequencing and PD-L1 22C3 immunohistochemistry"
 }
