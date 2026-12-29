@@ -5439,3 +5439,4 @@
 | Akinjiyan FA et al. (2024) Sci Rep | 38341515 | 4 | 2026-12-28 | a0215959, bfa9f15f, 409f6d61, 1dfdc033 |
 | Kazandjian et al. (2024) — Cancers (Basel) | 38275886 | 1 | 2026-12-28 | 66da5909 |
 | van der Meulen et al. (2024) | 38312227 | 1 | 2026-12-28 | 7a9975fc |
+| Hrudka et al. (2024) Int J Mol Sci | 38542259 | 1 | 2026-12-28 | b3e739e8 |
