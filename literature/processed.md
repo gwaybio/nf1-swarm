@@ -5411,3 +5411,4 @@
 | Matull J et al. (2024) Front Immunol | 38903495 | 2 | 2026-12-28 | 6152b8ad, 598f803b |
 | Bataller et al. (2024) Blood Adv | 38513082 | 2 | 2026-12-28 | 7a89ac44, 078f45ac |
 | Servati et al. (2024) | 38921472 | 1 | 2026-12-28 | d34204ee |
+| Kelety T et al. (2024) — Cancer Med | 38923198 | 8 | 2026-12-28 | f84e4bfb, f2fc9a80, fe86f0a6, 0ad60358, f91b62d1, ef82d041, d9de59f7, 6a8e6c8a |
