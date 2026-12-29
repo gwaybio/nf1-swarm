@@ -8,7 +8,26 @@
   "source_date": "2024-06-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006244",
+      "name": "HER2 positive breast carcinoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231601",
+      "name": "trastuzumab",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +38,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +67,5 @@
   "knowledge_level": "statistical_association",
   "assay": "targeted 425-gene next-generation sequencing (Geneseeq pan-cancer panel) and Cox proportional hazards regression",
   "source_quote": "Moreover, patients with NF1 mutations (p=0.009) and high histological grades (p=0.028) were more likely to experience early relapse.",
-  "notes": "Abstract and Results ('Analysis of the predictive factor for the recurrence-free survival of HER2+/HR- breast cancer', Table 3, Figure 6): n=45 HER2+/HR- breast cancer patients followed for a median of 36 months (15/45 = 33.3% recurred). In Cox regression for RFS (Table 3), NF1 Mutation vs. WT had univariable HR 6.270 (95% CI 2.096-18.758, p=0.001) and multivariable HR 5.965 (95% CI 1.550-22.957, p=0.009), adjusted for pTNM stage, lymph node stage, histological grade, Ki67 index, mutated ATM, and mutated ERBB2; mutated NF1 and histological grade (HR 3.613, p=0.028) emerged as independent prognostic factors for RFS."
+  "notes": "Abstract and Results ('Analysis of the predictive factor for the recurrence-free survival of HER2+/HR- breast cancer', Table 3, Figure 6): n=45 HER2+/HR- breast cancer patients followed for a median of 36 months (15/45 = 33.3% recurred). In Cox regression for RFS (Table 3), NF1 Mutation vs. WT had univariable HR 6.270 (95% CI 2.096-18.758, p=0.001) and multivariable HR 5.965 (95% CI 1.550-22.957, p=0.009), adjusted for pTNM stage, lymph node stage, histological grade, Ki67 index, mutated ATM, and mutated ERBB2; mutated NF1 and histological grade (HR 3.613, p=0.028) emerged as independent prognostic factors for RFS. Grounding (Otto, 2026-12-28; SRI Name Resolver + Node Normalizer + NF1 core cache): NF1=NCBIGene:4763, HER2 positive breast carcinoma=MONDO:0006244 (closest MONDO term for HER2+/HR- breast cancer; DOID:0070778 covers HR-/HER2+ subtype), trastuzumab=CHEBI:231601, Homo sapiens=NCBITaxon:9606; tissue_id left null (tumor specimen represented in MONDO). Claim-only (semantic_triple: null, DESIGN.md A7): measured clinical survival/relapse outcome has no direct Biolink predicate in edge_constraints.yaml. RTX-KG2 edge check (2026-12-28): NCBIGene:4763|MONDO:0006244 (0 matches), CHEBI:231601|MONDO:0006244 (0 matches)."
 }

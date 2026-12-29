@@ -8,7 +8,26 @@
   "source_date": "2024-06-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231601",
+      "name": "trastuzumab",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006244",
+      "name": "HER2 positive breast carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +38,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +67,5 @@
   "knowledge_level": "statistical_association",
   "assay": "targeted 425-gene next-generation sequencing (Geneseeq pan-cancer panel) and chi-square or Fisher's exact test",
   "source_quote": "Consequently, we categorized our cohort into primary trastuzumab-resistant and non-resistant groups based on whether they relapsed within 24 months post-operation, and then compared the gene mutation profiles between these two groups. The analysis indicated significantly higher mutation frequencies of NF1 and ATM in the primary trastuzumab-resistant group compared to the non-resistant group (NF1, 40.0% vs. 5.7%, p=0.016; ATM, 40.0% vs. 2.8%, p=0.006), unlike mutations in PIK3CA or ERBB2, which were associated with trastuzumab resistance in other studies 21-23 (Figure 5a).",
-  "notes": "Results ('Correlation of altered genes with primary trastuzumab resistance in HER2+/HR- breast cancer', Figure 5a) and Table 1: n=45 women with HER2+/HR- breast cancer receiving surgery, adjuvant doxorubicin and paclitaxel, and 1-year standard adjuvant trastuzumab; 10/45 (22.2%) relapsed within 24 months post-operation (primary trastuzumab-resistant; 4/10 = 40.0% NF1-mutated) vs. 35/45 non-resistant (2/35 = 5.7% NF1-mutated). Two-sided chi-square or Fisher's exact test."
+  "notes": "Results ('Correlation of altered genes with primary trastuzumab resistance in HER2+/HR- breast cancer', Figure 5a) and Table 1: n=45 women with HER2+/HR- breast cancer receiving surgery, adjuvant doxorubicin and paclitaxel, and 1-year standard adjuvant trastuzumab; 10/45 (22.2%) relapsed within 24 months post-operation (primary trastuzumab-resistant; 4/10 = 40.0% NF1-mutated) vs. 35/45 non-resistant (2/35 = 5.7% NF1-mutated). Two-sided chi-square or Fisher's exact test. Grounding (Otto, 2026-12-28; SRI Name Resolver + Node Normalizer + NF1 core cache): NF1=NCBIGene:4763, trastuzumab=CHEBI:231601, HER2 positive breast carcinoma=MONDO:0006244 (closest MONDO term for HER2+/HR- breast cancer; DOID:0070778 covers HR-/HER2+ subtype), Homo sapiens=NCBITaxon:9606; tissue_id left null (tumor specimen represented in MONDO). Claim-only (semantic_triple: null, DESIGN.md A7): no Biolink predicate in edge_constraints.yaml cleanly captures somatic gene mutation association with primary drug resistance. RTX-KG2 edge check (2026-12-28): NCBIGene:4763|MONDO:0006244 (0 matches), CHEBI:231601|MONDO:0006244 (0 matches)."
 }

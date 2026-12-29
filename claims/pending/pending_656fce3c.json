@@ -8,7 +8,26 @@
   "source_date": "2024-06-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231601",
+      "name": "trastuzumab",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006244",
+      "name": "HER2 positive breast carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +38,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +67,5 @@
   "knowledge_level": "statistical_association",
   "assay": "targeted 425-gene next-generation sequencing (Geneseeq pan-cancer panel) and binary logistic regression",
   "source_quote": "Subsequently, these three factors, along with others with p-values <0.2 in the univariable analysis, such as TNM stage, mutated FAT1, and mutated POLE, were subjected to the multivariable analysis. The analysis determined that only mutated NF1 (p=0.042) and mutated ATM (p=0.021) were statistically significant (Table 2), suggesting a link between NF1 and ATM mutations and primary trastuzumab resistance in our cohort.",
-  "notes": "Results ('Correlation of altered genes with primary trastuzumab resistance in HER2+/HR- breast cancer') and Table 2 ('Binary logistic regression analysis of factors related to primary trastuzumab resistance'): n=45 HER2+/HR- breast cancer patients (10 primary trastuzumab-resistant, 35 non-resistant). Table 2 reports NF1 Mutation vs. WT univariable estimate 11.000 (95% CI 1.633-74.083, p=0.014) and multivariable estimate 9.004 (95% CI 1.078-75.192, p=0.042), adjusted for TNM stage, lymph node stage, mutated FAT1, mutated ATM, and mutated POLE. Note: Table 2 column headers are labeled 'HR' despite the caption and Methods specifying binary logistic regression (odds ratios)."
+  "notes": "Results ('Correlation of altered genes with primary trastuzumab resistance in HER2+/HR- breast cancer') and Table 2 ('Binary logistic regression analysis of factors related to primary trastuzumab resistance'): n=45 HER2+/HR- breast cancer patients (10 primary trastuzumab-resistant, 35 non-resistant). Table 2 reports NF1 Mutation vs. WT univariable estimate 11.000 (95% CI 1.633-74.083, p=0.014) and multivariable estimate 9.004 (95% CI 1.078-75.192, p=0.042), adjusted for TNM stage, lymph node stage, mutated FAT1, mutated ATM, and mutated POLE. Note: Table 2 column headers are labeled 'HR' despite the caption and Methods specifying binary logistic regression (odds ratios). Grounding (Otto, 2026-12-28; SRI Name Resolver + Node Normalizer + NF1 core cache): NF1=NCBIGene:4763, trastuzumab=CHEBI:231601, HER2 positive breast carcinoma=MONDO:0006244 (closest MONDO term for HER2+/HR- breast cancer; DOID:0070778 covers HR-/HER2+ subtype), Homo sapiens=NCBITaxon:9606; tissue_id left null (tumor specimen represented in MONDO). Claim-only (semantic_triple: null, DESIGN.md A7): no Biolink predicate in edge_constraints.yaml cleanly captures multivariable statistical association between somatic gene mutation and primary drug resistance. RTX-KG2 edge check (2026-12-28): NCBIGene:4763|MONDO:0006244 (0 matches), CHEBI:231601|MONDO:0006244 (0 matches)."
 }
