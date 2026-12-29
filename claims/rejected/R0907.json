@@ -1,6 +1,6 @@
 {
-  "claim_id": null,
-  "pending_id": "3c2ce6da",
+  "claim_id": "R0907",
+  "pending_id": null,
   "resurrected_from": null,
   "claim_text": "In neurofibromatosis type 1 patients with adequate-quality OCT angiography images (43 of 54 eyes), choroidal nodules were observed as areas of low reflectivity in the choriocapillaris layer in 31 of 43 eyes (72.1%).",
   "claim_type": "phenotype_association",
@@ -12,7 +12,7 @@
   "source_year": 2024,
   "source_date": "2024-06-28",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "rejected",
   "related_nodes": [
     {
       "identifier": "MONDO:0018975",
@@ -27,7 +27,7 @@
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "notes": "Single-center retrospective cohort of 54 eyes of 27 NF1 patients (Results; OCTA image quality >=40, 12x12-mm scans on DRI OCT Triton). The Abstract and Discussion also describe these lesions as 'areas showing a flow deficit in the choriocapillaris layer'. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — OCTA imaging appearance/low-reflectivity characterization of choroidal nodules in the choriocapillaris layer has no faithful single Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000610 (Abnormal choroid morphology; nearest HPO parent term for choroidal nodules). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0005336 (capillary layer of choroid / choriocapillaris), assay_id=null (no OBI term for OCTA). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-26), EBI OLS4 HPO/UBERON/ECO (accessed 2026-12-26), RTX-KG2c PloverDB checked 2026-12-26 (0 direct edges for MONDO:0018975|HP:0000610).",
+  "notes": "Single-center retrospective cohort of 54 eyes of 27 NF1 patients (Results; OCTA image quality >=40, 12x12-mm scans on DRI OCT Triton). The Abstract and Discussion also describe these lesions as 'areas showing a flow deficit in the choriocapillaris layer'. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null \u2014 OCTA imaging appearance/low-reflectivity characterization of choroidal nodules in the choriocapillaris layer has no faithful single Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000610 (Abnormal choroid morphology; nearest HPO parent term for choroidal nodules). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0005336 (capillary layer of choroid / choriocapillaris), assay_id=null (no OBI term for OCTA). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-26), EBI OLS4 HPO/UBERON/ECO (accessed 2026-12-26), RTX-KG2c PloverDB checked 2026-12-26 (0 direct edges for MONDO:0018975|HP:0000610).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -44,6 +44,13 @@
       "event": "grounded",
       "date": "2026-12-26",
       "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-29",
+      "agent": "rey",
+      "rejection_class": "structural",
+      "reason": "Archie verification (2026-12-26, issue #6509) found BLOCKED/INCONCLUSIVE due to an unresolvable internal table-vs-text numeric mismatch: Abstract, Results, Table 1, and Discussion report 31/43 (72.1%) eyes with adequate-quality OCTA (43/54 = 79.6%), whereas Table 2 lists 12 eyes as 'No OCTA', leaving 42/54 eyes (77.8%) with OCTA data (31/42 = 73.8%). With no published erratum, the true denominator cannot be verified from the source."
     }
   ],
   "agent_type": "text_mining_agent",
