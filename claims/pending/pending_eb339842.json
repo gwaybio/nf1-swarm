@@ -8,23 +8,81 @@
   "source_date": "2023-10-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002069",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001285",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000252",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001480",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -44,7 +102,13 @@
   "assay": "whole-exome sequencing and Sanger sequencing",
   "variant": {
     "text": "NM_001042492.3:c.4076del",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31249085del",
+    "mane_c_hgvs": "NM_001042492.3:c.4076del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Pro1359LeufsTer19)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
-  "notes": "Full text read from PMC10599538 (PLoS One 2023; Epub 2023-10-25; DOI:10.1371/journal.pone.0293113). PubMed XML erratum check on PMID:37878632: no ErratumIn or CommentsCorrections. Extracted from Table 2 ('Summary of patients with established molecular diagnosis by WES', row #20- M; note stray leading '(' before NP_001035957.1:p.Pro1359LeufsTer19 in source table). Study context: retrospective chart review of 20 pediatric neurogenetic disorder patients (aged 0-17 years; 2 with neurocutaneous disorders) at Dr. Sardjito General Hospital, Yogyakarta, Indonesia (May 2021-February 2023); proband WES on NovaSeq 6000 (xGen Exome Research Panel v2, aligned to GRCh37/hg19, prioritized with EVIDENCE per ACMG/AMP guidelines) at 3Billion, Seoul, Korea (Methods). Results ('Exome sequencing result'): 'All of them are variants that have been published before' and 'We confirmed positive WES results using Sanger sequencing in only 5 of 9 patients, namely patients #1, #9, #16, #19, and #20... The Sanger sequencing of the parents of patients #19 and #20 was negative, so it can be concluded that the variants in these two patients were de novo.' Strength 2 (single case observation, n=1 NF1 patient)."
+  "notes": "Full text read from PMC10599538 (PLoS One 2023; Epub 2023-10-25; DOI:10.1371/journal.pone.0293113). PubMed XML erratum check on PMID:37878632: no ErratumIn or CommentsCorrections. Extracted from Table 2 ('Summary of patients with established molecular diagnosis by WES', row #20- M; note stray leading '(' before NP_001035957.1:p.Pro1359LeufsTer19 in source table). Study context: retrospective chart review of 20 pediatric neurogenetic disorder patients (aged 0-17 years; 2 with neurocutaneous disorders) at Dr. Sardjito General Hospital, Yogyakarta, Indonesia (May 2021-February 2023); proband WES on NovaSeq 6000 (xGen Exome Research Panel v2, aligned to GRCh37/hg19, prioritized with EVIDENCE per ACMG/AMP guidelines) at 3Billion, Seoul, Korea (Methods). Results ('Exome sequencing result'): 'All of them are variants that have been published before' and 'We confirmed positive WES results using Sanger sequencing in only 5 of 9 patients, namely patients #1, #9, #16, #19, and #20... The Sanger sequencing of the parents of patients #19 and #20 was negative, so it can be concluded that the variants in these two patients were de novo.' Strength 2 (single case observation, n=1 NF1 patient). | Otto (2026-12-28): Grounded via nf1_core_cache, SRI Name Resolver & Node Normalizer (NCBITaxon:9606), and VariantValidator 4.0.1.dev7+gbdab9c72f (GRCh38 NC_000017.11:g.31249085del; MANE Select NM_001042492.3:c.4076del / NP_001035957.1:p.(Pro1359LeufsTer19)). Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (OMIM:162200). Phenotypes: HP:0002069 (Bilateral tonic-clonic seizure), HP:0001285 (Spastic tetraparesis), HP:0000252 (Microcephaly; Node Normalizer maps to MONDO:0001149, retained HP:0000252 as Phenotype), HP:0000957 (Cafe-au-lait spot), HP:0001480 (Freckling), HP:0009737 (Lisch nodules), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606; assay_id=null (compound WES + Sanger). ECO:0000180 verified via identifier_lookups.py. RTX-KG2 edge check (NCBIGene:4763|MONDO:0018975): 0 matches returned (empty response; may reflect lookup/endpoint limitation rather than absence)."
 }
