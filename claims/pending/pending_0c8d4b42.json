@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "At final pathologic examination of the surgically removed lesion, a malignant peripheral nerve sheath tumor of the pericardium with areas of chondrosarcomatous and angiosarcomatous differentiation was diagnosed.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1). Patient context from Case Report paragraph 1: \"A 25-y-old woman with known neurofibromatosis type 1 came to the emergency room complaining of palpitations and chest pain\" and \"a large anterior mediastinal mass was demonstrated by cardiac ultrasound\".",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1). Patient context from Case Report paragraph 1: \"A 25-y-old woman with known neurofibromatosis type 1 came to the emergency room complaining of palpitations and chest pain\" and \"a large anterior mediastinal mass was demonstrated by cardiac ultrasound\". | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null — single-patient clinicopathologic case observation of pericardial MPNST with heterologous chondrosarcomatous and angiosarcomatous differentiation; a bare NF1->MPNST HAS_PHENOTYPE triple would drop the pericardial site and heterologous differentiation context). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor); chondrosarcomatous and angiosarcomatous differentiation are histologic features within the MPNST rather than separate diagnoses. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002407 (pericardium); assay_id left null (no single exact OBI term for surgical pathologic examination). Sources: SRI Name Resolver & Node Normalizer (checked 2026-12-28 via batch_ground_lookup.py), OLS4 (MONDO, HPO, UBERON, ECO via identifier_lookups.py 2026-12-28), NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-28 (0 direct edges for MONDO:0018975|MONDO:0017827 and MONDO:0018975|HP:0100697).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "pericardium",
+  "tissue_id": "UBERON:0002407",
   "assay": "pathologic examination"
 }

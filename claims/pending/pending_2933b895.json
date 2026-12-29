@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "18F-FDG PET/CT revealed a radiotracer-avid anterior mediastinal mass having an SUVmax of 4.3 and demonstrating a hypoactive center.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1). Patient context from Abstract/Case Report: \"A 25-y-old woman with known neurofibromatosis type 1\"; final pathology confirmed pericardial MPNST. Case Report paragraph 2 also reports \"The tumor-to-liver ratio was measured at 2.85\" and \"No distant active lesion was detected\", and Discussion notes both Warbey et al. (SUVmax cutoff 3.5) and Salamon et al. (tumor-to-liver ratio > 2.6) criteria were met.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:49130",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1). Patient context from Abstract/Case Report: \"A 25-y-old woman with known neurofibromatosis type 1\"; final pathology confirmed pericardial MPNST. Case Report paragraph 2 also reports \"The tumor-to-liver ratio was measured at 2.85\" and \"No distant active lesion was detected\", and Discussion notes both Warbey et al. (SUVmax cutoff 3.5) and Salamon et al. (tumor-to-liver ratio > 2.6) criteria were met. | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null — measured diagnostic imaging outcome showing 18F-FDG PET/CT avidity with SUVmax 4.3 and hypoactive center has no faithful Biolink predicate per DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), CHEBI:49130 (Fludeoxyglucose (18F)). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002407 (pericardium); assay_id left null (hybrid 18F-FDG PET/CT has no single combined OBI term). Sources: SRI Name Resolver & Node Normalizer (checked 2026-12-28 via batch_ground_lookup.py), OLS4 (MONDO, UBERON, ECO via identifier_lookups.py 2026-12-28), NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-28 (0 direct edges for MONDO:0018975|MONDO:0017827).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "pericardium",
+  "tissue_id": "UBERON:0002407",
   "assay": "18F-FDG PET/CT"
 }
