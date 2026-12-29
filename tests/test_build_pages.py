@@ -46,6 +46,11 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert 'href="game.html"' in landing_html
     assert 'href="graph.html"' in landing_html
     assert 'href="chat.html"' in landing_html
+    assert 'id="startQuestBtn"' in landing_html
+    assert 'id="questModal"' in landing_html
+    assert "Do you want to explore the knowledge?" in landing_html
+    assert "Do you want to contribute to the knowledge?" in landing_html
+    assert "Do you want to learn more?" in landing_html
     assert "BORING CHAT" in landing_html
     assert "3D GRAPH EXPLORER" in landing_html
     assert "https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q" in landing_html

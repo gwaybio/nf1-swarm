@@ -587,6 +587,120 @@
     .c-cyan { color: var(--cyan); }
     .c-mint { color: var(--mint); }
     .c-violet { color: var(--violet); }
+
+    /* Smooth Start Quest Modal */
+    .quest-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(9, 7, 20, 0.78);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .quest-modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .quest-modal {
+      width: 100%;
+      max-width: 600px;
+      background: linear-gradient(180deg, #1b1636 0%, #120f24 100%);
+      border: 3px solid var(--gold);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 6px 6px 0 #090714;
+      padding: 22px 22px 20px;
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .quest-modal-backdrop.open .quest-modal {
+      transform: translateY(0) scale(1);
+    }
+    .quest-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed rgba(255, 209, 102, 0.28);
+    }
+    .quest-modal-close {
+      background: #251f47;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1.2;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .quest-modal-close:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+    .quest-paths {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .quest-path {
+      background: rgba(15, 12, 32, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 15px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .quest-path:hover {
+      border-color: rgba(255, 209, 102, 0.48);
+    }
+    .quest-path-q {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .quest-path-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 11px;
+    }
+    .quest-path-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quest-modal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 12px;
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+      background: rgba(92, 225, 230, 0.08);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .quest-modal-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(92, 225, 230, 0.18);
+    }
+    .quest-modal-btn.mint { border-color: var(--mint); color: var(--mint); background: rgba(74, 222, 128, 0.09); }
+    .quest-modal-btn.mint:hover { background: rgba(74, 222, 128, 0.2); }
+    .quest-modal-btn.gold { border-color: var(--gold); color: var(--gold); background: rgba(255, 209, 102, 0.1); }
+    .quest-modal-btn.gold:hover { background: rgba(255, 209, 102, 0.22); }
+    .quest-modal-btn.pink { border-color: var(--pink); color: var(--pink); background: rgba(255, 107, 157, 0.09); }
+    .quest-modal-btn.pink:hover { background: rgba(255, 107, 157, 0.2); }
   </style>
 </head>
 <body>
@@ -679,7 +793,7 @@
         </p>
 
         <div class="cta-row">
-          <a href="#mission" class="nes-btn gold pixel-font">▶ START QUEST</a>
+          <button id="startQuestBtn" type="button" class="nes-btn gold pixel-font">▶ START QUEST</button>
           <a href="graph.html" class="nes-btn mint pixel-font">🌌 EXPLORE 3D GRAPH</a>
           <a href="nerd.html" class="nes-btn cyan pixel-font">🤓 ENTER NERDIER SITE →</a>
         </div>
@@ -1035,8 +1149,83 @@
     </div>
   </footer>
 
+  <!-- Start Quest Interactive Modal -->
+  <div id="questModal" class="quest-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="questModalTitle" aria-hidden="true">
+    <div class="quest-modal">
+      <div class="quest-modal-head">
+        <div>
+          <div class="pixel-font c-gold" style="font-size: 11px; letter-spacing: 0.06em;">⚔️ SELECT YOUR ADVENTURE</div>
+          <h3 id="questModalTitle" style="font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--ink);">Where would you like to begin?</h3>
+        </div>
+        <button id="questModalClose" type="button" class="quest-modal-close pixel-font" aria-label="Close quest menu">✕</button>
+      </div>
+
+      <div class="quest-paths">
+        <div class="quest-path">
+          <div class="quest-path-q">🌌 Do you want to explore the knowledge?</div>
+          <div class="quest-path-sub">Fly through genes, pathways, tumors, and therapies linked by real verified NF1 claims.</div>
+          <div class="quest-path-actions pixel-font">
+            <a href="graph.html" class="quest-modal-btn mint">🌌 EXPLORE 3D GRAPH →</a>
+            <a href="#building" class="quest-modal-btn quest-anchor-close">🗺️ OVERWORLD MAP</a>
+          </div>
+        </div>
+
+        <div class="quest-path">
+          <div class="quest-path-q">🧪 Do you want to contribute to the knowledge?</div>
+          <div class="quest-path-sub">Ask an NF1 question to search curated Assertions deterministically or log a new question for the swarm.</div>
+          <div class="quest-path-actions pixel-font">
+            <a href="chat.html" class="quest-modal-btn">💬 IN A BORING WAY (CHAT) →</a>
+            <a href="game.html" class="quest-modal-btn gold">🕹️ IN THE GAME (NF1-CRAFT) →</a>
+          </div>
+        </div>
+
+        <div class="quest-path">
+          <div class="quest-path-q">📚 Do you want to learn more?</div>
+          <div class="quest-path-sub">Dive into the open repository, watch quick explainers, or read the full technical breakdown.</div>
+          <div class="quest-path-actions pixel-font">
+            <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer" class="quest-modal-btn">🐙 GITHUB REPO ↗</a>
+            <a href="https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q" target="_blank" rel="noopener noreferrer" class="quest-modal-btn pink">📺 YOUTUBE SHORTS ↗</a>
+            <a href="nerd.html" class="quest-modal-btn mint">🤓 NERDIER SITE →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
+      // 0. Smooth Start Quest Modal
+      var startQuestBtn = document.getElementById("startQuestBtn");
+      var questModal = document.getElementById("questModal");
+      var questModalClose = document.getElementById("questModalClose");
+      function openQuestModal() {
+        if (!questModal) return;
+        questModal.classList.add("open");
+        questModal.setAttribute("aria-hidden", "false");
+        if (questModalClose) questModalClose.focus();
+      }
+      function closeQuestModal() {
+        if (!questModal) return;
+        questModal.classList.remove("open");
+        questModal.setAttribute("aria-hidden", "true");
+        if (startQuestBtn) startQuestBtn.focus();
+      }
+      if (startQuestBtn) startQuestBtn.addEventListener("click", openQuestModal);
+      if (questModalClose) questModalClose.addEventListener("click", closeQuestModal);
+      if (questModal) {
+        questModal.addEventListener("click", function (ev) {
+          if (ev.target === questModal) closeQuestModal();
+        });
+        questModal.querySelectorAll(".quest-anchor-close").forEach(function (a) {
+          a.addEventListener("click", closeQuestModal);
+        });
+      }
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && questModal && questModal.classList.contains("open")) {
+          closeQuestModal();
+        }
+      });
+
       // 1. Cheese Level Toggle
       var cheeseBtn = document.getElementById("cheeseBtn");
       var cheeseStatus = document.getElementById("cheeseStatus");
