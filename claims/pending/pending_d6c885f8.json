@@ -13,11 +13,43 @@
   "source_date": "2024-03-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0035540",
+      "name": "pheochromocytoma-paraganglioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "name": "pheochromocytoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "name": "paraganglioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pheochromocytoma-paraganglioma",
+    "object_id": "MONDO:0035540",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "source_quote": "Somatic HRAS (57.6%), FGFR1 (9.5%), EPAS1 (9.0%), and VHL (7.4%) were most common in Asian patients, whereas NF1 (36.5%), HRAS (19.8%), VHL (12.0%), RET (10.9%), and EPAS1 (10.4%) were most frequently affected by somatic PVs in European patients.",
-  "notes": "Retrospective compilation of 2,162 PPGL patients from 67 published studies (2010-2023; 877 European, 757 Asian). Results section \"Distributions of Genes With PVs Between Sexes and Patient Origin\" (Fig. 2E). Discussion also notes that European patients more often presented with somatic NF1 pathogenic variants than Asian patients; ascertainment and genetic testing differences across regions are noted as study limitations.",
+  "notes": "Retrospective compilation of 2,162 PPGL patients from 67 published studies (2010-2023; 877 European, 757 Asian). Results section \"Distributions of Genes With PVs Between Sexes and Patient Origin\" (Fig. 2E). Discussion also notes that European patients more often presented with somatic NF1 pathogenic variants than Asian patients; ascertainment and genetic testing differences across regions are noted as study limitations. | Grounded by Otto (2026-12-28): semantic_triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0035540 (pheochromocytoma-paraganglioma), result_polarity=positive. Additional HAS_OBJECT nodes: MONDO:0008233 (pheochromocytoma; verified canonical via SRI Name Resolver + Node Normalizer — note nf1_core_cache MONDO:0004975 normalizes to Alzheimer disease) and MONDO:0000448 (paraganglioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB check: 0 matches for NCBIGene:4763|MONDO:0035540, NCBIGene:4763|MONDO:0008233, and NCBIGene:4763|MONDO:0000448. Sources (accessed 2026-12-28): SRI Name Resolver, SRI Node Normalizer, NCBI Gene/Taxonomy, MONDO, ECO, RTX-KG2c PloverDB (scripts/batch_ground_lookup.py); specs edge_constraints.yaml v2.2, claim_contract.yaml.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +58,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
