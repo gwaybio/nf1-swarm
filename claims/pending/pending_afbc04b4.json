@@ -7,7 +7,44 @@
   "source_year": 2023,
   "source_date": "2023-10-26",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0017827",
+      "label": "Disease",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0016757",
+      "label": "Disease",
+      "name": "malignant triton tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "UniProtKB:P08670",
+      "label": "Protein",
+      "name": "Vimentin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "UniProtKB:P62736",
+      "label": "Protein",
+      "name": "Actin, aortic smooth muscle",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "UniProtKB:P17661",
+      "label": "Protein",
+      "name": "Desmin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "UniProtKB:P15941",
+      "label": "Protein",
+      "name": "Mucin-1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,10 +55,15 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,7 +72,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "afbc04b4",
   "claim_text": "In a single-institution series of 8 primary craniospinal MPNST cases, immunohistochemistry was positive for S100 in 5/8 (62.5%), vimentin in 4/8 (50%), SMA in 2/8 (25%), desmin in 1/8 (12.5%), and EMA in 1/8 (12.5%), with 1 case showing malignant Triton tumor histology and loss of H3K27me3 expression.",
@@ -43,5 +85,5 @@
   "organism": "human",
   "tissue": "craniospinal axis",
   "assay": "immunohistochemistry",
-  "notes": "Results (Pathology findings, Fig. 2e-g): MTT case (Case 5, prior RT for Hodgkin lymphoma) showed focal rhabdomyoblastic differentiation, focal desmin/myogenin expression, and H3K27me3 loss."
+  "notes": "Results (Pathology findings, Fig. 2e-g): MTT case (Case 5, prior RT for Hodgkin lymphoma) showed focal rhabdomyoblastic differentiation, focal desmin/myogenin expression, and H3K27me3 loss. | Grounded by Otto (2026-12-29): claim-only (semantic_triple: null per DESIGN.md A7 — descriptive multi-marker IHC immunophenotype profile and 1 malignant Triton tumor case with H3K27me3 loss; no single Biolink predicate in edge_constraints.yaml v2.2 fits cleanly). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0016757 (malignant triton tumor), UniProtKB:P08670 (Vimentin), UniProtKB:P62736 (Actin, aortic smooth muscle / SMA), UniProtKB:P17661 (Desmin), UniProtKB:P15941 (Mucin-1 / EMA). S100 (polyclonal S100 protein family IHC marker; ambiguous isoform) and H3K27me3 (histone post-translational modification) are intentionally not mapped to single gene/protein CURIEs. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (craniospinal axis spans intracranial and spinal compartments), assay_id=OBI:0001986 (immunohistochemistry), ECO:0000180 verified. RTX-KG2c check: N/A (multi-entity descriptive IHC profile). Sources (accessed 2026-12-29): SRI Name Resolver & SRI Node Normalizer, scripts/batch_ground_lookup.py, scripts/identifier_lookups.py, edge_constraints.yaml v2.2."
 }
