@@ -6013,3 +6013,4 @@
 | Yoo et al. (2015) BMC Cancer | 25885855 | 2 | 2026-12-29 | c0be2af7, 7f42941f |
 | Bender JD et al. (2024) JACC CardioOncol | 39479314 | 6 | 2026-12-29 | 061adca8, f33536f6, 3c8729f7, b3b24ccf, 52e1c27e, d8149436 |
 | Friedland R et al. (2024) | 38772345 | 11 | 2026-12-29 | 3506aae2, 5dc60008, 6038efca, 3b0a2ab0, 47f800f0, 45fa259e, 4a0ad674, 71c629cc, d88c87e0, c568f3b7, 522ab399 |
+| Goto T, Kibe Y, Oishi T et al. (2025) | 40255822 | 5 | 2026-12-29 | 31fc0c43, d7782a81, 18457f54, cd5a4d67, 2e152764 |
