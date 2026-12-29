@@ -5876,3 +5876,4 @@
 | Tippner et al. (2025) | 41247561 | 12 | 2026-12-28 | abe91e10, eddb84b8, 36e03d58, 06aa1f9b, a4487bd1, b00d4532, 12548265, 5cfc90db, ccd182d9, a0d978ba, e620eb0f, 749fc868 |
 | Duval CJ, Bottone S, Schaffner-Reckinger E, Abankwa DK (2025) Biochem J | 41248180 | 13 | 2026-12-28 | 8c0087e4, ea4194f5, 935525e3, 57d1e85d, d2fa10e0, 0df25de0, 798de31d, b629977e, 8f729167, b041ac89, 0e65cfa1, acd2bc11, 09a19f54 |
 | Li et al. (2025) | 40979205 | 4 | 2026-12-28 | f9b94b39, 1db6150b, 90339d1f, 76c91095 |
+| Elsner Pacheco & Lou (2025) | 40812791 | 21 | 2026-12-28 | c6010b31, e3b3a50f, 71e89a61, 58cd970f, 35e86467, cc63a857, 62f4c058, e0c15cc6, 907b6185, f224bb1c, f22e479e, 83be0c3c, a1119069, 8377a366, 01145a74, f5f96f8d, b4375444, f7fee9a8, cd669d93, 09312e81, 149a9ef6 |
