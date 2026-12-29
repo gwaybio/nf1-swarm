@@ -13,13 +13,36 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Familial syndromes were diagnosed in 5 (9%) patients. Two had typical clinical features of NF-1.",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Pheochromocytoma",
+    "object_id": "HP:0002666",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -35,12 +58,17 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Cohort denominator and setting from Results (p. 184): 'Fifty-four patients with phaeochromocytoma were seen between 1980 and 2009... All were black: 51 from South Africa, 2 from Botswana and 1 from the Democratic Republic of Congo' (Endocrine Unit, Chris Hani Baragwanath Hospital; biochemically and histopathologically confirmed except 1 autopsy case). Authors note in Discussion (p. 187): 'Our 5 patients identified with familial syndromes are probably an underestimate of the number of patients with genetic disorders, as selective genetic testing has only recently become available to us.' Full text obtained from CC-BY SciELO South Africa archive (legacy SAMJ Unpaywall URL returned a database connection error).",
+  "notes": "Cohort denominator and setting from Results (p. 184): 'Fifty-four patients with phaeochromocytoma were seen between 1980 and 2009... All were black: 51 from South Africa, 2 from Botswana and 1 from the Democratic Republic of Congo' (Endocrine Unit, Chris Hani Baragwanath Hospital; biochemically and histopathologically confirmed except 1 autopsy case). Authors note in Discussion (p. 187): 'Our 5 patients identified with familial syndromes are probably an underestimate of the number of patients with genetic disorders, as selective genetic testing has only recently become available to us.' Full text obtained from CC-BY SciELO South Africa archive (legacy SAMJ Unpaywall URL returned a database connection error). | Grounded by Otto (2026-12-28): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0002666 (Pheochromocytoma; result_polarity=positive, biolink:has_phenotype); also linked MONDO:0008233 (Disease, pheochromocytoma; SRI Node Normalizer canonical ID for HP:0002666). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (composite retrospective record review, biochemical/histopathological confirmation, and clinical diagnosis); ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-28): 0 direct edges for MONDO:0018975|HP:0002666 and MONDO:0018975|MONDO:0008233. Sources (2026-12-28): SRI Node Normalizer & RTX-KG2c PloverDB via scripts/batch_ground_lookup.py, scripts/identifier_lookups.py (ECO/NCBI Taxonomy), edge_constraints.yaml v2.2.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
