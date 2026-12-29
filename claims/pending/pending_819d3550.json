@@ -7,7 +7,18 @@
   "source_year": 2021,
   "source_date": "2021-12-22",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,16 +30,21 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001133",
   "genotype": "Nf1Prx1-/- (Prx1-Cre; Nf1flox/flox on C57BL/6 background)",
   "genotype_id": null,
   "construct": null,
@@ -43,5 +59,5 @@
   "source_quote": "B6 and NF1 cardiac muscle showed similar spectral shapes and the same mean normalized intensity across almost all wavelengths for both AF and DR (p>0.05) [Figs. 3(c) and 3(g)]. This similarity resulted in overlapping PC score clusters [Figs. 3(d) and 3(h)] and poor QDC classification performance with ROC-AUCs of 0.67 and 0.63 for AF and DR, respectively.",
   "tissue": "cardiac muscle",
   "assay": "fiber-optic autofluorescence (AF) and diffuse reflectance (DR) spectroscopy with PCA and fivefold cross-validated quadratic discriminant classifier (QDC)",
-  "notes": "Negative control tissue (Results: \"Cardiac tissue was included as a negative control as the Prx1 promoter does not allow for expression in the heart\"); measured on lateral edge of left and right ventricles after sternotomy in 10-week-old Nf1Prx1-/- vs B6 mice (n = 5/group; Fig. 3c-d, g-h)."
+  "notes": "Negative control tissue (Results: \"Cardiac tissue was included as a negative control as the Prx1 promoter does not allow for expression in the heart\"); measured on lateral edge of left and right ventricles after sternotomy in 10-week-old Nf1Prx1-/- vs B6 mice (n = 5/group; Fig. 3c-d, g-h). | Grounded by Otto (2026-12-28): Claim-only (semantic_triple: null per DESIGN.md A7 -- negative-control null statistical finding in cardiac muscle AF/DR spectroscopy and PCA-QDC classification). Related nodes (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001133 (cardiac muscle tissue), genotype_id and assay_id left null (compound conditional genotype without explicit allele designation in text; composite AF/DR spectroscopy + PCA-QDC assay), ECO:0000179 verified. RTX-KG2c: no direct edge applicable. Sources (2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2), ECO/UBERON/NCBI Taxonomy (via scripts/identifier_lookups.py & batch_ground_lookup.py), RTX-KG2c PloverDB."
 }

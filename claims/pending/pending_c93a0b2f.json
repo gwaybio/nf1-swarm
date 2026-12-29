@@ -7,7 +7,18 @@
   "source_year": 2021,
   "source_date": "2021-12-22",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,16 +30,21 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001377",
   "genotype": "Nf1Prx1-/- (Prx1-Cre; Nf1flox/flox on C57BL/6 background)",
   "genotype_id": null,
   "construct": null,
@@ -43,5 +59,5 @@
   "source_quote": "NF1 DR spectra showed a more pronounced absorption feature between 500 and 600 nm, whereas both mouse groups showed different means across the entire wavelength range (p<0.05). Both AF and DR demonstrated strong quadriceps separability as indicated by distinct PC score clustering [Figs. 3(b) and, 3(f)] and QDC classifier AUC’s of 0.99 and 0.97, respectively.",
   "tissue": "quadriceps muscle",
   "assay": "fiber-optic diffuse reflectance (DR) spectroscopy (tungsten-halogen source, 450-900 nm) with PCA and fivefold cross-validated quadratic discriminant classifier (QDC)",
-  "notes": "In situ post-euthanasia triplicate measurements per hind-limb quadriceps in 10-week-old Nf1Prx1-/- (n = 5) vs C57BL/6 (B6, n = 5) mice; DR spectra windowed to 450-900 nm (Materials and Methods: In-Vivo Measurements, Optical Data Preprocessing; Fig. 3e-f)."
+  "notes": "In situ post-euthanasia triplicate measurements per hind-limb quadriceps in 10-week-old Nf1Prx1-/- (n = 5) vs C57BL/6 (B6, n = 5) mice; DR spectra windowed to 450-900 nm (Materials and Methods: In-Vivo Measurements, Optical Data Preprocessing; Fig. 3e-f). | Grounded by Otto (2026-12-28): Claim-only (semantic_triple: null per DESIGN.md A7 -- in situ diffuse reflectance spectral absorption feature and PCA-QDC ROC-AUC measurement in mouse quadriceps; no Biolink predicate in edge_constraints.yaml v2.2 captures spectral classification performance). Related nodes (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001377 (quadriceps femoris), genotype_id and assay_id left null (compound conditional genotype without explicit allele designation in text; composite DR spectroscopy + PCA-QDC assay), ECO:0000179 verified. RTX-KG2c: no direct edge applicable. Sources (2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2), ECO/UBERON/NCBI Taxonomy (via scripts/identifier_lookups.py & batch_ground_lookup.py), RTX-KG2c PloverDB."
 }
