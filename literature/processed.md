@@ -5511,3 +5511,4 @@
 | Hsueh YP (2012) — J Biomed Sci | 22449146 | 17 | 2026-12-28 | b477e101, 2215f663, 2831acea, 28a2f10e, 4da79e32, 2f1d16c0, 7171d88e, 39e3daa6, 37104a06, 5f887aac, 20ea6d4c, 629a6897, 0569278e, d7ae8891, c4f1bf6d, db05d022, 0c4a532b |
 | Raabe et al. (2013) Clin Cancer Res | 23881924 | 2 | 2026-12-28 | 174c85e2, eee6c102 |
 | Schilter et al. (2013) Clin Genet | 23701296 | 1 | 2026-12-28 | 27df781f |
+| Musella A, Palaia I, Domenici L et al. (2013) — Case Rep Obstet Gynecol | 24167749 | 2 | 2026-12-28 | pending_18fad622, pending_fb560169 |
