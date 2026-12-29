@@ -31,6 +31,7 @@ DEFAULT_TEMPLATE = REPO_ROOT / "site" / "template.html"
 DEFAULT_LANDING_TEMPLATE = REPO_ROOT / "site" / "landing.html"
 DEFAULT_GAME_TEMPLATE = REPO_ROOT / "site" / "game.html"
 DEFAULT_GRAPH_TEMPLATE = REPO_ROOT / "site" / "graph.html"
+DEFAULT_CHAT_TEMPLATE = REPO_ROOT / "site" / "chat.html"
 DEFAULT_ASSETS = REPO_ROOT / "site" / "assets"
 DEFAULT_OUTPUT = REPO_ROOT / "_site"
 DEFAULT_REPO = "gwaybio/nf1-swarm"
@@ -1364,6 +1365,63 @@ def collect_assertion_board_data(
     }
 
 
+def collect_assertions_data(
+    source_root: Path,
+    repo_url: str,
+) -> dict[str, object]:
+    """Export all curated Assertions from assertions/accepted/*/*.json for client search."""
+    verdict_order = ("established", "supported", "conflicting", "refuted", "insufficient")
+    by_verdict: dict[str, int] = {v: 0 for v in verdict_order}
+    items: list[dict[str, object]] = []
+
+    acc_root = source_root / "assertions" / "accepted"
+    if acc_root.is_dir():
+        for verdict in verdict_order:
+            vdir = acc_root / verdict
+            if not vdir.is_dir():
+                continue
+            for fpath in sorted(vdir.glob("A*.json")):
+                try:
+                    data = json.loads(fpath.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if not isinstance(data, dict):
+                    continue
+                by_verdict[verdict] += 1
+                aid = str(data.get("assertion_id") or fpath.stem)
+                arg = data.get("argument") or []
+                claim_ids: list[str] = []
+                seen_cids: set[str] = set()
+                for entry in arg:
+                    if not isinstance(entry, dict):
+                        continue
+                    cid = str(entry.get("claim_id") or "").strip()
+                    if cid and cid not in seen_cids:
+                        seen_cids.add(cid)
+                        claim_ids.append(cid)
+                items.append(
+                    {
+                        "id": aid,
+                        "question": str(data.get("question") or "").strip(),
+                        "verdict": verdict,
+                        "statement": str(data.get("statement") or "").strip(),
+                        "scope": str(data.get("scope") or "").strip(),
+                        "still_open": str(data.get("still_open") or "").strip(),
+                        "independent_study_count": int(data.get("independent_study_count") or 0),
+                        "claim_ids": claim_ids,
+                        "url": f"{repo_url}/blob/main/assertions/accepted/{verdict}/{fpath.name}",
+                    }
+                )
+
+    return {
+        "meta": {
+            "total": len(items),
+            "by_verdict": by_verdict,
+        },
+        "assertions": items,
+    }
+
+
 def build_site(
     *,
     readme_path: Path = DEFAULT_README,
@@ -1371,6 +1429,7 @@ def build_site(
     landing_template_path: Path | None = DEFAULT_LANDING_TEMPLATE,
     game_template_path: Path | None = DEFAULT_GAME_TEMPLATE,
     graph_template_path: Path | None = DEFAULT_GRAPH_TEMPLATE,
+    chat_template_path: Path | None = DEFAULT_CHAT_TEMPLATE,
     assets_dir: Path = DEFAULT_ASSETS,
     output_dir: Path = DEFAULT_OUTPUT,
     repo: str = DEFAULT_REPO,
@@ -1443,6 +1502,14 @@ def build_site(
         shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    # Export live curated Assertions JSON for client-side search (game.html & chat.html)
+    assertions_data = collect_assertions_data(source_root, repo_url)
+    (output_dir / "assertions_data.json").write_text(
+        json.dumps(assertions_data, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    assertion_count_str = f"{assertions_data['meta']['total']:,}"
+
     # Write index.html (lofi 8-bit landing) + nerd.html (full README mirror) + .nojekyll
     index_path = output_dir / "index.html"
     nerd_path = output_dir / "nerd.html"
@@ -1457,7 +1524,10 @@ def build_site(
             "{{OG_IMAGE_URL}}": html.escape(og_image_url, quote=True),
             "{{FAVICON_DATA_URI}}": make_favicon_data_uri(),
             "{{REPO_URL}}": html.escape(repo_url, quote=True),
+            "{{REPO}}": html.escape(repo, quote=True),
             "{{ACCEPTED_CLAIMS}}": html.escape(landing_stats["accepted_claims"], quote=False),
+            "{{CLAIM_COUNT}}": html.escape(landing_stats["accepted_claims"], quote=False),
+            "{{ASSERTION_COUNT}}": html.escape(assertion_count_str, quote=False),
             "{{PAPERS_PROCESSED}}": html.escape(landing_stats["papers_processed"], quote=False),
             "{{PAPERS_PCT}}": html.escape(landing_stats["papers_pct"], quote=True),
             "{{PAPERS_LEVEL}}": html.escape(landing_stats["papers_level"], quote=False),
@@ -1487,6 +1557,11 @@ def build_site(
             for placeholder, value in landing_replacements.items():
                 graph_html = graph_html.replace(placeholder, value)
             (output_dir / "graph.html").write_text(graph_html, encoding="utf-8")
+        if chat_template_path is not None and Path(chat_template_path).is_file():
+            chat_html = Path(chat_template_path).read_text(encoding="utf-8")
+            for placeholder, value in landing_replacements.items():
+                chat_html = chat_html.replace(placeholder, value)
+            (output_dir / "chat.html").write_text(chat_html, encoding="utf-8")
     else:
         index_path.write_text(rendered_html, encoding="utf-8")
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")

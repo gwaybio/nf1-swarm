@@ -45,6 +45,8 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert 'href="nerd.html"' in landing_html
     assert 'href="game.html"' in landing_html
     assert 'href="graph.html"' in landing_html
+    assert 'href="chat.html"' in landing_html
+    assert "BORING CHAT" in landing_html
     assert "3D GRAPH EXPLORER" in landing_html
     assert "https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q" in landing_html
     assert "8-BIT DEMO CARTRIDGE" in landing_html
@@ -86,9 +88,52 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "{{" not in game_html
     assert "}}" not in game_html
     assert 'href="./"' in game_html
+    assert 'href="chat.html"' in game_html
+    assert 'fetch("assertions_data.json")' in game_html
+    assert "template=question.yml" in game_html
     assert 'id="creditName"' in game_html
     assert 'id="creditCreds"' in game_html
     assert "Thank you for your service" in game_html
+
+    # Curated Assertions JSON export (assertions_data.json) + Boring Chat (chat.html) checks
+    assertions_data_path = out / "assertions_data.json"
+    assert assertions_data_path.is_file()
+    adata = _json.loads(assertions_data_path.read_text(encoding="utf-8"))
+    assert "meta" in adata and "assertions" in adata
+    assert adata["meta"]["total"] == len(adata["assertions"])
+    assert adata["meta"]["total"] > 0
+    assert isinstance(adata["meta"]["by_verdict"], dict)
+    sample_a = adata["assertions"][0]
+    for key in (
+        "id",
+        "question",
+        "verdict",
+        "statement",
+        "scope",
+        "still_open",
+        "independent_study_count",
+        "claim_ids",
+        "url",
+    ):
+        assert key in sample_a
+    assert sample_a["url"] == (
+        f"https://github.com/gwaybio/nf1-swarm/blob/main/assertions/accepted/"
+        f"{sample_a['verdict']}/{sample_a['id']}.json"
+    )
+
+    chat_path = out / "chat.html"
+    assert chat_path.is_file()
+    chat_html = chat_path.read_text(encoding="utf-8")
+    assert "{{" not in chat_html
+    assert "}}" not in chat_html
+    assert "https://cdn." not in chat_html
+    assert 'href="./"' in chat_html
+    assert 'href="game.html"' in chat_html
+    assert 'href="graph.html"' in chat_html
+    assert 'href="nerd.html"' in chat_html
+    assert 'fetch("assertions_data.json")' in chat_html
+    assert "template=question.yml" in chat_html
+    assert "Just the science. No Minecraft, no chiptune." in chat_html
 
     # Nerdier README-mirror page (nerd.html) checks
     html_text = nerd_path.read_text(encoding="utf-8")

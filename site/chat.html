@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nf1-swarm — Boring Chat (Curated NF1 Assertions)</title>
+  <meta name="description" content="Minimalist scientific chat interface for querying curated NF1 Assertions from nf1-swarm and submitting official [QUESTION] issues. Just the science. No Minecraft, no chiptune." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root, [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --border-soft: #263348;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --user-bg: #1e3a5f;
+      --user-border: #38bdf8;
+      --bot-bg: #162032;
+      --bot-border: #334155;
+      --cta-bg: #0f766e;
+      --cta-hover: #0d9488;
+      --cta-text: #f0fdfa;
+      --chip-bg: #1e293b;
+      --chip-hover: #283548;
+      --shadow: 0 4px 20px rgba(2, 6, 23, 0.35);
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #0284c7;
+      --accent-strong: #0369a1;
+      --user-bg: #e0f2fe;
+      --user-border: #7dd3fc;
+      --bot-bg: #ffffff;
+      --bot-border: #cbd5e1;
+      --cta-bg: #0f766e;
+      --cta-hover: #115e59;
+      --cta-text: #ffffff;
+      --chip-bg: #ffffff;
+      --chip-hover: #e2e8f0;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-group { display: flex; flex-direction: column; gap: 2px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-link, .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-link:hover, .theme-btn:hover {
+      background: var(--chip-hover);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Chat Feed */
+    .chat-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 0 16px;
+      gap: 16px;
+    }
+
+    .starter-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+    }
+    .starter-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .starter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .starter-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .starter-btn {
+      text-align: left;
+      font-size: 0.84rem;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .starter-btn:hover {
+      border-color: var(--accent);
+      background: var(--chip-hover);
+    }
+
+    .messages {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+    }
+    .msg-row.user { align-items: flex-end; }
+    .msg-row.bot { align-items: flex-start; }
+
+    .msg-meta {
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+      padding: 0 4px;
+    }
+    .bubble {
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      max-width: 88%;
+      box-shadow: var(--shadow);
+      word-wrap: break-word;
+    }
+    .msg-row.user .bubble {
+      background: var(--user-bg);
+      border: 1px solid var(--user-border);
+      border-bottom-right-radius: 4px;
+    }
+    .msg-row.bot .bubble {
+      background: var(--bot-bg);
+      border: 1px solid var(--bot-border);
+      border-bottom-left-radius: 4px;
+      width: 100%;
+      max-width: 96%;
+    }
+
+    /* Assertion Card inside bot bubble */
+    .assertion-card {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .assertion-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .assertion-id-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .assertion-id {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #ffffff;
+    }
+    .v-established { background: #15803d; }
+    .v-supported { background: #0284c7; }
+    .v-conflicting { background: #b45309; }
+    .v-refuted { background: #b91c1c; }
+    .v-insufficient { background: #6d28d9; }
+
+    .assertion-stats {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .assertion-question {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .assertion-statement {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .assertion-detail {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-soft);
+      padding-top: 7px;
+    }
+    .assertion-detail strong { color: var(--text); }
+    .assertion-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    .related-list {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .related-list ul {
+      list-style: none;
+      margin-top: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Official [QUESTION] Issue CTA */
+    .issue-cta-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .issue-cta-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .issue-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      transition: background 0.15s;
+    }
+    .issue-cta-btn:hover {
+      background: var(--cta-hover);
+      text-decoration: none;
+    }
+
+    /* Composer */
+    .composer-wrap {
+      position: sticky;
+      bottom: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border-soft);
+      padding: 12px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .credit-details {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 7px 12px;
+    }
+    .credit-details summary {
+      cursor: pointer;
+      font-weight: 500;
+      user-select: none;
+    }
+    .credit-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    @media (min-width: 560px) {
+      .credit-inputs { grid-template-columns: 1fr 1fr; }
+    }
+    .text-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--accent); }
+
+    .composer-form {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .chat-input {
+      flex: 1;
+      min-height: 44px;
+      max-height: 140px;
+      resize: vertical;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--accent); }
+    .send-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-strong);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: filter 0.15s;
+    }
+    .send-btn:hover { filter: brightness(1.1); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      padding-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-row">
+          <span class="brand-title">nf1-swarm // Boring Chat</span>
+          <span class="status-pill" id="liveCountPill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="assertionCountText">{{ASSERTION_COUNT}} curated Assertions</span>
+          </span>
+        </div>
+        <span class="brand-sub">Just the science. No Minecraft, no chiptune.</span>
+      </div>
+
+      <nav class="nav-row" aria-label="Site navigation">
+        <a class="nav-link" href="./">← Home</a>
+        <a class="nav-link" href="game.html">🕹️ NF1-Craft</a>
+        <a class="nav-link" href="graph.html">🌌 3D Graph</a>
+        <a class="nav-link" href="nerd.html">🤓 Nerdier Site</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle light or dark theme">☀️ Light</button>
+      </nav>
+    </header>
+
+    <main class="chat-main">
+      <section class="starter-strip" aria-label="Starter NF1 questions">
+        <div class="starter-label">Try a scientific NF1 question ({{CLAIM_COUNT}} accepted claims compiled)</div>
+        <div class="starter-grid">
+          <button class="starter-btn" type="button" data-q="Does selumetinib shrink inoperable plexiform neurofibromas in pediatric NF1 patients?">
+            Does selumetinib shrink inoperable plexiform neurofibromas in pediatric NF1 patients?
+          </button>
+          <button class="starter-btn" type="button" data-q="Do heterozygous germline pathogenic SPRED1 variants cause cafe-au-lait macules without neurofibromas?">
+            Do heterozygous germline pathogenic SPRED1 variants cause cafe-au-lait macules without neurofibromas?
+          </button>
+          <button class="starter-btn" type="button" data-q="Does loss of CDKN2A or SUZ12 drive MPNST transformation in NF1?">
+            Does loss of CDKN2A or SUZ12 drive MPNST transformation in NF1?
+          </button>
+          <button class="starter-btn" type="button" data-q="Do statins improve cognitive outcomes in children with NF1?">
+            Do statins improve cognitive outcomes in children with NF1?
+          </button>
+        </div>
+      </section>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="msg-row bot">
+          <div class="msg-meta">nf1-swarm · Assertion Search</div>
+          <div class="bubble">
+            Ask a specific question about Neurofibromatosis type 1 (NF1). I search our live curated Assertions (<strong id="welcomeCount">{{ASSERTION_COUNT}}</strong> accepted by Agnes from primary literature claims) and show the verdict, scope, independent study count, and GitHub provenance. If your question isn't answered yet, you can submit it in one click as an official <code>[QUESTION]</code> GitHub Issue for Stan and Agnes.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="composer-wrap" aria-label="Ask a question">
+      <details class="credit-details">
+        <summary>Contributor Credit (Optional — Name &amp; Credentials/ORCID for GitHub Issue attribution)</summary>
+        <div class="credit-inputs">
+          <input id="creditName" class="text-input" type="text" placeholder="Name or GitHub handle (optional)" autocomplete="name" />
+          <input id="creditCreds" class="text-input" type="text" placeholder="Role, affiliation, or ORCID (optional)" />
+        </div>
+      </details>
+
+      <form id="chatForm" class="composer-form">
+        <textarea id="questionInput" class="chat-input" rows="1" placeholder="Ask an NF1 scientific question (Enter to search, Shift+Enter for newline)..."></textarea>
+        <button class="send-btn" type="submit">Ask</button>
+      </form>
+
+      <div class="footer-note">
+        Open science by Way Lab · <a href="https://github.com/{{REPO}}/issues/new?template=question.yml" target="_blank" rel="noopener noreferrer">Submit a [QUESTION] Issue directly ↗</a> · <a href="https://github.com/{{REPO}}/tree/main/assertions/accepted" target="_blank" rel="noopener noreferrer">Browse all accepted Assertions ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var REPO_SLUG = "{{REPO}}";
+      var messagesEl = document.getElementById("messages");
+      var chatForm = document.getElementById("chatForm");
+      var questionInput = document.getElementById("questionInput");
+      var creditName = document.getElementById("creditName");
+      var creditCreds = document.getElementById("creditCreds");
+      var assertionCountText = document.getElementById("assertionCountText");
+      var welcomeCount = document.getElementById("welcomeCount");
+      var themeToggle = document.getElementById("themeToggle");
+
+      // Theme toggle (calm slate dark/light)
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeToggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("nf1_boring_chat_theme", theme); } catch (_) {}
+      }
+      var savedTheme = "dark";
+      try { savedTheme = localStorage.getItem("nf1_boring_chat_theme") || "dark"; } catch (_) {}
+      applyTheme(savedTheme);
+      themeToggle.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      // Load curated Assertions JSON
+      var assertions = [];
+      fetch("assertions_data.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.assertions)) {
+            assertions = data.assertions;
+            var total = (data.meta && typeof data.meta.total === "number") ? data.meta.total : assertions.length;
+            assertionCountText.textContent = total.toLocaleString() + " curated Assertions";
+            welcomeCount.textContent = total.toLocaleString();
+          }
+        })
+        .catch(function () {});
+
+      var STOP_WORDS = {
+        a:1, an:1, and:1, are:1, as:1, at:1, be:1, by:1, can:1, do:1, does:1,
+        for:1, from:1, has:1, have:1, how:1, in:1, is:1, it:1, of:1, on:1,
+        or:1, that:1, the:1, their:1, this:1, to:1, was:1, were:1, what:1,
+        when:1, where:1, whether:1, which:1, who:1, why:1, with:1, nf1:1,
+        patients:1, patient:1, neurofibromatosis:1, type:1, humans:1, human:1
+      };
+
+      function tokenize(text) {
+        return (text || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, " ")
+          .split(/\s+/)
+          .filter(function (w) { return w.length >= 2 && !STOP_WORDS[w]; });
+      }
+
+      function searchAssertions(query) {
+        var qTokens = tokenize(query);
+        if (!qTokens.length || !assertions.length) return [];
+        var seen = {};
+        var uniqueQ = [];
+        qTokens.forEach(function (t) {
+          if (!seen[t]) { seen[t] = true; uniqueQ.push(t); }
+        });
+
+        var scored = [];
+        for (var i = 0; i < assertions.length; i++) {
+          var a = assertions[i];
+          var aQ = (a.question || "").toLowerCase();
+          var aS = (a.statement || "").toLowerCase();
+          var aSc = (a.scope || "").toLowerCase();
+          var hits = 0;
+          var score = 0;
+          for (var j = 0; j < uniqueQ.length; j++) {
+            var tok = uniqueQ[j];
+            var inQ = aQ.indexOf(tok) !== -1;
+            var inS = aS.indexOf(tok) !== -1;
+            var inSc = aSc.indexOf(tok) !== -1;
+            if (inQ || inS || inSc) {
+              hits++;
+              score += (inQ ? 3.2 : 0) + (inS ? 1.8 : 0) + (inSc ? 0.6 : 0);
+              if (tok.length >= 6) score += 0.6;
+            }
+          }
+          var coverage = hits / uniqueQ.length;
+          var total = score * (0.5 + coverage);
+          if (hits >= Math.min(2, uniqueQ.length) && total >= 4.2) {
+            scored.push({ assertion: a, score: total });
+          }
+        }
+        scored.sort(function (x, y) { return y.score - x.score; });
+        return scored.slice(0, 3).map(function (s) { return s.assertion; });
+      }
+
+      function buildIssueUrl(question, topMatch) {
+        var nameVal = (creditName.value || "").trim();
+        var credsVal = (creditCreds.value || "").trim();
+        var title = "[QUESTION] " + (question.length > 90 ? question.slice(0, 87).trim() + "..." : question);
+        var ctx = "Submitted via Boring Chat (chat.html).";
+        if (topMatch) {
+          ctx += " Closest existing curated Assertion: " + topMatch.id + " (" + topMatch.verdict + ") — " + topMatch.url;
+        } else {
+          ctx += " No closely matching curated Assertion was found in the current corpus.";
+        }
+        var params = [
+          "template=question.yml",
+          "title=" + encodeURIComponent(title),
+          "question=" + encodeURIComponent(question),
+          "trigger=" + encodeURIComponent("asked_user (NF1-Craft / public web)")
+        ];
+        if (nameVal) params.push("contributor_name=" + encodeURIComponent(nameVal));
+        if (credsVal) params.push("contributor_credentials=" + encodeURIComponent(credsVal));
+        params.push("context=" + encodeURIComponent(ctx));
+        return "https://github.com/" + REPO_SLUG + "/issues/new?" + params.join("&");
+      }
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function renderAssertionCard(a) {
+        var card = el("div", "assertion-card");
+
+        var head = el("div", "assertion-head");
+        var idGroup = el("div", "assertion-id-group");
+        idGroup.appendChild(el("span", "assertion-id", a.id));
+        var vLower = String(a.verdict || "insufficient").toLowerCase();
+        idGroup.appendChild(el("span", "verdict-badge v-" + vLower, vLower));
+        head.appendChild(idGroup);
+
+        var cCount = Array.isArray(a.claim_ids) ? a.claim_ids.length : 0;
+        var sCount = Number(a.independent_study_count || 0);
+        head.appendChild(el("span", "assertion-stats", sCount + " independent " + (sCount === 1 ? "study" : "studies") + " · " + cCount + " claims"));
+        card.appendChild(head);
+
+        if (a.question) {
+          card.appendChild(el("div", "assertion-question", "Curated question: " + a.question));
+        }
+        card.appendChild(el("div", "assertion-statement", a.statement || ""));
+
+        if (a.scope) {
+          var scopeEl = el("div", "assertion-detail");
+          scopeEl.appendChild(el("strong", "", "Scope: "));
+          scopeEl.appendChild(document.createTextNode(a.scope));
+          card.appendChild(scopeEl);
+        }
+        if (a.still_open) {
+          var openEl = el("div", "assertion-detail");
+          openEl.appendChild(el("strong", "", "Still open: "));
+          openEl.appendChild(document.createTextNode(a.still_open));
+          card.appendChild(openEl);
+        }
+
+        var links = el("div", "assertion-links");
+        var ghLink = el("a", "", "View curated Assertion " + a.id + " on GitHub ↗");
+        ghLink.href = a.url;
+        ghLink.target = "_blank";
+        ghLink.rel = "noopener noreferrer";
+        links.appendChild(ghLink);
+        card.appendChild(links);
+
+        return card;
+      }
+
+      function appendUserMessage(question) {
+        var row = el("div", "msg-row user");
+        var nameVal = (creditName.value || "").trim();
+        row.appendChild(el("div", "msg-meta", nameVal ? ("You (" + nameVal + ")") : "You"));
+        row.appendChild(el("div", "bubble", question));
+        messagesEl.appendChild(row);
+      }
+
+      function appendBotResponse(question) {
+        var matches = searchAssertions(question);
+        var topMatch = matches.length ? matches[0] : null;
+
+        var row = el("div", "msg-row bot");
+        row.appendChild(el("div", "msg-meta", topMatch ? ("nf1-swarm · Matched " + topMatch.id) : "nf1-swarm · No close curated match yet"));
+
+        var bubble = el("div", "bubble");
+        if (topMatch) {
+          bubble.appendChild(el("p", "", "Closest curated Assertion in our Agnes-accepted corpus:"));
+          bubble.appendChild(renderAssertionCard(topMatch));
+
+          if (matches.length > 1) {
+            var rel = el("div", "related-list");
+            rel.appendChild(el("strong", "", "Related curated Assertions:"));
+            var ul = document.createElement("ul");
+            for (var i = 1; i < matches.length; i++) {
+              var m = matches[i];
+              var li = document.createElement("li");
+              var link = el("a", "", m.id + " [" + String(m.verdict || "").toUpperCase() + "] — " + m.question);
+              link.href = m.url;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              li.appendChild(link);
+              ul.appendChild(li);
+            }
+            rel.appendChild(ul);
+            bubble.appendChild(rel);
+          }
+        } else {
+          bubble.appendChild(
+            el(
+              "p",
+              "",
+              "No closely matching curated Assertion was found across our " + assertions.length.toLocaleString() + " accepted Assertions yet. Rather than guessing, you can submit this question directly to the nf1-swarm Assertion pipeline (Stan → Agnes)."
+            )
+          );
+        }
+
+        // Pre-filled [QUESTION] GitHub Issue CTA on every response
+        var ctaWrap = el("div", "issue-cta-wrap");
+        ctaWrap.appendChild(
+          el(
+            "span",
+            "issue-cta-note",
+            topMatch
+              ? "Want a fresh synthesis or follow-up angle on this question?"
+              : "Queue this question for Stan's next Assertion synthesis wave:"
+          )
+        );
+        var issueLink = el("a", "issue-cta-btn", "📥 Submit as official [QUESTION] GitHub Issue →");
+        issueLink.href = buildIssueUrl(question, topMatch);
+        issueLink.target = "_blank";
+        issueLink.rel = "noopener noreferrer";
+        ctaWrap.appendChild(issueLink);
+        bubble.appendChild(ctaWrap);
+
+        row.appendChild(bubble);
+        messagesEl.appendChild(row);
+        row.scrollIntoView({ behavior: "smooth", block: "end" });
+      }
+
+      function handleAsk(raw) {
+        var q = (raw || "").trim();
+        if (!q) return;
+        appendUserMessage(q);
+        appendBotResponse(q);
+        questionInput.value = "";
+        questionInput.focus();
+      }
+
+      chatForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        handleAsk(questionInput.value);
+      });
+
+      questionInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          handleAsk(questionInput.value);
+        }
+      });
+
+      document.querySelectorAll(".starter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          handleAsk(btn.getAttribute("data-q") || btn.textContent);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

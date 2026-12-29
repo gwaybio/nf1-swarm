@@ -273,6 +273,45 @@
     .v-refuted { background: #dc2626; }
     .v-insufficient { background: #6b21a8; }
 
+    .book-actions {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .book-actions.visible { display: flex; }
+    .issue-cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 9px 12px;
+      background: #c98a18;
+      color: #ffffff;
+      border: 2px solid #0b0d14;
+      box-shadow: inset 2px 2px 0 #ffd166, inset -2px -2px 0 #7a520a, 3px 3px 0 #090b10;
+      text-shadow: 1px 1px 0 #202024;
+      transition: transform 0.06s, background 0.12s;
+    }
+    .issue-cta-btn:hover { background: #dfa022; }
+    .issue-cta-btn:active { transform: translate(1px, 1px); }
+    .curated-link-btn {
+      display: none;
+      width: 100%;
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 7px 10px;
+      background: #17202b;
+      color: var(--mc-cyan);
+      border: 2px solid #2e6f56;
+    }
+    .curated-link-btn:hover { background: #1e2d3d; color: #ffffff; }
+    .curated-link-btn.visible { display: block; }
+
     .log-strip {
       width: 100%;
       max-width: 1000px;
@@ -301,6 +340,7 @@
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <button id="talkBtn" class="mc-btn emerald" type="button">💬 Walk to Stan</button>
       <button id="exportBtn" class="mc-btn gold" type="button">📦 Logged (<span id="logCount">0</span>)</button>
+      <a href="chat.html" class="mc-btn">💬 Boring Chat</a>
       <a href="nerd.html" class="mc-btn">🤓 Nerdier Site</a>
     </div>
   </div>
@@ -370,7 +410,17 @@
         </div>
         <div id="transcript">Hrmm... walk up to the Lectern and ask me a question about NF1!
 
-I'll log your question (with your optional credit) to inform future research, search the accepted claim corpus (including searching AGAINST my own answer), and transcribe an Assertion proposal live on the fly — honest verdicts only, no made-up confidence scores!</div>
+I'll log your question (with your optional credit) to inform future research, search our live curated Assertions ({{ASSERTION_COUNT}} accepted) and claim corpus, and transcribe an honest verdict live on the fly — no made-up confidence scores!</div>
+      </div>
+
+      <!-- One-click Official [QUESTION] GitHub Issue Intake + Curated Assertion Link -->
+      <div id="bookActions" class="book-actions">
+        <a id="curatedLink" class="curated-link-btn" href="#" target="_blank" rel="noopener noreferrer">
+          🔗 View Curated Assertion on GitHub ↗
+        </a>
+        <a id="submitIssueLink" class="issue-cta-btn" href="https://github.com/{{REPO}}/issues/new?template=question.yml" target="_blank" rel="noopener noreferrer">
+          📥 SUBMIT AS OFFICIAL [QUESTION] ISSUE →
+        </a>
       </div>
     </section>
   </div>
@@ -649,6 +699,95 @@ I'll log your question (with your optional credit) to inform future research, se
       var lastLoggedEl = document.getElementById("lastLogged");
       var toastEl = document.getElementById("toast");
       var toastSubEl = document.getElementById("toastSub");
+      var bookActionsEl = document.getElementById("bookActions");
+      var submitIssueLink = document.getElementById("submitIssueLink");
+      var curatedLink = document.getElementById("curatedLink");
+      var REPO_SLUG = "{{REPO}}";
+
+      // Load live curated Assertions for real-time matching
+      var curatedAssertions = [];
+      fetch("assertions_data.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.assertions)) {
+            curatedAssertions = data.assertions;
+          }
+        })
+        .catch(function () {});
+
+      var STOP_WORDS = {
+        a:1, an:1, and:1, are:1, as:1, at:1, be:1, by:1, can:1, do:1, does:1,
+        for:1, from:1, has:1, have:1, how:1, in:1, is:1, it:1, of:1, on:1,
+        or:1, that:1, the:1, their:1, this:1, to:1, was:1, were:1, what:1,
+        when:1, where:1, whether:1, which:1, who:1, why:1, with:1, nf1:1,
+        patients:1, patient:1, neurofibromatosis:1, type:1, humans:1, human:1
+      };
+
+      function tokenize(text) {
+        return (text || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, " ")
+          .split(/\s+/)
+          .filter(function (w) { return w.length >= 2 && !STOP_WORDS[w]; });
+      }
+
+      function findBestCuratedAssertion(q) {
+        if (!curatedAssertions.length) return null;
+        var qTokens = tokenize(q);
+        if (!qTokens.length) return null;
+        var qSet = {};
+        qTokens.forEach(function (t) { qSet[t] = true; });
+        var uniqueQ = Object.keys(qSet);
+
+        var best = null;
+        var bestScore = 0;
+        for (var i = 0; i < curatedAssertions.length; i++) {
+          var a = curatedAssertions[i];
+          var aQ = (a.question || "").toLowerCase();
+          var aS = (a.statement || "").toLowerCase();
+          var aSc = (a.scope || "").toLowerCase();
+          var hits = 0;
+          var score = 0;
+          for (var j = 0; j < uniqueQ.length; j++) {
+            var tok = uniqueQ[j];
+            var inQ = aQ.indexOf(tok) !== -1;
+            var inS = aS.indexOf(tok) !== -1;
+            var inSc = aSc.indexOf(tok) !== -1;
+            if (inQ || inS || inSc) {
+              hits++;
+              score += (inQ ? 3.0 : 0) + (inS ? 1.8 : 0) + (inSc ? 0.6 : 0);
+              if (tok.length >= 6) score += 0.6;
+            }
+          }
+          var coverage = hits / uniqueQ.length;
+          var total = score * (0.5 + coverage);
+          if (hits >= Math.min(2, uniqueQ.length) && total > bestScore) {
+            bestScore = total;
+            best = a;
+          }
+        }
+        return bestScore >= 4.5 ? best : null;
+      }
+
+      function buildQuestionIssueUrl(q, nameVal, credsVal, matchedAssertion) {
+        var title = "[QUESTION] " + (q.length > 90 ? q.slice(0, 87).trim() + "..." : q);
+        var ctx = "Submitted from NF1-Craft (game.html).";
+        if (matchedAssertion) {
+          ctx += " Closest existing curated Assertion: " + matchedAssertion.id + " (" + matchedAssertion.verdict + ") — " + matchedAssertion.url;
+        } else {
+          ctx += " No closely matching curated Assertion was found in the current corpus.";
+        }
+        var params = [
+          "template=question.yml",
+          "title=" + encodeURIComponent(title),
+          "question=" + encodeURIComponent(q),
+          "trigger=" + encodeURIComponent("asked_user (NF1-Craft / public web)")
+        ];
+        if (nameVal) params.push("contributor_name=" + encodeURIComponent(nameVal));
+        if (credsVal) params.push("contributor_credentials=" + encodeURIComponent(credsVal));
+        params.push("context=" + encodeURIComponent(ctx));
+        return "https://github.com/" + REPO_SLUG + "/issues/new?" + params.join("&");
+      }
 
       var logged = [];
       try { logged = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) {}
@@ -683,9 +822,36 @@ I'll log your question (with your optional credit) to inform future research, se
       });
 
       function buildStanAssertion(q) {
+        var matched = findBestCuratedAssertion(q);
+        if (matched) {
+          var vLower = String(matched.verdict || "insufficient").toLowerCase();
+          var vUpper = vLower.toUpperCase();
+          var cids = Array.isArray(matched.claim_ids) ? matched.claim_ids : [];
+          var cidPreview = cids.length
+            ? "[" + cids.slice(0, 10).join(", ") + (cids.length > 10 ? ", +" + (cids.length - 10) + " more" : "") + "]"
+            : "[see Assertion record]";
+          return {
+            isCurated: true,
+            assertionId: matched.id,
+            assertionUrl: matched.url,
+            matchedQuestion: matched.question,
+            verdict: vUpper,
+            vClass: "v-" + vLower,
+            query: q.replace(/[^\w\s-]/g, "").split(/\s+/).slice(0, 7).join(" "),
+            counterQuery: "counter-evidence / qualification check (" + matched.id + ")",
+            claimsRead: cids.length,
+            studies: Number(matched.independent_study_count || 0),
+            statement: matched.statement,
+            scope: matched.scope || "See curated Assertion record for full scope details.",
+            argument: "Matched live curated Assertion " + matched.id + " (Agnes-accepted). Grounded in " + cids.length + " accepted claims " + cidPreview + ".\nSource record: " + matched.url,
+            stillOpen: matched.still_open || "None noted in current curated record."
+          };
+        }
+
         var ql = q.toLowerCase();
         if (ql.indexOf("selumetinib") !== -1 || ql.indexOf("mek") !== -1 || ql.indexOf("plexiform") !== -1) {
           return {
+            isCurated: false,
             verdict: "ESTABLISHED",
             vClass: "v-established",
             query: "selumetinib plexiform neurofibroma pediatric",
@@ -700,6 +866,7 @@ I'll log your question (with your optional credit) to inform future research, se
         }
         if (ql.indexOf("mpnst") !== -1 || ql.indexOf("cdkn2a") !== -1 || ql.indexOf("suz12") !== -1 || ql.indexOf("eed") !== -1 || ql.indexOf("prc2") !== -1) {
           return {
+            isCurated: false,
             verdict: "ESTABLISHED",
             vClass: "v-established",
             query: "NF1 MPNST CDKN2A SUZ12 PRC2 transformation",
@@ -714,6 +881,7 @@ I'll log your question (with your optional credit) to inform future research, se
         }
         if (ql.indexOf("statin") !== -1 || ql.indexOf("lovastatin") !== -1 || ql.indexOf("simvastatin") !== -1 || ql.indexOf("cognit") !== -1) {
           return {
+            isCurated: false,
             verdict: "REFUTED",
             vClass: "v-refuted",
             query: "statin lovastatin simvastatin cognition NF1 trial",
@@ -727,16 +895,17 @@ I'll log your question (with your optional credit) to inform future research, se
           };
         }
         return {
+          isCurated: false,
           verdict: "INSUFFICIENT",
           vClass: "v-insufficient",
           query: q.replace(/[^\w\s-]/g, "").split(/\s+/).slice(0, 6).join(" "),
           counterQuery: "null result OR no association OR negative control",
-          claimsRead: 3,
+          claimsRead: 0,
           studies: 0,
-          statement: "Current accepted claims in the compiled NF1 corpus do not provide enough independent, controlled evidence to answer this question reliably.",
-          scope: "Checked against the current {{ACCEPTED_CLAIMS}} accepted claims ({{PAPERS_PCT}}% of estimated ~16,000 NF1 papers compiled so far).",
-          argument: "Initial text/entity grouping returned too few comparable independent studies to support or refute the proposition without over-claiming. Per Stan's rules, an honest INSUFFICIENT verdict is recorded rather than hallucinating an answer.",
-          stillOpen: "Your question has been logged as a priority research gap! Future paper waves will revisit it once relevant primary claims are compiled."
+          statement: "No closely matching curated Assertion exists yet in the compiled NF1 corpus, or current accepted claims do not provide enough independent, controlled evidence to answer this question reliably.",
+          scope: "Checked against {{ASSERTION_COUNT}} curated Assertions and {{ACCEPTED_CLAIMS}} accepted claims ({{PAPERS_PCT}}% of estimated ~16,000 NF1 papers compiled so far).",
+          argument: "Per Stan's rules, an honest INSUFFICIENT verdict is recorded rather than hallucinating an answer. Use the button below to submit this as an official [QUESTION] GitHub Issue so Stan and Agnes can synthesize it!",
+          stillOpen: "Your question has been logged as a priority research gap! Click 'SUBMIT AS OFFICIAL [QUESTION] ISSUE' below to enter it directly into the live Assertion pipeline."
         };
       }
 
@@ -774,15 +943,41 @@ I'll log your question (with your optional credit) to inform future research, se
         spawnParticles(stan.x - 36, GROUND_Y - 40, "#ffcf48", 12);
 
         var res = buildStanAssertion(q);
-        bookStatus.textContent = "STAN [TRANSCRIBING LIVE...]";
+        bookStatus.textContent = res.isCurated
+          ? ("STAN [MATCHED CURATED " + res.assertionId + "]")
+          : "STAN [TRANSCRIBING LIVE...]";
         verdictBadge.textContent = "SEARCHING...";
         verdictBadge.className = "verdict-badge";
+
+        // Update one-click [QUESTION] GitHub Issue link + optional curated Assertion link
+        submitIssueLink.href = buildQuestionIssueUrl(
+          q,
+          nameVal,
+          credsVal,
+          res.isCurated ? { id: res.assertionId, verdict: res.verdict.toLowerCase(), url: res.assertionUrl } : null
+        );
+        if (res.isCurated && res.assertionUrl) {
+          curatedLink.href = res.assertionUrl;
+          curatedLink.textContent = "🔗 View Curated Assertion " + res.assertionId + " (" + res.verdict + ") on GitHub ↗";
+          curatedLink.classList.add("visible");
+        } else {
+          curatedLink.classList.remove("visible");
+        }
+        bookActionsEl.classList.add("visible");
+
+        var headerLine = res.isCurated
+          ? ("CURATED ASSERTION: " + res.assertionId + " (Agnes-accepted)\nMATCHED QUESTION: " + res.matchedQuestion + "\n")
+          : "";
+        var statusFooter = res.isCurated
+          ? ("---\nSTATUS: Curated & accepted by Agnes (" + res.assertionId + ").\nGitHub: " + res.assertionUrl)
+          : "---\nSTATUS: Proposal / Gap notice — click 'SUBMIT AS OFFICIAL [QUESTION] ISSUE' below to queue for Stan & Agnes.\n(No confidence score assigned; Stan does not write to the graph.)";
 
         var fullText =
 "[1/4] $ uv run python scripts/group_claims.py text --query \"" + res.query + "\"\n" +
 "[2/4] $ uv run python scripts/group_claims.py text --query \"" + res.counterQuery + "\" (counter-search)\n" +
-"[3/4] $ uv run python scripts/evidence_packet.py (" + res.claimsRead + " claims read across " + res.studies + " independent studies)\n" +
-"[4/4] Drafting Assertion Proposal...\n\n" +
+"[3/4] $ uv run python scripts/evidence_packet.py (" + res.claimsRead + " claims cited across " + res.studies + " independent studies)\n" +
+"[4/4] " + (res.isCurated ? ("Retrieving Curated Assertion " + res.assertionId + "...\n\n") : "Drafting Assertion Proposal...\n\n") +
+headerLine +
 "QUESTION: " + q + "\n" +
 "ASKED BY: " + creditLine + "\n" +
 "VERDICT:  " + res.verdict + " (" + res.studies + " independent studies)\n\n" +
@@ -790,7 +985,7 @@ I'll log your question (with your optional credit) to inform future research, se
 "SCOPE:\n" + res.scope + "\n\n" +
 "ARGUMENT & RECEIPTS:\n" + res.argument + "\n\n" +
 "STILL OPEN:\n" + res.stillOpen + "\n\n" +
-"---\nSTATUS: Proposal only — awaiting Agnes curation.\n(No confidence score assigned; Stan does not write to the graph.)";
+statusFooter;
 
         transcriptEl.textContent = "";
         var idx = 0;
@@ -802,9 +997,13 @@ I'll log your question (with your optional credit) to inform future research, se
           if (idx >= fullText.length) {
             clearInterval(typeTimer);
             stan.working = false;
-            stan.speech = "Hrmm! Verdict: " + res.verdict + ".";
+            stan.speech = res.isCurated
+              ? ("Hrmm! Curated " + res.assertionId + ": " + res.verdict + ".")
+              : ("Hrmm! Verdict: " + res.verdict + ".");
             stan.speechTimer = 240;
-            bookStatus.textContent = "STAN [PROPOSAL READY FOR AGNES]";
+            bookStatus.textContent = res.isCurated
+              ? ("STAN [CURATED " + res.assertionId + " — AGNES ACCEPTED]")
+              : "STAN [PROPOSAL READY — SUBMIT AS ISSUE]";
             verdictBadge.textContent = res.verdict;
             verdictBadge.className = "verdict-badge " + res.vClass;
           }
