@@ -5997,3 +5997,4 @@
 | Kolokolnikov et al. (2025) | 41241992 | 9 | 2026-12-29 | f6d7886a, a58db5f0, ef7600f8, 56b8a6b4, b7875516, 32c2efd9, 458254de, f11051ca, 8fca00dc |
 | Kolokolnikov et al. (2026) Comput Biol Med | 41456560 | 11 | 2026-12-29 | pending_27f3bdd2, pending_81f602d1, pending_08bdffda, pending_cb40aadc, pending_bd9b1f45, pending_9a19fab3, pending_6d924744, pending_464bf3fa, pending_7a7818a2, pending_b953480a, pending_0e6d4429 |
 | Nielsen et al. (2026) | 41321160 | 8 | 2026-12-29 | 5ef94b49, 7fb9b4ca, c608ad9d, 19d15e2f, f30c2da1, 8abbda13, 4de35189, 52d271a6 |
+| Bennebroek CA et al. (2024) J Neurooncol | 38150061 | 7 | 2026-12-29 | 4ea0be01, 46ebadf2, 158a5669, 824becbe, f1a687ab, 593e5327, 90aba706 |
