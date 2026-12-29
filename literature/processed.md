@@ -5840,3 +5840,4 @@
 | Sorte G, Cantone M, Bella R et al. (2026) — Int J Mol Sci | 42196405 | 3 | 2026-12-28 | c91befa9, 6ade481f, cb793008 |
 | Zhao Z, Li J, Wu S (2026) — Am J Case Rep | 42030226 | 5 | 2026-12-28 | pending_55e25a28, pending_88f600bc, pending_600edcdb, pending_f6ce63c3, pending_1810bb11 |
 | Hauer et al. (2018) | 29758562 | 2 | 2026-12-28 | pending_857058cd, pending_f8fbe6e6 |
+| Santangelo et al. (2026) — Front Neurol | 42147856 | 10 | 2026-12-28 | 115d458a, 78b879ef, 344226cb, ffe84b7d, b9040050, 2bb988f0, 38cea798, 9c0bc857, 3058a037, a2cdaaa8 |
