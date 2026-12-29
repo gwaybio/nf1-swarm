@@ -5985,3 +5985,4 @@
 | Ronen JA, Gavin M, Ruppert MD et al. (2019) Cureus | 31275775 | 1 | 2026-12-29 | pending_ae118aad |
 | McManus ML et al. (2027) Genet Med Open | 43249221 | 8 | 2026-12-29 | 021c4d7a, 0c8f76c7, 210605ff, 373eb1dd, 70c6de3a, a4409c4b, aa9bbbcc, ab76df2c |
 | Thomas et al. (2022) — Cureus | 36120213 | 7 | 2026-12-29 | 29b5c6eb, 4c3718b8, a3ce0bd2, c1f80cf8, 3c492130, f7f0dd12, 27dfe1eb |
+| Moreno-Salgado et al. (2026) — Bol Med Hosp Infant Mex | 43222726 | 13 | 2026-12-29 | af3606a5, e649af8e, dde2ef69, 0b663586, ef0d1d32, 545afcae, 73b18489, e9334cfa, a1fade4d, f8071428, 1ea03d3b, 312a27cd, 4dd02b5f |
