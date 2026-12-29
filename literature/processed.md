@@ -5814,3 +5814,4 @@
 | Bender et al. (2015) Stem Cells | 25788415 | 18 | 2026-12-28 | 7a625c76, 2db006e6, a07b376e, d9fb6700, 0d7eca64, 3a46c9f4, 1c52eb27, 9ad32e0e, c129fc98, 081e55af, 0220ae9c, eec18e7d, 30ce2cb0, cdedba36, 71c8f7a0, b882aa9c, 5df69e38, 5774c7ba |
 | Zaremba A, Murali R, Jansen P et al. (2019) | 31419753 | 3 | 2026-12-28 | pending_14739051, pending_fa18bf97, pending_07f895ee |
 | Loi S, Dushyanthen S, Beavis PA et al. (2016) — Clin Cancer Res | 26515496 | 13 | 2026-12-28 | 38fc43ed, 83dac337, 3f210940, 3fb23205, e46f6831, 4ee1e858, 96526fb2, d835932c, 114e1d9b, e4f68267, cc0a1b8b, 5182b37a, 7074ce06 |
+| Ryu HH, Kim T, Kim JW et al. (2019) | 30837304 | 1 | 2026-12-28 | 35257f6a |
