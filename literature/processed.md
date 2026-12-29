@@ -5409,3 +5409,4 @@
 | Zhang et al. (2024) | 38886664 | 1 | 2026-12-28 | 0c1b5e00 |
 | Ma G, Huo B, Shen Y et al. (2024) — J Cancer — PMID:39006074 | 39006074 | 4 | 2026-12-28 | eecba022, 68727a49, 656fce3c, 7ff57560 |
 | Matull J et al. (2024) Front Immunol | 38903495 | 2 | 2026-12-28 | 6152b8ad, 598f803b |
+| Bataller et al. (2024) Blood Adv | 38513082 | 2 | 2026-12-28 | 7a89ac44, 078f45ac |
