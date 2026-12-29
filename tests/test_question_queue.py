@@ -2079,3 +2079,124 @@ def test_ingest_question_issues_filters_inappropriate_and_spam_issues(tmp_path):
     persisted = qq.load_backlog(backlog)
     assert len(persisted) == 1
     assert persisted[0]["github_issue"] == 9301
+
+
+def test_list_backlog_min_pmids_and_histogram_cli(tmp_path):
+    backlog = tmp_path / "backlog.jsonl"
+    rows = [
+        _valid_candidate(question_id="Q_00000001", status="ready", corpus_pmid_count=0, corpus_claim_count=0),
+        _valid_candidate(question_id="Q_00000002", status="ready", corpus_pmid_count=2, corpus_claim_count=5),
+        _valid_candidate(question_id="Q_00000003", status="ready", corpus_pmid_count=7, corpus_claim_count=14),
+        _valid_candidate(question_id="Q_00000004", status="ready", corpus_pmid_count=15, corpus_claim_count=40),
+        _valid_candidate(question_id="Q_00000005", status="ready", corpus_pmid_count=35, corpus_claim_count=90),
+        _valid_candidate(question_id="Q_00000006", status="ready", corpus_pmid_count=62, corpus_claim_count=210),
+        _valid_candidate(question_id="Q_00000007", status="raw"),  # unscored raw row
+    ]
+    qq.write_backlog_atomic(backlog, rows)
+
+    # --min-pmids 10 on status=ready returns only >= 10 PMIDs
+    proc_min = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--backlog",
+            str(backlog),
+            "list-backlog",
+            "--status",
+            "ready",
+            "--min-pmids",
+            "10",
+            "--limit",
+            "50",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    filtered = json.loads(proc_min.stdout)
+    assert [r["question_id"] for r in filtered] == ["Q_00000004", "Q_00000005", "Q_00000006"]
+
+    # --histogram --json on status=ready
+    proc_hist_json = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--backlog",
+            str(backlog),
+            "list-backlog",
+            "--status",
+            "ready",
+            "--histogram",
+            "--json",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    hist_json = json.loads(proc_hist_json.stdout)
+    assert hist_json["total"] == 6
+    assert hist_json["scored"] == 6
+    assert hist_json["buckets"] == {
+        "0": 1,
+        "1-2": 1,
+        "3-9": 1,
+        "10-19": 1,
+        "20-49": 1,
+        "50+": 1,
+    }
+
+    # --histogram plain text on status=all shows per-status breakdown + ALL row
+    proc_hist_txt = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "question_queue.py"),
+            "--backlog",
+            str(backlog),
+            "list-backlog",
+            "--status",
+            "all",
+            "--histogram",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "Backlog Readiness Histogram (status=all): 7 question(s) (6 scored)" in proc_hist_txt.stdout
+    assert "ready" in proc_hist_txt.stdout
+    assert "raw" in proc_hist_txt.stdout
+    assert "ALL" in proc_hist_txt.stdout
+
+
+def test_score_readiness_inverted_index_ungrounded_only_and_multi_entity(tmp_path):
+    claims_dir = tmp_path / "accepted"
+    claims_dir.mkdir()
+    backlog = tmp_path / "backlog.jsonl"
+
+    (claims_dir / "C0001.json").write_text(
+        json.dumps(
+            {
+                "claim_id": "C0001",
+                "claim_text": "Intermittent dosing reduces dermatologic toxicity.",
+                "source_quote": "Intermittent dosing reduced dermatologic toxicity in NF1.",
+                "source_pmid": "PMID:41000001",
+            }
+        ),
+        encoding="utf-8",
+    )
+    rows = [
+        _valid_candidate(
+            question_id="Q_20000001",
+            status="ready",
+            question="Does intermittent dosing reduce dermatologic toxicity in NF1?",
+            target_entities=[
+                {"name": "intermittent dosing", "curie": None, "label": None},
+                {"name": "dermatologic toxicity", "curie": None, "label": None},
+            ],
+        )
+    ]
+    qq.write_backlog_atomic(backlog, rows)
+
+    res = qq.score_readiness(backlog_path=backlog, claims_dir=claims_dir, write=False)
+    assert res["ready_scored"] == 1
+    assert res["results"][0]["corpus_claim_count"] == 1
+    assert res["results"][0]["corpus_pmid_count"] == 1
