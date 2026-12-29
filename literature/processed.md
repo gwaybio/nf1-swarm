@@ -5469,3 +5469,4 @@
 | Zhang et al. (2019) Heliyon | 30899826 | 4 | 2026-12-28 | cdc70a74, b4eb1b5c, aa2ac260, 21cd2f17 |
 | Trivedi V, Yang C, Klippel K et al. (2024) Genome Med | 38268001 | 14 | 2026-12-28 | pending_2501ef1f, pending_3368ea0e, pending_3d10b067, pending_6a282eda, pending_6cbbb553, pending_7694606a, pending_88191d15, pending_912e3f47, pending_9a0f4a6d, pending_b8883489, pending_bad0b367, pending_bfcdb106, pending_d9baca37, pending_df438922 |
 | Serio et al. (2021) — Cells | 34944094 | 5 | 2026-12-28 | 8347cdd9, d7ac18ce, bc662c98, 4583ab79, a3fe7d65 |
+| Wei et al. (2016) Sci Rep | 27230812 | 1 | 2026-12-28 | pending_62e58ec4 |
