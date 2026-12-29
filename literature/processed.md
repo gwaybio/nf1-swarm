@@ -5734,3 +5734,4 @@
 | Carbó-Bagué et al. (2022) | 35159047 | 1 | 2026-12-28 | pending_ea668977 |
 | Chinoy A et al. (2022) | 35234161 | 17 | 2026-12-28 | ac7aee7b, 68c3ad48, 79450e79, ddc96cc2, cfbb6e22, b6f769c4, 22baf849, 720fbf7d, 6e0b1b54, 410e58f0, 16029613, a911e825, afa4caac, 22f1ecde, c0fb2f9b, d72f8ef4, ea144e75 |
 | Tashakori et al. (2022) Blood | 35390143 | 1 | 2026-12-28 | pending_e2ddfe4d |
+| Buccoliero et al. (2022) — Genes (Basel) | 35456430 | 2 | 2026-12-28 | 8552adda, 42d2e81a |
