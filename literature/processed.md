@@ -5974,3 +5974,4 @@
 | Yao et al. (2023) | 36831419 | 21 | 2026-12-29 | pending_9cd19eb2, pending_1ced91cb, pending_1a613183, pending_da4c619d, pending_a1caef41, pending_6f83cf20, pending_1fe0f062, pending_d5e99235, pending_bb39c63b, pending_5a8c9c0a, pending_3da7ba02, pending_5e5ef3c0, pending_99dcd81e, pending_5ed00a54, pending_032a86fd, pending_8e053e97, pending_42a5f25e, pending_9360c5f9, pending_dc3c37b0, pending_084df8f5, pending_c0e1c1e2 |
 | Fournier et al. (2023) | 36823650 | 13 | 2026-12-29 | bb372e45, ed84d723, 1d8c1662, e5609416, d457a355, c867d070, 099d969e, 804dafb4, 2d9227d4, 1f5fd1f3, 7a59ba62, cdcd770b, b70f8b7d |
 | Burle et al. (2022) — Cureus | 36127977 | 3 | 2026-12-29 | 35751fdc, f6a43539, 3fb3de25 |
+| Carvalho et al. (2023) Rev Assoc Med Bras | 36629650 | 5 | 2026-12-29 | 658dd589, 36c7e808, ffd45dde, dad3427b, bdda4093 |
