@@ -5834,3 +5834,4 @@
 | Alessa et al. (2026) Am J Case Rep | 42216437 | 8 | 2026-12-28 | dfd92955, 6ed57613, 04f5b0b5, 04b9938d, b83fc0af, 8e036185, 6d6e2236, 606a1d1e |
 | Handrup et al. (2026) Orphanet J Rare Dis | 42310813 | 11 | 2026-12-28 | 623acd23, 412eaca4, eb3d8ce1, 913271f1, 7c390c05, 0294beb6, 16fa64b7, 9522ca9d, d216aea6, 6c08d7ee, bb50e11f |
 | Chedid et al. (2026) Cureus | 42281676 | 3 | 2026-12-28 | 82cd6a51, f319e0c2, 6990a411 |
+| Boettcher et al. (2018) | 29334369 | 11 | 2026-12-28 | a2668c42, 444429d9, aab89d22, 9bc65614, 3b987427, 6b11dd7c, aaaee90b, 71385dcc, 32d9c4d9, a27f36dc, 175d1520 |
