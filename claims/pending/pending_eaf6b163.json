@@ -8,7 +8,23 @@
   "source_date": "2023-02-20",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +35,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -46,5 +67,5 @@
   "evidence_type": "ECO:0000180",
   "assay": "clinical follow-up",
   "source_quote": "Our patient had not a family history however, presented multiple cafe au lait spots and subcutaneous neurofibromas (Table 4), had three relapses during the treatment (pulmonary, axillary and extrapleural relapses) and died of disease progression.",
-  "notes": "Discussion paragraph 7 (In this study, we also found a pathogenic variant in NF1 (c.7152_7153insT) in the tumor and in the germline of a patient with a MPNST) identifies Our patient as Patient 13 (Table 3: MPNST, germline NF1 c.7152_7153insT, p.(Asn2385Ter), VAF 0.5, ACMG Pathogenic; transcript reference sequence not stated)."
+  "notes": "Discussion paragraph 7 (In this study, we also found a pathogenic variant in NF1 (c.7152_7153insT) in the tumor and in the germline of a patient with a MPNST) identifies Our patient as Patient 13 (Table 3: MPNST, germline NF1 c.7152_7153insT, p.(Asn2385Ter), VAF 0.5, ACMG Pathogenic; transcript reference sequence not stated). Grounding (otto, 2026-12-28): claim-only (semantic_triple: null) because clinical outcome (three relapses and death from disease progression) has no fitting Biolink predicate (DESIGN.md A7). Entities NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBITaxon:9606 (Homo sapiens) verified via SRI Name Resolver + Node Normalizer and EBI OLS4 (MONDO). Variant c.7152_7153insT (p.Asn2385Ter) not normalized by variant_normalizer.py because transcript reference sequence is not stated. RTX-KG2 checks (NCBIGene:4763|MONDO:0017827, MONDO:0018975|MONDO:0017827) returned 0 matches."
 }
