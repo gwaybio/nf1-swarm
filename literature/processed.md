@@ -5631,3 +5631,4 @@
 | Hartman ML, Czyz M (2020) — Arch Dermatol Res | 31624899 | 3 | 2026-12-28 | 94632e42, 454cf569, b6b160ec |
 | Siwá et al. (2019) Cesk Slov Oftalmol | 32397722 | 8 | 2026-12-28 | c3bff3a3, b2e346f1, 6cdcb538, ce58e7b3, f5c88281, 35104ea7, d8c05510, b2f6d57f |
 | Botero-Meneses JS (2020) Perm J — Personal Narrative / medical humanities essay; no empirical NF1 biology or clinical research claims, 0 claims | 31905340 | 0 | 2026-12-28 | 0 claims |
+| Na Y, Huang G, Wu J et al. (2020) | 31940719 | 24 | 2026-12-28 | 3b1b3f62, 12ba65e9, 84720e3d, 815c5adf, 063d59df, 9de0a559, 0c749af8, 05d615a0, fb4c3f73, 68fffd14, 5d7749dd, 9f1fface, e113ab21, 72cd0dde, 3e2080d3, a0ac0e39, 8f9f58c7, ff6efdcd, c0a43076, e27298d6, 08d5a829, b8cf7053, 7ae2ae3d, f79d1b22 |
