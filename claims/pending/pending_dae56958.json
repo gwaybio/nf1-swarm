@@ -16,16 +16,42 @@
   "source_quote": "After confirming this genetic difference between the tumor and non-tumor cells, we used this intrinsic difference and relative copy numbers of the two genes determined in digital PCR to calculate the proportion of tumor cells in mixed cultures. The average of the calculated proportions from 4 replicates increased constantly as the proportions of tumor cells in the set-up increased (Fig. 3).",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10556",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_1Y70",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "cell_type_id": null,
   "tissue": null,
@@ -36,12 +62,17 @@
   "assay": "dual droplet digital PCR (NF1/RPP30 copy number ratio) on HotShot/Drop-Dialysis DNA",
   "assay_id": null,
   "variant": null,
-  "notes": "Methods & Table 1: S462 MPNST cells and healthy donor skin fibroblasts were seeded at 4,000 cells/well in 96-well plates across 7 set-up tumor proportions (4 replicates/ratio). Table 1 set-up vs calculated mean ± SD: 0.00 -> 0.00±0.08; 0.17 -> 0.37±0.09; 0.33 -> 0.56±0.12; 0.50 -> 0.67±0.22; 0.65 -> 0.75±0.09; 0.83 -> 0.90±0.05; 1.00 -> 0.86±0.01 (slight drop at 1.00 vs 0.83 despite text stating constant increase). Proportion formula: 2 * (1 - NF1/RPP30). Discussion notes: \"Even with digital PCR, the deviation is still large in this pilot study.\"",
+  "notes": "Methods & Table 1: S462 MPNST cells and healthy donor skin fibroblasts were seeded at 4,000 cells/well in 96-well plates across 7 set-up tumor proportions (4 replicates/ratio). Table 1 set-up vs calculated mean ± SD: 0.00 -> 0.00±0.08; 0.17 -> 0.37±0.09; 0.33 -> 0.56±0.12; 0.50 -> 0.67±0.22; 0.65 -> 0.75±0.09; 0.83 -> 0.90±0.05; 1.00 -> 0.86±0.01 (slight drop at 1.00 vs 0.83 despite text stating constant increase). Proportion formula: 2 * (1 - NF1/RPP30). Discussion notes: \"Even with digital PCR, the deviation is still large in this pilot study.\" | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null — quantitative in vitro assay validation demonstrating that ddPCR NF1/RPP30 copy-number ratio tracks S462 MPNST tumor-cell proportion in mixed cultures with skin fibroblasts across 7 set-up ratios; no Biolink predicate in edge_constraints.yaml v2.2 captures assay calibration/method validation). Entities: CVCL_1Y70 (S462), NCBIGene:4763 (NF1), NCBIGene:10556 (RPP30), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_1Y70 (S462); cell_type_id left null (tumor identity belongs in MONDO, not CL); assay_id left null (no exact OBI term for droplet digital PCR). RTX-KG2c check: 0 direct edges for NCBIGene:4763 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-28), Cellosaurus REST API (2026-12-28), EBI OLS4 (OBI 2026-12-28), RTX-KG2c PloverDB (2026-12-28).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
