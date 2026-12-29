@@ -5425,3 +5425,4 @@
 | Dos Santos et al. (2019) Sci Rep | 31548566 | 5 | 2026-12-28 | 45c1b919, 4c0d48e2, 6c2e5cc5, ceb6bd48, 611e09c1 |
 | Diaz M, Rana S, Silva Correia CE et al. (2023) | 37346983 | 2 | 2026-12-28 | 38a24917, f65715f3 |
 | Vuong HG et al. (2021) — J Neurooncol | 34796414 | 2 | 2026-12-28 | a4cd4ab2, 31cff3ae |
+| Jin et al. (2024) | 38565986 | 1 | 2026-12-28 | 64c49039 |
