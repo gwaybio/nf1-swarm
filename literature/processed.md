@@ -5799,3 +5799,4 @@
 | Karahan et al. (2013) | 23354800 | 3 | 2026-12-28 | pending_67a559aa, pending_3d435631, pending_4a3567b7 |
 | Tabebi et al. (2023) Gene | 37062455 | 12 | 2026-12-28 | 541a83d5, a7dba68b, 697a9819, b31de77a, 7ed2589b, aa4d3790, 83733e1a, 3b40b90c, 8b070084, 3a4830af, ad6fcb44, 774c5eed |
 | Fuchi T et al. (1997) Intern Med | 9313104 | 4 | 2026-12-28 | 32105cc6, af6e5a08, dc1ffd0d, 761053e6 |
+| Şalvız et al. (2018) | 29738061 | 4 | 2026-12-28 | pending_367bb5ed, pending_d60b950c, pending_cd946063, pending_e54b93c2 |
