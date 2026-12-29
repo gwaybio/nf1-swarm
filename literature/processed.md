@@ -5862,3 +5862,4 @@
 | Krückel et al. (2026) Arch Gynecol Obstet | 41528496 | 7 | 2026-12-28 | 543836eb, 45500163, 89340bfe, fd5e3886, b8ac73d9, 01d413d7, a7c62140 |
 | Farncombe et al. (2026) Eur J Hum Genet | 41611967 | 3 | 2026-12-28 | 9fc1ce19, 64be7cd7, a94cf66d |
 | Commodari et al. (2025) Front Psychol | 41346502 | 8 | 2026-12-28 | a4a5412b, 44a3c4e4, 45e17087, 54ae4e81, 18b1e685, 8907b9f8, dcf406ce, b4025d32 |
+| Zedde M, Pascarella R (2026) Life (Basel) | 41752873 | 20 | 2026-12-28 | pending_e232c451, pending_2c6e6788, pending_09bc41b3, pending_f4d5b042, pending_4a85b87c, pending_069bdb84, pending_2cfeb156, pending_c65ba594, pending_62d6db56, pending_364fb319, pending_78ebd732, pending_703ab16f, pending_1f55cfef, pending_6b1ffd64, pending_b6f2a0a5, pending_76a846a7, pending_dd1e9f7a, pending_7db6d6be, pending_bcbc7012, pending_80f5a25a |
