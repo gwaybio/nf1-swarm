@@ -5461,3 +5461,4 @@
 | Schroeder C, Faust U, Krauße L et al. (2023) | 37507557 | 2 | 2026-12-28 | b1a628ab, 6dd20c7c |
 | Mandelker et al. (2023) NPJ Precis Oncol | 36593350 | 3 | 2026-12-28 | 76ddd2c4, 98e119d0, ba263fb7 |
 | Grisham et al. (2023) Clin Cancer Res | 37581616 | 4 | 2026-12-28 | 60364f40, a1d838b8, 6b6fe0c2, a19d5b20 |
+| Yousefi et al. (2023) PNAS | 37695905 | 9 | 2026-12-28 | 5772eb36, ee510d10, 4ba7dfa7, 6765cb75, ef7572ac, 8e4f2373, d4b956ee, 1dc3de40, 54cc7a04 |
