@@ -5523,3 +5523,4 @@
 | Martins & Bugalho (2014) Int J Endocrinol | 24899893 | 12 | 2026-12-28 | a4ac22f7, dc7927b8, a979fb54, af6c66f5, fd874817, b4f50464, 9a9906b0, 281cabae, 03731235, 46eb371f, c44139c4, cf2b67bf |
 | Łaczmańska I et al. (2014) Adv Clin Exp Med | 25166435 | 4 | 2026-12-28 | 86cfefea, 3204adb6, 50057dc8, bfafdce2 |
 | Takahashi Y, Makino K, Nakamura H et al. (2014) — Mol Med Rep | 25199771 | 4 | 2026-12-28 | pending_929b4214, pending_da515495, pending_0c704823, pending_01f22f82 |
+| Rodrigues et al. (2014) Arq Neuropsiquiatr | 24676443 | 9 | 2026-12-28 | f7700a2d, bdc2f9af, b37c51bd, 9eb26d89, da58b032, eaaacf05, cecefd30, ecbfb0e9, 95eb0a56 |
