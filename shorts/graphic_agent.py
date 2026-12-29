@@ -75,8 +75,9 @@ def validate_spec(spec: dict[str, Any]) -> dict[str, Any]:
             if role is not None and role not in ALLOWED_COLOR_ROLES:
                 raise ValueError(f"Shape {idx} has invalid {role_key} color role {role!r}")
         width = sh.get("width", 3)
-        if not isinstance(width, (int, float)) or isinstance(width, bool) or not (1 <= width <= 24):
-            raise ValueError(f"Shape {idx} width must be in 1..24")
+        min_w = 0 if sh.get("stroke") is None else 1
+        if not isinstance(width, (int, float)) or isinstance(width, bool) or not (min_w <= width <= 24):
+            raise ValueError(f"Shape {idx} width must be in {min_w}..24")
 
         if stype == "circle":
             if not all(_is_unit_num(sh.get(k)) for k in ("cx", "cy", "r")):

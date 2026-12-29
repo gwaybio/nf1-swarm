@@ -124,3 +124,38 @@ def test_graphic_agent_validates_and_renders_offline(tmp_path):
         raise AssertionError("Expected ValueError for unsupported shape type")
     except ValueError:
         pass
+
+
+def test_story_jargon_guard_rejects_raw_pv_and_undefined_mpnst():
+    story = _import_shorts("story")
+    cut_pv = {
+        "scenes": [
+            {"title": "Test", "copy": "1 in 1286 had an NF1 PV.", "voice": "1 in 1286 had an NF1 PV."},
+            {"title": "End", "copy": "Testing changes measured rates.", "voice": "Testing changes measured rates."},
+        ]
+    }
+    try:
+        story.check_language(cut_pv)
+        raise AssertionError("Expected ValueError for raw PV acronym")
+    except ValueError as exc:
+        assert "PV" in str(exc)
+
+    cut_mpnst_undef = {
+        "scenes": [
+            {"title": "Test", "copy": "4% developed MPNST.", "voice": "4% developed MPNST."},
+            {"title": "End", "copy": "Earlier onset changes monitoring.", "voice": "Earlier onset changes monitoring."},
+        ]
+    }
+    try:
+        story.check_language(cut_mpnst_undef)
+        raise AssertionError("Expected ValueError for undefined MPNST")
+    except ValueError as exc:
+        assert "mpnst" in str(exc).lower()
+
+    cut_mpnst_ok = {
+        "scenes": [
+            {"title": "Test", "copy": "4% developed MPNST, a nerve cancer.", "voice": "4% developed MPNST, a nerve cancer."},
+            {"title": "End", "copy": "Earlier onset distinguishes NF1 cases.", "voice": "Earlier onset distinguishes NF1 cases."},
+        ]
+    }
+    story.check_language(cut_mpnst_ok)

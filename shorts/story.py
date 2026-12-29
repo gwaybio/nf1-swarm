@@ -19,12 +19,18 @@ def sync_opening(cut):
 
 
 def check_language(cut):
-    """Catch common omissions even for prepared or cached stories without a model call."""
+    """Catch common omissions and undefined jargon even for prepared or cached stories without a model call."""
     shots = cut['scenes']
     terms = {'neurofibromin': r'protein', 'neurofibromas?': r'growths?|tumors?',
-             'scoliosis': r'curv\w*', 'ras': r'signal\w*|switch|protein'}
+             'scoliosis': r'curv\w*', 'ras': r'signal\w*|switch|protein',
+             'mpnst': r'nerve[\s-]*sheath|nerve\s+(?:cancer|tumor)|malignant\s+nerve|sarcoma'}
     for field in ('voice', 'copy'):
-        texts = [' '.join(s[field].lower().split()) for s in shots]
+        raw_texts = [' '.join(s[field].split()) for s in shots]
+        for raw in raw_texts:
+            m = re.search(r'\b(PV-Only|PV|SMR|HR)\b', raw)
+            if m:
+                raise ValueError(f'Avoid raw acronym {m.group(1)} in {field}; use plain language')
+        texts = [t.lower() for t in raw_texts]
         for term, gloss in terms.items():
             for i, text in enumerate(texts):
                 if not re.search(rf'\b{term}\b', text):
@@ -38,6 +44,31 @@ def check_language(cut):
             raise ValueError('Close with a concrete implication in '+field)
     if re.search(r'\bso what\b', ' '.join(shots[-1][k] for k in ('title','copy','voice')), re.I):
         raise ValueError('Show the implication without labeling it')
+
+
+def check_quote_numbers(cfg, revision, repo=REPO):
+    """Pre-render check: every numeric token in a scene's title/copy must appear in cited source_quotes."""
+    import subprocess
+    num_re = re.compile(r'(?<![\w.])-?\d+(?:[.,]\d+)*(?:%|‰)?(?!\w)')
+    quote_cache = {}
+
+    def quote_for(cid):
+        if cid not in quote_cache:
+            raw = json.loads(subprocess.check_output(['git', '--no-replace-objects', '-C', str(repo), 'show', f'{revision}:claims/accepted/{cid}.json'], text=True))
+            quote_cache[cid] = raw.get('source_quote') or ''
+        return quote_cache[cid]
+
+    cut = cfg['cuts']['short']
+    for idx, shot in enumerate(cut['scenes'], start=1):
+        refs = shot.get('support') or [cfg['links'][shot['link']][4], *shot.get('extra', [])]
+        pool = set()
+        for cid in refs:
+            pool.update(num_re.findall(quote_for(cid)))
+        for label, text in (('heading', shot['title']), ('caption', shot['copy'])):
+            used = num_re.findall(text)
+            missing = [n for n in used if n not in pool]
+            if missing:
+                raise ValueError(f'Scene {idx} {label}: unmatched quote numbers {sorted(set(missing))} (check exact formatting in source_quote)')
 
 
 def norm(q):return ' '.join(q.lower().strip(' ?.!').split())

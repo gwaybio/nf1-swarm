@@ -38,17 +38,29 @@ def export(plan, revision, directory=HERE):
         for shot in cut["scenes"]:
             assert shot["link"] in rows
             ids.update(shot.get("extra", []))
+    repo_root = HERE.parent
     evidence = {}
     for cid in sorted(ids):
         c = claims[cid]
         pm = c["pmid"]
         pub = plan["publications"][pm]
+        raw_links = c["links"]
+        try:
+            raw_claim = json.loads(
+                subprocess.check_output(
+                    ["git", "--no-replace-objects", "-C", str(repo_root), "show", f"{revision}:claims/accepted/{cid}.json"],
+                    text=True,
+                )
+            )
+            raw_links = [[r["edge_type"], r["identifier"]] for r in raw_claim.get("related_nodes", [])]
+        except (subprocess.SubprocessError, KeyError, json.JSONDecodeError):
+            pass
         evidence[cid] = dict(
             pmid=pm,
             title=pub["title"],
             year=pub["year"],
             claim=c["props"]["claim_text"],
-            links=c["links"],
+            links=raw_links,
         )
     # Perimeter stars are actual neighbors, not random pairings.
     links = [
