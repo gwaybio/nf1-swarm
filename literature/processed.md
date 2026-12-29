@@ -5459,3 +5459,4 @@
 | Kato et al. (2015) Oncotarget | 26247885 | 3 | 2026-12-28 | pending_272c2aa4, pending_4c6f30ff, pending_af02bada |
 | Yap TA, Ashok A, Stoll J et al. (2022) — JAMA Netw Open | 35594047 | 2 | 2026-12-28 | pending_1d32d29d, pending_9ddbdd80 |
 | Schroeder C, Faust U, Krauße L et al. (2023) | 37507557 | 2 | 2026-12-28 | b1a628ab, 6dd20c7c |
+| Mandelker et al. (2023) NPJ Precis Oncol | 36593350 | 3 | 2026-12-28 | 76ddd2c4, 98e119d0, ba263fb7 |
