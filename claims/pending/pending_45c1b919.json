@@ -13,23 +13,47 @@
   "source_tier": "primary",
   "source_quote": "The NF1 gene showed 10 somatic mutations in 8 tumor samples (8.8%), three of which were already known mutations (2 missense and 1 nonsense mutations), four were novel missense mutations, and three were novel frameshift mutations. The mutations were spread throughout the coding region of the gene.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort of 91 Brazilian patients with colorectal adenocarcinomas (Barretos Cancer Hospital); paired tumor and peripheral blood DNA sequenced on Illumina HiSeq 4000 and filtered for predicted cancer driver mutations with Cancer Genome Interpreter (Materials and Methods, Tissue samples and Mutation profile).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort of 91 Brazilian patients with colorectal adenocarcinomas (Barretos Cancer Hospital); paired tumor and peripheral blood DNA sequenced on Illumina HiSeq 4000 and filtered for predicted cancer driver mutations with Cancer Genome Interpreter (Materials and Methods, Tissue samples and Mutation profile). Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (nf1_core_cache for NF1/NCBIGene:4763 and Homo sapiens/NCBITaxon:9606; MONDO:0005008 colorectal adenocarcinoma). RTX-KG2 edge check (NCBIGene:4763|MONDO:0005008 and NCBIGene:4763|MONDO:0005575): 0 matches. tissue_id left unset because colorectal adenocarcinoma is a tumor identity represented in MONDO.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "colorectal adenocarcinoma",
+    "object_id": "MONDO:0005008",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "colorectal adenocarcinoma",
   "assay": "targeted next-generation sequencing (150 cancer-related genes)"
 }
