@@ -5842,3 +5842,4 @@
 | Hauer et al. (2018) | 29758562 | 2 | 2026-12-28 | pending_857058cd, pending_f8fbe6e6 |
 | Santangelo et al. (2026) — Front Neurol | 42147856 | 10 | 2026-12-28 | 115d458a, 78b879ef, 344226cb, ffe84b7d, b9040050, 2bb988f0, 38cea798, 9c0bc857, 3058a037, a2cdaaa8 |
 | Akazawa Y, Sato T, Yagami Y et al. (2026) — Cancer Rep (Hoboken) | 42002533 | 1 | 2026-12-28 | 151c15a6 |
+| Arsie AE, Muneretto C, Seno M et al. (2026) Curr Issues Mol Biol — scoping review of targeted medical therapy (bevacizumab, everolimus, TKIs) for sporadic and NF2-related schwannomatosis vestibular schwannomas (PMC13025009 full text read; no ErratumIn; zero mentions of NF1, neurofibromatosis type 1, or neurofibromin 1 across abstract, full text, and all 41 references; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 41899444 | 0 | 2026-12-28 | 0 claims |
