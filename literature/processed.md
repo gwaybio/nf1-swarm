@@ -5457,3 +5457,4 @@
 | Sievers et al. (2024) Acta Neuropathol | 39026106 | 3 | 2026-12-28 | d70bd7f5, 98d225c6, 90104822 |
 | Champhekar et al. (2023) Mol Cancer | 37803324 | 5 | 2026-12-28 | 2aaf1e3c, 8a239ad4, 7c16be42, 5b9b9de2, f486ac4e |
 | Kato et al. (2015) Oncotarget | 26247885 | 3 | 2026-12-28 | pending_272c2aa4, pending_4c6f30ff, pending_af02bada |
+| Yap TA, Ashok A, Stoll J et al. (2022) — JAMA Netw Open | 35594047 | 2 | 2026-12-28 | pending_1d32d29d, pending_9ddbdd80 |
