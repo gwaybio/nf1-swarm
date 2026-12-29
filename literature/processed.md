@@ -5906,3 +5906,4 @@
 | O'Donohue AK, Ginn SL, Burgio G et al. (2025) Mol Ther Nucleic Acids | 40034205 | 11 | 2026-12-29 | 0565f8d0, fd84a635, 8f4e3e02, 3a848859, 937f8ef5, d459432b, 3fa3e580, c9b6a5c6, 700e16c8, 22f982f3, 7ae5e83f |
 | Trimeche et al. (2025) J Med Genet | 39643432 | 11 | 2026-12-29 | 8162c01e, 9f7bc7e4, b8c197bc, 4ea1ac47, f2d74240, d098c354, f576ecd5, 2dda5cd1, 252b185a, a43059bd, 328b51b3 |
 | Liu et al. (2025) | 39844170 | 15 | 2026-12-29 | 6ecc3ab9, 08ad4ce2, f238bf13, d7a2abed, 187aa5b7, 51ec6779, 404935d7, 0a34d99f, bd14fead, af73e978, f57437b7, ed84e94a, 6c3c82dd, 281827e9, 1a194a53 |
+| Giacché et al. (2024) | 39457697 | 5 | 2026-12-29 | d90a1e1f, d908093b, 4db85a46, 6cb0f7e7, 11ddb61c |
