@@ -11,9 +11,26 @@
   "source_tier": "primary",
   "status": "pending",
   "source_quote": "The second most commonly altered gene was TP53, with alterations found in 14/34 (41%) of H3 K27 and 8/8 (100%) of H3 G34 patients, followed by ATRX (10/34 [29%] and 7/8 [88%]), NF1 (12/34 [35%] and 1/8 [13%]), PDGFRA (8/34 [18%] and 4/8 [24%]), FGFR1 (4/34 [11%]) and BRAF (2/34 [5%]).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "diffuse glioma, H3 G34 mutant",
+    "object_id": "MONDO:0957197"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0957197",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -24,17 +41,22 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001869",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -45,5 +67,5 @@
   "claim_text": "In a retrospective MSK-IMPACT next-generation sequencing cohort of 8 patients with H3 G34-mutant diffuse hemispheric glioma (tumor tissue or CSF), NF1 genetic alterations were detected in 1/8 (13%) patients.",
   "evidence_strength": 2,
   "tissue": "cerebral hemisphere",
-  "notes": "Retrospective MSK cohort (01/2012-08/2021; Methods, Results paragraphs 1-2, Table 1, Figure 1). The H3 G34 group (n=8) comprises patients with H3F3A G34R/V-mutant diffuse hemispheric glioma (frontal 2, temporal 2, parietal 3, occipital 1). NGS was performed via MSK-IMPACT on FFPE tumor tissue (38/42 overall) or CSF (4/42 overall). Methods notes partial overlap of CSF NGS results with prior MSK publications (PMID:30675060, PMID:35148412). Per-patient alteration types (mutations vs copy number variations) are depicted in Figure 1 oncoplot image and not tabularly enumerated in text."
+  "notes": "Retrospective MSK cohort (01/2012-08/2021; Methods, Results paragraphs 1-2, Table 1, Figure 1). The H3 G34 group (n=8) comprises patients with H3F3A G34R/V-mutant diffuse hemispheric glioma (frontal 2, temporal 2, parietal 3, occipital 1). NGS was performed via MSK-IMPACT on FFPE tumor tissue (38/42 overall) or CSF (4/42 overall). Methods notes partial overlap of CSF NGS results with prior MSK publications (PMID:30675060, PMID:35148412). Per-patient alteration types (mutations vs copy number variations) are depicted in Figure 1 oncoplot image and not tabularly enumerated in text. Grounding (Otto, 2026-12-28): Resolved via SRI Name Resolver + SRI Node Normalizer (2026-12-28): NF1 -> NCBIGene:4763 (biolink:Gene), diffuse hemispheric glioma, H3 G34-mutant -> MONDO:0957197 (\"diffuse glioma, H3 G34 mutant\", biolink:Disease; closest canonical MONDO term); context: human -> NCBITaxon:9606, cerebral hemisphere -> UBERON:0001869; ECO:0000180 verified via identifier_lookups.py; assay_id left null (MSK-IMPACT targeted NGS panel). RTX-KG2 check (2026-12-28): 0 existing edges for NCBIGene:4763|MONDO:0957197 (0 for MONDO:0021042)."
 }
