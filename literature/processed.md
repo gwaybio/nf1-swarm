@@ -5987,3 +5987,4 @@
 | Thomas et al. (2022) — Cureus | 36120213 | 7 | 2026-12-29 | 29b5c6eb, 4c3718b8, a3ce0bd2, c1f80cf8, 3c492130, f7f0dd12, 27dfe1eb |
 | Moreno-Salgado et al. (2026) — Bol Med Hosp Infant Mex | 43222726 | 13 | 2026-12-29 | af3606a5, e649af8e, dde2ef69, 0b663586, ef0d1d32, 545afcae, 73b18489, e9334cfa, a1fade4d, f8071428, 1ea03d3b, 312a27cd, 4dd02b5f |
 | Hwang et al. (2026) J Neurooncol | 42176046 | 5 | 2026-12-29 | 818dcd00, f471e960, 68f38b3f, 74de52f4, 19cbe638 |
+| Nishidono et al. (2026) | 42816334 | 5 | 2026-12-29 | pending_f833a336, pending_b66be782, pending_379ed9eb, pending_cac768cc, pending_69ec127c |
