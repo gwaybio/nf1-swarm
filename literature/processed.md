@@ -5570,3 +5570,4 @@
 | Chan et al. (2017) Clin Neuropathol | 28699883 | 1 | 2026-12-28 | 25eb6926 |
 | Nieto et al. (2017) | 28783725 | 1 | 2026-12-28 | f3c901f1 |
 | Yao et al. (2017) — Nature | 28783719 | 3 | 2026-12-28 | pending_7ea4e49e, pending_9e178466, pending_737ee5ba |
+| Pantalon A, Ștefănache T, Danciu M et al. (2017) Rom J Ophthalmol — case report and literature review of iris and cutaneous juvenile xanthogranuloma (JXG) presenting with spontaneous hyphema and secondary unilateral glaucoma in a 4-month-old infant without NF1 (PMC5710043 full text read; no ErratumIn; NF1 mentioned only in passing in Abstract, Introduction, and Discussion regarding the 'triple disease' [JXG + NF1 + JCML] which was explicitly not confirmed in this patient and carries no primary NF1 citation; zero NF1 patients, zero primary NF1 findings, zero cited primary NF1 PMIDs across all 22 references; out of scope, 0 NF1 claims) | 29450403 | 0 | 2026-12-28 | 0 claims |
