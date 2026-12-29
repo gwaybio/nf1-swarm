@@ -5510,3 +5510,4 @@
 | Sedani A, Cooper DN, Upadhyaya M (2012) Hum Genomics | 23158014 | 20 | 2026-12-28 | 3f567d93, fea913c0, 2ebd280b, 0461320e, 8d544998, 1bea7c33, 25929389, 7d3949b0, d906bad9, a7be43f9, 4747742f, f95b5f4a, d7772c71, 6149a324, 3a4c0c70, 4cd1df43, cce046e4, bbd3f452, 6259d24f, 1e4ade2d |
 | Hsueh YP (2012) — J Biomed Sci | 22449146 | 17 | 2026-12-28 | b477e101, 2215f663, 2831acea, 28a2f10e, 4da79e32, 2f1d16c0, 7171d88e, 39e3daa6, 37104a06, 5f887aac, 20ea6d4c, 629a6897, 0569278e, d7ae8891, c4f1bf6d, db05d022, 0c4a532b |
 | Raabe et al. (2013) Clin Cancer Res | 23881924 | 2 | 2026-12-28 | 174c85e2, eee6c102 |
+| Schilter et al. (2013) Clin Genet | 23701296 | 1 | 2026-12-28 | 27df781f |
