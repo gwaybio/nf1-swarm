@@ -5524,3 +5524,4 @@
 | Łaczmańska I et al. (2014) Adv Clin Exp Med | 25166435 | 4 | 2026-12-28 | 86cfefea, 3204adb6, 50057dc8, bfafdce2 |
 | Takahashi Y, Makino K, Nakamura H et al. (2014) — Mol Med Rep | 25199771 | 4 | 2026-12-28 | pending_929b4214, pending_da515495, pending_0c704823, pending_01f22f82 |
 | Rodrigues et al. (2014) Arq Neuropsiquiatr | 24676443 | 9 | 2026-12-28 | f7700a2d, bdc2f9af, b37c51bd, 9eb26d89, da58b032, eaaacf05, cecefd30, ecbfb0e9, 95eb0a56 |
+| Fliedner SM, Engel T, Lendvai NK et al. (2014) PLoS One | 24846270 | 10 | 2026-12-28 | 5d873418, 337d20d2, 9583c49d, 226f50ba, 4346fdb4, 286aaac6, 4c6be391, 795b9b5a, 2cc8952d, ff2f3747 |
