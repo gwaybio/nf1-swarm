@@ -5749,3 +5749,4 @@
 | Omura et al. (2022) Cancers (Basel) | 35626060 | 3 | 2026-12-28 | ccb1bdb6, 7679a3c5, a729a6cd |
 | Gupta K, Jones JC, Farias VA et al. (2022) — Front Oncol | 35664781 | 1 | 2026-12-28 | 851d71c5 |
 | Berlak et al. (2022) Mol Cancer | 35689207 | 15 | 2026-12-28 | pending_0c395bed, pending_a5c3cfff, pending_485ff35e, pending_a2f4884f, pending_9f1c0a98, pending_ab7c4596, pending_b59b05f7, pending_94124c18, pending_8d24f8f0, pending_7f7de85f, pending_9d961dab, pending_1da38dfc, pending_d6c9a58c, pending_8f9a99d4, pending_8e00b4da |
+| Higa N, Akahane T, Yokoyama S et al. (2022) | 36031351 | 2 | 2026-12-28 | 6a575375, 1d3248b1 |
