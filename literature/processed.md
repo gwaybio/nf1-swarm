@@ -5720,3 +5720,4 @@
 | Iheanacho et al. (2022) Neurol Sci | 34143343 | 14 | 2026-12-28 | 7d88df96, 96ef8b15, df32abb8, e8a1a80d, 0819e715, 92421df0, 159abbd8, 179461c7, 0c5bc469, 6649a0fa, efa9fd0c, acee1017, e261b75a, 2b18b325 |
 | Hmidi et al. (2022) | 33568323 | 4 | 2026-12-28 | pending_46ec6535, pending_53dae807, pending_32f7be3b, pending_54a3a58e |
 | Palande V, Siegal T, Detroja R et al. (2022) | 34875133 | 2 | 2026-12-28 | 80f05d50, b090292e |
+| Bennebroek et al. (2021) | 34673789 | 11 | 2026-12-28 | 3ffa48b2, c93b6b88, 859d27cb, 62d4aac4, 0d3d980d, 17168587, 90ddb61e, e4b30d21, 74a632b6, f316d078, 75cec972 |
