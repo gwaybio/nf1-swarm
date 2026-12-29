@@ -13,9 +13,31 @@
   "source_tier": "primary",
   "status": "pending",
   "source_quote": "P5 shows a pathogenic nonsense variant, c.5242C>T p.Arg1748*, in exon 37, which is associated with NF1 (CM941094). The absence of P5 genomic DNA and specific clinical signs of NF1 does not exclude the presence of autosomal dominant NF1.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pediatric high-grade glioma",
+    "object_id": "MONDO:1010030"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1010030",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,16 +46,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spinal cord",
+  "tissue_id": "UBERON:0002240",
   "assay": "34-gene targeted next-generation sequencing panel with Sanger sequencing confirmation",
   "variant": {
     "text": "c.5242C>T p.Arg1748*",
     "reference_sequence": "NM_000267"
   },
-  "notes": "Section 3 confirms gene name: \"P5 shows a nonsense variant in the neurofibromatosis 1 (NF1) gene (c.5242C>T p.Arg1748*) in exon 37.\" Table 1 (PMC9028123): P5 is an 8-year-old female with a C3-C4 spinal cord H3.3K27-mutant pHGG. Table 2 (PMC9028123): NF1 NM_000267 c.5242C>T p.Arg1748* (exon 37, 83X coverage, ACMG Pathogenic) co-occurred with H3F3A NM_002107 c.83A>T p.Lys27Met (exon 2, 119X coverage, ACMG Pathogenic, COSM327928)."
+  "notes": "Section 3 confirms gene name: \"P5 shows a nonsense variant in the neurofibromatosis 1 (NF1) gene (c.5242C>T p.Arg1748*) in exon 37.\" Table 1 (PMC9028123): P5 is an 8-year-old female with a C3-C4 spinal cord H3.3K27-mutant pHGG. Table 2 (PMC9028123): NF1 NM_000267 c.5242C>T p.Arg1748* (exon 37, 83X coverage, ACMG Pathogenic) co-occurred with H3F3A NM_002107 c.83A>T p.Lys27Met (exon 2, 119X coverage, ACMG Pathogenic, COSM327928). Grounding (Otto, 2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer); pediatric high-grade glioma -> MONDO:1010030 (SRI Name Resolver + Node Normalizer); neurofibromatosis type 1 -> MONDO:0018975 (nf1_core_cache + SRI Node Normalizer, included in related_nodes as mentioned condition); organism -> NCBITaxon:9606, tissue -> UBERON:0002240, evidence_type -> ECO:0000180 (verified via EBI OLS4 / identifier_lookups.py). Variant normalization (variant_normalizer.py): could not normalize because source reference_sequence 'NM_000267' lacks a RefSeq version number and c.5242C>T lies downstream of c.4110 (left Dirk's variant text/reference_sequence unaltered). RTX-KG2 checks (NCBIGene:4763|MONDO:1010030 and NCBIGene:4763|MONDO:0018975): 0 matches each."
 }

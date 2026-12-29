@@ -13,9 +13,26 @@
   "source_tier": "primary",
   "status": "pending",
   "source_quote": "Our cases showed variants in TP53 (six patients, 54%), H3F3A (six patients, 54%), EGFR (three patients, 27%), PDGFRA, and phosphatase and tensin homolog (PTEN) genes (two patients each, 18%). Variants in the EZHIP, MSH2, IDH1/2, TERT, HRAS, NF1, BRAF, ATRX and Phosphatidylinositol-4,5-Bisphosphate 3-Kinase Catalytic Subunit Alpha (PIK3CA) genes were less frequent (one patient each, 9%).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pediatric high-grade glioma",
+    "object_id": "MONDO:1010030"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1010030",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +41,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "assay": "34-gene targeted next-generation sequencing panel with Sanger sequencing confirmation",
-  "notes": "Cohort denominator and design from Section 2.1: \"Eleven non-related consecutive pHGGs for which fresh material was available for molecular study were used in the study\" (mean age 7 years, range 2 months-18 years; 5 hemispheric, 2 thalamic, 1 midbrain, 1 hypothalamus, 1 cerebellum, 1 spinal cord). Tumor DNA sequenced via SeqCap EZ Exome v3 / NextSeq550 across 34 target genes and Sanger confirmed (Section 2.4). Constitutional DNA was unavailable, so somatic vs. germline origin could not be established (Section 4)."
+  "notes": "Cohort denominator and design from Section 2.1: \"Eleven non-related consecutive pHGGs for which fresh material was available for molecular study were used in the study\" (mean age 7 years, range 2 months-18 years; 5 hemispheric, 2 thalamic, 1 midbrain, 1 hypothalamus, 1 cerebellum, 1 spinal cord). Tumor DNA sequenced via SeqCap EZ Exome v3 / NextSeq550 across 34 target genes and Sanger confirmed (Section 2.4). Constitutional DNA was unavailable, so somatic vs. germline origin could not be established (Section 4). Grounding (Otto, 2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer); pediatric high-grade glioma -> MONDO:1010030 (SRI Name Resolver + Node Normalizer); organism -> NCBITaxon:9606, tissue -> UBERON:0001017, evidence_type -> ECO:0000180 (verified via EBI OLS4 / identifier_lookups.py). RTX-KG2 check (NCBIGene:4763|MONDO:1010030): 0 matches."
 }
