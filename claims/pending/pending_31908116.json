@@ -11,8 +11,25 @@
   "source_year": 2024,
   "source_date": "2024-06-19",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006244",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "HER2 positive breast carcinoma",
+    "object_id": "MONDO:0006244"
+  },
   "bel_notation": null,
   "source_tier": "primary",
   "source_quote": "In HER2+ breast cancers, approximately one‐third of patients had Tier R1 PIK3CA mutations, which were linked to resistance to anti‐HER2 therapy (Figure 6). Other GAs that could potentially confer resistance to anti‐HER2 therapies included mutations in MAP3K1 (2.9%) and NF1 (2.9%), as well as copy number gain/amplification of FGFR1 (18%), FGFR3 (2.9%), EGFR (2.9%), and AKT2 (2.9%) genes (Figure 6).",
@@ -21,12 +38,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "targeted next-generation sequencing (440-gene cancer panel, ACTOnco+)",
-  "notes": "Cohort: 116 treatment-naive Taiwanese female breast cancer patients from Chi-Mei Medical Center (CMMC), including 34 HER2+ tumors (29.3% in Table 1; note Results text typo states 12.9%); 2.9% corresponds to 1/34 HER2+ cases. Profiling used a 440-gene targeted NGS panel (ACTOnco+, Ion Proton/Ion S5, mean depth 500x; Materials and Methods) and ESCAT clinical actionability annotation (Results, Strength of actionable genomic alterations). No clinical anti-HER2 treatment outcome was directly evaluated for the NF1-mutated case, and specific NF1 variant details are in inaccessible supplementary Table S1/S2."
+  "notes": "Cohort: 116 treatment-naive Taiwanese female breast cancer patients from Chi-Mei Medical Center (CMMC), including 34 HER2+ tumors (29.3% in Table 1; note Results text typo states 12.9%); 2.9% corresponds to 1/34 HER2+ cases. Profiling used a 440-gene targeted NGS panel (ACTOnco+, Ion Proton/Ion S5, mean depth 500x; Materials and Methods) and ESCAT clinical actionability annotation (Results, Strength of actionable genomic alterations). No clinical anti-HER2 treatment outcome was directly evaluated for the NF1-mutated case, and specific NF1 variant details are in inaccessible supplementary Table S1/S2. Grounding (2026-12-28, SRI Name Resolver + Node Normalizer via batch_ground_lookup.py, Biolink Model / edge_constraints.yaml v2.2): NF1 -> NCBIGene:4763 (nf1_core_cache/NodeNormalizer), HER2 positive breast carcinoma -> MONDO:0006244 (SRI Name Resolver/NodeNormalizer), human -> NCBITaxon:9606, breast -> UBERON:0000310; assay_id left unset for panel-specific targeted NGS (ACTOnco+); generic drug class 'anti-HER2 therapies' not mapped to a specific compound. RTX-KG2 check (2026-12-28): 0 existing edges for NCBIGene:4763|MONDO:0006244 and 0 for NCBIGene:4763|MONDO:0007254."
 }
