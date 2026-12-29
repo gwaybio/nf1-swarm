@@ -5714,3 +5714,4 @@
 | Abdolrahimzadeh et al. (2021) — J Ophthalmol | 34373789 | 6 | 2026-12-28 | pending_bf019488, pending_60c23a66, pending_fc807621, pending_c2cd42e2, pending_614d71eb, pending_bbb6de88 |
 | Solares I, Viñal D, Morales-Conejo M et al. (2021) | 34388689 | 17 | 2026-12-28 | dd119fd9, dfb79d0d, 603d4ce2, ea040e7e, 7e1571e4, 0319dbac, dba6bd42, fe402ae6, 5a9f19f4, 19f407be, 5d6c4274, 54d6d8c3, 86938ae1, f0c8c3fb, fdac27fc, 38148096, bc81ec08 |
 | Wang D et al. (2021) Front Genet | 34552618 | 4 | 2026-12-28 | 88ca16ae, f02bbc68, 1bedfeda, bd66ae61 |
+| Kehrer-Sawatzki & Cooper (2021) | 34535841 | 17 | 2026-12-28 | pending_bab32149, pending_787f03da, pending_9419089f, pending_65c2a020, pending_a9e75ec2, pending_447c35a7, pending_97f0ace3, pending_f448146f, pending_796d0588, pending_7831050b, pending_60fbb017, pending_e337bbe0, pending_ecfcfa48, pending_6cf1faf4, pending_52a5ae39, pending_0d4a9c20, pending_70cc3f6b |
