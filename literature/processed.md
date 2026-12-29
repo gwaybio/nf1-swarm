@@ -5481,3 +5481,4 @@
 | Burwell et al. (1982) Arch Dis Child | 6810767 | 3 | 2026-12-28 | pending_0decced9, pending_ef6a5c43, pending_369e9730 |
 | Kimura et al. 1995 (Endocr J) | 8556059 | 1 | 2026-12-28 | bd2296cd |
 | Momozawa Y, Takeuchi Y, Tozaki T et al. (2006) J Vet Med Sci — polymorphism identification, RH mapping, and anxiety trait association of equine serotonin transporter (SLC6A4) gene in 67 thoroughbred horses (Unpaywall OA PDF full text read; no ErratumIn; incidental genomic landmark mention — neurofibromin 1 [NF1] on ECA 11q12-q13 is used solely as a pre-existing radiation hybrid mapping anchor marker 26.92 cR from equine SLC6A4; zero NF1 biology, neurofibromin function, or NF1 clinical outcomes investigated; 0 cited primary NF1 PMIDs across all 18 references; out of scope, 0 NF1 claims) | 16820721 | 0 | 2026-12-28 | 0 claims |
+| de Boer HH et al. (1988) Acta Orthop Scand | 3138887 | 5 | 2026-12-28 | 21d6db4c, 6f385671, bf1c5668, 7dc5a5b3, ec1ee4bf |
