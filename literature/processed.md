@@ -5940,3 +5940,4 @@
 | Brambullo T, De Lazzari A, Franchi A et al. (2024) — J Clin Med | 38673513 | 4 | 2026-12-29 | pending_767682fc, pending_e5e79f74, pending_fb89a444, pending_cd04e0a5 |
 | Maresca et al. (2024) — J Clin Med | 38592693 | 9 | 2026-12-29 | 6c2de215, 86a28afa, 00a05b54, f8dc61f1, fb6130d2, 7623e0fb, db34916b, 89425774, 65e42a24 |
 | Na et al. (2024) | 38709422 | 25 | 2026-12-29 | 9701dffe, 295a46f1, 725b060a, 380d3815, 6787feb7, 890d6525, 1010af31, c59ccb52, 183e9e2b, 42d2c526, 8905c2e7, 40fdec3e, 3cdd7427, 6499c0ca, 4da8af58, 67decc4a, 7e3b1706, dc43bb41, 676e3173, 1ab1f17a, da38d973, 0b38428b, 184a187e, add908a0, 5ea55249 |
+| Debbaut et al. (2024) | 38581124 | 23 | 2026-12-29 | fbc536c2, 6b983b53, dbd878da, d6b6cf2c, 88db0151, 4b48f418, af2f232b, 5da42b77, caf938e6, 32d135b6, a0b4d684, 8acc3040, 3175110b, 2075cdf7, 5bb29f9b, fd16c97f, 2b2b039f, a1b36bd6, 2248034d, d65be66d, 05c02eff, 9e0ee4f0, 98866476 |
