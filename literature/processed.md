@@ -5999,3 +5999,4 @@
 | Nielsen et al. (2026) | 41321160 | 8 | 2026-12-29 | 5ef94b49, 7fb9b4ca, c608ad9d, 19d15e2f, f30c2da1, 8abbda13, 4de35189, 52d271a6 |
 | Bennebroek CA et al. (2024) J Neurooncol | 38150061 | 7 | 2026-12-29 | 4ea0be01, 46ebadf2, 158a5669, 824becbe, f1a687ab, 593e5327, 90aba706 |
 | Bergoug et al. (2024) | 39216515 | 11 | 2026-12-29 | ec4f588b, 6ccb1aec, afb06797, 897a0e42, ab72ffc4, 77fa2a76, 3dbf18db, 317919b8, cf7bd71b, b48db350, 6760fe9d |
+| von Spreckelsen N, Waldt N, Timmer M et al. (2021) World Neurosurg — clinical characteristics and MRI-based edema index prediction of KLF4 K409Q mutation in 170 sporadic meningioma patients (Unpaywall OA preprint PDF full text, Tables 1-2, and all 15 references checked; no ErratumIn; false positive match on 'non-neurofibromin 2 mutations' [NF2], zero mentions of NF1, neurofibromatosis type 1, or neurofibromin 1; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 34343686 | 0 | 2026-12-29 | 0 claims |
