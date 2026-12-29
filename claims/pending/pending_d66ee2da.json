@@ -15,25 +15,59 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "source_quote": "Other identified mutations included an NF1-truncating mutation (Arg1362*), an NRAS mutation (p.Gln61Lys), TOP1 amplification, and the PTEN deletion. Among four patients, one experienced relapse; the tumor harbored a SNV in NF1 (Arg1362*) and ROS1-GOPC fusion.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Trichilemmal carcinoma",
+    "object_id": "UMLS:C1266009"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C1266009",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6098",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:57120",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "postauricular skin (reticular dermis, trichilemmal carcinoma FFPE tumor)",
+  "tissue_id": "UBERON:0001993",
   "assay": "83-gene targeted cancer panel next-generation sequencing (SureSelect, Agilent) of FFPE tumor DNA",
   "variant": {
     "text": "p.Arg1362*",
     "reference_sequence": "NM_001042492.2"
   },
-  "notes": "Retrospective case series of 4 trichilemmal carcinoma (TC) patients with FFPE tumor DNA sequenced on an 83-gene targeted cancer panel aligned to hg19 (Methods: \"four patients underwent a panel sequencing of 83 genes\", \"SNVs with a variant allele frequency >= 5%\"). Table 2 reports Case 1 (female, age 36-40, postauricular TC, mean target coverage 278.9x in Table 1) with NF1 chr17:29,576,111 C>T (NM_001042492.2, STOP_GAINED, p.Arg1362*) at VAF 2.5%, which is below the >=5% SNV cutoff stated in Methods; no functional validation was performed. Internal discrepancy noted: Results states \"Among four patients, one experienced relapse; the tumor harbored a SNV in NF1 (Arg1362*) and ROS1-GOPC fusion. The recurred tumor was not available for analysis\", whereas Case 1 text states the sequenced specimen was \"the recurrent lesion\" after prior laser therapy (primary FFPE block unavailable) and she was \"free from recurrence for 6 years\", and Table 1 lists Case 1 as Relapse=No (DFS 128 months, OS 128 months, Alive) while Cases 3 and 4 had Relapse=Yes.",
+  "notes": "Retrospective case series of 4 trichilemmal carcinoma (TC) patients with FFPE tumor DNA sequenced on an 83-gene targeted cancer panel aligned to hg19 (Methods: \"four patients underwent a panel sequencing of 83 genes\", \"SNVs with a variant allele frequency >= 5%\"). Table 2 reports Case 1 (female, age 36-40, postauricular TC, mean target coverage 278.9x in Table 1) with NF1 chr17:29,576,111 C>T (NM_001042492.2, STOP_GAINED, p.Arg1362*) at VAF 2.5%, which is below the >=5% SNV cutoff stated in Methods; no functional validation was performed. Internal discrepancy noted: Results states \"Among four patients, one experienced relapse; the tumor harbored a SNV in NF1 (Arg1362*) and ROS1-GOPC fusion. The recurred tumor was not available for analysis\", whereas Case 1 text states the sequenced specimen was \"the recurrent lesion\" after prior laser therapy (primary FFPE block unavailable) and she was \"free from recurrence for 6 years\", and Table 1 lists Case 1 as Relapse=No (DFS 128 months, OS 128 months, Alive) while Cases 3 and 4 had Relapse=Yes. [Otto grounding 2026-12-28: SRI Name Resolver + SRI Node Normalizer + EBI OLS4: NF1=NCBIGene:4763, ROS1=NCBIGene:6098, GOPC=NCBIGene:57120, Trichilemmal carcinoma=UMLS:C1266009 (absent from MONDO; NCIT:C43326 normalizes to UMLS:C1266009), organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001993 (reticular layer of dermis). RTX-KG2 edge checks (2026-12-28): 0 matches for NCBIGene:4763|UMLS:C1266009, NCBIGene:4763|NCIT:C43326, NCBIGene:6098|UMLS:C1266009, and NCBIGene:57120|UMLS:C1266009. Variant normalization: scripts/variant_normalizer.py could not normalize protein-level NM_001042492.2:p.Arg1362* (maps to multiple genomic changes; hg19 chr17:29,576,111 C>T is recorded in notes above).]",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
