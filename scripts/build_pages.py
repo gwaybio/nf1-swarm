@@ -32,6 +32,7 @@ DEFAULT_LANDING_TEMPLATE = REPO_ROOT / "site" / "landing.html"
 DEFAULT_GAME_TEMPLATE = REPO_ROOT / "site" / "game.html"
 DEFAULT_GRAPH_TEMPLATE = REPO_ROOT / "site" / "graph.html"
 DEFAULT_CHAT_TEMPLATE = REPO_ROOT / "site" / "chat.html"
+DEFAULT_CITY_TEMPLATE = REPO_ROOT / "site" / "city.html"
 DEFAULT_ASSETS = REPO_ROOT / "site" / "assets"
 DEFAULT_OUTPUT = REPO_ROOT / "_site"
 DEFAULT_REPO = "gwaybio/nf1-swarm"
@@ -1580,6 +1581,707 @@ def collect_claims_index(
     }
 
 
+# Ordered longest-first glossary for deterministic, zero-LLM lay-speech translation.
+# Each tuple is (compiled_regex, plain_replacement, skip_if_present_substring_lower).
+_LAY_SPEECH_RULES: list[tuple[re.Pattern[str], str, str]] = [
+    (
+        re.compile(r"\bplexiform neurofibromas\b", re.IGNORECASE),
+        "benign nerve-sheath tumors (plexiform neurofibromas)",
+        "benign nerve-sheath tumor",
+    ),
+    (
+        re.compile(r"\bplexiform neurofibroma\b", re.IGNORECASE),
+        "benign nerve-sheath tumor (plexiform neurofibroma)",
+        "benign nerve-sheath tumor",
+    ),
+    (
+        re.compile(r"\bcutaneous neurofibromas\b", re.IGNORECASE),
+        "skin-level nerve tumors",
+        "skin-level nerve tumor",
+    ),
+    (
+        re.compile(r"\bcutaneous neurofibroma\b", re.IGNORECASE),
+        "skin-level nerve tumor",
+        "skin-level nerve tumor",
+    ),
+    (
+        re.compile(r"\bmalignant peripheral nerve sheath tumors\b", re.IGNORECASE),
+        "aggressive nerve-sheath cancers (MPNSTs)",
+        "aggressive nerve-sheath cancer",
+    ),
+    (
+        re.compile(r"\bmalignant peripheral nerve sheath tumor\b", re.IGNORECASE),
+        "aggressive nerve-sheath cancer (MPNST)",
+        "aggressive nerve-sheath cancer",
+    ),
+    (
+        re.compile(r"\bMPNSTs\b"),
+        "aggressive nerve-sheath cancers (MPNSTs)",
+        "aggressive nerve-sheath cancer",
+    ),
+    (
+        re.compile(r"\bMPNST\b"),
+        "aggressive nerve-sheath cancer (MPNST)",
+        "aggressive nerve-sheath cancer",
+    ),
+    (
+        re.compile(r"\boptic pathway gliomas\b", re.IGNORECASE),
+        "optic-nerve tumors",
+        "optic-nerve tumor",
+    ),
+    (
+        re.compile(r"\boptic pathway glioma\b", re.IGNORECASE),
+        "optic-nerve tumor",
+        "optic-nerve tumor",
+    ),
+    (
+        re.compile(r"\bOPGs\b"),
+        "optic-nerve tumors",
+        "optic-nerve tumor",
+    ),
+    (
+        re.compile(r"\bOPG\b"),
+        "optic-nerve tumor",
+        "optic-nerve tumor",
+    ),
+    (
+        re.compile(r"\bneurofibromin\b", re.IGNORECASE),
+        "the NF1 protein (neurofibromin)",
+        "nf1 protein",
+    ),
+    (
+        re.compile(r"\bcaf[eé]-au-lait macules\b", re.IGNORECASE),
+        "light-brown birthmarks (café-au-lait spots)",
+        "light-brown birthmark",
+    ),
+    (
+        re.compile(r"\bcaf[eé]-au-lait macule\b", re.IGNORECASE),
+        "light-brown birthmark (café-au-lait spot)",
+        "light-brown birthmark",
+    ),
+    (
+        re.compile(r"\bprogression-free survival\b", re.IGNORECASE),
+        "time without tumor growth",
+        "time without tumor growth",
+    ),
+    (
+        re.compile(r"\boverall survival\b", re.IGNORECASE),
+        "how long patients live",
+        "how long patients live",
+    ),
+    (
+        re.compile(r"\bautosomal dominant\b", re.IGNORECASE),
+        "inherited from one parent",
+        "inherited from one parent",
+    ),
+    (
+        re.compile(r"\bhaploinsufficiency\b", re.IGNORECASE),
+        "having only one working gene copy",
+        "only one working gene copy",
+    ),
+    (
+        re.compile(r"\bloss-of-function\b", re.IGNORECASE),
+        "loss of normal gene function",
+        "loss of normal gene function",
+    ),
+    (
+        re.compile(r"\bhyperactivation\b", re.IGNORECASE),
+        "over-activity",
+        "over-activity",
+    ),
+    (
+        re.compile(r"\btumorigenesis\b", re.IGNORECASE),
+        "tumor development",
+        "tumor development",
+    ),
+    (
+        re.compile(r"\bproliferation\b", re.IGNORECASE),
+        "rapid cell growth",
+        "rapid cell growth",
+    ),
+    (
+        re.compile(r"\bapoptosis\b", re.IGNORECASE),
+        "programmed cell death",
+        "programmed cell death",
+    ),
+    (
+        re.compile(r"\bangiogenesis\b", re.IGNORECASE),
+        "new blood-vessel growth",
+        "new blood-vessel growth",
+    ),
+    (
+        re.compile(r"\bSchwann cells\b", re.IGNORECASE),
+        "nerve-insulating Schwann cells",
+        "nerve-insulating schwann",
+    ),
+    (
+        re.compile(r"\bSchwann cell\b", re.IGNORECASE),
+        "nerve-insulating Schwann cell",
+        "nerve-insulating schwann",
+    ),
+    (
+        re.compile(r"\bRAS/MAPK\b", re.IGNORECASE),
+        "the RAS cell-growth pathway",
+        "ras cell-growth pathway",
+    ),
+    (
+        re.compile(r"\bMEK1/2\b", re.IGNORECASE),
+        "the MEK growth signal",
+        "mek growth signal",
+    ),
+    (
+        re.compile(r"\bupregulates\b", re.IGNORECASE),
+        "boosts",
+        "",
+    ),
+    (
+        re.compile(r"\bupregulate\b", re.IGNORECASE),
+        "boost",
+        "",
+    ),
+    (
+        re.compile(r"\bdownregulates\b", re.IGNORECASE),
+        "reduces",
+        "",
+    ),
+    (
+        re.compile(r"\bdownregulate\b", re.IGNORECASE),
+        "reduce",
+        "",
+    ),
+    (
+        re.compile(r"\binhibits\b", re.IGNORECASE),
+        "blocks or slows",
+        "",
+    ),
+    (
+        re.compile(r"\binhibit\b", re.IGNORECASE),
+        "block or slow",
+        "",
+    ),
+    (
+        re.compile(r"\bactivates\b", re.IGNORECASE),
+        "switches on",
+        "",
+    ),
+    (
+        re.compile(r"\bactivate\b", re.IGNORECASE),
+        "switch on",
+        "",
+    ),
+]
+
+
+def to_lay_speech(text: str) -> str:
+    """Deterministically translate dense NF1 biomedical phrasing into everyday English.
+
+    Uses token stashing so replacements from earlier rules are never double-translated,
+    and avoids repeating parenthetical explanations when already present in the input.
+    """
+    cleaned = re.sub(r"\s+", " ", (text or "")).strip()
+    if not cleaned:
+        return ""
+
+    lower_orig = cleaned.lower()
+    stashed: list[str] = []
+    working = cleaned
+
+    for pattern, replacement, skip_hint in _LAY_SPEECH_RULES:
+        if skip_hint and skip_hint in lower_orig:
+            continue
+
+        def _sub(match: re.Match[str], repl: str = replacement) -> str:
+            matched = match.group(0)
+            start = match.start()
+            at_sentence_start = start == 0 or (
+                start >= 2 and working[start - 2 : start] in (". ", "! ", "? ")
+            )
+            out = repl
+            if at_sentence_start and matched and matched[0].isupper() and out and out[0].islower():
+                out = out[0].upper() + out[1:]
+            idx = len(stashed)
+            stashed.append(out)
+            return f"\x00LAY{idx}\x00"
+
+        working = pattern.sub(_sub, working)
+
+    if stashed:
+        tok_re = re.compile(r"\x00LAY(\d+)\x00")
+        working = tok_re.sub(lambda m: stashed[int(m.group(1))], working)
+
+    return re.sub(r"\s+", " ", working).strip()
+
+
+CITY_DISTRICTS: list[dict[str, object]] = [
+    {"id": "genes", "name": "Genes & Proteins", "color": "#2ee57b", "sector": 0},
+    {"id": "drugs", "name": "Drugs & Therapies", "color": "#5ce1e6", "sector": 1},
+    {"id": "diseases", "name": "Tumors & Conditions", "color": "#ff5252", "sector": 2},
+    {"id": "pathways", "name": "Pathways & Biology", "color": "#ffcf48", "sector": 3},
+    {"id": "clinical", "name": "Models & Clinical", "color": "#a78bfa", "sector": 4},
+]
+
+_CITY_DISTRICT_BY_ID: dict[str, dict[str, object]] = {
+    str(d["id"]): d for d in CITY_DISTRICTS
+}
+
+_PREDICATE_LAY_MAP: dict[str, str] = {
+    "TREATS": "treats",
+    "AFFECTS": "affects",
+    "ASSOCIATED_WITH": "is linked with",
+    "INHIBITS": "blocks or slows",
+    "NEGATIVELY_REGULATES": "slows down",
+    "ACTIVATES": "switches on",
+    "POSITIVELY_REGULATES": "boosts",
+    "CAUSES": "causes",
+    "CONTRIBUTES_TO": "contributes to",
+    "ENCODES": "encodes",
+    "INTERACTS_WITH": "interacts with",
+    "PART_OF": "is part of",
+    "EXPRESSED_IN": "is active in",
+    "LOCATED_IN": "is found in",
+    "PREDICTS": "predicts",
+    "PREDISPOSES": "increases risk of",
+    "MEASURED_BY": "is measured by",
+    "MODELS": "models",
+}
+
+
+def _predicate_to_lay(predicate: str) -> str:
+    key = (predicate or "").strip().upper()
+    if key in _PREDICATE_LAY_MAP:
+        return _PREDICATE_LAY_MAP[key]
+    return key.lower().replace("_", " ") or "connects to"
+
+
+def _classify_city_district(curie: str, explicit_type: str, label: str) -> str:
+    etype = _infer_entity_type(curie, explicit_type)
+    if etype in ("Gene", "Protein"):
+        return "genes"
+    if etype == "Drug":
+        return "drugs"
+    if etype in ("Disease", "Phenotype"):
+        return "diseases"
+    if etype == "Pathway":
+        return "pathways"
+
+    low = label.lower()
+    if curie.startswith(("NCBITaxon:", "CL:", "UBERON:", "CVCL_", "EFO:", "ECO:")):
+        return "clinical"
+    if any(tok in low for tok in ("pathway", "signaling", "cascade", "kinase", "apoptosis", "proliferation")):
+        return "pathways"
+    if any(tok in low for tok in ("neurofibroma", "glioma", "mpnst", "tumor", "cancer", "sarcoma", "lesion")):
+        return "diseases"
+    if any(tok in low for tok in ("inhibitor", "tinib", "therapy", "drug", "treatment", "compound")):
+        return "drugs"
+    return "clinical"
+
+
+def collect_city_graph_data(
+    source_root: Path,
+    repo_url: str,
+    *,
+    max_nodes: int = 240,
+    max_edges: int = 1200,
+) -> dict[str, object]:
+    """Build deterministic 3D NF1 Block City data from live accepted claims & Assertions."""
+    names: dict[str, str] = {}
+    names_csv = source_root / "knowledge-graph" / "seeds" / "entity_names.csv"
+    if names_csv.is_file():
+        try:
+            with names_csv.open(newline="", encoding="utf-8") as fh:
+                for row in csv.DictReader(fh):
+                    cid = (row.get("id") or row.get("curie") or row.get("entity_id") or "").strip()
+                    nm = (row.get("name") or row.get("label") or "").strip()
+                    if cid and nm:
+                        names[cid] = nm
+        except Exception:
+            pass
+    names.update(CORE_ENTITY_LABELS)
+
+    accepted_dir = source_root / "claims" / "accepted"
+    node_deg: Counter[str] = Counter()
+    node_pmids: dict[str, set[str]] = defaultdict(set)
+    node_types: dict[str, str] = {}
+    node_claims: dict[str, list[tuple[int, int, str, dict[str, object]]]] = defaultdict(list)
+    pair_preds: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
+    claim_to_nodes: dict[str, tuple[str, str]] = {}
+    all_pmids: set[str] = set()
+    total_claims = 0
+
+    if accepted_dir.is_dir():
+        for fpath in sorted(accepted_dir.glob("C*.json")):
+            try:
+                data = json.loads(fpath.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(data, dict):
+                continue
+            st = data.get("semantic_triple")
+            if not isinstance(st, dict):
+                continue
+            s = str(st.get("subject_id") or st.get("subject") or "").strip()
+            p = str(st.get("predicate") or "").strip()
+            o = str(st.get("object_id") or st.get("object") or "").strip()
+            if not (s and p and o) or s == o:
+                continue
+
+            total_claims += 1
+            if st.get("subject_type"):
+                node_types[s] = str(st["subject_type"])
+            if st.get("object_type"):
+                node_types[o] = str(st["object_type"])
+            if st.get("subject") and s not in names:
+                names[s] = str(st["subject"]).strip()
+            if st.get("object") and o not in names:
+                names[o] = str(st["object"]).strip()
+
+            cid = str(data.get("claim_id") or data.get("id") or fpath.stem).strip()
+            pmid = str(data.get("source_pmid") or "").replace("PMID:", "").strip()
+            year = str(data.get("source_year") or "").strip()
+            strength = int(data.get("evidence_strength") or 2)
+            raw_text = _trim_text(str(data.get("claim_text") or ""), 260)
+            quote = _trim_text(str(data.get("source_quote") or ""), 210)
+
+            node_deg[s] += 1
+            node_deg[o] += 1
+            if pmid:
+                node_pmids[s].add(pmid)
+                node_pmids[o].add(pmid)
+                all_pmids.add(pmid)
+
+            u, v = (s, o) if s < o else (o, s)
+            pair_preds[(u, v)][p] += 1
+            claim_to_nodes[cid] = (s, o)
+
+            if raw_text:
+                c_obj: dict[str, object] = {
+                    "id": cid,
+                    "scientific": raw_text,
+                    "quote": quote,
+                    "pmid": pmid,
+                    "year": year,
+                    "strength": strength,
+                    "url": f"{repo_url}/blob/main/claims/accepted/{fpath.name}",
+                }
+                has_quote = 1 if quote else 0
+                for ent in (s, o):
+                    bucket = node_claims[ent]
+                    if len(bucket) < 12:
+                        bucket.append((strength, has_quote, cid, c_obj))
+                    else:
+                        # Keep highest-strength claims deterministically without unbounded memory
+                        min_idx = min(range(len(bucket)), key=lambda i: (bucket[i][0], bucket[i][1], bucket[i][2]))
+                        if (strength, has_quote, cid) > (bucket[min_idx][0], bucket[min_idx][1], bucket[min_idx][2]):
+                            bucket[min_idx] = (strength, has_quote, cid, c_obj)
+
+    # Select top max_nodes entities deterministically
+    selected_ids = [
+        cid for cid, _ in sorted(node_deg.items(), key=lambda kv: (-kv[1], kv[0]))[:max_nodes]
+    ]
+    selected_set = set(selected_ids)
+
+    # Precompute non-overlapping city grid lots per angular sector (5 districts) around Assertion Plaza
+    cell_size = 8.0
+    sector_lots: dict[int, list[tuple[int, int]]] = {i: [] for i in range(5)}
+    for gx in range(-28, 29):
+        for gz in range(-28, 29):
+            # Reserve central Assertion Plaza ([-22..22] with margin) and grand cardinal boulevards
+            if abs(gx) <= 3 and abs(gz) <= 3:
+                continue
+            if gx == 0 or gz == 0:
+                continue
+            angle = math.atan2(gz, gx)  # [-pi, pi]
+            # Shift by +36 deg so sector 0 is centered on +X (East), 5 equal 72-deg wedges
+            shifted = (angle + math.pi / 5.0) % (2.0 * math.pi)
+            sec = int(shifted / (2.0 * math.pi / 5.0)) % 5
+            sector_lots[sec].append((gx, gz))
+
+    for sec in sector_lots:
+        sector_lots[sec].sort(key=lambda c: (c[0] * c[0] + c[1] * c[1], abs(c[0]) + abs(c[1]), c[0], c[1]))
+
+    # Build top edges between selected nodes
+    edge_records: list[dict[str, object]] = []
+    neighbor_weights: dict[str, Counter[str]] = defaultdict(Counter)
+    for (u, v), pcounts in pair_preds.items():
+        if u not in selected_set or v not in selected_set:
+            continue
+        weight = sum(pcounts.values())
+        top_pred = sorted(pcounts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        edge_records.append(
+            {
+                "source": u,
+                "target": v,
+                "weight": weight,
+                "top_predicate": top_pred,
+                "lay_relation": _predicate_to_lay(top_pred),
+            }
+        )
+        neighbor_weights[u][v] += weight
+        neighbor_weights[v][u] += weight
+
+    edge_records.sort(key=lambda e: (-int(e["weight"]), str(e["source"]), str(e["target"])))
+    edge_records = edge_records[:max_edges]
+
+    # Bucket selected nodes by district and assign grid lots
+    district_buckets: dict[str, list[str]] = defaultdict(list)
+    node_district: dict[str, str] = {}
+    for cid in selected_ids:
+        label = names.get(cid, cid)
+        dist_id = _classify_city_district(cid, node_types.get(cid, ""), label)
+        node_district[cid] = dist_id
+        district_buckets[dist_id].append(cid)
+
+    node_by_id: dict[str, dict[str, object]] = {}
+    nodes_out: list[dict[str, object]] = []
+    for dist in CITY_DISTRICTS:
+        dist_id = str(dist["id"])
+        dist_name = str(dist["name"])
+        sec = int(dist["sector"])
+        lots = sector_lots[sec]
+        members = district_buckets.get(dist_id, [])
+        for idx_m, cid in enumerate(members):
+            if idx_m < len(lots):
+                gx, gz = lots[idx_m]
+            else:
+                gx, gz = (30 + idx_m, sec * 4)
+            deg = node_deg[cid]
+            label = names.get(cid, cid)
+            height = round(2.2 + math.log2(deg + 1) * 3.1, 2)
+            width = round(min(5.2, 2.4 + math.log2(deg + 1) * 0.34), 2)
+            top_neighbors = [
+                {
+                    "id": nid,
+                    "label": names.get(nid, nid),
+                    "weight": w,
+                }
+                for nid, w in sorted(neighbor_weights[cid].items(), key=lambda kv: (-kv[1], kv[0]))[:6]
+            ]
+            top_n_names = [str(n["label"]) for n in top_neighbors[:3]]
+            if deg >= 50:
+                role_phrase = "A major hub"
+            elif deg >= 15:
+                role_phrase = "An active building"
+            else:
+                role_phrase = "A neighborhood block"
+            papers_n = len(node_pmids.get(cid, set()))
+            conn_tail = (
+                f", most often connected to {', '.join(top_n_names)}."
+                if top_n_names
+                else "."
+            )
+            lay_summary = (
+                f"{role_phrase} in the {dist_name} District with {deg:,} scientific "
+                f"link{'s' if deg != 1 else ''} across {papers_n:,} "
+                f"paper{'s' if papers_n != 1 else ''}{conn_tail}"
+            )
+
+            # Top 4 claims for this entity, enriched with lay-speech translation
+            raw_claims = sorted(
+                node_claims.get(cid, []),
+                key=lambda t: (-t[0], -t[1], t[2]),
+            )[:4]
+            top_claims_out: list[dict[str, object]] = []
+            for _st, _hq, _cid_c, c_obj in raw_claims:
+                sci = str(c_obj["scientific"])
+                top_claims_out.append(
+                    {
+                        "id": c_obj["id"],
+                        "lay": to_lay_speech(sci),
+                        "scientific": sci,
+                        "quote": c_obj["quote"],
+                        "pmid": c_obj["pmid"],
+                        "year": c_obj["year"],
+                        "strength": c_obj["strength"],
+                        "url": c_obj["url"],
+                    }
+                )
+
+            node_obj: dict[str, object] = {
+                "id": cid,
+                "label": label,
+                "district": dist_id,
+                "degree": deg,
+                "papers": papers_n,
+                "x": round(gx * cell_size, 2),
+                "z": round(gz * cell_size, 2),
+                "w": width,
+                "h": height,
+                "lay_summary": lay_summary,
+                "neighbors": top_neighbors,
+                "claims": top_claims_out,
+                "assertions": [],
+                "under_construction": False,
+            }
+            node_by_id[cid] = node_obj
+            nodes_out.append(node_obj)
+
+    # Keep nodes_out sorted by degree desc for predictable indexing/search
+    nodes_out.sort(key=lambda n: (-int(n["degree"]), str(n["id"])))
+
+    # Collect Assertions for the central Assertion Plaza & link to hub skyscrapers
+    verdict_order = ("established", "supported", "conflicting", "refuted", "insufficient")
+    built_verdicts = {"established", "supported"}
+    built_assertions: list[dict[str, object]] = []
+    wip_assertions: list[dict[str, object]] = []
+
+    # Precompile word-boundary regexes for top 100 hub labels for fallback text matching
+    hub_matchers: list[tuple[str, re.Pattern[str]]] = []
+    for n in nodes_out[:100]:
+        lbl = str(n["label"])
+        base_lbl = re.sub(r"\s*\([^)]*\)\s*", "", lbl).strip()
+        if len(base_lbl) >= 3:
+            hub_matchers.append((str(n["id"]), re.compile(rf"\b{re.escape(base_lbl)}\b", re.IGNORECASE)))
+
+    acc_root = source_root / "assertions" / "accepted"
+    if acc_root.is_dir():
+        for verdict in verdict_order:
+            vdir = acc_root / verdict
+            if not vdir.is_dir():
+                continue
+            for fpath in sorted(vdir.glob("A*.json")):
+                try:
+                    data = json.loads(fpath.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if not isinstance(data, dict):
+                    continue
+                aid = str(data.get("assertion_id") or fpath.stem).strip()
+                question = _trim_text(str(data.get("question") or ""), 220)
+                statement = _trim_text(str(data.get("statement") or ""), 360)
+                lay_stmt = to_lay_speech(statement)
+                studies = int(data.get("independent_study_count") or 0)
+                arg = data.get("argument") or []
+                status = "built" if verdict in built_verdicts else "under_construction"
+                url = f"{repo_url}/blob/main/assertions/accepted/{verdict}/{fpath.name}"
+
+                # Match linked hub nodes via cited claims first, then label mentions
+                linked_counts: Counter[str] = Counter()
+                for item in arg:
+                    if not isinstance(item, dict):
+                        continue
+                    c_id = str(item.get("claim_id") or "").strip()
+                    pair = claim_to_nodes.get(c_id)
+                    if pair:
+                        if pair[0] in selected_set:
+                            linked_counts[pair[0]] += 1
+                        if pair[1] in selected_set:
+                            linked_counts[pair[1]] += 1
+
+                if len(linked_counts) < 4:
+                    haystack = f"{question} {statement}"
+                    for nid, pat in hub_matchers:
+                        if nid not in linked_counts and pat.search(haystack):
+                            linked_counts[nid] += 1
+                            if len(linked_counts) >= 8:
+                                break
+
+                linked_node_ids = [
+                    nid for nid, _ in sorted(linked_counts.items(), key=lambda kv: (-kv[1], -node_deg[kv[0]], kv[0]))[:8]
+                ]
+
+                a_entry: dict[str, object] = {
+                    "id": aid,
+                    "verdict": verdict,
+                    "status": status,
+                    "question": question,
+                    "lay_statement": lay_stmt,
+                    "statement": statement,
+                    "studies": studies,
+                    "claim_count": len(arg),
+                    "url": url,
+                    "linked_node_ids": linked_node_ids,
+                }
+                if status == "built":
+                    built_assertions.append(a_entry)
+                else:
+                    wip_assertions.append(a_entry)
+
+                # Attach summary to matched skyscrapers (up to 4 per building)
+                a_summary = {
+                    "id": aid,
+                    "verdict": verdict,
+                    "status": status,
+                    "question": question,
+                    "lay_statement": lay_stmt,
+                    "url": url,
+                }
+                for nid in linked_node_ids[:4]:
+                    n_obj = node_by_id.get(nid)
+                    if n_obj is None:
+                        continue
+                    if status == "under_construction":
+                        n_obj["under_construction"] = True
+                    alist = n_obj["assertions"]
+                    assert isinstance(alist, list)
+                    if len(alist) < 4:
+                        alist.append(a_summary)
+
+    # Count active open questions in questions/backlog.jsonl
+    open_questions_count = 0
+    backlog_path = source_root / "questions" / "backlog.jsonl"
+    if backlog_path.is_file():
+        for line in backlog_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                q = json.loads(line)
+            except Exception:
+                continue
+            if not isinstance(q, dict):
+                continue
+            qstat = str(q.get("status") or "").lower()
+            if qstat not in ("merged", "rejected", "duplicate", "done", "answered") and str(q.get("question") or "").strip():
+                open_questions_count += 1
+
+    # Select up to 48 monuments for the 7x7-1 central Assertion Plaza grid
+    verdict_rank = {"established": 0, "supported": 1, "conflicting": 0, "refuted": 1, "insufficient": 2}
+    built_assertions.sort(key=lambda a: (verdict_rank.get(str(a["verdict"]), 9), -int(a["studies"]), str(a["id"])))
+    wip_assertions.sort(key=lambda a: (verdict_rank.get(str(a["verdict"]), 9), -int(a["studies"]), -int(a["claim_count"]), str(a["id"])))
+
+    max_monuments = 48
+    if wip_assertions:
+        built_cap = min(len(built_assertions), 28)
+    else:
+        built_cap = min(len(built_assertions), max_monuments)
+    chosen_monuments = built_assertions[:built_cap] + wip_assertions[: max_monuments - built_cap]
+
+    # 7x7 grid (excluding center (0,0)) with 5.4 spacing -> fits cleanly inside [-18..18] plaza
+    plaza_slots: list[tuple[float, float]] = []
+    for px in range(-3, 4):
+        for pz in range(-3, 4):
+            if px == 0 and pz == 0:
+                continue
+            plaza_slots.append((round(px * 5.4, 2), round(pz * 5.4, 2)))
+    plaza_slots.sort(key=lambda p: (p[0] * p[0] + p[1] * p[1], abs(p[0]) + abs(p[1]), p[0], p[1]))
+
+    assertion_monuments: list[dict[str, object]] = []
+    for idx_a, mon in enumerate(chosen_monuments):
+        mx, mz = plaza_slots[idx_a]
+        assertion_monuments.append({**mon, "x": mx, "z": mz})
+
+    total_assertions = len(built_assertions) + len(wip_assertions)
+    return {
+        "meta": {
+            "total_nodes": len(nodes_out),
+            "total_edges": len(edge_records),
+            "total_claims": total_claims,
+            "total_papers": len(all_pmids),
+            "repo_url": repo_url,
+        },
+        "districts": CITY_DISTRICTS,
+        "plaza": {
+            "total_assertions": total_assertions,
+            "built_count": len(built_assertions),
+            "under_construction_count": len(wip_assertions),
+            "open_questions_count": open_questions_count,
+        },
+        "nodes": nodes_out,
+        "edges": edge_records,
+        "assertion_monuments": assertion_monuments,
+    }
+
+
 def build_site(
     *,
     readme_path: Path = DEFAULT_README,
@@ -1588,6 +2290,7 @@ def build_site(
     game_template_path: Path | None = DEFAULT_GAME_TEMPLATE,
     graph_template_path: Path | None = DEFAULT_GRAPH_TEMPLATE,
     chat_template_path: Path | None = DEFAULT_CHAT_TEMPLATE,
+    city_template_path: Path | None = DEFAULT_CITY_TEMPLATE,
     assets_dir: Path = DEFAULT_ASSETS,
     output_dir: Path = DEFAULT_OUTPUT,
     repo: str = DEFAULT_REPO,
@@ -1725,6 +2428,16 @@ def build_site(
             for placeholder, value in landing_replacements.items():
                 chat_html = chat_html.replace(placeholder, value)
             (output_dir / "chat.html").write_text(chat_html, encoding="utf-8")
+        if city_template_path is not None and Path(city_template_path).is_file():
+            city_data = collect_city_graph_data(source_root, repo_url)
+            (output_dir / "city_graph.json").write_text(
+                json.dumps(city_data, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
+            city_html = Path(city_template_path).read_text(encoding="utf-8")
+            for placeholder, value in landing_replacements.items():
+                city_html = city_html.replace(placeholder, value)
+            (output_dir / "city.html").write_text(city_html, encoding="utf-8")
     else:
         index_path.write_text(rendered_html, encoding="utf-8")
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")

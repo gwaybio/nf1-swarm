@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NF1 Block City (3D / VR) — nf1-swarm</title>
+  <meta name="description" content="Explore NF1 Block City: a deterministic, auto-growing 3D Minecraft-style knowledge graph of verified NF1 biology with plain-English explanations, Under Construction Assertion monuments, and optional WebXR VR." />
+  <meta name="theme-color" content="#0d111a" />
+  <link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0c101a;
+      --panel: rgba(16, 20, 32, 0.94);
+      --panel-solid: #141927;
+      --border: #2c3550;
+      --border-dark: #07090f;
+      --ink: #f4f6fb;
+      --muted: #9aa7c2;
+      --gold: #ffcf48;
+      --emerald: #2ee57b;
+      --cyan: #5ce1e6;
+      --redstone: #ff5252;
+      --violet: #a78bfa;
+      --amber: #f59e0b;
+      --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(18, 22, 35, 0.95);
+      border-bottom: 3px solid var(--border-dark);
+      box-shadow: inset 0 -2px 0 #2b3248, 0 4px 16px rgba(0, 0, 0, 0.45);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .det-badge {
+      padding: 3px 8px;
+      background: #1d1520;
+      border: 2px solid #b45309;
+      color: #fde68a;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mc-btn {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 6px 10px;
+      background: #4e566e;
+      color: #ffffff;
+      border: 2px solid var(--border-dark);
+      box-shadow: inset 2px 2px 0 #76809e, inset -2px -2px 0 #2d3345, 2px 2px 0 #07090f;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mc-btn:hover { background: #5e6885; text-decoration: none; }
+    .mc-btn:active { transform: translate(1px, 1px); }
+    .mc-btn.gold {
+      background: #b97a10;
+      box-shadow: inset 2px 2px 0 #ffd166, inset -2px -2px 0 #6b4608, 2px 2px 0 #07090f;
+    }
+    .mc-btn.gold:hover { background: #cc8916; }
+    .mc-btn.emerald {
+      background: #1f8f4e;
+      box-shadow: inset 2px 2px 0 #5ce696, inset -2px -2px 0 #12522d, 2px 2px 0 #07090f;
+    }
+    .mc-btn.emerald:hover { background: #26a75c; }
+
+    /* 3D Canvas Stage */
+    #cityStage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    #cityStage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Floating Left HUD Controls */
+    .hud-left {
+      position: fixed;
+      top: 58px;
+      left: 12px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(330px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+    .hud-card {
+      pointer-events: auto;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      padding: 10px;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+    }
+    .search-wrap { position: relative; }
+    .search-input {
+      width: 100%;
+      padding: 8px 10px;
+      background: #0b0f19;
+      border: 2px solid #394466;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      border-radius: 4px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 240px;
+      overflow-y: auto;
+      background: #101524;
+      border: 2px solid var(--cyan);
+      border-radius: 4px;
+      display: none;
+      z-index: 40;
+    }
+    .search-results.open { display: block; }
+    .search-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #222b42;
+      color: var(--ink);
+      padding: 7px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .search-item:hover { background: #1d2740; }
+    .search-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: #1e293b;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .district-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .d-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 4px;
+      border: 1.5px solid #394466;
+      background: #0f1422;
+      color: #d7e0f2;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .d-pill.active {
+      border-color: #ffffff;
+      background: #232f4d;
+      color: #ffffff;
+    }
+    .d-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .hud-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .hud-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1.5px solid #3f4c70;
+      background: #182138;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .hud-btn:hover { background: #253356; border-color: var(--cyan); }
+    .hud-btn.plaza-btn { border-color: var(--amber); color: #fde68a; background: #261b0e; }
+    .hud-btn.plaza-btn:hover { background: #3b2810; }
+
+    .plaza-ticker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+      text-align: center;
+    }
+    .ticker-box {
+      background: #0b0f19;
+      border: 1px solid #28324c;
+      border-radius: 4px;
+      padding: 6px 4px;
+    }
+    .ticker-num { font-size: 14px; font-weight: 800; display: block; }
+    .ticker-lbl { color: var(--muted); font-size: 9px; text-transform: uppercase; }
+
+    .controls-hint {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      z-index: 20;
+      background: rgba(12, 16, 26, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* VR Button mount container */
+    #vrMount {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+    }
+    #vrMount button {
+      position: static !important;
+      width: auto !important;
+      padding: 8px 14px !important;
+      font-family: var(--mono) !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      background: #141927 !important;
+      border: 2px solid var(--cyan) !important;
+      color: #ffffff !important;
+      border-radius: 5px !important;
+      opacity: 0.95 !important;
+    }
+
+    /* Hover Tooltip */
+    #hoverTip {
+      position: fixed;
+      z-index: 35;
+      pointer-events: none;
+      display: none;
+      background: rgba(12, 16, 26, 0.95);
+      border: 2px solid var(--cyan);
+      border-radius: 5px;
+      padding: 7px 10px;
+      max-width: 280px;
+      font-size: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+    .tip-title { font-weight: 800; color: #ffffff; margin-bottom: 2px; }
+    .tip-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+    .tip-wip {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #3a2607;
+      color: #fde68a;
+      border: 1px solid var(--amber);
+    }
+    .tip-built {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #0d3320;
+      color: #86efac;
+      border: 1px solid var(--emerald);
+    }
+
+    /* Right Lay-Speech Inspector Drawer */
+    .inspector {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      bottom: 12px;
+      width: min(390px, calc(100vw - 24px));
+      z-index: 24;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease;
+    }
+    .inspector.collapsed { transform: translateX(calc(100% + 20px)); }
+    .inspector-head {
+      padding: 12px 14px;
+      background: #101524;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .inspector-title { font-size: 16px; font-weight: 800; line-height: 1.25; }
+    .inspector-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid #394466;
+      background: #192238;
+      color: #e2e8f0;
+    }
+    .badge.wip { background: #3b2608; border-color: var(--amber); color: #fde68a; }
+    .badge.built { background: #0d3320; border-color: var(--emerald); color: #86efac; }
+    .inspector-close {
+      background: #232d47;
+      border: 1px solid #414f75;
+      color: #ffffff;
+      font-family: var(--mono);
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .sec-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .lay-box {
+      background: #0d1424;
+      border-left: 3px solid var(--cyan);
+      padding: 10px 12px;
+      border-radius: 4px;
+      color: #eef4ff;
+      font-size: 13.5px;
+    }
+    .claim-card, .assertion-card {
+      background: #0d1220;
+      border: 1px solid #26324f;
+      border-radius: 5px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .assertion-card.wip { border-left: 3px solid var(--amber); }
+    .assertion-card.built { border-left: 3px solid var(--emerald); }
+    .claim-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    details.sci-details {
+      margin-top: 7px;
+      font-size: 12px;
+      color: #b7c4de;
+      background: #090d18;
+      border: 1px solid #1e2840;
+      border-radius: 4px;
+      padding: 6px 8px;
+    }
+    details.sci-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    details.sci-details blockquote {
+      margin-top: 6px;
+      padding-left: 8px;
+      border-left: 2px solid #475569;
+      color: #94a3b8;
+      font-style: italic;
+    }
+    .neighbor-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .neighbor-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1px solid #3b4a70;
+      background: #172038;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .neighbor-btn:hover { background: #26355c; border-color: var(--cyan); }
+
+    .reopen-inspector {
+      position: fixed;
+      top: 62px;
+      right: 12px;
+      z-index: 22;
+      display: none;
+    }
+    .reopen-inspector.visible { display: inline-flex; }
+
+    /* Loading & WebGL Fallback */
+    #statusOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 14, 24, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    #statusOverlay.hidden { display: none; }
+    .status-box {
+      max-width: 480px;
+      background: #141a2b;
+      border: 2px solid var(--cyan);
+      border-radius: 8px;
+      padding: 22px;
+      font-family: var(--mono);
+    }
+    .status-box h2 { color: var(--gold); font-size: 16px; margin-bottom: 10px; }
+    .status-box p { font-family: var(--sans); color: #cbd5e1; font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
+
+    @media (max-width: 720px) {
+      .controls-hint { display: none; }
+      .inspector { top: auto; height: 48vh; right: 8px; left: 8px; width: auto; }
+      .hud-left { width: calc(100vw - 16px); left: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="./" class="mc-btn">← 8-Bit Home</a>
+      <span>🏙️ NF1 BLOCK CITY (3D / VR)</span>
+      <span class="det-badge">⚙️ DETERMINISTIC 3D CITY · ZERO LLM · AUTO-GROWS WITH CORPUS</span>
+    </div>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="game.html" class="mc-btn gold">🕹️ NF1-Craft</a>
+      <a href="chat.html" class="mc-btn">💬 Boring Chat</a>
+      <a href="nerd.html" class="mc-btn emerald">🤓 Nerdier Site</a>
+    </nav>
+  </header>
+
+  <div id="cityStage" aria-label="Interactive 3D NF1 Block City"></div>
+
+  <aside class="hud-left" aria-label="City navigation controls">
+    <div class="hud-card">
+      <div class="search-wrap">
+        <input id="citySearch" class="search-input" type="search" placeholder="Search gene, drug, tumor, or assertion..." autocomplete="off" />
+        <div id="searchResults" class="search-results" role="listbox"></div>
+      </div>
+      <div id="districtPills" class="district-pills"></div>
+      <div class="hud-actions">
+        <button id="plazaJumpBtn" class="hud-btn plaza-btn" type="button">🚧 Assertion Plaza</button>
+        <button id="lightToggleBtn" class="hud-btn" type="button">🌙 Night</button>
+        <button id="fullscreenBtn" class="hud-btn" type="button">⛶ Fullscreen</button>
+      </div>
+    </div>
+
+    <div class="hud-card">
+      <div class="plaza-ticker">
+        <div class="ticker-box">
+          <span id="statBuildings" class="ticker-num" style="color: var(--cyan);">—</span>
+          <span class="ticker-lbl">Skyscrapers</span>
+        </div>
+        <div class="ticker-box">
+          <span id="statBuilt" class="ticker-num" style="color: var(--emerald);">—</span>
+          <span class="ticker-lbl">✅ Built</span>
+        </div>
+        <div class="ticker-box">
+          <span id="statWip" class="ticker-num" style="color: var(--amber);">—</span>
+          <span class="ticker-lbl">🚧 Under Const.</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="controls-hint">
+    Drag: Orbit · Right-Drag: Pan · Scroll: Zoom · WASD: Fly · Click any skyscraper or 🚧 crane
+  </div>
+
+  <div id="vrMount"></div>
+  <div id="hoverTip" role="status" aria-live="polite"></div>
+
+  <button id="reopenInspectorBtn" class="mc-btn reopen-inspector" type="button">📋 Open Inspector</button>
+
+  <aside id="inspectorDrawer" class="inspector" aria-label="Plain-English Inspector">
+    <div class="inspector-head">
+      <div>
+        <div id="inspTitle" class="inspector-title">Welcome to NF1 Block City</div>
+        <div id="inspBadges" class="inspector-badges">
+          <span class="badge built">✅ Plain-English Mode</span>
+          <span class="badge wip">🚧 Live Science Under Construction</span>
+        </div>
+      </div>
+      <button id="closeInspectorBtn" class="inspector-close" type="button" aria-label="Close inspector">✕</button>
+    </div>
+    <div id="inspBody" class="inspector-body">
+      <div class="lay-box">
+        Every skyscraper in this voxel city is a real gene, drug, tumor, pathway, or clinical concept from the NF1 scientific literature. Taller towers have more verified evidence links.
+      </div>
+      <div>
+        <div class="sec-title">🚧 Central Assertion Plaza</div>
+        <p style="color: var(--muted); font-size: 13px;">
+          At the center of town sit <strong>Assertions</strong> — our best current answers to big NF1 questions.
+          Glowing emerald &amp; gold towers are <strong>✅ Built</strong> (well-supported by studies).
+          Rotating voxel cranes &amp; yellow-black hazard scaffolding mark <strong>🚧 UNDER CONSTRUCTION</strong> Assertions where the swarm is still gathering evidence.
+        </p>
+      </div>
+      <div>
+        <div class="sec-title">✨ Try Clicking a Landmark</div>
+        <p style="color: var(--muted); font-size: 13px;">
+          Hover or click any skyscraper or plaza monument to light up its glowing neon roads and read its plain-English findings, with expandable original scientific quotes and PubMed links.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <div id="statusOverlay">
+    <div class="status-box" id="webglFallback">
+      <h2 id="statusTitle">🏗️ Constructing NF1 Block City...</h2>
+      <p id="statusMsg">Loading live verified claims, districts, and Assertion Plaza monuments from city_graph.json.</p>
+      <div id="fallbackLinks" style="display:none; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+        <a href="graph.html" class="mc-btn">🌌 2D/3D Graph Explorer</a>
+        <a href="chat.html" class="mc-btn emerald">💬 Boring Chat</a>
+        <a href="./" class="mc-btn">← 8-Bit Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    const statusOverlay = document.getElementById("statusOverlay");
+    const statusTitle = document.getElementById("statusTitle");
+    const statusMsg = document.getElementById("statusMsg");
+    const fallbackLinks = document.getElementById("fallbackLinks");
+
+    function showFatalFallback(title, msg) {
+      statusOverlay.classList.remove("hidden");
+      statusTitle.textContent = title;
+      statusMsg.textContent = msg;
+      fallbackLinks.style.display = "flex";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let THREE, OrbitControls, VRButton;
+    try {
+      THREE = await import("three");
+      ({ OrbitControls } = await import("three/addons/controls/OrbitControls.js"));
+      ({ VRButton } = await import("three/addons/webxr/VRButton.js"));
+    } catch (err) {
+      showFatalFallback(
+        "⚠️ 3D Engine Unavailable",
+        "NF1 Block City could not load Three.js (offline or blocked CDN). You can still explore the offline Boring Chat or 8-Bit Home."
+      );
+      throw err;
+    }
+
+    let cityData;
+    try {
+      const resp = await fetch("city_graph.json");
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      cityData = await resp.json();
+    } catch (err) {
+      showFatalFallback(
+        "⚠️ Could Not Load City Data",
+        "Failed to fetch city_graph.json. Make sure the static site was built via scripts/build_pages.py."
+      );
+      throw err;
+    }
+
+    // Check WebGL support
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    } catch (err) {
+      showFatalFallback(
+        "⚠️ WebGL Unavailable",
+        "Your browser or GPU does not have WebGL enabled. Try enabling hardware acceleration or explore Boring Chat instead."
+      );
+      throw err;
+    }
+
+    const stage = document.getElementById("cityStage");
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.xr.enabled = true;
+    stage.appendChild(renderer.domElement);
+
+    // Optional WebXR VR button (graceful when no headset)
+    try {
+      const vrBtn = VRButton.createButton(renderer);
+      const vrMount = document.getElementById("vrMount");
+      vrMount.appendChild(vrBtn);
+    } catch (_) {
+      // WebXR unsupported — stay silent and clean
+    }
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.5, 900);
+    camera.position.set(42, 34, 52);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.minDistance = 8;
+    controls.maxDistance = 320;
+    controls.target.set(0, 4, 0);
+
+    // Lighting modes (Night / Sunset / Day)
+    const hemiLight = new THREE.HemisphereLight(0x9ec5ff, 0x161b2e, 0.9);
+    scene.add(hemiLight);
+    const dirLight = new THREE.DirectionalLight(0xfff1d6, 1.05);
+    dirLight.position.set(70, 110, 55);
+    scene.add(dirLight);
+    const plazaLight = new THREE.PointLight(0x2ee57b, 2.2, 65);
+    plazaLight.position.set(0, 16, 0);
+    scene.add(plazaLight);
+
+    const LIGHT_MODES = [
+      {
+        name: "🌙 Night",
+        bg: 0x0b1020,
+        fog: 0x0b1020,
+        fogDensity: 0.0038,
+        hemiSky: 0x89b4ff,
+        hemiGround: 0x111524,
+        hemiInt: 0.85,
+        dirColor: 0xcbdfff,
+        dirInt: 0.9,
+      },
+      {
+        name: "🌅 Sunset",
+        bg: 0x26162b,
+        fog: 0x301b2e,
+        fogDensity: 0.0034,
+        hemiSky: 0xffb07c,
+        hemiGround: 0x24172b,
+        hemiInt: 1.05,
+        dirColor: 0xff9f5a,
+        dirInt: 1.25,
+      },
+      {
+        name: "☀️ Day",
+        bg: 0x7cb8e8,
+        fog: 0x9acaf0,
+        fogDensity: 0.0024,
+        hemiSky: 0xffffff,
+        hemiGround: 0x3b4d63,
+        hemiInt: 1.35,
+        dirColor: 0xfff8e6,
+        dirInt: 1.35,
+      },
+    ];
+    let lightModeIdx = 0;
+
+    function applyLightMode(idx) {
+      const m = LIGHT_MODES[idx];
+      scene.background = new THREE.Color(m.bg);
+      scene.fog = new THREE.FogExp2(m.fog, m.fogDensity);
+      hemiLight.color.setHex(m.hemiSky);
+      hemiLight.groundColor.setHex(m.hemiGround);
+      hemiLight.intensity = m.hemiInt;
+      dirLight.color.setHex(m.dirColor);
+      dirLight.intensity = m.dirInt;
+      document.getElementById("lightToggleBtn").textContent = m.name;
+    }
+    applyLightMode(0);
+
+    // Procedural Pixel Canvas Textures (Minecraft Voxel Style, NearestFilter)
+    function makePixelTexture(size, drawFn, repeatX = 1, repeatY = 1) {
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+      drawFn(ctx, size);
+      const tex = new THREE.CanvasTexture(c);
+      tex.magFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.NearestFilter;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeatX, repeatY);
+      return tex;
+    }
+
+    const districtColorMap = {};
+    const districtNameMap = {};
+    for (const d of cityData.districts || []) {
+      districtColorMap[d.id] = d.color;
+      districtNameMap[d.id] = d.name;
+    }
+
+    function makeBuildingTexture(accentHex, seedNum) {
+      return makePixelTexture(32, (ctx, s) => {
+        ctx.fillStyle = "#1a2033";
+        ctx.fillRect(0, 0, s, s);
+        // Subtle voxel brick noise
+        for (let y = 0; y < s; y += 2) {
+          for (let x = 0; x < s; x += 2) {
+            const h = ((x * 37 + y * 17 + seedNum * 13) & 15);
+            ctx.fillStyle = h < 5 ? "#161b2c" : h > 11 ? "#222a42" : "#1c2338";
+            ctx.fillRect(x, y, 2, 2);
+          }
+        }
+        // Lit pixel windows in district color
+        for (let row = 2; row < s - 2; row += 4) {
+          for (let col = 2; col < s - 2; col += 4) {
+            const hash = ((row * 29 + col * 13 + seedNum * 7) % 11);
+            if (hash < 6) {
+              ctx.fillStyle = accentHex;
+              ctx.fillRect(col, row, 2, 2);
+            } else if (hash === 6) {
+              ctx.fillStyle = "#fff5cc";
+              ctx.fillRect(col, row, 2, 2);
+            } else {
+              ctx.fillStyle = "#0e1320";
+              ctx.fillRect(col, row, 2, 2);
+            }
+          }
+        }
+      });
+    }
+
+    const buildingTextures = {};
+    let dSeed = 1;
+    for (const d of cityData.districts || []) {
+      buildingTextures[d.id] = makeBuildingTexture(d.color, dSeed++);
+    }
+
+    const groundTex = makePixelTexture(64, (ctx, s) => {
+      ctx.fillStyle = "#111622";
+      ctx.fillRect(0, 0, s, s);
+      // Dark stone grid blocks + road stripes
+      ctx.strokeStyle = "#1d253b";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, s - 2, s - 2);
+      ctx.fillStyle = "#29344f";
+      for (let i = 4; i < s; i += 12) {
+        ctx.fillRect(s / 2 - 1, i, 2, 6);
+        ctx.fillRect(i, s / 2 - 1, 6, 2);
+      }
+    }, 56, 56);
+
+    const plazaTex = makePixelTexture(32, (ctx, s) => {
+      ctx.fillStyle = "#222a3f";
+      ctx.fillRect(0, 0, s, s);
+      ctx.strokeStyle = "#344163";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, s - 2, s - 2);
+      ctx.fillStyle = "#2b3550";
+      ctx.fillRect(4, 4, s - 8, s - 8);
+    }, 10, 10);
+
+    const hazardTex = makePixelTexture(16, (ctx, s) => {
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(0, 0, s, s);
+      ctx.fillStyle = "#11131a";
+      for (let i = -s; i < s * 2; i += 6) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + 3, 0);
+        ctx.lineTo(i - s + 3, s);
+        ctx.lineTo(i - s, s);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }, 2, 1);
+
+    const emeraldBlockTex = makePixelTexture(16, (ctx, s) => {
+      ctx.fillStyle = "#16a34a";
+      ctx.fillRect(0, 0, s, s);
+      ctx.fillStyle = "#2ee57b";
+      ctx.fillRect(2, 2, s - 4, s - 4);
+      ctx.fillStyle = "#86efac";
+      ctx.fillRect(4, 4, 4, 4);
+    });
+
+    const goldBlockTex = makePixelTexture(16, (ctx, s) => {
+      ctx.fillStyle = "#b45309";
+      ctx.fillRect(0, 0, s, s);
+      ctx.fillStyle = "#ffcf48";
+      ctx.fillRect(2, 2, s - 4, s - 4);
+      ctx.fillStyle = "#fef08a";
+      ctx.fillRect(4, 4, 4, 4);
+    });
+
+    // Ground & Central Assertion Plaza
+    const groundMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(460, 460),
+      new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.92, metalness: 0.08 })
+    );
+    groundMesh.rotation.x = -Math.PI / 2;
+    scene.add(groundMesh);
+
+    const plazaBase = new THREE.Mesh(
+      new THREE.BoxGeometry(44, 0.5, 44),
+      new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.78 })
+    );
+    plazaBase.position.set(0, 0.25, 0);
+    scene.add(plazaBase);
+
+    // Hazard border trim around Assertion Plaza
+    const plazaTrimMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.35 });
+    const trimSegments = [
+      [44.6, 0.6, 0.6, 0, 0.3, 22.2],
+      [44.6, 0.6, 0.6, 0, 0.3, -22.2],
+      [0.6, 0.6, 44.6, 22.2, 0.3, 0],
+      [0.6, 0.6, 44.6, -22.2, 0.3, 0],
+    ];
+    for (const [w, h, d, x, y, z] of trimSegments) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), plazaTrimMat);
+      m.position.set(x, y, z);
+      scene.add(m);
+    }
+
+    // Grand Central NF1 Obelisk Spire at (0, 0)
+    const spireGroup = new THREE.Group();
+    const spirePedestal = new THREE.Mesh(
+      new THREE.BoxGeometry(3.6, 1.4, 3.6),
+      new THREE.MeshStandardMaterial({ map: hazardTex, roughness: 0.6 })
+    );
+    spirePedestal.position.y = 1.2;
+    spireGroup.add(spirePedestal);
+    const spireCol = new THREE.Mesh(
+      new THREE.BoxGeometry(1.6, 8.5, 1.6),
+      new THREE.MeshStandardMaterial({ map: emeraldBlockTex, emissive: 0x10b981, emissiveIntensity: 0.45 })
+    );
+    spireCol.position.y = 6.0;
+    spireGroup.add(spireCol);
+    const spireCrystal = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.4, 0),
+      new THREE.MeshStandardMaterial({ color: 0x5ce1e6, emissive: 0x38bdf8, emissiveIntensity: 0.8 })
+    );
+    spireCrystal.position.y = 12.2;
+    spireGroup.add(spireCrystal);
+    scene.add(spireGroup);
+
+    // Helper: Build a miniature voxel crane rig (for Under Construction monuments & roofs)
+    const animatedCranes = [];
+    const blinkingBeacons = [];
+    const floatingCrystals = [spireCrystal];
+
+    const craneYellowMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5, emissive: 0x78350f, emissiveIntensity: 0.25 });
+    const craneDarkMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.7 });
+    const beaconAmberMat = new THREE.MeshStandardMaterial({ color: 0xffb703, emissive: 0xf59e0b, emissiveIntensity: 1.4 });
+
+    function makeVoxelCrane(scale = 1.0) {
+      const g = new THREE.Group();
+      const mast = new THREE.Mesh(new THREE.BoxGeometry(0.32 * scale, 3.4 * scale, 0.32 * scale), craneYellowMat);
+      mast.position.y = 1.7 * scale;
+      g.add(mast);
+
+      const armPivot = new THREE.Group();
+      armPivot.position.y = 3.25 * scale;
+      const boom = new THREE.Mesh(new THREE.BoxGeometry(3.2 * scale, 0.28 * scale, 0.28 * scale), craneYellowMat);
+      boom.position.x = 0.85 * scale;
+      armPivot.add(boom);
+
+      const counter = new THREE.Mesh(new THREE.BoxGeometry(0.75 * scale, 0.5 * scale, 0.5 * scale), craneDarkMat);
+      counter.position.x = -0.8 * scale;
+      armPivot.add(counter);
+
+      const cable = new THREE.Mesh(new THREE.BoxGeometry(0.08 * scale, 1.3 * scale, 0.08 * scale), craneDarkMat);
+      cable.position.set(2.1 * scale, -0.7 * scale, 0);
+      armPivot.add(cable);
+
+      const hookBlock = new THREE.Mesh(new THREE.BoxGeometry(0.45 * scale, 0.45 * scale, 0.45 * scale), new THREE.MeshStandardMaterial({ map: hazardTex }));
+      hookBlock.position.set(2.1 * scale, -1.45 * scale, 0);
+      armPivot.add(hookBlock);
+
+      const beacon = new THREE.Mesh(new THREE.BoxGeometry(0.34 * scale, 0.34 * scale, 0.34 * scale), beaconAmberMat.clone());
+      beacon.position.y = 0.36 * scale;
+      armPivot.add(beacon);
+      blinkingBeacons.push({ mesh: beacon, phase: Math.random() * Math.PI * 2 });
+
+      g.add(armPivot);
+      animatedCranes.push({ pivot: armPivot, speed: 0.35 + Math.random() * 0.3, phase: Math.random() * Math.PI * 2 });
+      return g;
+    }
+
+    // Build Skyscrapers from cityData.nodes
+    const pickables = [];
+    const nodeMeshes = new Map();
+    const nodeDataById = new Map();
+    const buildingGroups = [];
+
+    for (const node of cityData.nodes || []) {
+      nodeDataById.set(node.id, node);
+      const grp = new THREE.Group();
+      grp.position.set(node.x, 0, node.z);
+
+      const accent = districtColorMap[node.district] || "#5ce1e6";
+      const sideMat = new THREE.MeshStandardMaterial({
+        map: buildingTextures[node.district] || buildingTextures.genes,
+        roughness: 0.72,
+        metalness: 0.14,
+      });
+      const roofMat = new THREE.MeshStandardMaterial({
+        color: 0x1e263b,
+        emissive: new THREE.Color(accent),
+        emissiveIntensity: 0.18,
+        roughness: 0.65,
+      });
+
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(node.w, node.h, node.w),
+        [sideMat, sideMat, roofMat, roofMat, sideMat, sideMat]
+      );
+      body.position.y = node.h / 2;
+      body.userData = { kind: "node", data: node, baseEmissive: 0.18, roofMat, sideMat, group: grp };
+      grp.add(body);
+      pickables.push(body);
+      nodeMeshes.set(node.id, body);
+
+      // Rooftop glowing trim / beacon for top hubs
+      if (node.degree >= 25) {
+        const trim = new THREE.Mesh(
+          new THREE.BoxGeometry(node.w + 0.25, 0.32, node.w + 0.25),
+          new THREE.MeshStandardMaterial({ color: accent, emissive: new THREE.Color(accent), emissiveIntensity: 0.7 })
+        );
+        trim.position.y = node.h + 0.16;
+        grp.add(trim);
+      }
+
+      // Miniature voxel crane + hazard scaffolding on skyscrapers with under_construction Assertions
+      if (node.under_construction) {
+        const roofPad = new THREE.Mesh(
+          new THREE.BoxGeometry(node.w * 0.72, 0.35, node.w * 0.72),
+          new THREE.MeshStandardMaterial({ map: hazardTex, roughness: 0.6 })
+        );
+        roofPad.position.y = node.h + 0.22;
+        grp.add(roofPad);
+
+        const miniCrane = makeVoxelCrane(0.68);
+        miniCrane.position.y = node.h + 0.35;
+        grp.add(miniCrane);
+      }
+
+      scene.add(grp);
+      buildingGroups.push({ district: node.district, group: grp, mesh: body });
+    }
+
+    // Build Assertion Plaza Monuments
+    const monumentMeshes = new Map();
+    const monumentDataById = new Map();
+
+    for (const mon of cityData.assertion_monuments || []) {
+      monumentDataById.set(mon.id, mon);
+      const grp = new THREE.Group();
+      grp.position.set(mon.x, 0.5, mon.z);
+
+      const isBuilt = mon.status === "built";
+      if (isBuilt) {
+        const isEst = mon.verdict === "established";
+        const tex = isEst ? emeraldBlockTex : goldBlockTex;
+        const emColor = isEst ? 0x2ee57b : 0xffcf48;
+        const h = isEst ? 5.8 : 4.2 + Math.min(mon.studies, 12) * 0.18;
+        const towerMat = new THREE.MeshStandardMaterial({
+          map: tex,
+          emissive: new THREE.Color(emColor),
+          emissiveIntensity: 0.35,
+          roughness: 0.45,
+        });
+        const tower = new THREE.Mesh(new THREE.BoxGeometry(2.1, h, 2.1), towerMat);
+        tower.position.y = h / 2;
+        tower.userData = { kind: "monument", data: mon, mat: towerMat };
+        grp.add(tower);
+        pickables.push(tower);
+        monumentMeshes.set(mon.id, tower);
+
+        const crystal = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.62, 0),
+          new THREE.MeshStandardMaterial({ color: emColor, emissive: new THREE.Color(emColor), emissiveIntensity: 0.9 })
+        );
+        crystal.position.y = h + 1.0;
+        grp.add(crystal);
+        floatingCrystals.push(crystal);
+      } else {
+        // Under Construction monument: hazard base + scaffolding + rotating voxel crane
+        const baseMat = new THREE.MeshStandardMaterial({ map: hazardTex, roughness: 0.65 });
+        const base = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.3, 2.4), baseMat);
+        base.position.y = 0.65;
+        base.userData = { kind: "monument", data: mon, mat: baseMat };
+        grp.add(base);
+        pickables.push(base);
+        monumentMeshes.set(mon.id, base);
+
+        // Voxel scaffolding pillars
+        for (const [sx, sz] of [[-0.95, -0.95], [0.95, -0.95], [-0.95, 0.95], [0.95, 0.95]]) {
+          const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.5, 0.18), craneDarkMat);
+          post.position.set(sx, 2.5, sz);
+          grp.add(post);
+        }
+        const crane = makeVoxelCrane(0.82);
+        crane.position.y = 1.3;
+        grp.add(crane);
+      }
+
+      scene.add(grp);
+    }
+
+    // Build adjacency list & faint top ~60 backbone avenues (non-spaghetti by default!)
+    const edgesByNode = new Map();
+    for (const e of cityData.edges || []) {
+      if (!edgesByNode.has(e.source)) edgesByNode.set(e.source, []);
+      if (!edgesByNode.has(e.target)) edgesByNode.set(e.target, []);
+      edgesByNode.get(e.source).push(e);
+      edgesByNode.get(e.target).push(e);
+    }
+
+    const backbonePositions = [];
+    const topBackbone = (cityData.edges || []).slice(0, 60);
+    for (const e of topBackbone) {
+      const a = nodeDataById.get(e.source);
+      const b = nodeDataById.get(e.target);
+      if (!a || !b) continue;
+      backbonePositions.push(a.x, 0.35, a.z, b.x, 0.35, b.z);
+    }
+    if (backbonePositions.length > 0) {
+      const bbGeo = new THREE.BufferGeometry();
+      bbGeo.setAttribute("position", new THREE.Float32BufferAttribute(backbonePositions, 3));
+      const bbMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16 });
+      scene.add(new THREE.LineSegments(bbGeo, bbMat));
+    }
+
+    // Dynamic glowing neon skybridges / road highlights on hover or click
+    const highlightGroup = new THREE.Group();
+    scene.add(highlightGroup);
+
+    function clearHighlights() {
+      while (highlightGroup.children.length > 0) {
+        const child = highlightGroup.children.pop();
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) child.material.dispose();
+      }
+    }
+
+    function addNeonArc(x1, y1, z1, x2, y2, z2, colorHex) {
+      const midX = (x1 + x2) * 0.5;
+      const midZ = (z1 + z2) * 0.5;
+      const dist = Math.hypot(x2 - x1, z2 - z1);
+      const arcY = Math.max(y1, y2) + Math.min(18, 2.5 + dist * 0.12);
+      const curve = new THREE.QuadraticBezierCurve3(
+        new THREE.Vector3(x1, y1, z1),
+        new THREE.Vector3(midX, arcY, midZ),
+        new THREE.Vector3(x2, y2, z2)
+      );
+      const pts = curve.getPoints(20);
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const mat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.92 });
+      highlightGroup.add(new THREE.Line(geo, mat));
+
+      // Ground neon road line too
+      const roadGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(x1, 0.55, z1),
+        new THREE.Vector3(x2, 0.55, z2),
+      ]);
+      const roadMat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.55 });
+      highlightGroup.add(new THREE.Line(roadGeo, roadMat));
+    }
+
+    function highlightEntity(kind, data) {
+      clearHighlights();
+      if (!data) return;
+      if (kind === "node") {
+        const accent = districtColorMap[data.district] || "#5ce1e6";
+        const conns = (edgesByNode.get(data.id) || []).slice(0, 28);
+        for (const e of conns) {
+          const otherId = e.source === data.id ? e.target : e.source;
+          const other = nodeDataById.get(otherId);
+          if (!other) continue;
+          addNeonArc(data.x, data.h * 0.7, data.z, other.x, other.h * 0.7, other.z, accent);
+        }
+        // Selection halo ring
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(data.w * 0.75, data.w * 0.95, 4),
+          new THREE.MeshBasicMaterial({ color: accent, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.rotation.z = Math.PI / 4;
+        ring.position.set(data.x, 0.45, data.z);
+        highlightGroup.add(ring);
+      } else if (kind === "monument") {
+        const col = data.status === "built" ? "#2ee57b" : "#f59e0b";
+        for (const nid of data.linked_node_ids || []) {
+          const target = nodeDataById.get(nid);
+          if (!target) continue;
+          addNeonArc(data.x, 3.5, data.z, target.x, target.h * 0.75, target.z, col);
+        }
+      }
+    }
+
+    // Smooth camera fly-to target
+    let flyAnim = null;
+    function flyTo(tx, ty, tz, dist = 28) {
+      const startPos = camera.position.clone();
+      const startTarget = controls.target.clone();
+      const endTarget = new THREE.Vector3(tx, ty, tz);
+      const offset = new THREE.Vector3(dist * 0.65, Math.max(12, dist * 0.52), dist * 0.75);
+      const endPos = endTarget.clone().add(offset);
+      flyAnim = { startPos, endPos, startTarget, endTarget, t: 0 };
+    }
+
+    // Inspector UI Rendering
+    const inspectorDrawer = document.getElementById("inspectorDrawer");
+    const reopenInspectorBtn = document.getElementById("reopenInspectorBtn");
+    const inspTitle = document.getElementById("inspTitle");
+    const inspBadges = document.getElementById("inspBadges");
+    const inspBody = document.getElementById("inspBody");
+
+    function openInspector() {
+      inspectorDrawer.classList.remove("collapsed");
+      reopenInspectorBtn.classList.remove("visible");
+    }
+    function closeInspector() {
+      inspectorDrawer.classList.add("collapsed");
+      reopenInspectorBtn.classList.add("visible");
+    }
+    document.getElementById("closeInspectorBtn").addEventListener("click", closeInspector);
+    reopenInspectorBtn.addEventListener("click", openInspector);
+
+    let selectedItem = null;
+
+    function selectNode(node, shouldFly = false) {
+      selectedItem = { kind: "node", data: node };
+      highlightEntity("node", node);
+      openInspector();
+      if (shouldFly) flyTo(node.x, Math.min(node.h * 0.6, 18), node.z, Math.max(22, node.h * 1.4));
+
+      const dColor = districtColorMap[node.district] || "#5ce1e6";
+      const dName = districtNameMap[node.district] || node.district;
+      inspTitle.textContent = node.label;
+      inspBadges.innerHTML =
+        `<span class="badge" style="border-color:${escapeHtml(dColor)}; color:${escapeHtml(dColor)};">${escapeHtml(dName)}</span>` +
+        `<span class="badge">${node.degree.toLocaleString()} links · ${node.papers.toLocaleString()} papers</span>` +
+        (node.under_construction
+          ? `<span class="badge wip">🚧 UNDER CONSTRUCTION</span>`
+          : `<span class="badge built">🏙️ Height ${node.h}m</span>`);
+
+      let html = `<div class="lay-box">${escapeHtml(node.lay_summary)}</div>`;
+
+      // Linked Assertions
+      if (node.assertions && node.assertions.length > 0) {
+        html += `<div><div class="sec-title">🏛️ Linked Assertions (${node.assertions.length})</div>`;
+        for (const a of node.assertions) {
+          const isBuilt = a.status === "built";
+          html += `
+            <div class="assertion-card ${isBuilt ? "built" : "wip"}">
+              <div style="display:flex; justify-content:space-between; gap:6px; align-items:center; margin-bottom:4px;">
+                <span class="badge ${isBuilt ? "built" : "wip"}">${isBuilt ? "✅ Built" : "🚧 Under Construction"} (${escapeHtml(a.verdict)})</span>
+                <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" style="font-family:var(--mono); font-size:10px;">${escapeHtml(a.id)} ↗</a>
+              </div>
+              <div style="font-weight:700; font-size:12.5px; margin-bottom:4px;">${escapeHtml(a.question)}</div>
+              <div style="color:#cbd5e1; font-size:12px;">${escapeHtml(a.lay_statement)}</div>
+            </div>`;
+        }
+        html += `</div>`;
+      }
+
+      // Plain-English Claims
+      if (node.claims && node.claims.length > 0) {
+        html += `<div><div class="sec-title">💬 Plain-English Claims</div>`;
+        for (const c of node.claims) {
+          const pmLink = c.pmid
+            ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(c.pmid)}/" target="_blank" rel="noopener noreferrer">PMID:${escapeHtml(c.pmid)} ↗</a>`
+            : "";
+          html += `
+            <div class="claim-card">
+              <div>${escapeHtml(c.lay)}</div>
+              <div class="claim-meta">
+                <span>Strength ${c.strength}/5</span>
+                ${c.year ? `<span>· ${escapeHtml(c.year)}</span>` : ""}
+                ${pmLink ? `<span>· ${pmLink}</span>` : ""}
+                <span>· <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.id)} ↗</a></span>
+              </div>
+              <details class="sci-details">
+                <summary>Original scientific wording &amp; quote</summary>
+                <p style="margin-top:5px;">${escapeHtml(c.scientific)}</p>
+                ${c.quote ? `<blockquote>"${escapeHtml(c.quote)}"</blockquote>` : ""}
+              </details>
+            </div>`;
+        }
+        html += `</div>`;
+      }
+
+      // Connected Neighborhoods
+      if (node.neighbors && node.neighbors.length > 0) {
+        html += `<div><div class="sec-title">🛣️ Connected Neighborhoods</div><div class="neighbor-grid">`;
+        for (const nb of node.neighbors) {
+          html += `<button class="neighbor-btn" type="button" data-jump-node="${escapeHtml(nb.id)}">${escapeHtml(nb.label)} (${nb.weight})</button>`;
+        }
+        html += `</div></div>`;
+      }
+
+      inspBody.innerHTML = html;
+      inspBody.querySelectorAll("[data-jump-node]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = nodeDataById.get(btn.getAttribute("data-jump-node"));
+          if (target) selectNode(target, true);
+        });
+      });
+    }
+
+    function selectMonument(mon, shouldFly = false) {
+      selectedItem = { kind: "monument", data: mon };
+      highlightEntity("monument", mon);
+      openInspector();
+      if (shouldFly) flyTo(mon.x, 3, mon.z, 22);
+
+      const isBuilt = mon.status === "built";
+      inspTitle.textContent = `${mon.id}: ${mon.question || "Curated Assertion"}`;
+      inspBadges.innerHTML =
+        `<span class="badge ${isBuilt ? "built" : "wip"}">${isBuilt ? "✅ BUILT" : "🚧 UNDER CONSTRUCTION"}</span>` +
+        `<span class="badge">Verdict: ${escapeHtml(mon.verdict)}</span>` +
+        `<span class="badge">${mon.studies} studies · ${mon.claim_count} claims</span>`;
+
+      let html = `
+        <div class="lay-box">
+          <strong>Plain-English Answer:</strong><br/>
+          ${escapeHtml(mon.lay_statement || "Evidence is still being compiled for this scientific question.")}
+        </div>
+        <details class="sci-details">
+          <summary>Original scientific Assertion statement</summary>
+          <p style="margin-top:6px;">${escapeHtml(mon.statement)}</p>
+          <p style="margin-top:6px;"><a href="${escapeHtml(mon.url)}" target="_blank" rel="noopener noreferrer">View full ${escapeHtml(mon.id)} JSON on GitHub ↗</a></p>
+        </details>
+      `;
+
+      if (mon.linked_node_ids && mon.linked_node_ids.length > 0) {
+        html += `<div><div class="sec-title">🏙️ Connected Hub Skyscrapers</div><div class="neighbor-grid">`;
+        for (const nid of mon.linked_node_ids) {
+          const n = nodeDataById.get(nid);
+          if (!n) continue;
+          html += `<button class="neighbor-btn" type="button" data-jump-node="${escapeHtml(n.id)}">${escapeHtml(n.label)}</button>`;
+        }
+        html += `</div></div>`;
+      }
+
+      inspBody.innerHTML = html;
+      inspBody.querySelectorAll("[data-jump-node]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = nodeDataById.get(btn.getAttribute("data-jump-node"));
+          if (target) selectNode(target, true);
+        });
+      });
+    }
+
+    // Populate Stats Ticker
+    document.getElementById("statBuildings").textContent = (cityData.meta?.total_nodes ?? 0).toLocaleString();
+    document.getElementById("statBuilt").textContent = (cityData.plaza?.built_count ?? 0).toLocaleString();
+    document.getElementById("statWip").textContent = (cityData.plaza?.under_construction_count ?? 0).toLocaleString();
+
+    // District Filter Pills
+    const districtPillsEl = document.getElementById("districtPills");
+    let activeDistrict = "all";
+
+    function applyDistrictFilter(distId) {
+      activeDistrict = distId;
+      districtPillsEl.querySelectorAll(".d-pill").forEach((el) => {
+        el.classList.toggle("active", el.getAttribute("data-district") === distId);
+      });
+      for (const item of buildingGroups) {
+        const visible = distId === "all" || item.district === distId;
+        item.group.visible = visible;
+      }
+    }
+
+    const allPill = document.createElement("button");
+    allPill.type = "button";
+    allPill.className = "d-pill active";
+    allPill.setAttribute("data-district", "all");
+    allPill.textContent = "All Districts";
+    allPill.addEventListener("click", () => applyDistrictFilter("all"));
+    districtPillsEl.appendChild(allPill);
+
+    for (const d of cityData.districts || []) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "d-pill";
+      btn.setAttribute("data-district", d.id);
+      btn.innerHTML = `<span class="d-dot" style="background:${escapeHtml(d.color)};"></span>${escapeHtml(d.name)}`;
+      btn.addEventListener("click", () => applyDistrictFilter(d.id));
+      districtPillsEl.appendChild(btn);
+    }
+
+    // Search Box (instant fly to any gene, drug, tumor, or assertion)
+    const searchInput = document.getElementById("citySearch");
+    const searchResults = document.getElementById("searchResults");
+    const searchIndex = [
+      ...(cityData.nodes || []).map((n) => ({
+        kind: "node",
+        label: n.label,
+        sub: districtNameMap[n.district] || n.district,
+        hay: `${n.label} ${n.id} ${n.district}`.toLowerCase(),
+        data: n,
+      })),
+      ...(cityData.assertion_monuments || []).map((m) => ({
+        kind: "monument",
+        label: `${m.id}: ${m.question}`,
+        sub: m.status === "built" ? "✅ Built" : "🚧 Under Const.",
+        hay: `${m.id} ${m.question} ${m.verdict}`.toLowerCase(),
+        data: m,
+      })),
+    ];
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        searchResults.classList.remove("open");
+        searchResults.innerHTML = "";
+        return;
+      }
+      const hits = searchIndex.filter((item) => item.hay.includes(q)).slice(0, 12);
+      if (hits.length === 0) {
+        searchResults.innerHTML = `<div style="padding:8px 10px; font-size:12px; color:var(--muted);">No matching landmarks found.</div>`;
+        searchResults.classList.add("open");
+        return;
+      }
+      searchResults.innerHTML = "";
+      for (const hit of hits) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-item";
+        btn.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(hit.label)}</span><span class="search-tag">${escapeHtml(hit.sub)}</span>`;
+        btn.addEventListener("click", () => {
+          searchResults.classList.remove("open");
+          searchInput.value = hit.label;
+          if (hit.kind === "node") {
+            applyDistrictFilter("all");
+            selectNode(hit.data, true);
+          } else {
+            selectMonument(hit.data, true);
+          }
+        });
+        searchResults.appendChild(btn);
+      }
+      searchResults.classList.add("open");
+    });
+
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest(".search-wrap")) {
+        searchResults.classList.remove("open");
+      }
+    });
+
+    // Toolbar buttons: Assertion Plaza, Lighting Toggle, Fullscreen
+    document.getElementById("plazaJumpBtn").addEventListener("click", () => {
+      flyTo(0, 3, 0, 36);
+    });
+    document.getElementById("lightToggleBtn").addEventListener("click", () => {
+      lightModeIdx = (lightModeIdx + 1) % LIGHT_MODES.length;
+      applyLightMode(lightModeIdx);
+    });
+    document.getElementById("fullscreenBtn").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    // Raycasting for Hover & Click
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const hoverTip = document.getElementById("hoverTip");
+    let pointerDownPos = { x: 0, y: 0 };
+    let hoveredObj = null;
+
+    function getHit(clientX, clientY) {
+      pointer.x = (clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const visiblePickables = pickables.filter((m) => m.parent && m.parent.visible);
+      const hits = raycaster.intersectObjects(visiblePickables, false);
+      return hits.length > 0 ? hits[0].object : null;
+    }
+
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener("pointermove", (e) => {
+      const hit = getHit(e.clientX, e.clientY);
+      if (hit !== hoveredObj) {
+        hoveredObj = hit;
+        if (hit) {
+          const { kind, data } = hit.userData;
+          highlightEntity(kind, data);
+          renderer.domElement.style.cursor = "pointer";
+        } else {
+          if (selectedItem) {
+            highlightEntity(selectedItem.kind, selectedItem.data);
+          } else {
+            clearHighlights();
+          }
+          renderer.domElement.style.cursor = "grab";
+        }
+      }
+      if (hit) {
+        const { kind, data } = hit.userData;
+        if (kind === "node") {
+          hoverTip.innerHTML =
+            `<div class="tip-title">${escapeHtml(data.label)}</div>` +
+            `<div class="tip-meta">${escapeHtml(districtNameMap[data.district] || data.district)} · ${data.degree} links</div>` +
+            (data.under_construction ? `<div class="tip-wip">🚧 UNDER CONSTRUCTION</div>` : "");
+        } else {
+          hoverTip.innerHTML =
+            `<div class="tip-title">${escapeHtml(data.id)}</div>` +
+            `<div class="tip-meta">${escapeHtml((data.question || "").slice(0, 88))}</div>` +
+            (data.status === "built"
+              ? `<div class="tip-built">✅ BUILT (${escapeHtml(data.verdict)})</div>`
+              : `<div class="tip-wip">🚧 UNDER CONSTRUCTION (${escapeHtml(data.verdict)})</div>`);
+        }
+        hoverTip.style.display = "block";
+        hoverTip.style.left = `${Math.min(window.innerWidth - 290, e.clientX + 14)}px`;
+        hoverTip.style.top = `${Math.min(window.innerHeight - 90, e.clientY + 14)}px`;
+      } else {
+        hoverTip.style.display = "none";
+      }
+    });
+
+    renderer.domElement.addEventListener("pointerup", (e) => {
+      const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (moved > 6) return; // Ignore drags
+      const hit = getHit(e.clientX, e.clientY);
+      if (!hit) return;
+      const { kind, data } = hit.userData;
+      if (kind === "node") {
+        selectNode(data, false);
+      } else {
+        selectMonument(data, false);
+      }
+    });
+
+    // WASD / Arrow Key Fly-Through Controls
+    const keysPressed = new Set();
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      keysPressed.add(e.code);
+    });
+    window.addEventListener("keyup", (e) => keysPressed.delete(e.code));
+
+    const fwdVec = new THREE.Vector3();
+    const rightVec = new THREE.Vector3();
+    const upAxis = new THREE.Vector3(0, 1, 0);
+
+    // Resize Handler
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Hide loading overlay now that scene is ready
+    statusOverlay.classList.add("hidden");
+
+    // Main Render Loop (XR-compatible via setAnimationLoop)
+    const clock = new THREE.Clock();
+    renderer.setAnimationLoop(() => {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
+
+      // Rotate voxel cranes & blink amber Under Construction beacons
+      for (const c of animatedCranes) {
+        c.pivot.rotation.y = Math.sin(elapsed * c.speed + c.phase) * 0.9;
+      }
+      for (const b of blinkingBeacons) {
+        const pulse = 0.4 + 0.6 * Math.abs(Math.sin(elapsed * 3.2 + b.phase));
+        b.mesh.material.emissiveIntensity = 0.4 + pulse * 1.6;
+      }
+      for (const cr of floatingCrystals) {
+        cr.rotation.y += dt * 1.1;
+      }
+
+      // Smooth camera fly-to
+      if (flyAnim) {
+        flyAnim.t = Math.min(1, flyAnim.t + dt * 1.8);
+        const ease = 1 - Math.pow(1 - flyAnim.t, 3);
+        camera.position.lerpVectors(flyAnim.startPos, flyAnim.endPos, ease);
+        controls.target.lerpVectors(flyAnim.startTarget, flyAnim.endTarget, ease);
+        if (flyAnim.t >= 1) flyAnim = null;
+      }
+
+      // WASD movement
+      if (keysPressed.size > 0) {
+        const speed = 42 * dt;
+        camera.getWorldDirection(fwdVec);
+        fwdVec.y = 0;
+        if (fwdVec.lengthSq() > 0.0001) fwdVec.normalize();
+        rightVec.crossVectors(fwdVec, upAxis).normalize();
+
+        const move = new THREE.Vector3();
+        if (keysPressed.has("KeyW") || keysPressed.has("ArrowUp")) move.addScaledVector(fwdVec, speed);
+        if (keysPressed.has("KeyS") || keysPressed.has("ArrowDown")) move.addScaledVector(fwdVec, -speed);
+        if (keysPressed.has("KeyD") || keysPressed.has("ArrowRight")) move.addScaledVector(rightVec, speed);
+        if (keysPressed.has("KeyA") || keysPressed.has("ArrowLeft")) move.addScaledVector(rightVec, -speed);
+        if (keysPressed.has("KeyE")) move.y += speed * 0.65;
+        if (keysPressed.has("KeyQ")) move.y -= speed * 0.65;
+
+        if (move.lengthSq() > 0) {
+          flyAnim = null;
+          camera.position.add(move);
+          controls.target.add(move);
+          if (camera.position.y < 2.5) camera.position.y = 2.5;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>

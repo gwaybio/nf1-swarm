@@ -409,3 +409,90 @@ def test_build_site_swaps_hairball_gif_when_provided_and_falls_back(tmp_path):
     html_png = (out_no_gif / "nerd.html").read_text(encoding="utf-8")
     assert 'src="docs/graph_hairball.png"' in html_png
     assert 'src="docs/graph_hairball_3d.gif"' not in html_png
+
+
+def test_to_lay_speech_deterministic_and_accurate():
+    """to_lay_speech translates dense NF1 biomedical terms cleanly without double-explaining."""
+    raw = (
+        "Loss-of-function of neurofibromin drives RAS/MAPK hyperactivation in Schwann cells, "
+        "promoting plexiform neurofibromas, MPNST tumorigenesis, and cutaneous neurofibroma proliferation, "
+        "whereas MEK1/2 inhibition improves progression-free survival."
+    )
+    lay = bp.to_lay_speech(raw)
+    assert lay == bp.to_lay_speech(raw)  # deterministic
+    assert "Loss of normal gene function" in lay
+    assert "the NF1 protein (neurofibromin)" in lay
+    assert "the RAS cell-growth pathway" in lay
+    assert "over-activity" in lay
+    assert "nerve-insulating Schwann cells" in lay
+    assert "benign nerve-sheath tumors (plexiform neurofibromas)" in lay
+    assert "aggressive nerve-sheath cancer (MPNST)" in lay
+    assert "tumor development" in lay
+    assert "skin-level nerve tumor" in lay
+    assert "rapid cell growth" in lay
+    assert "the MEK growth signal" in lay
+    assert "time without tumor growth" in lay
+    # Running a second time must not double-explain already translated phrases
+    assert bp.to_lay_speech(lay) == lay
+
+
+def test_nf1_block_city_generation_and_links(tmp_path: Path):
+    """Build generates deterministic city_graph.json + city.html and wires links into landing/game/chat."""
+    import json as _json
+
+    out = tmp_path / "_site_city"
+    bp.build_site(output_dir=out)
+
+    city_json_path = out / "city_graph.json"
+    city_html_path = out / "city.html"
+    assert city_json_path.is_file()
+    assert city_html_path.is_file()
+
+    cdata = _json.loads(city_json_path.read_text(encoding="utf-8"))
+    for key in ("meta", "districts", "plaza", "nodes", "edges", "assertion_monuments"):
+        assert key in cdata
+
+    assert len(cdata["districts"]) == 5
+    assert len(cdata["nodes"]) >= 50
+    assert len(cdata["edges"]) >= 50
+    assert cdata["plaza"]["total_assertions"] == (
+        cdata["plaza"]["built_count"] + cdata["plaza"]["under_construction_count"]
+    )
+    assert cdata["plaza"]["total_assertions"] > 0
+    assert len(cdata["assertion_monuments"]) > 0
+
+    # Deterministic coordinates & non-overlapping skyscraper grid lots outside central plaza
+    coords = set()
+    for n in cdata["nodes"]:
+        assert isinstance(n["x"], (int, float))
+        assert isinstance(n["z"], (int, float))
+        assert n["h"] > 2.0
+        assert n["lay_summary"]
+        assert not (abs(n["x"]) <= 22 and abs(n["z"]) <= 22)
+        pair = (n["x"], n["z"])
+        assert pair not in coords, f"Overlapping building coordinate: {pair}"
+        coords.add(pair)
+
+    # Verify determinism across repeated calls
+    cdata2 = bp.collect_city_graph_data(REPO_ROOT, "https://github.com/gwaybio/nf1-swarm")
+    assert [(n["id"], n["x"], n["z"]) for n in cdata["nodes"][:20]] == [
+        (n["id"], n["x"], n["z"]) for n in cdata2["nodes"][:20]
+    ]
+
+    # Verify city.html contents
+    city_html = city_html_path.read_text(encoding="utf-8")
+    assert "{{" not in city_html
+    assert "}}" not in city_html
+    assert "three@0.164.1" in city_html
+    assert "VRButton" in city_html
+    assert 'fetch("city_graph.json")' in city_html
+    assert "UNDER CONSTRUCTION" in city_html
+    assert "DETERMINISTIC 3D CITY · ZERO LLM · AUTO-GROWS WITH CORPUS" in city_html
+
+    # Verify landing.html #questModal, game.html, and chat.html link to city.html
+    landing_html = (out / "index.html").read_text(encoding="utf-8")
+    modal_match = re.search(r'id="questModal".*?</div>\s*</div>\s*</div>', landing_html, re.DOTALL)
+    assert modal_match is not None
+    assert 'href="city.html"' in modal_match.group(0)
+    assert 'href="city.html"' in (out / "game.html").read_text(encoding="utf-8")
+    assert 'href="city.html"' in (out / "chat.html").read_text(encoding="utf-8")
