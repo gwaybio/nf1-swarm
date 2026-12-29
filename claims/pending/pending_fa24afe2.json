@@ -17,9 +17,59 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "label": "Gene",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:5979",
+      "name": "RET",
+      "label": "Gene",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:6390",
+      "name": "SDHB",
+      "label": "Gene",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:7428",
+      "name": "VHL",
+      "label": "Gene",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0008233",
+      "name": "pheochromocytoma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0000448",
+      "name": "paraganglioma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002666",
+      "name": "Pheochromocytoma",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002668",
+      "name": "Paraganglioma",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,7 +78,12 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
-  "notes": "From the authors’ pooled comparison of 95 Korean PPGL germline-mutated cases grouped by TCGA molecular clusters (Results, para 2: \"SDHB (N=16), VHL (N=30), NF1 (N=8), and RET (N=31)\"; \"biochemical status ... significantly differed among the four groups (all, P<0.05) (Supplemental Data Table S3)\"). In the present multicenter cohort alone (Table 1, N=4 NF1 cases), 2 were adrenergic/noradrenergic and 2 were noradrenergic."
+  "notes": "From the authors’ pooled comparison of 95 Korean PPGL germline-mutated cases grouped by TCGA molecular clusters (Results, para 2: \"SDHB (N=16), VHL (N=30), NF1 (N=8), and RET (N=31)\"; \"biochemical status ... significantly differed among the four groups (all, P<0.05) (Supplemental Data Table S3)\"). In the present multicenter cohort alone (Table 1, N=4 NF1 cases), 2 were adrenergic/noradrenergic and 2 were noradrenergic. | Grounded by Otto on 2026-12-29 (claim-only: semantic_triple=null — comparative catecholamine biochemical secretion profile across multi-gene molecular clusters [NF1/RET kinase-signaling vs SDHB/VHL pseudohypoxic] in PPGL; no Biolink predicate in edge_constraints.yaml v2.2 captures cluster-level biochemical phenotype comparisons; urinary-specific HPO catecholamine terms omitted to avoid over-specifying assay specimen). Entities: NCBIGene:4763 (NF1), NCBIGene:5979 (RET), NCBIGene:6390 (SDHB), NCBIGene:7428 (VHL), MONDO:0008233 (pheochromocytoma), MONDO:0000448 (paraganglioma), HP:0002666 (Pheochromocytoma; normalizes to MONDO:0008233 in SRI), HP:0002668 (Paraganglioma; normalizes to MONDO:0000448 in SRI). Context: organism_id=NCBITaxon:9606 (Homo sapiens). Sources: SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py 2026-12-29; NCBI Gene, MONDO, HPO, NCBI Taxonomy), ECO:0000180 verified via identifier_lookups.py. RTX-KG2c check via batch_ground_lookup.py on 2026-12-29 returned 0 matches for NCBIGene:4763|MONDO:0008233, NCBIGene:5979|MONDO:0008233, NCBIGene:7428|MONDO:0008233, NCBIGene:6390|MONDO:0008233, and NCBIGene:4763|MONDO:0000448 (empty response may reflect endpoint availability/indexing)."
 }

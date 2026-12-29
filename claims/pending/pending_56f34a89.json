@@ -17,9 +17,41 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "label": "Gene",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0008233",
+      "name": "pheochromocytoma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0000448",
+      "name": "paraganglioma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002666",
+      "name": "Pheochromocytoma",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002668",
+      "name": "Paraganglioma",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,8 +60,13 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
-  "notes": "Multicenter cohort context (Results, para 1; Methods, para 1): \"A total of 59 unrelated patients with PPGL, predominantly women (67.8%), had a mean age of 52.5 yrs at diagnosis\"; \"custom panel (Thermo Fisher Scientific, Waltham, MA, USA) targeting 38 susceptibility genes\". Table 1 (PMC11375186) details the 4 germline NF1 cases (all unilateral adrenal PCC with clinical NF1; NM_001042492.2): Case 6 c.6596del (p.Leu2199Ter, nonsense, P, novel), Case 7 c.1748A>G (p.Lys583Arg, missense, P, VCV000068306.21), Case 8 c.4800dup (p.Ala1601SerfsTer21, frameshift, P, novel), Case 9 c.7869+1G>A (p?, splice donor, P, VCV000480091.8, recurrent).",
+  "notes": "Multicenter cohort context (Results, para 1; Methods, para 1): \"A total of 59 unrelated patients with PPGL, predominantly women (67.8%), had a mean age of 52.5 yrs at diagnosis\"; \"custom panel (Thermo Fisher Scientific, Waltham, MA, USA) targeting 38 susceptibility genes\". Table 1 (PMC11375186) details the 4 germline NF1 cases (all unilateral adrenal PCC with clinical NF1; NM_001042492.2): Case 6 c.6596del (p.Leu2199Ter, nonsense, P, novel), Case 7 c.1748A>G (p.Lys583Arg, missense, P, VCV000068306.21), Case 8 c.4800dup (p.Ala1601SerfsTer21, frameshift, P, novel), Case 9 c.7869+1G>A (p?, splice donor, P, VCV000480091.8, recurrent). | Grounded by Otto on 2026-12-29 (claim-only: semantic_triple=null — cohort germline mutation prevalence across combined pheochromocytoma/paraganglioma plus absence of exon-level CNVs; no single Biolink predicate in edge_constraints.yaml v2.2 captures multi-disease cohort frequency and CNV absence). Entities: NCBIGene:4763 (NF1), MONDO:0008233 (pheochromocytoma), MONDO:0000448 (paraganglioma), HP:0002666 (Pheochromocytoma; normalizes to MONDO:0008233 in SRI), HP:0002668 (Paraganglioma; normalizes to MONDO:0000448 in SRI). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (custom 38-gene targeted NGS panel + IGV/DECoN v2 CNV analysis has no exact OBI term). Sources: SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py 2026-12-29; NCBI Gene, MONDO, HPO, NCBI Taxonomy), ECO:0000180 verified via identifier_lookups.py. RTX-KG2c check via batch_ground_lookup.py on 2026-12-29 returned 0 matches for NCBIGene:4763|MONDO:0008233 and NCBIGene:4763|MONDO:0000448 (empty response may reflect endpoint availability/indexing).",
   "assay": "targeted next-generation sequencing (38-gene PPGL panel) with IGV and DECoN version 2 copy number variation analysis"
 }
