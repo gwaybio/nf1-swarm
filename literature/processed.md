@@ -5937,3 +5937,4 @@
 | Ferreira-Silva et al. (2024) GE Port J Gastroenterol | 38836119 | 7 | 2026-12-29 | 7ed7f29e, 3098ad63, 4bdc354a, 948f3533, 3ad2b58b, 10f7de2d, 77d6cce0 |
 | Fares et al. (2024) | 38646145 | 5 | 2026-12-29 | pending_27c20452, pending_fd73a0cf, pending_41110c6b, pending_04e1524a, pending_bb3a1cab |
 | Miyagishima KJ, Qiao F, Stasheff SF et al. (2024) Vision (Basel) [review] | 38804352 | 14 | 2026-12-29 | bae51528, f0a8dbf8, c8348cff, ca47d314, eec0ecc9, 748b3666, b2110334, bf5d871d, 41115534, e8b45d9a, cd6861cf, df97af3a, 9607ca36, f87e919c |
+| Brambullo T, De Lazzari A, Franchi A et al. (2024) — J Clin Med | 38673513 | 4 | 2026-12-29 | pending_767682fc, pending_e5e79f74, pending_fb89a444, pending_cd04e0a5 |
