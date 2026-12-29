@@ -6021,3 +6021,4 @@
 | Carlier et al. (2018) Sci Rep | 29410461 | 5 | 2026-12-29 | pending_4a4a3fc4, pending_f019ce51, pending_00bf13f2, pending_b2809581, pending_245236c3 |
 | Tekavec K, Švara T, Knific T et al. (2022) — Vet Sci | 35622732 | 15 | 2026-12-29 | 553097d9, e5e0321f, 614e722d, 67e40ed1, af638f95, fe513ffc, 5c7c546e, 3d6fcfc9, 646d20c4, 153c71a6, f43c523c, 0d7df8e6, 926cb594, 65ca8325, de1c76d2 |
 | Heatley N, Kolson Kokohaare E, Strauss DC et al. (2020) Rare Tumors | 32913618 | 4 | 2026-12-29 | bb29f99c, 397cb513, af74b2d8, 77b5666e |
+| Kim S, Federman N, Gordon EM et al. (2017) — Mol Clin Oncol | 28588778 | 6 | 2026-12-29 | 9afa6127, 53b5c5ff, 19341bcf, c873578a, 23f98804, ce9828b5 |
