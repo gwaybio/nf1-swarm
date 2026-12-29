@@ -5535,3 +5535,4 @@
 | Abreu Velez AM, Howard MS (2015) — N Am J Med Sci | 26110128 | 7 | 2026-12-28 | 7105ef19, d1c27a51, a2f9ba8b, 4c838595, 2e8cae96, 28a5cd7f, bb96c02f |
 | Costa et al. (2015) | 26347711 | 7 | 2026-12-28 | 700294b5, 200e3d83, 655c25a1, 8805207d, 86c7ff16, 52f78878, 60163dbe |
 | Phi et al. (2015) J Korean Neurosurg Soc | 26180607 | 13 | 2026-12-28 | d551c899, c83a6b8f, fb456d7c, 9c3680fd, 1c1193a0, f9c0bbc8, a13b3ad2, 33921451, 6766b647, a1063732, 435e9b24, b0981d4e, c3df816b |
+| Gao L, Song H, Mu K et al. (2015) — Eur J Med Res | 26392076 | 3 | 2026-12-28 | pending_1e4fb978, pending_3a6e1a0c, pending_ab9fc471 |
