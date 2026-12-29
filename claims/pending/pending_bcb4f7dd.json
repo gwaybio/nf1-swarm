@@ -11,28 +11,51 @@
   "source_date": "2022-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002435",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Meningocele",
+    "object_id": "HP:0002435",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0005456",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +66,5 @@
   "source_quote": "There was also a right jugular foramen meningocele extending to the right carotid space (asterisk);",
   "tissue": "jugular foramen",
   "assay": "contrast cranial MRI",
-  "notes": "Single adult case report (25-year-old woman with NF1). Quoted from Figure 1(D) caption describing axial T1 contrast cranial MRI. Authors note in the text that this is only the fourth reported case of NF1 with a jugular foramen meningocele."
+  "notes": "Single adult case report (25-year-old woman with NF1). Quoted from Figure 1(D) caption describing axial T1 contrast cranial MRI. Authors note in the text that this is only the fourth reported case of NF1 with a jugular foramen meningocele. Grounding (2026-12-29, Otto): MONDO:0018975 (neurofibromatosis type 1), HP:0002435 (Meningocele; SRI Node Normalizer canonical MONDO:0001147; anatomical specificity 'right jugular foramen extending to right carotid space' preserved in claim_text and tissue_id), NCBITaxon:9606, UBERON:0005456 (jugular foramen), ECO:0000180 verified via SRI Name Resolver / Node Normalizer & EBI OLS4 (assay 'contrast cranial MRI' left unmapped in OBI). RTX-KG2 check (MONDO:0018975 -> HP:0002435 / MONDO:0001147): 0 existing edges."
 }
