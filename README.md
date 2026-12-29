@@ -7,7 +7,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 <!-- STATS_START -->
 | 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
 |:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 41287 | 2408 | 353 | 5140 (~32.1%) | 2026-12-29 UTC |
+| 41770 | 2424 | 0 | 5193 (~32.5%) | 2026-12-29 UTC |
 <!-- STATS_END -->
 
 > **🧬 What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
@@ -19,29 +19,39 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 ### Assertion stats
 
 <!-- ASSERTION_STATS_START -->
+#### Questions & Assertions
+
+| 📄 Papers processed for questions | ❓ Questions (total) | ✅ Accepted assertions | ⏳ Pending assertions | 🚫 Rejected assertions |
+|:---------------------------------:|:--------------------:|:----------------------:|:---------------------:|:----------------------:|
+| 2561 | 4158 (268 ready · 3862 raw · 10 merged · 18 dropped) | 249 | 0 | 5 |
+
+> **❓ What is a question?** A specific open scientific question mined from primary paper Discussions/Conclusions (or submitted by researchers) and tracked in [`questions/backlog.jsonl`](questions/backlog.jsonl) through curation (`raw` → `ready`, `merged`, or `dropped`).
+>
+> **💡 What is an assertion?** An evidence-graded synthesis answering one scientific question by weighing all relevant accepted claims across independent studies — including null and contradictory results — with an explicit scope and verdict.
+
+#### Assertion Verdicts
+
 | ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Total |
 |:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:--------:|
 | 1 | 30 | 5 | 0 | 213 | 249 |
-<!-- ASSERTION_STATS_END -->
 
-> **🧬 Claim vs. 💡 Assertion:** A **claim** records one paper's finding verbatim; an **assertion** weighs many accepted claims across independent studies — including contradictory or null results — to answer one scientific question with a bounded scope and verdict. For example, claim [`C0013`](claims/accepted/C0013.json) (`PMID:32187457`) captures a single-arm pediatric trial result (*"12 months of selumetinib reduced child-reported target plexiform neurofibroma pain intensity by a mean of 2.14 points on NRS-11, n=29"*), whereas assertion [`A0001`](assertions/accepted/supported/A0001.json) synthesizes `C0013` alongside 7 independent trials and real-world cohorts — including the placebo-controlled KOMET adult Phase 3 RCT (`C25180`, `p=0.07` vs. placebo for chronic pain) — to conclude that selumetinib pain reduction is **`supported`** rather than `established`, with explicit scope limits.
->
-> **✅ Established:** Replicated across genuinely independent studies with no unexplained contrary evidence (`≥ 2` independent studies).
+> **✅ Established:** Replicated across genuinely independent studies (`≥ 2`) with no unexplained contrary evidence.
 >
 > **📈 Supported:** Supported by credible independent evidence (or a single strong scoped study) with explicit limits named.
 >
-> **⚖️ Conflicting:** Credible evidence exists on both sides, with the disagreement explained by scope, cohort, or design rather than averaged away.
+> **⚖️ Conflicting:** Credible evidence on both sides, with disagreement explained by scope, cohort, or design rather than averaged away.
 >
 > **❌ Refuted:** The weight of independent evidence is against the proposition.
 >
-> **🔍 Insufficient (Gaps):** Too little or too dependent evidence in the corpus to answer the question — recorded explicitly under `assertions/accepted/insufficient/` as a verified NF1 knowledge gap rather than silently dropped.
+> **🔍 Insufficient (Gaps):** Too little or too dependent evidence in the corpus to answer the question — recorded under `assertions/accepted/insufficient/` as a verified NF1 knowledge gap.
+<!-- ASSERTION_STATS_END -->
 
 ### Graph stats
 
 <!-- GRAPH_STATS_START -->
 | 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |
 |:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|
-| 58423 | 11779 | 204244 | 2422 | 160535 |
+| 59029 | 11842 | 206437 | 2438 | 162229 |
 <!-- GRAPH_STATS_END -->
 
 > **🕸️ What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, curated `Assertion` nodes, their source `Publication` nodes, and all biological entities.

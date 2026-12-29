@@ -28,11 +28,15 @@ from pathlib import Path
 
 REPO_ROOT       = Path(__file__).parent.parent
 README          = REPO_ROOT / "README.md"
-CLAIMS_ACCEPTED = REPO_ROOT / "claims" / "accepted"
-CLAIMS_PENDING  = REPO_ROOT / "claims" / "pending"
-CLAIMS_REJECTED = REPO_ROOT / "claims" / "rejected"
-ASSERTIONS_ACCEPTED = REPO_ROOT / "assertions" / "accepted"
-PROVENANCE_CSV  = REPO_ROOT / "claims" / "provenance.csv"
+CLAIMS_ACCEPTED        = REPO_ROOT / "claims" / "accepted"
+CLAIMS_PENDING         = REPO_ROOT / "claims" / "pending"
+CLAIMS_REJECTED        = REPO_ROOT / "claims" / "rejected"
+ASSERTIONS_ACCEPTED    = REPO_ROOT / "assertions" / "accepted"
+ASSERTIONS_PENDING     = REPO_ROOT / "assertions" / "pending"
+ASSERTIONS_REJECTED    = REPO_ROOT / "assertions" / "rejected"
+QUESTIONS_BACKLOG      = REPO_ROOT / "questions" / "backlog.jsonl"
+QUESTIONS_MINED_PAPERS = REPO_ROOT / "questions" / "mined_papers.csv"
+PROVENANCE_CSV         = REPO_ROOT / "claims" / "provenance.csv"
 
 _SEED_NODE_RE = re.compile(
     r"MERGE\s+\((\w+):(\w+)\s*\{\s*id\s*:\s*'([^']+)'\s*\}\)",
@@ -240,6 +244,87 @@ def format_papers_processed(papers: int, estimated_total: int = ESTIMATED_NF1_PU
 
 
 ASSERTION_VERDICTS = ("established", "supported", "conflicting", "refuted", "insufficient")
+QUESTION_STATUS_ORDER = (
+    "ready",
+    "raw",
+    "queued",
+    "pending",
+    "candidate",
+    "merged",
+    "dropped",
+    "duplicate",
+    "rejected",
+)
+
+
+def count_question_papers(csv_path: Path = QUESTIONS_MINED_PAPERS) -> int:
+    """Count distinct papers recorded in questions/mined_papers.csv by normalized PMID."""
+    if not csv_path.is_file():
+        return 0
+    seen: set[str] = set()
+    with open(csv_path, newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        for row in reader:
+            raw = (row.get("pmid") or "").strip()
+            if not raw:
+                continue
+            norm = re.sub(r"^PMID:\s*", "", raw, flags=re.IGNORECASE)
+            if norm:
+                seen.add(norm)
+    return len(seen)
+
+
+def count_questions(backlog_path: Path = QUESTIONS_BACKLOG) -> dict[str, int]:
+    """Count questions in questions/backlog.jsonl by status plus total."""
+    counts: Counter[str] = Counter()
+    total = 0
+    if backlog_path.is_file():
+        with open(backlog_path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    obj = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if not isinstance(obj, dict):
+                    continue
+                total += 1
+                status = str(obj.get("status") or "").strip()
+                if status:
+                    counts[status] += 1
+    result: dict[str, int] = {"total": total}
+    for status in QUESTION_STATUS_ORDER:
+        if status in ("ready", "raw") or counts.get(status, 0) > 0:
+            result[status] = counts.get(status, 0)
+    for status in sorted(counts):
+        if status not in result:
+            result[status] = counts[status]
+    return result
+
+
+def format_question_counts(question_counts: dict[str, int] | None) -> str:
+    """Format total questions with a clean status breakdown."""
+    if not question_counts:
+        return "0"
+    total = question_counts.get("total", 0)
+    if total == 0:
+        return "0"
+    parts: list[str] = []
+    seen: set[str] = set()
+    for status in QUESTION_STATUS_ORDER:
+        val = question_counts.get(status, 0)
+        if val > 0 or (status in ("ready", "raw") and status in question_counts):
+            parts.append(f"{val} {status}")
+            seen.add(status)
+    for status in sorted(k for k in question_counts if k != "total" and k not in seen):
+        val = question_counts[status]
+        if val > 0:
+            parts.append(f"{val} {status}")
+    if not parts:
+        return str(total)
+    return f"{total} ({' · '.join(parts)})"
 
 
 def count_assertions_by_verdict(folder: Path = ASSERTIONS_ACCEPTED) -> dict[str, int]:
@@ -266,18 +351,47 @@ def count_accepted_assertions(folder: Path = ASSERTIONS_ACCEPTED) -> int:
     return count_assertions_by_verdict(folder)["total"]
 
 
-def build_assertion_stats_block(verdict_counts: dict[str, int]) -> str:
+def build_assertion_stats_block(
+    verdict_counts: dict[str, int],
+    question_papers: int = 0,
+    question_counts: dict[str, int] | None = None,
+    pending_assertions: int = 0,
+    rejected_assertions: int = 0,
+) -> str:
     est = verdict_counts.get("established", 0)
     sup = verdict_counts.get("supported", 0)
     conf = verdict_counts.get("conflicting", 0)
     ref = verdict_counts.get("refuted", 0)
     ins = verdict_counts.get("insufficient", 0)
     total = verdict_counts.get("total", est + sup + conf + ref + ins)
+    questions_cell = format_question_counts(question_counts)
     return "\n".join([
         "<!-- ASSERTION_STATS_START -->",
+        "#### Questions & Assertions",
+        "",
+        "| 📄 Papers processed for questions | ❓ Questions (total) | ✅ Accepted assertions | ⏳ Pending assertions | 🚫 Rejected assertions |",
+        "|:---------------------------------:|:--------------------:|:----------------------:|:---------------------:|:----------------------:|",
+        f"| {question_papers} | {questions_cell} | {total} | {pending_assertions} | {rejected_assertions} |",
+        "",
+        "> **❓ What is a question?** A specific open scientific question mined from primary paper Discussions/Conclusions (or submitted by researchers) and tracked in [`questions/backlog.jsonl`](questions/backlog.jsonl) through curation (`raw` → `ready`, `merged`, or `dropped`).",
+        ">",
+        "> **💡 What is an assertion?** An evidence-graded synthesis answering one scientific question by weighing all relevant accepted claims across independent studies — including null and contradictory results — with an explicit scope and verdict.",
+        "",
+        "#### Assertion Verdicts",
+        "",
         "| ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Total |",
         "|:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:--------:|",
         f"| {est} | {sup} | {conf} | {ref} | {ins} | {total} |",
+        "",
+        "> **✅ Established:** Replicated across genuinely independent studies (`≥ 2`) with no unexplained contrary evidence.",
+        ">",
+        "> **📈 Supported:** Supported by credible independent evidence (or a single strong scoped study) with explicit limits named.",
+        ">",
+        "> **⚖️ Conflicting:** Credible evidence on both sides, with disagreement explained by scope, cohort, or design rather than averaged away.",
+        ">",
+        "> **❌ Refuted:** The weight of independent evidence is against the proposition.",
+        ">",
+        "> **🔍 Insufficient (Gaps):** Too little or too dependent evidence in the corpus to answer the question — recorded under `assertions/accepted/insufficient/` as a verified NF1 knowledge gap.",
         "<!-- ASSERTION_STATS_END -->",
     ])
 
@@ -334,17 +448,27 @@ def main() -> int:
     provenance = build_provenance(claims)
     write_provenance(provenance)
 
-    accepted        = count_json(CLAIMS_ACCEPTED)
-    verdict_counts  = count_assertions_by_verdict(ASSERTIONS_ACCEPTED)
-    assertions      = verdict_counts["total"]
-    triples         = unique_triples(claims)
-    pending         = count_json(CLAIMS_PENDING)
-    papers          = unique_papers(claims)
-    updated         = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
-    gstats          = compute_graph_stats(REPO_ROOT)
+    accepted            = count_json(CLAIMS_ACCEPTED)
+    verdict_counts      = count_assertions_by_verdict(ASSERTIONS_ACCEPTED)
+    assertions          = verdict_counts["total"]
+    pending_assertions  = count_json(ASSERTIONS_PENDING)
+    rejected_assertions = count_json(ASSERTIONS_REJECTED)
+    question_papers     = count_question_papers(QUESTIONS_MINED_PAPERS)
+    question_counts     = count_questions(QUESTIONS_BACKLOG)
+    triples             = unique_triples(claims)
+    pending             = count_json(CLAIMS_PENDING)
+    papers              = unique_papers(claims)
+    updated             = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
+    gstats              = compute_graph_stats(REPO_ROOT)
 
     new_stats_block     = build_stats_block(accepted, triples, pending, papers, updated)
-    new_assertion_block = build_assertion_stats_block(verdict_counts)
+    new_assertion_block = build_assertion_stats_block(
+        verdict_counts,
+        question_papers=question_papers,
+        question_counts=question_counts,
+        pending_assertions=pending_assertions,
+        rejected_assertions=rejected_assertions,
+    )
     new_graph_block     = build_graph_stats_block(gstats)
     new_text = re.sub(
         r"<!-- STATS_START -->.*?<!-- STATS_END -->",
@@ -368,9 +492,14 @@ def main() -> int:
     README.write_text(new_text)
     print(f"README: accepted={accepted} assertions={assertions} triples={triples} pending={pending} papers={papers} date={updated}")
     print(
-        f"Assertions: established={verdict_counts['established']} supported={verdict_counts['supported']} "
+        f"Questions: papers={question_papers} total={question_counts['total']} "
+        f"ready={question_counts.get('ready', 0)} raw={question_counts.get('raw', 0)}"
+    )
+    print(
+        f"Assertions: accepted={verdict_counts['total']} pending={pending_assertions} rejected={rejected_assertions} "
+        f"(established={verdict_counts['established']} supported={verdict_counts['supported']} "
         f"conflicting={verdict_counts['conflicting']} refuted={verdict_counts['refuted']} "
-        f"insufficient={verdict_counts['insufficient']} total={verdict_counts['total']}"
+        f"insufficient={verdict_counts['insufficient']})"
     )
     print(
         f"Graph: nodes={gstats['total_nodes']} entities={gstats['biological_entities']} "

@@ -131,9 +131,56 @@ def test_count_assertions_by_verdict_and_stats_block(tmp_path):
     }
     assert us.count_accepted_assertions(accepted) == 5
 
-    block = us.build_assertion_stats_block(counts)
+    block = us.build_assertion_stats_block(
+        counts,
+        question_papers=42,
+        question_counts={"total": 15, "ready": 6, "raw": 7, "merged": 1, "dropped": 1},
+        pending_assertions=2,
+        rejected_assertions=3,
+    )
     assert "<!-- ASSERTION_STATS_START -->" in block
     assert "<!-- ASSERTION_STATS_END -->" in block
+    assert "#### Questions & Assertions" in block
+    assert "Papers processed for questions" in block
+    assert "Questions (total)" in block
+    assert "| 42 | 15 (6 ready · 7 raw · 1 merged · 1 dropped) | 5 | 2 | 3 |" in block
+    assert "What is a question?" in block
+    assert "What is an assertion?" in block
+    assert "#### Assertion Verdicts" in block
     assert "Established" in block
     assert "Insufficient (Gaps)" in block
     assert "| 1 | 2 | 1 | 0 | 1 | 5 |" in block
+
+
+def test_count_question_papers_dedups_and_normalizes(tmp_path):
+    csv_path = tmp_path / "mined_papers.csv"
+    csv_path.write_text(
+        "pmid,source_issue,mined_date,question_count,question_ids,status\n"
+        "42389865,9912,2026-12-28,3,Q_1;Q_2;Q_3,mined\n"
+        "PMID:42389865,9912,2026-12-28,3,Q_1;Q_2;Q_3,mined\n"
+        "43088480,9913,2026-12-28,0,,no_questions\n"
+        ",9914,2026-12-28,0,,no_full_text\n",
+        encoding="utf-8",
+    )
+    assert us.count_question_papers(csv_path) == 2
+    assert us.count_question_papers(tmp_path / "missing.csv") == 0
+
+
+def test_count_questions_and_format(tmp_path):
+    backlog = tmp_path / "backlog.jsonl"
+    backlog.write_text(
+        '{"question_id": "Q_1", "status": "ready"}\n'
+        '{"question_id": "Q_2", "status": "ready"}\n'
+        '{"question_id": "Q_3", "status": "raw"}\n'
+        '{"question_id": "Q_4", "status": "merged"}\n'
+        '{"question_id": "Q_5", "status": "dropped"}\n'
+        "\n"
+        "{invalid json\n",
+        encoding="utf-8",
+    )
+    counts = us.count_questions(backlog)
+    assert counts == {"total": 5, "ready": 2, "raw": 1, "merged": 1, "dropped": 1}
+    assert us.format_question_counts(counts) == "5 (2 ready · 1 raw · 1 merged · 1 dropped)"
+    assert us.count_questions(tmp_path / "missing.jsonl") == {"total": 0, "ready": 0, "raw": 0}
+    assert us.format_question_counts({"total": 0, "ready": 0, "raw": 0}) == "0"
+    assert us.format_question_counts(None) == "0"
