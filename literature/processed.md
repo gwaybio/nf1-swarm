@@ -5540,3 +5540,4 @@
 | Tzili et al. (2015) Pan Afr Med J | 26405492 | 8 | 2026-12-28 | pending_6495ef45, pending_65b4d94c, pending_a855342d, pending_c1ea4725, pending_7e7f7705, pending_618fbc38, pending_386834d5, pending_51ea22af |
 | Gut et al. (2015) Contemp Oncol (Pozn) | 26557756 | 4 | 2026-12-28 | a05aabbd, ed5ef588, 5a8a1d6a, ad65c43a |
 | Wu J, Huang G, Ratner N (2015) Oncoscience [Editorial] | 26697518 | 7 | 2026-12-28 | pending_6a2a4c6c, pending_0db047da, pending_3945f1f5, pending_a46220bf, pending_8428667e, pending_c3ea15fb, pending_64da2c27 |
+| Forootan SS et al. (2016) Int J Oncol | 26530297 | 2 | 2026-12-28 | b972bb1a, 92746f3c |
