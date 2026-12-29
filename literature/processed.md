@@ -5702,3 +5702,4 @@
 | Chevalier et al. (2021) | 34025587 | 14 | 2026-12-28 | 47a3a8cd, dc10378d, 8cb112c7, bd9793a2, 7d698cb6, 4d50bf8d, 3ffaeb08, eff577bd, 08b9efc0, 43ae4223, a207f129, 41c3aa40, 3646ff21, 5517605d |
 | Pan X, Gong W, He Y et al. (2021) — BMC Genomics | 34126925 | 1 | 2026-12-28 | 7cea1c50 |
 | Bockaert et al. (2021) Fac Rev | 34195691 | 3 | 2026-12-28 | pending_3a36b9bd, pending_5ce0a4f4, pending_367b841a |
+| Chi X, Ji T, Li J et al. (2021) Cancer Manag Res | 34234554 | 1 | 2026-12-28 | 5b623f54 |
