@@ -12,21 +12,74 @@
   "source_date": "2024-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0044903",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020076",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6427",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2146",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3418",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "myelofibrosis",
+    "object_id": "MONDO:0044903"
+  },
   "bel_notation": null,
   "source_quote": "Genes frequently mutated in MF included high-risk genes (ASXL1, SRSF2, EZH2, IDH1/2, and U2AF1) and Ras pathway genes. Mutations in NRAS, KRAS, SRSF2, EZH2, IDH2, and NF1 were exclusive to MF.",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood or bone marrow",
   "assay": "integrative clinical next-generation sequencing (1,711-gene panel, tumor and matched buccal swab normal DNA)",
-  "notes": "Mi-ONCOSEQ University of Michigan clinical sequencing cohort: N = 106 overt MF vs. N = 31 ET/PV/PrePMF (137 sequenced patients in Abstract, Fig. 1A, Fig. 2A, and Results 'Somatic and germline variations in MPN'; note Table 1 lists 108 MF and 31 ET/PV/PrePMF patients with adequate tumor content). Results text also states: 'The genes that are often mutated exclusively in MF include Ras pathway genes, NRAS, KRAS, CBL, NF1...' (Fig. 2D). Supplementary Tables S2/S3/S6 are not inline in PMC XML.",
+  "notes": "Mi-ONCOSEQ University of Michigan clinical sequencing cohort: N = 106 overt MF vs. N = 31 ET/PV/PrePMF (137 sequenced patients in Abstract, Fig. 1A, Fig. 2A, and Results 'Somatic and germline variations in MPN'; note Table 1 lists 108 MF and 31 ET/PV/PrePMF patients with adequate tumor content). Results text also states: 'The genes that are often mutated exclusively in MF include Ras pathway genes, NRAS, KRAS, CBL, NF1...' (Fig. 2D). Supplementary Tables S2/S3/S6 are not inline in PMC XML. Grounding (Otto, 2026-12-28): SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py) and NF1 core cache -> NF1=NCBIGene:4763, NRAS=NCBIGene:4893, KRAS=NCBIGene:3845, SRSF2=NCBIGene:6427, EZH2=NCBIGene:2146, IDH2=NCBIGene:3418, myelofibrosis=MONDO:0044903, myeloproliferative neoplasm=MONDO:0020076, human=NCBITaxon:9606; tissue_id omitted for compound tissue ('peripheral blood or bone marrow'); RTX-KG2 edge check (NCBIGene:4763|MONDO:0044903 and NCBIGene:4763|MONDO:0020076): 0 matches.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
