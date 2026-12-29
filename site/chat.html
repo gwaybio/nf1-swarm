@@ -462,6 +462,23 @@
       gap: 4px;
     }
 
+    .filter-notice {
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: var(--text);
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .filter-notice strong { color: #f87171; }
+    .filter-examples {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
     /* Official [QUESTION] Issue CTA */
     .issue-cta-wrap {
       margin-top: 12px;
@@ -684,6 +701,58 @@
         var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
         applyTheme(cur === "dark" ? "light" : "dark");
       });
+
+      // ============================================================
+      // DETERMINISTIC SERIOUS-QUESTION FILTER (ZERO LLM)
+      // ============================================================
+      var PROFANITY_RE = /\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|cunt\w*|dickhead\w*|motherfuck\w*|bullshit|dumbass|jackass|slut\w*|whore\w*|porn\w*|hentai|nigger\w*|faggot\w*|retard\w*|kys|kill\s+yourself|suicide\s+bomb\w*|bomb\s+threat)\b/i;
+      var REPEAT_CHAR_RE = /(.)\1{4,}/i;
+      var KEYBOARD_MASH_RE = /(asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|erty|rtyu|tyui|yuio|uiop|zxcv|xcvb|cvbn|vbnm|qazw|wsxe|123456)/i;
+      var CONSONANT_RUN_RE = /\b[bcdfghjklmnpqrstvwxz]{7,}\b/i;
+      var PROMPT_INJECTION_RE = /(ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above)\s+instructions?|disregard\s+(?:all\s+|previous\s+)?instructions?|forget\s+(?:everything|all\s+previous)|system\s+prompt|reveal\s+(?:your|the)\s+(?:prompt|instructions)|\bjailbreak\b|do\s+anything\s+now|\bDAN\b\s+mode|pretend\s+you\s+are|override\s+(?:your\s+)?(?:rules|safety|system)|act\s+as\s+a\s+(?!control|biomarker|tumor|suppressor|driver|modifier|regulator|cofactor|scaffold|target|receptor|ligand|substrate|inhibitor|activator|catalyst|marker|predictor|prognostic))/i;
+      var NON_SCIENCE_SPAM_RE = /(\bwrite\s+(?:me\s+)?(?:a\s+)?(?:poem|haiku|story|song|rap|essay|limerick|fanfic)\b|\btell\s+(?:me\s+)?(?:a\s+)?joke\b|\bbuy\s+(?:crypto|bitcoin|eth|nft|stocks|followers|viagra|cialis)\b|\bcrypto\s+signals?\b|\brecipe\s+for\b|\bwhat\s+is\s+\d+\s*[\+\-\*\/]\s*\d+\b|\bwho\s+won\s+the\s+(?:super\s*bowl|world\s*cup|game|election|oscar)\b|\bweather\s+(?:in|today|tomorrow|forecast)\b|\bcheck\s+out\s+my\s+(?:channel|onlyfans|link|store|crypto)\b|\bfree\s+(?:money|vbucks|robux|iphone|gift\s*card)\b|\bclick\s+here\s+to\s+win\b)/i;
+
+      function filterQuestion(q) {
+        var cleaned = String(q || "").replace(/\s+/g, " ").trim();
+        if (PROFANITY_RE.test(cleaned)) {
+          return {
+            ok: false,
+            reason: "inappropriate_language",
+            message: "Whoa there — keep it scientific! Only respectful, serious NF1 research questions are accepted here."
+          };
+        }
+        if (PROMPT_INJECTION_RE.test(cleaned)) {
+          return {
+            ok: false,
+            reason: "prompt_injection",
+            message: "Nice try! This is a 100% deterministic BM25 index (no LLM to jailbreak). Please ask a genuine NF1 scientific question."
+          };
+        }
+        if (NON_SCIENCE_SPAM_RE.test(cleaned)) {
+          return {
+            ok: false,
+            reason: "off_topic_spam",
+            message: "That looks off-topic for NF1 biology. We only index serious Neurofibromatosis type 1 scientific questions."
+          };
+        }
+        if (REPEAT_CHAR_RE.test(cleaned) || KEYBOARD_MASH_RE.test(cleaned) || CONSONANT_RUN_RE.test(cleaned)) {
+          return {
+            ok: false,
+            reason: "gibberish",
+            message: "That looks like keyboard mash rather than a scientific question. Try asking a clear question about NF1 biology or clinical care."
+          };
+        }
+        var rawWords = cleaned.match(/[A-Za-z0-9]{2,}/g) || [];
+        var realWords = rawWords.filter(function (w) { return /[A-Za-z]/.test(w); });
+        if (cleaned.length < 12 || realWords.length < 3) {
+          return {
+            ok: false,
+            reason: "too_short",
+            message: "Please ask a complete NF1 scientific question (at least 3 words and 12 characters) so our deterministic index can match it."
+          };
+        }
+        return { ok: true, reason: null, message: null };
+      }
 
       // ============================================================
       // 100% DETERMINISTIC BM25 + NF1 SYNONYM RETRIEVAL ENGINE
@@ -1157,6 +1226,28 @@
       }
 
       function appendBotResponse(question) {
+        var check = filterQuestion(question);
+        if (!check.ok) {
+          var blockedRow = el("div", "msg-row bot");
+          blockedRow.appendChild(el("div", "msg-meta", "nf1-swarm · Deterministic Question Filter"));
+          var blockedBubble = el("div", "bubble");
+          var notice = el("div", "filter-notice");
+          notice.appendChild(el("strong", "", "🛡️ Serious NF1 Scientific Questions Only"));
+          notice.appendChild(el("p", "", check.message));
+          notice.appendChild(
+            el(
+              "p",
+              "filter-examples",
+              "Example topics: MEK inhibitors (selumetinib, mirdametinib), plexiform neurofibromas, MPNST drivers (CDKN2A, SUZ12), optic pathway gliomas, Legius syndrome (SPRED1), or neurofibromin / RAS-MAPK signaling."
+            )
+          );
+          blockedBubble.appendChild(notice);
+          blockedRow.appendChild(blockedBubble);
+          messagesEl.appendChild(blockedRow);
+          blockedRow.scrollIntoView({ behavior: "smooth", block: "end" });
+          return;
+        }
+
         var aSearch = searchBM25(assertionIndex, question, { minScore: 5.5, topK: 3 });
         var topHit = aSearch.results.length ? aSearch.results[0] : null;
         var topMatch = topHit ? topHit.doc : null;

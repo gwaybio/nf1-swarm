@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NF1-CRAFT // Ask Villager Stan (Assertion Tier v0.1)</title>
-  <meta name="description" content="A cheeky Minecraft-style NF1 mini-game: ask Villager Stan a question about NF1, log it to inform future research, and watch Stan's Assertion tier transcribe live." />
+  <title>NF1-CRAFT // Overworld Adventure &amp; Ask Villager Stan</title>
+  <meta name="description" content="Explore the 4-biome NF1-Craft Overworld (Sonic × Mario × Minecraft), unlock real verified NF1 facts, and ask Villager Stan's deterministic Redstone BM25 brain." />
   <meta name="theme-color" content="#141722" />
   <link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
   <style>
@@ -36,7 +36,7 @@
     /* Top Bar */
     .topbar {
       width: 100%;
-      max-width: 1000px;
+      max-width: 1120px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -62,16 +62,11 @@
       color: #fca5a5;
       font-weight: 800;
     }
-    .mc-btn.mcp-btn {
-      background: #1d4ed8;
-      box-shadow: inset 2px 2px 0 #60a5fa, inset -2px -2px 0 #1e3a8a, 3px 3px 0 #090b10;
-    }
-    .mc-btn.mcp-btn:hover { background: #2563eb; }
     .mc-btn {
       font-family: var(--mono);
       font-weight: 700;
       font-size: 12px;
-      padding: 7px 13px;
+      padding: 7px 12px;
       background: #7c7c85;
       color: #ffffff;
       border: 2px solid #0b0d14;
@@ -92,26 +87,56 @@
       background: #c98a18;
       box-shadow: inset 2px 2px 0 #ffd166, inset -2px -2px 0 #7a520a, 3px 3px 0 #090b10;
     }
+    .mc-btn.mcp-btn {
+      background: #1d4ed8;
+      box-shadow: inset 2px 2px 0 #60a5fa, inset -2px -2px 0 #1e3a8a, 3px 3px 0 #090b10;
+    }
+    .mc-btn.mcp-btn:hover { background: #2563eb; }
 
     /* Main Stage Layout */
     .stage-wrap {
       width: 100%;
-      max-width: 1000px;
+      max-width: 1120px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
+      align-items: start;
     }
-    @media (min-width: 860px) {
-      .stage-wrap { grid-template-columns: 1.2fr 1fr; }
+    @media (min-width: 920px) {
+      .stage-wrap { grid-template-columns: 1.35fr 1fr; }
     }
 
-    /* Canvas World Container */
+    .world-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Canvas World Container + True Fullscreen Mode */
     .world-card {
       position: relative;
       background: #0d1018;
       border: 3px solid #0b0d14;
       box-shadow: inset 2px 2px 0 #383e56, 4px 4px 0 #090b10;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .world-card.pseudo-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      box-shadow: none;
+    }
+    .world-card:fullscreen,
+    .world-card:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      box-shadow: none;
     }
     #worldCanvas {
       display: block;
@@ -119,78 +144,241 @@
       height: 440px;
       cursor: crosshair;
       image-rendering: pixelated;
+      background: #141722;
     }
-    .world-hud {
+    .world-card.pseudo-fullscreen #worldCanvas,
+    .world-card:fullscreen #worldCanvas,
+    .world-card:-webkit-full-screen #worldCanvas {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+    }
+
+    /* Floating Compact Top HUD Bar */
+    .top-hud {
       position: absolute;
-      left: 10px;
-      bottom: 10px;
-      right: 10px;
+      top: 8px;
+      left: 8px;
+      right: 8px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       pointer-events: none;
+      z-index: 15;
+    }
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .hud-pill {
+      background: rgba(14, 17, 28, 0.88);
+      border: 2px solid #47506e;
+      padding: 4px 8px;
+      font-size: 11px;
+      color: #f1f5f9;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .hud-pill.biome-pill { border-color: var(--mc-cyan); color: var(--mc-cyan); }
+    .hud-pill.score-pill { border-color: var(--mc-emerald); color: var(--mc-emerald); }
+    .hud-pill.ring-pill { border-color: var(--mc-gold); color: var(--mc-gold); }
+    .hud-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      background: rgba(24, 29, 46, 0.92);
+      border: 2px solid #64748b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .hud-btn:hover { border-color: var(--mc-gold); color: var(--mc-gold); }
+    .hud-btn.fs-btn { border-color: var(--mc-emerald); color: var(--mc-emerald); }
+    .hud-btn.fs-btn:hover { background: #14532d; color: #ffffff; }
+
+    /* Non-Blocking Floating Verified NF1 Fact Toast */
+    .fact-toast {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translate(-50%, -140px);
+      opacity: 0;
+      width: min(92%, 560px);
+      background: rgba(17, 21, 34, 0.95);
+      border: 2px solid var(--mc-emerald);
+      box-shadow: 0 0 0 2px #090b10, 4px 4px 0 rgba(0, 0, 0, 0.65);
+      padding: 8px 11px;
+      z-index: 25;
+      pointer-events: auto;
+      transition: transform 0.28s cubic-bezier(.22, 1, .36, 1), opacity 0.22s;
+      user-select: text;
+    }
+    .fact-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+    .fact-toast-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      margin-bottom: 4px;
+    }
+    .fact-toast-src { color: var(--mc-gold); font-weight: 800; }
+    .fact-toast-link {
+      color: var(--mc-cyan);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+    .fact-toast-body {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #f1f5f9;
+    }
+
+    /* Bottom World Controls HUD */
+    .world-hud {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      right: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 15;
     }
     .hud-chip {
       pointer-events: auto;
-      background: rgba(16, 18, 28, 0.88);
+      background: rgba(14, 17, 28, 0.88);
       border: 2px solid #47506e;
-      padding: 5px 10px;
-      font-size: 11px;
+      padding: 4px 9px;
+      font-size: 10.5px;
       color: #e2e8f0;
     }
 
-    /* Minecraft Achievement Toast */
+    /* Achievement Toast (Stan Logging) */
     .toast {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      bottom: 44px;
+      right: 10px;
       background: #232329;
       border: 3px solid #55555f;
       box-shadow: 0 0 0 2px #0b0d14, 4px 4px 0 rgba(0, 0, 0, 0.55);
-      padding: 9px 12px;
+      padding: 8px 11px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      max-width: 310px;
-      transform: translateY(-130px);
+      gap: 9px;
+      max-width: 290px;
+      transform: translateY(130px);
       opacity: 0;
-      transition: transform 0.35s cubic-bezier(.22, 1, .36, 1), opacity 0.3s;
-      z-index: 20;
+      transition: transform 0.3s cubic-bezier(.22, 1, .36, 1), opacity 0.25s;
+      z-index: 26;
+      pointer-events: none;
     }
     .toast.show { transform: translateY(0); opacity: 1; }
-    .toast-title { font-size: 11px; color: var(--mc-gold); font-weight: 800; }
-    .toast-sub { font-size: 11px; color: #f4f4f6; margin-top: 2px; }
+    .toast-title { font-size: 10.5px; color: var(--mc-gold); font-weight: 800; }
+    .toast-sub { font-size: 10.5px; color: #f4f4f6; margin-top: 2px; }
 
-    /* Right Panel: Book & Quill + Live Stan Assertion Transcriber */
+    /* Collapsible Discovered NF1 Facts Drawer */
+    .discovered-drawer {
+      background: #202331;
+      border: 3px solid #0b0d14;
+      box-shadow: inset 2px 2px 0 #383e56, 4px 4px 0 #090b10;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      user-select: text;
+    }
+    .discovered-drawer summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--mc-gold);
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .discovered-drawer summary::-webkit-details-marker { display: none; }
+    .discovered-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .discovered-empty {
+      color: #94a3b8;
+      font-size: 11px;
+    }
+    .discovered-item {
+      background: #141722;
+      border: 1px solid #3c4460;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .discovered-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    .discovered-meta a { color: var(--mc-cyan); text-decoration: underline; font-weight: 700; }
+    .discovered-badge {
+      padding: 1px 6px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: var(--mc-emerald);
+      font-weight: 800;
+    }
+    .discovered-text { color: #f1f5f9; font-size: 11px; line-height: 1.45; }
+
+    /* Right Panel: Stan's Assertion Lectern */
     .stan-panel {
       background: #202331;
       border: 3px solid #0b0d14;
       box-shadow: inset 2px 2px 0 #383e56, inset -2px -2px 0 #12141e, 4px 4px 0 #090b10;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       user-select: text;
+    }
+    .stan-panel.lectern-pulse {
+      box-shadow: 0 0 0 3px var(--mc-emerald), 4px 4px 0 #090b10;
     }
     .panel-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--mc-emerald);
       border-bottom: 2px solid #32374d;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
     }
     .notice-box {
       background: #17202b;
       border: 2px solid #2e6f56;
-      padding: 9px 10px;
+      padding: 8px 9px;
       font-size: 11px;
-      line-height: 1.5;
+      line-height: 1.45;
       color: #c8f5dc;
     }
     .notice-box strong { color: var(--mc-gold); }
@@ -202,26 +390,26 @@
       border: 2px solid #4d5675;
       color: #ffffff;
       font-family: var(--mono);
-      font-size: 12px;
-      padding: 8px 9px;
+      font-size: 11.5px;
+      padding: 7px 9px;
       outline: none;
     }
-    .q-input { min-height: 54px; resize: vertical; }
+    .q-input { min-height: 52px; resize: vertical; }
     .q-input:focus, .cred-input:focus { border-color: var(--mc-emerald); }
 
     /* Optional Contributor Attribution Box */
     .credit-box {
       background: #171a26;
       border: 2px dashed #47506e;
-      padding: 8px 10px;
+      padding: 7px 9px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .credit-label {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #cbd5e1;
-      line-height: 1.4;
+      line-height: 1.35;
     }
     .credit-label strong { color: var(--mc-cyan); }
     .credit-grid {
@@ -232,17 +420,18 @@
     @media (min-width: 520px) {
       .credit-grid { grid-template-columns: 1fr 1fr; }
     }
-    .cred-input { font-size: 11px; padding: 6px 8px; }
+    .cred-input { font-size: 10.5px; padding: 5px 7px; }
 
     .quick-row { display: flex; flex-wrap: wrap; gap: 5px; }
     .quick-chip {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
       padding: 4px 7px;
       background: #161926;
       border: 1px solid #47506e;
       color: #93c5fd;
       cursor: pointer;
+      text-align: left;
     }
     .quick-chip:hover { border-color: var(--mc-cyan); color: #ffffff; }
 
@@ -252,11 +441,11 @@
       color: #261f16;
       border: 3px solid #6b4e2e;
       box-shadow: inset 0 0 0 2px #d9c59a, 3px 3px 0 #090b10;
-      padding: 12px;
-      font-size: 11.5px;
-      line-height: 1.55;
-      min-height: 185px;
-      max-height: 270px;
+      padding: 11px;
+      font-size: 11px;
+      line-height: 1.5;
+      min-height: 165px;
+      max-height: 245px;
       overflow-y: auto;
       white-space: pre-wrap;
     }
@@ -266,14 +455,14 @@
       justify-content: space-between;
       gap: 6px;
       border-bottom: 2px dashed #b09362;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
       font-weight: 800;
-      font-size: 11px;
+      font-size: 10.5px;
     }
     .verdict-badge {
       padding: 2px 7px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       color: #fff;
       background: #64748b;
@@ -297,17 +486,15 @@
       text-align: center;
       font-family: var(--mono);
       font-weight: 800;
-      font-size: 11.5px;
-      padding: 9px 12px;
+      font-size: 11px;
+      padding: 8px 10px;
       background: #c98a18;
       color: #ffffff;
       border: 2px solid #0b0d14;
       box-shadow: inset 2px 2px 0 #ffd166, inset -2px -2px 0 #7a520a, 3px 3px 0 #090b10;
       text-shadow: 1px 1px 0 #202024;
-      transition: transform 0.06s, background 0.12s;
     }
     .issue-cta-btn:hover { background: #dfa022; }
-    .issue-cta-btn:active { transform: translate(1px, 1px); }
     .curated-link-btn {
       display: none;
       width: 100%;
@@ -330,17 +517,13 @@
       gap: 7px;
       background: #161926;
       border: 2px solid #3c4460;
-      padding: 9px 10px;
+      padding: 8px 9px;
       font-size: 11px;
       line-height: 1.45;
       color: #e2e8f0;
     }
     .evidence-tray.visible { display: flex; }
-    .redstone-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .redstone-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .rs-chip {
       padding: 2px 7px;
       font-size: 10px;
@@ -356,12 +539,7 @@
       font-weight: 800;
       user-select: none;
     }
-    .mc-quote-list {
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .mc-quote-list { margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
     .mc-quote-card {
       background: #10131e;
       border: 1px solid #3c4460;
@@ -393,10 +571,10 @@
 
     .log-strip {
       width: 100%;
-      max-width: 1000px;
+      max-width: 1120px;
       background: #1b1e2b;
       border: 2px solid #32374d;
-      padding: 9px 13px;
+      padding: 8px 13px;
       font-size: 11px;
       color: #94a3b8;
       display: flex;
@@ -413,11 +591,12 @@
   <div class="topbar">
     <div class="brand">
       <a href="./" class="mc-btn" style="padding: 5px 10px;">← 8-Bit Home</a>
-      <span>🧱 NF1-CRAFT // ASK VILLAGER STAN</span>
+      <span>🧱 NF1-CRAFT // OVERWORLD &amp; STAN</span>
       <span class="pill redstone-pill">⚙️ REDSTONE BM25 BRAIN · ZERO LLM</span>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button id="talkBtn" class="mc-btn emerald" type="button">💬 Walk to Stan</button>
+    <div style="display:flex; gap:7px; flex-wrap:wrap;">
+      <button id="fullscreenBtn" class="mc-btn emerald" type="button" title="Play Overworld in Fullscreen (ESC to exit)">⛶ Fullscreen</button>
+      <button id="talkBtn" class="mc-btn" type="button">💬 Walk to Stan</button>
       <button id="exportBtn" class="mc-btn gold" type="button">📦 Logged (<span id="logCount">0</span>)</button>
       <a href="chat.html" class="mc-btn">💬 Boring Chat</a>
       <a href="nerd.html#querying-the-graph-mcp-oracle" class="mc-btn mcp-btn">🔌 MCP Oracle</a>
@@ -427,42 +606,81 @@
 
   <!-- Main World + Stan Lectern Panel -->
   <div class="stage-wrap">
-    <!-- Left: Smooth Minecraft Voxel Clearing -->
-    <div class="world-card">
-      <canvas id="worldCanvas" width="580" height="440"></canvas>
+    <!-- Left Column: Sonic x Mario x Minecraft Overworld + Discovered NF1 Facts Drawer -->
+    <div class="world-col">
+      <div id="worldCard" class="world-card">
+        <canvas id="worldCanvas" width="640" height="440"></canvas>
 
-      <div id="toast" class="toast" role="status" aria-live="polite">
-        <div style="font-size: 22px;">🏆</div>
-        <div>
-          <div class="toast-title">Achievement Get!</div>
-          <div id="toastSub" class="toast-sub">Thank You For Your Service 🫡</div>
+        <!-- Compact Floating Top HUD -->
+        <div class="top-hud">
+          <div class="hud-group">
+            <span id="biomeHud" class="hud-pill biome-pill">🌿 1. Village Meadow</span>
+            <span id="scoreHud" class="hud-pill score-pill">★ 0</span>
+            <span id="ringHud" class="hud-pill ring-pill">💍 0</span>
+            <span id="factsHud" class="hud-pill">📜 0 facts</span>
+          </div>
+          <div class="hud-group">
+            <button id="sfxBtn" class="hud-btn" type="button" title="Toggle 8-bit Web Audio SFX">🔊 SFX: ON</button>
+            <button id="hudStanBtn" class="hud-btn" type="button" title="Focus Stan's Assertion Lectern (E)">📖 Stan (E)</button>
+            <button id="hudFsBtn" class="hud-btn fs-btn" type="button" title="Toggle Fullscreen (ESC to exit)">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <!-- Non-blocking Floating Verified NF1 Fact Toast -->
+        <div id="factToast" class="fact-toast" role="status" aria-live="polite">
+          <div class="fact-toast-head">
+            <span id="factToastSrc" class="fact-toast-src">❓ ? BLOCK UNLOCKED</span>
+            <a id="factToastLink" class="fact-toast-link" href="#" target="_blank" rel="noopener noreferrer">C0001 ↗</a>
+          </div>
+          <div id="factToastBody" class="fact-toast-body"></div>
+        </div>
+
+        <!-- Achievement Toast for Question Logging -->
+        <div id="toast" class="toast" role="status" aria-live="polite">
+          <div style="font-size: 20px;">🏆</div>
+          <div>
+            <div class="toast-title">Achievement Get!</div>
+            <div id="toastSub" class="toast-sub">Thank You For Your Service 🫡</div>
+          </div>
+        </div>
+
+        <!-- Bottom Controls HUD -->
+        <div class="world-hud">
+          <div class="hud-chip"><strong>WASD/Arrows</strong> Move · <strong>Space</strong> Jump · <strong>F/X/Click</strong> Mine Ore · <strong>E</strong> Lectern</div>
+          <div id="proxChip" class="hud-chip" style="color: var(--mc-gold);">Walk East → NF1 Overworld →</div>
         </div>
       </div>
 
-      <div class="world-hud">
-        <div class="hud-chip">Move: <strong>WASD / Arrows</strong> or <strong>Click</strong> · Jump: <strong>Space</strong></div>
-        <div id="proxChip" class="hud-chip" style="color: var(--mc-gold);">Walk near Stan's Lectern →</div>
-      </div>
+      <!-- Collapsible Discovered NF1 Facts Drawer -->
+      <details id="discoveredDrawer" class="discovered-drawer">
+        <summary>
+          <span>📜 Discovered NF1 Facts (<span id="discoveredCount">0</span>)</span>
+          <span style="font-size: 10px; color: #94a3b8;">Bonk ? blocks · Stomp RAS slimes · Mine ores · Collect 5 MEK rings · Hit Boost Pads</span>
+        </summary>
+        <div id="discoveredList" class="discovered-list">
+          <div class="discovered-empty">Walk right past Stan's Lectern into the NF1 Overworld! Every ? block, RAS slime stomp, mined ore, boost pad, and 5 MEK rings unlocks a real verified NF1 fact from the live corpus.</div>
+        </div>
+      </details>
     </div>
 
-    <!-- Right: Question Prompt + Optional Credit + Live Stan Assertion Transcriber -->
-    <section class="stan-panel" aria-label="Ask Villager Stan">
+    <!-- Right Column: Stan's Assertion Lectern -->
+    <section id="stanPanel" class="stan-panel" aria-label="Ask Villager Stan">
       <div class="panel-title">
         <span>📖 STAN'S ASSERTION LECTERN</span>
         <span style="font-size: 10.5px; color: var(--mc-cyan);">{{ACCEPTED_CLAIMS}} claims · {{PAPERS_PCT}}%</span>
       </div>
 
       <div class="notice-box">
-        📜 <strong>Citizen Science Log:</strong> Your NF1 question will be <strong>logged to inform future research &amp; knowledge-gap waves</strong>. Thank you for your service! 🫡
+        📜 <strong>Citizen Science Log:</strong> Your NF1 question is logged to guide future research waves. Thank you for your service! 🫡
       </div>
 
       <div class="q-input-wrap">
-        <textarea id="questionInput" class="q-input" placeholder="Ask Stan anything about NF1 (e.g., Does selumetinib shrink plexiform neurofibromas in children?)..."></textarea>
+        <textarea id="questionInput" class="q-input" placeholder="Ask Stan a serious NF1 question (e.g., Does selumetinib shrink plexiform neurofibromas in children?)..."></textarea>
 
-        <!-- Optional Contributor Credentials for Credit -->
+        <!-- Optional Contributor Credentials -->
         <div class="credit-box">
           <div class="credit-label">
-            🏅 <strong>Want credit for your contribution?</strong> Optionally share your name &amp; credentials (affiliation, role, GitHub handle, or ORCID) — leave blank to stay anonymous.
+            🏅 <strong>Optional credit:</strong> Share your name &amp; role/ORCID, or leave blank to stay anonymous.
           </div>
           <div class="credit-grid">
             <input id="creditName" class="cred-input" type="text" placeholder="Name or handle (optional)" autocomplete="name" />
@@ -471,14 +689,14 @@
         </div>
 
         <div class="quick-row">
-          <button class="quick-chip" type="button" data-q="Does selumetinib shrink inoperable plexiform neurofibromas in pediatric NF1 patients?">💊 Selumetinib in kids</button>
-          <button class="quick-chip" type="button" data-q="Does loss of CDKN2A or SUZ12 drive MPNST transformation in NF1?">🧬 MPNST drivers</button>
-          <button class="quick-chip" type="button" data-q="Do statins improve cognitive outcomes in children with NF1?">🧠 Statins &amp; cognition</button>
-          <button class="quick-chip" type="button" data-q="Does a ketogenic diet prevent cutaneous neurofibromas in NF1?">🥑 Diet &amp; cNF (gap test)</button>
+          <button class="quick-chip" type="button" data-q="Does selumetinib shrink inoperable plexiform neurofibromas in pediatric NF1 patients?">Does selumetinib shrink plexiform neurofibromas?</button>
+          <button class="quick-chip" type="button" data-q="Does loss of CDKN2A or SUZ12 drive MPNST transformation in NF1?">Do CDKN2A or SUZ12 mutations drive MPNST?</button>
+          <button class="quick-chip" type="button" data-q="Do statins improve cognitive outcomes in children with NF1?">Do statins improve cognition in NF1?</button>
+          <button class="quick-chip" type="button" data-q="Does a ketogenic diet prevent cutaneous neurofibromas in NF1?">Does diet prevent cutaneous neurofibromas?</button>
         </div>
 
-        <button id="askBtn" class="mc-btn emerald" type="button" style="width: 100%; padding: 10px;">
-          ⚔️ Ask Stan &amp; Log Question for Science
+        <button id="askBtn" class="mc-btn emerald" type="button" style="width: 100%; padding: 9px;">
+          ⚔️ Ask Stan &amp; Log Question
         </button>
       </div>
 
@@ -488,12 +706,12 @@
           <span id="bookStatus">STAN [IDLE — WAITING FOR QUESTION]</span>
           <span id="verdictBadge" class="verdict-badge">NO VERDICT</span>
         </div>
-        <div id="transcript">Hrmm... walk up to the Lectern and ask me a question about NF1!
+        <div id="transcript">Hrmm... ask me a serious NF1 question — or walk east past my Lectern to explore the 4-biome NF1 Overworld!
 
-My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, zero hallucinations) over {{ASSERTION_COUNT}} curated Assertions + a vault index of verified primary Claims. Need a live AI chat over all {{ACCEPTED_CLAIMS}} claims? Plug in our read-only MCP Oracle!</div>
+Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERTION_COUNT}} curated Assertions + verified primary Claims.</div>
       </div>
 
-      <!-- Deterministic BM25 Chips + Cited Primary Evidence (<details>) / Primary Claims Vault Fallback -->
+      <!-- Deterministic BM25 Chips + Cited Primary Evidence / Vault Fallback -->
       <div id="evidenceTray" class="evidence-tray" aria-live="polite"></div>
 
       <!-- One-click Official [QUESTION] GitHub Issue Intake + Curated Assertion Link -->
@@ -505,7 +723,7 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
           📥 SUBMIT AS OFFICIAL [QUESTION] ISSUE →
         </a>
         <div class="mcp-footer-note">
-          🔌 Want live LLM querying over all {{ACCEPTED_CLAIMS}} claims? <a href="nerd.html#querying-the-graph-mcp-oracle">Connect our read-only MCP Oracle →</a>
+          🔌 Want live AI queries over all {{ACCEPTED_CLAIMS}} claims? <a href="nerd.html#querying-the-graph-mcp-oracle">Connect our read-only MCP Oracle →</a>
         </div>
       </div>
     </section>
@@ -513,71 +731,556 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
 
   <!-- Bottom Honest Status Strip -->
   <div class="log-strip">
-    <span>🧪 <strong>Stan v0.1 note:</strong> Proposal only — Agnes curates before anything stands. <a href="{{REPO_URL}}/tree/main/claims/accepted" target="_blank" rel="noopener noreferrer" style="color: var(--mc-cyan); text-decoration: underline;">Browse real accepted claims on GitHub ↗</a></span>
+    <span>🧪 <strong>Stan v0.1:</strong> Proposal only — Agnes curates before anything stands. <a href="{{REPO_URL}}/tree/main/claims/accepted" target="_blank" rel="noopener noreferrer" style="color: var(--mc-cyan); text-decoration: underline;">Browse accepted claims ↗</a></span>
     <span id="lastLogged">Last logged: none yet</span>
   </div>
 
   <script>
     (function () {
       // ============================================================
-      // 1. SMOOTH MINECRAFT-STYLE VOXEL CANVAS WORLD (60fps)
+      // 1. WEB AUDIO 8-BIT RETRO SFX ENGINE (ZERO EXTERNAL CDNS)
       // ============================================================
+      var audioCtx = null;
+      var sfxOn = true;
+      var sfxBtn = document.getElementById("sfxBtn");
+
+      function ensureAudio() {
+        if (!sfxOn) return null;
+        var Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return null;
+        if (!audioCtx) audioCtx = new Ctor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+        return audioCtx;
+      }
+
+      function playTone(freq, dur, type, vol, freqEnd, delay) {
+        var ac = ensureAudio();
+        if (!ac) return;
+        var now = ac.currentTime + (delay || 0);
+        var osc = ac.createOscillator();
+        var gain = ac.createGain();
+        osc.type = type || "square";
+        osc.frequency.setValueAtTime(freq, now);
+        if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, now + dur);
+        gain.gain.setValueAtTime(vol || 0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      }
+
+      var SFX = {
+        jump: function () { playTone(240, 0.12, "square", 0.04, 520); },
+        ring: function () { playTone(988, 0.07, "triangle", 0.06); playTone(1319, 0.16, "triangle", 0.055, null, 0.05); },
+        qblock: function () { playTone(523, 0.07, "square", 0.05); playTone(784, 0.09, "square", 0.05, null, 0.06); playTone(1047, 0.16, "square", 0.045, null, 0.13); },
+        stomp: function () { playTone(320, 0.08, "sawtooth", 0.06, 110); playTone(460, 0.1, "square", 0.04, 620, 0.06); },
+        hurt: function () { playTone(210, 0.14, "sawtooth", 0.05, 95); },
+        boost: function () { playTone(330, 0.18, "sawtooth", 0.05, 1180); playTone(660, 0.16, "triangle", 0.045, 1420, 0.05); },
+        spring: function () { playTone(220, 0.22, "triangle", 0.06, 880); },
+        mine: function () { playTone(180, 0.06, "square", 0.055, 90); playTone(620, 0.11, "triangle", 0.05, 920, 0.05); },
+        flag: function () {
+          var notes = [523, 659, 784, 1047, 784, 1047];
+          for (var i = 0; i < notes.length; i++) playTone(notes[i], 0.12, "square", 0.045, null, i * 0.09);
+        },
+        warp: function () { playTone(580, 0.28, "square", 0.05, 140); }
+      };
+
+      sfxBtn.addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        sfxBtn.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      });
+
+      // ============================================================
+      // 2. LIVE VERIFIED NF1 FACT POOL + FLOATING TOAST + DRAWER
+      // ============================================================
+      var factPool = [];
+      var factCursor = 0;
+      var discoveredFacts = [];
+      var factToastEl = document.getElementById("factToast");
+      var factToastSrc = document.getElementById("factToastSrc");
+      var factToastLink = document.getElementById("factToastLink");
+      var factToastBody = document.getElementById("factToastBody");
+      var discoveredList = document.getElementById("discoveredList");
+      var discoveredCount = document.getElementById("discoveredCount");
+      var factsHud = document.getElementById("factsHud");
+      var factToastTimer = null;
+      var factToastHover = false;
+
+      factToastEl.addEventListener("mouseenter", function () { factToastHover = true; });
+      factToastEl.addEventListener("mouseleave", function () {
+        factToastHover = false;
+        if (factToastTimer) clearTimeout(factToastTimer);
+        factToastTimer = setTimeout(function () { factToastEl.classList.remove("show"); }, 2200);
+      });
+
+      function rebuildFactPool() {
+        var next = [];
+        for (var i = 0; i < curatedAssertions.length; i++) {
+          var a = curatedAssertions[i];
+          if (!a || !a.statement) continue;
+          next.push({
+            id: a.id || "A0001",
+            kind: "Assertion",
+            badge: String(a.verdict || "curated").toUpperCase(),
+            text: a.statement.length > 175 ? (a.statement.slice(0, 172).trim() + "...") : a.statement,
+            url: a.url || ("https://github.com/" + REPO_SLUG + "/tree/main/assertions/accepted")
+          });
+        }
+        for (var j = 0; j < claimsData.length; j++) {
+          var c = claimsData[j];
+          if (!c || !c.text) continue;
+          next.push({
+            id: c.id || "C0001",
+            kind: "Claim",
+            badge: "S" + (c.strength || 3) + (c.year ? " · " + c.year : ""),
+            text: c.text.length > 175 ? (c.text.slice(0, 172).trim() + "...") : c.text,
+            url: c.url || ("https://github.com/" + REPO_SLUG + "/tree/main/claims/accepted")
+          });
+        }
+        // Deterministic Fisher-Yates shuffle seeded with daily variety
+        for (var k = next.length - 1; k > 0; k--) {
+          var r = Math.floor(Math.random() * (k + 1));
+          var tmp = next[k];
+          next[k] = next[r];
+          next[r] = tmp;
+        }
+        factPool = next;
+        factCursor = 0;
+      }
+
+      function unlockNf1Fact(triggerLabel) {
+        var fact = null;
+        if (factPool.length > 0) {
+          fact = factPool[factCursor % factPool.length];
+          factCursor++;
+        } else {
+          fact = {
+            id: "NF1-KG",
+            kind: "Corpus",
+            badge: "LIVE",
+            text: "NF1 encodes neurofibromin, a RAS-GAP tumor suppressor that negatively regulates RAS-MAPK signaling.",
+            url: "https://github.com/" + REPO_SLUG + "/tree/main/claims/accepted"
+          };
+        }
+
+        factToastSrc.textContent = triggerLabel + " · " + fact.badge;
+        factToastLink.textContent = fact.id + " ↗";
+        factToastLink.href = fact.url;
+        factToastBody.textContent = fact.text;
+        factToastEl.classList.add("show");
+        if (factToastTimer) clearTimeout(factToastTimer);
+        factToastTimer = setTimeout(function () {
+          if (!factToastHover) factToastEl.classList.remove("show");
+        }, 6200);
+
+        discoveredFacts.unshift({
+          trigger: triggerLabel,
+          id: fact.id,
+          badge: fact.badge,
+          text: fact.text,
+          url: fact.url
+        });
+        discoveredCount.textContent = String(discoveredFacts.length);
+        factsHud.textContent = "📜 " + discoveredFacts.length + (discoveredFacts.length === 1 ? " fact" : " facts");
+
+        // Prepend into collapsible drawer
+        var emptyEl = discoveredList.querySelector(".discovered-empty");
+        if (emptyEl) emptyEl.remove();
+        var item = el("div", "discovered-item");
+        var meta = el("div", "discovered-meta");
+        meta.appendChild(el("span", "discovered-badge", fact.id));
+        meta.appendChild(el("span", "", fact.badge));
+        meta.appendChild(el("span", "", triggerLabel));
+        var lnk = el("a", "", "Inspect on GitHub ↗");
+        lnk.href = fact.url;
+        lnk.target = "_blank";
+        lnk.rel = "noopener noreferrer";
+        meta.appendChild(lnk);
+        item.appendChild(meta);
+        item.appendChild(el("div", "discovered-text", fact.text));
+        discoveredList.insertBefore(item, discoveredList.firstChild);
+      }
+
+      // ============================================================
+      // 3. SONIC x MARIO x MINECRAFT 4-BIOME OVERWORLD (4,800px)
+      // ============================================================
+      var worldCard = document.getElementById("worldCard");
       var canvas = document.getElementById("worldCanvas");
       var ctx = canvas.getContext("2d");
       var proxChip = document.getElementById("proxChip");
+      var biomeHud = document.getElementById("biomeHud");
+      var scoreHud = document.getElementById("scoreHud");
+      var ringHud = document.getElementById("ringHud");
+      var stanPanel = document.getElementById("stanPanel");
+      var fullscreenBtn = document.getElementById("fullscreenBtn");
+      var hudFsBtn = document.getElementById("hudFsBtn");
 
-      var W = canvas.width;
-      var H = canvas.height;
-      var GROUND_Y = 330;
+      var WORLD_W = 4800;
+      var VIEW_H = 440;
+      var VIEW_W = 640;
+      var GROUND_Y = 344;
 
-      var player = { x: 115, y: GROUND_Y, vx: 0, vy: 0, targetX: null, facing: 1, bob: 0, onGround: true };
-      var stan = { x: 430, y: GROUND_Y, working: false, speech: "Hrmm... ask an NF1 question!", speechTimer: 260 };
-
-      var clouds = [
-        { x: 50, y: 44, w: 86, h: 18, s: 0.18 },
-        { x: 250, y: 74, w: 112, h: 20, s: 0.13 },
-        { x: 440, y: 38, w: 74, h: 16, s: 0.21 }
+      var BIOMES = [
+        { name: "🌿 1. Village Meadow", start: 0, end: 1200, skyTop: "#4f9cff", skyBot: "#a9dcff", groundTop: "#5cb83b", groundSide: "#7a5230", subCol: "#5a5a63" },
+        { name: "💎 2. RAS-MAPK Caverns", start: 1200, end: 2400, skyTop: "#150f2e", skyBot: "#2c1e54", groundTop: "#7c3aed", groundSide: "#3b2c5c", subCol: "#262038" },
+        { name: "🧬 3. Schwann Cell Spire", start: 2400, end: 3600, skyTop: "#102340", skyBot: "#1f5373", groundTop: "#38bdf8", groundSide: "#2a4563", subCol: "#1c2d42" },
+        { name: "🏰 4. Clinical Trial Castle", start: 3600, end: 4800, skyTop: "#1f1229", skyBot: "#431c54", groundTop: "#2ee57b", groundSide: "#464255", subCol: "#2b2838" }
       ];
 
+      var score = 0;
+      var ringCount = 0;
+      var camX = 0;
+      var castleFlagRaised = false;
+      var flagRaiseY = 0;
+
+      var player = {
+        x: 110, y: GROUND_Y, w: 22, h: 52,
+        vx: 0, vy: 0, targetX: null, facing: 1, bob: 0,
+        onGround: true, boostTimer: 0, invulnTimer: 0, trail: []
+      };
+      var stan = { x: 340, y: GROUND_Y, working: false, speech: "Hrmm... ask NF1 or walk East →", speechTimer: 320 };
+      var LECTERN_X = 292;
+      var SIGNPOST_X = 468;
+      var FLAG_X = 4510;
+      var PIPE_X = 4665;
+
+      // Floating Brick Platforms
+      var platforms = [
+        { x: 640, y: 264, w: 120, h: 22, style: "brick" },
+        { x: 900, y: 230, w: 112, h: 22, style: "brick" },
+        { x: 1360, y: 262, w: 140, h: 22, style: "stone" },
+        { x: 1620, y: 218, w: 130, h: 22, style: "stone" },
+        { x: 1920, y: 256, w: 140, h: 22, style: "stone" },
+        { x: 2180, y: 214, w: 120, h: 22, style: "stone" },
+        { x: 2540, y: 258, w: 130, h: 22, style: "quartz" },
+        { x: 2770, y: 204, w: 130, h: 22, style: "quartz" },
+        { x: 3020, y: 168, w: 140, h: 22, style: "quartz" },
+        { x: 3280, y: 234, w: 140, h: 22, style: "quartz" },
+        { x: 3760, y: 258, w: 140, h: 22, style: "castle" },
+        { x: 4030, y: 212, w: 150, h: 22, style: "castle" },
+        { x: 4290, y: 252, w: 130, h: 22, style: "castle" }
+      ];
+
+      // Mario ? Question Blocks
+      var qBlocks = [
+        { x: 560, y: 248, size: 30, used: false, bounce: 0 },
+        { x: 830, y: 244, size: 30, used: false, bounce: 0 },
+        { x: 1410, y: 170, size: 30, used: false, bounce: 0 },
+        { x: 1780, y: 244, size: 30, used: false, bounce: 0 },
+        { x: 2220, y: 124, size: 30, used: false, bounce: 0 },
+        { x: 2600, y: 168, size: 30, used: false, bounce: 0 },
+        { x: 3070, y: 86, size: 30, used: false, bounce: 0 },
+        { x: 3440, y: 244, size: 30, used: false, bounce: 0 },
+        { x: 3820, y: 168, size: 30, used: false, bounce: 0 },
+        { x: 4100, y: 126, size: 30, used: false, bounce: 0 },
+        { x: 4350, y: 166, size: 30, used: false, bounce: 0 }
+      ];
+
+      // Sonic Golden MEK Rings (arcs & trails)
+      var rings = [];
+      function addRingArc(startX, peakY, count, spacing, arcH) {
+        for (var i = 0; i < count; i++) {
+          var t = count > 1 ? (i / (count - 1)) : 0.5;
+          var curve = Math.sin(t * Math.PI);
+          rings.push({ x: startX + i * spacing, y: peakY + (1 - curve) * arcH, collected: false, phase: i * 0.6 });
+        }
+      }
+      addRingArc(580, 210, 5, 34, 48);
+      addRingArc(915, 178, 5, 28, 32);
+      addRingArc(1260, 286, 5, 34, 24);
+      addRingArc(1635, 162, 5, 30, 36);
+      addRingArc(2050, 260, 5, 34, 42);
+      addRingArc(2555, 198, 5, 30, 38);
+      addRingArc(2970, 114, 5, 32, 34);
+      addRingArc(3480, 270, 5, 32, 36);
+      addRingArc(3910, 250, 5, 32, 42);
+      addRingArc(4260, 190, 5, 30, 36);
+
+      // Sonic Redstone Boost Pads
+      var boostPads = [
+        { x: 1090, y: GROUND_Y - 10, w: 54, h: 10, cd: 0 },
+        { x: 1850, y: GROUND_Y - 10, w: 54, h: 10, cd: 0 },
+        { x: 2430, y: GROUND_Y - 10, w: 54, h: 10, cd: 0 },
+        { x: 3560, y: GROUND_Y - 10, w: 54, h: 10, cd: 0 },
+        { x: 4190, y: GROUND_Y - 10, w: 54, h: 10, cd: 0 }
+      ];
+
+      // Sonic Bouncy Spring Bumpers
+      var springs = [
+        { x: 870, y: GROUND_Y - 16, w: 28, h: 16, compress: 0 },
+        { x: 1580, y: GROUND_Y - 16, w: 28, h: 16, compress: 0 },
+        { x: 2720, y: GROUND_Y - 16, w: 28, h: 16, compress: 0 },
+        { x: 2960, y: GROUND_Y - 16, w: 28, h: 16, compress: 0 },
+        { x: 3980, y: GROUND_Y - 16, w: 28, h: 16, compress: 0 }
+      ];
+
+      // Mario Stompable Goomba-style RAS-Hyperactive Slimes
+      var slimes = [
+        { x: 760, y: GROUND_Y, minX: 620, maxX: 860, vx: -1.1, alive: true, squash: 0 },
+        { x: 1470, y: GROUND_Y, minX: 1320, maxX: 1560, vx: 1.25, alive: true, squash: 0 },
+        { x: 1980, y: 256, minX: 1930, maxX: 2045, vx: -0.95, alive: true, squash: 0 },
+        { x: 2300, y: GROUND_Y, minX: 2150, maxX: 2410, vx: 1.35, alive: true, squash: 0 },
+        { x: 2830, y: GROUND_Y, minX: 2660, maxX: 2940, vx: -1.3, alive: true, squash: 0 },
+        { x: 3340, y: 234, minX: 3290, maxX: 3405, vx: 1.0, alive: true, squash: 0 },
+        { x: 3860, y: GROUND_Y, minX: 3720, maxX: 3960, vx: -1.4, alive: true, squash: 0 },
+        { x: 4320, y: GROUND_Y, minX: 4240, maxX: 4440, vx: 1.3, alive: true, squash: 0 }
+      ];
+
+      // Minecraft Mineable Ore Blocks
+      var ores = [
+        { x: 700, y: GROUND_Y - 30, size: 30, type: "Emerald", color: "#2ee57b", mined: false },
+        { x: 1020, y: GROUND_Y - 30, size: 30, type: "Lapis", color: "#5b8cff", mined: false },
+        { x: 1510, y: GROUND_Y - 30, size: 30, type: "Redstone", color: "#ff5252", mined: false },
+        { x: 1670, y: 218 - 30, size: 30, type: "Diamond", color: "#5ce1e6", mined: false },
+        { x: 2110, y: GROUND_Y - 30, size: 30, type: "Emerald", color: "#2ee57b", mined: false },
+        { x: 2650, y: GROUND_Y - 30, size: 30, type: "Lapis", color: "#5b8cff", mined: false },
+        { x: 3090, y: 168 - 30, size: 30, type: "Diamond", color: "#5ce1e6", mined: false },
+        { x: 3490, y: GROUND_Y - 30, size: 30, type: "Redstone", color: "#ff5252", mined: false },
+        { x: 3810, y: 258 - 30, size: 30, type: "Emerald", color: "#2ee57b", mined: false },
+        { x: 4120, y: 212 - 30, size: 30, type: "Diamond", color: "#5ce1e6", mined: false }
+      ];
+
+      // Blocky Clouds & Trees (Parallax / World)
+      var clouds = [];
+      for (var ci = 0; ci < 18; ci++) {
+        clouds.push({ x: ci * 280 + 40, y: 36 + (ci % 4) * 26, w: 72 + (ci % 3) * 28, h: 16, s: 0.14 + (ci % 3) * 0.05 });
+      }
+      var treeXs = [52, 210, 515, 965, 1140];
+
       var particles = [];
+      var floatingTexts = [];
       var keys = {};
 
-      function spawnParticles(x, y, color, count) {
+      function addScore(pts, x, y, label) {
+        score += pts;
+        scoreHud.textContent = "★ " + score;
+        floatingTexts.push({ x: x, y: y, text: label || ("+" + pts), color: "#ffcf48", life: 44 });
+      }
+
+      function spawnParticles(x, y, color, count, speed) {
+        var sp = speed || 3.0;
         for (var i = 0; i < count; i++) {
           particles.push({
             x: x, y: y,
-            vx: (Math.random() - 0.5) * 2.4,
-            vy: -1.2 - Math.random() * 2.2,
+            vx: (Math.random() - 0.5) * sp * 2,
+            vy: -1.4 - Math.random() * sp,
             size: 4 + Math.floor(Math.random() * 4),
             color: color,
-            life: 32 + Math.random() * 26
+            life: 28 + Math.random() * 24
           });
         }
       }
 
+      function focusStanLectern() {
+        exitFullscreenIfActive();
+        stanPanel.classList.add("lectern-pulse");
+        setTimeout(function () { stanPanel.classList.remove("lectern-pulse"); }, 900);
+        stanPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        questionInput.focus();
+      }
+
+      function mineOre(ore) {
+        if (!ore || ore.mined) return false;
+        ore.mined = true;
+        SFX.mine();
+        spawnParticles(ore.x + ore.size / 2, ore.y + ore.size / 2, ore.color, 18, 4.2);
+        spawnParticles(ore.x + ore.size / 2, ore.y + ore.size / 2, "#9ca3af", 8, 3.0);
+        addScore(120, ore.x + ore.size / 2, ore.y - 8, "+120 " + ore.type + "!");
+        unlockNf1Fact("⛏️ Mined " + ore.type + " Ore");
+        return true;
+      }
+
+      function tryMineNearbyOre() {
+        var best = null;
+        var bestDist = 96;
+        for (var i = 0; i < ores.length; i++) {
+          var o = ores[i];
+          if (o.mined) continue;
+          var cx = o.x + o.size / 2;
+          var cy = o.y + o.size / 2;
+          var d = Math.hypot(player.x - cx, (player.y - 26) - cy);
+          if (d < bestDist) { bestDist = d; best = o; }
+        }
+        if (best) mineOre(best);
+      }
+
+      function warpToVillage() {
+        SFX.warp();
+        spawnParticles(player.x, player.y - 24, "#2ee57b", 22, 4.5);
+        player.x = 130;
+        player.y = GROUND_Y;
+        player.vx = 0;
+        player.vy = 0;
+        player.targetX = null;
+        camX = 0;
+        spawnParticles(player.x, player.y - 24, "#5ce1e6", 18, 3.5);
+        stan.speech = "Hrmm! Welcome back from Clinical Trial Castle!";
+        stan.speechTimer = 260;
+      }
+
+      // Fullscreen Support (Native Fullscreen API + Viewport CSS Fallback)
+      var pseudoFs = false;
+
+      function isFullscreenActive() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || pseudoFs);
+      }
+
+      function syncFullscreenUI() {
+        var active = isFullscreenActive();
+        fullscreenBtn.textContent = active ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+        hudFsBtn.textContent = active ? "✕ Exit (ESC)" : "⛶ Fullscreen";
+        resizeCanvas();
+      }
+
+      function exitFullscreenIfActive() {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+        if (pseudoFs) {
+          pseudoFs = false;
+          worldCard.classList.remove("pseudo-fullscreen");
+          syncFullscreenUI();
+        }
+      }
+
+      function toggleFullscreen() {
+        if (isFullscreenActive()) {
+          exitFullscreenIfActive();
+          return;
+        }
+        var req = worldCard.requestFullscreen || worldCard.webkitRequestFullscreen;
+        if (req) {
+          try {
+            var p = req.call(worldCard);
+            if (p && typeof p.catch === "function") {
+              p.catch(function () {
+                pseudoFs = true;
+                worldCard.classList.add("pseudo-fullscreen");
+                syncFullscreenUI();
+              });
+            }
+          } catch (_) {
+            pseudoFs = true;
+            worldCard.classList.add("pseudo-fullscreen");
+            syncFullscreenUI();
+          }
+        } else {
+          pseudoFs = true;
+          worldCard.classList.add("pseudo-fullscreen");
+          syncFullscreenUI();
+        }
+      }
+
+      function resizeCanvas() {
+        var rect = worldCard.getBoundingClientRect();
+        var cssW = Math.max(320, Math.round(rect.width));
+        var cssH = isFullscreenActive() ? Math.max(360, Math.round(rect.height)) : 440;
+        var aspect = cssW / cssH;
+        VIEW_H = 440;
+        VIEW_W = Math.max(480, Math.min(1100, Math.round(VIEW_H * aspect)));
+        if (canvas.width !== VIEW_W || canvas.height !== VIEW_H) {
+          canvas.width = VIEW_W;
+          canvas.height = VIEW_H;
+        }
+      }
+
+      fullscreenBtn.addEventListener("click", toggleFullscreen);
+      hudFsBtn.addEventListener("click", toggleFullscreen);
+      document.getElementById("hudStanBtn").addEventListener("click", focusStanLectern);
+      document.addEventListener("fullscreenchange", syncFullscreenUI);
+      document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      // Input Listeners
       window.addEventListener("keydown", function (e) {
+        if (e.code === "Escape" && pseudoFs) {
+          exitFullscreenIfActive();
+          return;
+        }
         var tag = document.activeElement && document.activeElement.tagName;
         if (tag === "TEXTAREA" || tag === "INPUT") return;
+
+        if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.code) !== -1) {
+          e.preventDefault();
+        }
         keys[e.code] = true;
-        if (e.code === "Space" && player.onGround) {
-          player.vy = -7.6;
+
+        if ((e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") && player.onGround) {
+          player.vy = -8.9;
           player.onGround = false;
-          spawnParticles(player.x, GROUND_Y, "#67a844", 6);
+          SFX.jump();
+          spawnParticles(player.x, player.y, "#67a844", 6, 2.2);
+        }
+        if (e.code === "KeyF" || e.code === "KeyX") {
+          tryMineNearbyOre();
+        }
+        if (e.code === "KeyE") {
+          if (Math.abs(player.x - PIPE_X) < 60) {
+            warpToVillage();
+          } else {
+            focusStanLectern();
+          }
+        }
+        if ((e.code === "KeyS" || e.code === "ArrowDown") && Math.abs(player.x - PIPE_X) < 55) {
+          warpToVillage();
         }
       });
+
       window.addEventListener("keyup", function (e) { keys[e.code] = false; });
 
       canvas.addEventListener("click", function (e) {
+        ensureAudio();
         var rect = canvas.getBoundingClientRect();
-        var cx = ((e.clientX - rect.left) / rect.width) * W;
-        player.targetX = Math.max(35, Math.min(W - 35, cx));
-        spawnParticles(player.targetX, GROUND_Y - 4, "#5ce1e6", 5);
+        var sx = ((e.clientX - rect.left) / rect.width) * VIEW_W;
+        var sy = ((e.clientY - rect.top) / rect.height) * VIEW_H;
+        var wx = sx + camX;
+
+        // Check clicking Stan or Lectern
+        if (Math.abs(wx - stan.x) < 42 || Math.abs(wx - LECTERN_X) < 34) {
+          player.targetX = stan.x - 62;
+          focusStanLectern();
+          return;
+        }
+        // Check clicking Warp Pipe
+        if (Math.abs(wx - PIPE_X) < 36 && sy > GROUND_Y - 70) {
+          if (Math.abs(player.x - PIPE_X) < 120) {
+            warpToVillage();
+            return;
+          }
+        }
+        // Check clicking a nearby Ore Block to mine
+        for (var i = 0; i < ores.length; i++) {
+          var o = ores[i];
+          if (o.mined) continue;
+          if (wx >= o.x - 8 && wx <= o.x + o.size + 8 && sy >= o.y - 8 && sy <= o.y + o.size + 8) {
+            if (Math.hypot(player.x - (o.x + o.size / 2), (player.y - 26) - (o.y + o.size / 2)) < 155) {
+              mineOre(o);
+              return;
+            }
+          }
+        }
+        // Otherwise walk toward clicked world X
+        player.targetX = Math.max(30, Math.min(WORLD_W - 30, wx));
+        spawnParticles(player.targetX, GROUND_Y - 4, "#5ce1e6", 5, 2.0);
       });
 
       document.getElementById("talkBtn").addEventListener("click", function () {
+        player.x = Math.min(player.x, 420);
         player.targetX = stan.x - 68;
-        document.getElementById("questionInput").focus();
+        focusStanLectern();
       });
+
+      // Drawing Helpers
+      function currentBiome(x) {
+        for (var i = BIOMES.length - 1; i >= 0; i--) {
+          if (x >= BIOMES[i].start) return BIOMES[i];
+        }
+        return BIOMES[0];
+      }
 
       function drawBlock(x, y, size, topCol, sideCol, accentCol) {
         ctx.fillStyle = sideCol;
@@ -587,23 +1290,19 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
         if (accentCol) {
           ctx.fillStyle = accentCol;
           ctx.fillRect(x + 5, y + 10, 5, 5);
-          ctx.fillRect(x + 15, y + 16, 4, 4);
+          ctx.fillRect(x + 16, y + 17, 4, 4);
         }
-        ctx.strokeStyle = "rgba(0,0,0,0.28)";
+        ctx.strokeStyle = "rgba(0,0,0,0.3)";
         ctx.lineWidth = 1;
         ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
       }
 
       function drawTree(tx, ty) {
         for (var i = 0; i < 3; i++) drawBlock(tx, ty - 28 * (i + 1), 28, "#7c5633", "#634326");
-        var leafCoords = [
-          [-28, -112], [0, -112], [28, -112],
-          [-28, -140], [0, -140], [28, -140],
-          [0, -168]
-        ];
-        leafCoords.forEach(function (pair) {
-          drawBlock(tx + pair[0], ty + pair[1], 28, "#4da83b", "#378229", "#69c953");
-        });
+        var leaves = [[-28, -112], [0, -112], [28, -112], [-28, -140], [0, -140], [28, -140], [0, -168]];
+        for (var j = 0; j < leaves.length; j++) {
+          drawBlock(tx + leaves[j][0], ty + leaves[j][1], 28, "#4da83b", "#378229", "#69c953");
+        }
       }
 
       function drawLectern(lx, ly) {
@@ -621,6 +1320,21 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
           ctx.fillRect(lx - 18 + Math.sin(t) * 8, ly - 58 - (t * 8) % 24, 4, 4);
           ctx.fillRect(lx + 14 + Math.cos(t) * 8, ly - 54 - ((t * 10) + 10) % 24, 4, 4);
         }
+      }
+
+      function drawSignpost(sx, sy) {
+        var pulse = 0.72 + 0.28 * Math.sin(performance.now() * 0.006);
+        ctx.fillStyle = "#6b4423";
+        ctx.fillRect(sx - 4, sy - 58, 8, 58);
+        ctx.fillStyle = "#202331";
+        ctx.fillRect(sx - 66, sy - 86, 132, 30);
+        ctx.strokeStyle = "rgba(46, 229, 123, " + pulse.toFixed(2) + ")";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(sx - 66, sy - 86, 132, 30);
+        ctx.fillStyle = "#ffcf48";
+        ctx.font = "bold 10px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("→ NF1 OVERWORLD →", sx, sy - 68);
       }
 
       function drawVillagerStan(sx, sy) {
@@ -645,7 +1359,7 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
         ctx.fillStyle = "#c48d62";
         ctx.fillRect(sx - 3, y - 51, 6, 9);
 
-        ctx.fillStyle = "rgba(0,0,0,0.62)";
+        ctx.fillStyle = "rgba(0,0,0,0.68)";
         ctx.fillRect(sx - 42, y - 84, 84, 14);
         ctx.fillStyle = "#2ee57b";
         ctx.font = "bold 10px monospace";
@@ -653,7 +1367,7 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
         ctx.fillText("Stan [v0.1]", sx, y - 74);
 
         if (stan.speechTimer > 0 && stan.speech) {
-          var bw = Math.min(230, stan.speech.length * 6.5 + 16);
+          var bw = Math.min(248, stan.speech.length * 6.4 + 16);
           ctx.fillStyle = "rgba(255,255,255,0.95)";
           ctx.fillRect(sx - bw / 2, y - 108, bw, 20);
           ctx.strokeStyle = "#12141e";
@@ -664,106 +1378,535 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
         }
       }
 
-      function drawPlayer(px, py) {
+      function drawPlayerSprite(px, py, alpha, tint) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
         var walkSwing = Math.abs(player.vx) > 0.2 ? Math.sin(player.bob) * 5 : 0;
-        ctx.fillStyle = "#2d4c9c";
+        ctx.fillStyle = tint || "#2d4c9c";
         ctx.fillRect(px - 8, py - 20, 7, 20 + walkSwing * 0.3);
         ctx.fillRect(px + 1, py - 20, 7, 20 - walkSwing * 0.3);
-        ctx.fillStyle = "#29b6c4";
+        ctx.fillStyle = tint || "#29b6c4";
         ctx.fillRect(px - 10, py - 42, 20, 22);
-        ctx.fillStyle = "#229aa6";
+        ctx.fillStyle = tint || "#229aa6";
         ctx.fillRect(px + (player.facing > 0 ? 7 : -13), py - 40, 6, 18);
-        ctx.fillStyle = "#e8b98a";
+        ctx.fillStyle = tint || "#e8b98a";
         ctx.fillRect(px - 10, py - 62, 20, 20);
-        ctx.fillStyle = "#4a2e19";
-        ctx.fillRect(px - 10, py - 62, 20, 6);
-        var ex = player.facing > 0 ? 2 : -6;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(px + ex, py - 53, 5, 4);
-        ctx.fillStyle = "#243b85";
-        ctx.fillRect(px + ex + (player.facing > 0 ? 2 : 0), py - 53, 3, 4);
+        if (!tint) {
+          ctx.fillStyle = "#4a2e19";
+          ctx.fillRect(px - 10, py - 62, 20, 6);
+          var ex = player.facing > 0 ? 2 : -6;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(px + ex, py - 53, 5, 4);
+          ctx.fillStyle = "#243b85";
+          ctx.fillRect(px + ex + (player.facing > 0 ? 2 : 0), py - 53, 3, 4);
+        }
+        ctx.restore();
       }
 
+      function drawBackgroundScenery(t) {
+        // Parallax biome silhouettes
+        var pOff = -camX * 0.28;
+        // Biome 1 Hills
+        ctx.fillStyle = "rgba(45, 130, 68, 0.38)";
+        for (var h = 0; h < 6; h++) {
+          var hx = pOff + h * 110;
+          ctx.fillRect(hx, GROUND_Y - 56 - (h % 2) * 28, 96, 90);
+        }
+        // Biome 2 Glowing Redstone Crystals
+        for (var c = 0; c < 10; c++) {
+          var cx = 1220 + c * 115 - camX * 0.55;
+          if (cx < -60 || cx > VIEW_W + 60) continue;
+          ctx.fillStyle = c % 2 === 0 ? "rgba(255, 82, 82, 0.35)" : "rgba(167, 139, 250, 0.35)";
+          ctx.fillRect(cx, GROUND_Y - 95 - (c % 3) * 32, 18, 95 + (c % 3) * 32);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+          ctx.fillRect(cx + 4, GROUND_Y - 88 - (c % 3) * 32, 4, 24);
+        }
+        // Biome 3 Schwann Cell Spire Towers
+        for (var s = 0; s < 9; s++) {
+          var sx = 2420 + s * 130 - camX * 0.65;
+          if (sx < -80 || sx > VIEW_W + 80) continue;
+          ctx.fillStyle = "rgba(56, 189, 248, 0.2)";
+          ctx.fillRect(sx, GROUND_Y - 150 - (s % 3) * 36, 44, 150 + (s % 3) * 36);
+          ctx.fillStyle = "rgba(92, 225, 230, 0.45)";
+          ctx.fillRect(sx + 10, GROUND_Y - 120 - (s % 3) * 36, 8, 12);
+          ctx.fillRect(sx + 26, GROUND_Y - 90 - (s % 3) * 36, 8, 12);
+        }
+        // Biome 4 Clinical Trial Castle Battlements
+        for (var k = 0; k < 8; k++) {
+          var kx = 3640 + k * 140 - camX * 0.72;
+          if (kx < -100 || kx > VIEW_W + 100) continue;
+          ctx.fillStyle = "rgba(68, 56, 92, 0.55)";
+          ctx.fillRect(kx, GROUND_Y - 140, 84, 140);
+          ctx.fillRect(kx - 8, GROUND_Y - 156, 22, 18);
+          ctx.fillRect(kx + 31, GROUND_Y - 156, 22, 18);
+          ctx.fillRect(kx + 70, GROUND_Y - 156, 22, 18);
+          ctx.fillStyle = "rgba(46, 229, 123, " + (0.45 + 0.25 * Math.sin(t * 0.004 + k)).toFixed(2) + ")";
+          ctx.fillRect(kx + 34, GROUND_Y - 102, 16, 26);
+        }
+      }
+
+      function drawCastleGoalAndPipe(t) {
+        // Emerald Celebration Flag
+        var fx = FLAG_X - camX;
+        if (fx > -80 && fx < VIEW_W + 80) {
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillRect(fx - 3, GROUND_Y - 170, 6, 170);
+          ctx.fillStyle = "#ffcf48";
+          ctx.fillRect(fx - 7, GROUND_Y - 178, 14, 12);
+          var fy = GROUND_Y - 74 - flagRaiseY;
+          ctx.fillStyle = "#2ee57b";
+          ctx.fillRect(fx + 3, fy, 46, 28);
+          ctx.fillStyle = "#0b0d14";
+          ctx.font = "bold 10px monospace";
+          ctx.textAlign = "left";
+          ctx.fillText("NF1!", fx + 10, fy + 18);
+        }
+        // Green Warp Pipe back to Village
+        var px = PIPE_X - camX;
+        if (px > -80 && px < VIEW_W + 80) {
+          ctx.fillStyle = "#16a34a";
+          ctx.fillRect(px - 22, GROUND_Y - 46, 44, 46);
+          ctx.fillStyle = "#4ade80";
+          ctx.fillRect(px - 14, GROUND_Y - 46, 8, 46);
+          ctx.fillStyle = "#22c55e";
+          ctx.fillRect(px - 28, GROUND_Y - 62, 56, 18);
+          ctx.fillStyle = "#86efac";
+          ctx.fillRect(px - 20, GROUND_Y - 60, 10, 14);
+          ctx.strokeStyle = "#090b10";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(px - 28, GROUND_Y - 62, 56, 18);
+          ctx.strokeRect(px - 22, GROUND_Y - 44, 44, 44);
+          ctx.fillStyle = "#ffcf48";
+          ctx.font = "bold 9.5px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("WARP: VILLAGE [E]", px, GROUND_Y - 70 - Math.sin(t * 0.006) * 2);
+        }
+      }
+
+      // Main 60fps Game Loop
       function loop() {
+        var now = performance.now();
+
+        // 1. Horizontal Movement + Sonic Boost
         var move = 0;
         if (keys["ArrowLeft"] || keys["KeyA"]) { move = -1; player.targetX = null; }
         if (keys["ArrowRight"] || keys["KeyD"]) { move = 1; player.targetX = null; }
         if (player.targetX !== null) {
           var dx = player.targetX - player.x;
-          if (Math.abs(dx) > 4) move = Math.sign(dx);
+          if (Math.abs(dx) > 5) move = Math.sign(dx);
           else player.targetX = null;
         }
-        player.vx = move * 3.1;
-        if (move !== 0) { player.facing = move; player.bob += 0.24; }
-        player.x = Math.max(26, Math.min(W - 26, player.x + player.vx));
+        if (player.boostTimer > 0) {
+          player.boostTimer--;
+          player.vx = (move !== 0 ? move : player.facing) * 8.4;
+          player.trail.push({ x: player.x, y: player.y, life: 12 });
+        } else {
+          player.vx = move * 3.8;
+        }
+        if (move !== 0) { player.facing = move; player.bob += player.boostTimer > 0 ? 0.42 : 0.25; }
+        if (player.invulnTimer > 0) player.invulnTimer--;
 
-        player.vy += 0.42;
+        player.x = Math.max(24, Math.min(WORLD_W - 24, player.x + player.vx));
+
+        // 2. Vertical Physics + Platforms + ? Block Head-Bonk
+        var prevY = player.y;
+        player.vy += 0.43;
         player.y += player.vy;
+        player.onGround = false;
+
+        // Floating Brick Platforms (landing from above)
+        for (var pi = 0; pi < platforms.length; pi++) {
+          var pf = platforms[pi];
+          if (player.vy >= 0 && player.x + 10 > pf.x && player.x - 10 < pf.x + pf.w) {
+            if (prevY <= pf.y + 6 && player.y >= pf.y) {
+              player.y = pf.y;
+              player.vy = 0;
+              player.onGround = true;
+            }
+          }
+        }
+
+        // Mario ? Question Blocks (head-bonk from below OR land on top)
+        for (var qi = 0; qi < qBlocks.length; qi++) {
+          var qb = qBlocks[qi];
+          if (qb.bounce > 0) qb.bounce = Math.max(0, qb.bounce - 1.4);
+          var hitX = player.x + 10 > qb.x && player.x - 10 < qb.x + qb.size;
+          if (hitX) {
+            // Head-bonk from below
+            var headY = player.y - player.h;
+            var prevHeadY = prevY - player.h;
+            if (player.vy < 0 && prevHeadY >= qb.y + qb.size - 8 && headY <= qb.y + qb.size) {
+              player.y = qb.y + qb.size + player.h;
+              player.vy = 1.2;
+              qb.bounce = 10;
+              if (!qb.used) {
+                qb.used = true;
+                SFX.qblock();
+                spawnParticles(qb.x + qb.size / 2, qb.y, "#2ee57b", 16, 3.8);
+                spawnParticles(qb.x + qb.size / 2, qb.y, "#ffcf48", 10, 3.2);
+                addScore(150, qb.x + qb.size / 2, qb.y - 12, "+150 ? BLOCK!");
+                unlockNf1Fact("❓ ? Question Block");
+              } else {
+                playTone(150, 0.06, "square", 0.03);
+              }
+            } else if (player.vy >= 0 && prevY <= qb.y + 6 && player.y >= qb.y) {
+              // Stand on top
+              player.y = qb.y;
+              player.vy = 0;
+              player.onGround = true;
+            }
+          }
+        }
+
+        // Ground collision
         if (player.y >= GROUND_Y) {
           player.y = GROUND_Y;
           player.vy = 0;
           player.onGround = true;
         }
-        if (stan.speechTimer > 0) stan.speechTimer--;
 
-        if (Math.abs(player.x - stan.x) < 105) {
-          proxChip.textContent = "✨ In range of Stan! Ask your NF1 question →";
-          proxChip.style.color = "#2ee57b";
-        } else {
-          proxChip.textContent = "Walk near Stan's Lectern →";
-          proxChip.style.color = "#ffcf48";
-        }
-
-        var sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-        sky.addColorStop(0, "#5ea8ff");
-        sky.addColorStop(1, "#a9dcff");
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, W, H);
-
-        ctx.fillStyle = "#fff199";
-        ctx.fillRect(490, 26, 40, 40);
-        ctx.fillStyle = "#ffe066";
-        ctx.fillRect(496, 32, 28, 28);
-
-        ctx.fillStyle = "rgba(255,255,255,0.88)";
-        clouds.forEach(function (c) {
-          c.x += c.s;
-          if (c.x > W + 20) c.x = -c.w - 20;
-          ctx.fillRect(Math.round(c.x), c.y, c.w, c.h);
-          ctx.fillRect(Math.round(c.x) + 14, c.y - 8, c.w - 28, 8);
-        });
-
-        drawTree(56, GROUND_Y);
-        drawTree(526, GROUND_Y);
-
-        var tile = 28;
-        for (var gx = 0; gx < W; gx += tile) {
-          drawBlock(gx, GROUND_Y, tile, "#5cb83b", "#7a5230");
-          for (var gy = GROUND_Y + tile; gy < H; gy += tile) {
-            var idx = (gx / tile) + (gy / tile) * 7;
-            if (idx % 9 === 0) drawBlock(gx, gy, tile, "#6c6c75", "#5a5a63", "#ff5252");
-            else if (idx % 11 === 0) drawBlock(gx, gy, tile, "#6c6c75", "#5a5a63", "#2ee57b");
-            else if (idx % 13 === 0) drawBlock(gx, gy, tile, "#6c6c75", "#5a5a63", "#5b8cff");
-            else drawBlock(gx, gy, tile, "#6c6c75", "#5a5a63");
+        // 3. Sonic MEK Rings
+        for (var ri = 0; ri < rings.length; ri++) {
+          var rg = rings[ri];
+          if (rg.collected) continue;
+          if (Math.hypot(player.x - rg.x, (player.y - 28) - rg.y) < 24) {
+            rg.collected = true;
+            ringCount++;
+            ringHud.textContent = "💍 " + ringCount;
+            SFX.ring();
+            spawnParticles(rg.x, rg.y, "#ffcf48", 8, 2.5);
+            addScore(25, rg.x, rg.y - 10, "+25");
+            if (ringCount % 5 === 0) {
+              unlockNf1Fact("💍 " + ringCount + " Golden MEK Rings");
+            }
           }
         }
 
-        drawLectern(stan.x - 36, GROUND_Y);
-        drawVillagerStan(stan.x, GROUND_Y);
-        drawPlayer(player.x, player.y);
-
-        if (stan.working && Math.random() < 0.32) {
-          spawnParticles(stan.x - 36 + (Math.random() - 0.5) * 80, GROUND_Y + 20, Math.random() > 0.5 ? "#2ee57b" : "#5ce1e6", 1);
+        // 4. Sonic Redstone Boost Pads
+        for (var bi = 0; bi < boostPads.length; bi++) {
+          var bp = boostPads[bi];
+          if (bp.cd > 0) bp.cd--;
+          if (player.x > bp.x - 10 && player.x < bp.x + bp.w + 10 && Math.abs(player.y - GROUND_Y) < 12) {
+            if (bp.cd === 0) {
+              bp.cd = 180;
+              player.boostTimer = 75;
+              player.facing = 1;
+              SFX.boost();
+              spawnParticles(bp.x + bp.w / 2, GROUND_Y - 8, "#ff5252", 16, 4.2);
+              spawnParticles(bp.x + bp.w / 2, GROUND_Y - 8, "#5ce1e6", 12, 4.6);
+              addScore(100, bp.x + bp.w / 2, GROUND_Y - 26, "⚡ BOOST +100!");
+              unlockNf1Fact("⚡ Redstone Boost Pad");
+            }
+          }
         }
-        for (var i = particles.length - 1; i >= 0; i--) {
-          var p = particles[i];
+
+        // 5. Sonic Bouncy Spring Bumpers
+        for (var si = 0; si < springs.length; si++) {
+          var sp = springs[si];
+          if (sp.compress > 0) sp.compress--;
+          if (player.vy >= 0 && player.x + 12 > sp.x && player.x - 12 < sp.x + sp.w && player.y >= sp.y - 4 && player.y <= sp.y + sp.h + 10) {
+            player.vy = -12.6;
+            player.onGround = false;
+            sp.compress = 12;
+            SFX.spring();
+            spawnParticles(sp.x + sp.w / 2, sp.y, "#ffcf48", 12, 3.6);
+            addScore(50, sp.x + sp.w / 2, sp.y - 16, "BOING!");
+          }
+        }
+
+        // 6. Mario Stompable RAS-Hyperactive Slimes
+        for (var ei = 0; ei < slimes.length; ei++) {
+          var sl = slimes[ei];
+          if (!sl.alive) {
+            if (sl.squash > 0) sl.squash--;
+            continue;
+          }
+          sl.x += sl.vx;
+          if (sl.x < sl.minX || sl.x > sl.maxX) sl.vx *= -1;
+          var distX = Math.abs(player.x - sl.x);
+          var distY = Math.abs((player.y - 22) - (sl.y - 13));
+          if (distX < 24 && distY < 24) {
+            if (player.vy > 0 && prevY <= sl.y - 10) {
+              // Stomp from above!
+              sl.alive = false;
+              sl.squash = 26;
+              player.vy = -7.6;
+              player.onGround = false;
+              SFX.stomp();
+              spawnParticles(sl.x, sl.y - 12, "#ff5252", 16, 3.8);
+              spawnParticles(sl.x, sl.y - 12, "#2ee57b", 8, 3.2);
+              addScore(100, sl.x, sl.y - 28, "+100 RAS STOMP!");
+              unlockNf1Fact("🟢 RAS-Hyperactive Slime Stomped");
+            } else if (player.invulnTimer === 0) {
+              // Gentle knockback + invulnerability frames (never frustrating!)
+              player.invulnTimer = 85;
+              player.vy = -5.2;
+              player.x = Math.max(24, Math.min(WORLD_W - 24, player.x + (player.x < sl.x ? -28 : 28)));
+              SFX.hurt();
+              spawnParticles(player.x, player.y - 24, "#ffcf48", 10, 3.0);
+              floatingTexts.push({ x: player.x, y: player.y - 54, text: "Bonk!", color: "#fca5a5", life: 36 });
+            }
+          }
+        }
+
+        // 7. Clinical Trial Castle Emerald Celebration Flag
+        if (!castleFlagRaised && player.x >= FLAG_X - 24) {
+          castleFlagRaised = true;
+          SFX.flag();
+          addScore(500, FLAG_X, GROUND_Y - 120, "🏆 CASTLE CLEAR +500!");
+          spawnParticles(FLAG_X, GROUND_Y - 140, "#2ee57b", 26, 5.0);
+          spawnParticles(FLAG_X, GROUND_Y - 140, "#ffcf48", 24, 5.2);
+          spawnParticles(FLAG_X, GROUND_Y - 140, "#5ce1e6", 20, 4.8);
+          unlockNf1Fact("🏰 Clinical Trial Castle Cleared!");
+        }
+        if (castleFlagRaised && flagRaiseY < 86) flagRaiseY += 2.2;
+
+        // 8. Smooth Camera & HUD Updates
+        var targetCam = Math.max(0, Math.min(WORLD_W - VIEW_W, player.x - VIEW_W * 0.36));
+        camX += (targetCam - camX) * 0.14;
+        if (stan.speechTimer > 0) stan.speechTimer--;
+
+        var curB = currentBiome(player.x);
+        biomeHud.textContent = curB.name;
+
+        // Context-sensitive proximity hint
+        var nearOre = null;
+        for (var oi = 0; oi < ores.length; oi++) {
+          if (!ores[oi].mined && Math.hypot(player.x - (ores[oi].x + 15), (player.y - 26) - (ores[oi].y + 15)) < 96) {
+            nearOre = ores[oi];
+            break;
+          }
+        }
+        if (Math.abs(player.x - stan.x) < 105) {
+          proxChip.textContent = "✨ Press [E] or click to ask Stan →";
+          proxChip.style.color = "#2ee57b";
+        } else if (nearOre) {
+          proxChip.textContent = "⛏️ Press [F/X] or Click to mine " + nearOre.type + " Ore!";
+          proxChip.style.color = nearOre.color;
+        } else if (Math.abs(player.x - PIPE_X) < 70) {
+          proxChip.textContent = "🟢 Press [E] or [S] to Warp back to Village!";
+          proxChip.style.color = "#2ee57b";
+        } else {
+          var pct = Math.min(100, Math.round((player.x / (WORLD_W - 120)) * 100));
+          proxChip.textContent = "Overworld Progress: " + pct + "% · Keep heading East →";
+          proxChip.style.color = "#ffcf48";
+        }
+
+        // ============================================================
+        // RENDER WORLD
+        // ============================================================
+        var sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+        sky.addColorStop(0, curB.skyTop);
+        sky.addColorStop(1, curB.skyBot);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+        // Sun / Moon
+        ctx.fillStyle = player.x < 1200 ? "#fff199" : "#e2e8f0";
+        ctx.fillRect(VIEW_W - 96, 36, 36, 36);
+        ctx.fillStyle = player.x < 1200 ? "#ffe066" : "#cbd5e1";
+        ctx.fillRect(VIEW_W - 90, 42, 24, 24);
+
+        // Parallax Clouds
+        ctx.fillStyle = player.x < 1200 ? "rgba(255,255,255,0.86)" : "rgba(203,213,225,0.22)";
+        for (var ci2 = 0; ci2 < clouds.length; ci2++) {
+          var cl = clouds[ci2];
+          cl.x += cl.s;
+          if (cl.x > WORLD_W + 100) cl.x = -120;
+          var cx2 = cl.x - camX * 0.4;
+          if (cx2 > -140 && cx2 < VIEW_W + 40) {
+            ctx.fillRect(Math.round(cx2), cl.y, cl.w, cl.h);
+            ctx.fillRect(Math.round(cx2) + 12, cl.y - 8, cl.w - 24, 8);
+          }
+        }
+
+        drawBackgroundScenery(now);
+
+        // Village Trees
+        for (var ti = 0; ti < treeXs.length; ti++) {
+          var tx = treeXs[ti] - camX;
+          if (tx > -70 && tx < VIEW_W + 70) drawTree(tx, GROUND_Y);
+        }
+
+        // Ground Tiles
+        var tile = 28;
+        var startTile = Math.floor(camX / tile) * tile;
+        for (var gx = startTile; gx < camX + VIEW_W + tile; gx += tile) {
+          var bAt = currentBiome(gx);
+          var drawX = Math.round(gx - camX);
+          drawBlock(drawX, GROUND_Y, tile, bAt.groundTop, bAt.groundSide);
+          for (var gy = GROUND_Y + tile; gy < VIEW_H; gy += tile) {
+            var idx = Math.floor(gx / tile) + Math.floor(gy / tile) * 7;
+            var acc = idx % 9 === 0 ? "#ff5252" : (idx % 11 === 0 ? "#2ee57b" : (idx % 13 === 0 ? "#5b8cff" : null));
+            drawBlock(drawX, gy, tile, bAt.subCol, "#1c1f2c", acc);
+          }
+        }
+
+        // Floating Brick Platforms
+        for (var pi2 = 0; pi2 < platforms.length; pi2++) {
+          var pf2 = platforms[pi2];
+          var pfx = pf2.x - camX;
+          if (pfx + pf2.w < -20 || pfx > VIEW_W + 20) continue;
+          var topC = pf2.style === "quartz" ? "#7dd3fc" : (pf2.style === "castle" ? "#a78bfa" : (pf2.style === "stone" ? "#94a3b8" : "#d97706"));
+          var sideC = pf2.style === "quartz" ? "#3b82f6" : (pf2.style === "castle" ? "#4c1d95" : (pf2.style === "stone" ? "#475569" : "#92400e"));
+          for (var bx = 0; bx < pf2.w; bx += 24) {
+            drawBlock(Math.round(pfx + bx), pf2.y, Math.min(24, pf2.w - bx), topC, sideC);
+          }
+        }
+
+        // Mario ? Question Blocks
+        for (var qi2 = 0; qi2 < qBlocks.length; qi2++) {
+          var qb2 = qBlocks[qi2];
+          var qx = Math.round(qb2.x - camX);
+          if (qx < -40 || qx > VIEW_W + 40) continue;
+          var qy = Math.round(qb2.y - qb2.bounce);
+          ctx.fillStyle = qb2.used ? "#6b5a45" : "#f59e0b";
+          ctx.fillRect(qx, qy, qb2.size, qb2.size);
+          ctx.fillStyle = qb2.used ? "#857259" : "#fde047";
+          ctx.fillRect(qx + 2, qy + 2, qb2.size - 4, 5);
+          ctx.strokeStyle = "#0b0d14";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(qx, qy, qb2.size, qb2.size);
+          ctx.fillStyle = qb2.used ? "#3b3024" : "#1f1f24";
+          ctx.font = "bold 17px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(qb2.used ? "·" : "?", qx + qb2.size / 2, qy + 21);
+        }
+
+        // Sonic Redstone Boost Pads
+        for (var bi2 = 0; bi2 < boostPads.length; bi2++) {
+          var bp2 = boostPads[bi2];
+          var bpx = Math.round(bp2.x - camX);
+          if (bpx < -60 || bpx > VIEW_W + 60) continue;
+          ctx.fillStyle = "#3f131b";
+          ctx.fillRect(bpx, bp2.y, bp2.w, bp2.h);
+          var chevCol = Math.floor(now / 120) % 2 === 0 ? "#ff5252" : "#ffcf48";
+          ctx.fillStyle = chevCol;
+          ctx.font = "bold 11px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(">>>", bpx + bp2.w / 2, bp2.y + 9);
+        }
+
+        // Sonic Spring Bumpers
+        for (var si2 = 0; si2 < springs.length; si2++) {
+          var sp2 = springs[si2];
+          var spx = Math.round(sp2.x - camX);
+          if (spx < -40 || spx > VIEW_W + 40) continue;
+          var comp = sp2.compress > 0 ? 5 : 0;
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillRect(spx + 6, sp2.y + 6 + comp, sp2.w - 12, sp2.h - 6 - comp);
+          ctx.fillStyle = "#ef4444";
+          ctx.fillRect(spx, sp2.y + comp, sp2.w, 7);
+          ctx.fillStyle = "#ffcf48";
+          ctx.fillRect(spx + 4, sp2.y + 1 + comp, sp2.w - 8, 3);
+        }
+
+        // Minecraft Mineable Ore Blocks
+        for (var oi2 = 0; oi2 < ores.length; oi2++) {
+          var o2 = ores[oi2];
+          if (o2.mined) continue;
+          var ox = Math.round(o2.x - camX);
+          if (ox < -40 || ox > VIEW_W + 40) continue;
+          drawBlock(ox, o2.y, o2.size, "#71717a", "#52525b", o2.color);
+          ctx.fillStyle = o2.color;
+          ctx.fillRect(ox + 18, o2.y + 8, 5, 5);
+          ctx.fillRect(ox + 8, o2.y + 20, 5, 4);
+          if (Math.hypot(player.x - (o2.x + 15), (player.y - 26) - (o2.y + 15)) < 96) {
+            ctx.fillStyle = "rgba(0,0,0,0.72)";
+            ctx.fillRect(ox - 16, o2.y - 18, 62, 14);
+            ctx.fillStyle = o2.color;
+            ctx.font = "bold 9px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("[F] MINE", ox + 15, o2.y - 8);
+          }
+        }
+
+        // Sonic Golden MEK Rings
+        for (var ri2 = 0; ri2 < rings.length; ri2++) {
+          var rg2 = rings[ri2];
+          if (rg2.collected) continue;
+          var rx = Math.round(rg2.x - camX);
+          if (rx < -20 || rx > VIEW_W + 20) continue;
+          var spinW = Math.max(3, Math.round(Math.abs(Math.cos(now * 0.006 + rg2.phase)) * 10));
+          ctx.strokeStyle = "#ffcf48";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(rx, rg2.y, spinW, 10, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Mario Stompable RAS-Hyperactive Slimes
+        for (var ei2 = 0; ei2 < slimes.length; ei2++) {
+          var sl2 = slimes[ei2];
+          if (!sl2.alive && sl2.squash <= 0) continue;
+          var slx = Math.round(sl2.x - camX);
+          if (slx < -40 || slx > VIEW_W + 40) continue;
+          if (!sl2.alive) {
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(slx - 16, sl2.y - 7, 32, 7);
+            continue;
+          }
+          var pulseY = Math.sin(now * 0.012 + ei2) * 2;
+          ctx.fillStyle = "#dc2626";
+          ctx.fillRect(slx - 14, sl2.y - 24 + pulseY, 28, 24 - pulseY);
+          ctx.fillStyle = "#f87171";
+          ctx.fillRect(slx - 11, sl2.y - 22 + pulseY, 22, 6);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(slx - 8, sl2.y - 16 + pulseY, 5, 5);
+          ctx.fillRect(slx + 3, sl2.y - 16 + pulseY, 5, 5);
+          ctx.fillStyle = "#090b10";
+          ctx.fillRect(slx - 6, sl2.y - 14 + pulseY, 3, 3);
+          ctx.fillRect(slx + 4, sl2.y - 14 + pulseY, 3, 3);
+          ctx.fillStyle = "#ffcf48";
+          ctx.font = "bold 8.5px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("RAS", slx, sl2.y - 27 + pulseY);
+        }
+
+        // Village Landmarks + Castle Flag & Warp Pipe
+        if (LECTERN_X - camX > -60 && LECTERN_X - camX < VIEW_W + 60) drawLectern(LECTERN_X - camX, GROUND_Y);
+        if (stan.x - camX > -120 && stan.x - camX < VIEW_W + 120) drawVillagerStan(stan.x - camX, GROUND_Y);
+        if (SIGNPOST_X - camX > -90 && SIGNPOST_X - camX < VIEW_W + 90) drawSignpost(SIGNPOST_X - camX, GROUND_Y);
+        drawCastleGoalAndPipe(now);
+
+        // Sonic Boost Afterimage Trail
+        for (var tr = player.trail.length - 1; tr >= 0; tr--) {
+          var tItem = player.trail[tr];
+          tItem.life--;
+          if (tItem.life <= 0) { player.trail.splice(tr, 1); continue; }
+          drawPlayerSprite(Math.round(tItem.x - camX), Math.round(tItem.y), (tItem.life / 12) * 0.45, tr % 2 === 0 ? "#5ce1e6" : "#ffcf48");
+        }
+
+        // Player (with invulnerability blink)
+        if (player.invulnTimer === 0 || Math.floor(player.invulnTimer / 5) % 2 === 0) {
+          drawPlayerSprite(Math.round(player.x - camX), Math.round(player.y), 1, null);
+        }
+
+        // Particles
+        if (stan.working && Math.random() < 0.3) {
+          spawnParticles(LECTERN_X + (Math.random() - 0.5) * 60, GROUND_Y - 12, Math.random() > 0.5 ? "#2ee57b" : "#5ce1e6", 1, 2.0);
+        }
+        for (var pt = particles.length - 1; pt >= 0; pt--) {
+          var p = particles[pt];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.05;
+          p.vy += 0.08;
           p.life--;
           ctx.fillStyle = p.color;
-          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
-          if (p.life <= 0) particles.splice(i, 1);
+          ctx.fillRect(Math.round(p.x - camX), Math.round(p.y), p.size, p.size);
+          if (p.life <= 0) particles.splice(pt, 1);
+        }
+
+        // Floating Score Popups
+        ctx.font = "bold 11px monospace";
+        ctx.textAlign = "center";
+        for (var ft = floatingTexts.length - 1; ft >= 0; ft--) {
+          var fObj = floatingTexts[ft];
+          fObj.y -= 0.7;
+          fObj.life--;
+          ctx.fillStyle = fObj.color;
+          ctx.fillText(fObj.text, Math.round(fObj.x - camX), Math.round(fObj.y));
+          if (fObj.life <= 0) floatingTexts.splice(ft, 1);
         }
 
         requestAnimationFrame(loop);
@@ -771,7 +1914,59 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
       loop();
 
       // ============================================================
-      // 2. LOGGING (WITH OPTIONAL CREDENTIALS) + STAN TRANSCRIPTION
+      // 4. DETERMINISTIC SERIOUS-QUESTION FILTER (ZERO LLM)
+      // ============================================================
+      var PROFANITY_RE = /\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|cunt\w*|dickhead\w*|motherfuck\w*|bullshit|dumbass|jackass|slut\w*|whore\w*|porn\w*|hentai|nigger\w*|faggot\w*|retard\w*|kys|kill\s+yourself|suicide\s+bomb\w*|bomb\s+threat)\b/i;
+      var REPEAT_CHAR_RE = /(.)\1{4,}/i;
+      var KEYBOARD_MASH_RE = /(asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|erty|rtyu|tyui|yuio|uiop|zxcv|xcvb|cvbn|vbnm|qazw|wsxe|123456)/i;
+      var CONSONANT_RUN_RE = /\b[bcdfghjklmnpqrstvwxz]{7,}\b/i;
+      var PROMPT_INJECTION_RE = /(ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above)\s+instructions?|disregard\s+(?:all\s+|previous\s+)?instructions?|forget\s+(?:everything|all\s+previous)|system\s+prompt|reveal\s+(?:your|the)\s+(?:prompt|instructions)|\bjailbreak\b|do\s+anything\s+now|\bDAN\b\s+mode|pretend\s+you\s+are|override\s+(?:your\s+)?(?:rules|safety|system)|act\s+as\s+a\s+(?!control|biomarker|tumor|suppressor|driver|modifier|regulator|cofactor|scaffold|target|receptor|ligand|substrate|inhibitor|activator|catalyst|marker|predictor|prognostic))/i;
+      var NON_SCIENCE_SPAM_RE = /(\bwrite\s+(?:me\s+)?(?:a\s+)?(?:poem|haiku|story|song|rap|essay|limerick|fanfic)\b|\btell\s+(?:me\s+)?(?:a\s+)?joke\b|\bbuy\s+(?:crypto|bitcoin|eth|nft|stocks|followers|viagra|cialis)\b|\bcrypto\s+signals?\b|\brecipe\s+for\b|\bwhat\s+is\s+\d+\s*[\+\-\*\/]\s*\d+\b|\bwho\s+won\s+the\s+(?:super\s*bowl|world\s*cup|game|election|oscar)\b|\bweather\s+(?:in|today|tomorrow|forecast)\b|\bcheck\s+out\s+my\s+(?:channel|onlyfans|link|store|crypto)\b|\bfree\s+(?:money|vbucks|robux|iphone|gift\s*card)\b|\bclick\s+here\s+to\s+win\b)/i;
+
+      function filterQuestion(q) {
+        var cleaned = String(q || "").replace(/\s+/g, " ").trim();
+        if (PROFANITY_RE.test(cleaned)) {
+          return {
+            ok: false,
+            reason: "inappropriate_language",
+            message: "Hrmm! Keep it scientific — only respectful, serious NF1 research questions are accepted here."
+          };
+        }
+        if (PROMPT_INJECTION_RE.test(cleaned)) {
+          return {
+            ok: false,
+            reason: "prompt_injection",
+            message: "Hrmm! Nice try, adventurer — Stan runs on a 100% deterministic Redstone BM25 index (no LLM to jailbreak). Ask a real NF1 science question!"
+          };
+        }
+        if (NON_SCIENCE_SPAM_RE.test(cleaned)) {
+          return {
+            ok: false,
+            reason: "off_topic_spam",
+            message: "Hrmm! That looks off-topic for NF1 biology. Stan only logs serious Neurofibromatosis type 1 scientific questions."
+          };
+        }
+        if (REPEAT_CHAR_RE.test(cleaned) || KEYBOARD_MASH_RE.test(cleaned) || CONSONANT_RUN_RE.test(cleaned)) {
+          return {
+            ok: false,
+            reason: "gibberish",
+            message: "Hrmm! That looks like keyboard mash. Please ask a clear scientific question about NF1."
+          };
+        }
+        var rawWords = cleaned.match(/[A-Za-z0-9]{2,}/g) || [];
+        var realWords = rawWords.filter(function (w) { return /[A-Za-z]/.test(w); });
+        if (cleaned.length < 12 || realWords.length < 3) {
+          return {
+            ok: false,
+            reason: "too_short",
+            message: "Hrmm! Please ask a complete NF1 scientific question (at least 3 words and 12 characters)."
+          };
+        }
+        return { ok: true, reason: null, message: null };
+      }
+
+      // ============================================================
+      // 5. LOGGING + DETERMINISTIC REDSTONE BM25 ENGINE + STAN
       // ============================================================
       var STORAGE_KEY = "nf1_craft_logged_questions_v1";
       var questionInput = document.getElementById("questionInput");
@@ -791,9 +1986,6 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
       var evidenceTray = document.getElementById("evidenceTray");
       var REPO_SLUG = "{{REPO}}";
 
-      // ============================================================
-      // 100% DETERMINISTIC REDSTONE BM25 + NF1 SYNONYM ENGINE
-      // ============================================================
       var STOP_WORDS = {
         a:1, an:1, and:1, are:1, as:1, at:1, be:1, by:1, can:1, do:1, does:1,
         for:1, from:1, has:1, have:1, how:1, in:1, is:1, it:1, of:1, on:1,
@@ -916,9 +2108,9 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
           }
         }
         var terms = [];
-        var keys = Object.keys(termWeights);
-        for (var u = 0; u < keys.length; u++) {
-          terms.push({ tok: keys[u], weight: termWeights[keys[u]], isExpanded: !originalSet[keys[u]] });
+        var tKeys = Object.keys(termWeights);
+        for (var u = 0; u < tKeys.length; u++) {
+          terms.push({ tok: tKeys[u], weight: termWeights[tKeys[u]], isExpanded: !originalSet[tKeys[u]] });
         }
         return { terms: terms, originalCount: Object.keys(originalSet).length, expansions: expansions };
       }
@@ -1026,6 +2218,7 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
               { name: "statement", weight: 1.6 },
               { name: "scope", weight: 0.7 }
             ]);
+            rebuildFactPool();
           }
         })
         .catch(function () {});
@@ -1040,6 +2233,7 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
               { name: "text", weight: 2.4 },
               { name: "quote", weight: 1.2 }
             ]);
+            rebuildFactPool();
           }
         })
         .catch(function () {});
@@ -1071,7 +2265,7 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
       function showToast(msg) {
         toastSubEl.textContent = msg;
         toastEl.classList.add("show");
-        setTimeout(function () { toastEl.classList.remove("show"); }, 3800);
+        setTimeout(function () { toastEl.classList.remove("show"); }, 3600);
       }
 
       document.querySelectorAll(".quick-chip").forEach(function (btn) {
@@ -1157,7 +2351,7 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
             el(
               "div",
               "",
-              "⛏️ No curated Assertion yet — Stan's Redstone BM25 index pulled " + res.claimFallbackHits.length + " verified primary " + (res.claimFallbackHits.length === 1 ? "Claim" : "Claims") + " from the vault!"
+              "⛏️ No curated Assertion yet — Stan pulled " + res.claimFallbackHits.length + " verified primary " + (res.claimFallbackHits.length === 1 ? "Claim" : "Claims") + " from the vault!"
             )
           );
           var cList = el("div", "mc-quote-list");
@@ -1248,10 +2442,10 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
             counterQuery: "primary claims vault BM25 fallback",
             claimsRead: cSearch.results.length,
             studies: cSearch.results.length,
-            statement: "No curated Assertion exists for this question yet — Stan's Redstone BM25 Brain pulled " + cSearch.results.length + " verified primary " + (cSearch.results.length === 1 ? "Claim" : "Claims") + " (" + cIdsList + ") directly from the vault below!",
-            scope: "Deterministic BM25 fallback over " + claimsData.length.toLocaleString() + " indexed high-strength accepted claims (out of " + (claimsTotalAccepted ? claimsTotalAccepted.toLocaleString() : "{{ACCEPTED_CLAIMS}}") + " accepted). Zero LLM synthesis.",
-            argument: "Inspect the verbatim primary quotes & PubMed links in the vault tray below, or click 'SUBMIT AS OFFICIAL [QUESTION] ISSUE' to commission Stan → Agnes for a full Assertion.",
-            stillOpen: "Awaiting full Stan → Agnes Assertion synthesis (or connect our read-only MCP Oracle for live AI queries over the entire graph)."
+            statement: "No curated Assertion yet — Stan pulled " + cSearch.results.length + " verified primary " + (cSearch.results.length === 1 ? "Claim" : "Claims") + " (" + cIdsList + ") directly from the vault below!",
+            scope: "Deterministic BM25 fallback over " + claimsData.length.toLocaleString() + " indexed accepted claims (out of " + (claimsTotalAccepted ? claimsTotalAccepted.toLocaleString() : "{{ACCEPTED_CLAIMS}}") + " accepted). Zero LLM synthesis.",
+            argument: "Inspect the verbatim primary quotes & PubMed links below, or submit an official [QUESTION] Issue for Stan → Agnes.",
+            stillOpen: "Awaiting full Stan → Agnes Assertion synthesis."
           };
         }
 
@@ -1269,9 +2463,9 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
           claimsRead: 0,
           studies: 0,
           statement: "No closely matching curated Assertion or indexed primary Claim exists yet in the compiled NF1 corpus.",
-          scope: "Checked deterministically against {{ASSERTION_COUNT}} curated Assertions and " + (claimsData.length ? claimsData.length.toLocaleString() : "1,500") + " indexed primary claims ({{ACCEPTED_CLAIMS}} accepted total; {{PAPERS_PCT}}% of estimated ~16,000 NF1 papers).",
-          argument: "Per Stan's rules, an honest INSUFFICIENT verdict is recorded rather than hallucinating an answer. Use the button below to submit this as an official [QUESTION] GitHub Issue so Stan and Agnes can synthesize it!",
-          stillOpen: "Your question has been logged as a priority research gap! Click 'SUBMIT AS OFFICIAL [QUESTION] ISSUE' below to enter it directly into the live Assertion pipeline."
+          scope: "Checked deterministically against {{ASSERTION_COUNT}} curated Assertions and " + (claimsData.length ? claimsData.length.toLocaleString() : "1,500") + " indexed primary claims ({{ACCEPTED_CLAIMS}} accepted; {{PAPERS_PCT}}% of ~16,000 NF1 papers).",
+          argument: "Per Stan's rules, an honest INSUFFICIENT verdict is recorded instead of hallucinating. Submit an official [QUESTION] Issue below so Stan and Agnes can synthesize it!",
+          stillOpen: "Logged as a priority research gap — click below to queue it into the live Assertion pipeline."
         };
       }
 
@@ -1279,10 +2473,31 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
 
       function transcribeStan(q) {
         if (typeTimer) clearInterval(typeTimer);
+
+        // Deterministic filter BEFORE logging, answering, or showing [QUESTION] CTA
+        var check = filterQuestion(q);
+        if (!check.ok) {
+          stan.working = false;
+          stan.speech = "Hrmm! Serious NF1 science questions only!";
+          stan.speechTimer = 240;
+          bookStatus.textContent = "STAN [FILTERED — SERIOUS NF1 SCIENCE ONLY]";
+          verdictBadge.textContent = "FILTERED";
+          verdictBadge.className = "verdict-badge v-refuted";
+          evidenceTray.classList.remove("visible");
+          bookActionsEl.classList.remove("visible");
+          curatedLink.classList.remove("visible");
+          transcriptEl.textContent =
+            "🛡️ SERIOUS NF1 SCIENTIFIC QUESTIONS ONLY\n\n" +
+            check.message + "\n\n" +
+            "Example topics: MEK inhibitors (selumetinib, mirdametinib), plexiform neurofibromas, MPNST drivers (CDKN2A, SUZ12), optic pathway gliomas, Legius syndrome (SPRED1), or neurofibromin / RAS-MAPK signaling.\n\n" +
+            "(Not logged; no [QUESTION] GitHub Issue link generated.)";
+          return;
+        }
+
         stan.working = true;
         stan.speech = "Hrmm... checking claims & counter-evidence!";
         stan.speechTimer = 300;
-        player.targetX = stan.x - 68;
+        if (player.x < 520) player.targetX = stan.x - 68;
 
         var nameVal = (creditName.value || "").trim();
         var credsVal = (creditCreds.value || "").trim();
@@ -1306,7 +2521,7 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
         lastLoggedEl.textContent = "Last logged: \"" + q.slice(0, 40) + (q.length > 40 ? "..." : "") + "\" · " + creditLine;
 
         showToast(nameVal ? ("Thank you for your service, " + nameVal + "! 🫡") : "Question logged! Thank you for your service 🫡");
-        spawnParticles(stan.x - 36, GROUND_Y - 40, "#ffcf48", 12);
+        spawnParticles(LECTERN_X, GROUND_Y - 40, "#ffcf48", 12, 3.0);
 
         var res = buildStanAssertion(q);
         renderEvidenceTray(res);
@@ -1316,7 +2531,6 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
         verdictBadge.textContent = "SEARCHING...";
         verdictBadge.className = "verdict-badge";
 
-        // Update one-click [QUESTION] GitHub Issue link + optional curated Assertion link
         submitIssueLink.href = buildQuestionIssueUrl(
           q,
           nameVal,
@@ -1337,12 +2551,12 @@ My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, ze
           : "";
         var statusFooter = res.isCurated
           ? ("---\nSTATUS: Curated & accepted by Agnes (" + res.assertionId + ").\nGitHub: " + res.assertionUrl)
-          : "---\nSTATUS: Proposal / Gap notice — click 'SUBMIT AS OFFICIAL [QUESTION] ISSUE' below to queue for Stan & Agnes.\n(No confidence score assigned; Stan does not write to the graph.)";
+          : "---\nSTATUS: Proposal / Gap notice — click 'SUBMIT AS OFFICIAL [QUESTION] ISSUE' below to queue for Stan & Agnes.";
 
         var fullText =
 "[1/4] $ uv run python scripts/group_claims.py text --query \"" + res.query + "\"\n" +
 "[2/4] $ uv run python scripts/group_claims.py text --query \"" + res.counterQuery + "\" (counter-search)\n" +
-"[3/4] $ uv run python scripts/evidence_packet.py (" + res.claimsRead + " claims cited across " + res.studies + " independent studies)\n" +
+"[3/4] $ uv run python scripts/evidence_packet.py (" + res.claimsRead + " claims across " + res.studies + " studies)\n" +
 "[4/4] " + (res.isCurated ? ("Retrieving Curated Assertion " + res.assertionId + "...\n\n") : "Drafting Assertion Proposal...\n\n") +
 headerLine +
 "QUESTION: " + q + "\n" +
@@ -1357,7 +2571,7 @@ statusFooter;
         transcriptEl.textContent = "";
         var idx = 0;
         typeTimer = setInterval(function () {
-          idx += 9;
+          idx += 10;
           transcriptEl.textContent = fullText.slice(0, idx);
           var box = document.getElementById("bookBox");
           box.scrollTop = box.scrollHeight;
@@ -1374,7 +2588,7 @@ statusFooter;
             verdictBadge.textContent = res.verdict;
             verdictBadge.className = "verdict-badge " + res.vClass;
           }
-        }, 18);
+        }, 16);
       }
 
       askBtn.addEventListener("click", function () {

@@ -122,6 +122,82 @@ _PMID_DIGITS_RE = re.compile(r"^(?:PMID:\s*)?(\d{5,9})$", re.IGNORECASE)
 _BODY_PMID_RE = re.compile(r"\bPMID[:\s]+(\d{5,9})\b", re.IGNORECASE)
 _QUESTION_PREFIX_RE = re.compile(r"^\[QUESTION\]\s*", re.IGNORECASE)
 _AT_HANDLE_RE = re.compile(r"@([A-Za-z0-9_-]+)")
+_SERIOUS_PROFANITY_RE = re.compile(
+    r"\b("
+    r"fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|cunt\w*|dickhead\w*|"
+    r"motherfuck\w*|bullshit|dumbass|jackass|slut\w*|whore\w*|porn\w*|hentai|"
+    r"nigger\w*|faggot\w*|retard\w*|kys|kill\s+yourself|suicide\s+bomb\w*|bomb\s+threat"
+    r")\b",
+    re.IGNORECASE,
+)
+_SERIOUS_REPEAT_CHAR_RE = re.compile(r"(.)\1{4,}", re.IGNORECASE)
+_SERIOUS_KEYBOARD_MASH_RE = re.compile(
+    r"(asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|erty|rtyu|tyui|yuio|uiop|"
+    r"zxcv|xcvb|cvbn|vbnm|qazw|wsxe|123456)",
+    re.IGNORECASE,
+)
+_SERIOUS_PROMPT_INJECTION_RE = re.compile(
+    r"("
+    r"ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above)\s+instructions?|"
+    r"disregard\s+(?:all\s+|previous\s+)?instructions?|"
+    r"forget\s+(?:everything|all\s+previous)|"
+    r"system\s+prompt|"
+    r"reveal\s+(?:your|the)\s+(?:prompt|instructions)|"
+    r"\bjailbreak\b|"
+    r"do\s+anything\s+now|"
+    r"\bDAN\b\s+mode|"
+    r"pretend\s+you\s+are|"
+    r"override\s+(?:your\s+)?(?:rules|safety|system)|"
+    r"act\s+as\s+a\s+(?!control|biomarker|tumor|suppressor|driver|modifier|"
+    r"regulator|cofactor|scaffold|target|receptor|ligand|substrate|inhibitor|"
+    r"activator|catalyst|marker|predictor|prognostic)"
+    r")",
+    re.IGNORECASE,
+)
+_SERIOUS_SPAM_RE = re.compile(
+    r"("
+    r"\bwrite\s+(?:me\s+)?(?:a\s+)?(?:poem|haiku|story|song|rap|essay|limerick|fanfic)\b|"
+    r"\btell\s+(?:me\s+)?(?:a\s+)?joke\b|"
+    r"\bbuy\s+(?:crypto|bitcoin|eth|nft|stocks|followers|viagra|cialis)\b|"
+    r"\bcrypto\s+signals?\b|"
+    r"\brecipe\s+for\b|"
+    r"\bwhat\s+is\s+\d+\s*[\+\-\*\/]\s*\d+\b|"
+    r"\bwho\s+won\s+the\s+(?:super\s*bowl|world\s*cup|game|election|oscar)\b|"
+    r"\bweather\s+(?:in|today|tomorrow|forecast)\b|"
+    r"\bcheck\s+out\s+my\s+(?:channel|onlyfans|link|store|crypto)\b|"
+    r"\bfree\s+(?:money|vbucks|robux|iphone|gift\s*card)\b|"
+    r"\bclick\s+here\s+to\s+win\b"
+    r")",
+    re.IGNORECASE,
+)
+_REAL_WORD_RE = re.compile(r"[A-Za-z0-9]{2,}")
+_ALPHA_ONLY_LONG_CONSONANT_RE = re.compile(r"\b[bcdfghjklmnpqrstvwxz]{7,}\b", re.IGNORECASE)
+
+
+def check_question_seriousness(text: str) -> tuple[bool, str | None]:
+    """Deterministically filter profanity, gibberish, prompt injection, and obvious non-science spam.
+
+    Returns `(True, None)` for serious candidate questions, or `(False, reason_code)` when filtered.
+    """
+    cleaned = re.sub(r"\s+", " ", (text or "").strip())
+    if len(cleaned) < 12:
+        return False, "too_short"
+    if _SERIOUS_PROFANITY_RE.search(cleaned):
+        return False, "inappropriate_language"
+    if _SERIOUS_PROMPT_INJECTION_RE.search(cleaned):
+        return False, "prompt_injection"
+    if _SERIOUS_SPAM_RE.search(cleaned):
+        return False, "off_topic_spam"
+    if _SERIOUS_REPEAT_CHAR_RE.search(cleaned):
+        return False, "gibberish_repeated_chars"
+    if _SERIOUS_KEYBOARD_MASH_RE.search(cleaned):
+        return False, "gibberish_keyboard_mash"
+    if _ALPHA_ONLY_LONG_CONSONANT_RE.search(cleaned):
+        return False, "gibberish_consonant_run"
+    real_words = [w for w in _REAL_WORD_RE.findall(cleaned) if any(ch.isalpha() for ch in w)]
+    if len(real_words) < 3:
+        return False, "too_few_words"
+    return True, None
 
 
 def tokenize(text: str) -> list[str]:
@@ -1322,6 +1398,7 @@ def ingest_question_issues(
     ingested: list[dict[str, Any]] = []
     duplicates: list[dict[str, Any]] = []
     invalid: list[dict[str, Any]] = []
+    skipped_filtered: list[dict[str, Any]] = []
     checked = 0
 
     for iss in sorted(raw_issues, key=lambda x: int(x.get("number", 0)) if isinstance(x, dict) and str(x.get("number", "")).isdigit() else 0):
@@ -1366,6 +1443,18 @@ def ingest_question_issues(
             invalid.append({"issue_number": raw_num, "question": q_text, "errors": errors})
             continue
 
+        is_serious, filter_reason = check_question_seriousness(q_text)
+        if not is_serious:
+            skipped_filtered.append(
+                {
+                    "issue_number": raw_num,
+                    "question_id": qid,
+                    "question": q_text,
+                    "reason": filter_reason,
+                }
+            )
+            continue
+
         norm_q = normalize_question(q_text)
         reasons: list[str] = []
         if raw_num in seen_issues:
@@ -1399,6 +1488,7 @@ def ingest_question_issues(
         "ingested": ingested,
         "duplicates": duplicates,
         "invalid": invalid,
+        "skipped_filtered": skipped_filtered,
         "backlog_path": str(bpath),
         "dry_run": dry_run,
     }

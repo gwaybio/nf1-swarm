@@ -100,6 +100,17 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert 'id="creditName"' in game_html
     assert 'id="creditCreds"' in game_html
     assert "Thank you for your service" in game_html
+    # Sonic x Mario x Minecraft Overworld + Fullscreen + Fact Drawer + Serious-Question Filter
+    assert 'id="fullscreenBtn"' in game_html
+    assert "requestFullscreen" in game_html
+    assert "pseudo-fullscreen" in game_html
+    assert "WORLD_W = 4800" in game_html
+    assert "→ NF1 OVERWORLD →" in game_html
+    for biome_name in ("Village Meadow", "RAS-MAPK Caverns", "Schwann Cell Spire", "Clinical Trial Castle"):
+        assert biome_name in game_html
+    for mechanic_token in ("qBlocks", "boostPads", "springs", "slimes", "ores", "unlockNf1Fact", 'id="discoveredDrawer"', "Discovered NF1 Facts"):
+        assert mechanic_token in game_html
+    assert "function filterQuestion(" in game_html
 
     # Curated Assertions JSON export (assertions_data.json) + Accepted Claims fallback index (claims_index.json) + Boring Chat (chat.html) checks
     assertions_data_path = out / "assertions_data.json"
@@ -169,6 +180,7 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "Cited Primary Evidence" in chat_html
     assert "template=question.yml" in chat_html
     assert "Just the science. No Minecraft, no chiptune." in chat_html
+    assert "function filterQuestion(" in chat_html
 
     # Nerdier README-mirror page (nerd.html) checks
     html_text = nerd_path.read_text(encoding="utf-8")
