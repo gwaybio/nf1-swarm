@@ -5884,3 +5884,4 @@
 | Aghoghovwia et al. (2025) | 41024279 | 18 | 2026-12-28 | 05729dcc, 65837bb7, 5d3c432f, 820d4ac3, 2c8f292a, e1cc6cf7, c51b90b1, 6333f84a, 42b57a6d, c511af30, 350a5b07, d9c0a1ad, 8248df96, ef145bbb, edcc315d, a61fb4b3, f18a481d, affa7001 |
 | Imataka et al. (2025) | 40725763 | 11 | 2026-12-28 | 57c65612, b614ee0d, e929f85e, 4f799a81, 6d2157f9, da51ca2f, 1c90ba0f, 575eb641, 69e87b38, dbf81917, c345f668 |
 | Forde KM, Knöpfel N, Loebel U et al. (2026) — Pediatr Dermatol | 40682439 | 7 | 2026-12-28 | pending_ef5df9cb, pending_614b5942, pending_b79ee98b, pending_2062e86a, pending_b14b2422, pending_2afe3fa9, pending_5d8d959a |
+| Ren Y, Hu W, Su S et al. (2025) — Front Neurol | 40895107 | 19 | 2026-12-28 | 41173d6b, 21608579, ef4db2f4, a8b40af7, 3f55f4b1, b113106b, 672e465c, 890ea13a, 232467de, ea76045a, 7a8dc82e, 22d21be8, 21038fa1, d0798ad7, df38cbce, d3ef1d82, 94a0fc51, c16199ee, 84ebbfe6 |
