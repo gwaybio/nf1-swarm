@@ -5551,3 +5551,4 @@
 | Canté-Barrett et al. (2016) Leukemia | 27174491 | 3 | 2026-12-28 | 1a2875e4, 1e2e3eff, 38e669fd |
 | Atipo-Tsiba PW (2016) Pan Afr Med J | 27231508 | 3 | 2026-12-28 | ba4f9348, a4b3e5a5, d2c7348d |
 | Shammas NW et al. (2016) — Case Rep Cardiol | 27867667 | 4 | 2026-12-28 | pending_6c02645f, pending_a9ab4722, pending_ac0f0290, pending_0a521085 |
+| Kato S, Lippman SM, Flaherty KT et al. (2016) J Natl Cancer Inst | 27059373 | 13 | 2026-12-28 | pending_74b4ae3a, pending_4a3ce07c, pending_e6ce9675, pending_06751e64, pending_5de34850, pending_5d28ab69, pending_7ebdce83, pending_f2c5d2d2, pending_65429c26, pending_6d118649, pending_f927bc92, pending_4b346051, pending_6b6e574d |
