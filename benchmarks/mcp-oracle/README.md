@@ -1,6 +1,6 @@
 # Weekly MCP retrieval benchmark
 
-Monday 06:17 UTC or manual dispatch only. No LLM, external resolver, Neo4j,
+Monday 06:17 UTC or manual dispatch only. No LLM, external resolver,
 issue creation or baseline updates. This measures fixed query plans through
 `scripts/mcp_oracle.py` over stdio, not natural-language interpretation.
 
@@ -52,10 +52,10 @@ may not establish the trial name or full diagnostic criterion.
 
 ```bash
 uv sync --locked --extra dev --extra ladybug --extra mcp
-.venv/bin/python -m pytest -q benchmarks/mcp_oracle/test_benchmark.py
+.venv/bin/python -m pytest -q benchmarks/mcp-oracle/test_benchmark.py
 .venv/bin/python scripts/build_ladybug.py --fts
-.venv/bin/python benchmarks/mcp_oracle/run_benchmark.py --preview --output benchmark-results/preview
-.venv/bin/python benchmarks/mcp_oracle/run_benchmark.py
+.venv/bin/python benchmarks/mcp-oracle/run_benchmark.py --preview --output benchmark-results/preview
+.venv/bin/python benchmarks/mcp-oracle/run_benchmark.py
 ```
 
 The default scores approved cases only. An empty set reports NOT SCORED

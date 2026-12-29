@@ -114,6 +114,12 @@ write claims, change `evidence_strength` or populate `confidence_score`.
 
 ---
 
+## Model selection and evaluation
+
+Model-tier choices across pipeline stages (`scripts/workflows/stage_models.yaml`) are evaluated empirically rather than assumed. The baseline stability study in `experiments/model-tier-stability/` compares full-tier and lighter model tiers across synthetic rule-mutation trials and blind end-to-end paper replays to quantify acceptance, grounding latency, and curation-gate tradeoffs; harness changes are evaluated with `scripts/workflows/eval_harness.py`, and compiled-graph retrieval is tracked via `benchmarks/mcp-oracle/`.
+
+---
+
 ## References
 
 Full citation metadata for all referenced works is in `CITATION.cff`.

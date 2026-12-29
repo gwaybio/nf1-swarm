@@ -32,7 +32,7 @@ nf1-swarm/
 
 ## Pull requests and direct pushes
 
-The three categories are in AGENTS.md "Pull requests". One technique: if you need the behavior of a governance file without changing it, write a thin wrapper in `scripts/` that *imports* from the governance module (e.g. `scripts/validate_accepted_claims.py` imports `load_specs`/`validate_file` from `claim_validator.py`). Same validation logic, no governance edit, no PR.
+The three categories are in AGENTS.md "Pull requests". One technique: if you need the behavior of a governance file without changing it, write a thin wrapper in `scripts/` that *imports* from the governance module (e.g., loading `load_specs`/`validate_file` from `claim_validator.py` via `importlib`). Same validation logic, no governance edit, no PR.
 
 ## Running the test harness locally
 
