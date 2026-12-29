@@ -5519,3 +5519,4 @@
 | Crona et al. (2014) PLoS One | 24466223 | 5 | 2026-12-28 | ef111dfe, a719cd24, 632815a8, 7be7bff5, c26f94d5 |
 | Carvalho et al. (2014) Acta Neuropathol Commun | 24548782 | 1 | 2026-12-28 | pending_335a18c2 |
 | Saravanan et al. (2014) Indian J Ophthalmol | 25005209 | 3 | 2026-12-28 | pending_1cfca371, pending_81e84a1f, pending_17ba5367 |
+| Liu Y, Kang D, Li C et al. (2014) — Mol Med Rep | 24213587 | 8 | 2026-12-28 | pending_584e4c5a, pending_8b887895, pending_01effac4, pending_7f86e857, pending_8013449e, pending_87570fc6, pending_b67263ae, pending_7fc4d47d |
