@@ -10,7 +10,7 @@ Reusable Python workflow scripts orchestrated via Antigravity's `run_workflow` t
 | `mine_closed_discussions.py` | Batched Discussion/Conclusion open-question mining from processed OA papers (`questions/README.md`) |
 | `review_pr.py` | Local full-repo read-only Antigravity PR reviewer (`scripts/review_pr.py`) |
 | `eval_harness.py` | A/B behavioral evaluation harness for agent-harness PRs |
-| `stage_models.yaml` / `model_config.py` | Per-stage model configuration loader (`experiments/model_tier_stability/`) |
+| `stage_models.yaml` / `model_config.py` | Per-stage model configuration loader (`experiments/model-tier-stability/`) |
 
 ## Claim Pipeline (`claim_pipeline.py`)
 

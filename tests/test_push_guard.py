@@ -140,7 +140,7 @@ def test_an_ordinary_change_may_be_pushed_to_main(sb, filename):
     "scientific-governance/claim-validation-harness/claim_validator.py",
     "scientific-governance/approved-graph-snapshots/snapshot_x.json",
     "claims/schema.json", "assertions/schema.json",
-    "benchmarks/mcp_oracle/questions/approved/NF1-001.json",
+    "benchmarks/mcp-oracle/questions/approved/NF1-001.json",
     "DESIGN.md", ".github/CODEOWNERS"])
 def test_any_agent_harness_or_governance_path_is_refused(sb, filename):
     install(sb)

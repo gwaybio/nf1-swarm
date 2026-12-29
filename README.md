@@ -260,7 +260,7 @@ This project adopts two principles for agentic codebases:
 Changes fall into three categories (details in `AGENTS.md`, "Pull requests"):
 
 1. **Agent harness** needs a PR: `AGENTS.md`, `.agents/` (Antigravity rules and skill bridge), and `.hermes/` (souls, skills, profile files).
-2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `assertions/schema.json`, `benchmarks/mcp_oracle/questions/approved/`, `DESIGN.md`, `.github/CODEOWNERS`.
+2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `assertions/schema.json`, `benchmarks/mcp-oracle/questions/approved/`, `DESIGN.md`, `.github/CODEOWNERS`.
    These define what a correct claim, assertion, benchmark, and graph are.
 3. **Everything else** is pushed directly to `main`.
 
@@ -424,8 +424,8 @@ nf1-swarm/
 │   ├── enforce_coauthor.sh      # commit-msg hook — blocks bot commits missing co-author trailer
 │   └── refuse_main_push.sh      # pre-push hook — enforces PRs on agent-harness & governance paths
 │
-├── benchmarks/                  # Weekly MCP oracle retrieval & parity benchmark suite (benchmarks/mcp_oracle/)
-├── experiments/                 # Controlled agentic evaluation experiments (e.g. model_tier_stability/)
+├── benchmarks/                  # Weekly MCP oracle retrieval & parity benchmark suite (benchmarks/mcp-oracle/)
+├── experiments/                 # Controlled agentic evaluation experiments (e.g. model-tier-stability/)
 ├── tests/                       # Pytest unit & integration suite (validators, pipeline, graph builders, oracle, harness)
 │
 ├── scientific-governance/
