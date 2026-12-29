@@ -15,7 +15,18 @@
   "source_quote": "According to these results we can conclude that L2139-E2143 del affected only the monomer stability locally (-349.35 vs \u2212 244.00 kcal/mol) not the dimer stability (-584.76 vs \u2212 627.8 kcal/mol).",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "curation_history": [
@@ -23,11 +34,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "homology modeling and OPLS-AA molecular mechanics energy minimization (MOE 2019, template PDB:7PGU.F)",
-  "notes": "Novel somatic NF1 deletion identified in sporadic benign PCC case PH81 (Table 2, VAF 47.4%, protein variation L2139_E2143del, HEAT-like repeat region). Total monomer/dimer energies: -147462 vs -147158 kcal/mol and -296071 vs -295495 kcal/mol (wild-type vs deleted).",
+  "notes": "Novel somatic NF1 deletion identified in sporadic benign PCC case PH81 (Table 2, VAF 47.4%, protein variation L2139_E2143del, HEAT-like repeat region). Total monomer/dimer energies: -147462 vs -147158 kcal/mol and -296071 vs -295495 kcal/mol (wild-type vs deleted). Grounding (2026-12-28, SRI Name Resolver + SRI Node Normalizer + nf1_core_cache, Biolink/edge_constraints v2.2): Neurofibromin=UniProtKB:P21359 (Protein), NF1=NCBIGene:4763 (Gene, NCBITaxon:9606), human=NCBITaxon:9606. Claim-only (semantic_triple: null, DESIGN.md A7) because in silico structural stability prediction has no fitting Biolink predicate in edge_constraints v2.2. Variant normalization via variant_normalizer.py (2026-12-28) could not run because reference_sequence 'NM_001042492' lacks a RefSeq version number (left unaltered per protocol).",
   "variant": {
     "text": "c.6413_6427del",
     "reference_sequence": "NM_001042492"

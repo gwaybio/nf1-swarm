@@ -13,9 +13,32 @@
   "source_tier": "primary",
   "status": "pending",
   "source_quote": "Targeted Next Generation Sequencing was performed in 14 sporadic tumors using a panel including 26 susceptibility genes to characterize the mutation profile. A total of 6 germline and 8 somatic variants were identified. The most frequent somatic mutations were found in NF1 (36%), four have not been reported earlier in PCC or PGL.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pheochromocytoma",
+    "object_id": "MONDO:0004975",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "curation_history": [
@@ -23,10 +46,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted next-generation sequencing (26-gene PPGL panel) and Sanger sequencing",
-  "notes": "All 5 somatic NF1 mutations occurred in single pheochromocytomas (5/11 PCCs, 0/3 PGLs; Tables 1-2, Section 3.8): S1053X (known), E800X, L1154fsX4, L2139_E2143del, and T2294R (four novel). Internal paper note: Abstract states 6 germline variants whereas Section 3.1 and Table 2 report 5/13 germline and 8/13 somatic variants; Discussion reports 38.5% (5/13 mutated tumors) while Abstract and Conclusion report 36% (5/14 total tumors).",
-  "tissue": "adrenal medulla"
+  "notes": "All 5 somatic NF1 mutations occurred in single pheochromocytomas (5/11 PCCs, 0/3 PGLs; Tables 1-2, Section 3.8): S1053X (known), E800X, L1154fsX4, L2139_E2143del, and T2294R (four novel). Internal paper note: Abstract states 6 germline variants whereas Section 3.1 and Table 2 report 5/13 germline and 8/13 somatic variants; Discussion reports 38.5% (5/13 mutated tumors) while Abstract and Conclusion report 36% (5/14 total tumors). Grounding (2026-12-28, SRI Name Resolver + SRI Node Normalizer + nf1_core_cache, Biolink/edge_constraints v2.2): NF1=NCBIGene:4763 (Gene, NCBITaxon:9606), pheochromocytoma=MONDO:0004975 (Disease; triple object because all 5 somatic NF1 mutations occurred in PCCs, 0/3 in PGLs), paraganglioma=MONDO:0000448 (Disease), human=NCBITaxon:9606, adrenal medulla=UBERON:0001236. RTX-KG2 edge check (2026-12-28) returned 0 matches for NCBIGene:4763|MONDO:0004975 and NCBIGene:4763|MONDO:0000448 (empty response may reflect API unavailability rather than confirmed absence).",
+  "tissue": "adrenal medulla",
+  "tissue_id": "UBERON:0001236"
 }
