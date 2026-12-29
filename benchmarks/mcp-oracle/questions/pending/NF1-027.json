@@ -1,0 +1,30 @@
+{
+  "id": "NF1-027",
+  "tier": 2,
+  "review": null,
+  "category": "hybrid RRF retrieval",
+  "question": "Does fused lexical, semantic, and graph RRF search surface the KOMET adult chronic pain claim and the SPRED1/Legius referral cohort claim in the top ten?",
+  "steps": [
+    {
+      "name": "Free-text RRF search",
+      "interpretation": "Fused RRF search for selumetinib KOMET placebo pain surfaces C25180 (PMID:40473450) with the PAINS-pNF endpoint.",
+      "tool": "search_claims_rrf",
+      "query": "selumetinib pain plexiform neurofibroma KOMET placebo",
+      "claim_id": "C25180",
+      "pmid": "PMID:40473450",
+      "answer_token": "PAINS-pNF"
+    },
+    {
+      "name": "Entity-guided RRF search",
+      "interpretation": "Entity-guided RRF search with MONDO:0012669 surfaces the 1,318-proband JAMA SPRED1 referral cohort claim C0718 (PMID:19920235).",
+      "tool": "search_claims_rrf",
+      "query": "SPRED1 Legius syndrome cafe-au-lait macules neurofibromas",
+      "entities": [
+        "MONDO:0012669"
+      ],
+      "claim_id": "C0718",
+      "pmid": "PMID:19920235",
+      "answer_token": "Lisch"
+    }
+  ]
+}

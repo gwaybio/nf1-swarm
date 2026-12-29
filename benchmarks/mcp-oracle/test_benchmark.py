@@ -233,3 +233,243 @@ def test_answer_must_be_present_in_retrieved_evidence():
     assert not bench.score(case, {"claims": [row]})["errors"]
     with pytest.raises(ValueError):
         bench.Case.model_validate({**case.model_dump(), "query": "NF106 population"})
+
+
+def test_search_claims_rrf_validation_args_and_scoring():
+    case = bench.Case(
+        id="NF1-027",
+        tier=2,
+        category="hybrid RRF retrieval",
+        question="RRF?",
+        tool="search_claims_rrf",
+        query="selumetinib pain KOMET placebo",
+        entities=["CHEBI:90227"],
+        claim_id="C25180",
+        pmid="PMID:40473450",
+        answer_token="PAINS-pNF",
+    )
+    assert bench.build_tool_args(case) == {
+        "query": "selumetinib pain KOMET placebo",
+        "limit": 10,
+        "entities": ["CHEBI:90227"],
+    }
+    row = {
+        "claim_id": "C25180",
+        "paper": "PMID:40473450",
+        "why": "rrf",
+        "claim_text": "PAINS-pNF chronic pain score",
+    }
+    result = bench.score(case, {"claims": [{"claim_id": "C1"}, row]})
+    assert result["rank"] == 2 and result["errors"] == []
+    bad = dict(row, paper="PMID:999", claim_text="No endpoint token")
+    assert set(bench.score(case, {"claims": [bad]})["errors"]) == {
+        "citation",
+        "answer missing",
+    }
+    assert bench.score(case, {"claims": []})["errors"] == ["missing"]
+    with pytest.raises(ValueError):
+        bench.Case.model_validate({**case.model_dump(), "entities": []})
+    with pytest.raises(ValueError):
+        bench.Case.model_validate({**case.model_dump(), "query": "PAINS-pNF pain"})
+
+
+def test_list_assertions_validation_args_and_scoring():
+    case = bench.Case(
+        id="NF1-023",
+        tier=1,
+        category="assertion listing",
+        question="Established assertions?",
+        tool="list_assertions",
+        verdict="established",
+        status="accepted",
+        assertion_id="A0004",
+    )
+    assert bench.build_tool_args(case) == {
+        "status": "accepted",
+        "limit": 100,
+        "verdict": "established",
+    }
+    payload = {
+        "assertions": [
+            {"assertion_id": "A0004", "verdict": "established", "status": "accepted"}
+        ]
+    }
+    res = bench.score(case, payload)
+    assert res["rank"] == 1 and res["errors"] == []
+    bad_payload = {
+        "assertions": [
+            {"assertion_id": "A0004", "verdict": "supported", "status": "superseded"}
+        ]
+    }
+    assert set(bench.score(case, bad_payload)["errors"]) == {"verdict", "status"}
+    assert bench.score(case, {"assertions": []})["errors"] == ["missing"]
+    with pytest.raises(ValueError):
+        bench.Case.model_validate({**case.model_dump(), "query": "not allowed"})
+
+
+def test_get_assertion_validation_args_and_scoring():
+    case = bench.Case(
+        id="NF1-024",
+        tier=2,
+        category="assertion retrieval",
+        question="A0001 details?",
+        tool="get_assertion",
+        assertion_id="A0001",
+        verdict="supported",
+        status="accepted",
+        claim_id="C0013",
+        role="supports",
+        pmid="PMID:32187457",
+        answer_token="KOMET",
+    )
+    assert bench.build_tool_args(case) == {"assertion_id": "A0001"}
+    payload = {
+        "found": True,
+        "assertion_id": "A0001",
+        "assertion": {
+            "assertion_id": "A0001",
+            "verdict": "supported",
+            "status": "accepted",
+            "statement": "Supported because KOMET did not reach significance.",
+        },
+        "evidence": [
+            {"claim_id": "C0013", "role": "supports", "pmid": "PMID:32187457"}
+        ],
+    }
+    res = bench.score(case, payload)
+    assert res["rank"] == 1 and res["errors"] == []
+    assert bench.score(case, {"found": False, "assertion": None})["errors"] == [
+        "missing"
+    ]
+    bad_ev = {
+        **payload,
+        "evidence": [
+            {"claim_id": "C0013", "role": "challenges", "pmid": "PMID:99999999"}
+        ],
+    }
+    assert set(bench.score(case, bad_ev)["errors"]) == {"role", "citation"}
+    with pytest.raises(ValueError):
+        bench.Case(
+            id="NF1-024",
+            category="assertion retrieval",
+            question="Role without claim?",
+            tool="get_assertion",
+            assertion_id="A0001",
+            role="supports",
+        )
+
+
+def test_get_assertions_for_entity_and_dependent_assertions():
+    ent_case = bench.Case(
+        id="NF1-025",
+        tier=2,
+        category="assertion entity traversal",
+        question="Selumetinib assertions?",
+        tool="get_assertions_for_entity",
+        curie="CHEBI:90227",
+        assertion_id="A0001",
+        verdict="supported",
+        status="accepted",
+        claim_id="C0013",
+        role="supports",
+    )
+    assert bench.build_tool_args(ent_case) == {"entity_id": "CHEBI:90227"}
+    ent_payload = {
+        "entity_id": "CHEBI:90227",
+        "assertion_ids": ["A0001", "A0008"],
+        "assertions": [
+            {
+                "assertion_id": "A0001",
+                "verdict": "supported",
+                "status": "accepted",
+                "claim_id": "C0013",
+                "role": "supports",
+            }
+        ],
+    }
+    assert bench.score(ent_case, ent_payload)["errors"] == []
+    assert bench.score(ent_case, {"assertion_ids": [], "assertions": []})["errors"] == [
+        "missing"
+    ]
+
+    dep_case = bench.Case(
+        id="NF1-026",
+        tier=2,
+        category="assertion provenance",
+        question="Dependent assertions?",
+        tool="get_dependent_assertions",
+        claim_id="C25180",
+        assertion_id="A0001",
+        verdict="supported",
+        status="accepted",
+        role="challenges",
+    )
+    assert bench.build_tool_args(dep_case) == {"claim_id": "C25180"}
+    dep_payload = {
+        "claim_id": "C25180",
+        "assertions": [
+            {
+                "assertion_id": "A0001",
+                "verdict": "supported",
+                "status": "accepted",
+                "role": "challenges",
+            }
+        ],
+    }
+    assert bench.score(dep_case, dep_payload)["errors"] == []
+    wrong_role = {
+        "claim_id": "C25180",
+        "assertions": [
+            {
+                "assertion_id": "A0001",
+                "verdict": "supported",
+                "status": "accepted",
+                "role": "supports",
+            }
+        ],
+    }
+    assert bench.score(dep_case, wrong_role)["errors"] == ["role"]
+
+
+def test_summary_reports_rrf_and_assertion_metrics():
+    rows = [
+        {"id": "NF1-023", "tool": "list_assertions", "rank": 1, "errors": [], "ms": 2},
+        {
+            "id": "NF1-024",
+            "tool": "get_assertion",
+            "rank": 1,
+            "errors": ["verdict"],
+            "ms": 3,
+        },
+        {
+            "id": "NF1-027",
+            "tool": "search_claims_rrf",
+            "rank": 2,
+            "errors": [],
+            "ms": 10,
+        },
+    ]
+    stats = bench.summary(rows)
+    assert stats["assertion_accuracy"] == 0.5
+    assert stats["rrf_recall@10"] == 1.0
+    assert stats["rrf_mrr@10"] == 0.5
+    assert stats["status"] == "FAIL"
+
+
+def test_live_pending_questions_validate():
+    pending = bench.load_cases(bench.HERE / "questions", "pending")
+    tools = {
+        step.tool
+        for case in pending
+        for step in getattr(case, "steps", [case])
+    }
+    assert {
+        "search_claims",
+        "resolve_entity",
+        "search_claims_rrf",
+        "list_assertions",
+        "get_assertion",
+        "get_assertions_for_entity",
+        "get_dependent_assertions",
+    }.issubset(tools)
+    assert all(case.review is None for case in pending)
