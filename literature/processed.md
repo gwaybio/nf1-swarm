@@ -5781,3 +5781,4 @@
 | Blobner J, Dengler L, Blobner S et al. (2023) Neurooncol Adv | 37287694 | 3 | 2026-12-28 | d4f6f38f, a4d078c0, f28aabd1 |
 | McNicholas M, De Cola A, Bashardanesh Z et al. (2023) — Cancer Discov | 37011011 | 15 | 2026-12-28 | be16feef, 3fe62778, 4d010176, 58e4f298, 7081c888, 2f746d9e, 585cd258, e8fcdcc0, 2d165680, 215ebd91, e460b932, 866bc756, 6ff17061, 32bd17d8, 33f8eccf |
 | Adamson AW et al. (2023) J Ovarian Res | 37460928 | 1 | 2026-12-28 | 77bcf8ce |
+| Knowles et al. (2023) Development | 37254876 | 13 | 2026-12-28 | c33ba218, c2e6be47, 0b3da808, 06db7447, fd13b6a8, 7ff44e8e, bafed66c, eb1e5122, 093cb9be, d9abbc6b, 5108d36c, 0768fe18, d1514f86 |
