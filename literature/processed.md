@@ -5880,3 +5880,4 @@
 | Chen A, Zheng ZY, Anurag M et al. (2025) Int J Mol Sci | 41226361 | 16 | 2026-12-28 | 1b7cee7f, d7bf92ac, 0122200d, 416524f9, 624d9d6b, 98bf5d08, fa4cc8f1, 66a7ea0c, c1c9b13a, b28c95e3, 07231790, 54f871a4, 5dcf7f2d, 9b6636d4, 4d966d33, 522fe838 |
 | Ochoa-Mellado et al. (2025) | 40649916 | 5 | 2026-12-28 | 54f06c99, 5ab48407, 7f237497, 19a91d13, bb63939f |
 | Stylianides et al. (2025) | 40843672 | 21 | 2026-12-28 | d4dda9bc, c1601142, 8533175e, 4593c74f, 92e97b5d, 14a0f7b9, ecc366a0, c518462e, 0ea9cfe6, 8339cd24, 18ad9df8, c78cc166, 5b23c8af, 39dc3d7e, 6ffd097f, 38e94ea2, 489f0df8, 4332f39f, 5390ba91, df7b15f1, 07ec58c3 |
+| Kuchimanchi et al. (2025) | 40741214 | 26 | 2026-12-28 | 92d3e983, afc55ac0, 857734f5, bd662605, ed1d759f, de9b31f8, 40b5f61c, 677ba52e, 714266e0, 45ed7a0a, f0afd391, 38482eca, 7fdecf34, ea0c330a, 742f0abd, 2384c3e0, 11e30985, a24c53cf, e5bff9c8, ec4e36db, 9f959fb6, 928ed465, 06ad7593, fd3cc83f, a38ee4f7, 86febd89 |
