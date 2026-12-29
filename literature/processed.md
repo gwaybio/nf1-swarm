@@ -5786,3 +5786,4 @@
 | Wang HY, Liu Y, Deng L et al. (2023) — Cancer Cell Int | 37649078 | 5 | 2026-12-28 | pending_67204f87, pending_bc9b8472, pending_f59e7516, pending_d524dec7, pending_08a64ed4 |
 | Arjmand et al. (2023) | 38107530 | 1 | 2026-12-28 | b519912b |
 | Malta TM, Sokolov A, Gentles AJ et al. (2018) | 29625051 | 1 | 2026-12-28 | 56fcd4f7 |
+| Zhao Q, Li Y, Shao Q et al. (2023) BMC Med Genomics | 37605180 | 2 | 2026-12-28 | e5da84fa, 0410bd9c |
