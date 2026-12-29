@@ -5598,3 +5598,4 @@
 | Cota BCL et al. (2018) Arq Neuropsiquiatr | 29898074 | 6 | 2026-12-28 | 08c5d94f, 50392bef, 5cb70662, fd370345, 1afe0db0, 36f07705 |
 | Ding et al. (2018) Diagn Pathol | 30111351 | 3 | 2026-12-28 | 7dd759dd, bffbe5b9, 747aab69 |
 | Nowak et al. (2018) Int J Oncol | 30066861 | 4 | 2026-12-28 | f6cf4d5d, 2695af51, 2ef559c5, 5c799aec |
+| Al-Sharefi et al. (2018) Endocr Connect | 30120202 | 8 | 2026-12-28 | 0ec25881, 1a0aa47e, 1357f686, 0d5489e9, 04b3b5a8, d598bf02, 85231d5c, ba0e07e3 |
