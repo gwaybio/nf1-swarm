@@ -5414,3 +5414,4 @@
 | Kelety T et al. (2024) — Cancer Med | 38923198 | 8 | 2026-12-28 | f84e4bfb, f2fc9a80, fe86f0a6, 0ad60358, f91b62d1, ef82d041, d9de59f7, 6a8e6c8a |
 | Sanabria-Salas et al. (2024) Cancers (Basel) | 38893140 | 2 | 2026-12-28 | pending_500ae862, pending_a5dadb49 |
 | Plum PS et al. (2024) | 38877653 | 1 | 2026-12-28 | 1727a9f0 |
+| Sipilä et al. (2024) Genes Environ | 38711096 | 1 | 2026-12-28 | pending_84787953 |
