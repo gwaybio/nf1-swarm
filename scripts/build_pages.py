@@ -1918,6 +1918,37 @@ def _dominant_borough(counts: Counter[str], fallback: str = "molecular_function"
     return valid[0][0]
 
 
+def _enriched_borough(
+    counts: Counter[str],
+    global_type_counts: Counter[str],
+    global_total: int,
+    *,
+    shrinkage: float = 1.5,
+    fallback: str = "molecular_function",
+) -> str:
+    """Assign an entity to its most enriched canonical claim_type borough.
+
+    Uses smoothed lift (entity share / corpus share, damped by c / (c + shrinkage))
+    so rarer boroughs (clinical_outcome, molecular_function, model_validation) are not
+    drowned out by corpus-dominant types while single-claim noise is gently damped.
+    """
+    valid = [(ct, cnt) for ct, cnt in counts.items() if ct in _CITY_BOROUGH_BY_ID and cnt > 0]
+    if not valid:
+        return fallback
+    n_e = sum(cnt for _, cnt in valid)
+    denom_global = max(global_total, 1)
+
+    def _sort_key(item: tuple[str, int]) -> tuple[float, int, int]:
+        ct, cnt = item
+        entity_share = cnt / n_e
+        corpus_share = max(global_type_counts.get(ct, 0) / denom_global, 1e-4)
+        enrichment = (cnt / (cnt + shrinkage)) * (entity_share / corpus_share)
+        return (-enrichment, -cnt, _BOROUGH_ORDER_INDEX.get(ct, 99))
+
+    valid.sort(key=_sort_key)
+    return valid[0][0]
+
+
 def _classify_assertion_borough_fallback(text: str) -> str:
     low = (text or "").lower()
     if any(tok in low for tok in ("selumetinib", "mirdametinib", "cabozantinib", "inhibitor", "drug", "therapy", "treatment", "trial", "chemotherapy", "response", "dosage", "tinib")):
@@ -2044,6 +2075,7 @@ def collect_city_graph_data(
     node_pmid_counts: dict[str, Counter[str]] = defaultdict(Counter)
     node_types: dict[str, str] = {}
     claim_type_counts: dict[str, Counter[str]] = defaultdict(Counter)
+    global_type_counts: Counter[str] = Counter()
     claim_to_type: dict[str, str] = {}
     node_claims: dict[str, list[tuple[int, int, str, dict[str, object]]]] = defaultdict(list)
     pair_preds: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
@@ -2084,6 +2116,7 @@ def collect_city_graph_data(
                 names[o] = str(st["object"]).strip()
 
             if claim_type in _CITY_BOROUGH_BY_ID:
+                global_type_counts[claim_type] += 1
                 claim_type_counts[s][claim_type] += 1
                 claim_type_counts[o][claim_type] += 1
 
@@ -2184,11 +2217,17 @@ def collect_city_graph_data(
     edge_records.sort(key=lambda e: (-int(e["weight"]), str(e["source"]), str(e["target"])))
     edge_records = edge_records[:max_edges]
 
-    # Bucket selected nodes by dominant claim_type borough
+    # Bucket selected nodes by normalized-enrichment claim_type borough
+    global_type_total = max(sum(global_type_counts.values()), 1)
     borough_buckets: dict[str, list[str]] = defaultdict(list)
     node_borough: dict[str, str] = {}
     for cid in selected_ids:
-        bid = _dominant_borough(claim_type_counts.get(cid, Counter()), fallback="molecular_function")
+        bid = _enriched_borough(
+            claim_type_counts.get(cid, Counter()),
+            global_type_counts,
+            global_type_total,
+            fallback="molecular_function",
+        )
         node_borough[cid] = bid
         borough_buckets[bid].append(cid)
 

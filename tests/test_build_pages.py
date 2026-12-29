@@ -467,6 +467,10 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     for b in cdata["boroughs"]:
         for field in ("id", "label", "icon", "color", "center_x", "center_z", "node_count", "assertion_built", "assertion_under_construction"):
             assert field in b
+    assert all(b["node_count"] >= 1 for b in cdata["boroughs"]), (
+        f"Expected every borough to have >= 1 hub skyscraper, got "
+        f"{[(b['id'], b['node_count']) for b in cdata['boroughs']]}"
+    )
 
     assert len(cdata["nodes"]) >= 50
     assert len(cdata["edges"]) >= 50
