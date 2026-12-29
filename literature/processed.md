@@ -5901,3 +5901,4 @@
 | Bessis D, Vidaud D, Meyer P et al. (2025) Orphanet J Rare Dis | 40289159 | 14 | 2026-12-29 | 22d65a59, e622b27e, 3d2e3227, 3009ab44, 4affd231, d3a02962, 076b3dce, f63e980a, ff3fdaaf, 94240302, 087c6e72, 8a1aa0bc, 1dbb0b3c, 6ff72b13 |
 | Wang et al. (2025) BMC Pediatr | 40346602 | 10 | 2026-12-29 | 6ef1e637, 57bdca28, e3501d84, 5136ebc0, 137dc354, 70f2e62a, 38eb6a4e, 583eb521, 7df72e74, 2722839a |
 | Längle G et al. (2025) | 39875738 | 8 | 2026-12-29 | d7597235, 0f0ea579, 9305a799, 10b8b5cd, af9c7637, 0fb67472, fc4f82f7, 2d998318 |
+| Lozano LP et al. (2025) | 40274012 | 13 | 2026-12-29 | 05085e64, 07a85123, 20aee215, f142e302, 6145a1ca, 3b87be57, 5621f46c, 550b60ac, 6034201a, f9458e19, 08fe80ee, d3ff236d, d75573d3 |
