@@ -5747,3 +5747,4 @@
 | Randon G, Maddalena G, Germani MM et al. (2022) — JCO Precis Oncol | 35544729 | 3 | 2026-12-28 | pending_35f699e6, pending_473168f3, pending_8c7ad927 |
 | García-Gutiérrez L, Fallahi E, Aboud N et al. (2022) Cell Death Dis — LATS1-SMAC interaction linking MST2/Hippo pathway to IAP-dependent apoptosis in BRAFV600E/NRAS melanoma, HeLa, and MCF7 cell lines (PMC9360443 full text read; no ErratumIn; NF1 mentioned only once in one background sentence of the Abstract listing melanoma-driving ERK pathway mutations alongside BRAF, NRAS, and MEK; zero NF1-mutant cell lines, experiments, clinical outcomes, or NF1 references across all 48 refs; out of scope, 0 NF1 claims) | 35941108 | 0 | 2026-12-28 | 0 claims |
 | Omura et al. (2022) Cancers (Basel) | 35626060 | 3 | 2026-12-28 | ccb1bdb6, 7679a3c5, a729a6cd |
+| Gupta K, Jones JC, Farias VA et al. (2022) — Front Oncol | 35664781 | 1 | 2026-12-28 | 851d71c5 |
