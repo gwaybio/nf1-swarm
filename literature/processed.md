@@ -5904,3 +5904,4 @@
 | Lozano LP et al. (2025) | 40274012 | 13 | 2026-12-29 | 05085e64, 07a85123, 20aee215, f142e302, 6145a1ca, 3b87be57, 5621f46c, 550b60ac, 6034201a, f9458e19, 08fe80ee, d3ff236d, d75573d3 |
 | Odhiambo et al. (2025) | 39857943 | 14 | 2026-12-29 | 505e2547, acabcdb3, 90c8cb34, 43604705, d40d9aa1, 20fe4a5c, 5bbbfab8, 8f242283, ea76130a, 95a437dc, 4bc0fc93, 475b26d7, dadbb051, 19fe50f7 |
 | O'Donohue AK, Ginn SL, Burgio G et al. (2025) Mol Ther Nucleic Acids | 40034205 | 11 | 2026-12-29 | 0565f8d0, fd84a635, 8f4e3e02, 3a848859, 937f8ef5, d459432b, 3fa3e580, c9b6a5c6, 700e16c8, 22f982f3, 7ae5e83f |
+| Trimeche et al. (2025) J Med Genet | 39643432 | 11 | 2026-12-29 | 8162c01e, 9f7bc7e4, b8c197bc, 4ea1ac47, f2d74240, d098c354, f576ecd5, 2dda5cd1, 252b185a, a43059bd, 328b51b3 |
