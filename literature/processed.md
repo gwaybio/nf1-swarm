@@ -5577,3 +5577,4 @@
 | Reilly KM et al. (2017) J Natl Cancer Inst | 29117388 | 15 | 2026-12-28 | 789d8eff, ca404247, 0f8345de, 3d558322, dcb38171, 165c895c, 251a60b4, b40bf554, 936aa7fb, d7aea91f, bb7a1f78, 2f192462, 6622255f, d9128f4f, 3d90c66b |
 | Hou et al. (2017) Oncotarget | 29285234 | 6 | 2026-12-28 | pending_0b2687bd, pending_9841a274, pending_e5adecda, pending_20696308, pending_eaac2382, pending_de6c8a70 |
 | Ma Z, Zang T, Birnbaum SG et al. (2017) | 29162814 | 7 | 2026-12-28 | e9e5f04a, abfe916c, e67406ee, 394f2812, 09b3986b, 58625edc, 77241bb7 |
+| Bedognetti D et al. (2017) Emerg Top Life Sci | 33525803 | 1 | 2026-12-28 | cdee9ac4 |
