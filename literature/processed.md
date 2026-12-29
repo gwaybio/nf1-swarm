@@ -5498,3 +5498,4 @@
 | Kluger N, Perrochia H, Guillot B (2009) Cases J | 19946501 | 2 | 2026-12-28 | pending_a6c2d11d, pending_7074c2e6 |
 | Repunte-Canonigo et al. (2010) | 20388501 | 5 | 2026-12-28 | c5102bdf, 97fcaa67, b0d8fdfa, 60c7a610, 2455a4f6 |
 | Stegelmann et al. (2010) Haematologica | 20015882 | 5 | 2026-12-28 | 816acff2, 8b9ea282, 1fa1cb5e, 1e094fe9, 97e18c1d |
+| Castorina et al. (2010) Int J Oncol | 20811714 | 7 | 2026-12-28 | e2396596, 15f923e4, 9db5b124, b08b534b, eae26ac6, 90350a80, 81bd972f |
