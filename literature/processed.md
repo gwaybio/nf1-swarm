@@ -5948,3 +5948,4 @@
 | Scorrano et al. (2023) — Genes (Basel) | 38136934 | 2 | 2026-12-29 | d67a4aef, 2f765c37 |
 | Pizzimenti et al. (2024) Oncol Lett (Review) | 38385109 | 5 | 2026-12-29 | 9d726bba, 1eb94887, a4dc5f51, 4fd07225, 25dc9880 |
 | Rana et al. (2024) Cancers | 38539455 | 5 | 2026-12-29 | c8235a6e, 0dd8deaf, 3f8662c5, 38d5f87b, 3cd25470 |
+| White & Rhodes (2024) | 38473354 | 38 | 2026-12-29 | 958bec47, 40117892, 7015a20e, 98ba5ccc, 18ba08b1, 1944116c, edbfa393, 49c917e7, 377e7df3, 1550ea67, ee851d37, 9b6b2043, 87bc5e73, 873fecc8, 57104fbf, 6e2783e3, 6d2fce57, 333381b1, cd6d5ae6, 36d9204d, dda454a3, 9451ccf5, aa687346, a6af0f7f, d311fe26, d410857f, f005dbd2, 02addedd, c37559f8, df42b4ec, 11cff752, e36cf49c, 232e166d, b3e85a0a, 81cf2ae2, bd6239fa, 2db255c1, 11817f0e |
