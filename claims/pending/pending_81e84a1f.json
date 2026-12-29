@@ -13,12 +13,35 @@
   "source_year": 2014,
   "source_date": "2014-06-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1, 70-year-old female). Ophthalmological examination in Case Report recorded Hertel exophthalmometry of 27 mm in the right eye versus 15 mm in the left eye, fullness in the superotemporal quadrant, and restriction of extraocular movements in all directions.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000520",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1, 70-year-old female). Ophthalmological examination in Case Report recorded Hertel exophthalmometry of 27 mm in the right eye versus 15 mm in the left eye, fullness in the superotemporal quadrant, and restriction of extraocular movements in all directions. Grounded 2026-12-28 via SRI Name Resolver + SRI Node Normalizer (MONDO:0003304 plexiform neurofibroma; HP:0000520 Proptosis, which normalizes to MONDO:0004770 exophthalmos in SRI Node Normalizer; MONDO:0018975 neurofibromatosis type 1; NCBITaxon:9606 Homo sapiens; UBERON:0001697 orbit of skull). RTX-KG2 check (2026-12-28): MONDO:0003304|HP:0000520 and MONDO:0003304|MONDO:0004770 returned 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "plexiform neurofibroma",
+    "subject_id": "MONDO:0003304",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "proptosis",
+    "object_id": "HP:0000520",
+    "result_polarity": "positive"
+  },
   "source_quote": "She was found to have eccentric painful proptosis of right eye along with features of oculocutaneous albinism. Eccentric proptosis was due to an orbital mass which proved to be a plexiform neurofibroma by histopathological examination.",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +49,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "orbit",
+  "tissue_id": "UBERON:0001697",
   "assay": "histopathological examination"
 }
