@@ -5420,3 +5420,4 @@
 | Denu et al. (2024) Cancers | 38730662 | 2 | 2026-12-28 | e81a2003, 7c2a2d7e |
 | Kandarpa et al. (2024) Clin Cancer Res | 38386293 | 2 | 2026-12-28 | 64a9d13c, b5b5b1a9 |
 | Xiao et al. (2024) Discov Oncol | 38679635 | 4 | 2026-12-28 | bda454c5, 16a32725, 1a70ca29, 61ee4c64 |
+| Erdogdu et al. (2024) J Pers Med | 38673061 | 2 | 2026-12-28 | pending_5e228a88, pending_dfe56b01 |
