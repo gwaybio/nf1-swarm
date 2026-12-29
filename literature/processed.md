@@ -5594,3 +5594,4 @@
 | Allaway et al. (2018) Br J Cancer | 29695767 | 27 | 2026-12-28 | f1a472e6, 7e84efed, bb226c54, 7df5c1d6, fd98a5d0, db98eeae, 841511da, 2bf19347, b7db9ffb, fc5f835f, 757eb803, 541017a1, 34e1e132, a178640a, 4023a95b, e6917366, 8e684363, c7f81119, 692ed59b, 2165f763, 13acb109, a9e5fd77, a9b731b0, 3428ecec, 8022b29f, 16b608a6, e0511f6e |
 | D'Amico RS et al. (2018) | 29992434 | 3 | 2026-12-28 | 54a9f170, b5a36064, 9dee09e8 |
 | Gong et al. (2018) Turk Neurosurg | 29634079 | 6 | 2026-12-28 | 8db6dc10, 0061234f, aa01d2e1, ddd52fe4, cc4fd9c8, ebe8d580 |
+| Koga M, Yoshida Y, Imafuku S (2018) Acta Derm Venereol | 28902947 | 6 | 2026-12-28 | 17d05fa5, 8bc66f0e, 88ab066c, c1cddd58, 18115244, 598edaf3 |
