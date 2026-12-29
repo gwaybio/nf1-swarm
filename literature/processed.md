@@ -5576,3 +5576,4 @@
 | Green T, Naylor PE, Davies W (2017) J Neurodev Disord | 28694877 | 18 | 2026-12-28 | 8460618f, 5b225f4e, d45e0d69, 4a46da5d, 40f4bc55, ea6c99e6, 149662c5, 916dbfdf, e88d9348, a36acd38, 64ae9d75, 9a1e3f46, eb371e3e, 040ccb09, fe2414d1, 1362d016, e9273c0f, 75bb2ab9 |
 | Reilly KM et al. (2017) J Natl Cancer Inst | 29117388 | 15 | 2026-12-28 | 789d8eff, ca404247, 0f8345de, 3d558322, dcb38171, 165c895c, 251a60b4, b40bf554, 936aa7fb, d7aea91f, bb7a1f78, 2f192462, 6622255f, d9128f4f, 3d90c66b |
 | Hou et al. (2017) Oncotarget | 29285234 | 6 | 2026-12-28 | pending_0b2687bd, pending_9841a274, pending_e5adecda, pending_20696308, pending_eaac2382, pending_de6c8a70 |
+| Ma Z, Zang T, Birnbaum SG et al. (2017) | 29162814 | 7 | 2026-12-28 | e9e5f04a, abfe916c, e67406ee, 394f2812, 09b3986b, 58625edc, 77241bb7 |
