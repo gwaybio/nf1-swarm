@@ -5785,3 +5785,4 @@
 | Nelson BE, Reddy NK, Huse JT et al. (2023) — NPJ Precis Oncol | 37231247 | 1 | 2026-12-28 | pending_c012e6b6 |
 | Wang HY, Liu Y, Deng L et al. (2023) — Cancer Cell Int | 37649078 | 5 | 2026-12-28 | pending_67204f87, pending_bc9b8472, pending_f59e7516, pending_d524dec7, pending_08a64ed4 |
 | Arjmand et al. (2023) | 38107530 | 1 | 2026-12-28 | b519912b |
+| Malta TM, Sokolov A, Gentles AJ et al. (2018) | 29625051 | 1 | 2026-12-28 | 56fcd4f7 |
