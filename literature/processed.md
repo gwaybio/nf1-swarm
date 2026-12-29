@@ -5578,3 +5578,4 @@
 | Hou et al. (2017) Oncotarget | 29285234 | 6 | 2026-12-28 | pending_0b2687bd, pending_9841a274, pending_e5adecda, pending_20696308, pending_eaac2382, pending_de6c8a70 |
 | Ma Z, Zang T, Birnbaum SG et al. (2017) | 29162814 | 7 | 2026-12-28 | e9e5f04a, abfe916c, e67406ee, 394f2812, 09b3986b, 58625edc, 77241bb7 |
 | Bedognetti D et al. (2017) Emerg Top Life Sci | 33525803 | 1 | 2026-12-28 | cdee9ac4 |
+| Kavinga Gunawardane & Grossman (2017) | 29166454 | 8 | 2026-12-28 | pending_510977e1, pending_3e522b04, pending_84f38997, pending_86ebbff4, pending_b2e8612a, pending_c1fbee9b, pending_7fd50eac, pending_69895439 |
