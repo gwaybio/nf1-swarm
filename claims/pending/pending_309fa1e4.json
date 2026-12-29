@@ -8,7 +8,33 @@
   "source_date": "2024-10-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90943",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02517892",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +45,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +74,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "On the other hand, resistance to third-generation TKI primarily involved by-pass resistance mechanisms (in 5 out of 6 patients) occurring in HER2, MET, KRAS, ALK and NF1. The treatment duration of the new line of treatment was shorter when compared to resistance to first or second generation TKIs with a median duration of 2 months.",
-  "notes": "MATCH-R EGFR-driven cohort (all 110 EGFR-mutated patients in the trial had lung cancer; third-generation EGFR TKI was osimertinib). Table 2 (\"Treatment orientation based on molecular profiling\") lists patient ID 330 with baseline EGFR del19 + T790M progressing on osimertinib with \"NF1 MUT\" as resistance mechanism, subsequently treated with \"ERK inhibitor + BRAF inhibitor\" with best response progressive disease (PD), treatment ended due to PD, duration 0 months."
+  "notes": "MATCH-R EGFR-driven cohort (all 110 EGFR-mutated patients in the trial had lung cancer; third-generation EGFR TKI was osimertinib). Table 2 (\"Treatment orientation based on molecular profiling\") lists patient ID 330 with baseline EGFR del19 + T790M progressing on osimertinib with \"NF1 MUT\" as resistance mechanism, subsequently treated with \"ERK inhibitor + BRAF inhibitor\" with best response progressive disease (PD), treatment ended due to PD, duration 0 months. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (queried 2026-12-28) and identifier_lookups.py (ECO:0000180 verified): NF1=NCBIGene:4763, EGFR=NCBIGene:1956, osimertinib=CHEBI:90943, cancer=MONDO:0004992 (lung cancer=MONDO:0008903 per cohort notes), MATCH-R=CLINICALTRIALS:NCT02517892, human=NCBITaxon:9606; assay_id left null (composite WES/RNAseq/targeted NGS). Claim-only (semantic_triple: null, DESIGN.md A7): no Biolink predicate in edge_constraints.yaml models bypass drug-resistance alteration observations on osimertinib. RTX-KG2 check (2026-12-28): NCBIGene:4763|MONDO:0004992 returned 0 edges."
 }
