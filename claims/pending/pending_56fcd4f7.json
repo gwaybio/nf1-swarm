@@ -16,7 +16,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -31,7 +31,32 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "name": "glioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "glioblastoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "name": "low grade glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -42,7 +67,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Results (Figure 3C caption): \"(C) As in A and B, GBM and LGG sorted by mDNAsi. ... All molecular and clinical features shown are statistically significant.\" STAR Methods (DNA Methylation Stemness Signatures): \"we combined the three stemness signatures (total of 219 probes) and derived a comprehensive DNA methylation index, named mDNAsi\" using one-class logistic regression (OCLR) on Illumina HumanMethylation 450 (HM450) data. STAR Methods (Stemness vs Molecular and Clinical Features): \"we performed an enrichment analysis by sorting TCGA samples by stemness index for each tumor type and looked for associations with all available genomic features (by using comprehensive mutation data [MC3])... We used the fgsea R/Bioconductor package to compute the enrichment scores... We performed 10,000 permutations for each parameter analyzed to calculated our enrichment score.\" Exact NF1-mutant vs wild-type subgroup counts, normalized enrichment score (NES), and exact p-value are not reported numerically in the article text (displayed in Figure 3C and deposited at https://gdc.cancer.gov/about-data/publications/PanCanStemness-2018). Non-TCGA glioma validation (Turcan et al., 2012, Figure S1C) is reported for mDNAsi/mRNAsi generally rather than specifically for NF1 mutation enrichment. PubMed XML CommentsCorrections check: none (no ErratumIn or RetractionIn)."
+  "notes": "Results (Figure 3C caption): \"(C) As in A and B, GBM and LGG sorted by mDNAsi. ... All molecular and clinical features shown are statistically significant.\" STAR Methods (DNA Methylation Stemness Signatures): \"we combined the three stemness signatures (total of 219 probes) and derived a comprehensive DNA methylation index, named mDNAsi\" using one-class logistic regression (OCLR) on Illumina HumanMethylation 450 (HM450) data. STAR Methods (Stemness vs Molecular and Clinical Features): \"we performed an enrichment analysis by sorting TCGA samples by stemness index for each tumor type and looked for associations with all available genomic features (by using comprehensive mutation data [MC3])... We used the fgsea R/Bioconductor package to compute the enrichment scores... We performed 10,000 permutations for each parameter analyzed to calculated our enrichment score.\" Exact NF1-mutant vs wild-type subgroup counts, normalized enrichment score (NES), and exact p-value are not reported numerically in the article text (displayed in Figure 3C and deposited at https://gdc.cancer.gov/about-data/publications/PanCanStemness-2018). Non-TCGA glioma validation (Turcan et al., 2012, Figure S1C) is reported for mDNAsi/mRNAsi generally rather than specifically for NF1 mutation enrichment. PubMed XML CommentsCorrections check: none (no ErratumIn or RetractionIn). [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (live APIs + nf1_core_cache, 2026-12-28) and ECO/NCBITaxon check (identifier_lookups.py): NCBIGene:4763 (NF1), MONDO:0021042 (glioma), MONDO:0018177 (glioblastoma), MONDO:0021637 (low grade glioma), NCBITaxon:9606 (Homo sapiens), ECO:0000180 (clinical study evidence). Left semantic_triple=null (claim-only, DESIGN.md A7): the claim reports an association within TCGA gliomas between somatic NF1 mutations and a computed DNA methylation-based stemness index (mDNAsi), which has no HPO/MONDO CURIE or clean Biolink predicate; encoding NF1->glioma would conflate tumor cohort context with the molecular stemness outcome. Left assay_id=null (composite HM450 + OCLR + MC3/fgsea pipeline without a single OBI term). RTX-KG2 check (2026-12-28 via batch_ground_lookup.py): 0 matches for NCBIGene:4763|MONDO:0021042, NCBIGene:4763|MONDO:0018177, and NCBIGene:4763|MONDO:0021637 (note: empty result may reflect absence or API limitation)."
 }
