@@ -5454,3 +5454,4 @@
 | Triono A et al. (2023) — PLoS One | 37878632 | 2 | 2026-12-28 | eb339842, a561f055 |
 | Sun W, Liu K, Zhou H et al. (2023) Med Oncol | 37831226 | 3 | 2026-12-28 | d8a64cc8, 8410a154, 657d558d |
 | Prouteau A, Mottier S, Primot A et al. (2022) Cancers (Basel) — genomic and transcriptomic profiling of 32 canine oral mucosal melanomas defining two molecular subgroups and CFA30 candidate oncogenes TRPM7, GABPB1, and SPPL2A (PMC8774001 full text read; no ErratumIn; zero mentions of NF1, neurofibromin, neurofibromatosis, RAS, or SPRED1 in abstract, body text, tables, or figure captions; NF1 appears only in the title of one cited reference [Ref 17, Hintzsche et al. 2017, PMID:28296713]; out of scope, 0 NF1 claims) | 35053440 | 0 | 2026-12-28 | 0 claims |
+| Sievers et al. (2024) Acta Neuropathol | 39026106 | 3 | 2026-12-28 | d70bd7f5, 98d225c6, 90104822 |
