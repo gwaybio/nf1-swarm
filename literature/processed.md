@@ -5394,3 +5394,4 @@
 | Ambriz-Barrera et al. (2024) | 39264897 | 2 | 2026-12-28 | 55fc2e92, 9c4a02d6 |
 | Sudhakar et al. (2024) | 38904222 | 8 | 2026-12-28 | 77eeb723, 4ea99116, d24efcd9, 267c7f08, 315050ad, 453899b7, 57f7d337, 95e8d08e |
 | Telman-Kołodziejczyk et al. (2024) | 39336731 | 7 | 2026-12-28 | 977aaab9, 220c5cd3, 90fda30b, 628adb07, 6e0882c7, 6296406d, 1fd5ffe7 |
+| Serio et al. (2024) | 39208653 | 2 | 2026-12-28 | pending_6c6173f4, pending_c638eff8 |
