@@ -9,12 +9,40 @@
   "source_year": 2023,
   "source_date": "2023-11-17",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case (Case 8, 20-year-old male) from CBTN OpenPBTA retrospective cohort (n=19 PXA cases). Table 1 additionally reports BRAF V600E-negative, CDKN2A/B deletion-positive, pTERT-positive, PFS 31 months, and OS 108 months (deceased). Initial pathological diagnosis was PXA grade 2; DNA methylation class (Heidelberg classifier v12.8) was PA (CS 0.98); final diagnosis leaned toward NF1-associated pilocytic astrocytoma.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case (Case 8, 20-year-old male) from CBTN OpenPBTA retrospective cohort (n=19 PXA cases). Table 1 additionally reports BRAF V600E-negative, CDKN2A/B deletion-positive, pTERT-positive, PFS 31 months, and OS 108 months (deceased). Initial pathological diagnosis was PXA grade 2; DNA methylation class (Heidelberg classifier v12.8) was PA (CS 0.98); final diagnosis leaned toward NF1-associated pilocytic astrocytoma. Otto grounding (2026-12-28): Grounded via SRI Name Resolver + Node Normalizer (2026-12-28): NF1 (NCBIGene:4763), pilocytic astrocytoma (MONDO:0016691), pleomorphic xanthoastrocytoma (MONDO:0016690), glioma (MONDO:0021042), Homo sapiens (NCBITaxon:9606); ECO:0000180 verified via identifier_lookups.py (clinical study evidence). RTX-KG2 edge check for NCBIGene:4763|MONDO:0016691 returned 0 matches. Variant NF1 Q1822* not normalized (variant_normalizer.py): reference transcript not stated in paper and Q1822* lies downstream of NM_000267 vs NM_001042492.3 divergence. tissue_id and assay_id left null (composite basal ganglia-thalamic location and multi-assay NGS + methylation profiling).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pilocytic astrocytoma",
+    "object_id": "MONDO:0016691",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "Next-generation sequencing detected an NF1 Q1822* mutation. Since NF1-associated tumors can present with pronounced pleomorphic nuclei, and the MC aligned with PA with a CS of 0.98, the final diagnosis leaned towards pilocytic astrocytoma, NF1-associated.",
   "bel_notation": null,
@@ -23,11 +51,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "basal ganglia-thalamic",
   "assay": "next-generation sequencing and DNA methylation profiling (Heidelberg classifier v12.8)",
   "variant": {
