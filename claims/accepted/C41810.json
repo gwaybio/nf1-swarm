@@ -1,9 +1,9 @@
 {
-  "claim_id": null,
-  "pending_id": "4ea0be01",
+  "claim_id": "C41810",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "At the start of bevacizumab treatment for progressive pediatric optic pathway glioma, baseline total tumor volume and solid tumor volume differed significantly between NF1-associated OPGs (n=11) and KIAA1549-BRAF fusion-positive OPGs (n=9; p<0.01).",
-  "claim_type": "phenotype_association",
+  "claim_text": "During bevacizumab treatment for progressive pediatric optic pathway glioma, longitudinal changes in total tumor volume and solid tumor volume did not differ significantly between NF1-associated OPGs (n=11) and KIAA1549-BRAF fusion-positive OPGs (n=9).",
+  "claim_type": "drug_response",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_pmid": "PMID:38150061",
@@ -13,10 +13,15 @@
   "source_date": "2024-01-01",
   "source_tier": "primary",
   "source_quote": "A comparison of the changes in (intra-)tumor volumes between the NF1 (n=11) and KIAA1549-BRAF population (n=9), showed a difference in total tumor and solid tumor volume at the start of treatment (p<0.01), but not in change of volume during treatment.",
-  "status": "pending",
+  "status": "accepted",
   "semantic_triple": null,
   "bel_notation": null,
   "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:2S9ZZM9Q9V",
+      "edge_type": "HAS_OBJECT"
+    },
     {
       "label": "Disease",
       "identifier": "MONDO:0016167",
@@ -36,17 +41,12 @@
       "label": "Gene",
       "identifier": "NCBIGene:673",
       "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Drug",
-      "identifier": "UNII:2S9ZZM9Q9V",
-      "edge_type": "HAS_OBJECT"
     }
   ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Retrospective nationwide Dutch cohort (0-17 years, 2009-2022). Table 2 ('Start of BVZ'): NF1 TTV median 12.5 cm3 (range 4.2-30.6, n=11) vs KIAA1549-BRAF median 34.3 cm3 (range 15.2-179.4, n=9), p<0.01; NF1 solid TV median 12.5 cm3 (range 4.2-30.6, n=11) vs KIAA1549-BRAF median 34.3 cm3 (range 14.4-144.4, n=9), p<0.01. Single-rater manual segmentation. | Grounded by Otto (2026-12-29): claim-only (semantic_triple=null per DESIGN.md A7 — quantitative baseline tumor-volume subgroup comparison between NF1-associated and KIAA1549-BRAF fusion-positive OPGs; no Biolink predicate captures subgroup volumetric differences). Entities (HAS_OBJECT): MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:57670 (KIAA1549), NCBIGene:673 (BRAF), UNII:2S9ZZM9Q9V (bevacizumab). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=null (optic pathway is a multi-structure pathway without a single exact UBERON term); assay_id=null (no exact OBI term for manual volumetric MRI segmentation); ECO:0000180 verified. RTX-KG2c check: 0 edges for UNII:2S9ZZM9Q9V -> MONDO:0016167 and 0 edges for UNII:2S9ZZM9Q9V -> MONDO:0018975. Sources (accessed 2026-12-29): SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py (edge_constraints.yaml v2.2); ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "notes": "Table 2 longitudinal intervals (NF1 vs KIAA1549-BRAF): TTV change 0-3m -10.5% (n=11) vs -19.8% (n=9), p=0.65; 0-6m -11.4% (n=9) vs -12.2% (n=8), p=1.00; 0-12m -19.5% (n=8) vs -32.4% (n=4), p=0.40; solid TV change 0-3m -8.9% vs -19.8%, p=0.65; 0-6m -11.4% vs -11.3%, p=0.92; 0-12m -19.5% vs -34.9%, p=0.40. Nonsignificance in a small cohort does not establish equivalence. Most patients received concurrent systemic therapy (24/31 irinotecan, 6/31 vinblastine, 1/31 BVZ monotherapy). | Grounded by Otto (2026-12-29): claim-only (semantic_triple=null per DESIGN.md A7 \u2014 null statistical comparison of longitudinal volumetric drug-response metrics between NF1 and KIAA1549-BRAF subgroups). Entities (HAS_OBJECT): UNII:2S9ZZM9Q9V (bevacizumab), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:57670 (KIAA1549), NCBIGene:673 (BRAF). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=null; assay_id=null; ECO:0000180 verified. RTX-KG2c check: 0 edges for UNII:2S9ZZM9Q9V -> MONDO:0016167 and 0 edges for UNII:2S9ZZM9Q9V -> MONDO:0018975. Sources (accessed 2026-12-29): SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py (edge_constraints.yaml v2.2); ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
   "curation_history": [
     {
       "event": "extracted",
@@ -57,6 +57,11 @@
       "event": "grounded",
       "date": "2026-12-29",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-29",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
