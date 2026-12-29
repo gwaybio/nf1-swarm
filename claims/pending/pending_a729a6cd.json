@@ -12,7 +12,18 @@
   "source_date": "2022-05-16",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "Five patients (7.7%) potentially had germline mutations (Table 3). They comprised one patient with NF1, two with MSH6, and two with BRCA2 mutations.",
@@ -21,16 +32,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "OncoGuide NCC OncoPanel System paired tumor-blood next-generation sequencing",
   "variant": {
     "text": "Q2434*",
     "reference_sequence": "not stated"
   },
-  "notes": "Denominator is 65 patients reviewed by the Molecular Tumor Board out of 104 diffuse glioma patients (Abstract: 'The results of 65/104 patients with glioma who underwent CGPTs were reviewed by MTB... 5 (7.7%) were suspected of germline mutations.'). Table 3 (PMC9139713) reports row 3: ID 104_DA_NEC, CGPT NOP, Diagnosis 'Diffuse Astrocytoma, IDH-wt, NEC', Age 51, Gender F, Gene Aberration 'NF1 Q2434*', Blood Sample Diagnosis 'Yes', Therapeutic Drug Accessibility 'no'."
+  "notes": "Denominator is 65 patients reviewed by the Molecular Tumor Board out of 104 diffuse glioma patients (Abstract: 'The results of 65/104 patients with glioma who underwent CGPTs were reviewed by MTB... 5 (7.7%) were suspected of germline mutations.'). Table 3 (PMC9139713) reports row 3: ID 104_DA_NEC, CGPT NOP, Diagnosis 'Diffuse Astrocytoma, IDH-wt, NEC', Age 51, Gender F, Gene Aberration 'NF1 Q2434*', Blood Sample Diagnosis 'Yes', Therapeutic Drug Accessibility 'no'. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 -- single-patient suspected/potential germline NF1 finding within a 5/65 [7.7%] MTB germline-suspicion cohort summary; no Biolink predicate in edge_constraints.yaml v2.2 faithfully encodes an unconfirmed/potential germline finding in one case). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0021042 (glioma; diffuse glioma has no dedicated MONDO term, cf. UMLS:C4289690; Table 3 patient diagnosis is diffuse astrocytoma, cf. MONDO:0016686). Variant Q2434* not normalized by scripts/variant_normalizer.py because reference_sequence is 'not stated' in the paper and positions past codon 1370 are ambiguous between NM_000267 and MANE Select NM_001042492.3; Dirk's variant fields left intact. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=null (OncoGuide NCC OncoPanel System paired tumor-blood NGS), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2 check (2026-12-28): 0 existing edges for NCBIGene:4763 -> UMLS:C4289690. Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, EBI OLS4 / NCBI Taxonomy (via scripts/identifier_lookups.py), scripts/variant_normalizer.py, RTX-KG2c PloverDB."
 }
