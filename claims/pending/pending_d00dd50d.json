@@ -12,11 +12,31 @@
   "source_date": "2016-04-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0019210",
+      "label": "Disease",
+      "name": "cutaneous neuroendocrine carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "cutaneous neuroendocrine carcinoma",
+    "object_id": "MONDO:0019210",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "source_quote": "Genomic abnormalities in the PI3K/AKT/mTOR pathway were noted in 53% (9/17) of patients. There were 10 molecular abnormalities in these nine patients; one patient (case 13) had an aberration in both PIK3R1 and PTEN. The most common genomic aberration was in PIK3CA [found in three patients (cases 13, 15 and 16)]; two patients had a genomic aberration of the NF1 gene.",
-  "notes": "Retrospective series of 17 patients with Merkel cell carcinoma referred to Foundation Medicine (December 2011 to April 2014) for targeted NGS on archival FFPE tumor tissue (Materials and Methods; Results, Table 2: \"NF1 | 2 | 12 | Yes\"). The two NF1-altered cases were Case 1 (NF1 L937*) and Case 17 (NF1 splice site 5609 + 1G > A) (Table 1). Germline testing, tumor site/primary-vs-metastatic status, and Merkel cell polyomavirus status were not available (Discussion). Note: the paper text in Results erroneously mentions PIK3R1 and PTEN for case 13 (Table 1 lists PIK3CA and PTEN for case 13), which does not affect the NF1 count (2/17).",
+  "notes": "Retrospective series of 17 patients with Merkel cell carcinoma referred to Foundation Medicine (December 2011 to April 2014) for targeted NGS on archival FFPE tumor tissue (Materials and Methods; Results, Table 2: \"NF1 | 2 | 12 | Yes\"). The two NF1-altered cases were Case 1 (NF1 L937*) and Case 17 (NF1 splice site 5609 + 1G > A) (Table 1). Germline testing, tumor site/primary-vs-metastatic status, and Merkel cell polyomavirus status were not available (Discussion). Note: the paper text in Results erroneously mentions PIK3R1 and PTEN for case 13 (Table 1 lists PIK3CA and PTEN for case 13), which does not affect the NF1 count (2/17). | [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (batch_ground_lookup.py), EBI OLS4 (MONDO/OBI), and identifier_lookups.py (queried 2026-12-28): NF1=NCBIGene:4763 (Gene), Merkel cell carcinoma=MONDO:0019210 (cutaneous neuroendocrine carcinoma, Disease), organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence). tissue_id left null (tumor identity belongs in MONDO; tumor site not available); assay_id left null (no exact OBI term for targeted NGS panel; analytical method text preserved). Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0019210 (positive). RTX-KG2 edge check (NCBIGene:4763|MONDO:0019210, 2026-12-28): 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,10 +45,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted next-generation sequencing (Foundation Medicine, 182 or 236 cancer-related genes)"
 }

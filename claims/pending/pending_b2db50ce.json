@@ -12,11 +12,31 @@
   "source_date": "2016-04-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0019210",
+      "label": "Disease",
+      "name": "cutaneous neuroendocrine carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "cutaneous neuroendocrine carcinoma",
+    "object_id": "MONDO:0019210",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "source_quote": "NF1 splice site 5609 + 1G > A | X | Yes",
-  "notes": "Results, Table 1 (\"Genomic portfolio in each of 17 patients with Merkel cell carcinoma\"), Case 17: NF1 splice site 5609 + 1G > A co-occurred with APC W2612*, EPHA5 R417Q (printed as EPHAS in Table 1), RB1 W99*, TP53 P151S, and TP53 R248W (5 altered genes total; NF1 classified by authors under PI3K/AKT/mTOR pathway and potentially actionable). Archival FFPE tumor tissue sequenced at Foundation Medicine (>250X depth); germline testing and Merkel cell polyomavirus status were not performed.",
+  "notes": "Results, Table 1 (\"Genomic portfolio in each of 17 patients with Merkel cell carcinoma\"), Case 17: NF1 splice site 5609 + 1G > A co-occurred with APC W2612*, EPHA5 R417Q (printed as EPHAS in Table 1), RB1 W99*, TP53 P151S, and TP53 R248W (5 altered genes total; NF1 classified by authors under PI3K/AKT/mTOR pathway and potentially actionable). Archival FFPE tumor tissue sequenced at Foundation Medicine (>250X depth); germline testing and Merkel cell polyomavirus status were not performed. | [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (batch_ground_lookup.py), EBI OLS4 (MONDO/OBI), and identifier_lookups.py (queried 2026-12-28): NF1=NCBIGene:4763 (Gene), Merkel cell carcinoma=MONDO:0019210 (cutaneous neuroendocrine carcinoma, Disease), organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence). tissue_id left null (tumor identity belongs in MONDO; tumor site not available); assay_id left null (no exact OBI term for targeted NGS panel; analytical method text preserved). Variant normalization (variant_normalizer.py, 2026-12-28): 5609 + 1G > A not normalized because reference_sequence is not stated in the paper (preserved verbatim; bare c. position ambiguous between NM_000267 and NM_001042492.3). Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0019210 (positive). RTX-KG2 edge check (NCBIGene:4763|MONDO:0019210, 2026-12-28): 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +45,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted next-generation sequencing (Foundation Medicine, 182 or 236 cancer-related genes)",
   "variant": {
     "text": "5609 + 1G > A",
