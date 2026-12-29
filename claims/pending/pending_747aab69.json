@@ -11,29 +11,51 @@
   "source_date": "2018-08-16",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006301",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "metanephric adenoma",
+    "object_id": "MONDO:0006301"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "kidney",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002113",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +68,5 @@
     "text": "c.4207G>A (p.G1403S)",
     "reference_sequence": "not stated"
   },
-  "notes": "Extracted from Table 3 ('Gene altered in MA', row 'NF1': Number of mutation events = 6; Exon_Rank = 43, 46, 32; Missense or stop-gained mutations = p.G1403S, p.Y2285*; Base mutation = c.4207G>A, c.6855C>A; Synonymous or intronic mutations = p.S2152=; Base mutation = c.6456T>C). Reference transcript for NF1 is not stated (reads mapped to hg19; Methods 'DNA preparations and NGS analysis'). Per-variant case count among the 6 NF1 mutation events in the 28-case Chinese MA cohort is not specified; tumor-only sequencing with >0.1% population frequency germline filter."
+  "notes": "Extracted from Table 3 ('Gene altered in MA', row 'NF1': Number of mutation events = 6; Exon_Rank = 43, 46, 32; Missense or stop-gained mutations = p.G1403S, p.Y2285*; Base mutation = c.4207G>A, c.6855C>A; Synonymous or intronic mutations = p.S2152=; Base mutation = c.6456T>C). Reference transcript for NF1 is not stated (reads mapped to hg19; Methods 'DNA preparations and NGS analysis'). Per-variant case count among the 6 NF1 mutation events in the 28-case Chinese MA cohort is not specified; tumor-only sequencing with >0.1% population frequency germline filter. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28) and nf1_core_cache: NF1 -> NCBIGene:4763 (Gene), metanephric adenoma -> MONDO:0006301 (Disease), human -> NCBITaxon:9606, kidney -> UBERON:0002113; ECO:0000180 verified via identifier_lookups.py (clinical study evidence). Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0006301 (edge_constraints.yaml v2.2). Variant normalization via scripts/variant_normalizer.py declined because reference_sequence is not stated in the paper and bare c.4207G>A (>c.4110) is ambiguous between NM_000267 and NM_001042492.3 (MANE Select); variant left unnormalized. RTX-KG2 check (2026-12-28): 0 existing edges for NCBIGene:4763|MONDO:0006301."
 }
