@@ -26,7 +26,7 @@ Two different things happen here, and we design them separately.
 | Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, `scripts/build_ladybug.py` (migrations 001–013 frozen) |
 | State of design | **Decided** (Part A) | **Decided** (Part B: G1–G6, G9, B6; builder implemented 2026-12-11; G7–G8 open) |
 
-A claim moves Dirk → Otto → Rey → Kim, with Archie verifying when needed. Separately, Stan answers scientific questions from accepted claims as Assertions, each with a scope and a verdict; Agnes judges and accepts them. How Assertions are stored is open (#5650).
+A claim moves Dirk → Otto → Rey → Kim, with Archie verifying when needed. Separately, Stan answers scientific questions from accepted claims as Assertions, each with a scope and a verdict; Agnes judges and accepts them into `assertions/accepted/<verdict>/A####.json` (governed by `assertions/schema.json` and `assertion_contract.yaml`, compiled into LadybugDB via `scripts/assertion_graph.py`).
 The claim file accumulates the record at each stop; the graph receives what Rey has accepted.
 The claim design has to let the graph populate, but the two are designed on their own terms.
 
@@ -276,7 +276,7 @@ The sections below describe what exists, then the questions that remain.
 - Zero Docker containers, zero JVM daemon, and zero database credentials (`NEO4J_PASSWORD` eliminated).
 - Fast deterministic full rebuilds (~35–40s with `--fts` BM25 full-text search index and all 14 verification checks; atomic swap into `knowledge-graph/nf1_kg.lbug`).
 - Full Cypher compatibility with our per-label node tables and `REL TABLE GROUP` edge schema (`node_schemas.yaml`, `edge_constraints.yaml`), queryable by agents via `scripts/mcp_oracle.py` and directly in Python.
-- Only Kim rebuilds the live graph; migrations 001–013 in `knowledge-graph/migrations/` remain frozen historical records (G9). No new node label or edge type without a GitHub issue and Rey's approval.
+- Only Kim rebuilds the live graph; historical Cypher migrations 001–013 are retired in git history and never replayed (G9). No new node label or edge type without a GitHub issue and Rey's approval.
 
 ## B2. What exists today — under review
 
@@ -520,13 +520,13 @@ The specifications:
 
 ## Guard rails
 
-- Changes to `scientific-governance/` (rules, validation harness, approved snapshots), `claims/schema.json`, `DESIGN.md`, and `.github/CODEOWNERS` need a PR; the pre-push hook (`scripts/refuse_main_push.sh`) refuses a direct push to `main`.
+- Changes to `scientific-governance/` (rules, validation harness, approved snapshots), `claims/schema.json`, `assertions/schema.json`, `benchmarks/mcp_oracle/questions/approved/`, `DESIGN.md`, and `.github/CODEOWNERS` need a PR; the pre-push hook (`scripts/refuse_main_push.sh`) refuses a direct push to `main`.
 - CI (`ci.yml`) runs `claim_validator.py`, pytest suites, and `approval_checker.py` on every push to `main` and on manual dispatch; `daily-health.yml` re-runs them daily.
   Pull-request-triggered workflows run targeted checks (`pr-agent.yml` auto-review, `biolink-mappings.yml`, `cited-pmids.yml`, and Discord PR notification), while full `ci.yml` runs on push to `main`, so run `scientific-governance/claim-validation-harness/run_tests.sh` and `uv run pytest tests -q` locally before opening a PR.
 - Agents write test DATA (new CSV rows, new YAML blocks), never harness code.
 
 ## Schema versioning
 
-Numbered Cypher migrations `001`–`013` in `knowledge-graph/migrations/` are frozen historical records and are never replayed (`G9`, `knowledge-graph/migrations/README.md`).
+Numbered Cypher migrations `001`–`013` are retired in git history and are never replayed (`G9`).
 LadybugDB node and relationship tables are generated directly from `scientific-governance/scientific-claim-rules/node_schemas.yaml` and `edge_constraints.yaml` on every build.
 `uv run --extra ladybug python scripts/build_ladybug.py --fts` deterministically rebuilds `knowledge-graph/nf1_kg.lbug` from `knowledge-graph/seeds/` and `claims/accepted/*.json`, runs all 14 verification checks, builds the BM25 FTS index, and atomically swaps the file into place.
