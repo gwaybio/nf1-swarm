@@ -5723,3 +5723,4 @@
 | Bennebroek et al. (2021) | 34673789 | 11 | 2026-12-28 | 3ffa48b2, c93b6b88, 859d27cb, 62d4aac4, 0d3d980d, 17168587, 90ddb61e, e4b30d21, 74a632b6, f316d078, 75cec972 |
 | Kaburagi et al. (2022) Haematologica | 33730843 | 8 | 2026-12-28 | 44d3acb1, 4049e774, ce6ff6d4, 61a1921a, 2281b116, 71d9617a, 8cd53512, 932aef33 |
 | Buddham et al. (2022) — J Microbiol Biotechnol | 35001007 | 3 | 2026-12-28 | ddee214a, db0cf4d4, ec41dc5f |
+| Knight et al. (2022) Children (Basel) [review] | 35053663 | 16 | 2026-12-28 | 186da2ff, 7a56eada, a0964c26, 9ac146b5, 72ecc2e2, 0ffdb4fd, c802328b, e0c6b7e9, aa42bb1b, dea09da5, 2f770073, b353d107, 6af5f77a, 3042ea4c, 7e4bae0e, e9791ff1 |
