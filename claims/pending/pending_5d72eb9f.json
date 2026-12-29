@@ -7,7 +7,18 @@
   "source_year": 2018,
   "source_date": "2018-05-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +29,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +58,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "These (C, E) were confirmed as benign neurofibroma by pathology (B). The hypermetabolic lesions under sternocleidomastoid, near piriformis, and gastrocnemius of left were neurogenic tumors.",
-  "notes": "Single-patient case report (n=1, 17-year-old man diagnosed with NF1; Figure 1A-E caption and Case report section). Case report also notes diffuse hypermetabolic foci on 18F-FDG PET/CT, with clavicular hypermetabolic tissue identified as brown adipose tissue (BAT) and pharyngeal uptake as physiological.",
+  "notes": "Single-patient case report (n=1, 17-year-old man diagnosed with NF1; Figure 1A-E caption and Case report section). Case report also notes diffuse hypermetabolic foci on 18F-FDG PET/CT, with clavicular hypermetabolic tissue identified as brown adipose tissue (BAT) and pharyngeal uptake as physiological. Grounding (Otto, 2026-12-28; SRI Name Resolver + SRI Node Normalizer + nf1_core_cache, edge_constraints.yaml v2.2): NF1 -> MONDO:0018975 (neurofibromatosis type 1), benign neurofibroma -> MONDO:0016755 (neurofibroma; canonicalized from HP:0001067), organism -> NCBITaxon:9606 (Homo sapiens), evidence_type ECO:0000180 verified (clinical study evidence); 18F-FDG PET/CT preserved in assay text with assay_id null (no specific OBI term mapped). Claim-only (semantic_triple: null) per DESIGN.md A7 because no Biolink predicate in edge_constraints.yaml cleanly captures hypermetabolic 18F-FDG PET/CT imaging uptake in benign neurofibromas. RTX-KG2 check (2026-12-28): MONDO:0018975|MONDO:0016755 and MONDO:0018975|HP:0001067 returned 0 matches.",
   "source_tier": "primary"
 }
