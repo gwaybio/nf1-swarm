@@ -5416,3 +5416,4 @@
 | Plum PS et al. (2024) | 38877653 | 1 | 2026-12-28 | 1727a9f0 |
 | Sipilä et al. (2024) Genes Environ | 38711096 | 1 | 2026-12-28 | pending_84787953 |
 | Chen SH et al. (2024) Cancer Med | 38895905 | 1 | 2026-12-28 | pending_31908116 |
+| Lee Y, Seo SH, Kim J et al. (2024) | 38568469 | 1 | 2026-12-28 | 9858a103 |
