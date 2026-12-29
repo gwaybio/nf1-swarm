@@ -5824,3 +5824,4 @@
 | Ghajar et al. (2026) JPRAS Open | 42718844 | 18 | 2026-12-28 | c458100d, aaabf8d5, 42205baa, 3221df38, 5e6f229d, a7105b0e, 03080066, 2050fbbc, cf2d6662, 36025224, c06d88d7, 295b6335, 8160a350, 69b90a66, c4caf53d, 18d21465, d94c2d67, 63253896 |
 | Dean et al. (2026) | 42658051 | 5 | 2026-12-28 | 55f21332, d57f99c9, 07422962, 433487d5, a8e08acf |
 | Basole et al. (2026) — Front Mol Neurosci | 42683315 | 8 | 2026-12-28 | d50dd05e, 034c4f33, 191fc10f, b8ddd9a9, bfb65b7e, 19ae4a6f, bd85d57e, b41a860e |
+| Jurca AA et al. (2026) Children (Basel) | 42509937 | 7 | 2026-12-28 | d831ce6d, 23057a2b, dd56e8e4, 793ad076, 592c0873, 9eb89f10, 3096ae88 |
