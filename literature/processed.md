@@ -5729,3 +5729,4 @@
 | Kehrer-Sawatzki & Cooper (2022) — Hum Genet | 34928431 | 28 | 2026-12-28 | 2d2a21e6, 830bf458, 9e7b2e1f, 2918a076, cfb399cd, 15c254c5, 4ae6cecb, 161f2648, 6f000773, b736d593, 9f517c1b, fd9118e7, 48695a8d, 44f9b17b, 1a9c622f, 86e5fadd, 538a1587, 95ed911f, 3f40a955, 83464351, 5f55d3b2, 3892a4b3, 2ce06602, 5c6b4884, 46eddaa1, 0c1bcfed, 6c5ed5f3, a9f66dbe |
 | Sur ML, Armat I, Sur G et al. (2022) Children (Basel) | 35053664 | 10 | 2026-12-28 | pending_6136718c, pending_531a479b, pending_76fd590e, pending_6c264073, pending_85ef33eb, pending_748d4d3a, pending_477c5513, pending_e59344df, pending_7c8238f4, pending_f3036cee |
 | Ahmed AA, Farooqi MS, Habeebu SS et al. (2022) | 35158790 | 1 | 2026-12-28 | pending_c411f1b5 |
+| Hebron KE, Hernandez ER, Yohe ME et al. (2022) Dis Model Mech | 35178568 | 5 | 2026-12-28 | 426a7728, a722a78d, 826128ee, a10f3171, 19ae4e25 |
