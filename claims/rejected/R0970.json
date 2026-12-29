@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "R0970",
   "resurrected_from": null,
   "source_pmid": "PMID:41225983",
   "source_doi": "DOI:10.3390/diagnostics15212690",
@@ -7,7 +7,7 @@
   "source_year": 2025,
   "source_date": "2025-10-24",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "rejected",
   "related_nodes": [
     {
       "label": "Disease",
@@ -21,12 +21,17 @@
     },
     {
       "label": "Disease",
-      "identifier": "MONDO:0001150",
+      "identifier": "MONDO:0011057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1060198",
       "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Phenotype",
-      "identifier": "HP:0002059",
+      "identifier": "HP:0002597",
       "edge_type": "HAS_OBJECT"
     }
   ],
@@ -45,6 +50,13 @@
       "event": "grounded",
       "date": "2026-12-27",
       "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-29",
+      "agent": "rey",
+      "rejection_class": "biological",
+      "reason": "Archie verification (2026-12-27, issue #7620) CONTRADICTED: direct text-vs-table contradiction in both variable name and p-value. Abstract and Results para 8 report vasculopathy (p = 0.015) citing Table 3, but Table 3 contains no vasculopathy row\u2014it lists Ischemic Stroke (beta = 3.3491, OR = 28.46, p = 0.010), while p = 0.015 in Table 3 belongs to the UBO row (OR = 0.22, p = 0.015)."
     }
   ],
   "agent_type": "text_mining_agent",
@@ -62,12 +74,12 @@
   "assay": "brain MRI",
   "assay_id": null,
   "variant": null,
-  "pending_id": "a91c57e7",
-  "claim_text": "In a cohort of 118 children with NF1 (14 with epilepsy, 104 without), hydrocephalus was a statistically significant predictor of epilepsy in univariate (OR = 43.67, p = 0.001) and multivariate Firth-penalized logistic regression adjusted for brain atrophy (OR = 60.2, 95% CI 5-8413, p < 0.001).",
+  "pending_id": null,
+  "claim_text": "In a cohort of 118 children with NF1 (14 with epilepsy, 104 without), cerebral vasculopathy was reported as a statistically significant predictor of epilepsy (p = 0.015 in Results text; Table 3 reports Ischemic Stroke OR = 28.46, p = 0.010).",
   "claim_type": "phenotype_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "We found statistically significant predictive values of hydrocephalus (p = 0.001), brain atrophy (p = 0.002), and vasculopathy (p = 0.015) for epilepsy in children with NF1 (Table 3).",
-  "notes": "Results, paragraph 8, Table 3 (univariate Firth logistic regression: beta=3.7766, OR=43.67, p=0.001), and Table 4 (multivariate adjusted for brain atrophy: beta=4.0976, OR=60.2, 95% CI 5-8413, p<0.001). Discrepancy note: Discussion states hydrocephalus occurred in 3 epilepsy cases vs 0 non-epilepsy cases, whereas Table 2 lists hydrocephalus for only 1 epilepsy patient (Patient 8). Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (MONDO/HPO/NCBITaxon/UBERON, edge_constraints v2.2): claim-only (semantic_triple: null) because no Biolink predicate fits Disease/Phenotype statistical predictor of epilepsy within an NF1 cohort; assay_id left null (no verified OBI mapping for brain MRI). RTX-KG2 check: 0 matches for MONDO:0018975|MONDO:0001150 and MONDO:0018975|MONDO:0005027."
+  "notes": "Results, paragraph 8 and Table 3. Internal discrepancy flagged: Results text reports vasculopathy p = 0.015, whereas Table 3 lists Ischemic Stroke (beta=3.3491, OR=28.46, p=0.010) and no separate vasculopathy row (p=0.015 is the UBO row in Table 3). Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (MONDO/HPO/NCBITaxon/UBERON, edge_constraints v2.2): claim-only (semantic_triple: null) because no Biolink predicate fits Disease/Phenotype statistical predictor of epilepsy within an NF1 cohort; cerebral vasculopathy grounded to MONDO:0011057 (cerebrovascular disorder) and HP:0002597 (Abnormality of the vasculature), ischemic stroke to MONDO:1060198; assay_id left null. RTX-KG2 check: 0 matches for MONDO:0018975|MONDO:0005027."
 }
