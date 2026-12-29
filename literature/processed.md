@@ -5600,3 +5600,4 @@
 | Nowak et al. (2018) Int J Oncol | 30066861 | 4 | 2026-12-28 | f6cf4d5d, 2695af51, 2ef559c5, 5c799aec |
 | Al-Sharefi et al. (2018) Endocr Connect | 30120202 | 8 | 2026-12-28 | 0ec25881, 1a0aa47e, 1357f686, 0d5489e9, 04b3b5a8, d598bf02, 85231d5c, ba0e07e3 |
 | Wang X, Shen C, Chen X et al. (2018) | 30137205 | 1 | 2026-12-28 | pending_40309f44 |
+| Luoto et al. (2018), Cancer Res | 29921698 | 4 | 2026-12-28 | pending_322abc0b, pending_977feaf6, pending_8af4cb2a, pending_fb4ee96b |
