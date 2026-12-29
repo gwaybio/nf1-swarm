@@ -5642,3 +5642,4 @@
 | Lu X, Shaw CA, Patel A et al. (2007) | 17389918 | 1 | 2026-12-28 | 5dab6181 |
 | Packer RJ, Iavarone A, Jones DTW et al. (2020) Neuro Oncol | 32055852 | 19 | 2026-12-28 | 871b7a27, 689d4f0a, c596948b, bf37bd67, c84c94f7, b79c8786, 1efad730, ef0006b6, 50cdc616, 0f244cd0, 04098073, dd32d038, 2f3eacf6, 827c292b, 0b7bb465, cc5cb663, de9c57e2, 073f512e, 6b9ad3bd |
 | Krepler et al. (2017) Cell Rep | 29141225 | 2 | 2026-12-28 | 95502032, c0056360 |
+| Zhang X, Murray B, Mo G et al. (2020) — Genes (Basel) | 32182803 | 21 | 2026-12-28 | 0d2ae0fe, 9a7d9fe0, f933d51a, 86cdd7a1, 2dba1092, 45455d89, e8e1c94c, c5f228e0, 7f8de43e, 021e4c9f, 042a9760, c5af216c, de416a18, ddd2128d, 72a8a2a1, df298777, 99fa8317, 332ecde7, 9594cdec, ffbb1c09, 26ce7355 |
