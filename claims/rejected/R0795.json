@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "473bae2a",
+  "claim_id": "R0795",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "In a cross-sectional cohort of 133 adults with NF1, obesity (BMI >= 30 kg/m2) was present in 18% (24/133; 95% CI 12%-25%) and did not differ significantly between adults with fatigue (16%, 16/100) and without fatigue (24%, 8/33; P = 0.29).",
+  "claim_text": "In a cross-sectional cohort of 133 adults with NF1 (130 evaluated), overt hypothyroidism was present in 8% (11/130; 95% CI 5%-15%) and did not differ significantly between adults with fatigue (7%, 7/99) and without fatigue (13%, 4/31; P = 0.28).",
   "claim_type": "phenotype_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
@@ -12,7 +12,7 @@
   "source_year": 2024,
   "source_date": "2024-03-15",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "rejected",
   "related_nodes": [
     {
       "label": "Disease",
@@ -21,7 +21,7 @@
     },
     {
       "label": "Disease",
-      "identifier": "MONDO:0011122",
+      "identifier": "MONDO:0005420",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -30,7 +30,7 @@
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "notes": "Methods define obesity as BMI >= 30 kg/m2. Table 2: obesity 24 (18%, 0 missing), fatigue 16 (16%) vs no fatigue 8 (24%), P = 0.29. | Otto (2026-12-29): Grounded via SRI Name Resolver + Node Normalizer (2026-12-29) and nf1_core_cache: NF1 (MONDO:0018975), obesity disorder (MONDO:0011122; canonical for HP:0001513), Fatigue (HP:0012378), human (NCBITaxon:9606). RTX-KG2 check (MONDO:0018975 -> HP:0001513): 0 edges found. Claim-only (semantic_triple: null): combines cohort prevalence with null statistical comparison by fatigue status (P = 0.29).",
+  "notes": "Table 2: hypothyroidism 11 (8%, 3 missing), fatigue 7 (7%, 1 missing) vs no fatigue 4 (13%, 2 missing), P = 0.28. Subclinical hypothyroidism was 3 (2%, P = 0.11). | Otto (2026-12-29): Grounded via SRI Name Resolver + Node Normalizer (2026-12-29) and nf1_core_cache: NF1 (MONDO:0018975), hypothyroidism (MONDO:0005420; canonical for HP:0000821), Fatigue (HP:0012378), human (NCBITaxon:9606). RTX-KG2 check (MONDO:0018975 -> HP:0000821): 0 edges found. Claim-only (semantic_triple: null): combines cohort prevalence with null statistical comparison by fatigue status (P = 0.28).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -47,11 +47,18 @@
       "event": "grounded",
       "date": "2026-12-29",
       "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-29",
+      "agent": "rey",
+      "rejection_class": "structural",
+      "reason": "source_quote: omits fatigue vs non-fatigue comparison (7/99 vs 4/31, P = 0.28), overt qualifier, and 130 denominator; notes cannot rescue unquoted Table 2 results"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
-  "assay": "physical examination BMI measurement"
+  "assay": "venous blood fT4 and TSH measurement and medical record review"
 }
