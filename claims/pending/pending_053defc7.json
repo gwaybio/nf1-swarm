@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "Among 614 sample datasets with LGG histology record, we identified 253 cases with IDH1 and 14 cases with IDH2 mutation. TERT promotor mutations were found in 154, LOH 1p/19q codeletion in 81, NF1 alterations in 10 and a BRAF V600E mutation in two cases.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "low grade glioma",
+    "object_id": "MONDO:0021637"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,14 +40,21 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "assay": "TCGA sequencing profile analysis",
-  "notes": "Sequencing profiles of patients with CNS LGG retrieved from TCGA-LGG (Material and methods: TCGA dataset and statistical analysis; Results: TCGA dataset analysis). After excluding 416 anaplastic tumors from 1,030 clinical datasets (460 females, 570 males; mean age 42.9 years, range 14-87 years), 614 sample datasets with LGG histology record were screened for IDH1/2, H3F3A, NF1, BRAF, and FGFR1 mutations; 10/614 (1.6%) carried NF1 alterations. Specific NF1 variant types and germline vs. somatic status were not detailed.",
+  "notes": "Sequencing profiles of patients with CNS LGG retrieved from TCGA-LGG (Material and methods: TCGA dataset and statistical analysis; Results: TCGA dataset analysis). After excluding 416 anaplastic tumors from 1,030 clinical datasets (460 females, 570 males; mean age 42.9 years, range 14-87 years), 614 sample datasets with LGG histology record were screened for IDH1/2, H3F3A, NF1, BRAF, and FGFR1 mutations; 10/614 (1.6%) carried NF1 alterations. Specific NF1 variant types and germline vs. somatic status were not detailed. Grounding (Otto, 2026-12-28): NCBIGene:4763 (NF1, nf1_core_cache + SRI Node Normalizer), MONDO:0021637 (low grade glioma, SRI Name Resolver + Node Normalizer), NCBITaxon:9606 (Homo sapiens), UBERON:0001017 (central nervous system), ECO:0000180 (clinical study evidence, EBI OLS4). Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0021637 (biolink:gene_associated_with_condition). RTX-KG2 check (2026-12-28): 0 edges for NCBIGene:4763|MONDO:0021637.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
