@@ -11,15 +11,35 @@
   "source_date": "2023-10-13",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mucosal melanoma",
+    "object_id": "MONDO:0000544",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000544",
+      "name": "mucosal melanoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -29,13 +49,18 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "657d558d",
@@ -43,5 +68,5 @@
   "source_quote": "NF1 had nonsynonymous SNVs/InDels in 4 anorectal and 5 gynecological patients among which primary and metastatic samples of one patient both had mutations and one patient had 2 mutations. Taken together, 20.45% (9/44) of patients were affected by NF1 mutations.",
   "knowledge_level": "observation",
   "assay": "whole-exome sequencing with GATK Mutect2 somatic SNV/InDel calling",
-  "notes": "Cohort: 48 tumor samples (24 fresh-frozen anorectal, 24 FFPE female urinary-genital tract) from 44 Chinese patients with matched peripheral blood normals; average sequencing depth 114x tumor (range 39-206) and 139x normal (range 40-268). Abstract rounds NF1 mutation frequency to 20%."
+  "notes": "Cohort: 48 tumor samples (24 fresh-frozen anorectal, 24 FFPE female urinary-genital tract) from 44 Chinese patients with matched peripheral blood normals; average sequencing depth 114x tumor (range 39-206) and 139x normal (range 40-268). Abstract rounds NF1 mutation frequency to 20%. Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (nf1_core_cache for NCBIGene:4763 NF1; MONDO:0000544 mucosal melanoma) and EBI OLS4 via identifier_lookups.py (NCBITaxon:9606 Homo sapiens, OBI:0002118 exome sequencing assay, ECO:0000180 clinical study evidence). tissue_id left null (composite tumor cohort; disease identity captured in MONDO:0000544). RTX-KG2 edge check (NCBIGene:4763|MONDO:0000544 and NCBIGene:4763|MONDO:0005105): 0 existing edges."
 }

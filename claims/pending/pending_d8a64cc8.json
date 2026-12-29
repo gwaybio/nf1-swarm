@@ -11,15 +11,35 @@
   "source_date": "2023-10-13",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mucosal melanoma",
+    "object_id": "MONDO:0000544",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000544",
+      "name": "mucosal melanoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -29,13 +49,18 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "d8a64cc8",
@@ -43,5 +68,5 @@
   "source_quote": "Among the genes identified as significantly amplified or deleted by GISTIC2 (q < 0.1), we focused on the genes that annotated as known cancer driver genes by COSMIC Cancer Gene Census or reported as melanoma driver genes previously. KIT was significantly amplified. CDKN2A, NF1, NRAS, RPL5, TRIM33, RBM15, CASP3, FAT1, FANCA, EZR, CREBBP, BCR, SMARCB1, CIC, IL2, AFF1, PTPN13, RAP1GDS1, LEF1, TET2, and FAT4 were significantly deleted (Fig. 1C).",
   "knowledge_level": "statistical_association",
   "assay": "whole-exome sequencing with CNVkit and GISTIC2.0 copy number variation analysis",
-  "notes": "Cohort: 48 tumor samples (24 fresh-frozen anorectal, 24 FFPE female urinary-genital tract) with matched peripheral blood normal controls from 44 Chinese patients at Fudan University Shanghai Cancer Center (Methods, 'Patients and samples' and 'Copy number variation analysis': CNVkit v0.8.3, Sequenza v3.0.0, GISTIC2.0)."
+  "notes": "Cohort: 48 tumor samples (24 fresh-frozen anorectal, 24 FFPE female urinary-genital tract) with matched peripheral blood normal controls from 44 Chinese patients at Fudan University Shanghai Cancer Center (Methods, 'Patients and samples' and 'Copy number variation analysis': CNVkit v0.8.3, Sequenza v3.0.0, GISTIC2.0). Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (nf1_core_cache for NCBIGene:4763 NF1; MONDO:0000544 mucosal melanoma) and EBI OLS4 via identifier_lookups.py (NCBITaxon:9606 Homo sapiens, OBI:0002118 exome sequencing assay, ECO:0000180 clinical study evidence). tissue_id left null (composite tumor cohort; disease identity captured in MONDO:0000544). RTX-KG2 edge check (NCBIGene:4763|MONDO:0000544 and NCBIGene:4763|MONDO:0005105): 0 existing edges."
 }
