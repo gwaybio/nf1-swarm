@@ -5450,3 +5450,4 @@
 | Alturkustani M (2023) — Diagnostics (Basel) | 37998600 | 2 | 2026-12-28 | 8a0faba8, f507ddb9 |
 | Erdmann-Pham et al. (2023) Nat Commun | 37932252 | 2 | 2026-12-28 | 7c22f4a1, 561fba16 |
 | Loh JW, Lim AH, Chan JY et al. (2023) Ther Adv Med Oncol | 37920257 | 3 | 2026-12-28 | pending_b433a28b, pending_f898cd8b, pending_8f338fcf |
+| Bedics G et al. (2023) Sci Rep | 37891325 | 2 | 2026-12-28 | 7491e611, 016772a8 |
