@@ -13,20 +13,48 @@
   "source_tier": "primary",
   "source_quote": "Mutations were identified in BRAF in 15 (30%) samples, NRAS in 14 (28%) samples, TERT promoter mutations in 13 (26%) samples, NF1 mutations in 7 (14%) samples (3 of which were clearly inactivating mutations) and KIT mutations in 3 (6%) samples (two being known activating mutations).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "cutaneous melanoma",
+    "object_id": "MONDO:0005012"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "acral skin",
   "assay": "targeted next-generation sequencing (29-gene amplicon-based panel)",
-  "notes": "Cohort denominator n=50 from 'Tumor samples from 50 melanomas arising in acral sites patients were analyzed with a target sequencing panel' (Results, Mutational analysis); custom 29-gene amplicon-based panel covering the TERT promoter and coding regions of 29 genes recurrently mutated in cutaneous and uveal melanoma (Methods, DNA isolation and targeted sequencing). Table 4 and Supplemental Table 1 were not included in the extracted full text."
+  "notes": "Cohort denominator n=50 from 'Tumor samples from 50 melanomas arising in acral sites patients were analyzed with a target sequencing panel' (Results, Mutational analysis); custom 29-gene amplicon-based panel covering the TERT promoter and coding regions of 29 genes recurrently mutated in cutaneous and uveal melanoma (Methods, DNA isolation and targeted sequencing). Table 4 and Supplemental Table 1 were not included in the extracted full text. | Grounded by Otto (2026-12-28): NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0005012 (cutaneous melanoma); MONDO has no general 'acral melanoma' class (MONDO:0003865 is specifically acral lentiginous melanoma, whereas this cohort includes all melanomas arising in acral sites), so MONDO:0005012 is the closest canonical MONDO term; HP:0012056 (Cutaneous melanoma, Phenotype, HAS_OBJECT) included to satisfy genetic_association Phenotype label in claim_contract.yaml v3.0. Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term for acral skin across palms, soles, and dorsal digits); assay_id left null (no exact OBI term for targeted NGS panel; broader DNA sequencing assay is OBI:0000626); evidence_type=ECO:0000180 verified. RTX-KG2c check (via scripts/batch_ground_lookup.py, 2026-12-28): 0 edges returned for NCBIGene:4763 -> MONDO:0005012 and NCBIGene:4763 -> MONDO:0005105 (note: empty response may reflect lookup/endpoint state). Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (UBERON, OBI), ECO via scripts/identifier_lookups.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

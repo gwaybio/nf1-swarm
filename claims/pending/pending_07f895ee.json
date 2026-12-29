@@ -13,7 +13,23 @@
   "source_tier": "primary",
   "source_quote": "No other statistically significant associations were observed between tumor site (dorsal, volar, other), gender and BRAF, RAS, and NF1 mutational status (Table 5b).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "curation_history": [
@@ -21,12 +37,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "acral skin",
   "assay": "targeted next-generation sequencing (29-gene amplicon-based panel); chi-squared and Fisher's exact tests",
-  "notes": "Analyzed in the n=50 mutational analysis subgroup ('Tumor samples from 50 melanomas arising in acral sites patients were analyzed with a target sequencing panel', Results, Mutational analysis) using chi-squared tests and Fisher's exact tests with p <= 0.05 significance threshold (Methods, Statistical analysis). Dorsal subgroup was small (n=4). Table 5b was not included in the extracted full text; non-significance does not establish equivalence."
+  "notes": "Analyzed in the n=50 mutational analysis subgroup ('Tumor samples from 50 melanomas arising in acral sites patients were analyzed with a target sequencing panel', Results, Mutational analysis) using chi-squared tests and Fisher's exact tests with p <= 0.05 significance threshold (Methods, Statistical analysis). Dorsal subgroup was small (n=4). Table 5b was not included in the extracted full text; non-significance does not establish equivalence. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical association between NF1 mutational status and tumor sub-site [dorsal, volar, other] or patient gender; no Biolink predicate in edge_constraints.yaml v2.2 captures null sub-site or sex associations). Entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1), Disease MONDO:0005012 (cutaneous melanoma; MONDO lacks a general 'acral melanoma' class beyond acral lentiginous melanoma MONDO:0003865), Phenotype HP:0012056 (Cutaneous melanoma, included to satisfy genetic_association Phenotype label in claim_contract.yaml v3.0). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term for acral skin across palms, soles, and dorsal digits); assay_id left null (composite targeted NGS panel + statistical tests; broader DNA sequencing assay is OBI:0000626); evidence_type=ECO:0000180 verified. RTX-KG2c check (via scripts/batch_ground_lookup.py, 2026-12-28): 0 edges returned for NCBIGene:4763 -> MONDO:0005012 and NCBIGene:4763 -> MONDO:0005105 (note: empty response may reflect lookup/endpoint state). Sources (accessed 2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (UBERON, OBI), ECO via scripts/identifier_lookups.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
