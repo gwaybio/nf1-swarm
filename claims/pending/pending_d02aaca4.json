@@ -11,21 +11,50 @@
   "source_date": "2024-03-06",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pleomorphic xanthoastrocytoma",
+    "object_id": "MONDO:0016690"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "pending_id": "d02aaca4",
@@ -34,7 +63,13 @@
   "assay": "UW-OncoPlex (version 5) targeted next-generation sequencing and peripheral blood confirmatory germline testing",
   "variant": {
     "text": "c.2439_2452dup (p.S812Lfs*8)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31229054_31229067dup",
+    "mane_c_hgvs": "NM_001042492.3:c.2439_2452dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ser818LeufsTer8)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
-  "notes": "Patient 27 in Table 1 ('Description of variants found in tumors prompting recommendation for germline testing') of a single-institution Seattle Children's Hospital pediatric CNS tumor cohort (n=88 sequenced Nov 2015-Nov 2016; UW-OncoPlex v5 262-gene panel; 19/31 recommended patients underwent confirmatory germline testing). Confirmatory germline testing was performed on peripheral blood 4 months after somatic testing. Patient 27 also harbored a mosaic germline likely pathogenic TP53 variant (NM_000546.5:c.328_339del, p.R110_F113del, 23% tumor VAF)."
+  "notes": "Patient 27 in Table 1 ('Description of variants found in tumors prompting recommendation for germline testing') of a single-institution Seattle Children's Hospital pediatric CNS tumor cohort (n=88 sequenced Nov 2015-Nov 2016; UW-OncoPlex v5 262-gene panel; 19/31 recommended patients underwent confirmatory germline testing). Confirmatory germline testing was performed on peripheral blood 4 months after somatic testing. Patient 27 also harbored a mosaic germline likely pathogenic TP53 variant (NM_000546.5:c.328_339del, p.R110_F113del, 23% tumor VAF). [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28): NF1 (NCBIGene:4763), pleomorphic xanthoastrocytoma (MONDO:0016690; WHO CNS5 grade 3 corresponds to historical anaplastic pleomorphic xanthoastrocytoma MONDO:0850312), neurofibromatosis type 1 (MONDO:0018975); context: NCBITaxon:9606, UBERON:0001017; ECO:0000180 verified. Variant normalized with VariantValidator 4.0.1.dev7+gbdab9c72f on NM_000267.3:c.2439_2452dup. RTX-KG2 check (2026-12-28): 0 edges returned for NCBIGene:4763-MONDO:0016690 and NCBIGene:4763-MONDO:0018975 (empty response may reflect lookup/API limitation)."
 }
