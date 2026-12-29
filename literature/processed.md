@@ -5403,3 +5403,4 @@
 | Sisoudiya et al. (2024) NPJ Precis Oncol | 39033203 | 2 | 2026-12-28 | b83a1c82, c969239c |
 | Wintering et al. (2024) | 38152053 | 1 | 2026-12-28 | e9c19bfe |
 | Huang X, Zeng J, Luo Y et al. (2024) — Diagn Pathol | 39054516 | 2 | 2026-12-28 | pending_3e1fbb57, pending_637bb0bc |
+| Darabi et al. (2024) — J Am Coll Surg | 38651727 | 2 | 2026-12-28 | e6c13028, f3451007 |
