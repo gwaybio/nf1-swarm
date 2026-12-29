@@ -5522,3 +5522,4 @@
 | Liu Y, Kang D, Li C et al. (2014) — Mol Med Rep | 24213587 | 8 | 2026-12-28 | pending_584e4c5a, pending_8b887895, pending_01effac4, pending_7f86e857, pending_8013449e, pending_87570fc6, pending_b67263ae, pending_7fc4d47d |
 | Martins & Bugalho (2014) Int J Endocrinol | 24899893 | 12 | 2026-12-28 | a4ac22f7, dc7927b8, a979fb54, af6c66f5, fd874817, b4f50464, 9a9906b0, 281cabae, 03731235, 46eb371f, c44139c4, cf2b67bf |
 | Łaczmańska I et al. (2014) Adv Clin Exp Med | 25166435 | 4 | 2026-12-28 | 86cfefea, 3204adb6, 50057dc8, bfafdce2 |
+| Takahashi Y, Makino K, Nakamura H et al. (2014) — Mol Med Rep | 25199771 | 4 | 2026-12-28 | pending_929b4214, pending_da515495, pending_0c704823, pending_01f22f82 |
