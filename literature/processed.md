@@ -5952,3 +5952,4 @@
 | Lehman & Ullrich 2023 (Cancers) | 37894478 | 14 | 2026-12-29 | pending_eeccd05d, pending_6f9f1723, pending_ce309baf, pending_840e7963, pending_3ea75144, pending_d47374b1, pending_71519a58, pending_877893b4, pending_2d55766d, pending_004e24c9, pending_2927e7bc, pending_236ee30a, pending_45549c2a, pending_df01dbbd |
 | Farncombe et al. (2023) Am J Hum Genet | 37802042 | 5 | 2026-12-29 | pending_957aa8cc, pending_3b14433e, pending_48840a8e, pending_3b533f2d, pending_c6fe5227 |
 | Marzyńska et al. (2023) | 37692275 | 2 | 2026-12-29 | 1f3d767f, f05531a1 |
+| Tovani-Palone et al. (2024) | 38364341 | 14 | 2026-12-29 | 828d7713, 5dfda97a, 07033775, 4493304d, 4e9253f2, 5cde860e, de69e5db, a2eb7b19, 595e1896, f5b05a15, f85cc15c, 69c51318, d68cf849, 2d5ffa86 |
