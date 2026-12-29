@@ -5919,3 +5919,4 @@
 | Azizi et al. (2024) Neurooncol Pract | 39279781 | 24 | 2026-12-29 | 838cab29, 4e580c35, ac3d2f31, 6878c93b, 92679ec2, 7f0c2bff, 62298208, 98da03b7, 5815c8a5, 3f404b99, 10d8ca5b, d35bb379, dab5b40a, 400728b1, d24c3eed, 732eec52, 1728de7c, 0db4f9bf, eefc52e9, 364cd856, ab4a6a05, 0ab28003, 1838e25b, ed2eb0e2 |
 | Noebauer-Huhmann et al. (2025) | 39030374 | 9 | 2026-12-29 | e17a6b14, 132eb1a3, 1e738732, a4539150, ebda3dba, 05bca0ef, 44301721, 10ddf26b, 3fec63ac |
 | Barut O et al. (2024) BMC Oral Health | 39004713 | 14 | 2026-12-29 | 381b82b6, f00d84e6, bc38e9cb, 5a4956fb, bbfa0338, ac78fe28, cc73444b, 40ff7bfc, 4785d45d, 9382c1ec, ecd11b39, 92c34369, bbfa0678, f6bd6b36 |
+| Cao et al. (2024) — Glob Med Genet | 39176108 | 5 | 2026-12-29 | pending_08b24b17, pending_e1005fb3, pending_7ced9fb5, pending_7b5c6d8d, pending_acda4474 |
