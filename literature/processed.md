@@ -5718,3 +5718,4 @@
 | Kehrer-Sawatzki et al. (2021) | 34681033 | 19 | 2026-12-28 | 27c37d91, d6b0e391, 1945293a, da3fc0e4, e750584e, 609b9c96, ff542c61, 1a0f5bf3, bcf28df5, 069306c5, 0826eab1, a8e0dc76, 140d1dcd, e8f41071, 569bf4af, 3fce8d6c, 501f21d2, 31d49a1b, e0071016 |
 | Davey CJ, Vasiljevski ER, O'Donohue AK et al. (2021) — J Biomed Opt | 34935315 | 5 | 2026-12-28 | 61f03ecb, c93a0b2f, 819d3550, cc733210, 0afaa4a8 |
 | Iheanacho et al. (2022) Neurol Sci | 34143343 | 14 | 2026-12-28 | 7d88df96, 96ef8b15, df32abb8, e8a1a80d, 0819e715, 92421df0, 159abbd8, 179461c7, 0c5bc469, 6649a0fa, efa9fd0c, acee1017, e261b75a, 2b18b325 |
+| Hmidi et al. (2022) | 33568323 | 4 | 2026-12-28 | pending_46ec6535, pending_53dae807, pending_32f7be3b, pending_54a3a58e |
