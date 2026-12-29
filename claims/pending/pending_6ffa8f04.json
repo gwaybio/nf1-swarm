@@ -14,16 +14,43 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "His hormonal analysis showed markedly elevated levels of LH, FSH, prolactin, and testosterone, while serum cortisol and thyroid profile were normal as shown in Table 1. His genetic workup revealed a pathogenic heterozygous mutation in the NF1 gene with variant (c. 1756_1759del).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0016686",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0000826",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -39,12 +66,17 @@
     "text": "c. 1756_1759del",
     "reference_sequence": "not stated"
   },
-  "notes": "Case 2 (p. 1704): 8-year-old male child with multiple cafe-au-lait spots on the back, developmental delay, decreased visual ability, Tanner stage IV precocious puberty (bilateral testicular volume 7 ml, stretch penile length 6 cm), bilateral optic pathway gliomas with FASI on brain MRI, and bone age > chronological age. Table 1 values: FSH 5.83 mIU/ml (0.0-5.0), LH 4.40 mIU/ml (1-3.5), testosterone 902.5 ng/ml (3-30 ng/ml; units printed as ng/ml in Table 1), prolactin 24.55 ng/ml (2.9-9.2), TSH 1.42 (0.9-6.2). Reference transcript for c. 1756_1759del not stated in paper.",
+  "notes": "Case 2 (p. 1704): 8-year-old male child with multiple cafe-au-lait spots on the back, developmental delay, decreased visual ability, Tanner stage IV precocious puberty (bilateral testicular volume 7 ml, stretch penile length 6 cm), bilateral optic pathway gliomas with FASI on brain MRI, and bone age > chronological age. Table 1 values: FSH 5.83 mIU/ml (0.0-5.0), LH 4.40 mIU/ml (1-3.5), testosterone 902.5 ng/ml (3-30 ng/ml; units printed as ng/ml in Table 1), prolactin 24.55 ng/ml (2.9-9.2), TSH 1.42 (0.9-6.2). Reference transcript for c. 1756_1759del not stated in paper. | Grounding (Otto, 2026-12-29, SRI Name Resolver + Node Normalizer + nf1_core_cache): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016686 (optic pathway glioma), HP:0000826 (Precocious puberty; normalizes to MONDO:0000088 in SRI Node Normalizer), NCBITaxon:9606 (Homo sapiens). Variant c. 1756_1759del not normalized by variant_normalizer.py because no reference transcript is stated in the paper. RTX-KG2 check for NCBIGene:4763|MONDO:0018975 returned 0 matches (may reflect empty/unavailable endpoint).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ]
 }
