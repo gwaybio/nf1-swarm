@@ -12,12 +12,35 @@
   "source_year": 2022,
   "source_date": "2022-05-10",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort denominator anchored in Materials and Methods (Molecular Testing): \"We performed targeted next-generation sequencing as described in detail elsewhere on 10 cases, including seven identified prospectively and three identified retrospectively\" using a >1425 cancer-related gene panel (NextSeq 550, median 900x target exon coverage). Results (Molecular Findings) states: \"The remaining eight cases that underwent molecular analysis had only variants of uncertain significance or no mutations identified.\" Table 1 (Case 16) reports a 24-year-old female from the retrospective cohort with S100-positive, cyclin D1-positive, CD1a-negative, CD207-negative histiocyte aggregates, \"NF1 p.R416* (19%)\", 88 months follow-up, and no repeat sinus surgery. Matched normal/germline testing was not reported; low VAF (19%) was interpreted as concordant with the low proportion of lesional histiocytes in bulk sinus contents tissue. No RefSeq transcript/protein accession was stated in the paper.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006412",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011109",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort denominator anchored in Materials and Methods (Molecular Testing): \"We performed targeted next-generation sequencing as described in detail elsewhere on 10 cases, including seven identified prospectively and three identified retrospectively\" using a >1425 cancer-related gene panel (NextSeq 550, median 900x target exon coverage). Results (Molecular Findings) states: \"The remaining eight cases that underwent molecular analysis had only variants of uncertain significance or no mutations identified.\" Table 1 (Case 16) reports a 24-year-old female from the retrospective cohort with S100-positive, cyclin D1-positive, CD1a-negative, CD207-negative histiocyte aggregates, \"NF1 p.R416* (19%)\", 88 months follow-up, and no repeat sinus surgery. Matched normal/germline testing was not reported; low VAF (19%) was interpreted as concordant with the low proportion of lesional histiocytes in bulk sinus contents tissue. No RefSeq transcript/protein accession was stated in the paper. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28) and EBI OLS4 (HPO/MONDO/OBI/UBERON/ECO, 2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache/Node Normalizer); Rosai-Dorfman disease -> MONDO:0006412 ('sinus histiocytosis with massive lymphadenopathy'); chronic sinusitis -> HP:0011109 ('Chronic sinusitis'); organism -> NCBITaxon:9606; assay -> OBI:0000626 ('DNA sequencing assay'); evidence_type -> ECO:0000180 ('clinical study evidence'). tissue_id left null because 'sinonasal mucosa' spans both nasal cavity mucosa (UBERON:0001826) and mucosa of paranasal sinus (UBERON:0005030) with no single combined UBERON term. variant_normalizer.py skipped p.R416* because no reference sequence was stated in the paper. RTX-KG2 edge check (2026-12-28): 0 existing edges for NCBIGene:4763|MONDO:0006412 and NCBIGene:4763|MONDO:0006031.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "sinus histiocytosis with massive lymphadenopathy",
+    "object_id": "MONDO:0006412",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "cited_pmids": [],
   "source_quote": "Targeted next‐generation sequencing identified two cases with probably oncogenic mutations, including NF1 p.R416* in one case and KEAP1 p.R470C, FBXW7 p.R399Q and TP53 p.T125M in one case. These mutations were present at relatively low variant allele fractions of 5–19%, concordant with the low proportion of histiocytes compared to inflammatory and epithelial cells in the specimen.",
@@ -27,12 +50,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,7 +71,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "targeted next-generation sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": {
     "text": "p.R416*",
     "reference_sequence": "not stated"
