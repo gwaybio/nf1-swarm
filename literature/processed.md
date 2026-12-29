@@ -5635,3 +5635,4 @@
 | Lobbous et al. (2020) Cancers | 31906320 | 19 | 2026-12-28 | c89b4c3d, edcae916, 686bbe8c, 27ebf523, 710a40d0, 63cf037a, df876ffe, b6b02674, b5070413, 07a561a9, 51a3ab19, d7bbe9af, aa554b12, b489323f, 94ce6200, 839ed066, e3010f88, 8fb0d7da, 406165c9 |
 | Luo et al. (2020) Biomed Res Int | 32083130 | 2 | 2026-12-28 | f8a60d33, cbc87ca2 |
 | Mobark NA, Alharbi M, Alhabeeb L et al. (2020) — PLoS One | 31995621 | 1 | 2026-12-28 | pending_73a3d153 |
+| Olbryt M et al. (2020) Target Oncol | 31980996 | 2 | 2026-12-28 | 1a66b489, f3838b36 |
