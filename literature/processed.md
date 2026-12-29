@@ -5793,3 +5793,4 @@
 | Charest et al. (2018) J Nucl Med Technol | 29127250 | 3 | 2026-12-28 | 0c8d4b42, 2933b895, 14db3969 |
 | Huq et al. (2015) Fam Cancer | 25362541 | 1 | 2026-12-28 | a7a49e64 |
 | Lee et al. (2019) Turk J Pediatr | 31990487 | 3 | 2026-12-28 | pending_bc4500e3, pending_b7a2eb0b, pending_d5aec46c |
+| Huddle KR (2011) S Afr Med J | 21382250 | 1 | 2026-12-28 | pending_fbb326af |
