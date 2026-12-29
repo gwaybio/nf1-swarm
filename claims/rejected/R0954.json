@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "R0954",
   "resurrected_from": null,
   "source_pmid": "PMID:41170329",
   "source_doi": "DOI:10.3389/fneur.2025.1641665",
@@ -7,7 +7,7 @@
   "source_year": 2025,
   "source_date": "2025-10-15",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "rejected",
   "related_nodes": [
     {
       "label": "Gene",
@@ -46,12 +46,19 @@
       "event": "grounded",
       "date": "2026-12-27",
       "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-29",
+      "agent": "rey",
+      "rejection_class": "structural",
+      "reason": "PI-authorized adjudication of Archie-contradicted claim (issue #7903, verified 2026-12-27): statistical test mismatch between stated test and printed p-value. Both Table 3/Methods and claim_text state 'one-sided Fisher exact test, p = 0.0359' for 8/8 vs 5/10 (FLG rs80221306, ClinVar benign), whereas exact computation yields one-sided p = 0.02941 and two-sided p = 0.03595. Additionally, source_quote does not name FLG, HGVS coordinates, or control counts, and Methods contain contradictory tumor-NAT/Mutect2/cfDNA boilerplate."
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
-  "pending_id": "195c10d2",
+  "pending_id": null,
   "claim_text": "In a case-control whole-exome sequencing analysis of 8 NF1 patients (7 probands with dystrophic scoliosis and 1 affected relative) versus 10 unaffected relatives, the FLG missense variant rs80221306 (c.A8807G, p.D2936G) was present in all NF1 patients and significantly enriched compared to unaffected relatives (8/8 vs 5/10; one-sided Fisher exact test, p = 0.0359).",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
@@ -59,6 +66,6 @@
   "knowledge_level": "statistical_association",
   "assay": "whole-exome sequencing",
   "assay_id": "OBI:0002118",
-  "source_quote": "Among them, rs112819846 exhibited the most pronounced frequency disparity (p = 0.00653), whereas rs2916067 (p = 0.01282), and rs80221306 (p = 0.0359) were found in all the patients with NF-1 (Table 3).",
+  "source_quote": "Among them, rs112819846 exhibited the most pronounced frequency disparity (p\u202f=\u202f0.00653), whereas rs2916067 (p\u202f=\u202f0.01282), and rs80221306 (p\u202f=\u202f0.0359) were found in all the patients with NF-1 (Table 3).",
   "notes": "Table 3 (chr1, FLG, exon3:c. A8807G, p. D2936G; Patient n=8: 8 [100%], Control n=10: 5 [50%], p=0.0359, one-sided Fishers exact test). Small family-based cohort without multiple-testing correction or functional validation. [Otto grounding 2026-12-27] Semantic triple: NCBIGene:2312 GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0018975. Entities grounded via batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver + Node Normalizer, edge_constraints.yaml v2.2): NCBIGene:2312 (FLG), MONDO:0018975 (neurofibromatosis type 1), HP:0002650 (Scoliosis); rs80221306 returned no SRI Name Resolver match so gene-level CURIE used; organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay), ECO:0000180 verified via identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-27): NCBIGene:2312|MONDO:0018975 returned 0 direct edges."
 }
