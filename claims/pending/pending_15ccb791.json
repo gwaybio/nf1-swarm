@@ -7,22 +7,45 @@
   "source_date": "2012-08-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "bibliographic systematic review of China Biomedical Database (CBM, 1978-2012)",
   "pending_id": "15ccb791",
   "claim_text": "The NF1 exon 31 nonsense variant c.5839C>T (p.R1947X) was identified in 1 case/pedigree of neurofibromatosis type 1 in the Chinese biomedical literature (1978–2012).",
@@ -34,5 +57,5 @@
     "text": "c.5839C>T (p.R1947X)",
     "reference_sequence": "not stated"
   },
-  "notes": "Table 2 ('Gene mutation of genetic skeletal disorders published in Chinese biomedical literature from 1978 to 2012*'); footnote states: '\"Pedigree mutation\", that is an identical mutation has been reported in more than one affected siblings in a family, was counted as one case.' Individual Chinese-language CBM source reports are not cited in the paper's reference list; no reference transcript accession is stated."
+  "notes": "Table 2 ('Gene mutation of genetic skeletal disorders published in Chinese biomedical literature from 1978 to 2012*'); footnote states: '\"Pedigree mutation\", that is an identical mutation has been reported in more than one affected siblings in a family, was counted as one case.' Individual Chinese-language CBM source reports are not cited in the paper's reference list; no reference transcript accession is stated. Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer / nf1_core_cache (NCBIGene:4763 NF1, MONDO:0018975 neurofibromatosis type 1, NCBITaxon:9606 Homo sapiens); ECO:0000180 verified via identifier_lookups.py; RTX-KG2 lookup for NCBIGene:4763|MONDO:0018975 returned 0 matches (empty response). Variant not normalized via variant_normalizer.py because reference_sequence is 'not stated' in source Table 2 (bare c. position ambiguous between NM_000267 and NM_001042492.3)."
 }
