@@ -16,7 +16,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -31,7 +31,33 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:867",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
@@ -40,7 +66,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Cohort context (Results, para 1-3): 696 cutaneous (80%) and unknown primary (20%) melanomas evaluated across 28 RTK-RAS-MAPK pathway genes (OncoKB-predicted oncogenic alterations). Quantitative co-alteration frequencies are shown in Figure 1C (not embedded in extracted text)."
+  "notes": "Cohort context (Results, para 1-3): 696 cutaneous (80%) and unknown primary (20%) melanomas evaluated across 28 RTK-RAS-MAPK pathway genes (OncoKB-predicted oncogenic alterations). Quantitative co-alteration frequencies are shown in Figure 1C (not embedded in extracted text). Grounding (2026-12-28): SRI Name Resolver + Node Normalizer (NF1=NCBIGene:4763, BRAF=NCBIGene:673, CBL=NCBIGene:867, melanoma=MONDO:0005105, cutaneous melanoma=MONDO:0005012, human=NCBITaxon:9606). Claim-only (semantic_triple: null): somatic co-alteration patterns across multiple genes/RTK class have no matching Biolink predicate in edge_constraints.yaml."
 }

@@ -16,7 +16,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -31,7 +31,28 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
@@ -40,7 +61,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Methods: TMB calculated as non-synonymous variants divided by total sequenced exon length (log10-transformed); Kruskal-Wallis test used for >2 groups. Nine mutually exclusive driver groups constructed with BRAF V600, NF1, and NRAS Q61 given highest hierarchical priority."
+  "notes": "Methods: TMB calculated as non-synonymous variants divided by total sequenced exon length (log10-transformed); Kruskal-Wallis test used for >2 groups. Nine mutually exclusive driver groups constructed with BRAF V600, NF1, and NRAS Q61 given highest hierarchical priority. Grounding (2026-12-28): SRI Name Resolver + Node Normalizer (NF1=NCBIGene:4763, BRAF=NCBIGene:673, melanoma=MONDO:0005105, cutaneous melanoma=MONDO:0005012, human=NCBITaxon:9606). Claim-only (semantic_triple: null): comparative quantitative TMB across nine MAPK driver groups has no matching Biolink predicate in edge_constraints.yaml."
 }
