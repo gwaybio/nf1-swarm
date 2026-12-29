@@ -8,7 +8,23 @@
   "source_date": "2022-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +63,6 @@
   "assay": "customized targeted panel sequencing (Agilent SureSelect XT) and Sanger sequencing",
   "variant": null,
   "source_quote": "Similarly, the two patients who had the NF1 variants did not have any clinical findings that suggested neurofibromatosis type 1 at the age of 2.7 and 9.6 years. One of them had mosaicism for the NF1 variant, which could explain the absence of additional signs.",
-  "notes": "Cohort context: 2 of 102 unrelated children initially classified as idiopathic short stature (ISS) harbored pathogenic NF1 variants ('We analyzed data from 102 unrelated children initially classified as ISS', Results — Cohort description; 'NF1 (n = 2)', Results). Patient 7 (female, age 2.7 years, height SDS -3.4) carried a de novo mosaic NF1 variant (NM_000267.3:c.3827G>A, p.Arg1276Gln) plus a paternally inherited likely pathogenic COL2A1 variant; Patient 16 (male, age 9.6 years, height SDS -4.1) carried a maternally inherited NF1 variant (NM_000267.3:c.3447G>A, p.Met1149Ile) (Tables 2 and 3).",
+  "notes": "Cohort context: 2 of 102 unrelated children initially classified as idiopathic short stature (ISS) harbored pathogenic NF1 variants ('We analyzed data from 102 unrelated children initially classified as ISS', Results — Cohort description; 'NF1 (n = 2)', Results). Patient 7 (female, age 2.7 years, height SDS -3.4) carried a de novo mosaic NF1 variant (NM_000267.3:c.3827G>A, p.Arg1276Gln) plus a paternally inherited likely pathogenic COL2A1 variant; Patient 16 (male, age 9.6 years, height SDS -4.1) carried a maternally inherited NF1 variant (NM_000267.3:c.3447G>A, p.Met1149Ile) (Tables 2 and 3). [Otto grounding 2026-12-28] CURIEs resolved via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (batch_ground_lookup.py; edge_constraints.yaml v2.2; ECO:0000180 verified via identifier_lookups.py): NF1=NCBIGene:4763, neurofibromatosis type 1=MONDO:0018975, short stature=HP:0004322 (used for idiopathic short stature phenotype; no exact HPO/MONDO disease term—SRI returns UMLS:C1740819 Phenomenon / MONDO:1010112 isolated short stature), organism=NCBITaxon:9606. Claim-only (semantic_triple: null per DESIGN.md A7): age-specific absence of NF1 clinical findings in ISS patients with NF1 variants is a clinical-presentation/natural-history observation without a clean Biolink predicate. RTX-KG2 check (2026-12-28): NCBIGene:4763|HP:0004322 = 0 edges, NCBIGene:4763|MONDO:0018975 = 0 edges (empty response; may reflect query/API coverage).",
   "pending_id": "af67b030"
 }
