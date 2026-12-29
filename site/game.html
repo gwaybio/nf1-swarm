@@ -591,7 +591,7 @@
   <div class="topbar">
     <div class="brand">
       <a href="./" class="mc-btn" style="padding: 5px 10px;">← 8-Bit Home</a>
-      <span>🧱 NF1-CRAFT // OVERWORLD &amp; STAN</span>
+      <span>🧱 NF1-CRAFT // ASK VILLAGER STAN</span>
       <span class="pill redstone-pill">⚙️ REDSTONE BM25 BRAIN · ZERO LLM</span>
     </div>
     <div style="display:flex; gap:7px; flex-wrap:wrap;">
@@ -606,7 +606,7 @@
 
   <!-- Main World + Stan Lectern Panel -->
   <div class="stage-wrap">
-    <!-- Left Column: Sonic x Mario x Minecraft Overworld + Discovered NF1 Facts Drawer -->
+    <!-- Left Column: NF1-Craft World Canvas -->
     <div class="world-col">
       <div id="worldCard" class="world-card">
         <canvas id="worldCanvas" width="640" height="440"></canvas>
@@ -617,22 +617,12 @@
             <span id="biomeHud" class="hud-pill biome-pill">🌿 1. Village Meadow</span>
             <span id="scoreHud" class="hud-pill score-pill">★ 0</span>
             <span id="ringHud" class="hud-pill ring-pill">💍 0</span>
-            <span id="factsHud" class="hud-pill">📜 0 facts</span>
           </div>
           <div class="hud-group">
             <button id="sfxBtn" class="hud-btn" type="button" title="Toggle 8-bit Web Audio SFX">🔊 SFX: ON</button>
             <button id="hudStanBtn" class="hud-btn" type="button" title="Focus Stan's Assertion Lectern (E)">📖 Stan (E)</button>
             <button id="hudFsBtn" class="hud-btn fs-btn" type="button" title="Toggle Fullscreen (ESC to exit)">⛶ Fullscreen</button>
           </div>
-        </div>
-
-        <!-- Non-blocking Floating Verified NF1 Fact Toast -->
-        <div id="factToast" class="fact-toast" role="status" aria-live="polite">
-          <div class="fact-toast-head">
-            <span id="factToastSrc" class="fact-toast-src">❓ ? BLOCK UNLOCKED</span>
-            <a id="factToastLink" class="fact-toast-link" href="#" target="_blank" rel="noopener noreferrer">C0001 ↗</a>
-          </div>
-          <div id="factToastBody" class="fact-toast-body"></div>
         </div>
 
         <!-- Achievement Toast for Question Logging -->
@@ -646,21 +636,10 @@
 
         <!-- Bottom Controls HUD -->
         <div class="world-hud">
-          <div class="hud-chip"><strong>WASD/Arrows</strong> Move · <strong>Space</strong> Jump · <strong>F/X/Click</strong> Mine Ore · <strong>E</strong> Lectern</div>
-          <div id="proxChip" class="hud-chip" style="color: var(--mc-gold);">Walk East → NF1 Overworld →</div>
+          <div class="hud-chip"><strong>WASD/Arrows</strong> Move · <strong>Space</strong> Jump · <strong>F/X/Click</strong> Mine Ore · <strong>E</strong> Ask Stan</div>
+          <div id="proxChip" class="hud-chip" style="color: var(--mc-emerald);">💬 Press [E] or click Stan's Lectern to ask an NF1 question!</div>
         </div>
       </div>
-
-      <!-- Collapsible Discovered NF1 Facts Drawer -->
-      <details id="discoveredDrawer" class="discovered-drawer">
-        <summary>
-          <span>📜 Discovered NF1 Facts (<span id="discoveredCount">0</span>)</span>
-          <span style="font-size: 10px; color: #94a3b8;">Bonk ? blocks · Stomp RAS slimes · Mine ores · Collect 5 MEK rings · Hit Boost Pads</span>
-        </summary>
-        <div id="discoveredList" class="discovered-list">
-          <div class="discovered-empty">Walk right past Stan's Lectern into the NF1 Overworld! Every ? block, RAS slime stomp, mined ore, boost pad, and 5 MEK rings unlocks a real verified NF1 fact from the live corpus.</div>
-        </div>
-      </details>
     </div>
 
     <!-- Right Column: Stan's Assertion Lectern -->
@@ -792,118 +771,8 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
       });
 
       // ============================================================
-      // 2. LIVE VERIFIED NF1 FACT POOL + FLOATING TOAST + DRAWER
       // ============================================================
-      var factPool = [];
-      var factCursor = 0;
-      var discoveredFacts = [];
-      var factToastEl = document.getElementById("factToast");
-      var factToastSrc = document.getElementById("factToastSrc");
-      var factToastLink = document.getElementById("factToastLink");
-      var factToastBody = document.getElementById("factToastBody");
-      var discoveredList = document.getElementById("discoveredList");
-      var discoveredCount = document.getElementById("discoveredCount");
-      var factsHud = document.getElementById("factsHud");
-      var factToastTimer = null;
-      var factToastHover = false;
-
-      factToastEl.addEventListener("mouseenter", function () { factToastHover = true; });
-      factToastEl.addEventListener("mouseleave", function () {
-        factToastHover = false;
-        if (factToastTimer) clearTimeout(factToastTimer);
-        factToastTimer = setTimeout(function () { factToastEl.classList.remove("show"); }, 2200);
-      });
-
-      function rebuildFactPool() {
-        var next = [];
-        for (var i = 0; i < curatedAssertions.length; i++) {
-          var a = curatedAssertions[i];
-          if (!a || !a.statement) continue;
-          next.push({
-            id: a.id || "A0001",
-            kind: "Assertion",
-            badge: String(a.verdict || "curated").toUpperCase(),
-            text: a.statement.length > 175 ? (a.statement.slice(0, 172).trim() + "...") : a.statement,
-            url: a.url || ("https://github.com/" + REPO_SLUG + "/tree/main/assertions/accepted")
-          });
-        }
-        for (var j = 0; j < claimsData.length; j++) {
-          var c = claimsData[j];
-          if (!c || !c.text) continue;
-          next.push({
-            id: c.id || "C0001",
-            kind: "Claim",
-            badge: "S" + (c.strength || 3) + (c.year ? " · " + c.year : ""),
-            text: c.text.length > 175 ? (c.text.slice(0, 172).trim() + "...") : c.text,
-            url: c.url || ("https://github.com/" + REPO_SLUG + "/tree/main/claims/accepted")
-          });
-        }
-        // Deterministic Fisher-Yates shuffle seeded with daily variety
-        for (var k = next.length - 1; k > 0; k--) {
-          var r = Math.floor(Math.random() * (k + 1));
-          var tmp = next[k];
-          next[k] = next[r];
-          next[r] = tmp;
-        }
-        factPool = next;
-        factCursor = 0;
-      }
-
-      function unlockNf1Fact(triggerLabel) {
-        var fact = null;
-        if (factPool.length > 0) {
-          fact = factPool[factCursor % factPool.length];
-          factCursor++;
-        } else {
-          fact = {
-            id: "NF1-KG",
-            kind: "Corpus",
-            badge: "LIVE",
-            text: "NF1 encodes neurofibromin, a RAS-GAP tumor suppressor that negatively regulates RAS-MAPK signaling.",
-            url: "https://github.com/" + REPO_SLUG + "/tree/main/claims/accepted"
-          };
-        }
-
-        factToastSrc.textContent = triggerLabel + " · " + fact.badge;
-        factToastLink.textContent = fact.id + " ↗";
-        factToastLink.href = fact.url;
-        factToastBody.textContent = fact.text;
-        factToastEl.classList.add("show");
-        if (factToastTimer) clearTimeout(factToastTimer);
-        factToastTimer = setTimeout(function () {
-          if (!factToastHover) factToastEl.classList.remove("show");
-        }, 6200);
-
-        discoveredFacts.unshift({
-          trigger: triggerLabel,
-          id: fact.id,
-          badge: fact.badge,
-          text: fact.text,
-          url: fact.url
-        });
-        discoveredCount.textContent = String(discoveredFacts.length);
-        factsHud.textContent = "📜 " + discoveredFacts.length + (discoveredFacts.length === 1 ? " fact" : " facts");
-
-        // Prepend into collapsible drawer
-        var emptyEl = discoveredList.querySelector(".discovered-empty");
-        if (emptyEl) emptyEl.remove();
-        var item = el("div", "discovered-item");
-        var meta = el("div", "discovered-meta");
-        meta.appendChild(el("span", "discovered-badge", fact.id));
-        meta.appendChild(el("span", "", fact.badge));
-        meta.appendChild(el("span", "", triggerLabel));
-        var lnk = el("a", "", "Inspect on GitHub ↗");
-        lnk.href = fact.url;
-        lnk.target = "_blank";
-        lnk.rel = "noopener noreferrer";
-        meta.appendChild(lnk);
-        item.appendChild(meta);
-        item.appendChild(el("div", "discovered-text", fact.text));
-        discoveredList.insertBefore(item, discoveredList.firstChild);
-      }
-
-      // ============================================================
-      // 3. SONIC x MARIO x MINECRAFT 4-BIOME OVERWORLD (4,800px)
+      // 2. SONIC x MARIO x MINECRAFT 4-BIOME OVERWORLD (4,800px)
       // ============================================================
       var worldCard = document.getElementById("worldCard");
       var canvas = document.getElementById("worldCanvas");
@@ -939,7 +808,7 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
         vx: 0, vy: 0, targetX: null, facing: 1, bob: 0,
         onGround: true, boostTimer: 0, invulnTimer: 0, trail: []
       };
-      var stan = { x: 340, y: GROUND_Y, working: false, speech: "Hrmm... ask NF1 or walk East →", speechTimer: 320 };
+      var stan = { x: 340, y: GROUND_Y, working: false, speech: "Hrmm... ask me an NF1 question!", speechTimer: 320 };
       var LECTERN_X = 292;
       var SIGNPOST_X = 468;
       var FLAG_X = 4510;
@@ -977,13 +846,27 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
         { x: 4350, y: 166, size: 30, used: false, bounce: 0 }
       ];
 
-      // Sonic Golden MEK Rings (arcs & trails)
+      // Sonic Golden MEK Rings (arcs & trails — auto-cleared above any Mario ? block or platform)
       var rings = [];
       function addRingArc(startX, peakY, count, spacing, arcH) {
         for (var i = 0; i < count; i++) {
           var t = count > 1 ? (i / (count - 1)) : 0.5;
           var curve = Math.sin(t * Math.PI);
-          rings.push({ x: startX + i * spacing, y: peakY + (1 - curve) * arcH, collected: false, phase: i * 0.6 });
+          var rx = startX + i * spacing;
+          var ry = peakY + (1 - curve) * arcH;
+          for (var p = 0; p < platforms.length; p++) {
+            var pf = platforms[p];
+            if (rx >= pf.x - 16 && rx <= pf.x + pf.w + 16 && ry >= pf.y - 18 && ry <= pf.y + pf.h + 18) {
+              ry = Math.min(ry, pf.y - 24);
+            }
+          }
+          for (var q = 0; q < qBlocks.length; q++) {
+            var qb = qBlocks[q];
+            if (rx >= qb.x - 16 && rx <= qb.x + qb.size + 16 && ry >= qb.y - 18 && ry <= qb.y + qb.size + 18) {
+              ry = Math.min(ry, qb.y - 24);
+            }
+          }
+          rings.push({ x: rx, y: ry, collected: false, phase: i * 0.6 });
         }
       }
       addRingArc(580, 210, 5, 34, 48);
@@ -1087,7 +970,6 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
         spawnParticles(ore.x + ore.size / 2, ore.y + ore.size / 2, ore.color, 18, 4.2);
         spawnParticles(ore.x + ore.size / 2, ore.y + ore.size / 2, "#9ca3af", 8, 3.0);
         addScore(120, ore.x + ore.size / 2, ore.y - 8, "+120 " + ore.type + "!");
-        unlockNf1Fact("⛏️ Mined " + ore.type + " Ore");
         return true;
       }
 
@@ -1320,21 +1202,32 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
           ctx.fillRect(lx - 18 + Math.sin(t) * 8, ly - 58 - (t * 8) % 24, 4, 4);
           ctx.fillRect(lx + 14 + Math.cos(t) * 8, ly - 54 - ((t * 10) + 10) % 24, 4, 4);
         }
+        // Clear, obvious floating callout over Stan's Lectern
+        var bob = Math.sin(performance.now() * 0.005) * 2.5;
+        ctx.fillStyle = "rgba(18, 20, 30, 0.88)";
+        ctx.fillRect(lx - 58, ly - 76 + bob, 116, 18);
+        ctx.strokeStyle = "#2ee57b";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(lx - 58, ly - 76 + bob, 116, 18);
+        ctx.fillStyle = "#2ee57b";
+        ctx.font = "bold 9.5px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("💬 ASK STAN [E]", lx, ly - 64 + bob);
       }
 
       function drawSignpost(sx, sy) {
-        var pulse = 0.72 + 0.28 * Math.sin(performance.now() * 0.006);
-        ctx.fillStyle = "#6b4423";
-        ctx.fillRect(sx - 4, sy - 58, 8, 58);
-        ctx.fillStyle = "#202331";
-        ctx.fillRect(sx - 66, sy - 86, 132, 30);
-        ctx.strokeStyle = "rgba(46, 229, 123, " + pulse.toFixed(2) + ")";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(sx - 66, sy - 86, 132, 30);
-        ctx.fillStyle = "#ffcf48";
-        ctx.font = "bold 10px monospace";
+        // Subtle Easter-egg mossy wooden post hinting at the hidden East Overworld
+        ctx.fillStyle = "#5a3c22";
+        ctx.fillRect(sx - 3, sy - 34, 6, 34);
+        ctx.fillStyle = "#473527";
+        ctx.fillRect(sx - 28, sy - 50, 56, 18);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(sx - 28, sy - 50, 56, 18);
+        ctx.fillStyle = "rgba(203, 213, 225, 0.72)";
+        ctx.font = "9px monospace";
         ctx.textAlign = "center";
-        ctx.fillText("→ NF1 OVERWORLD →", sx, sy - 68);
+        ctx.fillText("...east?", sx, sy - 38);
       }
 
       function drawVillagerStan(sx, sy) {
@@ -1455,11 +1348,11 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
           ctx.fillRect(fx - 7, GROUND_Y - 178, 14, 12);
           var fy = GROUND_Y - 74 - flagRaiseY;
           ctx.fillStyle = "#2ee57b";
-          ctx.fillRect(fx + 3, fy, 46, 28);
+          ctx.fillRect(fx + 3, fy, 74, 28);
           ctx.fillStyle = "#0b0d14";
           ctx.font = "bold 10px monospace";
           ctx.textAlign = "left";
-          ctx.fillText("NF1!", fx + 10, fy + 18);
+          ctx.fillText("Cure NF1!", fx + 8, fy + 18);
         }
         // Green Warp Pipe back to Village
         var px = PIPE_X - camX;
@@ -1545,7 +1438,6 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
                 spawnParticles(qb.x + qb.size / 2, qb.y, "#2ee57b", 16, 3.8);
                 spawnParticles(qb.x + qb.size / 2, qb.y, "#ffcf48", 10, 3.2);
                 addScore(150, qb.x + qb.size / 2, qb.y - 12, "+150 ? BLOCK!");
-                unlockNf1Fact("❓ ? Question Block");
               } else {
                 playTone(150, 0.06, "square", 0.03);
               }
@@ -1576,9 +1468,6 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
             SFX.ring();
             spawnParticles(rg.x, rg.y, "#ffcf48", 8, 2.5);
             addScore(25, rg.x, rg.y - 10, "+25");
-            if (ringCount % 5 === 0) {
-              unlockNf1Fact("💍 " + ringCount + " Golden MEK Rings");
-            }
           }
         }
 
@@ -1595,7 +1484,6 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
               spawnParticles(bp.x + bp.w / 2, GROUND_Y - 8, "#ff5252", 16, 4.2);
               spawnParticles(bp.x + bp.w / 2, GROUND_Y - 8, "#5ce1e6", 12, 4.6);
               addScore(100, bp.x + bp.w / 2, GROUND_Y - 26, "⚡ BOOST +100!");
-              unlockNf1Fact("⚡ Redstone Boost Pad");
             }
           }
         }
@@ -1636,7 +1524,6 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
               spawnParticles(sl.x, sl.y - 12, "#ff5252", 16, 3.8);
               spawnParticles(sl.x, sl.y - 12, "#2ee57b", 8, 3.2);
               addScore(100, sl.x, sl.y - 28, "+100 RAS STOMP!");
-              unlockNf1Fact("🟢 RAS-Hyperactive Slime Stomped");
             } else if (player.invulnTimer === 0) {
               // Gentle knockback + invulnerability frames (never frustrating!)
               player.invulnTimer = 85;
@@ -1653,11 +1540,10 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
         if (!castleFlagRaised && player.x >= FLAG_X - 24) {
           castleFlagRaised = true;
           SFX.flag();
-          addScore(500, FLAG_X, GROUND_Y - 120, "🏆 CASTLE CLEAR +500!");
+          addScore(500, FLAG_X, GROUND_Y - 120, "🏆 CURE NF1! +500");
           spawnParticles(FLAG_X, GROUND_Y - 140, "#2ee57b", 26, 5.0);
           spawnParticles(FLAG_X, GROUND_Y - 140, "#ffcf48", 24, 5.2);
           spawnParticles(FLAG_X, GROUND_Y - 140, "#5ce1e6", 20, 4.8);
-          unlockNf1Fact("🏰 Clinical Trial Castle Cleared!");
         }
         if (castleFlagRaised && flagRaiseY < 86) flagRaiseY += 2.2;
 
@@ -1677,8 +1563,8 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
             break;
           }
         }
-        if (Math.abs(player.x - stan.x) < 105) {
-          proxChip.textContent = "✨ Press [E] or click to ask Stan →";
+        if (Math.abs(player.x - stan.x) < 105 || player.x < SIGNPOST_X) {
+          proxChip.textContent = "💬 Press [E] or click Stan's Lectern to ask an NF1 question!";
           proxChip.style.color = "#2ee57b";
         } else if (nearOre) {
           proxChip.textContent = "⛏️ Press [F/X] or Click to mine " + nearOre.type + " Ore!";
@@ -1688,7 +1574,7 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
           proxChip.style.color = "#2ee57b";
         } else {
           var pct = Math.min(100, Math.round((player.x / (WORLD_W - 120)) * 100));
-          proxChip.textContent = "Overworld Progress: " + pct + "% · Keep heading East →";
+          proxChip.textContent = "✨ Secret Overworld: " + pct + "% · Keep heading East →";
           proxChip.style.color = "#ffcf48";
         }
 
@@ -2218,7 +2104,6 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
               { name: "statement", weight: 1.6 },
               { name: "scope", weight: 0.7 }
             ]);
-            rebuildFactPool();
           }
         })
         .catch(function () {});
@@ -2233,7 +2118,6 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
               { name: "text", weight: 2.4 },
               { name: "quote", weight: 1.2 }
             ]);
-            rebuildFactPool();
           }
         })
         .catch(function () {});

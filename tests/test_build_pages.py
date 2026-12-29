@@ -105,15 +105,20 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert 'id="creditName"' in game_html
     assert 'id="creditCreds"' in game_html
     assert "Thank you for your service" in game_html
-    # Sonic x Mario x Minecraft Overworld + Fullscreen + Fact Drawer + Serious-Question Filter
+    # Sonic x Mario x Minecraft Easter-Egg Overworld + Fullscreen + Serious-Question Filter
     assert 'id="fullscreenBtn"' in game_html
     assert "requestFullscreen" in game_html
     assert "pseudo-fullscreen" in game_html
     assert "WORLD_W = 4800" in game_html
-    assert "→ NF1 OVERWORLD →" in game_html
+    assert "ASK STAN [E]" in game_html
+    assert "...east?" in game_html
+    assert "Cure NF1!" in game_html
+    assert "→ NF1 OVERWORLD →" not in game_html
+    assert 'id="discoveredDrawer"' not in game_html
+    assert 'id="factToast"' not in game_html
     for biome_name in ("Village Meadow", "RAS-MAPK Caverns", "Schwann Cell Spire", "Clinical Trial Castle"):
         assert biome_name in game_html
-    for mechanic_token in ("qBlocks", "boostPads", "springs", "slimes", "ores", "unlockNf1Fact", 'id="discoveredDrawer"', "Discovered NF1 Facts"):
+    for mechanic_token in ("qBlocks", "boostPads", "springs", "slimes", "ores"):
         assert mechanic_token in game_html
     assert "function filterQuestion(" in game_html
 
