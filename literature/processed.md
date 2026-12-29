@@ -5913,3 +5913,4 @@
 | Kuhlen et al. (2025) World J Pediatr | 39641826 | 8 | 2026-12-29 | e2429443, 905cf203, 114a97cd, 4a6cecd3, 7646ac8e, a6979cab, d45a2002, e221c751 |
 | Khan S, Alson D, Sun L et al. (2024) | 39518076 | 14 | 2026-12-29 | ab00bbdc, fc369ce6, 0eeac685, cfc10c7d, 8cd4e2b2, 43ce6909, b81df4bf, 630fa86b, 5de91cf4, 64841562, 72ea9d41, 7d521164, b2d90a3b, 538165ac |
 | Mar K et al. (2025) Pediatr Dermatol | 39910726 | 5 | 2026-12-29 | c183365c, 8afc23c1, 18e4c763, 26ed404d, e4387fbb |
+| Gui C et al. (2024) | 39430389 | 22 | 2026-12-29 | c1f6c85e, e919fb48, 5e6d44be, 604604b2, 8b149014, 31dfb5b1, 8fb42969, a507579c, a9fc908a, 45910d83, c59524f4, f31b198d, 37bb68f2, eddb76cf, 7af3bb75, 55aaa426, 937fbe12, c29be3ea, 313f687e, 6485a94a, 93e6a383, 1c6c72c5 |
