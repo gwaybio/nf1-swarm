@@ -5893,3 +5893,4 @@
 | Mantalovas et al. (2025) Cancers (Basel) | 40563584 | 16 | 2026-12-28 | fa570c97, 90dd5285, 15c9c8fb, 74688384, cf373b93, 201bfab0, 1e1b388e, 3d609237, a386cbc9, a05fbfb3, 939cf5e3, 10cfb926, 56f2811a, 0003359a, 6fdc7482, 122c4e7c |
 | Chagraoui A, Thibaut F, De Deurwaerdère P (2025) Dialogues Clin Neurosci | 40347153 | 9 | 2026-12-28 | pending_7e1395ef, pending_83c30302, pending_59d17796, pending_2038af16, pending_ccfb3a77, pending_b13e5b9e, pending_f875ef92, pending_129f0b38, pending_da9f5c96 |
 | Garbin E, Nicolè L, Magrini S et al. (2025) | 40277798 | 12 | 2026-12-28 | 605f7794, 7bb28bb0, 95d7ef33, f03d6042, 40f9844a, 69742ca3, 505d2cbb, 26191df6, cb7d95b0, 4b586877, 82f2e610, b854309e |
+| Hoy SM (2025) — Drugs | 40419758 | 13 | 2026-12-28 | b9e09a22, 98b0f95c, 6fd208cc, f4e3071a, 79fd2d86, 3da9066f, 1681c65b, 8ea8881e, 9ab3463d, 9ecb42fe, 9582527d, 92c020b3, 26974438 |
