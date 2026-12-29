@@ -5739,3 +5739,4 @@
 | Ebel et al. (2022) Children (Basel) | 35455545 | 3 | 2026-12-28 | 4a529971, 30e95c6c, 4fae32b2 |
 | Rooper LM, White MJ, Duffield AS et al. (2022) | 35426462 | 1 | 2026-12-28 | 6e01d85f |
 | Bai et al. (2022) Biomed Res Int | 35496054 | 3 | 2026-12-28 | 433c371a, 0714d06c, a96ac3b3 |
+| Lazea et al. (2022) | 35330917 | 11 | 2026-12-28 | pending_be3b32b0, pending_f87487ee, pending_b46c7720, pending_5f052b48, pending_81fd0e9f, pending_aa971380, pending_6b2c38fe, pending_051b47b7, pending_9b39d4b1, pending_db26d4fd, pending_2da5cd78 |
