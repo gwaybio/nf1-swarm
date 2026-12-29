@@ -5763,3 +5763,4 @@
 | Miller AH, Halloran MC (2022) — Dis Model Mech | 36037004 | 32 | 2026-12-28 | 38e3e9d9, 0179241b, 4b77b438, 184f7cc5, 1d52e045, feab50f5, 4e9ad26b, 91988a0c, 6e416483, 103e981a, c311e548, 7eb00fce, 16f6c3f2, 59d81259, 36daa537, 5fe8bdeb, 7d842c70, d706f86e, 7cb8f851, 6dadb8dd, f02755e3, 3aff81a0, 5ccb21f7, 1b14d211, 5e1baee3, 2d57d777, abfe471c, 204d9373, 76edc3a4, 84ab94b3, 63d265d5, 338290e4 |
 | Liu Z, Wu J, Ji H et al. (2022) — Front Mol Biosci | 36589241 | 1 | 2026-12-28 | ed5bfb54 |
 | Andrade et al. (2022) | 36373817 | 3 | 2026-12-28 | af67b030, 4c6fc22d, 3fb0847f |
+| Georgoulias G, Zaravinos A (2022) Front Immunol | 36389735 | 4 | 2026-12-28 | 61612758, af53b21a, 3cff0fc5, 5d2407b8 |
