@@ -8,7 +8,28 @@
   "source_date": "2018-07-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:100500908",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0529",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,8 +56,11 @@
   "knowledge_level": "observation",
   "source_quote": "Furthermore, it was identified that overexpression of miRNA‑3613‑3p causes significant downregulation of several genes exhibiting tumor suppressive potential [encoding apoptotic protease‑activating factor 1 (APAF1), Dicer, DNA fragmentation factor subunit β, von Hippel‑Lindau protein and neurofibromin 1] in BE(2)‑C human neuroblastoma cells.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "BE(2)-C",
+  "cell_line_id": "CVCL_0529",
   "cell_type": "neuroblastoma cell",
   "assay": "RT-qPCR",
-  "notes": "Results (Fig. 3E): BE(2)-C cells (MYCN-amplified, lowest endogenous miRNA-3613-3p) transfected with 40 nM miRNA-3613-3p mimic showed significant downregulation of NF1 (along with DFFB, APAF1, and VHL) to between 65% and 75% of scrambled oligonucleotide negative control levels by RT-qPCR (normalized to RPS13, delta-delta Cq method, >=3 independent experiments in triplicate; pairwise t-test, P<0.05). NF1 was assayed at mRNA level only (not protein or 3'UTR luciferase reporter). At 50 nM mimic, miRNA-3613-3p levels were lower than at 30 nM (likely due to toxicity) and NF1 was not among the significantly decreased transcripts (Fig. 3F)."
+  "assay_id": "OBI:0000911",
+  "notes": "Results (Fig. 3E): BE(2)-C cells (MYCN-amplified, lowest endogenous miRNA-3613-3p) transfected with 40 nM miRNA-3613-3p mimic showed significant downregulation of NF1 (along with DFFB, APAF1, and VHL) to between 65% and 75% of scrambled oligonucleotide negative control levels by RT-qPCR (normalized to RPS13, delta-delta Cq method, >=3 independent experiments in triplicate; pairwise t-test, P<0.05). NF1 was assayed at mRNA level only (not protein or 3'UTR luciferase reporter). At 50 nM mimic, miRNA-3613-3p levels were lower than at 30 nM (likely due to toxicity) and NF1 was not among the significantly decreased transcripts (Fig. 3F). [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (2026-12-28): MIR3613/miRNA-3613-3p -> NCBIGene:100500908 (Gene; mature product miRNA-3613-3p also indexed as UMLS:C4743383), NF1 -> NCBIGene:4763 (Gene), neuroblastoma -> MONDO:0005072 (Disease). Context IDs verified via NCBI Taxonomy (NCBITaxon:9606), Cellosaurus API (CVCL_0529 = SK-N-BE(2)-C), EBI OLS4 (OBI:0000911 = real time reverse-transcription polymerase chain reaction assay; ECO:0000178 = in vivo assay evidence); cell_type_id left unset as tumor identity is represented in MONDO:0005072. RTX-KG2 edge check (2026-12-28): NCBIGene:100500908|NCBIGene:4763 = 0 matches; NCBIGene:4763|MONDO:0005072 = 0 matches. Left semantic_triple=null (claim-only, DESIGN.md A7) because edge_constraints.yaml v2.2 has no Gene->Gene expression-downregulation predicate (INHIBITS requires Drug/Protein -> Protein/Pathway)."
 }
