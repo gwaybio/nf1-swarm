@@ -9,7 +9,28 @@
   "source_year": 2023,
   "source_date": "2023-09-19",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:218397",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_tier": "primary",
@@ -18,19 +39,26 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Mus musculus",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "construct": "Lenti-sgTSTriple-pool/Cre",
   "assay": "Tuba-seq",
   "pending_id": "5772eb36",
   "claim_text": "In R26LSL-Tomato;H11LSL-Cas9 (TC) mice with autochthonous oncogene-negative lung tumors, Nf1;Rasa1;Pten triple-mutant tumors exhibit the highest relative fitness and all six stepwise mutational routes to the triple-mutant genotype are accessible, with each additional mutation increasing fitness.",
   "source_quote": "As anticipated, we found that Nf1;Rasa1;Pten triple-mutant tumors had the highest relative fitness in TC mice (Fig. 1C). Interestingly, all mutational routes leading to the Nf1;Rasa1;Pten triple-mutant genotype were accessible, with each additional mutation increasing fitness beyond the fitness of the less complex genotypes of origin (Fig. 1C).",
   "genotype": "R26LSL-Tomato;H11LSL-Cas9 (TC)",
-  "notes": "Measured by Tuba-seq 3 months after intratracheal Lenti-sgTSTriple-pool/Cre delivery relative to triple inert vector (Fig. 1A,C; bootstrap resampling P < 0.05). Absent in Cas9-negative KrasLSL-G12D;T (KT) controls (Fig. 1D) and robust to multiple-transduction correction (SI Appendix, Fig. S3C,D). Initial TC cohort Tuba-seq data were generated in Yousefi et al., Cancer Research 2022 (PMID:35425962) and replicated in an independent TC cohort in Fig. 4A.",
+  "notes": "Measured by Tuba-seq 3 months after intratracheal Lenti-sgTSTriple-pool/Cre delivery relative to triple inert vector (Fig. 1A,C; bootstrap resampling P < 0.05). Absent in Cas9-negative KrasLSL-G12D;T (KT) controls (Fig. 1D) and robust to multiple-transduction correction (SI Appendix, Fig. S3C,D). Initial TC cohort Tuba-seq data were generated in Yousefi et al., Cancer Research 2022 (PMID:35425962) and replicated in an independent TC cohort in Fig. 4A. | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null, DESIGN.md A7 — combinatorial 3-gene fitness landscape accessibility and relative fitness in autochthonous mouse lung tumors; no single Biolink predicate fits). Entities: NCBIGene:18015 (Nf1), NCBIGene:218397 (Rasa1), NCBIGene:19211 (Pten), MONDO:0005061 (lung adenocarcinoma). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0002048, genotype_id=null (compound transgenic R26LSL-Tomato;H11LSL-Cas9), assay_id=null (Tuba-seq has no OBI CURIE), evidence_type=ECO:0000179 verified. RTX-KG2c check (2026-12-28): 0 edges returned for NCBIGene:18015|MONDO:0005061, NCBIGene:218397|MONDO:0005061, NCBIGene:19211|MONDO:0005061 (and human orthologs NCBIGene:4763, 5921, 5728; empty result may reflect lookup/granularity limits). Sources: SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py, 2026-12-28), EBI OLS4/ECO via scripts/identifier_lookups.py (2026-12-28).",
   "independence_flags": [
     "Reuses Tuba-seq dataset from Yousefi et al., Cancer Research 2022 (PMID:35425962) for initial TC cohort; replicated in independent TC cohort in Fig. 4A"
   ]
