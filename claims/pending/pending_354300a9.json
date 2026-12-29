@@ -10,11 +10,33 @@
   "source_year": 2020,
   "source_date": "2020-08-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002861",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -22,14 +44,21 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted next-generation sequencing (Illumina X10, Genetron Health gene panels, paired tumor and normal blood DNA, mean coverage 800x)",
+  "assay_id": "OBI:0000626",
   "pending_id": "354300a9",
   "claim_text": "Somatic loss-of-function NF1 mutations occurred in 8.1% (5/62) of melanoma patients from the southeast coast of China profiled by targeted next-generation sequencing.",
   "source_quote": "NF1 mutation was detected in five individuals (8.1%), all of whom had a loss of function mutation.",
-  "notes": "Single-center cohort of 62 melanoma patients (23 primary, 39 metastases; 17 cutaneous, 7 mucosal, 38 acral) enrolled at Zhejiang Cancer Hospital (2017-2019; Methods 'Patients' and 'DNA isolation and targeted sequencing', Results 'Patient clinicopathological characteristics' and 'The genetic landscape of melanomas in patients from the southeast coast of China'). Note: subtype counts in Results and Table 3 report 0/17 cutaneous, 1/7 mucosal, and 3/38 acral NF1-mutated samples (sum = 4), whereas overall cohort text and abstract report 5/62 (8.1%); Figure 2 (image) was not accessible as text to verify whether a fifth NF1 mutation co-occurred with another driver."
+  "notes": "Single-center cohort of 62 melanoma patients (23 primary, 39 metastases; 17 cutaneous, 7 mucosal, 38 acral) enrolled at Zhejiang Cancer Hospital (2017-2019; Methods 'Patients' and 'DNA isolation and targeted sequencing', Results 'Patient clinicopathological characteristics' and 'The genetic landscape of melanomas in patients from the southeast coast of China'). Note: subtype counts in Results and Table 3 report 0/17 cutaneous, 1/7 mucosal, and 3/38 acral NF1-mutated samples (sum = 4), whereas overall cohort text and abstract report 5/62 (8.1%); Figure 2 (image) was not accessible as text to verify whether a fifth NF1 mutation co-occurred with another driver. | Grounded by Otto (2026-12-28): semantic_triple NCBIGene:4763 (NF1, biolink:Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0005105 (melanoma, biolink:Disease); bel_notation=null. Additional related_node (HAS_OBJECT): HP:0002861 (Melanoma; satisfies genetic_association required_related_node_labels). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2 check (2026-12-28 via scripts/batch_ground_lookup.py): 0 matches returned for NCBIGene:4763|MONDO:0005105 (note: empty response may reflect PloverDB endpoint unavailability). Sources (2026-12-28): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (ECO, OBI) & NCBI Taxonomy (via scripts/identifier_lookups.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1."
 }
