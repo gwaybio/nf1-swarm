@@ -5947,3 +5947,4 @@
 | Rosenberg et al. (2023) | 38560379 | 19 | 2026-12-29 | ef3e1422, 97729e72, b8651854, 473bae2a, 90171a0e, 9bd7fa94, 43fb5647, 5161433d, daa5394c, 678e1dc2, 21e22e44, 648c8741, 93885c06, ec1634cd, 74e32052, 36fafaa1, ada2a475, a918bf3f, fcd7c0c5 |
 | Scorrano et al. (2023) — Genes (Basel) | 38136934 | 2 | 2026-12-29 | d67a4aef, 2f765c37 |
 | Pizzimenti et al. (2024) Oncol Lett (Review) | 38385109 | 5 | 2026-12-29 | 9d726bba, 1eb94887, a4dc5f51, 4fd07225, 25dc9880 |
+| Rana et al. (2024) Cancers | 38539455 | 5 | 2026-12-29 | c8235a6e, 0dd8deaf, 3f8662c5, 38d5f87b, 3cd25470 |
