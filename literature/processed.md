@@ -5975,3 +5975,4 @@
 | Fournier et al. (2023) | 36823650 | 13 | 2026-12-29 | bb372e45, ed84d723, 1d8c1662, e5609416, d457a355, c867d070, 099d969e, 804dafb4, 2d9227d4, 1f5fd1f3, 7a59ba62, cdcd770b, b70f8b7d |
 | Burle et al. (2022) — Cureus | 36127977 | 3 | 2026-12-29 | 35751fdc, f6a43539, 3fb3de25 |
 | Carvalho et al. (2023) Rev Assoc Med Bras | 36629650 | 5 | 2026-12-29 | 658dd589, 36c7e808, ffd45dde, dad3427b, bdda4093 |
+| Coy S, Rashid R, Stemmer-Rachamimov A et al. (2020) Acta Neuropathol — narrative review of CNS manifestations, molecular biology (NF2/merlin, 22q12.2), diagnostic criteria, and targeted therapies in Neurofibromatosis Type 2 (NF2) (PMC7038792 full text read; ErratumIn PMID:31432207 is open-access licensing correction only; NF1 mentioned only in passing historical/introductory background and clinical contrasts to NF2; 3 cited primary NF1 PMIDs verified [2884037, 10878667, 29427150]; out of scope, 0 NF1 claims) | 31161239 | 0 | 2026-12-29 | 0 claims |
