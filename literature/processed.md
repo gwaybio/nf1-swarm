@@ -5778,3 +5778,4 @@
 | Aaroe et al. (2023) Blood Adv | 36857436 | 4 | 2026-12-28 | 6884aa27, 19a8ac2c, 66c94fc3, 1a60fc13 |
 | Singh N, Khatib J, Chiu CY et al. (2023) — Genes (Basel) | 36833272 | 1 | 2026-12-28 | 872c9505 |
 | Duan X, Zhao M, Yin X et al. (2023) Cancer Med | 37387515 | 1 | 2026-12-28 | fd10cd2f |
+| Blobner J, Dengler L, Blobner S et al. (2023) Neurooncol Adv | 37287694 | 3 | 2026-12-28 | d4f6f38f, a4d078c0, f28aabd1 |
