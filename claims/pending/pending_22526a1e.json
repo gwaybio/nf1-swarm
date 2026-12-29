@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:2S9ZZM9Q9V",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway",
   "pending_id": "22526a1e",
   "claim_text": "In a retrospective nationwide Dutch cohort of children with progressive optic pathway glioma (13 NF1, 20 non-NF1; 32/33 evaluable by MRI) treated with bevacizumab-based therapy, end-of-treatment radiologic response by RAPNO criteria showed partial response in 21.9% (7/32), minor response in 21.9% (7/32), stable disease in 46.9% (15/32), and progressive disease in 9.3% (3/32).",
@@ -31,6 +53,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "MRI radiologic response assessment (RAPNO criteria)",
+  "assay_id": "OBI:0002985",
   "source_quote": "MRI data for radiologic response assessment (RAPNO) within 3 months after cessation of treatment were available in 32 patients (97.0%). A total of 7 patients with OPG (21.9%) showed a partial response, 7 (21.9%) showed a minor response, 15 (46.9%) OPG remained stable, and 3 OPG showed progressive disease (9.3%).",
-  "notes": "Full text PMC9776082. Results Section 3.3: independent assessment by two neuroradiologists (ML and PG) using RAPNO criteria (product of 3 perpendicular measurements on T1+C and/or T2-FLAIR; partial response >=50% decrease, minor response 25-49% decrease, stable disease 24% decrease to 25% increase, progressive disease >25% increase). In >50% of diffuse OPG (>1 MDC stage), measurements were performed at the level of the chiasm due to irregular contours. Mixed cohort (13 NF1, 20 non-NF1; 27 BVZ+IRI, 5 BVZ+VBL, 1 BVZ alone). Strength 3: nationwide multicentre cohort with independent dual neuroradiologist review."
+  "notes": "Full text PMC9776082. Results Section 3.3: independent assessment by two neuroradiologists (ML and PG) using RAPNO criteria (product of 3 perpendicular measurements on T1+C and/or T2-FLAIR; partial response >=50% decrease, minor response 25-49% decrease, stable disease 24% decrease to 25% increase, progressive disease >25% increase). In >50% of diffuse OPG (>1 MDC stage), measurements were performed at the level of the chiasm due to irregular contours. Mixed cohort (13 NF1, 20 non-NF1; 27 BVZ+IRI, 5 BVZ+VBL, 1 BVZ alone). Strength 3: nationwide multicentre cohort with independent dual neuroradiologist review. | Grounded by Otto on 2026-12-29 (claim-only: semantic_triple=null — measured MRI RAPNO response distribution under bevacizumab-based combination therapy [97% combination regimens] is claim-only per DESIGN.md A7). Entities: UNII:2S9ZZM9Q9V (Bevacizumab), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway); assay_id=OBI:0002985 (magnetic resonance imaging assay). Evidence: ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-29): UNII:2S9ZZM9Q9V -> MONDO:0016167 returned 0 direct edges. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py 2026-12-29); EBI OLS4 ECO/MONDO/OBI; NCBI Taxonomy; RTX-KG2c PloverDB."
 }
