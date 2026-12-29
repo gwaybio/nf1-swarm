@@ -5806,3 +5806,4 @@
 | Sloan et al. (2019) | 31515627 | 2 | 2026-12-28 | 1cdfd9c9, 97eed4a3 |
 | McCool KW, Freeman ZT, Zhai Y et al. (2020) Cancer Res | 31806642 | 13 | 2026-12-28 | a595a3b9, b17f3ca9, 0d04a364, 002ed975, 7b9aaa28, 2f8ecd0a, e2bb6540, ab033b1d, 20e43ce4, 34eae71e, d626ddc8, 4728e406, 58df1930 |
 | Chen L, Zhai Y, Wang Y et al. (2021) — Cancer Res | 33863776 | 8 | 2026-12-28 | 281babb7, fd61b029, 49ea8929, dec96b42, 9d2e24d5, 4016994e, 5a2ac22b, 3ecd14b6 |
+| Yu K, Lin CJ, Hatcher A et al. (2020) — Nature | 31996845 | 10 | 2026-12-28 | 2c47d4f1, c27a9a6a, 989a4bdb, b6c152be, dcd0d9f1, edc9a5db, 8ea8aa12, e2dd5026, 51f3523f, ac997b56 |
