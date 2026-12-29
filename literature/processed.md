@@ -5697,3 +5697,4 @@
 | Năstase et al. (2021) — Exp Ther Med (review) | 33815603 | 6 | 2026-12-28 | pending_1c60f808, pending_f3f10f34, pending_278b5f4f, pending_94c2b843, pending_c09d9b36, pending_b76ae4c2 |
 | Li Q, Pan X, Li N et al. (2021) — Genes (Basel) | 33445426 | 2 | 2026-12-28 | 83b48099, b98a7dbc |
 | Dong Y, Huang Y, Fan C et al. (2021) Cell Death Dis | 33947839 | 2 | 2026-12-28 | 01a8eaed, 943fc244 |
+| Harder A (2021) Biomark Res | 33863389 | 22 | 2026-12-28 | dfded8ec, f2c6c670, 3568f881, c41e4f68, 37180ea9, fd2d5b9a, e9f59413, 2bea1ca5, 1719f94c, af1b0877, 020aa775, 21235cd1, 8b88f78b, e0335150, 3c553f3d, 3ea46253, 2c2af53d, 7eb47882, 08677641, cb1f9022, 938cba42, 3e08d2f4 |
