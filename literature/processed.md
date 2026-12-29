@@ -6011,3 +6011,4 @@
 | Wagner et al. (2021) FASEB J | 33428275 | 12 | 2026-12-29 | ef4ba5b8, 59aa141d, 8e080983, d0314462, d21f0950, 4ad4ca27, 11fc6579, 863164a4, bc90e20b, 84bcf506, 772d4e88, 9b94367a |
 | Agashe et al. (2012) Acta Orthop | 23043268 | 10 | 2026-12-29 | e61fcc83, d26d98fd, dbded1a5, 50aa049d, eaa7a165, c130de51, e47269af, 4a814088, ee075ced, efe03a73 |
 | Yoo et al. (2015) BMC Cancer | 25885855 | 2 | 2026-12-29 | c0be2af7, 7f42941f |
+| Bender JD et al. (2024) JACC CardioOncol | 39479314 | 6 | 2026-12-29 | 061adca8, f33536f6, 3c8729f7, b3b24ccf, 52e1c27e, d8149436 |
