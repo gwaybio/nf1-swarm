@@ -5767,3 +5767,4 @@
 | Tang J, Li N, Li G et al. (2022) | 36553485 | 5 | 2026-12-28 | bb3fabb7, f79e41a1, e76f5037, d9d9b8f4, f8d2986c |
 | Brazel et al. (2023) — JAMA Netw Open | 36602798 | 3 | 2026-12-28 | pending_ab1b723c, pending_6d84b437, pending_f53162cc |
 | Sokolova et al. (2023) Histopathology | 36468211 | 8 | 2026-12-28 | 0e6b0dac, 33eecd11, c3b3f2e6, 7edc79c7, a0240033, e038090f, a3826fcb, c6844bd6 |
+| Maheshwari et al. (2022) | 38983553 | 15 | 2026-12-28 | d129ea05, 3e07ca60, 39aba65c, 4b4c8f66, 95a9f037, 44fd3df0, fc007777, d7f15d0c, 7ede053f, a04efdd3, 6ab3b34b, 1ce167d4, 4f287aee, 996805aa, fa078c2b |
