@@ -5488,3 +5488,4 @@
 | Satomi et al. (2004) J Toxicol Sci | 15206577 | 1 | 2026-12-28 | dde84942 |
 | Shannon K (1998) — Environ Health Perspect | 9646040 | 20 | 2026-12-28 | 40c3659d, 066e0dc6, 8ea4e5d4, 852ae5be, 060a5b47, 761c2420, b9601d1b, fc66542f, b41d9fc7, 511949c2, a392a986, aaf7ffed, 51ca3cf8, 969445e5, 542bf929, f47bab93, a777fa00, 49f979d7, 3604891a, 23983fdf |
 | Gelsi-Boyer et al. (2008) BMC Cancer | 18925961 | 3 | 2026-12-28 | 083b1585, 13914ff0, 5b20d372 |
+| Radtke HB et al. (2007) J Genet Couns | 17636453 | 34 | 2026-12-28 | b7bd28d6, 5b5ad707, 1cd26da3, f1ec2a9b, c3c3d0ff, 322b30de, 8303029d, 958dc60b, dd912c78, 22675fe3, c9917e36, e788354b, 02f49836, c1666e7b, 2978a50e, aabdf302, 0d2e04e2, f98b225a, 73c6fc7e, 5ff4f343, 721a31e1, 1517a09b, 74e4e561, e2bfc388, 75232edf, 20d5f63e, 9207bedc, 89a6feec, 25395b58, aa864da9, 2f1fc724, f2335494, 830cd636, 15917de2 |
