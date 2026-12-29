@@ -25,7 +25,7 @@ def artwork(theme,question,lines):
         def split(indices):
             return tuple(' '.join(words[a:b]) for a,b in zip((0,*indices),(*indices,len(words))))
         lines=min((split(i) for i in combinations(range(1,len(words)),count-1)),key=score)
-    path=Path(__file__).with_name(f'sun-{theme}.png')
+    path=Path(__file__).resolve().parent/'assets'/f'sun-{theme}.png'
     logo=np.asarray(Image.open(path).convert('RGBA').resize((550,344),Image.Resampling.LANCZOS),dtype=np.float32)
     y,x=np.ogrid[:1920,:1080]
     shade=np.float32(.86*np.exp(-((x-524)/570)**4-((y-973)/565)**4))[:,:,None]

@@ -19,8 +19,8 @@ from universe import Universe
 HERE = Path(__file__).resolve().parent
 FPS = 30
 BEAT = 6
-cfg = json.loads((HERE / "episode.json").read_text())
-graph = json.loads((HERE / "graph.json").read_text())
+cfg = json.loads((HERE / "episode.json").read_text()) if (HERE / "episode.json").exists() else {}
+graph = json.loads((HERE / "graph.json").read_text()) if (HERE / "graph.json").exists() else {}
 
 
 def prepare(code):
