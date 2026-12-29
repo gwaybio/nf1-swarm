@@ -7,7 +7,33 @@
   "source_year": 2021,
   "source_date": "2021-09-06",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7273",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5290",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +45,22 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +74,5 @@
   "knowledge_level": "statistical_association",
   "assay": "multivariate Cox proportional hazards regression analysis",
   "source_quote": "Finally, a mutation signature for the OS of LGG patients was established, which was composed of TTN, PIK3CA, NF1, and IDH1 (Figure 7D). The mutation score to predict OS for each patient was calculated as follows: Mutation score = 0.88 \u00d7 (multiply) mutation status (0 or 1) of TTN +1.12 \u00d7 mutation status of PIK3CA +1.33 \u00d7 mutation status of NF1-0.6 \u00d7 mutation status of IDH1.",
-  "notes": "Context from Results (Nomogram Development for Personalized Prognosis Prediction): mutation status coded as 1 (mutated) or 0 (unmutated) in TCGA-LGG patients (n=505 stratified into low and high mutation score groups, with longer OS in the low-score group, Figure 7E). Mutation signature was not independently validated in the CGGA cohort."
+  "notes": "Context from Results (Nomogram Development for Personalized Prognosis Prediction): mutation status coded as 1 (mutated) or 0 (unmutated) in TCGA-LGG patients (n=505 stratified into low and high mutation score groups, with longer OS in the low-score group, Figure 7E). Mutation signature was not independently validated in the CGGA cohort. Grounding (2026-12-28, SRI Name Resolver + SRI Node Normalizer): NF1=NCBIGene:4763, TTN=NCBIGene:7273, PIK3CA=NCBIGene:5290, IDH1=NCBIGene:3417 (all NCBITaxon:9606), low-grade glioma=MONDO:0021637, human=NCBITaxon:9606, brain=UBERON:0000955, ECO:0000180 verified. Claim-only (semantic_triple: null per DESIGN.md A7): multivariate Cox regression coefficient in a 4-gene prognostic overall survival signature has no clean Biolink predicate. RTX-KG2 edge check (NCBIGene:4763|MONDO:0021637): 0 matches."
 }
