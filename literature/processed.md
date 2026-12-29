@@ -5636,3 +5636,4 @@
 | Luo et al. (2020) Biomed Res Int | 32083130 | 2 | 2026-12-28 | f8a60d33, cbc87ca2 |
 | Mobark NA, Alharbi M, Alhabeeb L et al. (2020) — PLoS One | 31995621 | 1 | 2026-12-28 | pending_73a3d153 |
 | Olbryt M et al. (2020) Target Oncol | 31980996 | 2 | 2026-12-28 | 1a66b489, f3838b36 |
+| Vanneste M et al. (2020) Front Oncol | 32346533 | 3 | 2026-12-28 | pending_8e022c8d, pending_00b9c34d, pending_f3f96da9 |
