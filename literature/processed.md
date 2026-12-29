@@ -5452,3 +5452,4 @@
 | Loh JW, Lim AH, Chan JY et al. (2023) Ther Adv Med Oncol | 37920257 | 3 | 2026-12-28 | pending_b433a28b, pending_f898cd8b, pending_8f338fcf |
 | Bedics G et al. (2023) Sci Rep | 37891325 | 2 | 2026-12-28 | 7491e611, 016772a8 |
 | Triono A et al. (2023) — PLoS One | 37878632 | 2 | 2026-12-28 | eb339842, a561f055 |
+| Sun W, Liu K, Zhou H et al. (2023) Med Oncol | 37831226 | 3 | 2026-12-28 | d8a64cc8, 8410a154, 657d558d |
