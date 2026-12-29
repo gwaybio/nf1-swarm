@@ -14,12 +14,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "Across all tumor types, the highest proportion of second somatic hits was observed in the following genes: EGFR, 66.7% (8 of 12); MSH2, 36.0% (9 of 25); MSH6, 31.0% (13 of 42); NF1, 28.6% (10 of 35); and TP53, 28.6% (18 of 63).",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -32,12 +48,17 @@
   "assay": "Tempus xT tumor/normal matched 648-gene next-generation sequencing assay",
   "assay_id": null,
   "variant": null,
-  "notes": "Retrospective cross-sectional cohort of 34,642 US patients across 12 advanced cancer types (6 lacking germline testing guidelines: bladder, brain, lung, esophagus, cholangiocarcinoma, head and neck; 6 with guidelines: breast, ovarian, pancreatic, prostate, endometrial, colorectal) sequenced November 2017 to August 2021 (Methods 'Cohort Selection'; Results 'Cohort Characteristics', Table 1). Assay: Tempus xT 648-gene tumor/normal matched LDT querying 50 hereditary cancer genes; 'Germline findings were limited to SNVs and small insertions or deletions' and 'is not a validated germline panel' (Methods 'Tissue Assay'; Limitations). Table 2 ('Second Somatic Hits in Germline Variants Within the Same Gene Across All Tumor Types') breaks down NF1 as 35 patients with any P/LP germline variant, 10 (28.6%) with any second somatic hit, 10 (28.6%) with a pathogenic somatic variant, and 0 with somatic copy number loss.",
+  "notes": "Retrospective cross-sectional cohort of 34,642 US patients across 12 advanced cancer types (6 lacking germline testing guidelines: bladder, brain, lung, esophagus, cholangiocarcinoma, head and neck; 6 with guidelines: breast, ovarian, pancreatic, prostate, endometrial, colorectal) sequenced November 2017 to August 2021 (Methods 'Cohort Selection'; Results 'Cohort Characteristics', Table 1). Assay: Tempus xT 648-gene tumor/normal matched LDT querying 50 hereditary cancer genes; 'Germline findings were limited to SNVs and small insertions or deletions' and 'is not a validated germline panel' (Methods 'Tissue Assay'; Limitations). Table 2 ('Second Somatic Hits in Germline Variants Within the Same Gene Across All Tumor Types') breaks down NF1 as 35 patients with any P/LP germline variant, 10 (28.6%) with any second somatic hit, 10 (28.6%) with a pathogenic somatic variant, and 0 with somatic copy number loss. Grounding (otto, 2026-12-28; SRI Name Resolver + Node Normalizer + nf1_core_cache; ECO via identifier_lookups.py): NCBIGene:4763 (NF1), MONDO:0004992 (cancer), HP:0002664 (Neoplasm; normalizes to MONDO:0005070), NCBITaxon:9606 (Homo sapiens), ECO:0000180 (clinical study evidence); assay_id left null (no exact OBI match for Tempus xT 648-gene panel). Claim-only (semantic_triple: null per DESIGN.md A7): reports a quantitative somatic second-hit proportion across 12 advanced cancer types among germline NF1 carriers rather than a direct Biolink gene-condition edge. RTX-KG2 check (NCBIGene:4763|MONDO:0004992, NCBIGene:4763|HP:0002664): 0 matches.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
