@@ -8,31 +8,53 @@
   "source_date": "2023-07-28",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "clinical trio genome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002117",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "claim_text": "In a clinical trio genome sequencing cohort of 72 paediatric patients with non-CNS, non-retinoblastoma solid tumours, a pathogenic de novo 285 kb deletion spanning exons 30-58 of NF1 was identified in one patient (PaedCan18) with a malignant mesenchymal tumour who fulfilled clinical criteria for neurofibromatosis type 1.",
@@ -42,6 +64,6 @@
   "knowledge_level": "observation",
   "source_quote": "A pathogenic de novo deletion of the NF1 gene (Ex30-58del, size 285 kb) was found in a second patient with a malignant mesenchymal tumour (PaedCan18). The patient fulfilled the clinical criteria for neurofibromatosis type 1.",
   "variant": null,
-  "notes": "Cohort context (Results): 72 paediatric patients with solid tumours excluding CNS tumours and retinoblastoma; germline DNA from blood (Methods: 'Genome sequencing was performed on genomic DNA from blood', GRCh37, Illumina NovaSeq6000, megSAP pipeline). Table 1 (PaedCan18): male, low grade malignant mesenchymal tumour NOS, age at onset 12.1 years, heterozygous de novo chr17:29563720-29849063del [includes NF1 (ENST00000356175) Ex30-58], classified as pathogenic; Results further notes none of the surrounding deleted genes were known to be disease-causing in OMIM. Single-patient clinical observation (strength 2).",
+  "notes": "Cohort context (Results): 72 paediatric patients with solid tumours excluding CNS tumours and retinoblastoma; germline DNA from blood (Methods: 'Genome sequencing was performed on genomic DNA from blood', GRCh37, Illumina NovaSeq6000, megSAP pipeline). Table 1 (PaedCan18): male, low grade malignant mesenchymal tumour NOS, age at onset 12.1 years, heterozygous de novo chr17:29563720-29849063del [includes NF1 (ENST00000356175) Ex30-58], classified as pathogenic; Results further notes none of the surrounding deleted genes were known to be disease-causing in OMIM. Single-patient clinical observation (strength 2). Grounding (Otto, 2026-12-28): NF1 -> NCBIGene:4763, neurofibromatosis type 1 -> MONDO:0018975 (nf1_core_cache + SRI Node Normalizer); organism -> NCBITaxon:9606, tissue -> UBERON:0000178, assay -> OBI:0002117 (EBI OLS4). 'Malignant mesenchymal tumour NOS' left unmapped in related_nodes (no exact MONDO match; not mapped to MONDO:0003633 malignant mesenchymoma to avoid over-specification). RTX-KG2 check (NCBIGene:4763|MONDO:0018975 via batch_ground_lookup.py): 0 matches returned.",
   "pending_id": "b1a628ab"
 }
