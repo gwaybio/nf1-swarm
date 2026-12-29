@@ -5818,3 +5818,4 @@
 | Ablain J, Xu M, Rothschild H et al. (2018) Science | 30385465 | 12 | 2026-12-28 | 529bb274, 9d152d96, 6ccedeab, 2b0389ac, 45580e73, 6ef85e49, 5116ef4d, c508c4fb, ea07f900, 8f5ce99b, 905b3198, 56669190 |
 | Fiallo Arroyo J, Leon-Rojas JE (2026) — Med Sci (Basel) | 43091356 | 12 | 2026-12-28 | e655fc38, 10819179, 5fa8af5f, b9868118, e8a7a6bb, e6d692d9, 1b134702, 2a034163, e8cadc07, a3feab4b, cc5e1702, db887995 |
 | Tan et al. (2026) | 43028115 | 2 | 2026-12-28 | pending_f0aa36ed, pending_0496bfdb |
+| Adhikari et al. (2026) | 43173926 | 18 | 2026-12-28 | 38705ee1, 512590a2, c529535c, 29aec486, 73de7a82, a5cf2917, bdec6cd1, c594fa56, 45020b42, cae713c4, 4dc226a7, 6c5167bc, c1cc76ac, 19ea1ab6, 420f6504, 3316c5db, b3fc0071, adade8c4 |
