@@ -13,16 +13,35 @@
   "source_date": "2024-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "cholangiocarcinoma",
+    "object_id": "MONDO:0019087"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019087",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bile duct",
+  "tissue_id": "UBERON:0002394",
   "assay": "whole-exome sequencing and targeted deep amplicon sequencing",
   "source_quote": "We performed extended screening by targeted sequencing of an additional 40 CCAs. In the joint analysis, IDH1 (13%), BAP1 (10%), TP53 (9%), KRAS (7%), ARID1A (7%), NF1 (5%), and ATM (5%) were the most frequently mutated genes, and we found PBX1 to show copy gain in 20% of the tumours.",
   "curation_history": [
@@ -30,7 +49,12 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Discovery cohort: \"integrated whole-exome sequencing and transcriptomic study of 37 iCCAs patients in Germany\" (Abstract; Methods, Table 1); extended screening cohort: 40 unrelated non-liver-fluke-associated CCAs (24 intrahepatic, 15 extrahepatic, 1 intra- and extrahepatic) profiled by 44-gene targeted deep amplicon sequencing (Methods; Results). NF1 mutation frequency (5%) is reported only in the Abstract joint analysis summary; individual NF1 variant details are not reported in the main text."
+  "notes": "Discovery cohort: \"integrated whole-exome sequencing and transcriptomic study of 37 iCCAs patients in Germany\" (Abstract; Methods, Table 1); extended screening cohort: 40 unrelated non-liver-fluke-associated CCAs (24 intrahepatic, 15 extrahepatic, 1 intra- and extrahepatic) profiled by 44-gene targeted deep amplicon sequencing (Methods; Results). NF1 mutation frequency (5%) is reported only in the Abstract joint analysis summary; individual NF1 variant details are not reported in the main text. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (batch_ground_lookup.py, 2026-12-28): NF1 -> NCBIGene:4763 (Gene), cholangiocarcinoma -> MONDO:0019087 (Disease; joint cohort includes both intrahepatic and extrahepatic CCAs, so parent term MONDO:0019087 used rather than MONDO:0003210). Context IDs verified via scripts/identifier_lookups.py (EBI OLS4 / NCBI, 2026-12-28): organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002394 (bile duct), evidence_type=ECO:0000180 (clinical study evidence); assay_id omitted because joint analysis combines two distinct assays (WES + targeted deep amplicon sequencing). RTX-KG2 edge check (2026-12-28): NCBIGene:4763 | MONDO:0019087 -> 0 matching edges."
 }
