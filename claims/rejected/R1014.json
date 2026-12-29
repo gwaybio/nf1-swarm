@@ -1,6 +1,6 @@
 {
-  "claim_id": null,
-  "pending_id": "cfdbc90d",
+  "claim_id": "R1014",
+  "pending_id": null,
   "claim_text": "In a random-effects meta-analysis of 21 studies (23 analytic cohorts; 731 patients in Results) evaluating MEK inhibitor therapy for NF1-associated plexiform neurofibromas, the pooled objective response rate was 56% (95% CI 45-66%; I2 = 79.2%).",
   "claim_type": "drug_response",
   "evidence_strength": 3,
@@ -11,8 +11,8 @@
   "source_year": 2026,
   "source_date": "2026-07-17",
   "source_tier": "primary",
-  "source_quote": "The pooled analysis of ORR across the included cohorts demonstrated an overall response rate of 56% (95% CI 45–66; I2 = 79.2%) [Fig. 2a], indicating that a substantial proportion of patients with NF1-associated PN experienced measurable tumor reduction following MEK inhibitor therapy.",
-  "status": "pending",
+  "source_quote": "The pooled analysis of ORR across the included cohorts demonstrated an overall response rate of 56% (95% CI 45\u201366; I2 = 79.2%) [Fig. 2a], indicating that a substantial proportion of patients with NF1-associated PN experienced measurable tumor reduction following MEK inhibitor therapy.",
+  "status": "rejected",
   "related_nodes": [
     {
       "label": "Disease",
@@ -46,6 +46,13 @@
       "event": "grounded",
       "date": "2026-12-28",
       "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-29",
+      "agent": "rey",
+      "rejection_class": "structural",
+      "reason": "Unresolved internal numeric mismatches in PMID:42467350: pooled ORR 95% CI is reported as 45-66% in Results > ORR (source_quote) vs 46-65% in the Abstract (with Methods specifying Freeman-Tukey double arcsine transformation vs Abstract/Fig. 2 caption specifying logit transformation), unverifiable without inspecting Fig. 2a; additionally, claim_text cites outside-quote cohort counts (21 studies, 23 analytic cohorts, 731 patients in Results) that conflict with the Abstract (23 studies, 769 patients)."
     }
   ]
 }
