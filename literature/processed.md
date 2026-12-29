@@ -5503,3 +5503,4 @@
 | Cosyns et al. (2011) Am J Med Genet A | 22052830 | 6 | 2026-12-28 | 6f158f87, 9d03f5d9, 2325a2dc, c228258b, f0381181, 554dc7d3 |
 | Kissil JL, Blakeley JO, Ferner RE et al. (2010) Am J Med Genet A — 2009 NF Conference proceedings | 20082461 | 24 | 2026-12-28 | b7a829df, 7b5df466, e2892651, b0e16662, 3b4f5643, 5a5f7a1b, c59e91fd, dd8c85d4, 912990ad, 99119da7, 7ce26247, 51552aec, 9a05da7e, ab4b3005, f564a78c, 5ee8631f, e9c222cc, 82c1be62, 256f67d2, a1deff5d, 05a006b1, 6f66227b, 7726ad57, 15847b75 |
 | Laycock-van Spyk et al. (2011) | 22155606 | 21 | 2026-12-28 | 2e944da4, fa4dc46d, cce89791, 79bc9dcd, 7e6679aa, 592911e6, 2f5d578e, e62515f4, 1bcfd10f, 13d9ed28, b6b67c6a, 3d8b608b, 33828aa3, 9a299cea, 3dad5667, 2bcb6dda, 78bb7289, 3c9863e9, 2ac304d9, b61f20b7, c42be678 |
+| Cheung et al. (2011) Cancer Discov | 22586683 | 7 | 2026-12-28 | 8f72c921, 45217eb8, 9d4c8f39, 3a0e5d74, 916dec81, 46aea1eb, 01c670d8 |
