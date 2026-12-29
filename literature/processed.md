@@ -5587,3 +5587,4 @@
 | Hernandez et al. (2018) | 29385676 | 8 | 2026-12-28 | 8f6362f4, 70d96795, 48243534, b870be12, 40aa159c, 5624e7ec, 6c94efe5, 4a64ce5e |
 | Öner et al. (2018) Part Fibre Toxicol | 29426343 | 2 | 2026-12-28 | b25b9048, 0baa2b21 |
 | Howell SJ, Hockenhull K, Salih Z et al. (2017) — Breast Cancer (Dove Med Press) | 28860858 | 24 | 2026-12-28 | 9020398b, 5b352d21, 3d5544ab, 06488dd3, 32a473b1, eb0c78aa, 5fb9d9ec, 99b642bf, 477ae33d, 3f02f08f, 9dcec357, 01ccdb45, 08fa1052, 6f89da80, 62f4dc6e, 2c9ccee1, 2a49ffd0, da035c7a, d326e8b3, f1b408f2, 20c349e3, c9c67bda, ff6b99a4, a003275c |
+| Huguen et al. (2018) Acta Derm Venereol | 28971207 | 9 | 2026-12-28 | de34a558, 02028e5b, 5a3c26b3, 878b57c7, 670fcf1f, 8b6adeee, 18097bbb, 7284da0b, 597ab21b |
