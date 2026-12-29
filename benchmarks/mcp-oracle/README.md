@@ -18,7 +18,7 @@ Question review is distinct from signed source-level verification for CI.
 No new source attestations are implied. Do not alter an approved target when
 its evidence disappears: that remains a failure.
 
-## Assertion & RRF tool coverage (`NF1-023`–`NF1-027`, pending PI review)
+## Assertion & RRF tool coverage (`NF1-023`–`NF1-027`)
 
 In addition to `search_claims` and `resolve_entity`, `run_benchmark.py` now
 supports and scores five Assertion and hybrid RRF MCP Oracle tools:
@@ -41,11 +41,7 @@ Summary metrics now report `rrf_recall@10`, `rrf_mrr@10`, and
 `assertion_accuracy` alongside the existing `recall@10`, `mrr@10`,
 `entity_accuracy`, `citation_fidelity`, and `quote_fidelity`.
 
-**Ready for PI promotion to `questions/approved/`:** all 27 files in
-`questions/pending/` (`NF1-001`–`NF1-022` from v3 plus `NF1-023`–`NF1-027` for
-Assertion & RRF coverage) currently carry `review: null`. Promoting verified
-candidates to `questions/approved/` (with human `review` metadata and CODEOWNERS
-approval) activates scored weekly runs in `.github/workflows/weekly-mcp-benchmark.yml`.
+**Approved baseline (`questions/approved/`):** all 27 questions (`NF1-001`–`NF1-022` from v3 plus `NF1-023`–`NF1-027` for Assertion & RRF coverage; 45 checks total) are approved with PI review metadata, activating live scored weekly runs in `.github/workflows/weekly-mcp-benchmark.yml`.
 
 ## Review a candidate
 

@@ -456,11 +456,13 @@ def test_summary_reports_rrf_and_assertion_metrics():
     assert stats["status"] == "FAIL"
 
 
-def test_live_pending_questions_validate():
+def test_live_questions_validate():
     pending = bench.load_cases(bench.HERE / "questions", "pending")
+    approved = bench.load_cases(bench.HERE / "questions", "approved")
+    all_cases = pending + approved
     tools = {
         step.tool
-        for case in pending
+        for case in all_cases
         for step in getattr(case, "steps", [case])
     }
     assert {
@@ -473,3 +475,4 @@ def test_live_pending_questions_validate():
         "get_dependent_assertions",
     }.issubset(tools)
     assert all(case.review is None for case in pending)
+    assert all(case.review is not None for case in approved)
