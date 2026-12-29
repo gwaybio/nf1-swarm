@@ -5694,3 +5694,4 @@
 | Ozarslan et al., 2021 (Cancers) | 33530415 | 23 | 2026-12-28 | pending_00ac87b0, pending_04eac99b, pending_0dbc881c, pending_1c2dac24, pending_2a7d6d9b, pending_2b2dbbb9, pending_3a53f74e, pending_510598ba, pending_5fc868af, pending_66789e94, pending_71bc189f, pending_7ba9216f, pending_84bdb8a1, pending_8f90b74f, pending_9b29b559, pending_ad78b0e1, pending_b1899f49, pending_b6488673, pending_b9b2494d, pending_cfcaeb35, pending_d899795b, pending_e96b0194, pending_fab692a2 |
 | Casto et al. (2021) Genes (Basel) | 33557156 | 3 | 2026-12-28 | pending_e70a7045, pending_2342a6bd, pending_ef0ffd1a |
 | Barreto-Duarte et al. (2021) PLoS One | 33395412 | 9 | 2026-12-28 | 9808b8bb, 067fe303, 9d8b0cd4, dcb45cc8, 5cd475c6, 61e6dd60, e701c285, 85a4f508, dcaee8db |
+| Năstase et al. (2021) — Exp Ther Med (review) | 33815603 | 6 | 2026-12-28 | pending_1c60f808, pending_f3f10f34, pending_278b5f4f, pending_94c2b843, pending_c09d9b36, pending_b76ae4c2 |
