@@ -5533,3 +5533,4 @@
 | Zhao Z et al. (2015) Nat Genet | 25822087 | 5 | 2026-12-28 | 2fa280c5, 9fdd576b, 035b6b37, 14813685, 5043c34f |
 | Wheler J et al. (2015) — BMC Cancer | 25886620 | 2 | 2026-12-28 | pending_2b51e808, pending_3fcb971b |
 | Abreu Velez AM, Howard MS (2015) — N Am J Med Sci | 26110128 | 7 | 2026-12-28 | 7105ef19, d1c27a51, a2f9ba8b, 4c838595, 2e8cae96, 28a5cd7f, bb96c02f |
+| Costa et al. (2015) | 26347711 | 7 | 2026-12-28 | 700294b5, 200e3d83, 655c25a1, 8805207d, 86c7ff16, 52f78878, 60163dbe |
