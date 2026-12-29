@@ -5688,3 +5688,4 @@
 | Swiatek et al. (2021) | 32935226 | 2 | 2026-12-28 | a8218b60, ccc7a75c |
 | Chyrchel et al. (2021) | 33394578 | 2 | 2026-12-28 | 11d21498, b4579fee |
 | Vaubel et al. (2021) Brain Pathol | 32619305 | 4 | 2026-12-28 | pending_83ff52e6, pending_9cc27129, pending_0646fe8d, pending_68061599 |
+| Sánchez-Fernández et al. (2021) | 33500480 | 4 | 2026-12-28 | 1a12b082, e22f0e12, ea904039, cac1d4dd |
