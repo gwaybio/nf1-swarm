@@ -14,10 +14,42 @@
   "source_tier": "primary",
   "source_quote": "Among the thirteen KIT/PDGFRA wild-type GISTs, three harbored alternative molecular alternations: two had NF1 mutations (including one case associated with known neurofibromatosis type 1 syndrome), and one had an LMNA::NTRK1 gene fusion, leading to its reclassification as an “NTRK-rearranged spindle cell neoplasm” (previously reported [32]).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5156",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719"
+  },
   "bel_notation": null,
-  "notes": "Source quote preserves original paper spelling (\"alternations\"). Subset of 13 KIT/PDGFRA wild-type GISTs out of 95 sequenced GISTs in the Kuwait Cancer Center retrospective cohort (2005–2023; Section 3.2.1, Section 3.2.3). Targeted NGS performed on FFPE tissues using Oncomine Comprehensive Assay v3 (Section 2.2).",
+  "notes": "Source quote preserves original paper spelling (\"alternations\"). Subset of 13 KIT/PDGFRA wild-type GISTs out of 95 sequenced GISTs in the Kuwait Cancer Center retrospective cohort (2005–2023; Section 3.2.1, Section 3.2.3). Targeted NGS performed on FFPE tissues using Oncomine Comprehensive Assay v3 (Section 2.2). | Grounded by Otto on 2026-12-28: NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0011719 (gastrointestinal stromal tumor); additional named entities in related_nodes: MONDO:0018975 (neurofibromatosis type 1), NCBIGene:3815 (KIT), NCBIGene:5156 (PDGFRA). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000626 (DNA sequencing assay). RTX-KG2 check (2026-12-28 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|MONDO:0011719 and MONDO:0018975|MONDO:0011719 (empty response may reflect endpoint availability or absence). Sources: nf1_core_cache, SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-28); NCBI Taxonomy, OBI, ECO (via identifier_lookups.py, accessed 2026-12-28).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +58,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +79,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "targeted next-generation sequencing (Oncomine Comprehensive Assay v3)",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null
 }

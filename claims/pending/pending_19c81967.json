@@ -14,10 +14,27 @@
   "source_tier": "primary",
   "source_quote": "Of the 95 molecularly profiled cases, 88% had a mutation: KIT (61%), PDGFRA (25%), NF1 (2%), and one NTRK1 rearrangement.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719"
+  },
   "bel_notation": null,
-  "notes": "Retrospective cohort of 200 GIST patients (95 molecularly profiled) diagnosed at Kuwait Cancer Center from 2005 to 2023 (Section 2.1, Section 3.2.1). Targeted NGS performed on FFPE tissues using Oncomine Comprehensive Assay v3 covering 161 cancer-relevant genes on Ion Torrent S5 XL (Section 2.2). Specific NF1 variants are referenced in Supplementary Table S2 (not included in main text).",
+  "notes": "Retrospective cohort of 200 GIST patients (95 molecularly profiled) diagnosed at Kuwait Cancer Center from 2005 to 2023 (Section 2.1, Section 3.2.1). Targeted NGS performed on FFPE tissues using Oncomine Comprehensive Assay v3 covering 161 cancer-relevant genes on Ion Torrent S5 XL (Section 2.2). Specific NF1 variants are referenced in Supplementary Table S2 (not included in main text). | Grounded by Otto on 2026-12-28: NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0011719 (gastrointestinal stromal tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000626 (DNA sequencing assay). RTX-KG2 check (2026-12-28 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|MONDO:0011719 (empty response may reflect endpoint availability or absence). Sources: nf1_core_cache, SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-28); NCBI Taxonomy, OBI, ECO (via identifier_lookups.py, accessed 2026-12-28).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +64,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "targeted next-generation sequencing (Oncomine Comprehensive Assay v3)",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null
 }
