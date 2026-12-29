@@ -12,12 +12,29 @@
   "source_year": 2024,
   "source_date": "2024-09-08",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Subgroup and method context: Section 2.10 (chemotherapy resistance defined by RECIST as stable or progressive disease); Section 4 Discussion (\"We found 14 driver mutations in 12 genes across all patients with chemoresistance (n = 5)\"); Section 3.13 also notes the NF1 S636 variant in one chemoresistant patient with CGI-predicted responsiveness to cobimetinib and trametinib based on pre-clinical studies in any cancer type (Table 4, Evidence D; computational annotation, not actual clinical treatment). Note minor paper typo in Section 3.13 listing MUC4 twice in the 12-gene list. Limitations (Section 4): small chemoresistant subgroup (n=5), tumor-only WES without matched normal samples, mostly post-chemotherapy tumors. Supplementary Tables S4-S5 not included in PMC XML.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Subgroup and method context: Section 2.10 (chemotherapy resistance defined by RECIST as stable or progressive disease); Section 4 Discussion (\"We found 14 driver mutations in 12 genes across all patients with chemoresistance (n = 5)\"); Section 3.13 also notes the NF1 S636 variant in one chemoresistant patient with CGI-predicted responsiveness to cobimetinib and trametinib based on pre-clinical studies in any cancer type (Table 4, Evidence D; computational annotation, not actual clinical treatment). Note minor paper typo in Section 3.13 listing MUC4 twice in the 12-gene list. Limitations (Section 4): small chemoresistant subgroup (n=5), tumor-only WES without matched normal samples, mostly post-chemotherapy tumors. Supplementary Tables S4-S5 not included in PMC XML. Grounding (otto, 2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer); neuroblastoma -> MONDO:0005072 (SRI Name Resolver + SRI Node Normalizer); organism -> NCBITaxon:9606, assay -> OBI:0002118 (exome sequencing assay), evidence_type -> ECO:0000180 (verified via EBI OLS4 / identifier_lookups.py). RTX-KG2 check (NCBIGene:4763 | MONDO:0005072): 0 existing edges found.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neuroblastoma",
+    "object_id": "MONDO:0005072"
+  },
   "source_tier": "primary",
   "source_quote": "The CGI results revealed 14 cancer driver mutations in 12 genes: EPHA2, NSD1, BUB1B, CTNND1, KAT6A, MUTYH, MAP3K13, MUC4, KMT2C, VAV1, BIRC6, NF1, and MUC4 (Supplementary Table S4). Each patient with chemoresistance harbored at least one driver mutation, and no recurrent drivers were identified.",
   "bel_notation": null,
@@ -26,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +64,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "whole-exome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null
 }
