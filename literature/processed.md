@@ -5493,3 +5493,4 @@
 | Gerber et al. (2009) — Neurofibromatosis | 19380279 | 8 | 2026-12-28 | 07d68a26, 3ad6d99e, 9b1557db, 1918ed00, e1c1f6c3, d6a5408b, 44ab6dd0, 389a29d6 |
 | Huang YH et al. (2008) | 18331998 | 2 | 2026-12-28 | 4156c9e8, 6c71f439 |
 | Rubio et al. (2007) | 17880527 | 3 | 2026-12-28 | 3c30866e, dc28a1e7, fab9f9ca |
+| Yamamoto et al. (2009) Tohoku J Exp Med | 19282654 | 9 | 2026-12-28 | 8ce739cf, 0a93afdd, e8521a97, 93eeb40d, 6b4e2825, af5d68b7, e463952a, ad803d38, 46309743 |
