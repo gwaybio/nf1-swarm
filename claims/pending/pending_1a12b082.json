@@ -8,22 +8,45 @@
   "source_date": "2021-01-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C3898709",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Sinonasal Adenocarcinoma, Intestinal-Type",
+    "object_id": "UMLS:C3898709",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +66,5 @@
   "knowledge_level": "observation",
   "assay": "targeted next-generation sequencing (120-gene panel, matched tumor/germline)",
   "source_quote": "Matched tumor/germline comparison in 27 cases revealed that 57% were in fact germline variants. In 20 of these 27 cases, 58 somatic variants in 33 different genes were identified, the most frequent being PIK3CA (5 cases), APC and ATM (4 cases), and KRAS, NF1, LRP1B and BRCA1 (3 cases).",
-  "notes": "Method context (Material and methods, Sample selection and Panel design): 48 fresh frozen ITAC tumors (27 with matched peripheral blood germline DNA) sequenced with a 120-gene SureSelect QXT panel on Illumina MiSeq (>=500X tumor, ~300X germline). Results (Panel sequencing) confirms NF1 is mutated in 3/27 matched tumor/germline cases; Table 3 lists the three somatic NF1 variants as R2237*, S2649*, and T2423Nfs*4."
+  "notes": "Method context (Material and methods, Sample selection and Panel design): 48 fresh frozen ITAC tumors (27 with matched peripheral blood germline DNA) sequenced with a 120-gene SureSelect QXT panel on Illumina MiSeq (>=500X tumor, ~300X germline). Results (Panel sequencing) confirms NF1 is mutated in 3/27 matched tumor/germline cases; Table 3 lists the three somatic NF1 variants as R2237*, S2649*, and T2423Nfs*4. Grounding (otto, 2026-12-28): SRI Name Resolver + Node Normalizer + EBI OLS4 (accessed 2026-12-28). NF1=NCBIGene:4763; Sinonasal Adenocarcinoma, Intestinal-Type=UMLS:C3898709 (NCIT:C116316; absent from MONDO, so UMLS fallback per node_schemas.yaml); organism_id=NCBITaxon:9606; assay_id left null (no exact OBI term for targeted 120-gene NGS panel). RTX-KG2 check (2026-12-28): 0 existing edges for NCBIGene:4763|UMLS:C3898709 (and 0 for broader MONDO:0003211 or MONDO:0006254)."
 }

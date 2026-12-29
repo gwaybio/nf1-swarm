@@ -8,7 +8,58 @@
   "source_date": "2021-01-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C3898709",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C160984",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C160986",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C160987",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C160995",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +70,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +99,5 @@
   "knowledge_level": "statistical_association",
   "assay": "targeted next-generation sequencing (120-gene panel, matched tumor/germline) and histopathology (2017 WHO classification)",
   "source_quote": "MAPK/ERK pathway mutations were seen only in papillary and colonic type ITACs (Fisher Exact Chi2, p = 0.026), while DNA repair, WNT and PI3K pathway mutations occurred in all histological subtypes.",
-  "notes": "Table 2 gives counts (pap/col: 10 wt, 7 mut; sol/muc: 10 wt, 0 mut; p = 0.026) and defines 'MAPK/ERK pathway genes include NF1, KRAS, BRAF and MAP2K1'. Results (Panel sequencing) specifies the 7 MAPK/ERK-mutated cases as 2 NF1, 3 KRAS, 1 BRAF, and 1 NF1/MAP2K1. Statistical significance is at the MAPK/ERK pathway level, not for NF1 alone."
+  "notes": "Table 2 gives counts (pap/col: 10 wt, 7 mut; sol/muc: 10 wt, 0 mut; p = 0.026) and defines 'MAPK/ERK pathway genes include NF1, KRAS, BRAF and MAP2K1'. Results (Panel sequencing) specifies the 7 MAPK/ERK-mutated cases as 2 NF1, 3 KRAS, 1 BRAF, and 1 NF1/MAP2K1. Statistical significance is at the MAPK/ERK pathway level, not for NF1 alone. Grounding (otto, 2026-12-28): SRI Name Resolver + Node Normalizer + EBI OLS4 (accessed 2026-12-28). NF1=NCBIGene:4763, KRAS=NCBIGene:3845, BRAF=NCBIGene:673, MAP2K1=NCBIGene:5604; RAF/MAP kinase cascade=REACT:R-HSA-5673001; Sinonasal Adenocarcinoma, Intestinal-Type=UMLS:C3898709 (NCIT:C116316; absent from MONDO, UMLS fallback per node_schemas.yaml); histological subtypes (NCIT fallback for Phenotype absent from HPO): papillary=NCIT:C160984, colonic=NCIT:C160986, solid=NCIT:C160987, mucinous=NCIT:C160995; organism_id=NCBITaxon:9606; assay_id left null (compound NGS + histopathology assay). Claim-only (semantic_triple: null, DESIGN.md A7): pathway-level multi-gene histological subtype enrichment has no clean Biolink predicate. RTX-KG2 check (2026-12-28): 0 existing edges for NCBIGene:4763|UMLS:C3898709."
 }

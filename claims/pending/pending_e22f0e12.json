@@ -8,7 +8,18 @@
   "source_date": "2021-01-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C3898709",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +59,5 @@
   "knowledge_level": "observation",
   "assay": "targeted next-generation sequencing (120-gene panel, matched tumor/germline)",
   "source_quote": "In Supplementary Fig. 1 we marked these mutations as missense, nonsense or splice variants, showing for example that all mutations in APC and NF1 are nonsense, leading to truncated proteins. The most frequent somatically mutated gene is PIK3CA, observed in 5 tumors, followed by APC and ATM in 4, KRAS, NF1, LRP1B and BRCA1 in 3, and ERBB3, CTNNB1, NOTCH2 and CDKN2A in 2 tumors.",
-  "notes": "Cohort denominator from preceding sentence (Results, Panel sequencing): '58 non-synonymous somatic variants in 33 different genes occurring in 20 of the 27 matched tumor/germline samples'. Note minor internal paper discrepancy: Results text describes all NF1 mutations as 'nonsense, leading to truncated proteins', whereas Table 3 lists two nonsense mutations (R2237*, S2649*) and one frameshift truncating mutation (T2423Nfs*4); all three are protein-truncating."
+  "notes": "Cohort denominator from preceding sentence (Results, Panel sequencing): '58 non-synonymous somatic variants in 33 different genes occurring in 20 of the 27 matched tumor/germline samples'. Note minor internal paper discrepancy: Results text describes all NF1 mutations as 'nonsense, leading to truncated proteins', whereas Table 3 lists two nonsense mutations (R2237*, S2649*) and one frameshift truncating mutation (T2423Nfs*4); all three are protein-truncating. Grounding (otto, 2026-12-28): SRI Name Resolver + Node Normalizer + EBI OLS4 (accessed 2026-12-28). NF1=NCBIGene:4763; Sinonasal Adenocarcinoma, Intestinal-Type=UMLS:C3898709 (NCIT:C116316; absent from MONDO, UMLS fallback per node_schemas.yaml); organism_id=NCBITaxon:9606; assay_id left null. Claim-only (semantic_triple: null, DESIGN.md A7): mutation-class spectrum observation (all somatic NF1 mutations are protein-truncating) has no clean Biolink predicate. RTX-KG2 check (2026-12-28): 0 existing edges for NCBIGene:4763|UMLS:C3898709."
 }
