@@ -260,8 +260,8 @@ This project adopts two principles for agentic codebases:
 Changes fall into three categories (details in `AGENTS.md`, "Pull requests"):
 
 1. **Agent harness** needs a PR: `AGENTS.md`, `.agents/` (Antigravity rules and skill bridge), and `.hermes/` (souls, skills, profile files).
-2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `DESIGN.md`, `.github/CODEOWNERS`.
-   These define what a correct claim and graph are.
+2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `assertions/schema.json`, `benchmarks/mcp_oracle/questions/approved/`, `DESIGN.md`, `.github/CODEOWNERS`.
+   These define what a correct claim, assertion, benchmark, and graph are.
 3. **Everything else** is pushed directly to `main`.
 
 A pre-push hook refuses a direct push to `main` that touches categories 1 or 2.
@@ -281,7 +281,7 @@ cd nf1-swarm
 ### 1. Build the local `.lbug` graph (prerequisite)
 
 ```bash
-# Build knowledge-graph/nf1_kg.lbug with BM25 full-text search (~35–40s at 33k+ claims, zero Docker)
+# Build knowledge-graph/nf1_kg.lbug with BM25 full-text search (~35–40s, zero Docker)
 # (Or download a prebuilt nf1_kg.lbug release artifact once published)
 uv run python scripts/build_ladybug.py --fts
 
@@ -367,6 +367,8 @@ nf1-swarm/
 ├── questions/
 │   ├── README.md                # Durable NF1 Open Questions resource, Otto QC lifecycle & score-readiness guide
 │   ├── backlog.jsonl            # Git-native queue of Discussion-mined (H7b) & wave questions (0 GitHub API calls)
+│   ├── mined_papers.csv         # Provenance ledger of papers checked for Discussion-mined questions
+│   ├── dirk_reread_queue.csv    # Targeted re-read queue for Dirk
 │   └── schema.json              # JSON Schema for question intake
 │
 ├── claims/
@@ -382,6 +384,9 @@ nf1-swarm/
 │   ├── plots.py                 # Reusable corpus plotting functions (auto-run by update-stats.yml)
 │   ├── paper_access.csv         # Cached NCBI PMC access status (open_access vs paywalled) per processed PMID
 │   ├── paper_fields.csv         # Cached NIH iCite domain & OpenAlex subfield per processed PMID
+│   ├── authors.jsonl            # OpenAlex author profiles for NF1 papers (synced weekly)
+│   ├── paper_authors.jsonl      # Paper-to-author authorship index
+│   ├── institutions.jsonl       # OpenAlex institutional affiliations for NF1 papers
 │   ├── literature_analysis.ipynb # Interactive notebook importing literature/plots.py for corpus figures
 │   ├── papers_by_year_cdf.png   # Cumulative distribution of processed NF1 papers by publication year
 │   ├── papers_by_field_cdf.png  # Two-panel CDF by NIH iCite domain and OpenAlex primary subfield
@@ -392,8 +397,9 @@ nf1-swarm/
 │
 ├── knowledge-graph/
 │   ├── seeds/                   # Bootstrap Cypher (core NF1 biology, phenotypes, treatments) + entity_names.csv
-│   ├── queries/                 # Example read Cypher queries
-│   └── schema/                  # Constraints and indexes
+│   └── queries/                 # Example read Cypher queries
+│
+├── site/                        # Static GitHub Pages templates & interactive 3D/2D graph explorer (built by build_pages.py)
 │
 ├── logs/                        # Reproducible operational run logs
 │   └── claim_pipeline_runs_log.jsonl # Append-only JSONL log of batch pipeline runs

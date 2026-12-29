@@ -36,6 +36,7 @@ The specifications, the core of scientific governance:
 2. `scientific-governance/scientific-claim-rules/evidence_rubric.yaml`
 3. `scientific-governance/scientific-claim-rules/edge_constraints.yaml`
 4. `scientific-governance/scientific-claim-rules/node_schemas.yaml`
+5. `scientific-governance/scientific-claim-rules/assertion_contract.yaml`
 
 Anything outside these specifications is untrusted and checked mechanically.
 
@@ -103,7 +104,7 @@ uv run python scientific-governance/claim-validation-harness/check_cited_pmids.p
 
 For accepted and pending claims (rejected exempt) with a non-null `semantic_triple`, the type of the subject and of the object must be in the predicate's `from` and `to` lists in `edge_constraints.yaml`.
 The type of a CURIE is the `label` of the `related_nodes` entry whose `identifier` equals it (never a CURIE prefix); a node with several labels passes if any is allowed.
-A CURIE with no matching `related_nodes` entry is a FAIL (`missing_related_node`); a type outside `from`/`to` is a WARN or FAIL by the contract's `enforcement` (WARN until the re-grounding of C0027, C0031 and C0032 lands).
+A CURIE with no matching `related_nodes` entry is a FAIL (`missing_related_node`); a type outside `from`/`to` is reported as WARN or FAIL according to `domain_range_check.enforcement` in `claim_contract.yaml` (currently `WARN`).
 A contract without the `domain_range_check` block is a `SpecError` (exit 2).
 
 ## Recent governance upgrades

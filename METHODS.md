@@ -105,7 +105,7 @@ When studies disagree, give the reason the claims show, in population, dose, end
 State plausible alternatives and what remains unresolved, without assessing literature coverage.
 Stan returns proposed Assertions; Agnes, who did not write them, judges whether the conclusion follows, whether the scope and verdict match the evidence, and whether it duplicates one already accepted.
 Two Assertions are the same when their conclusion and scope match, whatever claims or wording they use.
-How accepted ones are stored is open (#5650).
+Accepted Assertions live under `assertions/accepted/<verdict>/A####.json` (and rejected ones under `assertions/rejected/AR####.json`), validated against `assertions/schema.json` and `scientific-governance/scientific-claim-rules/assertion_contract.yaml` and compiled into LadybugDB via `scripts/assertion_graph.py`.
 Reconsider an Assertion when the question or its claims change.
 
 Publication bias remains a concern [7,8,9], but neither a DOI threshold nor a

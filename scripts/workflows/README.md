@@ -1,8 +1,18 @@
-# Antigravity Claim Pipeline (`scripts/workflows/`)
+# Antigravity Workflows (`scripts/workflows/`)
 
-Hands-off multi-paper NF1 claim extraction orchestrated in Python via Antigravity's `run_workflow` tool, backed by the deterministic CLI in `scripts/claim_pipeline_queue.py`.
+Reusable Python workflow scripts orchestrated via Antigravity's `run_workflow` tool:
 
-## What It Does
+| Script | Purpose |
+|---|---|
+| `claim_pipeline.py` | Sliding worker pool for `Dirk -> Otto -> [Archie] -> Rey` claim extraction (`scripts/claim_pipeline_queue.py`) |
+| `paper_runner.py` | Shared per-paper stage runner imported by `claim_pipeline.py` |
+| `assertion_pipeline.py` | Batch Assertion synthesis (`Stan -> Agnes`) over `ready` rows in `questions/backlog.jsonl` |
+| `mine_closed_discussions.py` | Batched Discussion/Conclusion open-question mining from processed OA papers (`questions/README.md`) |
+| `review_pr.py` | Local full-repo read-only Antigravity PR reviewer (`scripts/review_pr.py`) |
+| `eval_harness.py` | A/B behavioral evaluation harness for agent-harness PRs |
+| `stage_models.yaml` / `model_config.py` | Per-stage model configuration loader (`experiments/model_tier_stability/`) |
+
+## Claim Pipeline (`claim_pipeline.py`)
 
 Runs a continuous sliding worker pool of **`Dirk -> Otto -> [Archie] -> Rey`** (`concurrency` parallel slots, immediately pulling the next paper as soon as any slot finishes) up to `max_papers` without bloating any coordinator LLM context window and **without writing to the derived knowledge graph** (Kim is never called; LadybugDB rebuilds remain separate PI-approved steps):
 
