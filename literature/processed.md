@@ -5544,3 +5544,4 @@
 | Hu et al. (2016) Neural Plast | 26819769 | 13 | 2026-12-28 | 5bf394e6, 586b314c, 478c3d97, 0378679b, 02d8be2b, 120f0ad7, 51ee89cb, 423604d8, bc7cdc6b, 728b569b, 274654d1, 69e64fd8, 029df9bf |
 | Pasmant E, Vidaud D, Ballerini P (2015) Oncoscience | 26909356 | 6 | 2026-12-28 | 671e540e, cb2bda7f, 83975c81, 9af60236, f55cbb84, 1239a4e4 |
 | Kluwe et al. (2016) — Biomed Pap Med Fac Univ Palacky Olomouc Czech Repub | 26558359 | 3 | 2026-12-28 | ab72c04c, dae56958, d46d1efb |
+| Cohen et al. (2016) Oncotarget | 26981779 | 3 | 2026-12-28 | d00dd50d, 0bb8b6f4, b2db50ce |
