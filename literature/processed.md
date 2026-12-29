@@ -5872,3 +5872,4 @@
 | Bouley et al. (2025) Curr Oncol | 41294711 | 27 | 2026-12-28 | 13550227, 9b1da47f, 31cfb413, b2eda5e2, a0a52c1d, c4488b51, 91c10ed2, b3500da7, 0a54ff15, 4314fd53, 90cef3dc, 0c039362, 92127518, ec5fcba7, 54a9ffb9, 6ee2b6d5, 25a6834f, 311f3ad7, 64596fa8, ac584a67, f8675f7c, e6f4406e, 34b71a8b, 7e73aaf6, 458decca, 9a994122, 21e919e7 |
 | Qasim et al. (2025) | 40984902 | 5 | 2026-12-28 | b9dea195, 7b780fbd, 64c1c7e2, dd76e27b, d2969b8f |
 | Giordano A, Canu L, Mastronardi M et al. (2025) — J Clin Med | 40869708 | 3 | 2026-12-28 | ac678190, f332a578, d19743fc |
+| Haefliger S, Ameline B, Blum V et al. (2025) | 41073541 | 3 | 2026-12-28 | a65f366e, 4ae49188, ba24a652 |
