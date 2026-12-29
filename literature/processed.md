@@ -5597,3 +5597,4 @@
 | Koga M, Yoshida Y, Imafuku S (2018) Acta Derm Venereol | 28902947 | 6 | 2026-12-28 | 17d05fa5, 8bc66f0e, 88ab066c, c1cddd58, 18115244, 598edaf3 |
 | Cota BCL et al. (2018) Arq Neuropsiquiatr | 29898074 | 6 | 2026-12-28 | 08c5d94f, 50392bef, 5cb70662, fd370345, 1afe0db0, 36f07705 |
 | Ding et al. (2018) Diagn Pathol | 30111351 | 3 | 2026-12-28 | 7dd759dd, bffbe5b9, 747aab69 |
+| Nowak et al. (2018) Int J Oncol | 30066861 | 4 | 2026-12-28 | f6cf4d5d, 2695af51, 2ef559c5, 5c799aec |
