@@ -5922,3 +5922,4 @@
 | Cao et al. (2024) — Glob Med Genet | 39176108 | 5 | 2026-12-29 | pending_08b24b17, pending_e1005fb3, pending_7ced9fb5, pending_7b5c6d8d, pending_acda4474 |
 | Morais et al. (2024) Biomedicines | 38927491 | 1 | 2026-12-29 | pending_08d80ab9 |
 | Jo et al. (2024) Ann Lab Med | 39069753 | 3 | 2026-12-29 | 56f34a89, 9182b2ba, fa24afe2 |
+| Botero & Tomchik (2024) | 39217323 | 24 | 2026-12-29 | 6833dcfd, b126f393, e144626a, b20c561a, c44aab86, 92beb77e, e048cd15, 01c2f8d5, 647d62d4, bff7550c, 96342d03, 3f60a63c, 7faa0b2b, d3f9f0ff, ff4babaf, 98e5c98a, b6665702, 9a8b8416, 7ed13115, 83f4e96c, e5877409, c719669a, c177aa12, dbd356e9 |
