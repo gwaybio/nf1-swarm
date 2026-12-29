@@ -5585,3 +5585,4 @@
 | Arafeh R, Flores K, Keren-Paz A et al. (2017) — Sci Rep | 29180761 | 5 | 2026-12-28 | pending_6021734f, pending_3a0d79d3, pending_db833571, pending_b117813d, pending_3690ffca |
 | Aihara et al. (2018) | 29118304 | 8 | 2026-12-28 | pending_5ffdccbc, pending_fb316246, pending_11cf9738, pending_b9f6bd7a, pending_d9f98116, pending_ec234a4e, pending_c154b3f4, pending_e0594c86 |
 | Hernandez et al. (2018) | 29385676 | 8 | 2026-12-28 | 8f6362f4, 70d96795, 48243534, b870be12, 40aa159c, 5624e7ec, 6c94efe5, 4a64ce5e |
+| Öner et al. (2018) Part Fibre Toxicol | 29426343 | 2 | 2026-12-28 | b25b9048, 0baa2b21 |
