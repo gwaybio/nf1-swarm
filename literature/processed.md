@@ -5915,3 +5915,4 @@
 | Mar K et al. (2025) Pediatr Dermatol | 39910726 | 5 | 2026-12-29 | c183365c, 8afc23c1, 18e4c763, 26ed404d, e4387fbb |
 | Gui C et al. (2024) | 39430389 | 22 | 2026-12-29 | c1f6c85e, e919fb48, 5e6d44be, 604604b2, 8b149014, 31dfb5b1, 8fb42969, a507579c, a9fc908a, 45910d83, c59524f4, f31b198d, 37bb68f2, eddb76cf, 7af3bb75, 55aaa426, 937fbe12, c29be3ea, 313f687e, 6485a94a, 93e6a383, 1c6c72c5 |
 | Adamu et al. (2024) | 39633691 | 8 | 2026-12-29 | be3d09d1, ab7ebe88, d4a9a023, d830377f, 50e8e210, 71af0355, 265ce047, 8f3f0e69 |
+| Yu X, Gu Y, Liu J et al. (2025) Neurooncol Adv | 40134850 | 18 | 2026-12-29 | 03379a07, 0ffd1913, 10e5ca76, 2bbb5789, 36f9f6cf, 3ab82dc2, 45842828, 4b5b7556, 5b13d2a5, 5ecdea8c, 6f861d22, 75469268, 91d1396b, b4d754ac, b99a4dd3, dcd4f104, e8ce1773, ff0a1b4c |
