@@ -5497,3 +5497,4 @@
 | Chan et al. (2009) Leuk Res | 18954903 | 13 | 2026-12-28 | 311d3513, 0ff64259, 3f673bdd, 251179bb, fd042ed6, 4a4b2e74, 56ed8ee1, 412bac79, 11cd49f1, 30cbe082, eba15204, d473b2cd, e46bfecf |
 | Kluger N, Perrochia H, Guillot B (2009) Cases J | 19946501 | 2 | 2026-12-28 | pending_a6c2d11d, pending_7074c2e6 |
 | Repunte-Canonigo et al. (2010) | 20388501 | 5 | 2026-12-28 | c5102bdf, 97fcaa67, b0d8fdfa, 60c7a610, 2455a4f6 |
+| Stegelmann et al. (2010) Haematologica | 20015882 | 5 | 2026-12-28 | 816acff2, 8b9ea282, 1fa1cb5e, 1e094fe9, 97e18c1d |
