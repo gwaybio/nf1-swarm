@@ -5765,3 +5765,4 @@
 | Andrade et al. (2022) | 36373817 | 3 | 2026-12-28 | af67b030, 4c6fc22d, 3fb0847f |
 | Georgoulias G, Zaravinos A (2022) Front Immunol | 36389735 | 4 | 2026-12-28 | 61612758, af53b21a, 3cff0fc5, 5d2407b8 |
 | Tang J, Li N, Li G et al. (2022) | 36553485 | 5 | 2026-12-28 | bb3fabb7, f79e41a1, e76f5037, d9d9b8f4, f8d2986c |
+| Brazel et al. (2023) — JAMA Netw Open | 36602798 | 3 | 2026-12-28 | pending_ab1b723c, pending_6d84b437, pending_f53162cc |
