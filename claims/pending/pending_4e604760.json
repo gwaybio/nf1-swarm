@@ -7,11 +7,38 @@
   "source_date": "2020-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:49603",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C3839433",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2064",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Lapatinib",
+    "subject_id": "CHEBI:49603",
+    "predicate": "TREATS",
+    "object": "Hybrid nerve sheath tumor",
+    "object_id": "UMLS:C3839433"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -19,10 +46,17 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "pending_id": "4e604760",
   "claim_text": "Targeted treatment with the small-molecule ERBB inhibitor lapatinib (1500 mg daily) led to prolonged clinical benefit and a lasting radiographic and metabolic response in a patient with sporadic schwannomatosis-associated neurofibroma/schwannoma hybrid nerve sheath tumor (N/S HNST) harboring an activating ERBB2 p.Asp769Tyr mutation.",
   "claim_type": "drug_response",
@@ -35,5 +69,5 @@
     "reference_sequence": "not stated"
   },
   "source_quote": "Whole-exome sequencing within a precision oncology program identified an activating mutation (p.Asp769Tyr) in the catalytic domain of the ERBB2 receptor tyrosine kinase in a patient with schwannomatosis-associated N/S HNST, and targeted treatment with the small-molecule ERBB inhibitor lapatinib led to prolonged clinical benefit and a lasting radiographic and metabolic response.",
-  "notes": "Index patient (N=1, 30-year-old woman with sporadic schwannomatosis-associated N/S HNST; somatic ERBB2 exon 19 c.2305G>T, p.Asp769Tyr, VAF 16%, confirmed by Sanger sequencing in two nodules and RNA-seq; Table 1, Results). Initiated '1500 mg lapatinib daily' in October 2015 and still on therapy in October 2019 (4 years): motor strength improved from 2/5 right and 4/5 left to 4+/5 bilaterally, neuropathic pain improved from 5-6/10 to 1-2/10, and a 3-week interruption caused pain increase that subsided upon reintroduction (Results, Figure 1B-C, Supplemental Figure 2)."
+  "notes": "Index patient (N=1, 30-year-old woman with sporadic schwannomatosis-associated N/S HNST; somatic ERBB2 exon 19 c.2305G>T, p.Asp769Tyr, VAF 16%, confirmed by Sanger sequencing in two nodules and RNA-seq; Table 1, Results). Initiated '1500 mg lapatinib daily' in October 2015 and still on therapy in October 2019 (4 years): motor strength improved from 2/5 right and 4/5 left to 4+/5 bilaterally, neuropathic pain improved from 5-6/10 to 1-2/10, and a 3-week interruption caused pain increase that subsided upon reintroduction (Results, Figure 1B-C, Supplemental Figure 2). | Grounded by Otto on 2026-12-29: CHEBI:49603 (Lapatinib) TREATS UMLS:C3839433 (Hybrid nerve sheath tumor; exact Disease CURIE, no MONDO term for hybrid nerve sheath tumor); additional related_nodes: MONDO:0008075 (schwannomatosis), NCBIGene:2064 (ERBB2). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve'), assay_id left null (hybrid MRI and FDG-PET/MRI spans OBI:0002985 and OBI:0002987 with no single combined OBI term). Variant ERBB2 p.Asp769Tyr left unnormalized (reference_sequence not stated; variant_normalizer.py is NF1-specific). RTX-KG2c PloverDB checked 2026-12-29 via batch_ground_lookup.py: 0 direct edges for CHEBI:49603 -> UMLS:C3839433 or MONDO:0008075. Sources: SRI Name Resolver & Node Normalizer (2026-12-29), EBI OLS4 MONDO/UBERON/ECO (2026-12-29), NCBI Taxonomy."
 }

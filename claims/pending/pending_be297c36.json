@@ -7,11 +7,38 @@
   "source_date": "2020-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2064",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C3839433",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ERBB2",
+    "subject_id": "NCBIGene:2064",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Hybrid nerve sheath tumor",
+    "object_id": "UMLS:C3839433"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -19,10 +46,17 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "pending_id": "be297c36",
   "claim_text": "Recurrent somatic ERBB2 kinase domain mutations (p.Leu755Ser, p.Asp769Tyr, p.Val777Leu) occur in 3 of 7 (43%) validation-cohort patients with sporadic schwannomatosis-associated N/S HNSTs (4 of 15 patients, 27%, including the index patient), but were not detected in N/S HNSTs associated with NF2 (0 of 6 patients) or without a tumor syndrome (0 of 1 patient).",
   "claim_type": "genetic_association",
@@ -31,5 +65,5 @@
   "knowledge_level": "observation",
   "assay": "targeted next-generation sequencing",
   "source_quote": "Analysis of a multicenter validation cohort revealed recurrent ERBB2 mutations (p.Leu755Ser, p.Asp769Tyr, p.Val777Leu) in N/S HNSTs occurring in patients who met diagnostic criteria for sporadic schwannomatosis (3 of 7 patients), but not in N/S HNSTs arising in the context of neurofibromatosis (6 patients) or outside a tumor syndrome (1 patient), and showed that ERBB2-mutant N/S HNSTs cluster in a distinct subgroup of peripheral nerve sheath tumors based on genome-wide DNA methylation patterns.",
-  "notes": "TruSight Oncology 500 hybrid capture panel sequencing (mean coverage x1096, VAF >5%, coverage >x100) on 18 FFPE N/S HNSTs from 14 validation patients plus WES on 1 index patient (Table 1, Methods). In Results ('6 patients with NF2'; Table 1), the 6 neurofibromatosis patients all had NF2 (0 NF1 patients in cohort). Specific ERBB2 variants: c.2305G>T (p.Asp769Tyr, exon 19, 2 patients), c.2264T>C (p.Leu755Ser, exon 19, 1 patient), and c.2329G>T (p.Val777Leu, exon 20, 1 patient across 3 tumors)."
+  "notes": "TruSight Oncology 500 hybrid capture panel sequencing (mean coverage x1096, VAF >5%, coverage >x100) on 18 FFPE N/S HNSTs from 14 validation patients plus WES on 1 index patient (Table 1, Methods). In Results ('6 patients with NF2'; Table 1), the 6 neurofibromatosis patients all had NF2 (0 NF1 patients in cohort). Specific ERBB2 variants: c.2305G>T (p.Asp769Tyr, exon 19, 2 patients), c.2264T>C (p.Leu755Ser, exon 19, 1 patient), and c.2329G>T (p.Val777Leu, exon 20, 1 patient across 3 tumors). | Grounded by Otto on 2026-12-29: NCBIGene:2064 (ERBB2) GENE_ASSOCIATED_WITH_CONDITION UMLS:C3839433 (Hybrid nerve sheath tumor); additional related_nodes: MONDO:0008075 (schwannomatosis), MONDO:0007039 (NF2-related schwannomatosis). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve'). RTX-KG2c PloverDB checked 2026-12-29 via batch_ground_lookup.py: 0 direct edges for NCBIGene:2064 -> UMLS:C3839433 or MONDO:0008075. Sources: SRI Name Resolver & Node Normalizer (2026-12-29), EBI OLS4 MONDO/UBERON/ECO (2026-12-29), NCBI Taxonomy."
 }

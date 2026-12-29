@@ -7,7 +7,33 @@
   "source_date": "2020-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C3839433",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2064",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016752",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +45,17 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "pending_id": "69a33b82",
   "claim_text": "In unsupervised hierarchical clustering of genome-wide DNA methylation profiles of 19 N/S HNSTs and 80 benign Schwann cell tumors, 7 of 9 sporadic schwannomatosis-associated N/S HNSTs\u2014including all ERBB2-mutant tumors\u2014clustered in a distinct subgroup (Subcluster A), whereas 5 of 7 NF2-associated N/S HNSTs lay outside this cluster (Cluster B).",
   "claim_type": "phenotype_association",
@@ -31,5 +64,5 @@
   "knowledge_level": "observation",
   "assay": "Infinium Human Methylation 450K or MethylationEPIC BeadChip array",
   "source_quote": "Unsupervised hierarchical clustering of the DNA methylation profiles of our cohort of 19 N/S HNSTs and 80 benign Schwann cell tumors from previously described methylation categories (15) identified a distinct subcluster of tumors (Figure 2, Subcluster A) that contained the majority of N/S HNSTs associated with sporadic schwannomatosis (7 of 9 tumors), including all ERBB2-mutant cases, whereas most N/S HNSTs associated with NF2 (5 of 7 tumors), which lack activating ERBB2 mutations, lay outside this cluster (Figure 2, Cluster B).",
-  "notes": "25,000 probes with highest median absolute deviation across 80 benign Schwann cell tumors (Rohrich et al. 2016, ref 15) clustered using Euclidean distance and Ward's linkage (Methods, Figure 2, Table 1). All 6 ERBB2-mutant tumors (patients 1-4) fell in Subcluster A."
+  "notes": "25,000 probes with highest median absolute deviation across 80 benign Schwann cell tumors (Rohrich et al. 2016, ref 15) clustered using Euclidean distance and Ward's linkage (Methods, Figure 2, Table 1). All 6 ERBB2-mutant tumors (patients 1-4) fell in Subcluster A. | Grounded by Otto on 2026-12-29 (claim-only: semantic_triple=null per DESIGN.md A7 — unsupervised DNA methylation hierarchical clustering subgrouping has no faithful Biolink predicate in edge_constraints.yaml). Entities: UMLS:C3839433 (Hybrid nerve sheath tumor), MONDO:0008075 (schwannomatosis), MONDO:0007039 (NF2-related schwannomatosis), NCBIGene:2064 (ERBB2), MONDO:0016752 (benign peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve'). RTX-KG2c PloverDB checked 2026-12-29 via batch_ground_lookup.py: 0 direct edges for NCBIGene:2064 -> UMLS:C3839433 or MONDO:0016752. Sources: SRI Name Resolver & Node Normalizer (2026-12-29), EBI OLS4 MONDO/UBERON/ECO (2026-12-29), NCBI Taxonomy."
 }
