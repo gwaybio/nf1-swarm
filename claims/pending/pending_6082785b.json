@@ -14,8 +14,36 @@
   "source_tier": "primary",
   "source_quote": "To assess additional NF1 destructive fusions in lung cancer we did a comprehensive analysis assessing fusion junctions involving either exons or introns and found two additional events of NF1-DRG2_Antisense and NF1-MYO15A_Antisense present in the LS2 sample (Fig. 4A and 4B). The read evidence suggests genomic deletion as the mechanism for the NF1 fusions except in sample LS2 where centromeric inversion may be the underlying aberration (Fig. 4B).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1819",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:51168",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "non-small cell lung carcinoma",
+    "object_id": "MONDO:0005233",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,14 +51,22 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "RNA-seq",
-  "notes": "Results section 'Inactivating fusions of NF1 in lung cancer' (Fig. 4A and 4B). Single patient tumor sample (LS2), hence evidence_strength 2.",
+  "assay_id": "OBI:0001271",
+  "notes": "Results section 'Inactivating fusions of NF1 in lung cancer' (Fig. 4A and 4B). Single patient tumor sample (LS2), hence evidence_strength 2. Grounded 2026-12-28 via SRI Name Resolver / Node Normalizer (NCBIGene:4763 NF1, NCBIGene:1819 DRG2, NCBIGene:51168 MYO15A, MONDO:0005233 NSCLC), EBI OLS4 (NCBITaxon:9606, UBERON:0002048, OBI:0001271, ECO:0000180), and edge_constraints.yaml v2.2. RTX-KG2 check (2026-12-28): 0 matches for NCBIGene:4763 -> MONDO:0005233.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
