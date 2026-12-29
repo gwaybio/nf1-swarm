@@ -5909,3 +5909,4 @@
 | Giacché et al. (2024) | 39457697 | 5 | 2026-12-29 | d90a1e1f, d908093b, 4db85a46, 6cb0f7e7, 11ddb61c |
 | Zara Rozalen et al. (2024) | 39441158 | 1 | 2026-12-29 | pending_6391da78 |
 | Renzi S, Bennett J, Thacker N et al. (2025) — Curr Oncol | 40422539 | 17 | 2026-12-29 | 2c288e6b, e1205696, 0a8b6d3b, d19946fc, b7937732, 3bbd647d, acf913d1, 641ffd12, d92aa066, 2955d2bc, 88adaf55, 983f27ae, 3d092bf6, fa55d9f9, 1e2cee4e, 685180e0, bfd31346 |
+| Nastac A, Panaitescu AM, Huluță I et al. (2025) | 39860457 | 12 | 2026-12-29 | 780fc88d, 499f793d, 249e65ec, 97480166, e729f591, 5e46d343, 597baf16, 3379504f, c528e3be, 9d790e2a, 67c32cd3, a246ccf5 |
