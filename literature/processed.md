@@ -5911,3 +5911,4 @@
 | Renzi S, Bennett J, Thacker N et al. (2025) — Curr Oncol | 40422539 | 17 | 2026-12-29 | 2c288e6b, e1205696, 0a8b6d3b, d19946fc, b7937732, 3bbd647d, acf913d1, 641ffd12, d92aa066, 2955d2bc, 88adaf55, 983f27ae, 3d092bf6, fa55d9f9, 1e2cee4e, 685180e0, bfd31346 |
 | Nastac A, Panaitescu AM, Huluță I et al. (2025) | 39860457 | 12 | 2026-12-29 | 780fc88d, 499f793d, 249e65ec, 97480166, e729f591, 5e46d343, 597baf16, 3379504f, c528e3be, 9d790e2a, 67c32cd3, a246ccf5 |
 | Kuhlen et al. (2025) World J Pediatr | 39641826 | 8 | 2026-12-29 | e2429443, 905cf203, 114a97cd, 4a6cecd3, 7646ac8e, a6979cab, d45a2002, e221c751 |
+| Khan S, Alson D, Sun L et al. (2024) | 39518076 | 14 | 2026-12-29 | ab00bbdc, fc369ce6, 0eeac685, cfc10c7d, 8cd4e2b2, 43ce6909, b81df4bf, 630fa86b, 5de91cf4, 64841562, 72ea9d41, 7d521164, b2d90a3b, 538165ac |
