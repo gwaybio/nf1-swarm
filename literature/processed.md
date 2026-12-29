@@ -5399,3 +5399,4 @@
 | Liu S, Zhou J, Wang D et al. (2024) PeerJ Comput Sci — local search optimization algorithms (NF1 and NR1) combining NuQClq with F1/R1 information feedback models for the maximum gamma-quasi-clique problem in graph theory (PMC11323172 full text read; no ErratumIn; NF1 acronym-collision false positive — 'NF1' refers exclusively to the NuQClq+F1 graph optimization algorithm, zero mentions of neurofibromatosis type 1, neurofibromin, or NF1 biology/clinical outcomes in full text or all 36 references; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 39145205 | 0 | 2026-12-28 | 0 claims |
 | Nokchan et al. (2024) — J Pers Med | 39338204 | 4 | 2026-12-28 | f1c60d86, 29ab7287, 23a534cd, d4fe937e |
 | Mai et al. (2024) NPJ Precis Oncol | 39069534 | 2 | 2026-12-28 | 9a591afe, 2f8f8d4a |
+| Ali et al. (2024) | 39199677 | 3 | 2026-12-28 | pending_19c81967, pending_76719e77, pending_f94cb29f |
