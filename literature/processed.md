@@ -5474,3 +5474,4 @@
 | Yang et al. (2016) Mol Biol Evol | 27401233 | 1 | 2026-12-28 | f6a4883d |
 | Alba-Pavón P, Alaña L, Gutierrez-Jimeno M et al. (2023) Sci Rep | 36805510 | 3 | 2026-12-28 | 486f26ce, a9b34c6e, eaf6b163 |
 | Zhao Y, Yu H, Ida CM et al. (2021) JAMA Netw Open | 33507258 | 5 | 2026-12-28 | 9fe321de, 741de924, 36575fc9, 743ccbf4, ac8d9b65 |
+| Creaser PC, D'Argenio DA, Williams T (1996) Nucleic Acids Res — comparative and functional analysis of the AP-2 promoter in human, mouse, and chicken (abstract + all 35 PubMed references checked; no ErratumIn; PMC145978 PDF gated by anti-bot challenge and EuropePMC XML unavailable; NF-1 homonym false positive — 'NF-1' refers exclusively to the Nuclear Factor 1 transcription factor binding site in the AP-2 proximal promoter, mis-indexed under MeSH Neurofibromin 1; zero NF1/neurofibromatosis type 1/neurofibromin biology or cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 8692702 | 0 | 2026-12-28 | 0 claims |
