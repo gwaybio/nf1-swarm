@@ -5758,3 +5758,4 @@
 | Dar et al. (2022) Proc Natl Acad Sci U S A | 35969744 | 1 | 2026-12-28 | d17b425c |
 | Hao D, Li Y, Shi J et al. (2022) — Comput Intell Neurosci | 36211008 | 1 | 2026-12-28 | pending_c33219ea |
 | Zeid JL (2022) — Front Surg | 36117804 | 15 | 2026-12-28 | pending_a6ca974e, pending_a2702b55, pending_f73b7eb3, pending_5e9c122b, pending_320e7d12, pending_d66d8748, pending_63a51476, pending_becd2beb, pending_a250955c, pending_59ad8209, pending_a55fe1a8, pending_00c93ee9, pending_f96ac20a, pending_efbdb2fa, pending_a2ec9b8f |
+| Ge LL, Xing MY, Zhang HB et al. (2022) Cancers (Basel) | 36139671 | 18 | 2026-12-28 | pending_dc03091d, pending_c2334fea, pending_ed2c0ad0, pending_6c971bbe, pending_3ebd40b8, pending_c04bdb30, pending_2e20e94a, pending_8f748478, pending_cadfc162, pending_df192dd9, pending_e2411546, pending_976d7ee9, pending_624d0879, pending_94540bbe, pending_7292aceb, pending_8c956f99, pending_35144778, pending_efc11df5 |
