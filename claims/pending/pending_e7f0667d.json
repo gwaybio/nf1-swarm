@@ -16,20 +16,63 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "whole exome sequencing (WES) with MEGSA mutual exclusivity analysis",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7586",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "independence_flags": [
     "Pooled analysis combines 101 EAGLE WES samples with public TCGA (n=542) and Broad Institute (n=182) LUAD WES datasets"
   ],
-  "notes": "Method context (Results, Mutual Exclusivity Analysis): \"pooled WES data from three LUAD studies: TCGA, Broad Institute, and EAGLE, totaling 825 subjects\"; \"nonsynonymous mutations of 32 significantly mutated genes with mutation frequencies greater than 2% using MEGSA [24]\"; \"All reported p-values were adjusted for multiple comparison using 10,000 permutations.\" Overlaps with the previously reported TCGA LUAD RTK/RAS/RAF pathway MEGS (PMID:25079552).",
+  "notes": "Method context (Results, Mutual Exclusivity Analysis): \"pooled WES data from three LUAD studies: TCGA, Broad Institute, and EAGLE, totaling 825 subjects\"; \"nonsynonymous mutations of 32 significantly mutated genes with mutation frequencies greater than 2% using MEGSA [24]\"; \"All reported p-values were adjusted for multiple comparison using 10,000 permutations.\" Overlaps with the previously reported TCGA LUAD RTK/RAS/RAF pathway MEGS (PMID:25079552). [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (scripts/batch_ground_lookup.py, live API + nf1_core_cache) and EBI OLS4/NCBITaxon/UBERON/ECO (scripts/identifier_lookups.py, 2026-12-28): NF1=NCBIGene:4763, BRAF=NCBIGene:673, EGFR=NCBIGene:1956, KRAS=NCBIGene:3845, MET=NCBIGene:4233, ZKSCAN1=NCBIGene:7586, lung adenocarcinoma=MONDO:0005061, organism_id=NCBITaxon:9606, tissue_id=UBERON:0002048, evidence_type=ECO:0000180 (clinical study evidence); assay_id left unset (compound WES + MEGSA statistical analysis). Left semantic_triple=null (claim-only, DESIGN.md A7): multi-gene somatic mutual exclusivity set has no clean Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check (2026-12-28): NCBIGene:4763|MONDO:0005061 returned 0 edges.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
