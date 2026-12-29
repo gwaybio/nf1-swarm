@@ -5816,3 +5816,4 @@
 | Loi S, Dushyanthen S, Beavis PA et al. (2016) — Clin Cancer Res | 26515496 | 13 | 2026-12-28 | 38fc43ed, 83dac337, 3f210940, 3fb23205, e46f6831, 4ee1e858, 96526fb2, d835932c, 114e1d9b, e4f68267, cc0a1b8b, 5182b37a, 7074ce06 |
 | Ryu HH, Kim T, Kim JW et al. (2019) | 30837304 | 1 | 2026-12-28 | 35257f6a |
 | Ablain J, Xu M, Rothschild H et al. (2018) Science | 30385465 | 12 | 2026-12-28 | 529bb274, 9d152d96, 6ccedeab, 2b0389ac, 45580e73, 6ef85e49, 5116ef4d, c508c4fb, ea07f900, 8f5ce99b, 905b3198, 56669190 |
+| Fiallo Arroyo J, Leon-Rojas JE (2026) — Med Sci (Basel) | 43091356 | 12 | 2026-12-28 | e655fc38, 10819179, 5fa8af5f, b9868118, e8a7a6bb, e6d692d9, 1b134702, 2a034163, e8cadc07, a3feab4b, cc5e1702, db887995 |
