@@ -5447,3 +5447,4 @@
 | Li B, Chen X, Xian H et al. (2023) PeerJ | 38050610 | 1 | 2026-12-28 | pending_73e9b4c1 |
 | Risinskaya et al. (2023) Int J Mol Sci | 38139431 | 1 | 2026-12-28 | pending_cf369881 |
 | Carvalho NA et al. (2023) J Med Genet | 37536918 | 6 | 2026-12-28 | cbd04eb7, 4c6f0726, 664e7c28, dce6d917, 8f2fe6ae, c5708a75 |
+| Alturkustani M (2023) — Diagnostics (Basel) | 37998600 | 2 | 2026-12-28 | 8a0faba8, f507ddb9 |
