@@ -6002,3 +6002,4 @@
 | von Spreckelsen N, Waldt N, Timmer M et al. (2021) World Neurosurg — clinical characteristics and MRI-based edema index prediction of KLF4 K409Q mutation in 170 sporadic meningioma patients (Unpaywall OA preprint PDF full text, Tables 1-2, and all 15 references checked; no ErratumIn; false positive match on 'non-neurofibromin 2 mutations' [NF2], zero mentions of NF1, neurofibromatosis type 1, or neurofibromin 1; 0 cited primary NF1 PMIDs; out of scope, 0 NF1 claims) | 34343686 | 0 | 2026-12-29 | 0 claims |
 | Evlice A, Bişgin A, Koç F (2023) — Ideggyogy Sz | 37471196 | 6 | 2026-12-29 | d4854e7e, 6080b9db, 0284d073, 424e0175, e3cbb9e1, 1f60718c |
 | Kubota H et al. (2025) Childs Nerv Syst | 41273437 | 4 | 2026-12-29 | ffa376d6, 8558c0a9, dae1cfe4, 063f3d98 |
+| Rai VR, Rathore H, Kumari M et al. (2024) — J Pak Med Assoc | 39279083 | 4 | 2026-12-29 | pending_13b689c7, pending_6ffa8f04, pending_9a013750, pending_08c88bf3 |
