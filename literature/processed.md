@@ -5419,3 +5419,4 @@
 | Lee Y, Seo SH, Kim J et al. (2024) | 38568469 | 1 | 2026-12-28 | 9858a103 |
 | Denu et al. (2024) Cancers | 38730662 | 2 | 2026-12-28 | e81a2003, 7c2a2d7e |
 | Kandarpa et al. (2024) Clin Cancer Res | 38386293 | 2 | 2026-12-28 | 64a9d13c, b5b5b1a9 |
+| Xiao et al. (2024) Discov Oncol | 38679635 | 4 | 2026-12-28 | bda454c5, 16a32725, 1a70ca29, 61ee4c64 |
