@@ -5546,3 +5546,4 @@
 | Kluwe et al. (2016) — Biomed Pap Med Fac Univ Palacky Olomouc Czech Repub | 26558359 | 3 | 2026-12-28 | ab72c04c, dae56958, d46d1efb |
 | Cohen et al. (2016) Oncotarget | 26981779 | 3 | 2026-12-28 | d00dd50d, 0bb8b6f4, b2db50ce |
 | Akutagawa et al. (2016) Leukemia | 26965285 | 3 | 2026-12-28 | 9f0ddd85, 3b3ab668, f50783ee |
+| Pérez-Alea et al. (2016) Oncotarget | 27057633 | 1 | 2026-12-28 | pending_cb599375 |
