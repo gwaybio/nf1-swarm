@@ -5596,3 +5596,4 @@
 | Gong et al. (2018) Turk Neurosurg | 29634079 | 6 | 2026-12-28 | 8db6dc10, 0061234f, aa01d2e1, ddd52fe4, cc4fd9c8, ebe8d580 |
 | Koga M, Yoshida Y, Imafuku S (2018) Acta Derm Venereol | 28902947 | 6 | 2026-12-28 | 17d05fa5, 8bc66f0e, 88ab066c, c1cddd58, 18115244, 598edaf3 |
 | Cota BCL et al. (2018) Arq Neuropsiquiatr | 29898074 | 6 | 2026-12-28 | 08c5d94f, 50392bef, 5cb70662, fd370345, 1afe0db0, 36f07705 |
+| Ding et al. (2018) Diagn Pathol | 30111351 | 3 | 2026-12-28 | 7dd759dd, bffbe5b9, 747aab69 |
