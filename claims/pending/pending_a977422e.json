@@ -7,7 +7,38 @@
   "source_year": 2023,
   "source_date": "2023-01-07",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "CHEBI:75045",
+      "label": "Drug",
+      "name": "Dabrafenib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CHEBI:75998",
+      "label": "Drug",
+      "name": "Trametinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0005097",
+      "label": "Disease",
+      "name": "squamous cell lung carcinoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:673",
+      "label": "Gene",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +49,11 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,11 +66,14 @@
   "knowledge_level": "observation",
   "source_quote": "Treatment with dabrafenib and trametinib was administered and proved to be effective with a decrease in the size of the pulmonary tumors and stabilization of bone and renal metastases (Scheme 2b). Treatment with this regimen lasted five months.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "computed tomography",
+  "assay_id": "OBI:0002986",
   "variant": {
     "text": "c.1381C>T (p.Arg461Ter)",
     "reference_sequence": "NM_001042492"
   },
-  "notes": "Case report (n=1, Section 2 'Case Description'), following progression on chemoimmunotherapy/pembrolizumab maintenance. CT evaluation showed RECIST 1.1 disease stabilization lasting 5 months (right lung hilar mass stable at 63 x 45 mm2; metastatic lung nodules decreased from 24 to 21 mm, 11 to 9 mm, and 12 to 7 mm; subbronchial lymph node decreased from 26 to 20 mm). Wording discrepancy noted: Abstract states 'partial remission of the primary lesion and lung nodules', whereas Section 2 reports stable hilar mass and RECIST 1.1 disease stabilization. Therapy was discontinued after 5 months due to MDS-related cytopenia; rapid progression and death occurred 6.5 months after starting dabrafenib/trametinib. Clinical benefit cannot be attributed solely to NF1 loss versus co-occurring BRAF p.D594G."
+  "notes": "Case report (n=1, Section 2 'Case Description'), following progression on chemoimmunotherapy/pembrolizumab maintenance. CT evaluation showed RECIST 1.1 disease stabilization lasting 5 months (right lung hilar mass stable at 63 x 45 mm2; metastatic lung nodules decreased from 24 to 21 mm, 11 to 9 mm, and 12 to 7 mm; subbronchial lymph node decreased from 26 to 20 mm). Wording discrepancy noted: Abstract states 'partial remission of the primary lesion and lung nodules', whereas Section 2 reports stable hilar mass and RECIST 1.1 disease stabilization. Therapy was discontinued after 5 months due to MDS-related cytopenia; rapid progression and death occurred 6.5 months after starting dabrafenib/trametinib. Clinical benefit cannot be attributed solely to NF1 loss versus co-occurring BRAF p.D594G. [Otto 2026-12-29] Grounded via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (MONDO, UBERON, NCBITaxon, OBI; queried 2026-12-29): Dabrafenib=CHEBI:75045, Trametinib=CHEBI:75998, squamous cell lung carcinoma=MONDO:0005097, NF1=NCBIGene:4763, BRAF=NCBIGene:673, human=NCBITaxon:9606, lung=UBERON:0002048, computed tomography imaging assay=OBI:0002986. Left claim-only (semantic_triple: null, DESIGN.md A7) because this n=1 clinical observation evaluates a two-drug combination regimen (dabrafenib + trametinib) with measured radiographic outcomes, which cannot be reduced to a single Drug TREATS Disease triple. RTX-KG2 (queried 2026-12-29) returned 0 direct edges for CHEBI:75045|MONDO:0005097, CHEBI:75998|MONDO:0005097, NCBIGene:4763|MONDO:0005097, and NCBIGene:673|MONDO:0005097. variant_normalizer.py could not normalize NF1 c.1381C>T because reference_sequence 'NM_001042492' lacks a RefSeq version number (left unmodified per protocol)."
 }

@@ -7,7 +7,26 @@
   "source_year": 2023,
   "source_date": "2023-01-07",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:673",
+      "label": "Gene",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0005097",
+      "label": "Disease",
+      "name": "squamous cell lung carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,11 +54,13 @@
   "knowledge_level": "observation",
   "source_quote": "There was a substitution of c.1781A>G (p.Asp594Gly, p.D594G) in exon 15 of this gene. The second clinically significant mutation was c.1381C>T (p.Arg461Ter, p.R461*) in the neurofibromin 1 (NF1) gene (NM_001042492).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "FOUNDATIONONE CDx next-generation sequencing",
   "variant": {
     "text": "c.1381C>T (p.Arg461Ter)",
     "reference_sequence": "NM_001042492"
   },
-  "notes": "Case report (n=1, 75-year-old male smoker with poorly differentiated lung squamous-cell carcinoma, Section 2 'Case Description'). Presence of these mutations was also confirmed in free-circulating tumor DNA using FOUNDATIONONE LIQUID CDx (Section 3.2). Co-occurring variants included germline FANCC c.37C>T (p.Gln13Ter) and TP53 p.H179R, NOTCH1 p.Y708fs*9, EPHB1 p.R56L, TET2 p.N752fs*59, and CDKN2A/B p.D108G."
+  "notes": "Case report (n=1, 75-year-old male smoker with poorly differentiated lung squamous-cell carcinoma, Section 2 'Case Description'). Presence of these mutations was also confirmed in free-circulating tumor DNA using FOUNDATIONONE LIQUID CDx (Section 3.2). Co-occurring variants included germline FANCC c.37C>T (p.Gln13Ter) and TP53 p.H179R, NOTCH1 p.Y708fs*9, EPHB1 p.R56L, TET2 p.N752fs*59, and CDKN2A/B p.D108G. [Otto 2026-12-29] Grounded via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (MONDO, UBERON, NCBITaxon; queried 2026-12-29): NF1=NCBIGene:4763, BRAF=NCBIGene:673, squamous cell lung carcinoma=MONDO:0005097, human=NCBITaxon:9606, lung=UBERON:0002048; assay_id left unset (no exact OBI term for FoundationOne CDx panel). Left claim-only (semantic_triple: null, DESIGN.md A7) because this n=1 observation reports co-occurring somatic NF1 and BRAF mutations without a clean single binary Biolink predicate. RTX-KG2 (queried 2026-12-29) returned 0 direct edges for NCBIGene:4763|MONDO:0005097 and NCBIGene:673|MONDO:0005097. variant_normalizer.py could not normalize NF1 c.1381C>T because reference_sequence 'NM_001042492' lacks a RefSeq version number (left unmodified per protocol)."
 }
