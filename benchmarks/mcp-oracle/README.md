@@ -6,16 +6,46 @@ issue creation or baseline updates. This measures fixed query plans through
 
 ## v3 scope — human question review complete
 
-The PI closed the v3 human review on 2026-12-24. The 22-question set has
-36 active checks. NF1-022 covers four available comparisons, not the full
-history of statin translation. Two previously unscored source targets are
-preserved in `deferred/NF1-022.json` outside the runner. The earlier preview
-was 4/6 for this chain. The changed denominator is not a retrieval improvement.
-Do not require new papers to complete v3 or compare the two runs as a trend.
+The PI closed the v3 human review on 2026-12-24. The 22-question v3 set
+(`NF1-001`–`NF1-022`) has 36 active checks. NF1-022 covers four available
+comparisons, not the full history of statin translation. Two previously unscored
+source targets are preserved in `deferred/NF1-022.json` outside the runner. The
+earlier preview was 4/6 for this chain. The changed denominator is not a retrieval
+improvement. Do not require new papers to complete v3 or compare the two runs as
+a trend.
 
 Question review is distinct from signed source-level verification for CI.
 No new source attestations are implied. Do not alter an approved target when
 its evidence disappears: that remains a failure.
+
+## Assertion & RRF tool coverage (`NF1-023`–`NF1-027`, pending PI review)
+
+In addition to `search_claims` and `resolve_entity`, `run_benchmark.py` now
+supports and scores five Assertion and hybrid RRF MCP Oracle tools:
+
+- `list_assertions` (`NF1-023`): checks verdict/status filtering and expected
+  Assertion presence (`A0004` under `verdict="established"`).
+- `get_assertion` (`NF1-024`): checks Assertion lookup, verdict/status, held-out
+  `answer_token` in `statement`, and cited claim/role/PMID provenance (`A0001`
+  citing `C0013` as `supports` and `C25180` as `challenges`).
+- `get_assertions_for_entity` (`NF1-025`): checks 2-hop `CITES_CLAIM ->
+  HAS_SUBJECT|HAS_OBJECT` entity-to-Assertion traversal (`CHEBI:90227` ->
+  `A0001`, `MONDO:0012669` -> `A0004`).
+- `get_dependent_assertions` (`NF1-026`): checks reverse Claim-to-Assertion
+  dependency lookup and argumentative roles (`C0013` and `C25180` -> `A0001`).
+- `search_claims_rrf` (`NF1-027`): checks H8 fused lexical + semantic + graph
+  PPR + entity/sibling RRF top-10 retrieval (both free-text and entity-guided
+  queries), optional citation (`paper`), and held-out `answer_token`.
+
+Summary metrics now report `rrf_recall@10`, `rrf_mrr@10`, and
+`assertion_accuracy` alongside the existing `recall@10`, `mrr@10`,
+`entity_accuracy`, `citation_fidelity`, and `quote_fidelity`.
+
+**Ready for PI promotion to `questions/approved/`:** all 27 files in
+`questions/pending/` (`NF1-001`–`NF1-022` from v3 plus `NF1-023`–`NF1-027` for
+Assertion & RRF coverage) currently carry `review: null`. Promoting verified
+candidates to `questions/approved/` (with human `review` metadata and CODEOWNERS
+approval) activates scored weekly runs in `.github/workflows/weekly-mcp-benchmark.yml`.
 
 ## Review a candidate
 

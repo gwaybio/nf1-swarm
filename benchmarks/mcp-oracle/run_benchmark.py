@@ -19,6 +19,33 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
+TOOL_NAMES = Literal[
+    "search_claims",
+    "search_claims_rrf",
+    "resolve_entity",
+    "list_assertions",
+    "get_assertion",
+    "get_assertions_for_entity",
+    "get_dependent_assertions",
+]
+ASSERTION_TOOLS = frozenset(
+    {
+        "list_assertions",
+        "get_assertion",
+        "get_assertions_for_entity",
+        "get_dependent_assertions",
+    }
+)
+VERDICT_NAMES = Literal[
+    "established",
+    "supported",
+    "conflicting",
+    "refuted",
+    "insufficient",
+]
+ASSERTION_STATUS_NAMES = Literal["accepted", "superseded"]
+ARGUMENT_ROLE_NAMES = Literal["supports", "challenges", "qualifies", "context"]
+
 
 class Record(BaseModel):
     model_config = ConfigDict(
@@ -41,10 +68,11 @@ class Question(Record):
 
 
 class Target(Record):
-    query: str
+    query: str | None = None
     label: Literal["Disease", "Phenotype"] | None = None
-    tool: Literal["search_claims", "resolve_entity"]
+    tool: TOOL_NAMES
     curie: str | None = None
+    entities: list[str] | None = None
     claim_id: str | None = Field(default=None, pattern=r"^C[0-9]+$")
     pmid: str | None = Field(default=None, pattern=r"^PMID:[0-9]+$")
     quote: str | None = None
@@ -54,43 +82,192 @@ class Target(Record):
     assay: str | None = None
     evidence_type: str | None = None
     evidence_strength: int | None = Field(default=None, ge=1, le=5)
+    assertion_id: str | None = Field(default=None, pattern=r"^A[0-9]+$")
+    verdict: VERDICT_NAMES | None = None
+    status: ASSERTION_STATUS_NAMES | None = None
+    role: ARGUMENT_ROLE_NAMES | None = None
 
     @model_validator(mode="after")
     def check_target(self):
-        if self.answer_token and (
-            not self.claim_id or self.answer_token.casefold() in self.query.casefold()
+        if self.entities is not None and (
+            not self.entities or any(not e.strip() for e in self.entities)
         ):
-            raise ValueError(
-                "A held-out answer requires a claim and cannot appear in the query"
-            )
+            raise ValueError("entities must be a non-empty list of CURIEs")
+
+        if self.answer_token:
+            if self.tool in ("search_claims", "search_claims_rrf"):
+                if not self.claim_id or (
+                    self.query and self.answer_token.casefold() in self.query.casefold()
+                ):
+                    raise ValueError(
+                        "A held-out answer requires a claim and cannot appear in the query"
+                    )
+            elif self.tool == "get_assertion":
+                if not self.assertion_id:
+                    raise ValueError("A held-out assertion answer requires assertion_id")
+            else:
+                raise ValueError(f"answer_token is not supported for {self.tool}")
+
         if self.tool == "search_claims":
             if (
-                not self.pmid
-                or self.curie
-                or self.label
+                not self.query
+                or not self.pmid
+                or any(
+                    (
+                        self.curie,
+                        self.label,
+                        self.entities,
+                        self.assertion_id,
+                        self.verdict,
+                        self.status,
+                        self.role,
+                    )
+                )
                 or bool(self.claim_id) != bool(self.quote)
             ):
-                raise ValueError("Expected PMID and paired claim/quote")
-        elif not self.curie or any(
-            (
-                self.claim_id,
-                self.pmid,
-                self.quote,
-                self.as_of_year,
-                self.year,
-                self.assay,
-                self.evidence_type,
-                self.evidence_strength,
-            )
-        ):
-            raise ValueError("Expected a CURIE and optional label only")
+                raise ValueError("Expected query, PMID, and paired claim/quote")
+        elif self.tool == "search_claims_rrf":
+            if (
+                not self.query
+                or not self.claim_id
+                or any(
+                    (
+                        self.curie,
+                        self.label,
+                        self.quote,
+                        self.as_of_year,
+                        self.year,
+                        self.assay,
+                        self.evidence_type,
+                        self.evidence_strength,
+                        self.assertion_id,
+                        self.verdict,
+                        self.status,
+                        self.role,
+                    )
+                )
+            ):
+                raise ValueError(
+                    "search_claims_rrf requires query and claim_id with optional entities, pmid, and answer_token"
+                )
+        elif self.tool == "resolve_entity":
+            if (
+                not self.query
+                or not self.curie
+                or any(
+                    (
+                        self.entities,
+                        self.claim_id,
+                        self.pmid,
+                        self.quote,
+                        self.as_of_year,
+                        self.year,
+                        self.assay,
+                        self.evidence_type,
+                        self.evidence_strength,
+                        self.assertion_id,
+                        self.verdict,
+                        self.status,
+                        self.role,
+                    )
+                )
+            ):
+                raise ValueError("Expected a query, CURIE, and optional label only")
+        elif self.tool == "list_assertions":
+            if not self.assertion_id or any(
+                (
+                    self.query,
+                    self.curie,
+                    self.label,
+                    self.entities,
+                    self.claim_id,
+                    self.pmid,
+                    self.quote,
+                    self.as_of_year,
+                    self.year,
+                    self.assay,
+                    self.evidence_type,
+                    self.evidence_strength,
+                    self.role,
+                )
+            ):
+                raise ValueError(
+                    "list_assertions requires assertion_id with optional verdict and status only"
+                )
+        elif self.tool == "get_assertion":
+            if (
+                not self.assertion_id
+                or (not self.claim_id and (self.role or self.pmid))
+                or any(
+                    (
+                        self.query,
+                        self.curie,
+                        self.label,
+                        self.entities,
+                        self.quote,
+                        self.as_of_year,
+                        self.year,
+                        self.assay,
+                        self.evidence_type,
+                        self.evidence_strength,
+                    )
+                )
+            ):
+                raise ValueError(
+                    "get_assertion requires assertion_id with optional verdict, status, claim_id, role, pmid, and answer_token"
+                )
+        elif self.tool == "get_assertions_for_entity":
+            if (
+                not self.curie
+                or not self.assertion_id
+                or any(
+                    (
+                        self.query,
+                        self.label,
+                        self.entities,
+                        self.pmid,
+                        self.quote,
+                        self.as_of_year,
+                        self.year,
+                        self.assay,
+                        self.evidence_type,
+                        self.evidence_strength,
+                    )
+                )
+            ):
+                raise ValueError(
+                    "get_assertions_for_entity requires curie and assertion_id with optional verdict, status, claim_id, and role"
+                )
+        elif self.tool == "get_dependent_assertions":
+            if (
+                not self.claim_id
+                or not self.assertion_id
+                or any(
+                    (
+                        self.query,
+                        self.curie,
+                        self.label,
+                        self.entities,
+                        self.pmid,
+                        self.quote,
+                        self.as_of_year,
+                        self.year,
+                        self.assay,
+                        self.evidence_type,
+                        self.evidence_strength,
+                    )
+                )
+            ):
+                raise ValueError(
+                    "get_dependent_assertions requires claim_id and assertion_id with optional verdict, status, and role"
+                )
         return self
 
 
 class Case(Question, Target):
     @model_validator(mode="after")
     def require_target(self):
-        if self.tier == 3 or (not self.curie and not self.claim_id):
+        if self.tier == 3 or not (self.curie or self.claim_id or self.assertion_id):
             raise ValueError("Single cases need a specific target")
         return self
 
@@ -108,7 +285,8 @@ class Chain(Question):
         if len({step.name for step in self.steps}) != len(self.steps):
             raise ValueError("Duplicate milestone name")
         if self.tier != 3 and any(
-            not (step.curie or step.claim_id) for step in self.steps
+            not (step.curie or step.claim_id or step.assertion_id)
+            for step in self.steps
         ):
             raise ValueError("Every paired lookup needs an explicit target")
         if self.tier == 3:
@@ -140,6 +318,16 @@ def load_cases(directory, group):
     return cases
 
 
+def _has_answer_token(text, token):
+    return bool(
+        re.search(
+            rf"(?<!\w){re.escape(token)}(?!\w)",
+            text or "",
+            re.IGNORECASE,
+        )
+    )
+
+
 def score(case, payload, publications=None):
     if payload.get("error"):
         raise ValueError(payload["error"])
@@ -151,7 +339,8 @@ def score(case, payload, publications=None):
             rank = None
         if not rank:
             errors.append("wrong entity")
-    else:
+        expected = case.curie
+    elif case.tool == "search_claims":
         rows = payload["claims"]
         ids = [r["claim_id"] for r in rows[:10]]
         rank = ids.index(case.claim_id) + 1 if case.claim_id in ids else None
@@ -165,15 +354,13 @@ def score(case, payload, publications=None):
             errors.append("missing")
         else:
             hit = rows[rank - 1]
-            if case.answer_token and not re.search(
-                rf"(?<!\w){re.escape(case.answer_token)}(?!\w)",
-                hit.get("claim_text") or "",
-                re.IGNORECASE,
+            if case.answer_token and not _has_answer_token(
+                hit.get("claim_text"), case.answer_token
             ):
                 errors.append("answer missing")
             for field in ("assay", "evidence_type", "evidence_strength"):
-                expected = getattr(case, field)
-                if expected is not None and hit.get(field) != expected:
+                expected_val = getattr(case, field)
+                if expected_val is not None and hit.get(field) != expected_val:
                     errors.append(field)
             if case.year and str(hit.get("source_year")) != str(case.year):
                 errors.append("year")
@@ -191,9 +378,118 @@ def score(case, payload, publications=None):
                 ):
                     errors.append("date")
                     break
+        expected = case.claim_id or case.pmid
+    elif case.tool == "search_claims_rrf":
+        rows = payload["claims"]
+        ids = [r["claim_id"] for r in rows[:10]]
+        rank = ids.index(case.claim_id) + 1 if case.claim_id in ids else None
+        if not rank:
+            errors.append("missing")
+        else:
+            hit = rows[rank - 1]
+            if case.answer_token and not _has_answer_token(
+                hit.get("claim_text"), case.answer_token
+            ):
+                errors.append("answer missing")
+            if case.pmid and hit.get("paper") != case.pmid:
+                errors.append("citation")
+        expected = case.claim_id
+    elif case.tool == "list_assertions":
+        rows = payload.get("assertions") or []
+        ids = [r["assertion_id"] for r in rows]
+        rank = ids.index(case.assertion_id) + 1 if case.assertion_id in ids else None
+        if not rank:
+            errors.append("missing")
+        if case.verdict and any(r.get("verdict") != case.verdict for r in rows):
+            errors.append("verdict")
+        expected_status = case.status or "accepted"
+        if any(r.get("status") != expected_status for r in rows):
+            errors.append("status")
+        expected = case.assertion_id
+    elif case.tool == "get_assertion":
+        assertion = payload.get("assertion")
+        found = (
+            bool(payload.get("found"))
+            and isinstance(assertion, dict)
+            and assertion.get("assertion_id") == case.assertion_id
+        )
+        ids = [assertion["assertion_id"]] if found else []
+        rank = 1 if found else None
+        if not found:
+            errors.append("missing")
+        else:
+            if case.verdict and assertion.get("verdict") != case.verdict:
+                errors.append("verdict")
+            if case.status and assertion.get("status") != case.status:
+                errors.append("status")
+            if case.answer_token and not _has_answer_token(
+                assertion.get("statement"), case.answer_token
+            ):
+                errors.append("answer missing")
+            if case.claim_id:
+                evidence = payload.get("evidence") or []
+                match = next(
+                    (e for e in evidence if e.get("claim_id") == case.claim_id), None
+                )
+                if match is None:
+                    errors.append("evidence_claim")
+                else:
+                    if case.role and match.get("role") != case.role:
+                        errors.append("role")
+                    if case.pmid and match.get("pmid") != case.pmid:
+                        errors.append("citation")
+        expected = case.assertion_id
+    elif case.tool == "get_assertions_for_entity":
+        rows = payload.get("assertions") or []
+        ids = payload.get("assertion_ids") or sorted(
+            {r["assertion_id"] for r in rows}
+        )
+        rank = ids.index(case.assertion_id) + 1 if case.assertion_id in ids else None
+        if not rank:
+            errors.append("missing")
+        else:
+            matching = [r for r in rows if r.get("assertion_id") == case.assertion_id]
+            if case.verdict and not any(
+                r.get("verdict") == case.verdict for r in matching
+            ):
+                errors.append("verdict")
+            if case.status and not any(
+                r.get("status") == case.status for r in matching
+            ):
+                errors.append("status")
+            if case.claim_id:
+                claim_rows = [
+                    r for r in matching if r.get("claim_id") == case.claim_id
+                ]
+                if not claim_rows:
+                    errors.append("evidence_claim")
+                elif case.role and not any(
+                    r.get("role") == case.role for r in claim_rows
+                ):
+                    errors.append("role")
+            elif case.role and not any(r.get("role") == case.role for r in matching):
+                errors.append("role")
+        expected = case.assertion_id
+    elif case.tool == "get_dependent_assertions":
+        rows = payload.get("assertions") or []
+        ids = [r["assertion_id"] for r in rows]
+        rank = ids.index(case.assertion_id) + 1 if case.assertion_id in ids else None
+        if not rank:
+            errors.append("missing")
+        else:
+            hit = rows[rank - 1]
+            if case.verdict and hit.get("verdict") != case.verdict:
+                errors.append("verdict")
+            if case.status and hit.get("status") != case.status:
+                errors.append("status")
+            if case.role and hit.get("role") != case.role:
+                errors.append("role")
+        expected = case.assertion_id
+    else:
+        raise ValueError(f"Unsupported tool: {case.tool}")
     return {
         "tool": case.tool,
-        "expected": case.claim_id or case.curie or case.pmid,
+        "expected": expected,
         "observed": ids,
         "rank": rank,
         "errors": errors,
@@ -209,8 +505,11 @@ def summary(rows):
         for r in rows
         if r["tool"] == "search_claims" and not gaps.intersection(r["errors"])
     ]
+    rrf = [r for r in rows if r["tool"] == "search_claims_rrf"]
     entities = [r for r in rows if r["tool"] == "resolve_entity"]
+    assertions = [r for r in rows if r["tool"] in ASSERTION_TOOLS]
     hits = [r for r in claims if r["rank"]]
+    rrf_hits = [r for r in rrf if r["rank"]]
     failed = sum(bool(r["errors"]) for r in rows)
     stats = {
         "status": "FAIL" if failed else "PASS",
@@ -235,12 +534,47 @@ def summary(rows):
     if claims:
         stats["recall@10"] = len(hits) / len(claims)
         stats["mrr@10"] = sum(1 / r["rank"] for r in hits) / len(claims)
+    if rrf:
+        stats["rrf_recall@10"] = len(rrf_hits) / len(rrf)
+        stats["rrf_mrr@10"] = sum(1 / r["rank"] for r in rrf_hits) / len(rrf)
     if entities:
         stats["entity_accuracy"] = mean(bool(r["rank"]) for r in entities)
+    if assertions:
+        stats["assertion_accuracy"] = mean(not r["errors"] for r in assertions)
     if hits:
         for key in ("citation", "quote"):
             stats[key + "_fidelity"] = mean(key not in r["errors"] for r in hits)
     return stats
+
+
+def build_tool_args(case):
+    if case.tool == "search_claims":
+        args = {"query": case.query, "limit": 10}
+        if case.as_of_year:
+            args["as_of_year"] = case.as_of_year
+        return args
+    if case.tool == "search_claims_rrf":
+        args = {"query": case.query, "limit": 10}
+        if case.entities:
+            args["entities"] = list(case.entities)
+        return args
+    if case.tool == "resolve_entity":
+        args = {"query": case.query, "limit": 10, "allow_online_lookup": False}
+        if case.label:
+            args["label"] = case.label
+        return args
+    if case.tool == "list_assertions":
+        args = {"status": case.status or "accepted", "limit": 100}
+        if case.verdict:
+            args["verdict"] = case.verdict
+        return args
+    if case.tool == "get_assertion":
+        return {"assertion_id": case.assertion_id}
+    if case.tool == "get_assertions_for_entity":
+        return {"entity_id": case.curie}
+    if case.tool == "get_dependent_assertions":
+        return {"claim_id": case.claim_id}
+    raise ValueError(f"Unsupported tool: {case.tool}")
 
 
 def filtered_rank(rows, claim_id, minimum):
@@ -263,10 +597,11 @@ async def request(session, tool, args):
     return response.structuredContent
 
 
-async def replay(cases):
-    params = StdioServerParameters(
-        command=sys.executable, args=[str(ROOT / "scripts/mcp_oracle.py")]
-    )
+async def replay(cases, db=None):
+    server_args = [str(ROOT / "scripts/mcp_oracle.py")]
+    if db is not None:
+        server_args.extend(["--db", str(db)])
+    params = StdioServerParameters(command=sys.executable, args=server_args)
     rows = []
     plans = [
         (question, step)
@@ -274,7 +609,10 @@ async def replay(cases):
         for step in getattr(question, "steps", [question])
     ]
     publications = set()
-    if any(not step.claim_id and step.pmid for _, step in plans):
+    if any(
+        step.tool == "search_claims" and not step.claim_id and step.pmid
+        for _, step in plans
+    ):
         publications = {
             json.loads(p.read_text()).get("source_pmid")
             for p in (ROOT / "claims/accepted").glob("C*.json")
@@ -282,20 +620,14 @@ async def replay(cases):
     async with stdio_client(params) as streams, ClientSession(*streams) as session:
         await session.initialize()
         for question, case in plans:
-            args = {"query": case.query, "limit": 10}
-            if case.tool == "resolve_entity":
-                args["allow_online_lookup"] = False
-            if case.label:
-                args["label"] = case.label
-            if case.as_of_year:
-                args["as_of_year"] = case.as_of_year
+            args = build_tool_args(case)
             start = perf_counter()
             payload = await request(session, case.tool, args)
             result = score(case, payload, publications)
             result.update(
                 id=question.id, tier=question.tier, milestone=getattr(case, "name", "")
             )
-            if case.claim_id and result["rank"]:
+            if case.tool == "search_claims" and case.claim_id and result["rank"]:
                 hit = payload["claims"][result["rank"] - 1]
                 result["evidence"] = {
                     k: hit.get(k)
@@ -308,7 +640,7 @@ async def replay(cases):
                     )
                 }
             result.update(ms=round(1000 * (perf_counter() - start), 2), arguments=args)
-            if question.tier == 3 and case.claim_id:
+            if question.tier == 3 and case.tool == "search_claims" and case.claim_id:
                 result["filtered_ranks"] = {}
                 for minimum in (3, 4):
                     filtered = await request(
@@ -327,10 +659,13 @@ def main(argv=None, directory=HERE / "questions", output=Path("benchmark-results
         "--preview", action="store_true", help="pending cases only; not official"
     )
     parser.add_argument("--output", type=Path, default=output)
+    parser.add_argument(
+        "--db", type=Path, default=None, help="optional path to .lbug database"
+    )
     options = parser.parse_args(argv)
     group = "pending" if options.preview else "approved"
     cases = load_cases(directory, group)
-    rows = asyncio.run(replay(cases)) if cases else []
+    rows = asyncio.run(replay(cases, db=options.db)) if cases else []
     stats = summary(rows)
     commit = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
