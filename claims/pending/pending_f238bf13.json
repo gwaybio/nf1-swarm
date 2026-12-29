@@ -7,7 +7,18 @@
   "source_year": 2025,
   "source_date": "2025-01-22",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000708",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,10 +29,16 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "f238bf13",
   "source_tier": "primary",
   "claim_text": "In a random-effects meta-analysis of 19 studies (27 effect sizes, excluding two studies that excluded psychiatric disorders), individuals with NF1 exhibited significantly higher levels of somatic symptoms than unaffected controls (Hedges' g = 0.57, 95% CI [0.32, 0.81], p < 0.001).",
@@ -31,5 +48,5 @@
   "knowledge_level": "statistical_association",
   "assay": "random-effects meta-analysis with robust variance estimation",
   "source_quote": "Compared with the control groups (Table 1), individuals with NF1 showed higher levels of depressive symptoms: n = 18; k = 21; g [effect size Hedge’s g] = 0.43, 95% CI [0.23, 0.63], p < 0.001; anxiety symptoms: n = 18; k = 24; g = 0.28, 95% CI [0.03, 0.52], p = 0.029; somatic symptoms: n = 19; k = 27; g = 0.57, 95% CI [0.32, 0.81], p < 0.001; and total internalizing symptoms: n = 39; k = 75; g = 0.50, 95% CI [0.33, 0.67], p < 0.001.",
-  "notes": "Results (Internalizing symptoms; Publication bias; Sensitivity analysis) and Table 1. Heterogeneity: Q(18) = 101.28, p < 0.001, tau^2 = 0.24, I^2 = 83.33%. Significant publication bias detected; trim-and-fill (4 imputed studies) reduced effect size to g = 0.41 (95% CI [0.12, 0.69], p = 0.008). Before removing two studies excluding psychiatric disorders [17, 45], g = 0.44 (trim-and-fill g = 0.28, p = 0.082). Note: Abstract lists g = 0.56, 95% CI [0.30, 0.83]."
+  "notes": "Results (Internalizing symptoms; Publication bias; Sensitivity analysis) and Table 1. Heterogeneity: Q(18) = 101.28, p < 0.001, tau^2 = 0.24, I^2 = 83.33%. Significant publication bias detected; trim-and-fill (4 imputed studies) reduced effect size to g = 0.41 (95% CI [0.12, 0.69], p = 0.008). Before removing two studies excluding psychiatric disorders [17, 45], g = 0.44 (trim-and-fill g = 0.28, p = 0.082). Note: Abstract lists g = 0.56, 95% CI [0.30, 0.83]. | Grounded by Otto (2026-12-29): claim-only (semantic_triple: null per DESIGN.md A7 -- HPO lacks a dedicated term for somatic symptoms/somatization; UMLS:C0149779 Somatization and UMLS:C4087321 Somatic symptom disorder are UMLS disease concepts rather than HPO phenotypic features, so left claim-only to avoid over-generalizing onto HP:0000708). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0000708 (Atypical behavior; closest HPO parent for CBCL/BASC somatic behavioral symptoms). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted; ECO:0000180 verified. RTX-KG2c check (2026-12-29): 0 direct edges for MONDO:0018975 -> HP:0000708. Sources: SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-29), EBI OLS4 HPO (accessed 2026-12-29), RTX-KG2c PloverDB (accessed 2026-12-29), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

@@ -7,21 +7,44 @@
   "source_year": 2025,
   "source_date": "2025-01-22",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000718",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Aggressive behavior",
+    "object_id": "HP:0000718"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "51ec6779",
   "source_tier": "primary",
   "claim_text": "In a random-effects meta-analysis of 21 studies (33 effect sizes), individuals with NF1 exhibited significantly higher levels of aggression than unaffected controls (Hedges' g = 0.33, 95% CI [0.09, 0.57], p = 0.007).",
@@ -31,5 +54,5 @@
   "knowledge_level": "statistical_association",
   "assay": "random-effects meta-analysis with robust variance estimation",
   "source_quote": "Compared with the control groups (Table 1), individuals with NF1 also showed higher levels of aggression: n = 21; k = 33; g = 0.33, 95% CI [0.09, 0.57], p = 0.007; delinquency: n = 25; k = 37; g = 0.43, 95% CI [0.27, 0.59], p < 0.001; and total externalizing symptoms: n = 33; k = 47; g = 0.24, 95% CI [0.14, 0.35], p < 0.001.",
-  "notes": "Results (Externalizing symptoms in individuals with versus without NF1) and Table 1. Heterogeneity: Q(20) = 104.59, p < 0.001, tau^2 = 0.24, I^2 = 82.88%. No significant publication bias by Egger's test. Note: Abstract lists 95% CI [0.08, 0.58], slightly wider than Table 1 / Results text [0.09, 0.57]."
+  "notes": "Results (Externalizing symptoms in individuals with versus without NF1) and Table 1. Heterogeneity: Q(20) = 104.59, p < 0.001, tau^2 = 0.24, I^2 = 82.88%. No significant publication bias by Egger's test. Note: Abstract lists 95% CI [0.08, 0.58], slightly wider than Table 1 / Results text [0.09, 0.57]. | Grounded by Otto (2026-12-29): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000718 (Aggressive behavior; canonical biolink:PhenotypicFeature in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted; ECO:0000180 verified. RTX-KG2c check (2026-12-29): 0 direct edges for MONDO:0018975 -> HP:0000718. Sources: SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-29), EBI OLS4 HPO (accessed 2026-12-29), RTX-KG2c PloverDB (accessed 2026-12-29), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
