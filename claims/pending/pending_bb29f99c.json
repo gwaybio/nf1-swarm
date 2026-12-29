@@ -18,16 +18,40 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6598",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "subcutaneous tissue of right thigh",
+  "tissue_id": "UBERON:0002072",
   "cell_type": "epithelioid and spindle tumor cells",
   "assay": "immunohistochemistry",
-  "notes": "Single-patient case report (n=1, 25-year-old female with no stigmata of NF1 on clinical examination). Discussion notes SMARCB1 (INI1) at 22q11.2 and suggests two clones (benign schwannoma-like spindle cells retaining INI1 and malignant epithelioid cells with complete nuclear INI1 loss)."
+  "assay_id": "OBI:0001986",
+  "notes": "Single-patient case report (n=1, 25-year-old female with no stigmata of NF1 on clinical examination). Discussion notes SMARCB1 (INI1) at 22q11.2 and suggests two clones (benign schwannoma-like spindle cells retaining INI1 and malignant epithelioid cells with complete nuclear INI1 loss). [Otto 2026-12-29] Grounded via SRI Name Resolver + Node Normalizer and EBI OLS4 (identifier_lookups.py): EMPNST=MONDO:0004540, schwannoma=MONDO:0002546, INI1/SMARCB1=NCBIGene:6598 (UniProtKB:Q12824 normalizes to NCBIGene:6598); context: NCBITaxon:9606 (Homo sapiens), UBERON:0002072 (hypodermis), OBI:0001986 (immunohistochemistry); cell_type_id left null (tumor cell subpopulations). Claim-only (semantic_triple: null): differential IHC protein expression across tumor cell subpopulations has no clean Biolink predicate in edge_constraints.yaml. RTX-KG2 check: 0 edges for NCBIGene:6598|MONDO:0004540 and NCBIGene:6598|MONDO:0002546."
 }
