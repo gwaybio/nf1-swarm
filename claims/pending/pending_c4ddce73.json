@@ -13,17 +13,34 @@
   "source_year": 2018,
   "source_date": "2018-09-11",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P38398",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008170",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "In the present study, it was found that *BRCA1* was able to form a complex with *NF1* and *SYCP2,* respectively, in breast cancer and ovarian cancer, which suggested that the *BRCA1* gene interacts with *NF1* and *SYCP2* directly or indirectly in cell cycle regulation.",
-  "notes": "Discussion and Results/Fig. 5D (cBioPortal interaction network analysis of TCGA ovarian cancer; brown lines denote 'complex with'). Abstract states 'neurofibromin 1, synaptonemal complex protein 2 and tumor protein 53 were predicted to be involved in the interaction network of BRCA1 and BRCA2 in breast cancer and ovarian cancer.' Computational prediction without experimental validation.",
+  "notes": "Discussion and Results/Fig. 5D (cBioPortal interaction network analysis of TCGA ovarian cancer; brown lines denote 'complex with'). Abstract states 'neurofibromin 1, synaptonemal complex protein 2 and tumor protein 53 were predicted to be involved in the interaction network of BRCA1 and BRCA2 in breast cancer and ovarian cancer.' Computational prediction without experimental validation. Grounding (otto, 2026-12-28): BRCA1 protein=UniProtKB:P38398 (canonical NCBIGene:672), neurofibromin 1=UniProtKB:P21359 (canonical NCBIGene:4763), ovarian cancer=MONDO:0008170, organism=NCBITaxon:9606 via SRI Name Resolver/Node Normalizer & nf1_core_cache. Claim-only (semantic_triple: null, DESIGN.md A7): edge_constraints.yaml v2.2 has no Protein-Protein physical interaction/complex predicate (TARGETS is Drug->Gene/Protein only). tissue_id left null (tumor identity grounded via MONDO:0008170); assay_id left null (no OBI term for cBioPortal interaction network analysis). RTX-KG2 check (2026-12-28): 0 edges for NCBIGene:672|NCBIGene:4763 and UniProtKB:P38398|UniProtKB:P21359.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovarian cancer tissue",
   "assay": "cBioPortal interaction network analysis",
   "curation_history": [
@@ -31,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
