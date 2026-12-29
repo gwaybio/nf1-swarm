@@ -5803,3 +5803,4 @@
 | Lai et al. (2009) | 19097187 | 10 | 2026-12-28 | 83690a89, 5dd58d6d, 32e59f08, c226a840, ea6274f8, a351b290, bad7a18b, 5ad28bfb, 04f473ad, f27bfc52 |
 | Jonsson et al. (2019) Clin Cancer Res | 31263031 | 2 | 2026-12-28 | 2204498e, 6d1ff295 |
 | MacInnes et al. (2008) Proc Natl Acad Sci U S A | 18641120 | 3 | 2026-12-28 | 89a0bc4b, 16a328bb, 8aff991c |
+| Sloan et al. (2019) | 31515627 | 2 | 2026-12-28 | 1cdfd9c9, 97eed4a3 |
