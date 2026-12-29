@@ -5618,3 +5618,4 @@
 | Sievers et al. (2019) Acta Neuropathol | 31250151 | 3 | 2026-12-28 | pending_6c3998e6, pending_ca9d453a, pending_b550714f |
 | Woolston A et al. (2019) Cancer Cell | 31287991 | 3 | 2026-12-28 | 653f394b, 6121b056, 7d43c69d |
 | Kim YE, Baek ST (2019) Mol Cells | 31250618 | 11 | 2026-12-28 | 1d9d3541, 55584a44, faeb36a3, 7c7fc247, d32820a4, 54178c65, 1c30f8e0, 51af1c09, c67c661d, faf73bf2, 719b02b5 |
+| Yazıcı B, Kıvanç SA, Yayla U et al. (2019) Turk J Ophthalmol — sporadic non-NF1 palpebral tarsal solitary neurofibroma case report and literature review; out of scope, 0 NF1 claims | 31486611 | 0 | 2026-12-28 | 0 claims |
