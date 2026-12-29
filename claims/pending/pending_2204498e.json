@@ -14,9 +14,27 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Exploring grade-specific differences among IDH-WT tumors (80 and 420 primary grade II/III and IV tumors; 12 and 106 recurrent grade II/III and IV tumors, respectively), alterations in CDKN2A/B, PTEN, and TP53 were more common in higher-grade (grade IV) disease independent of whether the affected tumor was a primary or recurrence. By contrast, alterations in NF1 and PTPN11 were more common in the recurrences of patients that started as lower grade disease (grades II and III, P<0.05; Fig. 1E).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioma",
+    "object_id": "MONDO:0021042",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,23 +43,28 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "MSK-IMPACT or FoundationOne targeted clinical sequencing",
   "assay_id": null,
   "variant": null,
-  "notes": "Prospective clinical sequencing cohort at Memorial Sloan Kettering Cancer Center (July 2013 to July 2017; 1,004 FFPE tumors from 923 adult glioma patients sequenced via MSK-IMPACT [n=837] or FoundationOne [n=167]; Methods > Patient cohort and clinical details, Genomic sequencing and analysis). Statistical test: 'Differences in proportions were tested using two-sided Fisher's exact test' and 'Any comparisons of gene- or variant-level counts were carried out on a per-patient basis' (Methods > Statistical analyses). Exact NF1 alteration percentages per subgroup are plotted in Fig. 1E (figure data not accessible in plain text); PTPN11 showed the same enrichment pattern in the same passage."
+  "notes": "Prospective clinical sequencing cohort at Memorial Sloan Kettering Cancer Center (July 2013 to July 2017; 1,004 FFPE tumors from 923 adult glioma patients sequenced via MSK-IMPACT [n=837] or FoundationOne [n=167]; Methods > Patient cohort and clinical details, Genomic sequencing and analysis). Statistical test: 'Differences in proportions were tested using two-sided Fisher's exact test' and 'Any comparisons of gene- or variant-level counts were carried out on a per-patient basis' (Methods > Statistical analyses). Exact NF1 alteration percentages per subgroup are plotted in Fig. 1E (figure data not accessible in plain text); PTPN11 showed the same enrichment pattern in the same passage. Grounding (Otto, 2026-12-28): NCBIGene:4763 (NF1, biolink:Gene), MONDO:0021042 (glioma, biolink:Disease), NCBITaxon:9606 (Homo sapiens), UBERON:0000955 (brain) verified via SRI Name Resolver and SRI Node Normalizer (2026-12-28); ECO:0000180 verified via identifier_lookups.py. MONDO:0021042 (glioma) used as object because no single MONDO term covers adult IDH-wildtype glioma across WHO grades II-IV. RTX-KG2 edge check (NCBIGene:4763|MONDO:0021042, 2026-12-28): 0 matches returned."
 }
