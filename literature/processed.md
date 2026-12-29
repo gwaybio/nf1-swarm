@@ -5689,3 +5689,4 @@
 | Chyrchel et al. (2021) | 33394578 | 2 | 2026-12-28 | 11d21498, b4579fee |
 | Vaubel et al. (2021) Brain Pathol | 32619305 | 4 | 2026-12-28 | pending_83ff52e6, pending_9cc27129, pending_0646fe8d, pending_68061599 |
 | Sánchez-Fernández et al. (2021) | 33500480 | 4 | 2026-12-28 | 1a12b082, e22f0e12, ea904039, cac1d4dd |
+| Taketomi et al. (2021) | 33617517 | 7 | 2026-12-28 | pending_6ad44f37, pending_e7eeb49f, pending_125406ab, pending_7e290df4, pending_c025bab2, pending_b95633af, pending_77d4c6de |
