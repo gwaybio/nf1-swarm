@@ -13,11 +13,36 @@
   "source_date": "2020-01-29",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859591",
+      "name": "childhood low-grade glioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009733",
+      "name": "Glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "childhood low-grade glioma",
+    "object_id": "MONDO:0859591"
+  },
   "bel_notation": null,
   "source_quote": "The most commonly mutated genes were NOTCH13 (7/37), ATM (4/37), RAD51C (3/37), RNF43 (3/37), SLX4 (3/37) and NF1 (3/37).",
-  "notes": "From Results ('Genetic alterations in pLGGs', sentence 3; sentence 1 states 'Gene alterations were identified in 36/37 (97.3%) of pLGGs'). Cohort: 37 Saudi Arabian children (age <16 years; 19 males, 18 females) with pathologically confirmed pLGG (31 pilocytic astrocytomas, 4 pleomorphic xanthoastrocytomas, 2 diffuse gliomas) profiled on FFPE tumor samples using the Oncomine Comprehensive Assay v3 161-gene panel on the Ion S5 System (Materials and methods: 'Patient cohort' and 'Next-generation sequencing'). Note: 'NOTCH13' in the Results quote is a paper typo for 'NOTCH1-3' (as written in the Abstract). Specific NF1 variants, germline vs. somatic status, and per-patient histology/outcomes for the 3 NF1-mutated cases are not stated in the main text (S1 and S2 Tables are TIFF images not available in the extracted text).",
+  "notes": "From Results ('Genetic alterations in pLGGs', sentence 3; sentence 1 states 'Gene alterations were identified in 36/37 (97.3%) of pLGGs'). Cohort: 37 Saudi Arabian children (age <16 years; 19 males, 18 females) with pathologically confirmed pLGG (31 pilocytic astrocytomas, 4 pleomorphic xanthoastrocytomas, 2 diffuse gliomas) profiled on FFPE tumor samples using the Oncomine Comprehensive Assay v3 161-gene panel on the Ion S5 System (Materials and methods: 'Patient cohort' and 'Next-generation sequencing'). Note: 'NOTCH13' in the Results quote is a paper typo for 'NOTCH1-3' (as written in the Abstract). Specific NF1 variants, germline vs. somatic status, and per-patient histology/outcomes for the 3 NF1-mutated cases are not stated in the main text (S1 and S2 Tables are TIFF images not available in the extracted text). | Grounded by Otto (2026-12-28): NCBIGene:4763 (NF1, biolink:Gene) GENE_ASSOCIATED_WITH_CONDITION MONDO:0859591 (childhood low-grade glioma, biolink:Disease; parent MONDO:0021637 low grade glioma); HP:0009733 (Glioma, Phenotype, HAS_OBJECT) included to satisfy genetic_association required_related_node_labels [Phenotype]. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 PloverDB check (2026-12-28): 0 existing edges for NCBIGene:4763 -> MONDO:0859591, MONDO:0021637, MONDO:0021042, MONDO:0005499, or HP:0009733. Sources: scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2 PloverDB) and scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 for UBERON/OBI/ECO), accessed 2026-12-28.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +51,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
-  "assay": "targeted next-generation sequencing (Oncomine Comprehensive Assay v3, 161-gene panel, Ion S5 System)"
+  "tissue_id": "UBERON:0001017",
+  "assay": "targeted next-generation sequencing (Oncomine Comprehensive Assay v3, 161-gene panel, Ion S5 System)",
+  "assay_id": "OBI:0000626"
 }
