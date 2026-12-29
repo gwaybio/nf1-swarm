@@ -13,12 +13,39 @@
   "source_date": "2025-03-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1). Reported in Genetic findings section (Figure 4); patient had no germline mutations and no clinical stigmata of NF1, NF2, or schwannomatosis.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4297",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5960219",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1). Reported in Genetic findings section (Figure 4); patient had no germline mutations and no clinical stigmata of NF1, NF2, or schwannomatosis. Grounded 2026-12-29 via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (HPO, OBI, NCBITaxon): KMT2A (NCBIGene:4297) GENE_ASSOCIATED_WITH_CONDITION Hybrid Schwannoma-Neurofibroma (UMLS:C5960219, equiv. NCIT:C207080), plus component phenotypes Neurofibroma (HP:0001067) and Schwannoma (HP:0100008). Variant KMT2A c.4408C>T (p.Q1470*) could not be normalized via variant_normalizer.py because no transcript reference sequence is stated in the paper (reference_sequence: not stated). Tissue 'olfactory groove' left without tissue_id (no exact UBERON term). RTX-KG2 checked 2026-12-29: 0 edges for NCBIGene:4297|UMLS:C5960219, NCBIGene:4297|MONDO:0016755, and NCBIGene:4297|MONDO:0002546.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "KMT2A",
+    "subject_id": "NCBIGene:4297",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Hybrid Schwannoma-Neurofibroma",
+    "object_id": "UMLS:C5960219"
+  },
   "source_quote": "WGS was performed as a matched pair analysis, with a coverage of 137.23x for the tumor samples and 41.34x for the normal samples. WGS identified somatic mutations in KMT2A (c.4408C>T, p.Q1470*).",
   "bel_notation": null,
   "curation_history": [
@@ -26,13 +53,20 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "olfactory groove",
   "assay": "matched-pair whole-genome sequencing",
+  "assay_id": "OBI:0002117",
   "variant": {
     "text": "KMT2A c.4408C>T (p.Q1470*)",
     "reference_sequence": "not stated"
