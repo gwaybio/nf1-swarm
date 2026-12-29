@@ -5789,3 +5789,4 @@
 | Zhao Q, Li Y, Shao Q et al. (2023) BMC Med Genomics | 37605180 | 2 | 2026-12-28 | e5da84fa, 0410bd9c |
 | Chen 2020 (Nat Commun — The integrated genomic and epigenomic landscape of brainstem glioma) | 32555164 | 4 | 2026-12-28 | pending_9c7bb86f, pending_4d6122a8, pending_0f70dd0d, pending_4e3b8955 |
 | Engler DA et al. (2012) PLoS One | 22355333 | 0 | 2026-12-28 | 0 claims |
+| Lee S et al. (2020) Cell Rep | 32294438 | 6 | 2026-12-28 | pending_2aad2e3c, pending_9f1f4181, pending_762ff18d, pending_2915b477, pending_3712b20a, pending_f4cda6f7 |
