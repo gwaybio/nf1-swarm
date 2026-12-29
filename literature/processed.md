@@ -5854,3 +5854,4 @@
 | Kamath SK et al. (2026) BMC Musculoskelet Disord | 41787336 | 8 | 2026-12-28 | pending_b6ee777e, pending_4e473758, pending_0f2da76a, pending_e030a9b9, pending_c206dd17, pending_17fcaf38, pending_acf7dfb3, pending_49cf620a |
 | Palermo M, Sturiale CL (2026) — Eur J Neurol | 41704211 | 6 | 2026-12-28 | ba32fc0f, 399e5b41, dc8b8898, 2836113f, e6964cb2, 917b7fb0 |
 | Sasahara et al. (2026) Oral Maxillofac Surg | 41793483 | 5 | 2026-12-28 | 7f50ff15, 56b6832d, f6ad8f5a, bdd320f4, 23eeb18f |
+| Mertiri L, Tran HB, Mertiri D et al. (2026) — Cancer Imaging | 41703635 | 16 | 2026-12-28 | pending_11879219, pending_1ece2fc2, pending_3d360db0, pending_4d4d904b, pending_4e9fa466, pending_589d7350, pending_68a10512, pending_96f2e7c9, pending_a0a5275c, pending_c42c505c, pending_d29ce41f, pending_db461835, pending_f3bed458, pending_f84aa8dd, pending_fa375a33, pending_fb26e6a4 |
