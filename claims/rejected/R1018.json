@@ -1,13 +1,13 @@
 {
-  "claim_id": null,
-  "pending_id": "d3ae6e83",
+  "claim_id": "R1018",
+  "pending_id": null,
   "source_pmid": "PMID:42369209",
   "source_doi": "DOI:10.1155/humu/6776070",
   "source_title": "Driver Mutation Subtypes Differentially Shape Immune Evasion Landscapes in Melanoma: An AI-Driven Inflammatory Pathway Model Implicating CCNE1",
   "source_year": 2026,
   "source_date": "2026-06-27",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "rejected",
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
@@ -56,6 +56,13 @@
       "event": "grounded",
       "date": "2026-12-28",
       "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-29",
+      "agent": "rey",
+      "rejection_class": "structural",
+      "reason": "Direct internal contradiction within PMID:42369209 regarding the direction of immune checkpoint regulation under CCNE1 virtual knockdown in NF1-subtype cells: Results Section 3.8 (Figure 9D) reports PDCD1LG2, PDCD1, and TIGIT markedly upregulated in CCNE1-low NF1-subtype cells, whereas the Abstract, Section 3.8 heading, and Discussion explicitly state that CCNE1 suppression downregulated immune checkpoint molecules in NF1-mutant tumor cells; additionally, Figure 9D reports no fold-changes or p-values for PDCD1LG2 or PDCD1 (neither was reported significant in Figure 9B)."
     }
   ],
   "claim_text": "In single-cell RNA-seq virtual knockdown modeling (GSE277165), signature-assigned NF1-subtype melanoma tumor cells with low CCNE1 expression show marked upregulation of immune checkpoint genes PDCD1LG2, PDCD1, and TIGIT relative to CCNE1-high cells, whereas other mutation subtypes show minimal changes.",
@@ -68,6 +75,6 @@
   "cell_type": "melanoma tumor cell",
   "tissue": "melanoma",
   "assay": "scRNA-seq in silico CCNE1 virtual knockdown (GSE277165)",
-  "source_quote": "Regarding immune checkpoint molecules, PDCD1LG2, PDCD1, and TIGIT were markedly upregulated in NF1‐subtype cells with low CCNE1 expression, whereas minimal changes were observed in other subtypes, implying that the NF1 mutational context may confer specificity to CCNE1‐mediated immune checkpoint regulation.",
+  "source_quote": "Regarding immune checkpoint molecules, PDCD1LG2, PDCD1, and TIGIT were markedly upregulated in NF1\u2010subtype cells with low CCNE1 expression, whereas minimal changes were observed in other subtypes, implying that the NF1 mutational context may confer specificity to CCNE1\u2010mediated immune checkpoint regulation.",
   "notes": "From Section 3.8 (Figure 9D) and Section 2.22. Melanoma tumor cells from GSE277165 were assigned to subtypes via Seurat AddModuleScore (delta score >= 0.05, up to 800 cells/subtype) rather than genetic sequencing; virtual knockdown compares bottom vs. top 25th percentile nonzero CCNE1 expression. Note internal discrepancy: Results Section 3.8 reports upregulation of PDCD1LG2, PDCD1, and TIGIT in CCNE1-low NF1-subtype cells, whereas Abstract/Discussion state that CCNE1 suppression downregulated immune checkpoint molecules. Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (nf1_core_cache for NF1): NF1=NCBIGene:4763, CCNE1=NCBIGene:898, PDCD1LG2=NCBIGene:80380, PDCD1=NCBIGene:5133, TIGIT=NCBIGene:201633, melanoma=MONDO:0005105, Homo sapiens=NCBITaxon:9606; cell_type_id/tissue_id omitted (tumor identity in MONDO). Claim-only (semantic_triple: null; DESIGN.md A7): multi-gene comparative in silico expression analysis across subtypes has no clean Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check (2026-12-28): NCBIGene:898|NCBIGene:80380, NCBIGene:898|NCBIGene:5133, NCBIGene:898|NCBIGene:201633, NCBIGene:4763|MONDO:0005105, and NCBIGene:4763|NCBIGene:898 returned 0 matches."
 }
