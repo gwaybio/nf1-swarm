@@ -5858,3 +5858,4 @@
 | Bausela Herreras (2026) — Actas Esp Psiquiatr (Review/Meta-Analysis) | 41755573 | 15 | 2026-12-28 | f8dab6b0, 7ccd974c, 4d97e4c6, 901cf280, 2737b02a, fe57a997, 454895d3, be2330cd, 847fff47, 18014311, 0b502f3a, 11c179ba, 8e332668, 1ae30ff5, f04cadce |
 | Mrugala M, Adeyemi A, Johns J et al. (2026) — Neurooncol Adv | 41798680 | 14 | 2026-12-28 | 80fe2565, 114bc83e, c0b6a45b, 2816c20a, aa77f623, d8c59f98, eaea546b, 51855d40, 93ecb312, b9262f38, c8711265, 49c608ca, ea918828, 15cb6c85 |
 | Xu et al. (2026) — Discov Oncol | 41661389 | 6 | 2026-12-28 | a9797a0c, bf09cfb8, a5c1bfb1, 811cae43, aa1c0989, 39a16b93 |
+| Armstrong AE et al. (2026) Neuro Oncol | 41645458 | 24 | 2026-12-28 | 2f9b02dc, b54516b0, 48d756d1, 2ebc5d7a, 0eb5d390, d409dddd, caa7c619, 9125cf68, 4ab33057, 25fe756f, e04c77f1, 9db17c6e, 2003abb0, 095c541e, 194e3e93, 4067b662, 236779fb, c08d6f1d, fb6d2a6a, 2c4d5956, f6cc3040, 78425f37, 87877aaf, de12f3df |
