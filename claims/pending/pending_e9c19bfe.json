@@ -18,22 +18,45 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10019",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011908",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "custom amplicon-based targeted sequencing",
   "variant": {
     "text": "p.Y628fs",
     "reference_sequence": "not stated"
   },
-  "notes": "Table 1 (1092533.tab1.jpg) reports patient UPN1744 (2-month-old female with JMML, low methylation profile, no cytogenetic abnormalities) as harboring germline SH2B3 p.Q251* (VAF 63%, classified as Primary) and an additional NF1 p.Y628fs alteration (VAF 5%). Results section (Homozygous or heterozygous SH2B3 mutations in the germline can lead to juvenile myelomonocytic leukemia) describes UPN1744 clinical course (brief low-dose cytarabine followed by unrelated cord blood transplant; alive and well 14 years post-transplant). The rest of this paper focuses on SH2B3 and PTPN11 mutations and JAK inhibitor sensitivity in SH2B3-mutated JMML without NF1 involvement."
+  "notes": "Table 1 (1092533.tab1.jpg) reports patient UPN1744 (2-month-old female with JMML, low methylation profile, no cytogenetic abnormalities) as harboring germline SH2B3 p.Q251* (VAF 63%, classified as Primary) and an additional NF1 p.Y628fs alteration (VAF 5%). Results section (Homozygous or heterozygous SH2B3 mutations in the germline can lead to juvenile myelomonocytic leukemia) describes UPN1744 clinical course (brief low-dose cytarabine followed by unrelated cord blood transplant; alive and well 14 years post-transplant). The rest of this paper focuses on SH2B3 and PTPN11 mutations and JAK inhibitor sensitivity in SH2B3-mutated JMML without NF1 involvement. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28) and nf1_core_cache: NF1 (NCBIGene:4763), SH2B3 (NCBIGene:10019), juvenile myelomonocytic leukemia (MONDO:0011908); context verified via identifier_lookups.py (EBI OLS4/NCBITaxon/UBERON/ECO, 2026-12-28): organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood / peripheral blood), evidence_type=ECO:0000180 (clinical study evidence); assay_id left omitted (custom amplicon-based targeted sequencing has no exact OBI mapping). Left semantic_triple: null (claim-only, DESIGN.md A7) because this is a single-patient comparative allele-frequency / clonal-ordering observation (NF1 VAF 5% vs co-occurring germline SH2B3 VAF 63%) that no binary Biolink predicate captures without losing the clonal hierarchy. RTX-KG2 edge check (2026-12-28): NCBIGene:4763|MONDO:0011908 -> 0 matches; NCBIGene:10019|MONDO:0011908 -> 0 matches. Variant normalizer: NF1 p.Y628fs cannot be normalized because reference_sequence is not stated in the paper."
 }
