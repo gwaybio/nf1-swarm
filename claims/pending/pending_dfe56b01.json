@@ -14,7 +14,28 @@
   "source_tier": "primary",
   "status": "pending",
   "source_quote": "The luminal A subtype presented the BRCA2 mutations the most by 9.67% (n = 9/93) among other subtypes, while the luminal B-HER2(+) subtype for the NF1 mutations by 12.31% (n = 8/65).",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021115",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006244",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +46,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast cancer tissue",
   "assay": "QIAseq Human Breast Cancer NGS Panel on Illumina MiSeq",
-  "notes": "Methods 2.4 & 2.5: Luminal B-HER2(+) defined as ER(+) and/or PgR(+) and HER2(+) by IHC/FISH; FFPE tumor DNA sequenced with QIAseq Human Breast Cancer Panel (DHS-001Z) on Illumina MiSeq. Caveat for Archie: Results 3.4 para 2 cites Table 1 for subtype mutational characteristics, but Table 1 is only the 93-gene panel list and no per-subtype table is provided; moreover, para 1 reports overall NF1 mutations in 56/254 (22.05%) patients, which is higher than the reported highest subtype rate of 8/65 (12.31%) in para 2 (same pattern for TP53, PIK3CA, and BRCA2)."
+  "notes": "Methods 2.4 & 2.5: Luminal B-HER2(+) defined as ER(+) and/or PgR(+) and HER2(+) by IHC/FISH; FFPE tumor DNA sequenced with QIAseq Human Breast Cancer Panel (DHS-001Z) on Illumina MiSeq. Caveat for Archie: Results 3.4 para 2 cites Table 1 for subtype mutational characteristics, but Table 1 is only the 93-gene panel list and no per-subtype table is provided; moreover, para 1 reports overall NF1 mutations in 56/254 (22.05%) patients, which is higher than the reported highest subtype rate of 8/65 (12.31%) in para 2 (same pattern for TP53, PIK3CA, and BRCA2). Grounding (2026-12-28): Claim-only (semantic_triple: null) because the claim reports a comparative subtype-frequency distribution and MONDO has no single CURIE for luminal B-HER2(+) breast carcinoma (closest distinct terms: MONDO:0021115 luminal B breast carcinoma, MONDO:0006244 HER2 positive breast carcinoma, and parent MONDO:0007254 breast cancer). Entities grounded via nf1_core_cache, SRI Name Resolver, and SRI Node Normalizer: NF1 -> NCBIGene:4763; organism_id -> NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py; tissue_id omitted (tumor identity belongs in MONDO); assay_id omitted (targeted NGS panel). RTX-KG2 edge check for NCBIGene:4763|MONDO:0007254 returned 0 matches."
 }
