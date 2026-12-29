@@ -12,8 +12,39 @@
   "source_year": 2017,
   "source_date": "2017-08-10",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Table 1 (\"BRAF hypoactive mutants with NF1 and RAS mutations\", TCGA skin cutaneous melanoma vs. TCGA lung adenocarcinoma): in human skin cutaneous melanoma, 6/7 hypoactive BRAF tumors carry somatic NF1 mutations (TCGA-EE-A29N-06: BRAF D594N, NF1 Y80*, KRAS K117N; TCGA-EE-A2GC-06: BRAF G466E, NF1 Q2239*; TCGA-EE-A19F-06: BRAF G466E, NF1 X69_splice, L274F; TCGA-EE-A1ZZ-06: BRAF N581S, NF1 Q684*, S1599F, NRAS P34L; TCGA-EE-A181-06: BRAF S467L, NF1 Q519*, R440*, L2604F; TCGA-EE-A3JD-06: BRAF S467L, NF1 P1851S, R1276Q) and the remaining 1/7 (TCGA-EE-A2GJ-06: BRAF G466E) carries NRAS G12D (7/7 with NF1 or RAS mutations). By contrast, in TCGA lung adenocarcinoma (n=9 hypoactive BRAF tumors), 0/9 have reported NF1 mutations (note TCGA-44-6744-01 has an empty NF1 cell in PMC Table 1 XML) and only 1/9 (11%) has a KRAS G12C mutation. Strength 2 (small descriptive TCGA subset, n=7 melanoma tumors, no statistical test reported). The experimental GEMM clause in the same sentence cites Heidorn et al. 2010 (PMID:20141835).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012056",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Table 1 (\"BRAF hypoactive mutants with NF1 and RAS mutations\", TCGA skin cutaneous melanoma vs. TCGA lung adenocarcinoma): in human skin cutaneous melanoma, 6/7 hypoactive BRAF tumors carry somatic NF1 mutations (TCGA-EE-A29N-06: BRAF D594N, NF1 Y80*, KRAS K117N; TCGA-EE-A2GC-06: BRAF G466E, NF1 Q2239*; TCGA-EE-A19F-06: BRAF G466E, NF1 X69_splice, L274F; TCGA-EE-A1ZZ-06: BRAF N581S, NF1 Q684*, S1599F, NRAS P34L; TCGA-EE-A181-06: BRAF S467L, NF1 Q519*, R440*, L2604F; TCGA-EE-A3JD-06: BRAF S467L, NF1 P1851S, R1276Q) and the remaining 1/7 (TCGA-EE-A2GJ-06: BRAF G466E) carries NRAS G12D (7/7 with NF1 or RAS mutations). By contrast, in TCGA lung adenocarcinoma (n=9 hypoactive BRAF tumors), 0/9 have reported NF1 mutations (note TCGA-44-6744-01 has an empty NF1 cell in PMC Table 1 XML) and only 1/9 (11%) has a KRAS G12C mutation. Strength 2 (small descriptive TCGA subset, n=7 melanoma tumors, no statistical test reported). The experimental GEMM clause in the same sentence cites Heidorn et al. 2010 (PMID:20141835). Grounding (Otto, 2026-12-28; SRI Name Resolver + SRI Node Normalizer via batch_ground_lookup.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0): BRAF=NCBIGene:673, NF1=NCBIGene:4763, RAS (represented in Table 1 melanoma tumors by KRAS=NCBIGene:3845 and NRAS=NCBIGene:4893), skin cutaneous melanoma=MONDO:0005012 (Disease) and HP:0012056 (Phenotype, Cutaneous melanoma; normalizes to MONDO:0005012), organism=NCBITaxon:9606 (Homo sapiens), tissue=UBERON:0002097 (skin of body), assay_id left null (no exact OBI term for TCGA somatic mutation co-occurrence analysis). Left semantic_triple=null (claim-only, DESIGN.md A7) because no Biolink/edge_constraints v2.2 predicate cleanly encodes mutation co-occurrence between hypoactive BRAF and NF1/RAS in cutaneous melanoma. RTX-KG2 check (2026-12-28): 0 edges returned for NCBIGene:4763|MONDO:0005012, NCBIGene:673|MONDO:0005012, and NCBIGene:673|NCBIGene:4763 (may reflect absent direct edge or empty KG2 response).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,18 +57,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
