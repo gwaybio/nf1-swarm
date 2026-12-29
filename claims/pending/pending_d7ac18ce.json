@@ -12,11 +12,33 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "ovarian serous adenocarcinoma",
+    "object_id": "MONDO:0005211"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -31,8 +53,10 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovary",
+  "tissue_id": "UBERON:0000992",
   "assay": "whole-exome sequencing and whole-genome sequencing (TCGA open-access somatic variant data)",
   "source_quote": "In elderly HGSOC, mutations in the genes that are involved in the Ras and or PIK3CA signaling pathways were detected in nine samples (15%), including the genes KRAS and BRAF (each one in 1 tumor); PIK3CB and MTOR (each one in 2 tumors); and NF1 (in three different samples).",
-  "notes": "Results section 3.5; denominator n=60 elderly HGSOC patients from Table 2 (3/60 = 5.0%). Table 3b lists samples TCGA-04-1331-01 (NF1 ?), TCGA-29-1771-01 (NF1 -), and TCGA-36-2543-01 (NF1 -), all with concomitant TP53 mutations. Structural variants, copy number variations, and germline variants were not assessed. Note internal paper discrepancy: Discussion section 5 transposes young and elderly HGSOC NF1 percentages as \"5%, and 9.5% of young and elderly patients\" whereas Results section 3.5 and Table 2 report 2/21 (9.5%) in young and 3/60 (5.0%) in elderly HGSOC."
+  "notes": "Results section 3.5; denominator n=60 elderly HGSOC patients from Table 2 (3/60 = 5.0%). Table 3b lists samples TCGA-04-1331-01 (NF1 ?), TCGA-29-1771-01 (NF1 -), and TCGA-36-2543-01 (NF1 -), all with concomitant TP53 mutations. Structural variants, copy number variations, and germline variants were not assessed. Note internal paper discrepancy: Discussion section 5 transposes young and elderly HGSOC NF1 percentages as \"5%, and 9.5% of young and elderly patients\" whereas Results section 3.5 and Table 2 report 2/21 (9.5%) in young and 3/60 (5.0%) in elderly HGSOC. | Grounded by Otto (2026-12-28): triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0005211 (ovarian serous adenocarcinoma; canonical MONDO term for HGSOC, preferred over non-ovary-specific UMLS:C3839280; biolink:gene_associated_with_condition domain Gene -> range Disease per edge_constraints.yaml v2.2). Entities: NCBIGene:4763 (NF1, HAS_SUBJECT), MONDO:0005211 (ovarian serous adenocarcinoma, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000992 (ovary), assay_id=null (composite WES + WGS; no single OBI term), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c check via scripts/batch_ground_lookup.py (2026-12-28): NCBIGene:4763 -> MONDO:0005211 returned 0 matches (empty response may reflect lookup/endpoint limitation). Sources (2026-12-28): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer), EBI OLS4 (MONDO, UBERON), scripts/identifier_lookups.py (ECO), edge_constraints.yaml v2.2."
 }

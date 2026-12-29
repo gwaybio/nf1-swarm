@@ -12,11 +12,33 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "triple-negative breast carcinoma",
+    "object_id": "MONDO:0005494"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005494",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -31,8 +53,10 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "whole-exome sequencing and whole-genome sequencing (pooled open-access somatic variant data from 5 published cohorts)",
   "source_quote": "Among TNBC from young patients, 18 out of 86 (20.9%) tumors presented mutations in genes involved in the Ras and/or PIK3CA signaling pathways, such as AKT3, BRAF, MAP2K2, MAPK1, NF1, NF2, PTEN, PIK3CA, PIK3CB, PIK3R1, RAC1, RAF1, and RANBP2. NF1, PIK3CA, and BRAF were mutated in four, three, and two samples, respectively.",
-  "notes": "Results section 3.5 and Table 2 (4/86 young TNBC vs. 0/23 elderly TNBC, p-value = ns). Pooled from Shah et al. 2012, TCGA 2012, Nik-Zainal et al. 2016, Kan et al. 2018, and Banerji et al. 2012. Note minor internal discrepancy: Results section 3.5 earlier states OncoKB likely loss-of-function NF1 variants were found in 3/86 (3.5%) young TNBC samples, whereas Results section 3.5 (Ras/PIK3CA paragraph), Table 2, and Table 3c list 4 samples (BR097, PD22036a, PD24202a, TCGA-E9-A3QA-01), all marked NF1 - (likely loss-of-function) in Table 3c. Structural variants, copy number variations, and germline variants were not assessed."
+  "notes": "Results section 3.5 and Table 2 (4/86 young TNBC vs. 0/23 elderly TNBC, p-value = ns). Pooled from Shah et al. 2012, TCGA 2012, Nik-Zainal et al. 2016, Kan et al. 2018, and Banerji et al. 2012. Note minor internal discrepancy: Results section 3.5 earlier states OncoKB likely loss-of-function NF1 variants were found in 3/86 (3.5%) young TNBC samples, whereas Results section 3.5 (Ras/PIK3CA paragraph), Table 2, and Table 3c list 4 samples (BR097, PD22036a, PD24202a, TCGA-E9-A3QA-01), all marked NF1 - (likely loss-of-function) in Table 3c. Structural variants, copy number variations, and germline variants were not assessed. | Grounded by Otto (2026-12-28): triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0005494 (triple-negative breast carcinoma; biolink:gene_associated_with_condition domain Gene -> range Disease per edge_constraints.yaml v2.2). Entities: NCBIGene:4763 (NF1, HAS_SUBJECT), MONDO:0005494 (triple-negative breast carcinoma, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id=null (composite WES + WGS across 5 cohorts; no single OBI term), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c check via scripts/batch_ground_lookup.py (2026-12-28): NCBIGene:4763 -> MONDO:0005494 returned 0 matches (empty response may reflect lookup/endpoint limitation). Sources (2026-12-28): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer), EBI OLS4 (UBERON), scripts/identifier_lookups.py (ECO), edge_constraints.yaml v2.2."
 }
