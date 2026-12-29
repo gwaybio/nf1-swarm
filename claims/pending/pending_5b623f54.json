@@ -14,22 +14,45 @@
   "source_date": "2021-06-28",
   "status": "pending",
   "source_quote": "We applied a case-based targeted and whole exome sequencing of eleven matched primary, recurrent and metastatic samples from three OS patients characterized by different clinical behaviors in local recurrence or systematic progression pattern. Extensive OS-associated driver genes were detected including TP53, RB1, NF1, PTEN, SPEN, CDKN2A.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "osteosarcoma",
+    "object_id": "MONDO:0009807"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0009807",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted sequencing (YuanSu 637-gene panel) and whole exome sequencing",
-  "notes": "Targeted sequencing (YuanSu 637-gene panel, mean depth 1000x, Illumina NovaSeq 6000) and whole exome sequencing were performed on 11 matched primary, recurrent, and metastatic FFPE/fresh tumor samples with matched blood from 3 osteosarcoma patients (Materials and Methods: Subjects and Samples Collections; DNA Extraction and Sequencing). NF1 is listed among detected OS-associated driver genes in the Abstract Results, while the specific patient/sample assignment and alteration class are depicted only in the Figure 2 heatmap (image not text-extractable from PMC8254031 XML) and not narrated in the Results body text.",
+  "notes": "Targeted sequencing (YuanSu 637-gene panel, mean depth 1000x, Illumina NovaSeq 6000) and whole exome sequencing were performed on 11 matched primary, recurrent, and metastatic FFPE/fresh tumor samples with matched blood from 3 osteosarcoma patients (Materials and Methods: Subjects and Samples Collections; DNA Extraction and Sequencing). NF1 is listed among detected OS-associated driver genes in the Abstract Results, while the specific patient/sample assignment and alteration class are depicted only in the Figure 2 heatmap (image not text-extractable from PMC8254031 XML) and not narrated in the Results body text. Grounding (2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache, SRI Node Normalizer); osteosarcoma -> MONDO:0009807 (SRI Name Resolver, SRI Node Normalizer); organism human -> NCBITaxon:9606 (SRI Node Normalizer); evidence_type ECO:0000180 verified via identifier_lookups.py; assay_id left null (combined targeted panel + WES). RTX-KG2 edge check (NCBIGene:4763|MONDO:0009807): 0 existing edges returned.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
