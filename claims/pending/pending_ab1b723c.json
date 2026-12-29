@@ -14,9 +14,26 @@
   "source_tier": "primary",
   "status": "pending",
   "source_quote": "The most common level 4 variants include PTEN (13 cases [4.1%]), ARID1A (9 cases [2.9%]), NF1 (7 cases [2.2%]), and CDKN2A (7 cases [2.2%]).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Merkel cell carcinoma",
+    "object_id": "MONDO:0019210"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019210",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +63,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "next-generation sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
-  "notes": "Cohort: 324 Merkel cell carcinoma tumor samples from 313 patients in AACR Project GENIE v11.0 (55.0% primary tumor, 39.6% metastasis; 'Of 136 096 samples present in AACR GENIE version 11.0, 1025 were nonmelanoma skin cancer samples that contained 324 MCC samples from 313 patients', Results). Nonuniform NGS panels across 19 submitting institutions; MCPyV status and zygosity/VAF not captured. Note internal paper discrepancy: NF1 is reported as OncoKB level 4 in 7 cases (2.2%) overall and 2 cases (0.9%) in TMB-L, but listed under level 3B in 4 cases (4.9%) in TMB-H (4 + 2 = 6 vs 7 total)."
+  "notes": "Cohort: 324 Merkel cell carcinoma tumor samples from 313 patients in AACR Project GENIE v11.0 (55.0% primary tumor, 39.6% metastasis; 'Of 136 096 samples present in AACR GENIE version 11.0, 1025 were nonmelanoma skin cancer samples that contained 324 MCC samples from 313 patients', Results). Nonuniform NGS panels across 19 submitting institutions; MCPyV status and zygosity/VAF not captured. Note internal paper discrepancy: NF1 is reported as OncoKB level 4 in 7 cases (2.2%) overall and 2 cases (0.9%) in TMB-L, but listed under level 3B in 4 cases (4.9%) in TMB-H (4 + 2 = 6 vs 7 total). Grounding (Otto, 2026-12-28): NF1 (NCBIGene:4763) resolved via SRI Name Resolver/Node Normalizer (nf1_core_cache + live API); Merkel cell carcinoma (MONDO:0019210, canonical label 'cutaneous neuroendocrine carcinoma', exact synonym 'Merkel cell carcinoma') resolved via EBI OLS4 MONDO (release 2026-12-01) and verified via SRI Node Normalizer; context IDs NCBITaxon:9606 and OBI:0000626 (DNA sequencing assay, OBI release 2026-11-03) verified via EBI OLS4/identifier_lookups.py. RTX-KG2 edge check (NCBIGene:4763|MONDO:0019210) returned 0 matches."
 }

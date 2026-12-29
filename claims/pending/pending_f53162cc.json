@@ -14,9 +14,26 @@
   "source_tier": "primary",
   "status": "pending",
   "source_quote": "Among TMB-L cases, the most common level 3B gene alterations were BRCA1/2 (3 cases [1.3%]), HRAS (4 cases [1.7%]), ARID1A (2 cases [0.9%]), and TSC1/2 (3 cases [1.3%]); the most common level 4 alterations were PTEN (6 cases [2.6%]) and NF1 (2 cases [0.9%]).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Merkel cell carcinoma",
+    "object_id": "MONDO:0019210"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019210",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +63,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "next-generation sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
-  "notes": "TMB-L subgroup defined as <10 mutations per megabase (231 of 313 patients [73.8%] in AACR Project GENIE v11.0; 'Within each cohort, 231 cases (73.8%) were TMB-L, whereas 82 cases (26.2%) were TMB-H', Results). Internal paper discrepancy flagged: 2 level 4 NF1 cases in TMB-L plus 4 level 3B NF1 cases in TMB-H equals 6 cases, compared with 7 level 4 NF1 cases reported in the overall cohort."
+  "notes": "TMB-L subgroup defined as <10 mutations per megabase (231 of 313 patients [73.8%] in AACR Project GENIE v11.0; 'Within each cohort, 231 cases (73.8%) were TMB-L, whereas 82 cases (26.2%) were TMB-H', Results). Internal paper discrepancy flagged: 2 level 4 NF1 cases in TMB-L plus 4 level 3B NF1 cases in TMB-H equals 6 cases, compared with 7 level 4 NF1 cases reported in the overall cohort. Grounding (Otto, 2026-12-28): NF1 (NCBIGene:4763) resolved via SRI Name Resolver/Node Normalizer (nf1_core_cache + live API); Merkel cell carcinoma (MONDO:0019210, canonical label 'cutaneous neuroendocrine carcinoma', exact synonym 'Merkel cell carcinoma') resolved via EBI OLS4 MONDO (release 2026-12-01) and verified via SRI Node Normalizer; context IDs NCBITaxon:9606 and OBI:0000626 (DNA sequencing assay, OBI release 2026-11-03) verified via EBI OLS4/identifier_lookups.py. RTX-KG2 edge check (NCBIGene:4763|MONDO:0019210) returned 0 matches."
 }
