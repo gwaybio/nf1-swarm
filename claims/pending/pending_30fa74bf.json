@@ -12,7 +12,7 @@
   "source_year": 2022,
   "source_date": "2022-03-30",
   "source_tier": "primary",
-  "source_quote": "RAS activation was detected in NF1KO and NRASG12D cells compared to controls (CTR) by increased ERK phosphorylation and active RAS form detection in RAS−RAF1 pulldown assays (Fig. 2C and Supplementary Fig. 2B).",
+  "source_quote": "RAS activation was detected in NF1KO and NRASG12D cells compared to controls (CTR) by increased ERK phosphorylation and active RAS form detection in RAS\u2212RAF1 pulldown assays (Fig. 2C and Supplementary Fig. 2B).",
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
@@ -21,17 +21,61 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "RAF/MAP kinase cascade",
+    "object_id": "REACT:R-HSA-5673001"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "name": "RAF/MAP kinase cascade",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "name": "acute myeloid leukemia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0559",
+      "name": "TF-1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Immunoblotting of total cell lysates and RAS-RAF1 pulldowns in CTR, NF1KO_1, NF1KO_2 TF-1 cells (Results, Fig. 2C; Methods, 'Immunoblots' and 'RAS pull down assay').",
+  "notes": "Immunoblotting of total cell lysates and RAS-RAF1 pulldowns in CTR, NF1KO_1, NF1KO_2 TF-1 cells (Results, Fig. 2C; Methods, 'Immunoblots' and 'RAS pull down assay'). | Grounded by Otto on 2026-12-28: UniProtKB:P21359 (Neurofibromin) INHIBITS REACT:R-HSA-5673001 (RAF/MAP kinase cascade), evidenced by increased active RAS and ERK1/2 phosphorylation upon NF1 knockout. Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_0559. RTX-KG2c check: 0 direct edges for UniProtKB:P21359 -> REACT:R-HSA-5673001. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, checked 2026-12-28); Cellosaurus API & EBI OLS4 (UBERON/NCBITaxon, checked 2026-12-28); ECO verified via identifier_lookups.py (2026-12-28); RTX-KG2c PloverDB checked 2026-12-28.",
   "organism": "human",
   "cell_line": "TF-1",
   "construct": "CRISPR/Cas9 NF1KO_1 and NF1KO_2",
-  "assay": "GST-RAF1-RBD RAS pull-down assay and immunoblotting"
+  "assay": "GST-RAF1-RBD RAS pull-down assay and immunoblotting",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0559"
 }

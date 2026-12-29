@@ -12,7 +12,7 @@
   "source_year": 2022,
   "source_date": "2022-03-30",
   "source_tier": "primary",
-  "source_quote": "In this model, pyrvinium was markedly more cytotoxic against GM-CSF-starved NF1KO or NRASG12D cells compared to control cells or to NRASG12D cells cultured with GM-CSF, suggesting that antileukemic activity of pyrvinium occurred in RAS−addicted cells (Fig. 4D, right panel).",
+  "source_quote": "In this model, pyrvinium was markedly more cytotoxic against GM-CSF-starved NF1KO or NRASG12D cells compared to control cells or to NRASG12D cells cultured with GM-CSF, suggesting that antileukemic activity of pyrvinium occurred in RAS\u2212addicted cells (Fig. 4D, right panel).",
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
@@ -21,17 +21,55 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "pyrvinium pamoate",
+    "subject_id": "CHEBI:8688",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:8688",
+      "name": "pyrvinium pamoate",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "name": "acute myeloid leukemia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0559",
+      "name": "TF-1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Log-dilutions (10^-5 to 10^-8 M) of pyrvinium pamoate for 48 h in isogenic TF-1 cells (Fig. 4D right panel).",
+  "notes": "Log-dilutions (10^-5 to 10^-8 M) of pyrvinium pamoate for 48 h in isogenic TF-1 cells (Fig. 4D right panel). | Grounded by Otto on 2026-12-28: CHEBI:8688 (pyrvinium pamoate) BENEFICIAL_IN_MODELS_OF MONDO:0018874 (acute myeloid leukemia). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_0559. RTX-KG2c check: 0 direct edges for CHEBI:8688 (or CHEBI:8687) -> MONDO:0018874. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, checked 2026-12-28); Cellosaurus API & EBI OLS4 (UBERON/NCBITaxon, checked 2026-12-28); ECO verified via identifier_lookups.py (2026-12-28); RTX-KG2c PloverDB checked 2026-12-28.",
   "organism": "human",
   "cell_line": "TF-1",
   "construct": "CRISPR/Cas9 NF1KO_1 and NF1KO_2",
-  "assay": "cell viability dose-response assay"
+  "assay": "cell viability dose-response assay",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0559"
 }

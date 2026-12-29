@@ -12,7 +12,7 @@
   "source_year": 2022,
   "source_date": "2022-03-30",
   "source_tier": "primary",
-  "source_quote": "We performed bioenergetics assays and observed that the oxygen consumption rate (OCR) was higher, and that the mitochondrial electron transport chain complex I inhibitor IACS-010759 was preferentially cytotoxic in NF1KO and NRASG12D compared to CTR TF-1 cells cultured with GM-CSF, suggesting that RAS−activated AML cells were addicted to mitochondrial oxidative metabolism (Fig. 5D and Supplementalry Fig. 5B).",
+  "source_quote": "We performed bioenergetics assays and observed that the oxygen consumption rate (OCR) was higher, and that the mitochondrial electron transport chain complex I inhibitor IACS-010759 was preferentially cytotoxic in NF1KO and NRASG12D compared to CTR TF-1 cells cultured with GM-CSF, suggesting that RAS\u2212activated AML cells were addicted to mitochondrial oxidative metabolism (Fig. 5D and Supplementalry Fig. 5B).",
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
@@ -21,17 +21,55 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "IACS-010759",
+    "subject_id": "UNII:42W52V11DJ",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:42W52V11DJ",
+      "name": "IACS-010759",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "name": "acute myeloid leukemia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0559",
+      "name": "TF-1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Results, 'Pyrvinium pamoate targets mitochondrial respiration in AML', Supplementary Fig. 5B (note paper typo 'Supplementalry').",
+  "notes": "Results, 'Pyrvinium pamoate targets mitochondrial respiration in AML', Supplementary Fig. 5B (note paper typo 'Supplementalry'). | Grounded by Otto on 2026-12-28: UNII:42W52V11DJ (IACS-010759; also CHEMBL.COMPOUND:CHEMBL4650499) BENEFICIAL_IN_MODELS_OF MONDO:0018874 (acute myeloid leukemia). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_0559. RTX-KG2c check: 0 direct edges for UNII:42W52V11DJ -> MONDO:0018874. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, checked 2026-12-28); Cellosaurus API & EBI OLS4 (UBERON/NCBITaxon, checked 2026-12-28); ECO verified via identifier_lookups.py (2026-12-28); RTX-KG2c PloverDB checked 2026-12-28.",
   "organism": "human",
   "cell_line": "TF-1",
   "construct": "CRISPR/Cas9 NF1KO",
-  "assay": "cell viability assay"
+  "assay": "cell viability assay",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0559"
 }

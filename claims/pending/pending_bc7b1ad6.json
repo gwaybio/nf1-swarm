@@ -21,19 +21,58 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "name": "trametinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "name": "acute myeloid leukemia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0559",
+      "name": "TF-1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Dosing and group size from Fig. 3C caption: 0.5 mg/kg/d trametinib vs vehicle daily by oral gavage from day 8 post-transplant, N=6 per group.",
+  "notes": "Dosing and group size from Fig. 3C caption: 0.5 mg/kg/d trametinib vs vehicle daily by oral gavage from day 8 post-transplant, N=6 per group. | Grounded by Otto on 2026-12-28: CHEBI:75998 (trametinib) BENEFICIAL_IN_MODELS_OF MONDO:0018874 (acute myeloid leukemia). Context: organism_id=NCBITaxon:10090, cell_line_id=CVCL_0559, tissue_id=UBERON:0002371 (bone marrow); genotype_id left null (NSG host strain). RTX-KG2c check: 0 direct edges for CHEBI:75998 -> MONDO:0018874. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, checked 2026-12-28); Cellosaurus API & EBI OLS4 (UBERON/NCBITaxon, checked 2026-12-28); ECO verified via identifier_lookups.py (2026-12-28); RTX-KG2c PloverDB checked 2026-12-28.",
   "organism": "mouse",
   "cell_line": "TF-1",
   "tissue": "bone marrow",
   "genotype": "NOD.Cg-Prkdc scid/J (NSG)",
   "construct": "CRISPR/Cas9 NF1KO_1",
-  "assay": "cell line-derived xenograft survival and phospho-ERK immunohistochemistry"
+  "assay": "cell line-derived xenograft survival and phospho-ERK immunohistochemistry",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_0559",
+  "tissue_id": "UBERON:0002371"
 }

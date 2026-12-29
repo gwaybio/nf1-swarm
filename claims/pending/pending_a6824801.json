@@ -12,7 +12,7 @@
   "source_year": 2022,
   "source_date": "2022-03-30",
   "source_tier": "primary",
-  "source_quote": "Moreover, incubation with pyrvinium near-completely inhibited basal and ATP-linked OCR in all the conditions, while maximal OCR was inhibited in RAS−activated but not in control cells (Fig. 5D, E).",
+  "source_quote": "Moreover, incubation with pyrvinium near-completely inhibited basal and ATP-linked OCR in all the conditions, while maximal OCR was inhibited in RAS\u2212activated but not in control cells (Fig. 5D, E).",
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
@@ -21,17 +21,67 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "pyrvinium pamoate",
+    "subject_id": "CHEBI:8688",
+    "predicate": "INHIBITS",
+    "object": "Aerobic respiration and respiratory electron transport",
+    "object_id": "REACT:R-HSA-1428517"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:8688",
+      "name": "pyrvinium pamoate",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-1428517",
+      "name": "Aerobic respiration and respiratory electron transport",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "name": "NRAS",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "name": "acute myeloid leukemia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0559",
+      "name": "TF-1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "CTR, NF1KO_1, or NRAS G12D TF-1 cells incubated 6 h with vehicle or 500 nM pyrvinium pamoate (Fig. 5D-E caption).",
+  "notes": "CTR, NF1KO_1, or NRAS G12D TF-1 cells incubated 6 h with vehicle or 500 nM pyrvinium pamoate (Fig. 5D-E caption). | Grounded by Otto on 2026-12-28: CHEBI:8688 (pyrvinium pamoate) INHIBITS REACT:R-HSA-1428517 (Aerobic respiration and respiratory electron transport), evidenced by near-complete basal/ATP-linked OCR inhibition across TF-1 cells and selective maximal OCR inhibition in NF1KO_1/NRAS G12D cells. Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_0559. RTX-KG2c check: 0 direct edges for CHEBI:8688 -> REACT:R-HSA-1428517. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, checked 2026-12-28); Cellosaurus API & EBI OLS4 (UBERON/NCBITaxon, checked 2026-12-28); ECO verified via identifier_lookups.py (2026-12-28); RTX-KG2c PloverDB checked 2026-12-28.",
   "organism": "human",
   "cell_line": "TF-1",
   "construct": "CRISPR/Cas9 NF1KO_1",
-  "assay": "Seahorse XF96 oxygen consumption rate assay"
+  "assay": "Seahorse XF96 oxygen consumption rate assay",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0559"
 }
