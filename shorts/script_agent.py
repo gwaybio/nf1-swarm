@@ -19,8 +19,8 @@ def _ask(prompt,data,stats):
     if provider == 'openai':
         from dotenv import load_dotenv
         from openai import OpenAI
-        from story import DATA_HOME
-        load_dotenv(DATA_HOME / '.env', interpolate=False)
+        from story import resolve_local
+        load_dotenv(resolve_local('.env'), interpolate=False)
         if not os.getenv('OPENAI_API_KEY'):
             raise ValueError('Explicit API mode requires OPENAI_API_KEY.')
         response = OpenAI().chat.completions.create(model=os.getenv('ORACLE_MODEL','gpt-4.1-mini'),

@@ -4,7 +4,7 @@ Evidence-first YouTube Shorts studio built directly on `nf1-swarm`'s accepted Cl
 
 ## Quick start (`nf1-short`)
 
-Runtime media, caches, licensed music, drafts, and private `.env` secrets stay outside git in `$NF1_SHORTS_HOME` (falls back to `$NF1_ORACLE_HOME`, default `~/NF1-Oracle`).
+Runtime media, caches, drafts, playlists, and private `.env` secrets stay outside git in `$NF1_SHORTS_HOME` (default: gitignored `shorts/workspace/`, with automatic read fallback to `~/NF1-Oracle` for `.env`, `music/`, `structures/`, and cached speech clips).
 
 ```sh
 # Install optional media/narration dependencies (requires FFmpeg/ffprobe on PATH)

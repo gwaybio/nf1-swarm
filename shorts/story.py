@@ -5,7 +5,19 @@ import project
 
 ROOT=Path(__file__).resolve().parent
 REPO=ROOT.parent
-DATA_HOME=Path(os.environ.get('NF1_SHORTS_HOME') or os.environ.get('NF1_ORACLE_HOME') or (Path.home()/'NF1-Oracle')).expanduser()
+LEGACY_HOME=Path.home()/'NF1-Oracle'
+DATA_HOME=Path(os.environ.get('NF1_SHORTS_HOME') or os.environ.get('NF1_ORACLE_HOME') or (ROOT/'workspace')).expanduser()
+
+
+def resolve_local(rel):
+    """Look in DATA_HOME first, falling back to LEGACY_HOME (~/NF1-Oracle) for shared local assets."""
+    primary = DATA_HOME / rel
+    if primary.exists():
+        return primary
+    legacy = LEGACY_HOME / rel
+    if legacy.exists():
+        return legacy
+    return primary
 
 EDITORIAL = '''Address advanced high-school or early college biology students. Assume intelligence, not specialist vocabulary. Keep the biology precise. Briefly define each unfamiliar term at first use in both narration and visible text, including any technical graph labels. For example: neurofibromin, a protein that helps regulate cell growth. If the opening question itself introduces a term, explain it in the answer immediately. Use everyday words if a definition will not fit. End both the spoken and visual story with a concrete, evidence-supported implication for biology or lived experience, not a recap, advice, or a literal “so what?” heading.'''
 

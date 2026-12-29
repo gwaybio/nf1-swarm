@@ -66,8 +66,8 @@ def recruit(im,mode,q,alpha):
 def trace(code):
     from Bio.PDB.MMCIF2Dict import MMCIF2Dict
     if code not in ('7PGR','7PGT','6V65'):raise ValueError(code)
-    from story import DATA_HOME
-    cif = DATA_HOME / 'structures' / (code + '.cif')
+    from story import resolve_local
+    cif = resolve_local(Path('structures') / (code + '.cif'))
     if not cif.exists():
         cif = Path(__file__).parent / 'structures' / (code + '.cif')
     data=MMCIF2Dict(str(cif))

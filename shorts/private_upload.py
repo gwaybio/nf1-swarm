@@ -16,8 +16,8 @@ def connect():
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import AuthorizedSession, Request
     from dotenv import load_dotenv
-    from story import DATA_HOME
-    load_dotenv(DATA_HOME/'.env',interpolate=False)
+    from story import resolve_local
+    load_dotenv(resolve_local('.env'),interpolate=False)
     channel=os.getenv('YOUTUBE_CHANNEL_ID','')
     if not re.fullmatch('UC[0-9A-Za-z_-]{22}',channel):raise ValueError('Set YOUTUBE_CHANNEL_ID in .env to the destination channel ID, not the handle.')
     client=HOME/'client_secret.json';token=HOME/'token.json'

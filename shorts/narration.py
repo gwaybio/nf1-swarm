@@ -5,7 +5,7 @@ import re
 import subprocess as sp
 from pathlib import Path
 
-from story import DATA_HOME
+from story import DATA_HOME, LEGACY_HOME, resolve_local
 
 ROOT=Path(__file__).resolve().parent
 
@@ -15,19 +15,23 @@ def clock(ms):
 
 def speak(lines,*,cache_only=False):
     from dotenv import load_dotenv
-    load_dotenv(DATA_HOME/'.env',interpolate=False)
+    load_dotenv(resolve_local('.env'),interpolate=False)
     if not os.getenv('ELEVENLABS_API_KEY'):
-        raise ValueError(f'Configure ElevenLabs in {DATA_HOME}/.env')
+        raise ValueError(f'Configure ElevenLabs in {DATA_HOME}/.env or {LEGACY_HOME}/.env')
     from elevenlabs import ElevenLabs
     client=ElevenLabs()
     model=os.getenv('ELEVENLABS_MODEL_ID','eleven_v4')
     voice=os.getenv('ELEVENLABS_VOICE_ID','JBFqnCBsd6RMkjVDRZzb')
     cache=DATA_HOME/'cache'/'speech';cache.mkdir(parents=True,exist_ok=True)
+    legacy_cache=LEGACY_HOME/'cache'/'speech'
     paths=[]
     for line in lines:
         text=re.sub(r'\bNF1\b','N F one',line)
         name=hashlib.sha256(repr((model,voice,text)).encode()).hexdigest()
         path=cache/(name+'.mp3')
+        legacy_path=legacy_cache/(name+'.mp3')
+        if not path.exists() and legacy_path.exists():
+            path=legacy_path
         if not path.exists():
             if cache_only:raise ValueError('Missing cached speech; no new narration requested')
             data=b''.join(client.text_to_speech.convert(text=text,voice_id=voice,model_id=model,output_format='mp3_44100_128'))

@@ -25,10 +25,16 @@ def test_shorts_layout_has_editorial_brief_and_no_agents_md():
 
 
 def test_story_paths_auto_detect_repo_and_respect_env(tmp_path):
-    with patch.dict(os.environ, {"NF1_SHORTS_HOME": str(tmp_path)}, clear=False):
+    with patch.dict(os.environ, {}, clear=False):
+        os.environ.pop("NF1_SHORTS_HOME", None)
+        os.environ.pop("NF1_ORACLE_HOME", None)
         story = _import_shorts("story")
         assert story.ROOT == SHORTS
         assert story.REPO == REPO
+        assert story.DATA_HOME == SHORTS / "workspace"
+
+    with patch.dict(os.environ, {"NF1_SHORTS_HOME": str(tmp_path)}, clear=False):
+        story = _import_shorts("story")
         assert story.DATA_HOME == tmp_path
 
 

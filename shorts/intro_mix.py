@@ -8,10 +8,10 @@ import sys
 import numpy as np
 
 
-from story import DATA_HOME
+from story import DATA_HOME, resolve_local
 
 ROOT = Path(__file__).resolve().parent
-LIBRARY = DATA_HOME / 'music'
+LIBRARY = resolve_local('music')
 DEST = DATA_HOME / 'delivery' / 'intro-music'
 TRACKS = {
     '02': ('revisions/frequency-v4/queue/how-common-is-nf1-fc7a6f885b', 'Patrick Patrikios - The Awakening', 8),
