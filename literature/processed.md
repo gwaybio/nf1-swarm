@@ -5508,3 +5508,4 @@
 | Jones DT et al. (2012) Cell Mol Life Sci | 22159586 | 20 | 2026-12-28 | ec5e4bb3, 1692ea3d, a61a00b2, 562642ae, 6ab91464, 00e81d6c, f0ab43ce, 035610b9, 4d5ab9c9, b2359cb6, 5ab28b96, 281102f8, aba7e82d, 719faa41, 7cba0db9, a25c137d, c4952526, b423232c, 90f92fc3, 3bc009f5 |
 | Cui Y, Zhao H, Liu Z et al. (2012) — Orphanet J Rare Dis | 22913777 | 7 | 2026-12-28 | 9a48941c, 1060b08d, 9881ebd3, 620194d3, 479c1287, 15ccb791, bd6098b8 |
 | Sedani A, Cooper DN, Upadhyaya M (2012) Hum Genomics | 23158014 | 20 | 2026-12-28 | 3f567d93, fea913c0, 2ebd280b, 0461320e, 8d544998, 1bea7c33, 25929389, 7d3949b0, d906bad9, a7be43f9, 4747742f, f95b5f4a, d7772c71, 6149a324, 3a4c0c70, 4cd1df43, cce046e4, bbd3f452, 6259d24f, 1e4ade2d |
+| Hsueh YP (2012) — J Biomed Sci | 22449146 | 17 | 2026-12-28 | b477e101, 2215f663, 2831acea, 28a2f10e, 4da79e32, 2f1d16c0, 7171d88e, 39e3daa6, 37104a06, 5f887aac, 20ea6d4c, 629a6897, 0569278e, d7ae8891, c4f1bf6d, db05d022, 0c4a532b |
