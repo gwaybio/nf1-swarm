@@ -5828,3 +5828,4 @@
 | Moreno-Charco et al. (2026) J Neurol | 42752999 | 11 | 2026-12-28 | f8364e8d, a2125075, e8f4ebcc, 6b89560f, 23176369, 4420a613, c2916c41, 24cf39ac, 7861b37d, dab19817, 69b7e702 |
 | Sanikommu et al. (2026) — CNS Drugs | 42467350 | 15 | 2026-12-28 | cfdbc90d, 71b94517, ccc9c1ab, b96f24d1, e7f314e6, 3106bede, 3efdd3ab, 8fab53d6, a27d14f1, a13a0a57, c8d8902b, 1fb437f2, 59d57f2f, 101e5c71, e6cbcc0c |
 | Ręka G et al. (2026) BMC Med Genomics | 42401939 | 1 | 2026-12-28 | pending_0bcf571c |
+| Ho et al. (2026) Explor Target Antitumor Ther | 42416402 | 1 | 2026-12-28 | pending_4677f68a |
