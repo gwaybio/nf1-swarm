@@ -5515,3 +5515,4 @@
 | Zhang et al. (2013) PLoS One | 24260221 | 7 | 2026-12-28 | 18cda708, bc0d4c03, 2cb9b542, 2a0f51c4, 77d6bae3, 4b2bdfe4, c3501cac |
 | Bourhafour et al. (2013) Pan Afr Med J | 24198875 | 7 | 2026-12-28 | 99f4cb2e, 06252aa5, a73aff23, 00a5f519, c76d0c2a, 628cbd93, ed9c2009 |
 | Ouyang H et al. (2014) Oncogene | 24096486 | 3 | 2026-12-28 | 60e5b0c9, 78df4bc3, f42b0b3a |
+| D'Amico et al. (2013) Neurochem Res | 23242790 | 4 | 2026-12-28 | 69e57c1d, 8861fcba, 2f80d63e, 6caace31 |
