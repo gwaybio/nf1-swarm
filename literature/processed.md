@@ -5771,3 +5771,4 @@
 | Huang et al. (2023) Biomedicines | 36672653 | 2 | 2026-12-28 | 41b30113, 1947fca8 |
 | Chai et al. (2023) Brain Pathol | 36751054 | 2 | 2026-12-28 | efcc2b9c, 88522495 |
 | Weiler-Wichtl et al. (2023) J Clin Med | 36902689 | 7 | 2026-12-28 | be62d25d, deb7b3cb, d64db971, 6be63d8e, b5c4ff2f, 9e89fee0, eb2b63d4 |
+| Guo X et al. (2023) Front Oncol | 36998447 | 1 | 2026-12-28 | 92518e42 |
