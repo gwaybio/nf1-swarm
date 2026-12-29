@@ -56,6 +56,17 @@
       color: #cbd5e1;
       font-size: 11px;
     }
+    .pill.redstone-pill {
+      border-color: #b91c1c;
+      background: #2b1318;
+      color: #fca5a5;
+      font-weight: 800;
+    }
+    .mc-btn.mcp-btn {
+      background: #1d4ed8;
+      box-shadow: inset 2px 2px 0 #60a5fa, inset -2px -2px 0 #1e3a8a, 3px 3px 0 #090b10;
+    }
+    .mc-btn.mcp-btn:hover { background: #2563eb; }
     .mc-btn {
       font-family: var(--mono);
       font-weight: 700;
@@ -312,6 +323,74 @@
     .curated-link-btn:hover { background: #1e2d3d; color: #ffffff; }
     .curated-link-btn.visible { display: block; }
 
+    /* Deterministic Redstone BM25 Chips + Cited Quotes / Claim Fallback Tray */
+    .evidence-tray {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      background: #161926;
+      border: 2px solid #3c4460;
+      padding: 9px 10px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .evidence-tray.visible { display: flex; }
+    .redstone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .rs-chip {
+      padding: 2px 7px;
+      font-size: 10px;
+      border: 1px solid #47506e;
+      background: #10131e;
+      color: #cbd5e1;
+    }
+    .rs-chip.syn { border-color: #38bdf8; color: #7dd3fc; }
+    .rs-chip.bm25 { border-color: #2ee57b; color: #86efac; }
+    .mc-details summary {
+      cursor: pointer;
+      color: var(--mc-gold);
+      font-weight: 800;
+      user-select: none;
+    }
+    .mc-quote-list {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mc-quote-card {
+      background: #10131e;
+      border: 1px solid #3c4460;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mc-quote-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    .mc-quote-meta a { color: var(--mc-cyan); text-decoration: underline; }
+    .mc-quote-text { color: #cbd5e1; font-style: italic; font-size: 10.5px; }
+    .mc-claim-text { color: #f8fafc; font-size: 11px; }
+    .mcp-footer-note {
+      font-size: 10.5px;
+      color: #93c5fd;
+      background: #141b2d;
+      border: 1px dashed #3b82f6;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .mcp-footer-note a { color: var(--mc-cyan); text-decoration: underline; font-weight: 800; }
+
     .log-strip {
       width: 100%;
       max-width: 1000px;
@@ -335,12 +414,13 @@
     <div class="brand">
       <a href="./" class="mc-btn" style="padding: 5px 10px;">← 8-Bit Home</a>
       <span>🧱 NF1-CRAFT // ASK VILLAGER STAN</span>
-      <span class="pill">ASSERTION TIER v0.1</span>
+      <span class="pill redstone-pill">⚙️ REDSTONE BM25 BRAIN · ZERO LLM</span>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <button id="talkBtn" class="mc-btn emerald" type="button">💬 Walk to Stan</button>
       <button id="exportBtn" class="mc-btn gold" type="button">📦 Logged (<span id="logCount">0</span>)</button>
       <a href="chat.html" class="mc-btn">💬 Boring Chat</a>
+      <a href="nerd.html#querying-the-graph-mcp-oracle" class="mc-btn mcp-btn">🔌 MCP Oracle</a>
       <a href="nerd.html" class="mc-btn">🤓 Nerdier Site</a>
     </div>
   </div>
@@ -410,8 +490,11 @@
         </div>
         <div id="transcript">Hrmm... walk up to the Lectern and ask me a question about NF1!
 
-I'll log your question (with your optional credit) to inform future research, search our live curated Assertions ({{ASSERTION_COUNT}} accepted) and claim corpus, and transcribe an honest verdict live on the fly — no made-up confidence scores!</div>
+My Redstone BM25 Brain runs 100% deterministically in your browser (ZERO LLM, zero hallucinations) over {{ASSERTION_COUNT}} curated Assertions + a vault index of verified primary Claims. Need a live AI chat over all {{ACCEPTED_CLAIMS}} claims? Plug in our read-only MCP Oracle!</div>
       </div>
+
+      <!-- Deterministic BM25 Chips + Cited Primary Evidence (<details>) / Primary Claims Vault Fallback -->
+      <div id="evidenceTray" class="evidence-tray" aria-live="polite"></div>
 
       <!-- One-click Official [QUESTION] GitHub Issue Intake + Curated Assertion Link -->
       <div id="bookActions" class="book-actions">
@@ -421,6 +504,9 @@ I'll log your question (with your optional credit) to inform future research, se
         <a id="submitIssueLink" class="issue-cta-btn" href="https://github.com/{{REPO}}/issues/new?template=question.yml" target="_blank" rel="noopener noreferrer">
           📥 SUBMIT AS OFFICIAL [QUESTION] ISSUE →
         </a>
+        <div class="mcp-footer-note">
+          🔌 Want live LLM querying over all {{ACCEPTED_CLAIMS}} claims? <a href="nerd.html#querying-the-graph-mcp-oracle">Connect our read-only MCP Oracle →</a>
+        </div>
       </div>
     </section>
   </div>
@@ -702,72 +788,261 @@ I'll log your question (with your optional credit) to inform future research, se
       var bookActionsEl = document.getElementById("bookActions");
       var submitIssueLink = document.getElementById("submitIssueLink");
       var curatedLink = document.getElementById("curatedLink");
+      var evidenceTray = document.getElementById("evidenceTray");
       var REPO_SLUG = "{{REPO}}";
 
-      // Load live curated Assertions for real-time matching
-      var curatedAssertions = [];
-      fetch("assertions_data.json")
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) {
-          if (data && Array.isArray(data.assertions)) {
-            curatedAssertions = data.assertions;
-          }
-        })
-        .catch(function () {});
-
+      // ============================================================
+      // 100% DETERMINISTIC REDSTONE BM25 + NF1 SYNONYM ENGINE
+      // ============================================================
       var STOP_WORDS = {
         a:1, an:1, and:1, are:1, as:1, at:1, be:1, by:1, can:1, do:1, does:1,
         for:1, from:1, has:1, have:1, how:1, in:1, is:1, it:1, of:1, on:1,
         or:1, that:1, the:1, their:1, this:1, to:1, was:1, were:1, what:1,
         when:1, where:1, whether:1, which:1, who:1, why:1, with:1, nf1:1,
-        patients:1, patient:1, neurofibromatosis:1, type:1, humans:1, human:1
+        patients:1, patient:1, neurofibromatosis:1, type:1, humans:1, human:1,
+        people:1, person:1, individuals:1, clinical:1, study:1, studies:1,
+        cause:1, causes:1, effect:1, effects:1, treat:1, treatment:1
       };
 
-      function tokenize(text) {
+      var NF1_SYNONYMS = [
+        ["pnf", "pn", "plexiform neurofibroma", "plexiform neurofibromas"],
+        ["cnf", "cutaneous neurofibroma", "cutaneous neurofibromas", "dermal neurofibroma"],
+        ["opg", "ophg", "optic pathway glioma", "optic glioma", "optic nerve glioma"],
+        ["mpnst", "malignant peripheral nerve sheath tumor", "malignant peripheral nerve sheath tumors", "neurofibrosarcoma"],
+        ["annubp", "atypical neurofibromatous neoplasm", "atypical neurofibroma"],
+        ["calm", "calms", "cafe-au-lait macule", "cafe-au-lait macules", "cafe-au-lait spot", "cafe au lait"],
+        ["meki", "mek", "mek1", "mek2", "selumetinib", "mirdametinib", "trametinib", "binimetinib"],
+        ["ubo", "ubos", "fasi", "unidentified bright object", "focal areas of signal intensity"],
+        ["cpt", "congenital pseudarthrosis of the tibia", "tibial pseudarthrosis", "pseudarthrosis"],
+        ["hgg", "high-grade glioma", "high grade glioma", "glioblastoma"],
+        ["lgg", "low-grade glioma", "low grade glioma", "pilocytic astrocytoma"],
+        ["ev", "evs", "extracellular vesicle", "extracellular vesicles", "exosome"],
+        ["legius", "spred1"],
+        ["wb-mri", "wbmri", "whole-body mri", "whole body mri"],
+        ["gist", "gastrointestinal stromal tumor", "gastrointestinal stromal tumors"],
+        ["neurofibromin", "ras-gap", "rasgap", "gap-related domain"],
+        ["pain", "analgesic", "opioid", "neuropathic pain"],
+        ["scoliosis", "spinal deformity", "dystrophic scoliosis"],
+        ["statin", "statins", "lovastatin", "simvastatin"],
+        ["cognition", "cognitive", "learning", "attention", "adhd", "visuospatial"],
+        ["pediatric", "children", "child", "childhood", "adolescent", "kids"],
+        ["prc2", "suz12", "eed", "h3k27me3"],
+        ["pheochromocytoma", "pheo", "paraganglioma"],
+        ["lisch", "lisch nodule", "lisch nodules", "iris hamartoma"]
+      ];
+
+      function normalizeText(text) {
         return (text || "")
           .toLowerCase()
+          .replace(/[éèêë]/g, "e")
+          .replace(/[áàâä]/g, "a")
           .replace(/[^a-z0-9-]+/g, " ")
-          .split(/\s+/)
-          .filter(function (w) { return w.length >= 2 && !STOP_WORDS[w]; });
+          .replace(/\s+/g, " ")
+          .trim();
       }
 
-      function findBestCuratedAssertion(q) {
-        if (!curatedAssertions.length) return null;
-        var qTokens = tokenize(q);
-        if (!qTokens.length) return null;
-        var qSet = {};
-        qTokens.forEach(function (t) { qSet[t] = true; });
-        var uniqueQ = Object.keys(qSet);
+      function normalizeToken(tok) {
+        if (tok.length > 4 && tok.slice(-1) === "s" && tok.slice(-2) !== "ss" && tok.slice(-2) !== "us" && tok.slice(-2) !== "is") {
+          return tok.slice(0, -1);
+        }
+        return tok;
+      }
 
-        var best = null;
-        var bestScore = 0;
-        for (var i = 0; i < curatedAssertions.length; i++) {
-          var a = curatedAssertions[i];
-          var aQ = (a.question || "").toLowerCase();
-          var aS = (a.statement || "").toLowerCase();
-          var aSc = (a.scope || "").toLowerCase();
-          var hits = 0;
-          var score = 0;
-          for (var j = 0; j < uniqueQ.length; j++) {
-            var tok = uniqueQ[j];
-            var inQ = aQ.indexOf(tok) !== -1;
-            var inS = aS.indexOf(tok) !== -1;
-            var inSc = aSc.indexOf(tok) !== -1;
-            if (inQ || inS || inSc) {
-              hits++;
-              score += (inQ ? 3.0 : 0) + (inS ? 1.8 : 0) + (inSc ? 0.6 : 0);
-              if (tok.length >= 6) score += 0.6;
+      function tokenize(text) {
+        var norm = normalizeText(text);
+        if (!norm) return [];
+        var raw = norm.split(" ");
+        var out = [];
+        for (var i = 0; i < raw.length; i++) {
+          var w = raw[i].replace(/^-+|-+$/g, "");
+          if (w.length < 2 || STOP_WORDS[w]) continue;
+          var stem = normalizeToken(w);
+          if (stem.length >= 2 && !STOP_WORDS[stem]) out.push(stem);
+        }
+        return out;
+      }
+
+      function escapeRegex(s) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function expandQuery(query) {
+        var normQ = normalizeText(query);
+        var rawTokens = tokenize(query);
+        var termWeights = {};
+        var originalSet = {};
+        for (var i = 0; i < rawTokens.length; i++) {
+          termWeights[rawTokens[i]] = 1.0;
+          originalSet[rawTokens[i]] = true;
+        }
+        var expansions = [];
+        var seenExp = {};
+        for (var g = 0; g < NF1_SYNONYMS.length; g++) {
+          var group = NF1_SYNONYMS[g];
+          var matchedTerm = null;
+          for (var t = 0; t < group.length; t++) {
+            var candidate = group[t];
+            var re = new RegExp("(^|\\s)" + escapeRegex(candidate) + "($|\\s)", "i");
+            if (re.test(normQ)) {
+              matchedTerm = candidate;
+              break;
             }
           }
-          var coverage = hits / uniqueQ.length;
-          var total = score * (0.5 + coverage);
-          if (hits >= Math.min(2, uniqueQ.length) && total > bestScore) {
-            bestScore = total;
-            best = a;
+          if (!matchedTerm) continue;
+          var displayTarget = null;
+          for (var k = 0; k < group.length; k++) {
+            if (group[k] !== matchedTerm && group[k].length > matchedTerm.length) {
+              displayTarget = group[k];
+              break;
+            }
+          }
+          if (!displayTarget) {
+            for (var k2 = 0; k2 < group.length; k2++) {
+              if (group[k2] !== matchedTerm) { displayTarget = group[k2]; break; }
+            }
+          }
+          if (displayTarget) {
+            var expKey = matchedTerm + "->" + displayTarget;
+            if (!seenExp[expKey]) {
+              seenExp[expKey] = true;
+              expansions.push({ from: matchedTerm, to: displayTarget });
+            }
+          }
+          for (var m = 0; m < group.length; m++) {
+            var synToks = tokenize(group[m]);
+            for (var s = 0; s < synToks.length; s++) {
+              if (!termWeights[synToks[s]]) termWeights[synToks[s]] = 0.65;
+            }
           }
         }
-        return bestScore >= 4.5 ? best : null;
+        var terms = [];
+        var keys = Object.keys(termWeights);
+        for (var u = 0; u < keys.length; u++) {
+          terms.push({ tok: keys[u], weight: termWeights[keys[u]], isExpanded: !originalSet[keys[u]] });
+        }
+        return { terms: terms, originalCount: Object.keys(originalSet).length, expansions: expansions };
       }
+
+      function buildBM25Index(docs, fields) {
+        var N = docs.length;
+        var df = {};
+        var fieldAvgDl = {};
+        var docEntries = [];
+        for (var f = 0; f < fields.length; f++) fieldAvgDl[fields[f].name] = 0;
+        for (var i = 0; i < N; i++) {
+          var doc = docs[i];
+          var docFields = {};
+          var seenInDoc = {};
+          for (var f2 = 0; f2 < fields.length; f2++) {
+            var fname = fields[f2].name;
+            var toks = tokenize(doc[fname] || "");
+            var tf = {};
+            for (var j = 0; j < toks.length; j++) {
+              tf[toks[j]] = (tf[toks[j]] || 0) + 1;
+              seenInDoc[toks[j]] = true;
+            }
+            docFields[fname] = { tf: tf, dl: toks.length };
+            fieldAvgDl[fname] += toks.length;
+          }
+          var docTerms = Object.keys(seenInDoc);
+          for (var d = 0; d < docTerms.length; d++) df[docTerms[d]] = (df[docTerms[d]] || 0) + 1;
+          docEntries.push({ doc: doc, fields: docFields });
+        }
+        for (var f3 = 0; f3 < fields.length; f3++) {
+          var fn = fields[f3].name;
+          fieldAvgDl[fn] = N > 0 ? Math.max(1, fieldAvgDl[fn] / N) : 1;
+        }
+        var idf = {};
+        var allTerms = Object.keys(df);
+        for (var t = 0; t < allTerms.length; t++) {
+          idf[allTerms[t]] = Math.log((N - df[allTerms[t]] + 0.5) / (df[allTerms[t]] + 0.5) + 1);
+        }
+        return { N: N, fields: fields, fieldAvgDl: fieldAvgDl, idf: idf, entries: docEntries };
+      }
+
+      function searchBM25(index, query, opts) {
+        var expanded = expandQuery(query);
+        if (!index || !index.N || !expanded.terms.length) {
+          return { results: [], expansions: expanded.expansions };
+        }
+        var k1 = 1.2;
+        var b = 0.75;
+        var minScore = (opts && opts.minScore) || 3.5;
+        var topK = (opts && opts.topK) || 3;
+        var scored = [];
+        for (var i = 0; i < index.entries.length; i++) {
+          var entry = index.entries[i];
+          var totalScore = 0;
+          var totalHits = 0;
+          var matchedInfo = [];
+          for (var q = 0; q < expanded.terms.length; q++) {
+            var qt = expanded.terms[q];
+            var termIdf = index.idf[qt.tok];
+            if (!termIdf) continue;
+            var termScore = 0;
+            for (var f = 0; f < index.fields.length; f++) {
+              var fSpec = index.fields[f];
+              var fData = entry.fields[fSpec.name];
+              var tf = fData.tf[qt.tok] || 0;
+              if (tf <= 0) continue;
+              var denom = tf + k1 * (1 - b + b * (fData.dl / index.fieldAvgDl[fSpec.name]));
+              termScore += fSpec.weight * termIdf * ((tf * (k1 + 1)) / denom);
+            }
+            if (termScore > 0) {
+              var weighted = termScore * qt.weight;
+              totalScore += weighted;
+              totalHits++;
+              matchedInfo.push({ tok: qt.tok, score: weighted });
+            }
+          }
+          var minRequiredHits = expanded.originalCount >= 2 ? 2 : 1;
+          if (totalHits >= minRequiredHits && totalScore >= minScore) {
+            matchedInfo.sort(function (x, y) { return y.score - x.score; });
+            scored.push({
+              doc: entry.doc,
+              score: totalScore,
+              matched: matchedInfo.slice(0, 5).map(function (m) { return m.tok; })
+            });
+          }
+        }
+        scored.sort(function (x, y) { return y.score - x.score; });
+        return { results: scored.slice(0, topK), expansions: expanded.expansions };
+      }
+
+      // Load live curated Assertions + compact Accepted Claims fallback index
+      var curatedAssertions = [];
+      var assertionIndex = null;
+      var claimsData = [];
+      var claimsIndex = null;
+      var claimsTotalAccepted = 0;
+
+      fetch("assertions_data.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.assertions)) {
+            curatedAssertions = data.assertions;
+            assertionIndex = buildBM25Index(curatedAssertions, [
+              { name: "question", weight: 3.0 },
+              { name: "statement", weight: 1.6 },
+              { name: "scope", weight: 0.7 }
+            ]);
+          }
+        })
+        .catch(function () {});
+
+      fetch("claims_index.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.claims)) {
+            claimsData = data.claims;
+            claimsTotalAccepted = (data.meta && data.meta.total_accepted) ? data.meta.total_accepted : claimsData.length;
+            claimsIndex = buildBM25Index(claimsData, [
+              { name: "text", weight: 2.4 },
+              { name: "quote", weight: 1.2 }
+            ]);
+          }
+        })
+        .catch(function () {});
 
       function buildQuestionIssueUrl(q, nameVal, credsVal, matchedAssertion) {
         var title = "[QUESTION] " + (q.length > 90 ? q.slice(0, 87).trim() + "..." : q);
@@ -821,9 +1096,109 @@ I'll log your question (with your optional credit) to inform future research, se
         showToast("Exported " + logged.length + " logged question(s)!");
       });
 
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function renderEvidenceTray(res) {
+        evidenceTray.innerHTML = "";
+        var hasContent = false;
+
+        if ((res.expansions && res.expansions.length) || res.bm25Score !== null) {
+          var chips = el("div", "redstone-chips");
+          if (res.expansions && res.expansions.length) {
+            var expStr = res.expansions.slice(0, 3).map(function (e) { return e.from + " → " + e.to; }).join(" · ");
+            chips.appendChild(el("span", "rs-chip syn", "🔍 Expanded: " + expStr));
+          }
+          if (res.bm25Score !== null) {
+            var mStr = (res.matchedTokens && res.matchedTokens.length) ? res.matchedTokens.join(", ") : "—";
+            chips.appendChild(el("span", "rs-chip bm25", "⚙️ BM25 " + res.bm25Score.toFixed(1) + " · matched: " + mStr));
+          }
+          evidenceTray.appendChild(chips);
+          hasContent = true;
+        }
+
+        if (res.isCurated && Array.isArray(res.topClaims) && res.topClaims.length) {
+          var details = document.createElement("details");
+          details.className = "mc-details";
+          details.appendChild(el("summary", "", "📜 Cited Primary Evidence (" + res.topClaims.length + (res.topClaims.length === 1 ? " quote)" : " quotes)")));
+          var qList = el("div", "mc-quote-list");
+          for (var i = 0; i < res.topClaims.length; i++) {
+            var c = res.topClaims[i];
+            var card = el("div", "mc-quote-card");
+            var meta = el("div", "mc-quote-meta");
+            var gh = el("a", "", c.id + " ↗");
+            gh.href = c.url;
+            gh.target = "_blank";
+            gh.rel = "noopener noreferrer";
+            meta.appendChild(gh);
+            if (c.role) meta.appendChild(el("span", "", "[" + c.role.toUpperCase() + "]"));
+            if (c.strength) meta.appendChild(el("span", "", "S" + c.strength));
+            if (c.year) meta.appendChild(el("span", "", c.year));
+            if (c.pmid) {
+              var pm = el("a", "", "PMID:" + c.pmid + " ↗");
+              pm.href = "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(c.pmid) + "/";
+              pm.target = "_blank";
+              pm.rel = "noopener noreferrer";
+              meta.appendChild(pm);
+            }
+            card.appendChild(meta);
+            if (c.quote) card.appendChild(el("div", "mc-quote-text", "“" + c.quote + "”"));
+            qList.appendChild(card);
+          }
+          details.appendChild(qList);
+          evidenceTray.appendChild(details);
+          hasContent = true;
+        } else if (Array.isArray(res.claimFallbackHits) && res.claimFallbackHits.length) {
+          evidenceTray.appendChild(
+            el(
+              "div",
+              "",
+              "⛏️ No curated Assertion yet — Stan's Redstone BM25 index pulled " + res.claimFallbackHits.length + " verified primary " + (res.claimFallbackHits.length === 1 ? "Claim" : "Claims") + " from the vault!"
+            )
+          );
+          var cList = el("div", "mc-quote-list");
+          for (var j = 0; j < res.claimFallbackHits.length; j++) {
+            var hit = res.claimFallbackHits[j];
+            var cl = hit.doc;
+            var cCard = el("div", "mc-quote-card");
+            var cMeta = el("div", "mc-quote-meta");
+            var cGh = el("a", "", cl.id + " ↗");
+            cGh.href = cl.url;
+            cGh.target = "_blank";
+            cGh.rel = "noopener noreferrer";
+            cMeta.appendChild(cGh);
+            cMeta.appendChild(el("span", "", "S" + (cl.strength || 2)));
+            if (cl.year) cMeta.appendChild(el("span", "", cl.year));
+            cMeta.appendChild(el("span", "", "BM25 " + hit.score.toFixed(1)));
+            if (cl.pmid) {
+              var cPm = el("a", "", "PMID:" + cl.pmid + " ↗");
+              cPm.href = "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(cl.pmid) + "/";
+              cPm.target = "_blank";
+              cPm.rel = "noopener noreferrer";
+              cMeta.appendChild(cPm);
+            }
+            cCard.appendChild(cMeta);
+            cCard.appendChild(el("div", "mc-claim-text", cl.text || ""));
+            if (cl.quote) cCard.appendChild(el("div", "mc-quote-text", "“" + cl.quote + "”"));
+            cList.appendChild(cCard);
+          }
+          evidenceTray.appendChild(cList);
+          hasContent = true;
+        }
+
+        if (hasContent) evidenceTray.classList.add("visible");
+        else evidenceTray.classList.remove("visible");
+      }
+
       function buildStanAssertion(q) {
-        var matched = findBestCuratedAssertion(q);
-        if (matched) {
+        var aSearch = searchBM25(assertionIndex, q, { minScore: 5.5, topK: 3 });
+        if (aSearch.results.length) {
+          var topHit = aSearch.results[0];
+          var matched = topHit.doc;
           var vLower = String(matched.verdict || "insufficient").toLowerCase();
           var vUpper = vLower.toUpperCase();
           var cids = Array.isArray(matched.claim_ids) ? matched.claim_ids : [];
@@ -835,6 +1210,11 @@ I'll log your question (with your optional credit) to inform future research, se
             assertionId: matched.id,
             assertionUrl: matched.url,
             matchedQuestion: matched.question,
+            topClaims: matched.top_claims || [],
+            claimFallbackHits: [],
+            expansions: aSearch.expansions,
+            bm25Score: topHit.score,
+            matchedTokens: topHit.matched,
             verdict: vUpper,
             vClass: "v-" + vLower,
             query: q.replace(/[^\w\s-]/g, "").split(/\s+/).slice(0, 7).join(" "),
@@ -843,67 +1223,53 @@ I'll log your question (with your optional credit) to inform future research, se
             studies: Number(matched.independent_study_count || 0),
             statement: matched.statement,
             scope: matched.scope || "See curated Assertion record for full scope details.",
-            argument: "Matched live curated Assertion " + matched.id + " (Agnes-accepted). Grounded in " + cids.length + " accepted claims " + cidPreview + ".\nSource record: " + matched.url,
+            argument: "Matched live curated Assertion " + matched.id + " (Agnes-accepted, BM25 " + topHit.score.toFixed(1) + "). Grounded in " + cids.length + " accepted claims " + cidPreview + ".\nSource record: " + matched.url,
             stillOpen: matched.still_open || "None noted in current curated record."
           };
         }
 
-        var ql = q.toLowerCase();
-        if (ql.indexOf("selumetinib") !== -1 || ql.indexOf("mek") !== -1 || ql.indexOf("plexiform") !== -1) {
+        var cSearch = claimsIndex
+          ? searchBM25(claimsIndex, q, { minScore: 6.5, topK: 3 })
+          : { results: [], expansions: aSearch.expansions };
+
+        if (cSearch.results.length) {
+          var topC = cSearch.results[0];
+          var cIdsList = cSearch.results.map(function (h) { return h.doc.id; }).join(", ");
           return {
             isCurated: false,
-            verdict: "ESTABLISHED",
-            vClass: "v-established",
-            query: "selumetinib plexiform neurofibroma pediatric",
-            counterQuery: "selumetinib failure progression adverse events",
-            claimsRead: 24,
-            studies: 4,
-            statement: "Selumetinib (MEK1/2 inhibitor) produces durable partial volumetric shrinkage of inoperable symptomatic plexiform neurofibromas in pediatric NF1 patients, though tumors typically regrow or stabilize off-therapy and GI/dermatologic toxicity is common.",
-            scope: "Applies to children/adolescents with symptomatic, inoperable NF1 plexiform neurofibromas; does NOT generalize automatically to cutaneous neurofibromas or MPNSTs.",
-            argument: "Supported across independent Phase 1/2 trials (SPRINT, Gross et al. 2020; Dombi et al. 2016) and real-world cohorts [C00412, C04819, C19204]. Counter-search surfaced dose-limiting paronychia, acneiform rash, and asymptomatic CPK elevation [C22108] plus non-responders (~30%).",
-            stillOpen: "Optimal treatment duration, long-term pediatric cardiac/ophthalmic safety, and head-to-head comparison with mirdametinib."
+            topClaims: [],
+            claimFallbackHits: cSearch.results,
+            expansions: aSearch.expansions,
+            bm25Score: topC.score,
+            matchedTokens: topC.matched,
+            verdict: "VAULT LEADS",
+            vClass: "v-supported",
+            query: q.replace(/[^\w\s-]/g, "").split(/\s+/).slice(0, 6).join(" "),
+            counterQuery: "primary claims vault BM25 fallback",
+            claimsRead: cSearch.results.length,
+            studies: cSearch.results.length,
+            statement: "No curated Assertion exists for this question yet — Stan's Redstone BM25 Brain pulled " + cSearch.results.length + " verified primary " + (cSearch.results.length === 1 ? "Claim" : "Claims") + " (" + cIdsList + ") directly from the vault below!",
+            scope: "Deterministic BM25 fallback over " + claimsData.length.toLocaleString() + " indexed high-strength accepted claims (out of " + (claimsTotalAccepted ? claimsTotalAccepted.toLocaleString() : "{{ACCEPTED_CLAIMS}}") + " accepted). Zero LLM synthesis.",
+            argument: "Inspect the verbatim primary quotes & PubMed links in the vault tray below, or click 'SUBMIT AS OFFICIAL [QUESTION] ISSUE' to commission Stan → Agnes for a full Assertion.",
+            stillOpen: "Awaiting full Stan → Agnes Assertion synthesis (or connect our read-only MCP Oracle for live AI queries over the entire graph)."
           };
         }
-        if (ql.indexOf("mpnst") !== -1 || ql.indexOf("cdkn2a") !== -1 || ql.indexOf("suz12") !== -1 || ql.indexOf("eed") !== -1 || ql.indexOf("prc2") !== -1) {
-          return {
-            isCurated: false,
-            verdict: "ESTABLISHED",
-            vClass: "v-established",
-            query: "NF1 MPNST CDKN2A SUZ12 PRC2 transformation",
-            counterQuery: "MPNST intact PRC2 no CDKN2A loss",
-            claimsRead: 31,
-            studies: 6,
-            statement: "Progression from benign NF1 plexiform neurofibroma to atypical neurofibroma (ANNUBP) and MPNST strongly involves biallelic NF1 loss followed by CDKN2A/B deletion and frequent PRC2 (SUZ12/EED) inactivation.",
-            scope: "Applies to NF1-associated peripheral nerve sheath tumor progression; sporadic MPNSTs share overlapping but non-identical pathways.",
-            argument: "Independent genomic cohorts converge on CDKN2A loss at the ANNUBP transition [C01188, C14502] and SUZ12/EED loss with H3K27me3 loss in high-grade MPNST [C08931, C27410]. Counter-search confirms a PRC2-intact MPNST subset exists (~20-30%) [C29114].",
-            stillOpen: "Reliable non-invasive blood/imaging biomarkers to catch the ANNUBP-to-MPNST switch early."
-          };
-        }
-        if (ql.indexOf("statin") !== -1 || ql.indexOf("lovastatin") !== -1 || ql.indexOf("simvastatin") !== -1 || ql.indexOf("cognit") !== -1) {
-          return {
-            isCurated: false,
-            verdict: "REFUTED",
-            vClass: "v-refuted",
-            query: "statin lovastatin simvastatin cognition NF1 trial",
-            counterQuery: "statin cognitive improvement NF1 mouse human",
-            claimsRead: 19,
-            studies: 4,
-            statement: "Despite promising preclinical NF1 mouse-model rescue, randomized controlled clinical trials do not show meaningful cognitive or behavioral improvement from lovastatin or simvastatin in children with NF1.",
-            scope: "Applies to clinical cognitive endpoints in pediatric NF1 RCTs (STARS, Simvastatin trials); mouse-model RAS/LTP rescue remains valid in mice only.",
-            argument: "Mouse studies showed Ras-farnesylation rescue [C02104], which prompted human trials, but independent pediatric RCTs (Krab 2008; van der Vaart 2013; Payne 2016) found no primary-endpoint benefit over placebo [C09412, C18320, C24011].",
-            stillOpen: "Whether specific NF1 cognitive subgroups or alternative Ras-pathway modulators show clinical benefit."
-          };
-        }
+
         return {
           isCurated: false,
+          topClaims: [],
+          claimFallbackHits: [],
+          expansions: aSearch.expansions,
+          bm25Score: null,
+          matchedTokens: [],
           verdict: "INSUFFICIENT",
           vClass: "v-insufficient",
           query: q.replace(/[^\w\s-]/g, "").split(/\s+/).slice(0, 6).join(" "),
           counterQuery: "null result OR no association OR negative control",
           claimsRead: 0,
           studies: 0,
-          statement: "No closely matching curated Assertion exists yet in the compiled NF1 corpus, or current accepted claims do not provide enough independent, controlled evidence to answer this question reliably.",
-          scope: "Checked against {{ASSERTION_COUNT}} curated Assertions and {{ACCEPTED_CLAIMS}} accepted claims ({{PAPERS_PCT}}% of estimated ~16,000 NF1 papers compiled so far).",
+          statement: "No closely matching curated Assertion or indexed primary Claim exists yet in the compiled NF1 corpus.",
+          scope: "Checked deterministically against {{ASSERTION_COUNT}} curated Assertions and " + (claimsData.length ? claimsData.length.toLocaleString() : "1,500") + " indexed primary claims ({{ACCEPTED_CLAIMS}} accepted total; {{PAPERS_PCT}}% of estimated ~16,000 NF1 papers).",
           argument: "Per Stan's rules, an honest INSUFFICIENT verdict is recorded rather than hallucinating an answer. Use the button below to submit this as an official [QUESTION] GitHub Issue so Stan and Agnes can synthesize it!",
           stillOpen: "Your question has been logged as a priority research gap! Click 'SUBMIT AS OFFICIAL [QUESTION] ISSUE' below to enter it directly into the live Assertion pipeline."
         };
@@ -943,9 +1309,10 @@ I'll log your question (with your optional credit) to inform future research, se
         spawnParticles(stan.x - 36, GROUND_Y - 40, "#ffcf48", 12);
 
         var res = buildStanAssertion(q);
+        renderEvidenceTray(res);
         bookStatus.textContent = res.isCurated
           ? ("STAN [MATCHED CURATED " + res.assertionId + "]")
-          : "STAN [TRANSCRIBING LIVE...]";
+          : (res.claimFallbackHits && res.claimFallbackHits.length ? "STAN [VAULT BM25 LEADS]" : "STAN [TRANSCRIBING LIVE...]");
         verdictBadge.textContent = "SEARCHING...";
         verdictBadge.className = "verdict-badge";
 

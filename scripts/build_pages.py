@@ -1365,14 +1365,40 @@ def collect_assertion_board_data(
     }
 
 
+def _trim_text(text: str, limit: int) -> str:
+    """Trim whitespace and truncate cleanly to at most limit characters."""
+    cleaned = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(cleaned) <= limit:
+        return cleaned
+    return cleaned[: limit - 3].rstrip() + "..."
+
+
 def collect_assertions_data(
     source_root: Path,
     repo_url: str,
 ) -> dict[str, object]:
     """Export all curated Assertions from assertions/accepted/*/*.json for client search."""
     verdict_order = ("established", "supported", "conflicting", "refuted", "insufficient")
+    role_priority = {"supports": 0, "contradicts": 1, "qualifies": 2, "context": 3}
     by_verdict: dict[str, int] = {v: 0 for v in verdict_order}
     items: list[dict[str, object]] = []
+    accepted_claims_dir = source_root / "claims" / "accepted"
+    claim_cache: dict[str, dict[str, object] | None] = {}
+
+    def _load_claim(cid: str) -> dict[str, object] | None:
+        if cid in claim_cache:
+            return claim_cache[cid]
+        cpath = accepted_claims_dir / f"{cid}.json"
+        if not cpath.is_file():
+            claim_cache[cid] = None
+            return None
+        try:
+            raw = json.loads(cpath.read_text(encoding="utf-8"))
+        except Exception:
+            claim_cache[cid] = None
+            return None
+        claim_cache[cid] = raw if isinstance(raw, dict) else None
+        return claim_cache[cid]
 
     acc_root = source_root / "assertions" / "accepted"
     if acc_root.is_dir():
@@ -1392,13 +1418,43 @@ def collect_assertions_data(
                 arg = data.get("argument") or []
                 claim_ids: list[str] = []
                 seen_cids: set[str] = set()
-                for entry in arg:
+                ordered_entries: list[tuple[int, int, str, str]] = []
+                for idx_e, entry in enumerate(arg):
                     if not isinstance(entry, dict):
                         continue
                     cid = str(entry.get("claim_id") or "").strip()
                     if cid and cid not in seen_cids:
                         seen_cids.add(cid)
                         claim_ids.append(cid)
+                        role = str(entry.get("role") or "supports").strip().lower()
+                        ordered_entries.append((role_priority.get(role, 4), idx_e, cid, role))
+
+                ordered_entries.sort(key=lambda t: (t[0], t[1]))
+                top_claims: list[dict[str, object]] = []
+                for _, _, cid, role in ordered_entries:
+                    if len(top_claims) >= 3:
+                        break
+                    cdata = _load_claim(cid)
+                    if not cdata:
+                        continue
+                    pmid = str(cdata.get("source_pmid") or "").replace("PMID:", "").strip()
+                    year = str(cdata.get("source_year") or "").strip()
+                    strength = int(cdata.get("evidence_strength") or 2)
+                    quote = _trim_text(str(cdata.get("source_quote") or ""), 240)
+                    if not quote:
+                        quote = _trim_text(str(cdata.get("claim_text") or ""), 240)
+                    top_claims.append(
+                        {
+                            "id": cid,
+                            "pmid": pmid,
+                            "year": year,
+                            "strength": strength,
+                            "role": role,
+                            "quote": quote,
+                            "url": f"{repo_url}/blob/main/claims/accepted/{cid}.json",
+                        }
+                    )
+
                 items.append(
                     {
                         "id": aid,
@@ -1409,6 +1465,7 @@ def collect_assertions_data(
                         "still_open": str(data.get("still_open") or "").strip(),
                         "independent_study_count": int(data.get("independent_study_count") or 0),
                         "claim_ids": claim_ids,
+                        "top_claims": top_claims,
                         "url": f"{repo_url}/blob/main/assertions/accepted/{verdict}/{fpath.name}",
                     }
                 )
@@ -1419,6 +1476,107 @@ def collect_assertions_data(
             "by_verdict": by_verdict,
         },
         "assertions": items,
+    }
+
+
+def collect_claims_index(
+    source_root: Path,
+    repo_url: str,
+    *,
+    max_claims: int = 1500,
+) -> dict[str, object]:
+    """Export a compact, diverse, deterministic index of accepted claims for client BM25 fallback."""
+    accepted_dir = source_root / "claims" / "accepted"
+    if not accepted_dir.is_dir():
+        return {"meta": {"indexed": 0, "total_accepted": 0}, "claims": []}
+
+    total_accepted = 0
+    best_by_pmid: dict[str, tuple[int, int, str, dict[str, object]]] = {}
+    extras_high: list[tuple[int, str, dict[str, object]]] = []
+
+    for fpath in sorted(accepted_dir.glob("C*.json")):
+        try:
+            data = json.loads(fpath.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(data, dict):
+            continue
+        total_accepted += 1
+
+        cid = str(data.get("claim_id") or fpath.stem).strip()
+        text = _trim_text(str(data.get("claim_text") or ""), 230)
+        if not text:
+            continue
+        quote = _trim_text(str(data.get("source_quote") or ""), 190)
+        pmid = str(data.get("source_pmid") or "").replace("PMID:", "").strip()
+        year = str(data.get("source_year") or "").strip()
+        strength = int(data.get("evidence_strength") or 2)
+        entry: dict[str, object] = {
+            "id": cid,
+            "text": text,
+            "quote": quote,
+            "pmid": pmid,
+            "year": year,
+            "strength": strength,
+            "url": f"{repo_url}/blob/main/claims/accepted/{fpath.name}",
+        }
+        has_quote = 1 if quote else 0
+        key = pmid or cid
+        prev = best_by_pmid.get(key)
+        if prev is None or (strength, has_quote) > (prev[0], prev[1]):
+            if prev is not None and prev[0] >= 4:
+                extras_high.append((prev[0], prev[2], prev[3]))
+            best_by_pmid[key] = (strength, has_quote, cid, entry)
+        elif strength >= 4:
+            extras_high.append((strength, cid, entry))
+
+    tier_high: list[tuple[int, str, dict[str, object]]] = []
+    tier_three: list[tuple[int, str, dict[str, object]]] = []
+    tier_low: list[tuple[int, str, dict[str, object]]] = []
+
+    for strength, _has_q, cid, entry in best_by_pmid.values():
+        if strength >= 4:
+            tier_high.append((strength, cid, entry))
+        elif strength == 3:
+            tier_three.append((strength, cid, entry))
+        else:
+            tier_low.append((strength, cid, entry))
+
+    tier_high.sort(key=lambda t: (-t[0], t[1]))
+    tier_three.sort(key=lambda t: t[1])
+    tier_low.sort(key=lambda t: (-t[0], t[1]))
+    extras_high.sort(key=lambda t: (-t[0], t[1]))
+
+    selected: list[dict[str, object]] = []
+    selected_ids: set[str] = set()
+
+    def _add_evenly(pool: list[tuple[int, str, dict[str, object]]], limit: int) -> None:
+        if limit <= 0 or not pool:
+            return
+        if len(pool) <= limit:
+            chosen = pool
+        else:
+            step = len(pool) / float(limit)
+            chosen = [pool[int(i * step)] for i in range(limit)]
+        for _st, cid, entry in chosen:
+            if cid not in selected_ids and len(selected) < max_claims:
+                selected_ids.add(cid)
+                selected.append(entry)
+
+    # 1. Prioritize unique-PMID claims with strength >= 4
+    _add_evenly(tier_high, max_claims)
+    # 2. Spread evenly across unique-PMID claims with strength == 3 for broad topic/era coverage
+    _add_evenly(tier_three, max_claims - len(selected))
+    # 3. Fill any remaining capacity with extra strength >= 4 claims, then strength <= 2
+    _add_evenly(extras_high, max_claims - len(selected))
+    _add_evenly(tier_low, max_claims - len(selected))
+
+    return {
+        "meta": {
+            "indexed": len(selected),
+            "total_accepted": total_accepted,
+        },
+        "claims": selected,
     }
 
 
@@ -1502,10 +1660,15 @@ def build_site(
         shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Export live curated Assertions JSON for client-side search (game.html & chat.html)
+    # Export live curated Assertions JSON + compact Accepted Claims fallback index (game.html & chat.html)
     assertions_data = collect_assertions_data(source_root, repo_url)
     (output_dir / "assertions_data.json").write_text(
         json.dumps(assertions_data, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    claims_index = collect_claims_index(source_root, repo_url)
+    (output_dir / "claims_index.json").write_text(
+        json.dumps(claims_index, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
     assertion_count_str = f"{assertions_data['meta']['total']:,}"

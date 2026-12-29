@@ -152,6 +152,136 @@
       text-decoration: none;
     }
 
+    /* Deterministic Zero-LLM & MCP Oracle Banner */
+    .det-banner {
+      margin-top: 12px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .det-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .mcp-callout-link {
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Transparent Deterministic Engine Chips */
+    .engine-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+    .syn-chip, .bm25-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .syn-chip {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+    .bm25-chip {
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    /* Cited Primary Evidence Quotes (<details>) */
+    .evidence-details {
+      margin-top: 4px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 8px;
+    }
+    .evidence-details summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    .quote-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quote-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .quote-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .role-pill, .strength-pill {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .strength-pill { color: #10b981; border-color: rgba(16, 185, 129, 0.4); }
+    .quote-body {
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Verified Primary Claim Fallback Cards */
+    .claim-card {
+      margin-top: 9px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .claim-text {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
     /* Chat Feed */
     .chat-main {
       flex: 1;
@@ -474,6 +604,11 @@
       </nav>
     </header>
 
+    <div class="det-banner" role="note" aria-label="Deterministic engine notice">
+      <span class="det-badge">⚙️ 100% Deterministic BM25 + NF1 Synonym Engine · Zero LLMs · Zero Hallucinations</span>
+      <span>Want a live AI chat over all {{CLAIM_COUNT}} claims? <a class="mcp-callout-link" href="nerd.html#querying-the-graph-mcp-oracle">Connect our read-only MCP Oracle →</a></span>
+    </div>
+
     <main class="chat-main">
       <section class="starter-strip" aria-label="Starter NF1 questions">
         <div class="starter-label">Try a scientific NF1 question ({{CLAIM_COUNT}} accepted claims compiled)</div>
@@ -495,9 +630,9 @@
 
       <section id="messages" class="messages" aria-live="polite">
         <div class="msg-row bot">
-          <div class="msg-meta">nf1-swarm · Assertion Search</div>
+          <div class="msg-meta">nf1-swarm · Deterministic BM25 Search</div>
           <div class="bubble">
-            Ask a specific question about Neurofibromatosis type 1 (NF1). I search our live curated Assertions (<strong id="welcomeCount">{{ASSERTION_COUNT}}</strong> accepted by Agnes from primary literature claims) and show the verdict, scope, independent study count, and GitHub provenance. If your question isn't answered yet, you can submit it in one click as an official <code>[QUESTION]</code> GitHub Issue for Stan and Agnes.
+            Ask a specific question about Neurofibromatosis type 1 (NF1). This browser interface runs a <strong>100% deterministic BM25 + NF1-synonym engine</strong> (zero LLMs, zero hallucinations) over our live curated Assertions (<strong id="welcomeCount">{{ASSERTION_COUNT}}</strong> accepted by Agnes) and a compact fallback index of verified primary Claims (<strong id="claimIndexCount">1,500</strong> indexed from {{CLAIM_COUNT}} accepted). Want a live LLM conversation over the full knowledge graph? <a href="nerd.html#querying-the-graph-mcp-oracle">Connect our read-only MCP Oracle →</a>
           </div>
         </div>
       </section>
@@ -533,6 +668,7 @@
       var creditCreds = document.getElementById("creditCreds");
       var assertionCountText = document.getElementById("assertionCountText");
       var welcomeCount = document.getElementById("welcomeCount");
+      var claimIndexCount = document.getElementById("claimIndexCount");
       var themeToggle = document.getElementById("themeToggle");
 
       // Theme toggle (calm slate dark/light)
@@ -549,13 +685,280 @@
         applyTheme(cur === "dark" ? "light" : "dark");
       });
 
-      // Load curated Assertions JSON
+      // ============================================================
+      // 100% DETERMINISTIC BM25 + NF1 SYNONYM RETRIEVAL ENGINE
+      // ============================================================
+      var STOP_WORDS = {
+        a:1, an:1, and:1, are:1, as:1, at:1, be:1, by:1, can:1, do:1, does:1,
+        for:1, from:1, has:1, have:1, how:1, in:1, is:1, it:1, of:1, on:1,
+        or:1, that:1, the:1, their:1, this:1, to:1, was:1, were:1, what:1,
+        when:1, where:1, whether:1, which:1, who:1, why:1, with:1, nf1:1,
+        patients:1, patient:1, neurofibromatosis:1, type:1, humans:1, human:1,
+        people:1, person:1, individuals:1, clinical:1, study:1, studies:1,
+        cause:1, causes:1, effect:1, effects:1, treat:1, treatment:1
+      };
+
+      var NF1_SYNONYMS = [
+        ["pnf", "pn", "plexiform neurofibroma", "plexiform neurofibromas"],
+        ["cnf", "cutaneous neurofibroma", "cutaneous neurofibromas", "dermal neurofibroma"],
+        ["opg", "ophg", "optic pathway glioma", "optic glioma", "optic nerve glioma"],
+        ["mpnst", "malignant peripheral nerve sheath tumor", "malignant peripheral nerve sheath tumors", "neurofibrosarcoma"],
+        ["annubp", "atypical neurofibromatous neoplasm", "atypical neurofibroma"],
+        ["calm", "calms", "cafe-au-lait macule", "cafe-au-lait macules", "cafe-au-lait spot", "cafe au lait"],
+        ["meki", "mek", "mek1", "mek2", "selumetinib", "mirdametinib", "trametinib", "binimetinib"],
+        ["ubo", "ubos", "fasi", "unidentified bright object", "focal areas of signal intensity"],
+        ["cpt", "congenital pseudarthrosis of the tibia", "tibial pseudarthrosis", "pseudarthrosis"],
+        ["hgg", "high-grade glioma", "high grade glioma", "glioblastoma"],
+        ["lgg", "low-grade glioma", "low grade glioma", "pilocytic astrocytoma"],
+        ["ev", "evs", "extracellular vesicle", "extracellular vesicles", "exosome"],
+        ["legius", "spred1"],
+        ["wb-mri", "wbmri", "whole-body mri", "whole body mri"],
+        ["gist", "gastrointestinal stromal tumor", "gastrointestinal stromal tumors"],
+        ["neurofibromin", "ras-gap", "rasgap", "gap-related domain"],
+        ["pain", "analgesic", "opioid", "neuropathic pain"],
+        ["scoliosis", "spinal deformity", "dystrophic scoliosis"],
+        ["statin", "statins", "lovastatin", "simvastatin"],
+        ["cognition", "cognitive", "learning", "attention", "adhd", "visuospatial"],
+        ["pediatric", "children", "child", "childhood", "adolescent", "kids"],
+        ["prc2", "suz12", "eed", "h3k27me3"],
+        ["pheochromocytoma", "pheo", "paraganglioma"],
+        ["lisch", "lisch nodule", "lisch nodules", "iris hamartoma"]
+      ];
+
+      function normalizeText(text) {
+        return (text || "")
+          .toLowerCase()
+          .replace(/[éèêë]/g, "e")
+          .replace(/[áàâä]/g, "a")
+          .replace(/[^a-z0-9-]+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function normalizeToken(tok) {
+        if (tok.length > 4 && tok.slice(-1) === "s" && tok.slice(-2) !== "ss" && tok.slice(-2) !== "us" && tok.slice(-2) !== "is") {
+          return tok.slice(0, -1);
+        }
+        return tok;
+      }
+
+      function tokenize(text) {
+        var norm = normalizeText(text);
+        if (!norm) return [];
+        var raw = norm.split(" ");
+        var out = [];
+        for (var i = 0; i < raw.length; i++) {
+          var w = raw[i].replace(/^-+|-+$/g, "");
+          if (w.length < 2 || STOP_WORDS[w]) continue;
+          var stem = normalizeToken(w);
+          if (stem.length >= 2 && !STOP_WORDS[stem]) {
+            out.push(stem);
+          }
+        }
+        return out;
+      }
+
+      function escapeRegex(s) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function expandQuery(query) {
+        var normQ = normalizeText(query);
+        var rawTokens = tokenize(query);
+        var termWeights = {};
+        var originalSet = {};
+        for (var i = 0; i < rawTokens.length; i++) {
+          termWeights[rawTokens[i]] = 1.0;
+          originalSet[rawTokens[i]] = true;
+        }
+
+        var expansions = [];
+        var seenExp = {};
+        for (var g = 0; g < NF1_SYNONYMS.length; g++) {
+          var group = NF1_SYNONYMS[g];
+          var matchedTerm = null;
+          for (var t = 0; t < group.length; t++) {
+            var candidate = group[t];
+            var re = new RegExp("(^|\\s)" + escapeRegex(candidate) + "($|\\s)", "i");
+            if (re.test(normQ)) {
+              matchedTerm = candidate;
+              break;
+            }
+          }
+          if (!matchedTerm) continue;
+
+          // Pick canonical readable target for transparent expansion chip
+          var displayTarget = null;
+          for (var k = 0; k < group.length; k++) {
+            if (group[k] !== matchedTerm && group[k].length > matchedTerm.length) {
+              displayTarget = group[k];
+              break;
+            }
+          }
+          if (!displayTarget) {
+            for (var k2 = 0; k2 < group.length; k2++) {
+              if (group[k2] !== matchedTerm) {
+                displayTarget = group[k2];
+                break;
+              }
+            }
+          }
+          if (displayTarget) {
+            var expKey = matchedTerm + "->" + displayTarget;
+            if (!seenExp[expKey]) {
+              seenExp[expKey] = true;
+              expansions.push({ from: matchedTerm, to: displayTarget });
+            }
+          }
+
+          for (var m = 0; m < group.length; m++) {
+            var synToks = tokenize(group[m]);
+            for (var s = 0; s < synToks.length; s++) {
+              var st = synToks[s];
+              if (!termWeights[st]) {
+                termWeights[st] = 0.65;
+              }
+            }
+          }
+        }
+
+        var terms = [];
+        var keys = Object.keys(termWeights);
+        for (var u = 0; u < keys.length; u++) {
+          terms.push({
+            tok: keys[u],
+            weight: termWeights[keys[u]],
+            isExpanded: !originalSet[keys[u]]
+          });
+        }
+        return { terms: terms, originalCount: Object.keys(originalSet).length, expansions: expansions };
+      }
+
+      function buildBM25Index(docs, fields) {
+        var N = docs.length;
+        var df = {};
+        var fieldAvgDl = {};
+        var docEntries = [];
+
+        for (var f = 0; f < fields.length; f++) {
+          fieldAvgDl[fields[f].name] = 0;
+        }
+
+        for (var i = 0; i < N; i++) {
+          var doc = docs[i];
+          var docFields = {};
+          var seenInDoc = {};
+          for (var f2 = 0; f2 < fields.length; f2++) {
+            var fname = fields[f2].name;
+            var toks = tokenize(doc[fname] || "");
+            var tf = {};
+            for (var j = 0; j < toks.length; j++) {
+              var tok = toks[j];
+              tf[tok] = (tf[tok] || 0) + 1;
+              seenInDoc[tok] = true;
+            }
+            docFields[fname] = { tf: tf, dl: toks.length };
+            fieldAvgDl[fname] += toks.length;
+          }
+          var docTerms = Object.keys(seenInDoc);
+          for (var d = 0; d < docTerms.length; d++) {
+            var dt = docTerms[d];
+            df[dt] = (df[dt] || 0) + 1;
+          }
+          docEntries.push({ doc: doc, fields: docFields });
+        }
+
+        for (var f3 = 0; f3 < fields.length; f3++) {
+          var fn = fields[f3].name;
+          fieldAvgDl[fn] = N > 0 ? Math.max(1, fieldAvgDl[fn] / N) : 1;
+        }
+
+        var idf = {};
+        var allTerms = Object.keys(df);
+        for (var t = 0; t < allTerms.length; t++) {
+          var term = allTerms[t];
+          idf[term] = Math.log((N - df[term] + 0.5) / (df[term] + 0.5) + 1);
+        }
+
+        return { N: N, fields: fields, fieldAvgDl: fieldAvgDl, idf: idf, entries: docEntries };
+      }
+
+      function searchBM25(index, query, opts) {
+        var expanded = expandQuery(query);
+        if (!index || !index.N || !expanded.terms.length) {
+          return { results: [], expansions: expanded.expansions };
+        }
+        var k1 = 1.2;
+        var b = 0.75;
+        var minScore = (opts && opts.minScore) || 3.5;
+        var topK = (opts && opts.topK) || 3;
+        var scored = [];
+
+        for (var i = 0; i < index.entries.length; i++) {
+          var entry = index.entries[i];
+          var totalScore = 0;
+          var directHits = 0;
+          var totalHits = 0;
+          var matchedInfo = [];
+
+          for (var q = 0; q < expanded.terms.length; q++) {
+            var qt = expanded.terms[q];
+            var termIdf = index.idf[qt.tok];
+            if (!termIdf) continue;
+
+            var termScore = 0;
+            for (var f = 0; f < index.fields.length; f++) {
+              var fSpec = index.fields[f];
+              var fData = entry.fields[fSpec.name];
+              var tf = fData.tf[qt.tok] || 0;
+              if (tf <= 0) continue;
+              var avgdl = index.fieldAvgDl[fSpec.name];
+              var denom = tf + k1 * (1 - b + b * (fData.dl / avgdl));
+              termScore += fSpec.weight * termIdf * ((tf * (k1 + 1)) / denom);
+            }
+
+            if (termScore > 0) {
+              var weighted = termScore * qt.weight;
+              totalScore += weighted;
+              totalHits++;
+              if (!qt.isExpanded) directHits++;
+              matchedInfo.push({ tok: qt.tok, score: weighted });
+            }
+          }
+
+          var minRequiredHits = expanded.originalCount >= 2 ? 2 : 1;
+          if (totalHits >= minRequiredHits && totalScore >= minScore) {
+            matchedInfo.sort(function (x, y) { return y.score - x.score; });
+            scored.push({
+              doc: entry.doc,
+              score: totalScore,
+              directHits: directHits,
+              matched: matchedInfo.slice(0, 5).map(function (m) { return m.tok; })
+            });
+          }
+        }
+
+        scored.sort(function (x, y) { return y.score - x.score; });
+        return { results: scored.slice(0, topK), expansions: expanded.expansions };
+      }
+
+      // Load curated Assertions JSON + compact Accepted Claims fallback index
       var assertions = [];
+      var assertionIndex = null;
+      var claimsData = [];
+      var claimsIndex = null;
+      var claimsTotalAccepted = 0;
+
       fetch("assertions_data.json")
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (data && Array.isArray(data.assertions)) {
             assertions = data.assertions;
+            assertionIndex = buildBM25Index(assertions, [
+              { name: "question", weight: 3.0 },
+              { name: "statement", weight: 1.6 },
+              { name: "scope", weight: 0.7 }
+            ]);
             var total = (data.meta && typeof data.meta.total === "number") ? data.meta.total : assertions.length;
             assertionCountText.textContent = total.toLocaleString() + " curated Assertions";
             welcomeCount.textContent = total.toLocaleString();
@@ -563,59 +966,22 @@
         })
         .catch(function () {});
 
-      var STOP_WORDS = {
-        a:1, an:1, and:1, are:1, as:1, at:1, be:1, by:1, can:1, do:1, does:1,
-        for:1, from:1, has:1, have:1, how:1, in:1, is:1, it:1, of:1, on:1,
-        or:1, that:1, the:1, their:1, this:1, to:1, was:1, were:1, what:1,
-        when:1, where:1, whether:1, which:1, who:1, why:1, with:1, nf1:1,
-        patients:1, patient:1, neurofibromatosis:1, type:1, humans:1, human:1
-      };
-
-      function tokenize(text) {
-        return (text || "")
-          .toLowerCase()
-          .replace(/[^a-z0-9-]+/g, " ")
-          .split(/\s+/)
-          .filter(function (w) { return w.length >= 2 && !STOP_WORDS[w]; });
-      }
-
-      function searchAssertions(query) {
-        var qTokens = tokenize(query);
-        if (!qTokens.length || !assertions.length) return [];
-        var seen = {};
-        var uniqueQ = [];
-        qTokens.forEach(function (t) {
-          if (!seen[t]) { seen[t] = true; uniqueQ.push(t); }
-        });
-
-        var scored = [];
-        for (var i = 0; i < assertions.length; i++) {
-          var a = assertions[i];
-          var aQ = (a.question || "").toLowerCase();
-          var aS = (a.statement || "").toLowerCase();
-          var aSc = (a.scope || "").toLowerCase();
-          var hits = 0;
-          var score = 0;
-          for (var j = 0; j < uniqueQ.length; j++) {
-            var tok = uniqueQ[j];
-            var inQ = aQ.indexOf(tok) !== -1;
-            var inS = aS.indexOf(tok) !== -1;
-            var inSc = aSc.indexOf(tok) !== -1;
-            if (inQ || inS || inSc) {
-              hits++;
-              score += (inQ ? 3.2 : 0) + (inS ? 1.8 : 0) + (inSc ? 0.6 : 0);
-              if (tok.length >= 6) score += 0.6;
+      fetch("claims_index.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.claims)) {
+            claimsData = data.claims;
+            claimsTotalAccepted = (data.meta && data.meta.total_accepted) ? data.meta.total_accepted : claimsData.length;
+            claimsIndex = buildBM25Index(claimsData, [
+              { name: "text", weight: 2.4 },
+              { name: "quote", weight: 1.2 }
+            ]);
+            if (claimIndexCount) {
+              claimIndexCount.textContent = claimsData.length.toLocaleString();
             }
           }
-          var coverage = hits / uniqueQ.length;
-          var total = score * (0.5 + coverage);
-          if (hits >= Math.min(2, uniqueQ.length) && total >= 4.2) {
-            scored.push({ assertion: a, score: total });
-          }
-        }
-        scored.sort(function (x, y) { return y.score - x.score; });
-        return scored.slice(0, 3).map(function (s) { return s.assertion; });
-      }
+        })
+        .catch(function () {});
 
       function buildIssueUrl(question, topMatch) {
         var nameVal = (creditName.value || "").trim();
@@ -646,7 +1012,60 @@
         return node;
       }
 
-      function renderAssertionCard(a) {
+      function renderEngineChips(expansions, topHit) {
+        if ((!expansions || !expansions.length) && !topHit) return null;
+        var wrap = el("div", "engine-chips");
+        if (expansions && expansions.length) {
+          var parts = expansions.slice(0, 3).map(function (e) { return e.from + " → " + e.to; });
+          wrap.appendChild(el("span", "syn-chip", "🔍 Expanded: " + parts.join(" · ")));
+        }
+        if (topHit) {
+          var scoreStr = topHit.score.toFixed(1);
+          var matchedStr = (topHit.matched && topHit.matched.length) ? topHit.matched.join(", ") : "—";
+          wrap.appendChild(el("span", "bm25-chip", "⚙️ BM25 " + scoreStr + " · matched: " + matchedStr));
+        }
+        return wrap;
+      }
+
+      function renderCitedEvidenceDetails(topClaims) {
+        if (!Array.isArray(topClaims) || !topClaims.length) return null;
+        var details = document.createElement("details");
+        details.className = "evidence-details";
+        details.appendChild(el("summary", "", "📜 Cited Primary Evidence (" + topClaims.length + (topClaims.length === 1 ? " quote)" : " quotes)")));
+        var list = el("div", "quote-list");
+        for (var i = 0; i < topClaims.length; i++) {
+          var c = topClaims[i];
+          var item = el("div", "quote-item");
+          var meta = el("div", "quote-meta");
+
+          var cidLink = el("a", "", c.id);
+          cidLink.href = c.url;
+          cidLink.target = "_blank";
+          cidLink.rel = "noopener noreferrer";
+          meta.appendChild(cidLink);
+
+          if (c.role) meta.appendChild(el("span", "role-pill", c.role));
+          if (c.strength) meta.appendChild(el("span", "strength-pill", "S" + c.strength));
+          if (c.year) meta.appendChild(el("span", "", c.year));
+          if (c.pmid) {
+            var pmidLink = el("a", "", "PMID:" + c.pmid + " ↗");
+            pmidLink.href = "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(c.pmid) + "/";
+            pmidLink.target = "_blank";
+            pmidLink.rel = "noopener noreferrer";
+            meta.appendChild(pmidLink);
+          }
+          item.appendChild(meta);
+          if (c.quote) {
+            item.appendChild(el("div", "quote-body", "“" + c.quote + "”"));
+          }
+          list.appendChild(item);
+        }
+        details.appendChild(list);
+        return details;
+      }
+
+      function renderAssertionCard(hit) {
+        var a = hit.doc;
         var card = el("div", "assertion-card");
 
         var head = el("div", "assertion-head");
@@ -679,12 +1098,51 @@
           card.appendChild(openEl);
         }
 
+        var citedEl = renderCitedEvidenceDetails(a.top_claims);
+        if (citedEl) card.appendChild(citedEl);
+
         var links = el("div", "assertion-links");
         var ghLink = el("a", "", "View curated Assertion " + a.id + " on GitHub ↗");
         ghLink.href = a.url;
         ghLink.target = "_blank";
         ghLink.rel = "noopener noreferrer";
         links.appendChild(ghLink);
+        card.appendChild(links);
+
+        return card;
+      }
+
+      function renderClaimFallbackCard(hit) {
+        var c = hit.doc;
+        var card = el("div", "claim-card");
+
+        var head = el("div", "assertion-head");
+        var idGroup = el("div", "assertion-id-group");
+        idGroup.appendChild(el("span", "assertion-id", c.id));
+        idGroup.appendChild(el("span", "strength-pill", "Strength S" + (c.strength || 2)));
+        if (c.year) idGroup.appendChild(el("span", "assertion-stats", c.year));
+        head.appendChild(idGroup);
+        head.appendChild(el("span", "bm25-chip", "⚙️ BM25 " + hit.score.toFixed(1) + " · " + hit.matched.slice(0, 3).join(", ")));
+        card.appendChild(head);
+
+        card.appendChild(el("div", "claim-text", c.text || ""));
+        if (c.quote) {
+          card.appendChild(el("div", "quote-body", "“" + c.quote + "”"));
+        }
+
+        var links = el("div", "assertion-links");
+        var ghLink = el("a", "", "View Claim " + c.id + " on GitHub ↗");
+        ghLink.href = c.url;
+        ghLink.target = "_blank";
+        ghLink.rel = "noopener noreferrer";
+        links.appendChild(ghLink);
+        if (c.pmid) {
+          var pmidLink = el("a", "", "PubMed PMID:" + c.pmid + " ↗");
+          pmidLink.href = "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(c.pmid) + "/";
+          pmidLink.target = "_blank";
+          pmidLink.rel = "noopener noreferrer";
+          links.appendChild(pmidLink);
+        }
         card.appendChild(links);
 
         return card;
@@ -699,25 +1157,37 @@
       }
 
       function appendBotResponse(question) {
-        var matches = searchAssertions(question);
-        var topMatch = matches.length ? matches[0] : null;
+        var aSearch = searchBM25(assertionIndex, question, { minScore: 5.5, topK: 3 });
+        var topHit = aSearch.results.length ? aSearch.results[0] : null;
+        var topMatch = topHit ? topHit.doc : null;
+        var cSearch = (!topHit && claimsIndex)
+          ? searchBM25(claimsIndex, question, { minScore: 6.5, topK: 3 })
+          : { results: [], expansions: aSearch.expansions };
 
         var row = el("div", "msg-row bot");
-        row.appendChild(el("div", "msg-meta", topMatch ? ("nf1-swarm · Matched " + topMatch.id) : "nf1-swarm · No close curated match yet"));
+        var metaLabel = topMatch
+          ? ("nf1-swarm · Matched " + topMatch.id + " (BM25 " + topHit.score.toFixed(1) + ")")
+          : (cSearch.results.length
+            ? ("nf1-swarm · Primary Claims Vault Fallback (" + cSearch.results.length + " hits)")
+            : "nf1-swarm · No close deterministic match yet");
+        row.appendChild(el("div", "msg-meta", metaLabel));
 
         var bubble = el("div", "bubble");
-        if (topMatch) {
-          bubble.appendChild(el("p", "", "Closest curated Assertion in our Agnes-accepted corpus:"));
-          bubble.appendChild(renderAssertionCard(topMatch));
+        var chips = renderEngineChips(aSearch.expansions, topHit || (cSearch.results.length ? cSearch.results[0] : null));
+        if (chips) bubble.appendChild(chips);
 
-          if (matches.length > 1) {
+        if (topHit) {
+          bubble.appendChild(el("p", "", "Closest curated Assertion in our Agnes-accepted corpus:"));
+          bubble.appendChild(renderAssertionCard(topHit));
+
+          if (aSearch.results.length > 1) {
             var rel = el("div", "related-list");
             rel.appendChild(el("strong", "", "Related curated Assertions:"));
             var ul = document.createElement("ul");
-            for (var i = 1; i < matches.length; i++) {
-              var m = matches[i];
+            for (var i = 1; i < aSearch.results.length; i++) {
+              var m = aSearch.results[i].doc;
               var li = document.createElement("li");
-              var link = el("a", "", m.id + " [" + String(m.verdict || "").toUpperCase() + "] — " + m.question);
+              var link = el("a", "", m.id + " [" + String(m.verdict || "").toUpperCase() + "] (BM25 " + aSearch.results[i].score.toFixed(1) + ") — " + m.question);
               link.href = m.url;
               link.target = "_blank";
               link.rel = "noopener noreferrer";
@@ -727,12 +1197,23 @@
             rel.appendChild(ul);
             bubble.appendChild(rel);
           }
+        } else if (cSearch.results.length) {
+          bubble.appendChild(
+            el(
+              "p",
+              "",
+              "No curated Assertion yet — our deterministic BM25 index pulled " + cSearch.results.length + " verified primary " + (cSearch.results.length === 1 ? "Claim" : "Claims") + " from the vault (searching " + claimsData.length.toLocaleString() + " indexed high-strength claims out of " + claimsTotalAccepted.toLocaleString() + " accepted)!"
+            )
+          );
+          for (var j = 0; j < cSearch.results.length; j++) {
+            bubble.appendChild(renderClaimFallbackCard(cSearch.results[j]));
+          }
         } else {
           bubble.appendChild(
             el(
               "p",
               "",
-              "No closely matching curated Assertion was found across our " + assertions.length.toLocaleString() + " accepted Assertions yet. Rather than guessing, you can submit this question directly to the nf1-swarm Assertion pipeline (Stan → Agnes)."
+              "No closely matching curated Assertion or indexed primary Claim was found deterministically. Zero hallucinations here — submit this question to commission Stan → Agnes, or connect our read-only MCP Oracle for live AI search over all " + (claimsTotalAccepted ? claimsTotalAccepted.toLocaleString() : "{{CLAIM_COUNT}}") + " accepted claims."
             )
           );
         }
@@ -745,7 +1226,7 @@
             "issue-cta-note",
             topMatch
               ? "Want a fresh synthesis or follow-up angle on this question?"
-              : "Queue this question for Stan's next Assertion synthesis wave:"
+              : "Commission Stan → Agnes to synthesize an official Assertion:"
           )
         );
         var issueLink = el("a", "issue-cta-btn", "📥 Submit as official [QUESTION] GitHub Issue →");

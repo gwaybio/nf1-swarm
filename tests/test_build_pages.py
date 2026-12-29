@@ -89,13 +89,19 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "}}" not in game_html
     assert 'href="./"' in game_html
     assert 'href="chat.html"' in game_html
+    assert 'href="nerd.html#querying-the-graph-mcp-oracle"' in game_html
     assert 'fetch("assertions_data.json")' in game_html
+    assert 'fetch("claims_index.json")' in game_html
+    assert "REDSTONE BM25 BRAIN · ZERO LLM" in game_html
+    assert "NF1_SYNONYMS" in game_html
+    assert "buildBM25Index" in game_html
+    assert "Cited Primary Evidence" in game_html
     assert "template=question.yml" in game_html
     assert 'id="creditName"' in game_html
     assert 'id="creditCreds"' in game_html
     assert "Thank you for your service" in game_html
 
-    # Curated Assertions JSON export (assertions_data.json) + Boring Chat (chat.html) checks
+    # Curated Assertions JSON export (assertions_data.json) + Accepted Claims fallback index (claims_index.json) + Boring Chat (chat.html) checks
     assertions_data_path = out / "assertions_data.json"
     assert assertions_data_path.is_file()
     adata = _json.loads(assertions_data_path.read_text(encoding="utf-8"))
@@ -113,6 +119,7 @@ def test_build_site_from_repo_readme(tmp_path: Path):
         "still_open",
         "independent_study_count",
         "claim_ids",
+        "top_claims",
         "url",
     ):
         assert key in sample_a
@@ -120,6 +127,27 @@ def test_build_site_from_repo_readme(tmp_path: Path):
         f"https://github.com/gwaybio/nf1-swarm/blob/main/assertions/accepted/"
         f"{sample_a['verdict']}/{sample_a['id']}.json"
     )
+    # Verify real cited primary claims with quotes & PMIDs are attached to assertions
+    assertions_with_top = [a for a in adata["assertions"] if a.get("top_claims")]
+    assert len(assertions_with_top) > 0
+    sample_tc = assertions_with_top[0]["top_claims"][0]
+    for tc_key in ("id", "pmid", "year", "strength", "role", "quote", "url"):
+        assert tc_key in sample_tc
+    assert len(sample_tc["quote"]) > 0
+    assert sample_tc["id"].startswith("C")
+    assert any(tc.get("pmid") for a in assertions_with_top for tc in a["top_claims"])
+
+    claims_index_path = out / "claims_index.json"
+    assert claims_index_path.is_file()
+    cdata = _json.loads(claims_index_path.read_text(encoding="utf-8"))
+    assert "meta" in cdata and "claims" in cdata
+    assert cdata["meta"]["indexed"] == len(cdata["claims"])
+    assert cdata["meta"]["indexed"] >= 100
+    assert cdata["meta"]["total_accepted"] >= cdata["meta"]["indexed"]
+    sample_c = cdata["claims"][0]
+    for c_key in ("id", "text", "quote", "pmid", "year", "strength", "url"):
+        assert c_key in sample_c
+    assert sample_c["id"].startswith("C")
 
     chat_path = out / "chat.html"
     assert chat_path.is_file()
@@ -131,7 +159,14 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert 'href="game.html"' in chat_html
     assert 'href="graph.html"' in chat_html
     assert 'href="nerd.html"' in chat_html
+    assert 'href="nerd.html#querying-the-graph-mcp-oracle"' in chat_html
     assert 'fetch("assertions_data.json")' in chat_html
+    assert 'fetch("claims_index.json")' in chat_html
+    assert "100% Deterministic BM25 + NF1 Synonym Engine" in chat_html
+    assert "Zero LLMs" in chat_html
+    assert "NF1_SYNONYMS" in chat_html
+    assert "buildBM25Index" in chat_html
+    assert "Cited Primary Evidence" in chat_html
     assert "template=question.yml" in chat_html
     assert "Just the science. No Minecraft, no chiptune." in chat_html
 
