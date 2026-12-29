@@ -13,8 +13,26 @@
   "source_year": 2019,
   "source_date": "2019-09-12",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002542",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "spinal cord glioma",
+    "object_id": "MONDO:0002542",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -22,13 +40,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "spinal cord",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002240",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -36,12 +54,17 @@
   "assay_id": null,
   "variant": null,
   "source_quote": "Accompanying alterations in the 11 histone H3 mutant tumors included inactivating TP53 mutations (5) or truncating mutations in exon 6 of PPM1D (5) that were mutually exclusive (Fig. 1a). Two tumors harbored focal PDGFRA amplification, while two others had hotspot missense mutations in the kinase domain of FGFR1 (Supplementary Table 5 [Online Resource 1]). Four tumors harbored inactivating mutations in NF1, another had focal RRAS2 amplification, and another had an activating PTPN11 mutation.",
-  "notes": "Cohort of 13 patients (10 male, 3 female, ages 4-71 years) with intramedullary spinal cord diffuse gliomas (8 thoracic, 4 cervical, 1 lumbar; 4 diffuse astrocytoma, 4 anaplastic astrocytoma, 5 glioblastoma) profiled by \"Targeted next-generation sequencing was performed on the 13 tumors using the UCSF500 Cancer Panel\" (Paragraph 3). Among the 11 histone H3-mutant tumors (9 H3F3A p.K27M, 2 H3F3A p.G34W including 1 in cis with H3F3A p.K27M, and 1 H3F3B p.K27I), 4 harbored inactivating NF1 mutations. Specific NF1 variant details and per-case H3 subtype co-occurrence reside in Fig. 1a and Supplementary Tables 1-5 (Online Resource 1), which are not present in the extracted text.",
+  "notes": "Cohort of 13 patients (10 male, 3 female, ages 4-71 years) with intramedullary spinal cord diffuse gliomas (8 thoracic, 4 cervical, 1 lumbar; 4 diffuse astrocytoma, 4 anaplastic astrocytoma, 5 glioblastoma) profiled by \"Targeted next-generation sequencing was performed on the 13 tumors using the UCSF500 Cancer Panel\" (Paragraph 3). Among the 11 histone H3-mutant tumors (9 H3F3A p.K27M, 2 H3F3A p.G34W including 1 in cis with H3F3A p.K27M, and 1 H3F3B p.K27I), 4 harbored inactivating NF1 mutations. Specific NF1 variant details and per-case H3 subtype co-occurrence reside in Fig. 1a and Supplementary Tables 1-5 (Online Resource 1), which are not present in the extracted text. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28) and identifier_lookups.py: NF1=NCBIGene:4763 (Gene), spinal cord diffuse glioma mapped to MONDO:0002542 (spinal cord glioma, Disease; no narrower MONDO term for spinal cord diffuse glioma), organism=NCBITaxon:9606 (Homo sapiens), tissue=UBERON:0002240 (spinal cord), evidence_type=ECO:0000180 (clinical study evidence); assay_id left null (panel-specific UCSF500 NGS). RTX-KG2 check (NCBIGene:4763 -> MONDO:0002542): 0 existing edges.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ]
 }
