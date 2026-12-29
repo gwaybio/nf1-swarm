@@ -8,11 +8,44 @@
   "source_date": "2020-01-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5290",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PIK3CA",
+    "subject_id": "NCBIGene:5290",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,15 +53,20 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype_id": null,
   "assay_id": null,
   "variant": null,
@@ -43,5 +81,5 @@
   "construct": "PBCAG-PIK3CA (E545K, H1047R, R88Q, or C420R)",
   "assay": "in utero electroporation (IUE) complementation survival and histology assay",
   "source_quote": "This analysis demonstrated that established hotspots (E545K and H1047R) are enriched along with other variants (R88Q and C420R) that have not been characterized in glioma (Fig. 1c). To confirm driver function of these variants, we individually expressed them in the 2xCr model, finding that they all complement loss of PTEN and drive tumorigenesis, while also pathologically resembling GBM (Fig. 1d, Extended Data Figs. 1a\u2013b, 3, Extended Data Table).",
-  "notes": "Extended Data Table median survival in 2xCr CD-1 IGS mice: C420R 44d (n=20), H1047R 59d (n=30), E545K 63d (n=32), R88Q 103d (n=21) vs WT-PIK3CA 150d (n=29, log-rank p<=1.61E-06) and 2xCr; Cherry 203d (n=28)."
+  "notes": "Extended Data Table median survival in 2xCr CD-1 IGS mice: C420R 44d (n=20), H1047R 59d (n=30), E545K 63d (n=32), R88Q 103d (n=21) vs WT-PIK3CA 150d (n=29, log-rank p<=1.61E-06) and 2xCr; Cherry 203d (n=28). [Otto 2026-12-28] Grounded via SRI Name Resolver & Node Normalizer (2026-12-28): PIK3CA (NCBIGene:5290) GENE_ASSOCIATED_WITH_CONDITION glioblastoma (MONDO:0018177) (covers 4 PIK3CA variants E545K, H1047R, R88Q, C420R); background genes NF1 (NCBIGene:4763), TP53 (NCBIGene:7157), PTEN (NCBIGene:5728); context: NCBITaxon:10090, UBERON:0000955 (cell_type_id null per DESIGN.md A5). RTX-KG2 check: 0 edges returned for NCBIGene:5290|MONDO:0018177."
 }
