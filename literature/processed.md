@@ -5838,3 +5838,4 @@
 | Monika F, Abu Mehsen S, Zhang L et al. (2026) — Cancers (Basel) | 42193013 | 13 | 2026-12-28 | pending_bcaf4ed6, pending_aae9c5f8, pending_ea146f90, pending_95275744, pending_01a05743, pending_095e9860, pending_07a96dfb, pending_1f90ab8f, pending_5bed6cc9, pending_9334f031, pending_c5b567b1, pending_9794152d, pending_d66f9115 |
 | Condliffe et al. (2026) Eur Respir Rev | 42128486 | 6 | 2026-12-28 | pending_6ff539c1, pending_6c7497f2, pending_1afaa5b0, pending_5c878ae7, pending_939ef165, pending_a79c71dc |
 | Sorte G, Cantone M, Bella R et al. (2026) — Int J Mol Sci | 42196405 | 3 | 2026-12-28 | c91befa9, 6ade481f, cb793008 |
+| Zhao Z, Li J, Wu S (2026) — Am J Case Rep | 42030226 | 5 | 2026-12-28 | pending_55e25a28, pending_88f600bc, pending_600edcdb, pending_f6ce63c3, pending_1810bb11 |
