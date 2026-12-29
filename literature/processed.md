@@ -5606,3 +5606,4 @@
 | Xie et al. (2018) | 30197486 | 11 | 2026-12-28 | b4915a36, f2044501, 1fe762fa, d25cb55c, 239cbe80, 8a6d0e71, ae75cd5a, f535e63c, f62cc0d2, bfbfaa58, cee284f9 |
 | Wang et al. (2018) | 30221688 | 2 | 2026-12-28 | 7cf517c1, c4ddce73 |
 | Liang X et al. (2018) | 30305115 | 1 | 2026-12-28 | b046d55b |
+| Duan et al. (2018) | 30283795 | 3 | 2026-12-28 | pending_11f3248f, pending_72ba6333, pending_c6715021 |
