@@ -13,8 +13,25 @@
   "source_date": "2024-09-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "breast cancer",
+    "object_id": "MONDO:0007254"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,12 +42,18 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast tumor tissue and plasma",
   "assay": "targeted 176-gene panel sequencing (CNVkit) and shallow whole-genome sequencing of cfDNA (ichorCNA)",
-  "notes": "Colombian breast cancer cohort (n=38 patients; 18 tumor-only and 20 tumor:cfDNA paired samples; National Cancer Institute of Colombia / Terry Fox National Tumor Bank). Methods (Detection of SCNA in tumor tissues and cfDNA): tumor SCNAs called with CNVkit from a 176-gene panel (xGen Pan-Cancer Hybridization Panel) and cfDNA SCNAs called with ichorCNA from sWGS (~2.9X mean depth); 'tumor suppressor genes with CN>2 were excluded and CN<2 were kept', so NF1 SCNAs represent copy number losses/deletions (Discussion: 'The most prevalent deletions occurred in key driver genes such as ... NF1 (46%)'). Twenty-one of 38 tumors (55.3%) and 6 of 20 cfDNA samples (30%) showed no SCNAs; overall SCNA events occurred in 63% of patients (24/38), and the 46% relative frequency reflects the combined cfDNA and tumor SCNA analysis (Fig 6, not machine-readable in full text)."
+  "notes": "Colombian breast cancer cohort (n=38 patients; 18 tumor-only and 20 tumor:cfDNA paired samples; National Cancer Institute of Colombia / Terry Fox National Tumor Bank). Methods (Detection of SCNA in tumor tissues and cfDNA): tumor SCNAs called with CNVkit from a 176-gene panel (xGen Pan-Cancer Hybridization Panel) and cfDNA SCNAs called with ichorCNA from sWGS (~2.9X mean depth); 'tumor suppressor genes with CN>2 were excluded and CN<2 were kept', so NF1 SCNAs represent copy number losses/deletions (Discussion: 'The most prevalent deletions occurred in key driver genes such as ... NF1 (46%)'). Twenty-one of 38 tumors (55.3%) and 6 of 20 cfDNA samples (30%) showed no SCNAs; overall SCNA events occurred in 63% of patients (24/38), and the 46% relative frequency reflects the combined cfDNA and tumor SCNA analysis (Fig 6, not machine-readable in full text). [Otto 2026-12-28]: Grounded via SRI Name Resolver + SRI Node Normalizer (batch_ground_lookup.py, 2026-12-28): NF1 -> NCBIGene:4763 (Gene), breast cancer -> MONDO:0007254 (Disease), organism human -> NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py. tissue_id and assay_id left null (composite breast tumor tissue + plasma and composite 176-gene panel + cfDNA sWGS). RTX-KG2 TRAPI check for NCBIGene:4763|MONDO:0007254 returned 0 direct edges."
 }
