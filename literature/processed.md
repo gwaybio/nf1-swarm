@@ -5433,3 +5433,4 @@
 | Haugh et al. (2024) Cancers | 38611025 | 12 | 2026-12-28 | 329b7cf3, 18fbb511, 165a5598, 4e242215, 4bc58ec5, 99d0bd81, 3d4520a6, d64710d9, 59b89a76, 6237d7a9, 7a8fd31e, bdcc516d |
 | Greene BL et al. (2024) Front Oncol — Germline NF1 variants on pediatric CNS tumor sequencing | 38511139 | 4 | 2026-12-28 | d02aaca4, e43951e6, 8467a48f, 21f55e0b |
 | Schmid et al. (2024) Clin Cancer Res | 38060199 | 1 | 2026-12-28 | 1ad4d97b |
+| Guo et al. (2024) Front Oncol | 38505587 | 4 | 2026-12-28 | 5ca31bfb, 2eb297f5, 312ff8aa, ccb3da7c |
