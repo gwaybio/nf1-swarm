@@ -5567,3 +5567,4 @@
 | Hitchcock & Gibson (2017) | 27743245 | 5 | 2026-12-28 | f2914743, d8b74093, 0b31d0ce, d4acf852, cbd4db01 |
 | Kim A, Stewart DR, Reilly KM et al. (2017) — Sarcoma | 28592921 | 17 | 2026-12-28 | 24c36e1b, 102018c6, 2451bc3b, b4804b63, fbe94a75, 298f820d, dd5c41a6, ac27ba4f, 73b35721, c3c67db7, 9e9f9f7e, 0832c00f, 15cbea15, ed639947, 96cf8e5a, 3f8fe14d, eb6f56af |
 | Stafstrom et al. (2017) | 28367137 | 22 | 2026-12-28 | 5daabc6c, 0628fc6f, 86026958, 193f56ae, 903e3c6e, d665757a, 3f530025, 4a6dc316, d7ccce97, fd8d6525, 28432929, f68aa920, d6d1cd77, d6992eae, c67e8bc8, 8b49babb, bcaa4f77, c94e6cc9, ed52ea2c, c334c194, c55bae8f, cc259953 |
+| Chan et al. (2017) Clin Neuropathol | 28699883 | 1 | 2026-12-28 | 25eb6926 |
