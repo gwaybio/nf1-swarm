@@ -5676,3 +5676,4 @@
 | Leung KCP, Ko TCS (2020) — Taiwan J Ophthalmol | 33110748 | 4 | 2026-12-28 | 620c9565, d881390c, 3418595f, 011a61b7 |
 | Diplomatico M et al. (2020) Dermatol Pract Concept | 33150036 | 2 | 2026-12-28 | 50c145c1, a2276c5c |
 | Albukhaty et al. (2020) — Molecules | 33076247 | 1 | 2026-12-28 | pending_c185427e |
+| Wei et al. (2020) — Ann Transl Med | 33313207 | 11 | 2026-12-28 | b079aacd, cb4cfdeb, 5750bb0f, 28462689, d49cd4ec, 2c494487, 4bdd513c, 113ea2c7, 26e82a71, 4ef2757f, ddb3a4df |
