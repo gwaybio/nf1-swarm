@@ -5783,3 +5783,4 @@
 | Adamson AW et al. (2023) J Ovarian Res | 37460928 | 1 | 2026-12-28 | 77bcf8ce |
 | Knowles et al. (2023) Development | 37254876 | 13 | 2026-12-28 | c33ba218, c2e6be47, 0b3da808, 06db7447, fd13b6a8, 7ff44e8e, bafed66c, eb1e5122, 093cb9be, d9abbc6b, 5108d36c, 0768fe18, d1514f86 |
 | Nelson BE, Reddy NK, Huse JT et al. (2023) — NPJ Precis Oncol | 37231247 | 1 | 2026-12-28 | pending_c012e6b6 |
+| Wang HY, Liu Y, Deng L et al. (2023) — Cancer Cell Int | 37649078 | 5 | 2026-12-28 | pending_67204f87, pending_bc9b8472, pending_f59e7516, pending_d524dec7, pending_08a64ed4 |
