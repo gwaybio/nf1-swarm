@@ -5953,3 +5953,4 @@
 | Farncombe et al. (2023) Am J Hum Genet | 37802042 | 5 | 2026-12-29 | pending_957aa8cc, pending_3b14433e, pending_48840a8e, pending_3b533f2d, pending_c6fe5227 |
 | Marzyńska et al. (2023) | 37692275 | 2 | 2026-12-29 | 1f3d767f, f05531a1 |
 | Tovani-Palone et al. (2024) | 38364341 | 14 | 2026-12-29 | 828d7713, 5dfda97a, 07033775, 4493304d, 4e9253f2, 5cde860e, de69e5db, a2eb7b19, 595e1896, f5b05a15, f85cc15c, 69c51318, d68cf849, 2d5ffa86 |
+| Chowdhury et al. (2023) World J Surg Oncol | 37880773 | 19 | 2026-12-29 | 3159c7ee, 0e10f679, 635068b3, c228aca7, 0e3c0e65, 4101deb2, 0466ec9a, afbc04b4, 18760d3c, c3608273, 194d0e80, b28a1ceb, 3eb358a0, 4ae3c4c5, dac18fc0, 94bf70d8, ab7b8733, 8b0ec274, ff3db505 |
