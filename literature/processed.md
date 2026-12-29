@@ -5908,3 +5908,4 @@
 | Liu et al. (2025) | 39844170 | 15 | 2026-12-29 | 6ecc3ab9, 08ad4ce2, f238bf13, d7a2abed, 187aa5b7, 51ec6779, 404935d7, 0a34d99f, bd14fead, af73e978, f57437b7, ed84e94a, 6c3c82dd, 281827e9, 1a194a53 |
 | Giacché et al. (2024) | 39457697 | 5 | 2026-12-29 | d90a1e1f, d908093b, 4db85a46, 6cb0f7e7, 11ddb61c |
 | Zara Rozalen et al. (2024) | 39441158 | 1 | 2026-12-29 | pending_6391da78 |
+| Renzi S, Bennett J, Thacker N et al. (2025) — Curr Oncol | 40422539 | 17 | 2026-12-29 | 2c288e6b, e1205696, 0a8b6d3b, d19946fc, b7937732, 3bbd647d, acf913d1, 641ffd12, d92aa066, 2955d2bc, 88adaf55, 983f27ae, 3d092bf6, fa55d9f9, 1e2cee4e, 685180e0, bfd31346 |
