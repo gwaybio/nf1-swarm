@@ -14,10 +14,16 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Overall, 25 (76%) patients reported cutaneous AEs, in 23 they were attributed to MEKi only (i.e., 21 due to trametinib and 2 due to selumetinib).",
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Drug", "identifier": "CHEBI:75998", "name": "trametinib", "edge_type": "HAS_OBJECT"},
+    {"label": "Drug", "identifier": "CHEBI:90227", "name": "selumetinib", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0018975", "name": "neurofibromatosis type 1", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0003304", "name": "plexiform neurofibroma", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0005093", "name": "skin disorder", "edge_type": "HAS_OBJECT"}
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Retrospective single-center cohort (Schneider Children's Medical Center, Jan 2016-Jan 2023). Results paragraph 1: 'The cohort included 33 patients, 22 (66.7%) females and 14 (42.5%) diagnosed with neurofibromatosis type 1.' and 'plexiform neurofibroma in 10 patients (30.5%)'. Graded per NCI CTCAE v5.0 (Methods, paragraph 2).",
+  "notes": "Retrospective single-center cohort (Schneider Children's Medical Center, Jan 2016-Jan 2023). Results paragraph 1: 'The cohort included 33 patients, 22 (66.7%) females and 14 (42.5%) diagnosed with neurofibromatosis type 1.' and 'plexiform neurofibroma in 10 patients (30.5%)'. Graded per NCI CTCAE v5.0 (Methods, paragraph 2). Grounding (2026-12-29, Otto): SRI Name Resolver & Node Normalizer (2026-12-29), NF1 core cache, EBI OLS4 UBERON (2026-12-29); claim-only (semantic_triple: null per DESIGN.md A7) because this is an aggregate cutaneous AE summary across a generic MEK inhibitor class (mixed trametinib/selumetinib). RTX-KG2 check (2026-12-29): 0 matches for CHEBI:75998|MONDO:0018975, CHEBI:90227|MONDO:0018975, CHEBI:75998|MONDO:0003304, CHEBI:90227|MONDO:0003304 (empty response may reflect lookup limitations).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +32,18 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "NCI CTCAE version 5.0"
 }

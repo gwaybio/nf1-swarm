@@ -14,10 +14,16 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Four patients on trametinib stopped the treatment due to cutaneous AEs – one (#13) had erythema multiforme grade 3, one (#15) had multifocal paronychia grade 3, which persisted even after trametinib was replaced with selumetinib, one (#17) had paronychia grade 3, acne and folliculitis grade 2, and diarrhea. Another patient (#5) with NF1 stopped the treatment due to intractable dermatitis, paronychia, and eventually erythema multiforme-like lesions which did not improve despite several dose reductions.",
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Drug", "identifier": "CHEBI:75998", "name": "trametinib", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0018975", "name": "neurofibromatosis type 1", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0002406", "name": "dermatitis", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0005898", "name": "paronychia", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0006545", "name": "erythema multiforme", "edge_type": "HAS_OBJECT"}
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Patient #5 had NF1 and a plexiform neurofibroma that regrew 9 months after stopping trametinib, leading to trametinib renewal and later switch to selumetinib (Results paragraph 3). Note: Discussion paragraph 4 states '4 patients (9%)', an arithmetic discrepancy (4/33 = 12.1%). Graded per NCI CTCAE v5.0.",
+  "notes": "Patient #5 had NF1 and a plexiform neurofibroma that regrew 9 months after stopping trametinib, leading to trametinib renewal and later switch to selumetinib (Results paragraph 3). Note: Discussion paragraph 4 states '4 patients (9%)', an arithmetic discrepancy (4/33 = 12.1%). Graded per NCI CTCAE v5.0. Grounding (2026-12-29, Otto): SRI Name Resolver & Node Normalizer (2026-12-29), NF1 core cache, EBI OLS4 UBERON (2026-12-29); claim-only (semantic_triple: null per DESIGN.md A7) because this is a multi-AE treatment discontinuation case summary. RTX-KG2 check (2026-12-29): 0 matches for CHEBI:75998 with MONDO:0002406, MONDO:0005898, MONDO:0006545 (empty response may reflect lookup limitations).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +32,18 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "NCI CTCAE version 5.0"
 }
