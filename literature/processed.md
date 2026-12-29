@@ -5725,3 +5725,4 @@
 | Buddham et al. (2022) — J Microbiol Biotechnol | 35001007 | 3 | 2026-12-28 | ddee214a, db0cf4d4, ec41dc5f |
 | Knight et al. (2022) Children (Basel) [review] | 35053663 | 16 | 2026-12-28 | 186da2ff, 7a56eada, a0964c26, 9ac146b5, 72ecc2e2, 0ffdb4fd, c802328b, e0c6b7e9, aa42bb1b, dea09da5, 2f770073, b353d107, 6af5f77a, 3042ea4c, 7e4bae0e, e9791ff1 |
 | Engelhardt S, Behling F, Beschorner R et al. (2022) | 35018490 | 2 | 2026-12-28 | fe312690, 053defc7 |
+| Sanchez LD, Bui A, Klesse LJ et al. (2021) Cancers (Basel) | 34885143 | 17 | 2026-12-28 | pending_38fd544e, pending_2a63dec7, pending_7ce4481e, pending_f838580e, pending_95db16ea, pending_a66ddbc9, pending_e7030f9b, pending_dd6a6560, pending_2ea97568, pending_1239d73a, pending_ae299fd7, pending_ee7ad4c5, pending_7d4808b5, pending_ed43fc71, pending_9410e95d, pending_9587006a, pending_a4706579 |
