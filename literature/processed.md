@@ -5550,3 +5550,4 @@
 | Leoncini PP, Bertaina A, Papaioannou D et al. (2016) Oncotarget — miRNA profiling in 40 newly diagnosed JMML patients (PTPN11 n=12, KRAS n=11, NRAS n=10, CBL n=3, UNKN n=4; 0 NF1 patients) identifying miR-150-5p downregulation targeting STAT5b, validated in OCI-AML-3/K562/KG1a/293T cells, Mx1-Cre;LSL-Ptpn11-D61Y mice, and 3 JMML patient BM samples (PMC5342425 full text read; no ErratumIn; zero NF1 patients, NF1 models, or primary NF1 biology; NF1 mentioned only in abstract/introduction background on JMML genetics and once in discussion speculation; out of scope, 0 NF1 claims) | 27447965 | 0 | 2026-12-28 | 0 claims |
 | Canté-Barrett et al. (2016) Leukemia | 27174491 | 3 | 2026-12-28 | 1a2875e4, 1e2e3eff, 38e669fd |
 | Atipo-Tsiba PW (2016) Pan Afr Med J | 27231508 | 3 | 2026-12-28 | ba4f9348, a4b3e5a5, d2c7348d |
+| Shammas NW et al. (2016) — Case Rep Cardiol | 27867667 | 4 | 2026-12-28 | pending_6c02645f, pending_a9ab4722, pending_ac0f0290, pending_0a521085 |
