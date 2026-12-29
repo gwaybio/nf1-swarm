@@ -1,9 +1,9 @@
 {
-  "claim_id": null,
-  "pending_id": "54d82507",
+  "claim_id": "C41331",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "NF1-knockout (NF1KO_1) human TF-1 AML cells exhibit a higher mitochondrial oxygen consumption rate (OCR) than GM-CSF-cultured control TF-1 cells in Seahorse XF96 bioenergetic assays.",
-  "claim_type": "pathway_interaction",
+  "claim_text": "The mitochondrial electron transport chain complex I inhibitor IACS-010759 is preferentially cytotoxic to NF1-knockout human TF-1 AML cells compared to GM-CSF-cultured control TF-1 cells.",
+  "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "source_pmid": "PMID:35354920",
@@ -13,7 +13,7 @@
   "source_date": "2022-03-30",
   "source_tier": "primary",
   "source_quote": "We performed bioenergetics assays and observed that the oxygen consumption rate (OCR) was higher, and that the mitochondrial electron transport chain complex I inhibitor IACS-010759 was preferentially cytotoxic in NF1KO and NRASG12D compared to CTR TF-1 cells cultured with GM-CSF, suggesting that RAS\u2212activated AML cells were addicted to mitochondrial oxidative metabolism (Fig. 5D and Supplementalry Fig. 5B).",
-  "status": "pending",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "curation_history": [
@@ -26,27 +26,38 @@
       "event": "grounded",
       "date": "2026-12-28",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-28",
+      "agent": "rey"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "IACS-010759",
+    "subject_id": "UNII:42W52V11DJ",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
   "related_nodes": [
     {
-      "label": "Gene",
-      "identifier": "NCBIGene:4763",
-      "name": "NF1",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Pathway",
-      "identifier": "REACT:R-HSA-1428517",
-      "name": "Aerobic respiration and respiratory electron transport",
-      "edge_type": "HAS_OBJECT"
+      "label": "Drug",
+      "identifier": "UNII:42W52V11DJ",
+      "name": "IACS-010759",
+      "edge_type": "HAS_SUBJECT"
     },
     {
       "label": "Disease",
       "identifier": "MONDO:0018874",
       "name": "acute myeloid leukemia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -59,11 +70,11 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Seahorse XF96 bioenergetic analysis (Methods, 'Bioenergetic analysis assays'; Results, Fig. 5D; note paper typo 'Supplementalry'). | Grounded by Otto on 2026-12-28 (claim-only: semantic_triple=null \u2014 measured Seahorse XF96 mitochondrial oxygen consumption rate comparison in NF1KO_1 vs control TF-1 cells). Entities: NCBIGene:4763 (NF1), REACT:R-HSA-1428517 (Aerobic respiration and respiratory electron transport), MONDO:0018874 (acute myeloid leukemia), CVCL_0559 (TF-1). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_0559. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, checked 2026-12-28); Cellosaurus API & EBI OLS4 (UBERON/NCBITaxon, checked 2026-12-28); ECO verified via identifier_lookups.py (2026-12-28); RTX-KG2c PloverDB checked 2026-12-28.",
+  "notes": "Results, 'Pyrvinium pamoate targets mitochondrial respiration in AML', Supplementary Fig. 5B (note paper typo 'Supplementalry'). | Grounded by Otto on 2026-12-28: UNII:42W52V11DJ (IACS-010759; also CHEMBL.COMPOUND:CHEMBL4650499) BENEFICIAL_IN_MODELS_OF MONDO:0018874 (acute myeloid leukemia). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_0559. RTX-KG2c check: 0 direct edges for UNII:42W52V11DJ -> MONDO:0018874. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, checked 2026-12-28); Cellosaurus API & EBI OLS4 (UBERON/NCBITaxon, checked 2026-12-28); ECO verified via identifier_lookups.py (2026-12-28); RTX-KG2c PloverDB checked 2026-12-28.",
   "organism": "human",
   "cell_line": "TF-1",
-  "construct": "CRISPR/Cas9 NF1KO_1",
-  "assay": "Seahorse XF96 oxygen consumption rate assay",
+  "construct": "CRISPR/Cas9 NF1KO",
+  "assay": "cell viability assay",
   "organism_id": "NCBITaxon:9606",
   "cell_line_id": "CVCL_0559"
 }
