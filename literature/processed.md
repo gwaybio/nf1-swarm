@@ -5756,3 +5756,4 @@
 | Wang JR, Montierth M, Xu L et al. (2022) — JCO Precis Oncol | 35977347 | 3 | 2026-12-28 | 00d92998, a3fc40ae, 2fd80c4d |
 | Wang et al. (2022) — Front Immunol | 36110851 | 1 | 2026-12-28 | pending_55b201ed |
 | Dar et al. (2022) Proc Natl Acad Sci U S A | 35969744 | 1 | 2026-12-28 | d17b425c |
+| Hao D, Li Y, Shi J et al. (2022) — Comput Intell Neurosci | 36211008 | 1 | 2026-12-28 | pending_c33219ea |
