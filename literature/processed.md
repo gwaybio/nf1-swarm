@@ -5608,3 +5608,4 @@
 | Liang X et al. (2018) | 30305115 | 1 | 2026-12-28 | b046d55b |
 | Duan et al. (2018) | 30283795 | 3 | 2026-12-28 | pending_11f3248f, pending_72ba6333, pending_c6715021 |
 | Iida Y, Salomon MP, Hata K et al. (2018) | 30373548 | 5 | 2026-12-28 | pending_8347b615, pending_d859bbde, pending_bf24ba3f, pending_8af84d10, pending_c544bceb |
+| Cammarata-Scalisi et al. (2018) Bol Med Hosp Infant Mex | 30250319 | 5 | 2026-12-28 | 1ee3b02d, ca2a54c7, 02f60983, eb593789, 74d0f989 |
