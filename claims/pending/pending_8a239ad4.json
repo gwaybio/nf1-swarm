@@ -8,9 +8,42 @@
   "source_date": "2023-10-06",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "interferon gamma",
+    "subject_id": "UniProtKB:P01579",
+    "predicate": "ACTIVATES",
+    "object": "MAPK1/MAPK3 signaling",
+    "object_id": "REACT:R-HSA-5684996",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01579",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5684996",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_D749",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,17 +53,22 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_D749",
   "cell_type_id": null,
   "tissue": null,
   "tissue_id": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null,
   "pending_id": "8a239ad4",
   "claim_text": "In the NF1-mutant human melanoma cell line M230, IFNγ exposure (100 U/ml) induces rapid ERK phosphorylation within 10 minutes that is sustained and peaks between 24 and 72 hours without changing total ERK protein levels.",
@@ -43,5 +81,5 @@
   "genotype": "NF1 mutant",
   "assay": "Western blotting",
   "source_quote": "An increase in p-ERK levels was observed at the earliest time point of 10 min, reaching peak levels between 24 and 72 h, indicating a sustained increase in ERK activity. Total ERK levels remained constant over the entire time course, indicating that IFNγ signaling increased ERK activity without affecting total protein expression.",
-  "notes": "Context anchored in same Results paragraph ('We used the IFNγ-sensitive M238 (BRAF V600E mutant) and M230 (NF1 mutant) lines for these experiments'): M230 cells were serum-starved 48 h then treated with 100 U/ml IFNγ for 0-6 h (Fig. 3A, 3 independent experiments) or treated without serum starvation for up to 72 h (Fig. 3C, 2 independent experiments). Claim split to isolate the NF1-mutant M230 context."
+  "notes": "Context anchored in same Results paragraph ('We used the IFNγ-sensitive M238 (BRAF V600E mutant) and M230 (NF1 mutant) lines for these experiments'): M230 cells were serum-starved 48 h then treated with 100 U/ml IFNγ for 0-6 h (Fig. 3A, 3 independent experiments) or treated without serum starvation for up to 72 h (Fig. 3C, 2 independent experiments). Claim split to isolate the NF1-mutant M230 context. Grounded 2026-12-28 (Otto) via SRI Name Resolver + Node Normalizer (batch_ground_lookup.py), Cellosaurus API (M230=CVCL_D749), and EBI OLS4 OBI (western blot assay=OBI:0000854): IFNG=UniProtKB:P01579 ACTIVATES MAPK1/MAPK3 signaling=REACT:R-HSA-5684996 (positive polarity), NF1=NCBIGene:4763, melanoma=MONDO:0005105, organism=NCBITaxon:9606. RTX-KG2 check (UniProtKB:P01579|REACT:R-HSA-5684996, NCBIGene:3458|NCBIGene:5594, NCBIGene:3458|NCBIGene:5595): 0 matches."
 }
