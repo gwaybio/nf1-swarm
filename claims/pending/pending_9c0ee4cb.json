@@ -8,7 +8,28 @@
   "source_date": "2016-01-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91403",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7076",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3551",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007249",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,16 +40,21 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue_id": null,
   "genotype_id": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000911",
   "variant": null,
   "claim_text": "Treatment of mouse NF5310 brain tumor-initiating stem cells (BTICs) in vitro with the small-molecule IKK2/NF-κB inhibitor TPCA-1 for 24 hours decreases Timp1 mRNA expression as measured by qRT-PCR.",
   "claim_type": "drug_response",
@@ -42,6 +68,6 @@
   "genotype": null,
   "construct": null,
   "assay": "qRT-PCR",
-  "notes": "Fig. 7B legend states: 'qRT-PCR analysis of Timp1 after treatment with the TPCA inhibitor in 005 and NF5310 cells for 24 hours. Error bar indicates ±SD.' Results define 'TPCA-1 (2-[(aminocarbonyl)amino]-5-(4-fluorophenyl)-3-thiophenecarboxamide), a small-molecule inhibitor of IKK2.' Methods list NF5310 with mouse 005 BTICs.",
+  "notes": "Fig. 7B legend states: 'qRT-PCR analysis of Timp1 after treatment with the TPCA inhibitor in 005 and NF5310 cells for 24 hours. Error bar indicates ±SD.' Results define 'TPCA-1 (2-[(aminocarbonyl)amino]-5-(4-fluorophenyl)-3-thiophenecarboxamide), a small-molecule inhibitor of IKK2.' Methods list NF5310 with mouse 005 BTICs. Grounding (otto, 2026-12-28): CURIEs resolved via SRI Name Resolver/Node Normalizer (CHEBI:91403 TPCA-1, NCBIGene:7076 TIMP1, NCBIGene:3551 IKBKB/IKK2, GO:0007249 canonical NF-kappaB signal transduction, live API 2026-12-28) and EBI OLS4 (NCBITaxon:10090 Mus musculus, OBI:0000911 real time reverse-transcription polymerase chain reaction assay). semantic_triple left null (claim-only, DESIGN.md A7): readout is downstream Timp1 mRNA expression rather than direct protein activity inhibition (INHIBITS requires activity qualifier on Protein/Pathway). RTX-KG2 check (CHEBI:91403|NCBIGene:3551, CHEBI:91403|NCBIGene:7076): 0 matches. cell_line_id left null (NF5310 absent from Cellosaurus API 2026-12-28); cell_type_id left null (tumor cell identity belongs in MONDO). ECO:0000178 confirmed for cultured living cells.",
   "pending_id": "9c0ee4cb"
 }
