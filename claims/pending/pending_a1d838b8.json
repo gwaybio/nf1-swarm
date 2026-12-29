@@ -7,7 +7,28 @@
   "source_year": 2023,
   "source_date": "2023-10-13",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1060257",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01849874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovarian or primary peritoneal tumor tissue",
   "claim_text": "In binimetinib-treated patients with recurrent low-grade serous ovarian cancer from the phase 3 MILO/ENGOT-ov11 trial (n = 135 with RECIST v1.1 data), objective response (CR/PR) occurred in 2 of 7 (29%) NF1-altered patients versus 35 of 128 (27%) NF1 wild-type patients, with no statistically significant univariate association detected (Fisher exact P > 0.9).",
   "claim_type": "drug_response",
@@ -31,6 +58,6 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Association between MAPK pathway-altered genes with best response by RECIST v1.1 in binimetinib-treated patients.\n\nOverall (n = 135) | CR/PR (n = 37; RR) | SD/PD (n = 98)\n\nAlteration Identified | n (% altered) | n (%) | n | P\n\na\n\nKRAS: | 0.004\n\nALT | 45 (33%) | 20 (44%) | 25\n\nWT | 90 (67%) | 17 (19%) | 73\n\nNRAS: | 0.2\n\nALT | 11 (8%) | 5 (46%) | 6\n\nWT | 124 (92%) | 32(26%) | 92\n\nBRAFV600E: | >0.9\n\nALT | 8 (6%) | 2 (25%) | 6\n\nWT | 127 (94%) | 35(28%) | 92\n\nRAF1: | 0.5\n\nALT | 2 (1.5%) | 1 (50%) | 1\n\nWT | 133 (99%) | 36 (27%) | 97\n\nNF1: | >0.9\n\nALT | 7 (5%) | 2 (29%) | 5\n\nWT | 128 (95%) | 35 (27%) | 93",
   "assay": "FoundationOne 315-gene next-generation sequencing; local RECIST v1.1 radiographic response assessment",
-  "notes": "Table 1 footnote a: P values calculated with the Fisher exact test. Binimetinib was administered 45 mg orally twice daily continuously (Patients and Methods, Original study design). Non-significance (P > 0.9) reflects an underpowered subgroup (n = 7 NF1-altered vs n = 128 NF1 wild-type) and does not establish equivalence; authors note in Discussion that low mutation incidence and post hoc multiple testing limit power.",
+  "notes": "Table 1 footnote a: P values calculated with the Fisher exact test. Binimetinib was administered 45 mg orally twice daily continuously (Patients and Methods, Original study design). Non-significance (P > 0.9) reflects an underpowered subgroup (n = 7 NF1-altered vs n = 128 NF1 wild-type) and does not establish equivalence; authors note in Discussion that low mutation incidence and post hoc multiple testing limit power. Grounded 2026-12-28 (Otto): claim-only (semantic_triple: null, DESIGN.md A7) because this is a null univariate statistical association (P > 0.9) on a measured clinical response outcome (RECIST v1.1 ORR) stratified by NF1 alteration status. CHEBI:145371 (binimetinib), NCBIGene:4763 (NF1), NCBITaxon:9606 (Homo sapiens) verified via SRI Node Normalizer; MONDO:1060257 (low-grade serous ovarian carcinoma) verified via EBI OLS4; CLINICALTRIALS:NCT01849874 (MILO/ENGOT-ov11). tissue_id left null (composite tumor tissue; disease identity in MONDO:1060257). RTX-KG2 edge check (2026-12-28): 0 edges returned for CHEBI:145371 -> MONDO:1060257 / MONDO:0008170 and NCBIGene:4763 -> MONDO:1060257 / MONDO:0008170.",
   "pending_id": "a1d838b8"
 }
