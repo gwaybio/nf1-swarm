@@ -7,7 +7,23 @@
   "source_year": 2026,
   "source_date": "2026-04-24",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0334067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:53205",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +34,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +63,6 @@
   "tissue": "proximal tibia",
   "assay": "digital radiography",
   "source_quote": "Given the patient’s skeletal maturity (no potential for spontaneous regression), lesion size (>33 mm), and cortical disruption, we performed extended curettage, polymethylmethacrylate (PMMA) bone cement augmentation, and prophylactic plate fixation to enable immediate mechanical stability and early weight-bearing. Two-month follow-up confirmed union without recurrence.",
-  "notes": "Single adult case report (Case Report summary, PMC13123286). Immediately preceded by 'We report the case of a 28-year-old man with neurofibromatosis type 1 (NF1) who presented with a painless proximal tibial mass... Core-needle biopsy confirmed NOF.' Follow-up duration is short (2 months).",
+  "notes": "Single adult case report (Case Report summary, PMC13123286). Immediately preceded by 'We report the case of a 28-year-old man with neurofibromatosis type 1 (NF1) who presented with a painless proximal tibial mass... Core-needle biopsy confirmed NOF.' Follow-up duration is short (2 months). | Grounded by Otto (2026-12-28): claim-only (semantic_triple: null per DESIGN.md A7 — surgical clinical outcome of extended curettage, PMMA bone cement augmentation, and prophylactic plate fixation achieving bone union without recurrence at 2-month follow-up; no Biolink predicate fits cleanly). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), UMLS:C0334067 (Non-Ossifying Fibroma; SRI Node Normalizer canonical Disease CURIE, eq. NCIT:C121929, absent from MONDO/HPO), CHEBI:53205 (Polymethyl Methacrylate; surgical bone cement biomaterial). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (no exact UBERON term for proximal tibia; UBERON:0000979 is tibia, UBERON:0008772 is proximal epiphysis of tibia), assay_id=null (no OBI assay term for digital radiography; OBI:0001085 is radiography instrument), evidence_type=ECO:0000180 verified. RTX-KG2 PloverDB (checked 2026-12-28): 0 edges for MONDO:0018975 -> UMLS:C0334067 and CHEBI:53205 -> UMLS:C0334067. Sources (2026-12-28): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (HPO, MONDO, NCIT, UBERON, OBI, ECO), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2 PloverDB; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "pending_id": "88f600bc"
 }
