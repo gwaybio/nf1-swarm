@@ -5797,3 +5797,4 @@
 | Cıtıl et al. (2012) Turk Patoloji Derg | 22207441 | 2 | 2026-12-28 | pending_a511f99e, pending_f5f7dfd5 |
 | Taïeb et al. (2009) J Nucl Med | 19372492 | 2 | 2026-12-28 | 8b67d954, e8c3f0f4 |
 | Karahan et al. (2013) | 23354800 | 3 | 2026-12-28 | pending_67a559aa, pending_3d435631, pending_4a3567b7 |
+| Tabebi et al. (2023) Gene | 37062455 | 12 | 2026-12-28 | 541a83d5, a7dba68b, 697a9819, b31de77a, 7ed2589b, aa4d3790, 83733e1a, 3b40b90c, 8b070084, 3a4830af, ad6fcb44, 774c5eed |
