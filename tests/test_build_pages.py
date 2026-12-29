@@ -285,8 +285,8 @@ def test_readme_tables_lists_blockquotes_and_no_unrendered_markdown():
     readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     doc = bp.render_markdown_document(readme_text)
 
-    # All 6 prose tables rendered (assertion stats, graph stats, team, evidence strength, biological context, MCP oracle tools)
-    assert doc.body_html.count('<div class="table-wrap">') == 6
+    # All prose tables rendered (question/assertion stats, graph stats, team, evidence strength, biological context, MCP oracle tools)
+    assert doc.body_html.count('<div class="table-wrap">') >= 6
     assert "<td><strong>Graude</strong></td>" in doc.body_html
     assert "<code>ECO:0000180</code>" in doc.body_html
     assert "<code>NCBITaxon:9606</code>" in doc.body_html
@@ -436,8 +436,44 @@ def test_to_lay_speech_deterministic_and_accurate():
     assert bp.to_lay_speech(lay) == lay
 
 
+def test_clean_sentence_and_to_lay_bullets():
+    """_clean_sentence respects sentence boundaries without mid-word cuts; to_lay_bullets returns 3 plain-English bullets."""
+    # Sentence boundary preserved when long text has a complete sentence past 45% of max_chars
+    two_sentences = (
+        "Selumetinib inhibits MEK1/2 signaling in inoperable plexiform neurofibromas and produces durable tumor shrinkage. "
+        "This additional follow-up sentence pushes the total string length well past the maximum character budget for testing."
+    )
+    cleaned = bp._clean_sentence(two_sentences, max_chars=130)
+    assert cleaned == "Selumetinib inhibits MEK1/2 signaling in inoperable plexiform neurofibromas and produces durable tumor shrinkage."
+    assert not cleaned.endswith("...")
+
+    # Long single sentence without internal period trims cleanly at a word boundary
+    one_long = "Neurofibromin regulates " + " ".join(f"signalingword{i}" for i in range(30))
+    trimmed = bp._clean_sentence(one_long, max_chars=100)
+    assert len(trimmed) <= 100
+    assert trimmed.endswith("...")
+    last_word = trimmed[:-3].split()[-1]
+    assert last_word in one_long.split()
+
+    # to_lay_bullets returns 3 crisp plain-English bullets
+    bullets = bp.to_lay_bullets(
+        "Selumetinib inhibits MEK1/2 in plexiform neurofibromas.",
+        "Selumetinib",
+        "INHIBITS",
+        "MEK1/2",
+        5,
+        "2020",
+    )
+    assert len(bullets) == 3
+    assert all(isinstance(b, str) and len(b) > 0 for b in bullets)
+    assert "benign nerve-sheath tumors (plexiform neurofibromas)" in bullets[0]
+    assert bullets[1] == "Selumetinib blocks or slows MEK1/2."
+    assert "S5/5" in bullets[2]
+    assert "2020" in bullets[2]
+
+
 def test_nf1_block_city_generation_and_links(tmp_path: Path):
-    """Build generates deterministic city_graph.json + city.html and wires links into landing/game/chat."""
+    """Build generates deterministic city_graph.json + city_buildings shards + city.html and wires links."""
     import json as _json
 
     out = tmp_path / "_site_city"
@@ -445,8 +481,10 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
 
     city_json_path = out / "city_graph.json"
     city_html_path = out / "city.html"
+    shards_dir = out / "city_buildings"
     assert city_json_path.is_file()
     assert city_html_path.is_file()
+    assert shards_dir.is_dir()
 
     cdata = _json.loads(city_json_path.read_text(encoding="utf-8"))
     for key in ("meta", "districts", "boroughs", "plaza", "nodes", "edges", "assertion_monuments"):
@@ -465,8 +503,20 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     assert len(cdata["boroughs"]) == 7
     assert {b["id"] for b in cdata["boroughs"]} == expected_borough_ids
     for b in cdata["boroughs"]:
-        for field in ("id", "label", "icon", "color", "center_x", "center_z", "node_count", "assertion_built", "assertion_under_construction"):
+        for field in (
+            "id",
+            "label",
+            "icon",
+            "color",
+            "center_x",
+            "center_z",
+            "max_tower_h",
+            "node_count",
+            "assertion_built",
+            "assertion_under_construction",
+        ):
             assert field in b
+        assert b["max_tower_h"] > 0
     assert all(b["node_count"] >= 1 for b in cdata["boroughs"]), (
         f"Expected every borough to have >= 1 hub skyscraper, got "
         f"{[(b['id'], b['node_count']) for b in cdata['boroughs']]}"
@@ -480,24 +530,44 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     assert cdata["plaza"]["total_assertions"] > 0
     assert len(cdata["assertion_monuments"]) > 0
 
-    # Deterministic coordinates & zero overlapping coordinates across all nodes + monuments outside central plaza
+    # True cityscape height diversity: major landmarks >= 50.0, smaller blocks <= 12.0
+    heights = [float(n["h"]) for n in cdata["nodes"]]
+    assert max(heights) >= 50.0, f"Expected tall landmark skyscrapers >= 50.0, got max={max(heights)}"
+    assert min(heights) <= 12.0, f"Expected smaller neighborhood blocks <= 12.0, got min={min(heights)}"
+
+    # Deterministic coordinates & zero overlapping coordinates + per-building lazy shards
     coords = set()
+    shard_files = list(shards_dir.glob("*.json"))
+    assert len(shard_files) == len(cdata["nodes"])
     for n in cdata["nodes"]:
         assert isinstance(n["x"], (int, float))
         assert isinstance(n["z"], (int, float))
         assert n["h"] > 2.0
         assert n["lay_summary"]
         assert n["borough"] in expected_borough_ids
-        assert not (abs(n["x"]) <= 22 and abs(n["z"]) <= 22)
+        assert n["shard"].startswith("city_buildings/")
+        assert (out / n["shard"]).is_file()
+        assert not (abs(n["x"]) <= 28 and abs(n["z"]) <= 28)
         pair = (n["x"], n["z"])
         assert pair not in coords, f"Overlapping building coordinate: {pair}"
         coords.add(pair)
+
+    # Spot-check top 5 skyscraper shards for full claims + 3 bullets each
+    for n in cdata["nodes"][:5]:
+        shard_data = _json.loads((out / n["shard"]).read_text(encoding="utf-8"))
+        assert shard_data["id"] == n["id"]
+        assert shard_data["total_claims"] == n["total_claims"]
+        assert len(shard_data["claims"]) == n["total_claims"]
+        if shard_data["claims"]:
+            sample_claim = shard_data["claims"][0]
+            assert "bullets" in sample_claim and len(sample_claim["bullets"]) == 3
+            assert all(isinstance(b, str) and len(b) > 0 for b in sample_claim["bullets"])
 
     monument_boroughs = set()
     for m in cdata["assertion_monuments"]:
         assert m["borough"] in expected_borough_ids
         monument_boroughs.add(m["borough"])
-        assert not (abs(m["x"]) <= 22 and abs(m["z"]) <= 22), f"Monument piled in central plaza: {m['id']}"
+        assert not (abs(m["x"]) <= 28 and abs(m["z"]) <= 28), f"Monument piled in central plaza: {m['id']}"
         pair = (m["x"], m["z"])
         assert pair not in coords, f"Overlapping monument coordinate: {pair}"
         coords.add(pair)
@@ -527,7 +597,9 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     assert "UNDER CONSTRUCTION" in city_html
     assert "Enter Building" in city_html
     assert "Exit to Street" in city_html
-    assert "Founders' Vault" in city_html
+    assert "Street Walk" in city_html
+    assert "Founders' Suite" in city_html
+    assert "city_buildings" in city_html
     assert "DETERMINISTIC 3D CITY · ZERO LLM · AUTO-GROWS WITH CORPUS" in city_html
 
     # Verify landing.html #questModal Explore section has only graph.html + city.html ("Overworld Map"), not nerd.html

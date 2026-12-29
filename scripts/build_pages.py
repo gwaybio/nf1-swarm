@@ -1812,6 +1812,61 @@ def to_lay_speech(text: str) -> str:
     return re.sub(r"\s+", " ", working).strip()
 
 
+def _clean_sentence(text: str, max_chars: int = 420) -> str:
+    """Return clean, uncut text respecting sentence boundaries (never chopping mid-word)."""
+    cleaned = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(cleaned) <= max_chars:
+        return cleaned
+    min_boundary = int(max_chars * 0.45)
+    best_end = -1
+    for match in re.finditer(r"[.!?](?=\s|$)", cleaned[: max_chars + 1]):
+        end_pos = match.end()
+        if end_pos >= min_boundary:
+            best_end = end_pos
+    if best_end != -1:
+        return cleaned[:best_end].strip()
+    cutoff = max(1, max_chars - 3)
+    chunk = cleaned[:cutoff]
+    if " " in chunk:
+        chunk = chunk.rsplit(" ", 1)[0]
+    chunk = chunk.rstrip(" ,;:-")
+    return f"{chunk}..."
+
+
+_STRENGTH_LAY_DESCRIPTIONS: dict[int, str] = {
+    5: "Strongest clinical/mechanistic consensus (S5/5)",
+    4: "Strong multi-assay or clinical evidence (S4/5)",
+    3: "Solid experimental or cohort evidence (S3/5)",
+    2: "Preliminary or observational evidence (S2/5)",
+    1: "Case report or early signal (S1/5)",
+}
+
+
+def to_lay_bullets(
+    claim_text: str,
+    subject: str,
+    predicate: str,
+    obj: str,
+    strength: int,
+    year: str,
+) -> list[str]:
+    """Return 3 deterministic, uncut plain-English bullets for a scientific claim."""
+    finding = to_lay_speech(_clean_sentence(claim_text, 420))
+    subj_clean = re.sub(r"\s+", " ", (subject or "")).strip()
+    obj_clean = re.sub(r"\s+", " ", (obj or "")).strip()
+    pred_lay = _predicate_to_lay(predicate)
+    connection = f"{subj_clean} {pred_lay} {obj_clean}".strip()
+    if connection and connection[-1] not in ".!?":
+        connection = f"{connection}."
+    strength_desc = _STRENGTH_LAY_DESCRIPTIONS.get(
+        int(strength),
+        f"Scientific evidence (S{strength}/5)",
+    )
+    year_clean = str(year or "").strip()
+    evidence = f"{strength_desc} · {year_clean}" if year_clean else strength_desc
+    return [finding, connection, evidence]
+
+
 CITY_BOROUGHS: list[dict[str, object]] = [
     {
         "id": "clinical_outcome",
@@ -2040,21 +2095,36 @@ def _load_literature_authors(
     return authors_by_id, pmid_to_authors
 
 
-def _sprawl_offset(k: int, lot_step: float = 10.5, park_gap: float = 4.0) -> float:
+def _sprawl_offset(k: int, lot_step: float = 19.0, park_gap: float = 8.0) -> float:
     """Grid coordinate offset with wider avenue/park gaps every 3 blocks."""
     if k >= 0:
         return k * lot_step + (k // 3) * park_gap
     return k * lot_step - ((-k) // 3) * park_gap
 
 
-def collect_city_graph_data(
+def write_city_building_shards(
+    output_dir: Path,
+    shards: dict[str, dict[str, object]],
+) -> Path:
+    """Write per-building lazy-loaded JSON shards into output_dir/city_buildings/<slug>.json."""
+    shards_dir = output_dir / "city_buildings"
+    shards_dir.mkdir(parents=True, exist_ok=True)
+    for slug in sorted(shards.keys()):
+        (shards_dir / f"{slug}.json").write_text(
+            json.dumps(shards[slug], ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+    return shards_dir
+
+
+def collect_city_graph_and_shards(
     source_root: Path,
     repo_url: str,
     *,
     max_nodes: int = 240,
     max_edges: int = 900,
-) -> dict[str, object]:
-    """Build deterministic 3D NF1 Block City data across 7 claim_type boroughs & embedded Assertions."""
+) -> tuple[dict[str, object], dict[str, dict[str, object]]]:
+    """Build deterministic 3D NF1 Block City data + per-building claim shards across 7 boroughs."""
     names: dict[str, str] = {}
     names_csv = source_root / "knowledge-graph" / "seeds" / "entity_names.csv"
     if names_csv.is_file():
@@ -2077,7 +2147,8 @@ def collect_city_graph_data(
     claim_type_counts: dict[str, Counter[str]] = defaultdict(Counter)
     global_type_counts: Counter[str] = Counter()
     claim_to_type: dict[str, str] = {}
-    node_claims: dict[str, list[tuple[int, int, str, dict[str, object]]]] = defaultdict(list)
+    raw_claims_store: list[dict[str, object]] = []
+    entity_claim_indices: dict[str, list[int]] = defaultdict(list)
     pair_preds: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
     claim_to_nodes: dict[str, tuple[str, str]] = {}
     all_pmids: set[str] = set()
@@ -2122,9 +2193,10 @@ def collect_city_graph_data(
 
             pmid = str(data.get("source_pmid") or "").replace("PMID:", "").strip()
             year = str(data.get("source_year") or "").strip()
+            year_int = int(year) if year.isdigit() else 0
             strength = int(data.get("evidence_strength") or 2)
-            raw_text = _trim_text(str(data.get("claim_text") or ""), 175)
-            quote = _trim_text(str(data.get("source_quote") or ""), 110)
+            raw_text = _clean_sentence(str(data.get("claim_text") or ""), 420)
+            quote = _clean_sentence(str(data.get("source_quote") or ""), 360)
 
             node_deg[s] += 1
             node_deg[o] += 1
@@ -2140,24 +2212,24 @@ def collect_city_graph_data(
             claim_to_nodes[cid] = (s, o)
 
             if raw_text:
-                c_obj: dict[str, object] = {
-                    "id": cid,
-                    "scientific": raw_text,
-                    "quote": quote,
-                    "pmid": pmid,
-                    "year": year,
-                    "strength": strength,
-                    "url": f"{repo_url}/blob/main/claims/accepted/{fpath.name}",
-                }
-                has_quote = 1 if quote else 0
-                for ent in (s, o):
-                    bucket = node_claims[ent]
-                    if len(bucket) < 12:
-                        bucket.append((strength, has_quote, cid, c_obj))
-                    else:
-                        min_idx = min(range(len(bucket)), key=lambda i: (bucket[i][0], bucket[i][1], bucket[i][2]))
-                        if (strength, has_quote, cid) > (bucket[min_idx][0], bucket[min_idx][1], bucket[min_idx][2]):
-                            bucket[min_idx] = (strength, has_quote, cid, c_obj)
+                c_idx = len(raw_claims_store)
+                raw_claims_store.append(
+                    {
+                        "id": cid,
+                        "s": s,
+                        "p": p,
+                        "o": o,
+                        "scientific": raw_text,
+                        "quote": quote,
+                        "pmid": pmid,
+                        "year": year,
+                        "year_int": year_int,
+                        "strength": strength,
+                        "url": f"{repo_url}/blob/main/claims/accepted/{fpath.name}",
+                    }
+                )
+                entity_claim_indices[s].append(c_idx)
+                entity_claim_indices[o].append(c_idx)
 
     # Select top max_nodes entities deterministically
     selected_ids = [
@@ -2165,11 +2237,57 @@ def collect_city_graph_data(
     ]
     selected_set = set(selected_ids)
 
-    # Load OpenAlex / ORCID author directory for the Interior Founders' Vault Easter Egg
+    # Deterministic URL-safe slug for every selected building shard
+    used_slugs: set[str] = set()
+    node_slug: dict[str, str] = {}
+    for cid in selected_ids:
+        base = re.sub(r"[^a-z0-9]+", "-", cid.lower()).strip("-") or "node"
+        slug = base
+        dup_n = 2
+        while slug in used_slugs:
+            slug = f"{base}-{dup_n}"
+            dup_n += 1
+        used_slugs.add(slug)
+        node_slug[cid] = slug
+
+    # Lazily format claims touching selected_set once (cached by raw_claims_store index)
+    formatted_claim_cache: dict[int, dict[str, object]] = {}
+
+    def _get_formatted_claim(c_idx: int) -> dict[str, object]:
+        cached = formatted_claim_cache.get(c_idx)
+        if cached is not None:
+            return cached
+        rec = raw_claims_store[c_idx]
+        sci = str(rec["scientific"])
+        subj_lbl = names.get(str(rec["s"]), str(rec["s"]))
+        obj_lbl = names.get(str(rec["o"]), str(rec["o"]))
+        bullets = to_lay_bullets(
+            sci,
+            subj_lbl,
+            str(rec["p"]),
+            obj_lbl,
+            int(rec["strength"]),
+            str(rec["year"]),
+        )
+        out_c: dict[str, object] = {
+            "id": rec["id"],
+            "lay": bullets[0],
+            "bullets": bullets,
+            "scientific": sci,
+            "quote": rec["quote"],
+            "pmid": rec["pmid"],
+            "year": rec["year"],
+            "strength": rec["strength"],
+            "url": rec["url"],
+        }
+        formatted_claim_cache[c_idx] = out_c
+        return out_c
+
+    # Load OpenAlex / ORCID author directory for the Top-Floor Founders' Suite
     authors_by_id, pmid_to_authors = _load_literature_authors(source_root)
 
-    # Precompute 7-borough sprawling radial centers (ring radius = 96, ~83 units between adjacent centers)
-    ring_radius = 96.0
+    # Precompute 7-borough spacious radial centers (ring radius = 148)
+    ring_radius = 148.0
     borough_geom: dict[str, dict[str, float]] = {}
     for idx_b, b in enumerate(CITY_BOROUGHS):
         bid = str(b["id"])
@@ -2180,8 +2298,8 @@ def collect_city_graph_data(
         tz = ux
         cx = round(ring_radius * ux, 2)
         cz = round(ring_radius * uz, 2)
-        park_x = round(cx - 19.0 * ux, 2)
-        park_z = round(cz - 19.0 * uz, 2)
+        park_x = round(cx - 30.0 * ux, 2)
+        park_z = round(cz - 30.0 * uz, 2)
         borough_geom[bid] = {
             "angle": round(angle, 5),
             "ux": ux,
@@ -2231,7 +2349,7 @@ def collect_city_graph_data(
         node_borough[cid] = bid
         borough_buckets[bid].append(cid)
 
-    # Precompute candidate skyscraper lots per borough radiating outward from (cx, cz)
+    # Precompute spacious candidate skyscraper lots per borough radiating outward from (cx, cz)
     borough_lots: dict[str, list[tuple[float, float]]] = {}
     for b in CITY_BOROUGHS:
         bid = str(b["id"])
@@ -2240,18 +2358,18 @@ def collect_city_graph_data(
         ux, uz, tx, tz = g["ux"], g["uz"], g["tx"], g["tz"]
         candidates: list[tuple[float, float, float, float]] = []
         for kr in range(-5, 11):
-            off_r = _sprawl_offset(kr, lot_step=10.5, park_gap=4.0)
+            off_r = _sprawl_offset(kr, lot_step=19.0, park_gap=8.0)
             for kt in range(-8, 9):
-                off_t = _sprawl_offset(kt, lot_step=10.5, park_gap=4.0)
+                off_t = _sprawl_offset(kt, lot_step=19.0, park_gap=8.0)
                 # Reserve local Assertion Park on plaza-facing side of borough downtown
-                if -32.0 <= off_r <= -6.5 and abs(off_t) <= 17.0:
+                if -54.0 <= off_r <= -10.0 and abs(off_t) <= 28.0:
                     continue
                 wx = round(cx + off_r * ux + off_t * tx, 2)
                 wz = round(cz + off_r * uz + off_t * tz, 2)
-                # Keep outside central City Plaza [-24..24] and within world bounds
-                if abs(wx) <= 24.0 and abs(wz) <= 24.0:
+                # Keep outside central City Plaza [-28..28] and within world bounds [-340..340]
+                if abs(wx) <= 28.0 and abs(wz) <= 28.0:
                     continue
-                if abs(wx) > 236.0 or abs(wz) > 236.0:
+                if abs(wx) > 340.0 or abs(wz) > 340.0:
                     continue
                 # Voronoi sector check: stay cleanly inside this borough's territory
                 own_d2 = (wx - cx) ** 2 + (wz - cz) ** 2
@@ -2260,7 +2378,7 @@ def collect_city_graph_data(
                     if obid == bid:
                         continue
                     other_d2 = (wx - og["cx"]) ** 2 + (wz - og["cz"]) ** 2
-                    if other_d2 + 220.0 < own_d2:
+                    if other_d2 + 420.0 < own_d2:
                         in_sector = False
                         break
                 if not in_sector:
@@ -2280,6 +2398,9 @@ def collect_city_graph_data(
 
     node_by_id: dict[str, dict[str, object]] = {}
     nodes_out: list[dict[str, object]] = []
+    building_shards: dict[str, dict[str, object]] = {}
+    borough_max_h: dict[str, float] = {str(b["id"]): 0.0 for b in CITY_BOROUGHS}
+
     for b in CITY_BOROUGHS:
         bid = str(b["id"])
         b_label = str(b["label"])
@@ -2287,13 +2408,13 @@ def collect_city_graph_data(
         members = borough_buckets.get(bid, [])
         lot_cursor = 0
         g = borough_geom[bid]
-        for idx_m, cid in enumerate(members):
+        for cid in members:
             wx, wz = 0.0, 0.0
             placed = False
             while lot_cursor < len(lots):
                 cand_x, cand_z = lots[lot_cursor]
                 lot_cursor += 1
-                if _is_clear(cand_x, cand_z, 7.5):
+                if _is_clear(cand_x, cand_z, 12.5):
                     wx, wz = cand_x, cand_z
                     placed = True
                     break
@@ -2301,20 +2422,23 @@ def collect_city_graph_data(
                 # Deterministic outer suburb ring fallback, guaranteed collision-free
                 step_i = 0
                 while True:
-                    r_fb = 172.0 + (step_i // 5) * 11.0
-                    t_fb = ((step_i % 5) - 2) * 11.0
+                    r_fb = 248.0 + (step_i // 5) * 19.0
+                    t_fb = ((step_i % 5) - 2) * 19.0
                     cand_x = round(r_fb * g["ux"] + t_fb * g["tx"], 2)
                     cand_z = round(r_fb * g["uz"] + t_fb * g["tz"], 2)
                     step_i += 1
-                    if _is_clear(cand_x, cand_z, 7.5):
+                    if _is_clear(cand_x, cand_z, 12.5):
                         wx, wz = cand_x, cand_z
                         break
             occupied_points.append((wx, wz))
 
             deg = node_deg[cid]
             label = names.get(cid, cid)
-            height = round(2.2 + math.log2(deg + 1) * 3.1, 2)
-            width = round(min(5.2, 2.4 + math.log2(deg + 1) * 0.34), 2)
+            height = round(min(84.0, 4.0 + (deg ** 0.48) * 2.15), 2)
+            width = round(min(8.6, 3.0 + math.log2(deg + 1) * 0.48), 2)
+            if height > borough_max_h[bid]:
+                borough_max_h[bid] = height
+
             top_neighbors = [
                 {
                     "id": nid,
@@ -2342,29 +2466,31 @@ def collect_city_graph_data(
                 f"paper{'s' if papers_n != 1 else ''}{conn_tail}"
             )
 
-            # Top claims for this entity (3 for major hubs, 2 for neighborhood blocks)
-            claim_cap = 3 if deg >= 15 else 2
-            raw_claims = sorted(
-                node_claims.get(cid, []),
-                key=lambda t: (-t[0], -t[1], t[2]),
-            )[:claim_cap]
-            top_claims_out: list[dict[str, object]] = []
-            for _st, _hq, _cid_c, c_obj in raw_claims:
-                sci = str(c_obj["scientific"])
-                top_claims_out.append(
-                    {
-                        "id": c_obj["id"],
-                        "lay": to_lay_speech(sci),
-                        "scientific": sci,
-                        "quote": c_obj["quote"],
-                        "pmid": c_obj["pmid"],
-                        "year": c_obj["year"],
-                        "strength": c_obj["strength"],
-                        "url": c_obj["url"],
-                    }
-                )
+            # ALL claims for this building, sorted deterministically by (-strength, -year_int, id)
+            c_indices = entity_claim_indices.get(cid, [])
+            c_indices_sorted = sorted(
+                c_indices,
+                key=lambda i: (
+                    -int(raw_claims_store[i]["strength"]),
+                    -int(raw_claims_store[i]["year_int"]),
+                    str(raw_claims_store[i]["id"]),
+                ),
+            )
+            all_claims_out = [_get_formatted_claim(i) for i in c_indices_sorted]
+            top_claims_out = all_claims_out[:4]
+            slug = node_slug[cid]
+            claim_floors = math.ceil(len(all_claims_out) / 6) if all_claims_out else 0
 
-            # Top 6 contributing NF1 scientists for the hidden Interior Founders' Vault
+            building_shards[slug] = {
+                "id": cid,
+                "name": label,
+                "slug": slug,
+                "borough": bid,
+                "total_claims": len(all_claims_out),
+                "claims": all_claims_out,
+            }
+
+            # Top 6 contributing NF1 scientists for the Top-Floor Founders' Suite
             top_authors_out: list[dict[str, object]] = []
             if pmid_to_authors:
                 auth_papers: dict[str, set[str]] = defaultdict(set)
@@ -2397,6 +2523,10 @@ def collect_city_graph_data(
             node_obj: dict[str, object] = {
                 "id": cid,
                 "label": label,
+                "slug": slug,
+                "shard": f"city_buildings/{slug}.json",
+                "total_claims": len(all_claims_out),
+                "claim_floors": claim_floors,
                 "district": bid,
                 "borough": bid,
                 "degree": deg,
@@ -2448,9 +2578,9 @@ def collect_city_graph_data(
                 if not isinstance(data, dict):
                     continue
                 aid = str(data.get("assertion_id") or fpath.stem).strip()
-                question = _trim_text(str(data.get("question") or ""), 190)
-                statement = _trim_text(str(data.get("statement") or ""), 260)
-                lay_stmt = _trim_text(to_lay_speech(statement), 260)
+                question = _clean_sentence(str(data.get("question") or ""), 240)
+                statement = _clean_sentence(str(data.get("statement") or ""), 420)
+                lay_stmt = _clean_sentence(to_lay_speech(statement), 420)
                 studies = int(data.get("independent_study_count") or 0)
                 arg = data.get("argument") or []
                 status = "built" if verdict in built_verdicts else "under_construction"
@@ -2519,8 +2649,8 @@ def collect_city_graph_data(
                     "borough": a_borough,
                     "verdict": verdict,
                     "status": status,
-                    "question": _trim_text(question, 150),
-                    "lay_statement": _trim_text(lay_stmt, 175),
+                    "question": _clean_sentence(question, 220),
+                    "lay_statement": _clean_sentence(lay_stmt, 320),
                     "url": url,
                 }
                 for nid in linked_node_ids[:4]:
@@ -2531,7 +2661,7 @@ def collect_city_graph_data(
                         n_obj["under_construction"] = True
                     alist = n_obj["assertions"]
                     assert isinstance(alist, list)
-                    if len(alist) < 3:
+                    if len(alist) < 4:
                         alist.append(a_summary)
 
     # Count active open questions in questions/backlog.jsonl
@@ -2588,7 +2718,7 @@ def collect_city_graph_data(
 
     chosen_monuments = chosen_built + chosen_wip
 
-    # Place each Assertion monument inside its matching borough's local Assertion Park / Construction Yard
+    # Place each Assertion monument inside its matching borough's spacious Assertion Park / Construction Yard
     park_slots_by_borough: dict[str, list[tuple[float, float]]] = {}
     for b in CITY_BOROUGHS:
         bid = str(b["id"])
@@ -2596,13 +2726,13 @@ def collect_city_graph_data(
         cx, cz = g["cx"], g["cz"]
         ux, uz, tx, tz = g["ux"], g["uz"], g["tx"], g["tz"]
         slots: list[tuple[float, float, float]] = []
-        for r_off in (-35.8, -31.0, -26.2, -21.4, -16.6, -11.8):
-            for t_off in (-16.8, -12.0, -7.2, -2.4, 2.4, 7.2, 12.0, 16.8):
+        for r_off in (-52.0, -44.5, -37.0, -29.5, -22.0, -14.5):
+            for t_off in (-24.0, -17.2, -10.4, -3.6, 3.6, 10.4, 17.2, 24.0):
                 mx = round(cx + r_off * ux + t_off * tx, 2)
                 mz = round(cz + r_off * uz + t_off * tz, 2)
-                if abs(mx) <= 23.0 and abs(mz) <= 23.0:
+                if abs(mx) <= 28.0 and abs(mz) <= 28.0:
                     continue
-                dist_park = (r_off + 19.0) ** 2 + t_off ** 2
+                dist_park = (r_off + 30.0) ** 2 + t_off ** 2
                 slots.append((dist_park, mx, mz))
         slots.sort(key=lambda item: (item[0], item[1], item[2]))
         park_slots_by_borough[bid] = [(item[1], item[2]) for item in slots]
@@ -2617,7 +2747,7 @@ def collect_city_graph_data(
         while park_cursor[bid] < len(slots):
             cand_x, cand_z = slots[park_cursor[bid]]
             park_cursor[bid] += 1
-            if _is_clear(cand_x, cand_z, 4.4):
+            if _is_clear(cand_x, cand_z, 5.8):
                 mx, mz = cand_x, cand_z
                 placed = True
                 break
@@ -2626,18 +2756,18 @@ def collect_city_graph_data(
             g = borough_geom[bid]
             step_i = 0
             while True:
-                r_fb = -39.0 - (step_i // 7) * 4.8
-                t_fb = ((step_i % 7) - 3) * 4.8
+                r_fb = -58.0 - (step_i // 7) * 6.5
+                t_fb = ((step_i % 7) - 3) * 6.5
                 cand_x = round(g["cx"] + r_fb * g["ux"] + t_fb * g["tx"], 2)
                 cand_z = round(g["cz"] + r_fb * g["uz"] + t_fb * g["tz"], 2)
                 step_i += 1
-                if not (abs(cand_x) <= 23.0 and abs(cand_z) <= 23.0) and _is_clear(cand_x, cand_z, 4.4):
+                if not (abs(cand_x) <= 28.0 and abs(cand_z) <= 28.0) and _is_clear(cand_x, cand_z, 5.8):
                     mx, mz = cand_x, cand_z
                     break
         occupied_points.append((mx, mz))
         assertion_monuments.append({**mon, "x": mx, "z": mz})
 
-    # Build enriched borough descriptors with live counts & center coordinates
+    # Build enriched borough descriptors with live counts, center coordinates & max_tower_h
     boroughs_out: list[dict[str, object]] = []
     for b in CITY_BOROUGHS:
         bid = str(b["id"])
@@ -2655,6 +2785,7 @@ def collect_city_graph_data(
                 "park_x": g["park_x"],
                 "park_z": g["park_z"],
                 "angle": g["angle"],
+                "max_tower_h": round(borough_max_h.get(bid, 0.0), 2),
                 "node_count": len(borough_buckets.get(bid, [])),
                 "assertion_built": int(borough_built_totals.get(bid, 0)),
                 "assertion_under_construction": int(borough_wip_totals.get(bid, 0)),
@@ -2662,7 +2793,7 @@ def collect_city_graph_data(
         )
 
     total_assertions = len(built_assertions) + len(wip_assertions)
-    return {
+    city_graph = {
         "meta": {
             "total_nodes": len(nodes_out),
             "total_edges": len(edge_records),
@@ -2682,6 +2813,24 @@ def collect_city_graph_data(
         "edges": edge_records,
         "assertion_monuments": assertion_monuments,
     }
+    return city_graph, building_shards
+
+
+def collect_city_graph_data(
+    source_root: Path,
+    repo_url: str,
+    *,
+    max_nodes: int = 240,
+    max_edges: int = 900,
+) -> dict[str, object]:
+    """Build deterministic 3D NF1 Block City data across 7 claim_type boroughs & embedded Assertions."""
+    city_graph, _ = collect_city_graph_and_shards(
+        source_root,
+        repo_url,
+        max_nodes=max_nodes,
+        max_edges=max_edges,
+    )
+    return city_graph
 
 
 def build_site(
@@ -2831,11 +2980,12 @@ def build_site(
                 chat_html = chat_html.replace(placeholder, value)
             (output_dir / "chat.html").write_text(chat_html, encoding="utf-8")
         if city_template_path is not None and Path(city_template_path).is_file():
-            city_data = collect_city_graph_data(source_root, repo_url)
+            city_data, building_shards = collect_city_graph_and_shards(source_root, repo_url)
             (output_dir / "city_graph.json").write_text(
                 json.dumps(city_data, ensure_ascii=False, separators=(",", ":")),
                 encoding="utf-8",
             )
+            write_city_building_shards(output_dir, building_shards)
             city_html = Path(city_template_path).read_text(encoding="utf-8")
             for placeholder, value in landing_replacements.items():
                 city_html = city_html.replace(placeholder, value)
