@@ -6023,3 +6023,4 @@
 | Heatley N, Kolson Kokohaare E, Strauss DC et al. (2020) Rare Tumors | 32913618 | 4 | 2026-12-29 | bb29f99c, 397cb513, af74b2d8, 77b5666e |
 | Kim S, Federman N, Gordon EM et al. (2017) — Mol Clin Oncol | 28588778 | 6 | 2026-12-29 | 9afa6127, 53b5c5ff, 19341bcf, c873578a, 23f98804, ce9828b5 |
 | Sherman LS, Rizvi TA, Karyala S, Ratner N (2000) J Cell Biol | 10973996 | 10 | 2026-12-29 | pending_4eb474c3, pending_47e1747e, pending_7e4bcc58, pending_0ab29687, pending_d42d9ad4, pending_769cdf76, pending_ec854dad, pending_012fbde2, pending_eadb06b0, pending_275d40ad |
+| Volontè et al. (2022) — Dermatol Ther | 35638252 | 5 | 2026-12-29 | fb8480f7, 0747a055, 1085214d, 26b49765, 1437cafe |
