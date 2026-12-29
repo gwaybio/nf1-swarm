@@ -5873,3 +5873,4 @@
 | Qasim et al. (2025) | 40984902 | 5 | 2026-12-28 | b9dea195, 7b780fbd, 64c1c7e2, dd76e27b, d2969b8f |
 | Giordano A, Canu L, Mastronardi M et al. (2025) — J Clin Med | 40869708 | 3 | 2026-12-28 | ac678190, f332a578, d19743fc |
 | Haefliger S, Ameline B, Blum V et al. (2025) | 41073541 | 3 | 2026-12-28 | a65f366e, 4ae49188, ba24a652 |
+| Tippner et al. (2025) | 41247561 | 12 | 2026-12-28 | abe91e10, eddb84b8, 36e03d58, 06aa1f9b, a4487bd1, b00d4532, 12548265, 5cfc90db, ccd182d9, a0d978ba, e620eb0f, 749fc868 |
