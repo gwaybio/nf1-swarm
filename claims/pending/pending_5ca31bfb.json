@@ -12,12 +12,29 @@
   "source_year": 2024,
   "source_date": "2024-03-05",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Denominator from Abstract/Methods: 'A subset of five patients had tissue available for targeted exome DNA sequencing' (2 of 5 = 40%); sequencing used clinical panels (FoundationOne, PGDx; 125-315 cancer-related genes) or an institutional 434-gene solid tumor panel on archival FFPE tissue (pre- or post-treatment, no Sanger validation); specific NF1 variants are in Supplementary Table S2 (inaccessible in PMC text).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C2828150",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Denominator from Abstract/Methods: 'A subset of five patients had tissue available for targeted exome DNA sequencing' (2 of 5 = 40%); sequencing used clinical panels (FoundationOne, PGDx; 125-315 cancer-related genes) or an institutional 434-gene solid tumor panel on archival FFPE tissue (pre- or post-treatment, no Sanger validation); specific NF1 variants are in Supplementary Table S2 (inaccessible in PMC text). Grounding (Otto, 2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer); HPV-positive oropharyngeal squamous cell carcinoma -> UMLS:C2828150 (SRI Name Resolver + SRI Node Normalizer canonical biolink:Disease; parent MONDO term is MONDO:0044704 oropharynx squamous cell carcinoma); organism -> NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in Disease node, not UBERON); assay_id left null (no exact OBI term for mixed targeted clinical panels); ECO:0000180 verified via identifier_lookups.py (EBI OLS4 ECO). RTX-KG2 edge check (2026-12-28): 0 matches for NCBIGene:4763|UMLS:C2828150 and NCBIGene:4763|MONDO:0044704.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "HPV positive oropharyngeal squamous cell carcinoma",
+    "object_id": "UMLS:C2828150"
+  },
   "source_tier": "primary",
   "source_quote": "Other genes harboring mutations among 40% (n = 2) of persistent HPV-positive OPSCC tumors were NF1, KMT2D, PIK3C2B, and TGFBR2.",
   "bel_notation": null,
@@ -26,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

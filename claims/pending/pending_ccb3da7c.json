@@ -12,8 +12,19 @@
   "source_year": 2024,
   "source_date": "2024-03-05",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "TCGA HPV-positive denominator from Results (Mutational analysis): '45 HPV-positive tumors' (compared with 40% [2/5] NF1 mutation prevalence in the chemoradiation-resistant persistent HPV-positive OPSCC cohort).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0010150",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "TCGA HPV-positive denominator from Results (Mutational analysis): '45 HPV-positive tumors' (compared with 40% [2/5] NF1 mutation prevalence in the chemoradiation-resistant persistent HPV-positive OPSCC cohort). Grounding (Otto, 2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer); HPV-positive head and neck squamous cell carcinoma -> closest canonical disease CURIE is MONDO:0010150 (head and neck squamous cell carcinoma, SRI Name Resolver + SRI Node Normalizer; no HPV-positive HNSCC subtype CURIE exists in MONDO/SRI); organism -> NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO Disease node, not UBERON); assay_id left null; ECO:0000180 verified via identifier_lookups.py (EBI OLS4 ECO). semantic_triple left null (claim-only per DESIGN.md A7: 0% mutation prevalence in the HPV-positive HNSCC subset lacks a subtype-specific CURIE, so a negative triple against general MONDO:0010150 would lack required object granularity and falsely conflict with full-cohort prevalence in 2eb297f5). RTX-KG2 edge check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0010150.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +37,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

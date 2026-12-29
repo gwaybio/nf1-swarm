@@ -12,12 +12,29 @@
   "source_year": 2024,
   "source_date": "2024-03-05",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort size from Results (Mutational analysis): 'Within the entire TCGA HNSCC cohort (n = 506 with available mutation data) including both HPV-positive and HPV-negative cohorts'.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0010150",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort size from Results (Mutational analysis): 'Within the entire TCGA HNSCC cohort (n = 506 with available mutation data) including both HPV-positive and HPV-negative cohorts'. Grounding (Otto, 2026-12-28): NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer); head and neck squamous cell carcinoma -> MONDO:0010150 (SRI Name Resolver + SRI Node Normalizer); organism -> NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO Disease node, not UBERON); assay_id left null; ECO:0000180 verified via identifier_lookups.py (EBI OLS4 ECO). RTX-KG2 edge check (2026-12-28): 0 matches for NCBIGene:4763|MONDO:0010150.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "head and neck squamous cell carcinoma",
+    "object_id": "MONDO:0010150"
+  },
   "source_tier": "primary",
   "source_quote": "The prevalence of other recurrent mutations, respectively, was less than 20% in the full TCGA cohort: NF1 (2.8%), KMT2D (16.2%), PIK3C2B (1.4%), and TGFBR2 (4.7%).",
   "bel_notation": null,
@@ -26,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
