@@ -5791,3 +5791,4 @@
 | Engler DA et al. (2012) PLoS One | 22355333 | 0 | 2026-12-28 | 0 claims |
 | Lee S et al. (2020) Cell Rep | 32294438 | 6 | 2026-12-28 | pending_2aad2e3c, pending_9f1f4181, pending_762ff18d, pending_2915b477, pending_3712b20a, pending_f4cda6f7 |
 | Charest et al. (2018) J Nucl Med Technol | 29127250 | 3 | 2026-12-28 | 0c8d4b42, 2933b895, 14db3969 |
+| Huq et al. (2015) Fam Cancer | 25362541 | 1 | 2026-12-28 | a7a49e64 |
