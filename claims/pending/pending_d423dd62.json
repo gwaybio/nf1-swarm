@@ -13,11 +13,33 @@
   "source_date": "2016-04-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4524",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010566",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "MTHFR",
+    "subject_id": "NCBIGene:4524",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Hamartoma",
+    "object_id": "HP:0010566"
+  },
   "bel_notation": null,
   "source_quote": "We also found a significant relationship between the MTHFR C1298C polymorphism and the incidence of hamartoma (p=0.019) (AA vs. AC: OR 2.12, 95% CI 0.662-6.809; p=0.203).",
-  "notes": "Full text unavailable, extracted from abstract (journal OJS PDF download gated by Cloudflare). Cohort: 55 pediatric patients diagnosed with NF1 (2005-2014) and 44 healthy controls (abstract). The abstract reports 'MTHFR C1298C' (p=0.019) alongside the nonsignificant AA vs. AC comparison (OR 2.12, 95% CI 0.662-6.809; p=0.203) without reporting the AA vs. CC odds ratio or genotype counts.",
+  "notes": "Full text unavailable, extracted from abstract (journal OJS PDF download gated by Cloudflare). Cohort: 55 pediatric patients diagnosed with NF1 (2005-2014) and 44 healthy controls (abstract). The abstract reports 'MTHFR C1298C' (p=0.019) alongside the nonsignificant AA vs. AC comparison (OR 2.12, 95% CI 0.662-6.809; p=0.203) without reporting the AA vs. CC odds ratio or genotype counts. Grounding (otto, 2026-12-28): SRI Name Resolver + SRI Node Normalizer + nf1_core_cache. MTHFR=NCBIGene:4524 (Gene, NCBITaxon:9606; gene-level subject used for C1298C polymorphism without HGVS reference sequence), Hamartoma=HP:0010566 (Phenotype; normalizes to MONDO:0006499), neurofibromatosis type 1=MONDO:0018975 (Disease), human=NCBITaxon:9606. RTX-KG2 check: 0 edges for NCBIGene:4524|HP:0010566 and NCBIGene:4524|MONDO:0018975.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +48,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
