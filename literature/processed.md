@@ -5927,3 +5927,4 @@
 | Seres et al. (2024) Cancers (Basel) | 39409887 | 21 | 2026-12-29 | 5c4e0766, f40e6b15, b1d3b167, 0cc40a9f, e42ad323, 7c4da81d, cd0be1a6, 6742b17b, 8d2485af, 042dc162, 8a8b96ff, 29595300, 76e5a8d4, 4ef949ee, 3d294836, f06d172b, d09f153c, 0f8c8458, e7b12e7d, 7c54de93, ceb9351c |
 | Gutmann DH (2024) — Neurooncol Adv | 38855054 | 8 | 2026-12-29 | pending_05988e62, pending_2e1b4367, pending_5c20370d, pending_6a16b8f0, pending_6d5f7232, pending_978fd08e, pending_991350de, pending_ce07e953 |
 | Stahl & Tomchik (2024) Learn Mem | 38876485 | 21 | 2026-12-29 | aeab706d, fb52414e, f996262b, 5f90896e, 832b0083, 3b638a52, 47ffc71a, c9311045, 8c2f10e9, 1afe805e, afc0edc0, 27d0c3dd, 332e8fab, bacb4ba1, 0306219f, 60d3e31c, 5dc28e1b, d90ed820, 816bf6b2, 01cbcf2c, 449f3190 |
+| Papadopoulou-Marketou et al. (2024) | 38893191 | 9 | 2026-12-29 | c6f7809f, c5b6fd95, 2f860fe8, 49fa44c3, aada552b, bc820ebd, 2e487f32, f1bc4730, 940e7beb |
