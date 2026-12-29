@@ -5740,3 +5740,4 @@
 | Rooper LM, White MJ, Duffield AS et al. (2022) | 35426462 | 1 | 2026-12-28 | 6e01d85f |
 | Bai et al. (2022) Biomed Res Int | 35496054 | 3 | 2026-12-28 | 433c371a, 0714d06c, a96ac3b3 |
 | Lazea et al. (2022) | 35330917 | 11 | 2026-12-28 | pending_be3b32b0, pending_f87487ee, pending_b46c7720, pending_5f052b48, pending_81fd0e9f, pending_aa971380, pending_6b2c38fe, pending_051b47b7, pending_9b39d4b1, pending_db26d4fd, pending_2da5cd78 |
+| Somatilaka et al. (2022) — Oncogene | 35393544 | 32 | 2026-12-28 | 0874f828, 6a843f54, eac2a19c, e2087422, 941cff85, adc5a1fa, ceb7eb77, e9d4adc5, f2bc369b, fb292abe, d865d79c, 7d100337, c2c9c163, b5c7f357, d426a214, 01669568, c3e1172f, fb8789ee, 411a5bab, 53ff1b6f, eaa98700, 21dc9f62, e36d53c4, ee3dd32a, 2adb3ecd, 14ff864a, 945fc266, 0df4ab3d, 8696f953, 58a396d1, d8c32b33, e5beb84d |
