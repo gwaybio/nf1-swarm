@@ -6020,3 +6020,4 @@
 | Bennebroek et al. (2022) — Cancers (Basel) | 36551572 | 9 | 2026-12-29 | pending_2e7cd411, pending_98b7e5f1, pending_22526a1e, pending_1c84a9b3, pending_9fc06d90, pending_571d7dd4, pending_b4371a32, pending_52cef215, pending_b9a0030a |
 | Carlier et al. (2018) Sci Rep | 29410461 | 5 | 2026-12-29 | pending_4a4a3fc4, pending_f019ce51, pending_00bf13f2, pending_b2809581, pending_245236c3 |
 | Tekavec K, Švara T, Knific T et al. (2022) — Vet Sci | 35622732 | 15 | 2026-12-29 | 553097d9, e5e0321f, 614e722d, 67e40ed1, af638f95, fe513ffc, 5c7c546e, 3d6fcfc9, 646d20c4, 153c71a6, f43c523c, 0d7df8e6, 926cb594, 65ca8325, de1c76d2 |
+| Heatley N, Kolson Kokohaare E, Strauss DC et al. (2020) Rare Tumors | 32913618 | 4 | 2026-12-29 | bb29f99c, 397cb513, af74b2d8, 77b5666e |
