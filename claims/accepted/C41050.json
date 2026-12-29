@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "C41050",
   "resurrected_from": null,
   "claim_type": "genetic_association",
   "evidence_strength": 2,
@@ -9,7 +9,7 @@
   "source_title": "Targeted next generation sequencing in Chinese colorectal cancer patients guided anti-EGFR treatment and facilitated precision cancer medicine.",
   "source_year": 2017,
   "source_date": "2017-12-01",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Gene",
@@ -19,6 +19,11 @@
     {
       "label": "Disease",
       "identifier": "MONDO:0005575",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
       "edge_type": "HAS_OBJECT"
     }
   ],
@@ -45,6 +50,11 @@
       "event": "grounded",
       "date": "2026-12-28",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-28",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -62,9 +72,12 @@
   "construct": null,
   "assay": "508-gene hybrid capture-based targeted next-generation sequencing (Illumina HiSeq 2500)",
   "assay_id": null,
-  "pending_id": "9841a274",
-  "claim_text": "In 57 Chinese colorectal cancer patients profiled by 508-gene targeted next-generation sequencing, two additional tumors harbored actionable somatic NF1 alterations co-occurring with higher-priority actionable alterations.",
-  "source_quote": "In this case, only the actionable alteration with the best clinical option, such as on-label agents will be exhibited in molecular classification (Figure 2). The additional overlapping actionable alterations included the following: PIK3CA (n=5), FBXW7 (n=2), NF1 (n=2), PTEN (n=1), HER2 (n=1), mTOR (n=1), ATM (n=1), EGFR (n=1) and ERG-TMPRSS2 (n=1) (Figure 4).",
-  "notes": "Results, Association between actionable alterations (57 Chinese CRC patients). Combined with the 1/57 patient whose primary actionable alteration was NF1 (Figure 2), 3/57 (5.3%) tumors in total carried actionable NF1 alterations (Table 1). Supplementary Tables 1-3 were not included in the PMC text. Grounding (Otto, 2026-12-28, SRI Name Resolver + Node Normalizer via batch_ground_lookup.py; edge_constraints.yaml v2.2): NF1 (NCBIGene:4763, Gene) GENE_ASSOCIATED_WITH_CONDITION colorectal cancer (MONDO:0005575, Disease). Context: organism_id=NCBITaxon:9606; tissue_id left null (tumor identity belongs in MONDO); assay_id left null (no exact OBI term for 508-gene hybrid capture-based targeted NGS); evidence_type=ECO:0000180 verified via identifier_lookups.py. RTX-KG2 edge check (2026-12-28): NCBIGene:4763|MONDO:0005575 (0 matches).",
-  "variant": null
+  "pending_id": null,
+  "claim_text": "The somatic nonsense variant NF1 R1306* was detected co-occurring with EGFR amplification by 508-gene targeted next-generation sequencing in a Chinese colorectal cancer tumor.",
+  "source_quote": "NF1 R1306* + EGFR amplification",
+  "notes": "Table 1 (\"NGS results and clinical implication in 57 CRC patients\"), grouped under \"Approved anti-EGFR therapy: 14/57 (24.6%)\" (RAS/BRAF/PIK3CA/PTEN/HER2 wild-type). Sequencing reads were aligned to NCBI hg19 (Materials and Methods, NGS-based assay); transcript/protein reference sequence for R1306* was not stated. Grounding (Otto, 2026-12-28, SRI Name Resolver + Node Normalizer via batch_ground_lookup.py; edge_constraints.yaml v2.2): NF1 (NCBIGene:4763, Gene) GENE_ASSOCIATED_WITH_CONDITION colorectal cancer (MONDO:0005575, Disease); co-occurring EGFR (NCBIGene:1956, Gene, HAS_OBJECT). Variant R1306* not normalized by variant_normalizer.py because transcript/protein reference sequence is not stated in the paper. Context: organism_id=NCBITaxon:9606; tissue_id left null (tumor identity belongs in MONDO); assay_id left null (no exact OBI term for 508-gene hybrid capture-based targeted NGS); evidence_type=ECO:0000180 verified via identifier_lookups.py. RTX-KG2 edge check (2026-12-28): NCBIGene:4763|MONDO:0005575 (0 matches).",
+  "variant": {
+    "text": "R1306*",
+    "reference_sequence": "not stated"
+  }
 }
