@@ -13,8 +13,34 @@
   "source_date": "2021-01-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "From GENIE v7.0 and cBioPortal pan-cancer genomic database analysis (119,538 nonredundant samples; Figure 2: 'Cancer Type Distributions of Coexisting Mutations of RAS or RAS Regulatory Genes for BRAF Mutations'). NF1 alterations included SNVs, indels, and NF1 copy number loss (Statistical Analysis: 'The SNVs and indels, fusions (for BRAF), and copy number alterations (RAS amplification and NF1 loss) were included in the analysis').",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011962",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "From GENIE v7.0 and cBioPortal pan-cancer genomic database analysis (119,538 nonredundant samples; Figure 2: 'Cancer Type Distributions of Coexisting Mutations of RAS or RAS Regulatory Genes for BRAF Mutations'). NF1 alterations included SNVs, indels, and NF1 copy number loss (Statistical Analysis: 'The SNVs and indels, fusions (for BRAF), and copy number alterations (RAS amplification and NF1 loss) were included in the analysis'). Grounding (2026-12-28, Otto): resolved via SRI Name Resolver + Node Normalizer (NCBIGene:673 BRAF, NCBIGene:4763 NF1, MONDO:0005105 melanoma, MONDO:0011962 endometrial cancer, MONDO:0004992 cancer, NCBITaxon:9606 Homo sapiens). Claim-only (semantic_triple: null): conditional BRAF+NF1 co-alteration cancer-type preference across multiple cancers has no fitting Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check (NF1-BRAF, NF1-melanoma, NF1-endometrial cancer, BRAF-melanoma): 0 edges returned (absent or endpoint empty).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +52,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted next generation sequencing and cancer-type coalteration distribution analysis"
 }
