@@ -10,7 +10,23 @@
   "source_date": "2023-02-07",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0957196",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +37,23 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spinal cord",
+  "tissue_id": "UBERON:0002240",
   "assay": "targeted sequencing",
   "source_quote": "Interestingly, NF1 mutation occurred in 44.12% (15/34) of H3 K27M‐mutant diffuse glioma and was mutually exclusive to TP53 mutation (p = 0.0021, Fisher's test).",
   "pending_id": "88522495",
   "claim_text": "NF1 mutations are mutually exclusive with TP53 mutations in H3 K27M-mutant spinal cord diffuse glioma (p = 0.0021, Fisher's exact test, n = 34).",
   "claim_type": "genetic_association",
   "knowledge_level": "statistical_association",
-  "notes": "Among 34 targeted-sequenced H3 K27M-mutant spinal cord diffuse gliomas, NF1 mutations occurred in 15/34 (44.12%) and TP53 mutations in 20/34 (58.8%), with mutual exclusivity assessed by Fisher's test (p = 0.0021; Results, 'The molecular landscape reveals the molecular heterogeneity of H3 K27M-mutant spinal cord diffuse gliomas', Figure 2A, Table S4)."
+  "notes": "Among 34 targeted-sequenced H3 K27M-mutant spinal cord diffuse gliomas, NF1 mutations occurred in 15/34 (44.12%) and TP53 mutations in 20/34 (58.8%), with mutual exclusivity assessed by Fisher's test (p = 0.0021; Results, 'The molecular landscape reveals the molecular heterogeneity of H3 K27M-mutant spinal cord diffuse gliomas', Figure 2A, Table S4). Grounding (Otto, 2026-12-28, SRI Name Resolver + Node Normalizer + OLS4/EBI via identifier_lookups.py): claim-only (semantic_triple: null, DESIGN.md A7) because no predicate in edge_constraints.yaml v2.2 represents somatic mutation mutual exclusivity between two genes in a tumor context. Entities: NF1 = NCBIGene:4763, TP53 = NCBIGene:7157, diffuse midline glioma, H3 K27M-mutant = MONDO:0957196, organism_id = NCBITaxon:9606 (Homo sapiens), tissue_id = UBERON:0002240 (spinal cord), evidence_type = ECO:0000180 (clinical study evidence); assay 'targeted sequencing' preserved as text (no exact OBI mapping). RTX-KG2 edge checks NCBIGene:4763|NCBIGene:7157, NCBIGene:4763|MONDO:0957196, and NCBIGene:7157|MONDO:0957196 each returned 0 matches."
 }
