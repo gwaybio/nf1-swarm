@@ -5427,3 +5427,4 @@
 | Vuong HG et al. (2021) — J Neurooncol | 34796414 | 2 | 2026-12-28 | a4cd4ab2, 31cff3ae |
 | Jin et al. (2024) | 38565986 | 1 | 2026-12-28 | 64c49039 |
 | Williams et al. (2023) | 37524847 | 3 | 2026-12-28 | pending_125b8fb7, pending_3dc4e468, pending_62c106a9 |
+| Goetze S, van Drogen A, Albinus JB et al. (2024) Clin Proteomics — clinical proteomics methodology benchmark of hybrid-PRM/DIA vs standalone DIA on 185 TAA peptides and 30 biobanked melanoma patient samples using a 30-AQUA-peptide / 28-protein melanoma marker panel (PMC10988896 full text read; no ErratumIn; NF1 proteotypic peptide LFDLVDGFAESTK monitored solely as one of 28 panel proteins to illustrate improved MS2 extraction reproducibility in sample M180213 [Fig. 5B]; zero primary NF1 biology, NF1 mutation/variant, drug-response, or clinical-outcome findings; 1 cited primary NF1 PMID verified [34331013] plus review [28067895]; out of scope, 0 NF1 claims) | 38565978 | 0 | 2026-12-28 | 0 claims |
