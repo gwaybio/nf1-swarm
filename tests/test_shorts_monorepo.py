@@ -160,8 +160,41 @@ def test_story_jargon_guard_rejects_raw_pv_and_undefined_mpnst():
 
     cut_mpnst_ok = {
         "scenes": [
-            {"title": "Test", "copy": "4% developed MPNST, a nerve cancer.", "voice": "4% developed MPNST, a nerve cancer."},
+            {"title": "Test", "copy": "4% developed an MPNST, a nerve cancer.", "voice": "4% developed an MPNST, a nerve cancer."},
             {"title": "End", "copy": "Earlier onset distinguishes NF1 cases.", "voice": "Earlier onset distinguishes NF1 cases."},
         ]
     }
     story.check_language(cut_mpnst_ok)
+
+    # Reject missing article ("had MPNST") and number overload (>3 numbers in one scene)
+    cut_article = {
+        "scenes": [
+            {"title": "Test", "copy": "4% had MPNST, a nerve cancer.", "voice": "4% had MPNST, a nerve cancer."},
+            {"title": "End", "copy": "Earlier onset distinguishes NF1 cases.", "voice": "Earlier onset distinguishes NF1 cases."},
+        ]
+    }
+    try:
+        story.check_language(cut_article)
+        raise AssertionError("Expected ValueError for 'had MPNST'")
+    except ValueError as exc:
+        assert "an MPNST" in str(exc)
+
+    cut_nums = {
+        "scenes": [
+            {"title": "Test", "copy": "1, 2, 3, and 4 numbers in one line.", "voice": "1, 2, 3, and 4 numbers in one line."},
+            {"title": "End", "copy": "Keep Shorts focused on one takeaway.", "voice": "Keep Shorts focused on one takeaway."},
+        ]
+    }
+    try:
+        story.check_language(cut_nums)
+        raise AssertionError("Expected ValueError for >3 numbers in one scene")
+    except ValueError as exc:
+        assert "too many numbers" in str(exc)
+
+    # Existing approved stories must all still pass check_language()
+    import json
+    ep = json.loads((SHORTS / "episode.json").read_text())
+    for cut in ep["cuts"].values():
+        story.check_language(cut)
+    for fp in sorted((SHORTS / "stories").glob("*.json")):
+        story.check_language(json.loads(fp.read_text()))

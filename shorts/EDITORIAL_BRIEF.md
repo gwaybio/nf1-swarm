@@ -21,8 +21,10 @@ End with the supported difference the viewer can now explain, spoken and display
 Ask what would be lost if the last scene disappeared; if nothing important, revise rather than approve, even when every fact is accurate.
 Use five to twelve six-second scenes for an advanced high-school reader, with the same sentence spoken and displayed.
 Use the shortest version that preserves the explanation and consequence; never cut those to hit five scenes.
-Define unfamiliar words briefly at first use; prefer plain language to diagnostic labels.
-Use person-first language, respect variation, and avoid advice, stigma, commands and individual predictions.
+Define unfamiliar words briefly at first use; prefer plain language to diagnostic labels and never leave acronyms (such as PV, SMR, HR, or MPNST) undefined.
+Focus each Short on one or two clear takeaways and at most two or three memorable numbers total — never stack multiple statistics in one scene or let numbers obscure the human meaning.
+Write warmly and sensitively for people living with NF1, families, and friends: use person-first language ("people with NF1" rather than "NF1 patients" outside explicit clinical study phrasing), respect variation, frame serious risks calmly in context (for example, noting when most people are unaffected), and avoid advice, stigma, commands and individual predictions.
+Use natural spoken English with articles ("an MPNST", not "had MPNST") and keep each six-second scene concise so it speaks comfortably without rushing.
 Distinguish genetic findings from diagnoses and birth rates, and past odds from future risk.
 Keep populations, comparisons and timing attached to numbers.
 Cite the exact supporting Claims or Assertions per sentence, separately from diagram context.

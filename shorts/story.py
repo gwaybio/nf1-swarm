@@ -31,17 +31,22 @@ def sync_opening(cut):
 
 
 def check_language(cut):
-    """Catch common omissions and undefined jargon even for prepared or cached stories without a model call."""
+    """Catch common omissions, undefined jargon, grammar slips, and number overload before rendering."""
     shots = cut['scenes']
+    num_re = re.compile(r'(?<![\w.])-?\d+(?:[.,]\d+)*(?:%|‰)?(?!\w)')
     terms = {'neurofibromin': r'protein', 'neurofibromas?': r'growths?|tumors?',
              'scoliosis': r'curv\w*', 'ras': r'signal\w*|switch|protein',
              'mpnst': r'nerve[\s-]*sheath|nerve\s+(?:cancer|tumor)|malignant\s+nerve|sarcoma'}
     for field in ('voice', 'copy'):
         raw_texts = [' '.join(s[field].split()) for s in shots]
-        for raw in raw_texts:
+        for idx, raw in enumerate(raw_texts, start=1):
             m = re.search(r'\b(PV-Only|PV|SMR|HR)\b', raw)
             if m:
-                raise ValueError(f'Avoid raw acronym {m.group(1)} in {field}; use plain language')
+                raise ValueError(f'Scene {idx}: avoid raw acronym {m.group(1)} in {field}; use plain language')
+            if re.search(r'\b(?:had|has|have|with|developed)\s+MPNST\b', raw):
+                raise ValueError(f'Scene {idx}: use natural article "an MPNST" in {field}')
+            if len(num_re.findall(raw)) > 3:
+                raise ValueError(f'Scene {idx}: too many numbers in one scene ({field}); keep focus on 1–2 takeaways')
         texts = [t.lower() for t in raw_texts]
         for term, gloss in terms.items():
             for i, text in enumerate(texts):
@@ -56,6 +61,25 @@ def check_language(cut):
             raise ValueError('Close with a concrete implication in '+field)
     if re.search(r'\bso what\b', ' '.join(shots[-1][k] for k in ('title','copy','voice')), re.I):
         raise ValueError('Show the implication without labeling it')
+
+
+def check_spoken_budget(cut, max_units=17):
+    """Fast pre-render spoken-length check for 6-second scenes (4-digit numbers & acronyms count extra)."""
+    for idx, s in enumerate(cut['scenes'], start=1):
+        words = s['voice'].split()
+        units = 0
+        for w in words:
+            clean = re.sub(r'[^A-Za-z0-9]', '', w)
+            if clean.isdigit() and len(clean) >= 4:
+                units += 4
+            elif clean.isupper() and len(clean) >= 4:
+                units += 3
+            elif clean.isdigit() and len(clean) == 3:
+                units += 2
+            else:
+                units += 1
+        if units > max_units:
+            raise ValueError(f'Scene {idx}: spoken length too dense ({units} units > {max_units}); shorten for 6s pacing')
 
 
 def check_quote_numbers(cfg, revision, repo=REPO):
