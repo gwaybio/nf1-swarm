@@ -489,10 +489,18 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     assert "UNDER CONSTRUCTION" in city_html
     assert "DETERMINISTIC 3D CITY · ZERO LLM · AUTO-GROWS WITH CORPUS" in city_html
 
-    # Verify landing.html #questModal, game.html, and chat.html link to city.html
+    # Verify landing.html #questModal Explore section has only graph.html + city.html ("Overworld Map"), not nerd.html
     landing_html = (out / "index.html").read_text(encoding="utf-8")
-    modal_match = re.search(r'id="questModal".*?</div>\s*</div>\s*</div>', landing_html, re.DOTALL)
-    assert modal_match is not None
-    assert 'href="city.html"' in modal_match.group(0)
+    explore_match = re.search(
+        r'Do you want to explore the knowledge\?.*?</div>\s*</div>',
+        landing_html,
+        re.DOTALL,
+    )
+    assert explore_match is not None
+    explore_block = explore_match.group(0)
+    assert 'href="graph.html"' in explore_block
+    assert 'href="city.html"' in explore_block
+    assert "EXPLORE THE OVERWORLD MAP" in explore_block
+    assert 'href="nerd.html"' not in explore_block
     assert 'href="city.html"' in (out / "game.html").read_text(encoding="utf-8")
     assert 'href="city.html"' in (out / "chat.html").read_text(encoding="utf-8")
