@@ -19,21 +19,55 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "whole-exome sequencing and Sanger sequencing",
   "variant": {
     "text": "c.2320A>C (p.(Thr774Pro))",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31227286A>C",
+    "mane_c_hgvs": "NM_001042492.3:c.2320A>C",
+    "mane_p_hgvs": "NP_001035957.1:p.(Thr774Pro)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-28"
   },
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Source location: Table 2 (Genetic diagnosis obtained by exome sequencing in 200 individuals with idiopathic short stature, PMC5993671) and Table 3 (Ras-MAPK pathway: KRAS (1), MAP2K1 (1), NF1 (1), PTPN11 (1)). Patient AffOnly 50 was among 200 representative patients (100 trios, 100 affected-only) selected from 491/565 short-stature patients undiagnosed after systematic phenotyping and targeted genetic testing; de novo segregation was confirmed by Sanger sequencing and classified Pathogenic (IIIb) per ACMG criteria. Supplementary Tables S3-S6 were not included in PMC XML."
+  "notes": "Source location: Table 2 (Genetic diagnosis obtained by exome sequencing in 200 individuals with idiopathic short stature, PMC5993671) and Table 3 (Ras-MAPK pathway: KRAS (1), MAP2K1 (1), NF1 (1), PTPN11 (1)). Patient AffOnly 50 was among 200 representative patients (100 trios, 100 affected-only) selected from 491/565 short-stature patients undiagnosed after systematic phenotyping and targeted genetic testing; de novo segregation was confirmed by Sanger sequencing and classified Pathogenic (IIIb) per ACMG criteria. Supplementary Tables S3-S6 were not included in PMC XML. Grounding (otto, 2026-12-28): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), HP:0004322 (Short stature) resolved via SRI Name Resolver + Node Normalizer / NF1 core cache; NCBITaxon:9606 (Homo sapiens) verified via identifier_lookups.py (OLS4); assay_id omitted because assay combines WES and Sanger sequencing. Variant NM_001042492.2:c.2320A>C normalized via VariantValidator 4.0.1.dev7+gbdab9c72f to NC_000017.11:g.31227286A>C, NM_001042492.3:c.2320A>C, NP_001035957.1:p.(Thr774Pro) (separating concatenated p.(Thr774Pro) notation). RTX-KG2 edge checks (NCBIGene:4763|MONDO:0018975, NCBIGene:4763|HP:0004322) returned 0 matches on 2026-12-28 (empty response may reflect lookup unavailability)."
 }
