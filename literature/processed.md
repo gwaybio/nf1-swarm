@@ -5569,3 +5569,4 @@
 | Stafstrom et al. (2017) | 28367137 | 22 | 2026-12-28 | 5daabc6c, 0628fc6f, 86026958, 193f56ae, 903e3c6e, d665757a, 3f530025, 4a6dc316, d7ccce97, fd8d6525, 28432929, f68aa920, d6d1cd77, d6992eae, c67e8bc8, 8b49babb, bcaa4f77, c94e6cc9, ed52ea2c, c334c194, c55bae8f, cc259953 |
 | Chan et al. (2017) Clin Neuropathol | 28699883 | 1 | 2026-12-28 | 25eb6926 |
 | Nieto et al. (2017) | 28783725 | 1 | 2026-12-28 | f3c901f1 |
+| Yao et al. (2017) — Nature | 28783719 | 3 | 2026-12-28 | pending_7ea4e49e, pending_9e178466, pending_737ee5ba |
