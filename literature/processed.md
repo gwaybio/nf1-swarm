@@ -5445,3 +5445,4 @@
 | Alonso-Luna et al. (2024) | 38093606 | 1 | 2026-12-28 | 1b61a81c |
 | Zhao et al. (2023) — Cancer Biol Ther | 38032149 | 2 | 2026-12-28 | 924d7b14, bc7ddf73 |
 | Li B, Chen X, Xian H et al. (2023) PeerJ | 38050610 | 1 | 2026-12-28 | pending_73e9b4c1 |
+| Risinskaya et al. (2023) Int J Mol Sci | 38139431 | 1 | 2026-12-28 | pending_cf369881 |
