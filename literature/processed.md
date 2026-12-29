@@ -5553,3 +5553,4 @@
 | Shammas NW et al. (2016) — Case Rep Cardiol | 27867667 | 4 | 2026-12-28 | pending_6c02645f, pending_a9ab4722, pending_ac0f0290, pending_0a521085 |
 | Kato S, Lippman SM, Flaherty KT et al. (2016) J Natl Cancer Inst | 27059373 | 13 | 2026-12-28 | pending_74b4ae3a, pending_4a3ce07c, pending_e6ce9675, pending_06751e64, pending_5de34850, pending_5d28ab69, pending_7ebdce83, pending_f2c5d2d2, pending_65429c26, pending_6d118649, pending_f927bc92, pending_4b346051, pending_6b6e574d |
 | Shi J, Hua X, Zhu B et al. (2016) — PLoS Med | 27923066 | 1 | 2026-12-28 | e7f0667d |
+| Batista PB, Bertollo EM, Costa Dde S et al. (2015) Arq Neuropsiquiatr | 26083891 | 19 | 2026-12-28 | 9d3ef284, 80df4db6, ad2943b8, 3ef6f290, e5ae96c1, 5a682ced, af55bb29, d7309bd3, 2b71fbd0, 9eb37dba, 199f2bf2, 779a172c, 2b1bee49, ec62bcad, dd06d791, 779f0327, a892198c, 2d6fe9a1, b28277a7 |
