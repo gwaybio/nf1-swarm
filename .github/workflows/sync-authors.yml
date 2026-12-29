@@ -1,0 +1,79 @@
+name: Sync paper authors
+
+on:
+  schedule:
+    - cron: '30 3 * * 0'   # Weekly Sunday 03:30 UTC (30 minutes before pages.yml at 04:00)
+  workflow_dispatch:
+
+concurrency:
+  group: sync-authors
+  cancel-in-progress: false
+
+jobs:
+  sync-authors:
+    name: Incremental OpenAlex author sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # push updated literature/*.jsonl files to main
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Sync OpenAlex paper authors and push with retry
+        run: |
+          git config user.name "Emily (nf1-swarm)"
+          git config user.email "emily@nf1-swarm.bot"
+
+          max_attempts=5
+          for attempt in 1 2 3 4 5; do
+            if [ "$attempt" -gt 1 ]; then
+              git fetch origin main
+              git reset --hard origin/main
+            fi
+
+            uv run python scripts/sync_paper_authors.py --report | tee /tmp/sync_authors.out
+
+            if git diff --quiet literature/; then
+              echo "No author metadata changes to commit"
+              break
+            fi
+
+            git add literature/institutions.jsonl literature/authors.jsonl literature/paper_authors.jsonl
+
+            if git diff --cached --quiet; then
+              echo "No staged changes to commit"
+              break
+            fi
+
+            git commit \
+              -m "chore(literature): sync OpenAlex paper authors $(date -u +%Y-%m-%d)" \
+              -m "Co-authored-by: Gregory Way <gregory.way@gmail.com>"
+
+            if git push origin HEAD:main; then
+              break
+            fi
+
+            if [ "$attempt" -lt "$max_attempts" ]; then
+              delay=$((attempt * 2))
+              echo "Push failed on attempt ${attempt}/${max_attempts}; retrying in ${delay}s..."
+              sleep "$delay"
+            else
+              echo "ERROR: failed to push author sync to main after ${max_attempts} attempts" >&2
+              exit 1
+            fi
+          done
+
+          if [ -f /tmp/sync_authors.out ]; then
+            {
+              echo "## OpenAlex author sync"
+              echo ""
+              echo '```text'
+              cat /tmp/sync_authors.out
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
