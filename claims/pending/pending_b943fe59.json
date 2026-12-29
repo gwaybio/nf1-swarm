@@ -13,8 +13,30 @@
   "source_tier": "primary",
   "source_quote": "Similarly, Nf1, a known genetic driver of brain and spinal gliomas [34], was found to be mutated in two tumors (p = 0.0010, FDR 0.17, LRT).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioma",
+    "object_id": "MONDO:0021042"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
@@ -23,10 +45,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Cohort context (Results, 'Whole-exome sequencing reveals the mutational landscape'): 'we performed whole-exome sequencing (WES) on 17 tumors (9 brain and 8 spinal gliomas)' from EGFRvIII; nes-cre mice. Erratum PMID:32799926 (Genome Biol 2020;21:206) updated Nlrp1b focal deletion interpretation and Yoon Ha Choi's name only; Nf1 WES data are unaffected.",
+  "notes": "Cohort context (Results, 'Whole-exome sequencing reveals the mutational landscape'): 'we performed whole-exome sequencing (WES) on 17 tumors (9 brain and 8 spinal gliomas)' from EGFRvIII; nes-cre mice. Erratum PMID:32799926 (Genome Biol 2020;21:206) updated Nlrp1b focal deletion interpretation and Yoon Ha Choi's name only; Nf1 WES data are unaffected. Grounding (2026-12-28, SRI Name Resolver + Node Normalizer): NF1=NCBIGene:4763, EGFR=NCBIGene:1956, glioma=MONDO:0021042, Mus musculus=NCBITaxon:10090. tissue_id omitted (multi-tissue: brain and spinal cord); genotype_id omitted (compound genotype). RTX-KG2 edge check (NCBIGene:4763|MONDO:0021042): 0 edges returned (2026-12-28).",
   "organism": "Mus musculus",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "brain and spinal cord",
   "genotype": "EGFRvIII/+; nes-cre/+",
   "assay": "whole-exome sequencing with MuSiC likelihood ratio test"

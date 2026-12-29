@@ -13,7 +13,28 @@
   "source_tier": "primary",
   "source_quote": "Although neither Spred1 nor Nav3 mutations affected tumor cell sensitivity to EGFR inhibition with afatinib (Additional file 1: Fig. S27a), loss of Spred1 or Nav3 increased sensitivity of EGFRvIII-tumor cells to MEK inhibitor treatment with trametinib (Fig. 8f, g).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:61390",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "agent_type": "text_mining_agent",
@@ -23,12 +44,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Methods ('CRISPR-cas9 knockout assays'): 4 days of afatinib treatment (0.001–10 μM), three independent experiments in triplicate (Additional file 1: Fig. S27a).",
+  "notes": "Methods ('CRISPR-cas9 knockout assays'): 4 days of afatinib treatment (0.001–10 μM), three independent experiments in triplicate (Additional file 1: Fig. S27a). Grounding (2026-12-28, SRI Name Resolver + Node Normalizer): claim-only (semantic_triple null; null finding of no effect on drug sensitivity per DESIGN.md A7); afatinib=CHEBI:61390, SPRED1=NCBIGene:161742, EGFR=NCBIGene:1956, glioma=MONDO:0021042, Mus musculus=NCBITaxon:10090, brain=UBERON:0000955. cell_type_id omitted (tumor-derived gliomasphere culture). RTX-KG2 edge check (CHEBI:61390|MONDO:0021042): 0 edges returned (2026-12-28).",
   "organism": "Mus musculus",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "gliomasphere cell",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "construct": "lentiCas9-Blast with Spred1-targeting CRISPR-Cas9 sgRNA in EGFRvIII-mouse GBM gliomaspheres",
   "assay": "CellTiter-Glo 3D cell viability assay after 4-day afatinib treatment"
 }

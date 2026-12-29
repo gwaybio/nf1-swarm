@@ -13,7 +13,28 @@
   "source_tier": "primary",
   "source_quote": "Although neither Spred1 nor Nav3 mutations affected tumor cell sensitivity to EGFR inhibition with afatinib (Additional file 1: Fig. S27a), loss of Spred1 or Nav3 increased sensitivity of EGFRvIII-tumor cells to MEK inhibitor treatment with trametinib (Fig. 8f, g).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "agent_type": "text_mining_agent",
@@ -23,12 +44,19 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Fig. 8g caption: 'Treatment of EGFRvIII-glioma cells carrying CRISPR-induced Nav3 mutations and Spred1 mutations (g) with trametinib shows significantly reduced cell viability compared with WT cells (carrying NT sgRNA) at 0.1 μM. Significance was determined using the two-sided t test.' Methods ('CRISPR-cas9 knockout assays'): 4 days of treatment (0.001–10 μM), three independent experiments in triplicate.",
+  "notes": "Fig. 8g caption: 'Treatment of EGFRvIII-glioma cells carrying CRISPR-induced Nav3 mutations and Spred1 mutations (g) with trametinib shows significantly reduced cell viability compared with WT cells (carrying NT sgRNA) at 0.1 μM. Significance was determined using the two-sided t test.' Methods ('CRISPR-cas9 knockout assays'): 4 days of treatment (0.001–10 μM), three independent experiments in triplicate. Grounding (2026-12-28, SRI Name Resolver + Node Normalizer): claim-only (semantic_triple null; gene-loss-conditioned drug sensitization interaction has no fitting Biolink predicate); trametinib=CHEBI:75998, SPRED1=NCBIGene:161742, EGFR=NCBIGene:1956, glioma=MONDO:0021042, Mus musculus=NCBITaxon:10090, brain=UBERON:0000955. cell_type_id omitted (tumor-derived gliomasphere culture). RTX-KG2 edge check (CHEBI:75998|MONDO:0021042): 0 edges returned (2026-12-28).",
   "organism": "Mus musculus",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "gliomasphere cell",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "construct": "lentiCas9-Blast with Spred1-targeting CRISPR-Cas9 sgRNA in EGFRvIII-mouse GBM gliomaspheres",
   "assay": "CellTiter-Glo 3D cell viability assay after 4-day trametinib treatment"
 }

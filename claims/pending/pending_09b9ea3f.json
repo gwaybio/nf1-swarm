@@ -13,8 +13,30 @@
   "source_tier": "primary",
   "source_quote": "Interestingly, Spred1 (whose product also acts as negative regulator of the Ras pathway [68] and is a recently discovered melanoma tumor suppressor [69]) ranked within the top 10 CIS and exhibited a disruptive piggyBac insertional pattern, suggesting Spred1 acts as a novel tumor suppressor in glioma (Fig. 4c).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "NCBIGene:161742",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioma",
+    "object_id": "MONDO:0021042"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
@@ -23,10 +45,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
-  "notes": "Screen cohort (Results, 'Transposon mutagenesis identifies EGFR-mutant glioma driver landscape'): 46 brain and 50 spinal tumors (96 total, Bonferroni-adjusted p < 0.01); Spred1 was among the 206 CIS genes shared between brain and spinal tumors (Fig. 7a).",
+  "notes": "Screen cohort (Results, 'Transposon mutagenesis identifies EGFR-mutant glioma driver landscape'): 46 brain and 50 spinal tumors (96 total, Bonferroni-adjusted p < 0.01); Spred1 was among the 206 CIS genes shared between brain and spinal tumors (Fig. 7a). Grounding (2026-12-28, SRI Name Resolver + Node Normalizer): SPRED1=NCBIGene:161742, EGFR=NCBIGene:1956, glioma=MONDO:0021042, Mus musculus=NCBITaxon:10090. tissue_id omitted (multi-tissue: brain and spinal cord); genotype_id omitted (compound genotype). RTX-KG2 edge check (NCBIGene:161742|MONDO:0021042): 0 edges returned (2026-12-28).",
   "organism": "Mus musculus",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "brain and spinal cord",
   "genotype": "EGFRvIII/+; TSPB/+; nes-cre/+; ATP1S2/+",
   "assay": "conditional piggyBac transposon insertional mutagenesis with QI-seq and Gaussian kernel convolution"
