@@ -6003,3 +6003,4 @@
 | Evlice A, Bişgin A, Koç F (2023) — Ideggyogy Sz | 37471196 | 6 | 2026-12-29 | d4854e7e, 6080b9db, 0284d073, 424e0175, e3cbb9e1, 1f60718c |
 | Kubota H et al. (2025) Childs Nerv Syst | 41273437 | 4 | 2026-12-29 | ffa376d6, 8558c0a9, dae1cfe4, 063f3d98 |
 | Rai VR, Rathore H, Kumari M et al. (2024) — J Pak Med Assoc | 39279083 | 4 | 2026-12-29 | pending_13b689c7, pending_6ffa8f04, pending_9a013750, pending_08c88bf3 |
+| Stachowicz-Stencel et al. (2023) Acta Biochim Pol | 37717273 | 6 | 2026-12-29 | pending_bc91a60e, pending_0013b0df, pending_7c640665, pending_3fe87c50, pending_0e5b3014, pending_6c7a4f97 |
