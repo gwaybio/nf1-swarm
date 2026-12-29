@@ -10,11 +10,29 @@
   "source_year": 2017,
   "source_date": "2017-12-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005575",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "colorectal cancer",
+    "object_id": "MONDO:0005575",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -22,12 +40,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +65,6 @@
   "pending_id": "9841a274",
   "claim_text": "In 57 Chinese colorectal cancer patients profiled by 508-gene targeted next-generation sequencing, two additional tumors harbored actionable somatic NF1 alterations co-occurring with higher-priority actionable alterations.",
   "source_quote": "In this case, only the actionable alteration with the best clinical option, such as on-label agents will be exhibited in molecular classification (Figure 2). The additional overlapping actionable alterations included the following: PIK3CA (n=5), FBXW7 (n=2), NF1 (n=2), PTEN (n=1), HER2 (n=1), mTOR (n=1), ATM (n=1), EGFR (n=1) and ERG-TMPRSS2 (n=1) (Figure 4).",
-  "notes": "Results, Association between actionable alterations (57 Chinese CRC patients). Combined with the 1/57 patient whose primary actionable alteration was NF1 (Figure 2), 3/57 (5.3%) tumors in total carried actionable NF1 alterations (Table 1). Supplementary Tables 1-3 were not included in the PMC text.",
+  "notes": "Results, Association between actionable alterations (57 Chinese CRC patients). Combined with the 1/57 patient whose primary actionable alteration was NF1 (Figure 2), 3/57 (5.3%) tumors in total carried actionable NF1 alterations (Table 1). Supplementary Tables 1-3 were not included in the PMC text. Grounding (Otto, 2026-12-28, SRI Name Resolver + Node Normalizer via batch_ground_lookup.py; edge_constraints.yaml v2.2): NF1 (NCBIGene:4763, Gene) GENE_ASSOCIATED_WITH_CONDITION colorectal cancer (MONDO:0005575, Disease). Context: organism_id=NCBITaxon:9606; tissue_id left null (tumor identity belongs in MONDO); assay_id left null (no exact OBI term for 508-gene hybrid capture-based targeted NGS); evidence_type=ECO:0000180 verified via identifier_lookups.py. RTX-KG2 edge check (2026-12-28): NCBIGene:4763|MONDO:0005575 (0 matches).",
   "variant": null
 }
