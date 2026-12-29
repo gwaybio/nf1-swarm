@@ -5795,3 +5795,4 @@
 | Lee et al. (2019) Turk J Pediatr | 31990487 | 3 | 2026-12-28 | pending_bc4500e3, pending_b7a2eb0b, pending_d5aec46c |
 | Huddle KR (2011) S Afr Med J | 21382250 | 1 | 2026-12-28 | pending_fbb326af |
 | Cıtıl et al. (2012) Turk Patoloji Derg | 22207441 | 2 | 2026-12-28 | pending_a511f99e, pending_f5f7dfd5 |
+| Taïeb et al. (2009) J Nucl Med | 19372492 | 2 | 2026-12-28 | 8b67d954, e8c3f0f4 |
