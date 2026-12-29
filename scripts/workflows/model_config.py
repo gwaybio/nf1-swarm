@@ -1,15 +1,18 @@
-"""Load and validate per-stage model tiers for claim_pipeline.py.
+"""Load and validate per-stage model tiers for nf1-swarm workflows.
 
 Uses only the Python standard library so it runs inside Antigravity's embedded
 `run_workflow` interpreter as well as the repo's `uv` environment.
 """
 from __future__ import annotations
 
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
 VALID_MODEL_TIERS = frozenset({"inherit", "pro", "flash", "flash_lite"})
-STAGES = ("dirk", "otto", "archie", "rey")
+CLAIM_PIPELINE_STAGES = ("dirk", "otto", "archie", "rey")
+ASSERTION_PIPELINE_STAGES = ("otto_questions", "stan", "agnes")
+STAGES = CLAIM_PIPELINE_STAGES + ASSERTION_PIPELINE_STAGES
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent / "stage_models.yaml"
 
 
@@ -43,20 +46,21 @@ def _parse_simple_yaml(text: str, path: Path) -> dict[str, str]:
 def load_stage_models(
     config_path: str | Path | None = None,
     overrides: dict[str, Any] | None = None,
+    stages: Iterable[str] | None = None,
 ) -> dict[str, str]:
     """Load per-stage model tiers from YAML and apply optional Arg overrides.
 
     Args:
         config_path: Path to a YAML file with a top-level `stages:` mapping
-            (or flat `dirk`/`otto`/`archie`/`rey` keys). Defaults to
-            `scripts/workflows/stage_models.yaml`.
+            (or flat stage keys). Defaults to `scripts/workflows/stage_models.yaml`.
         overrides: Optional mapping of per-stage overrides using either
             `<stage>_model` (e.g. `otto_model`) or `<stage>` keys. Empty/None
             values are ignored so the YAML value stands.
+        stages: Optional iterable of stage names to include in the returned
+            mapping. Defaults to all stages in `STAGES`.
 
     Returns:
-        Dict mapping each stage (`dirk`, `otto`, `archie`, `rey`) to a valid
-        model tier string.
+        Dict mapping each selected stage to a valid model tier string.
     """
     path = Path(config_path) if config_path else DEFAULT_CONFIG_PATH
     if not path.is_file():
@@ -68,9 +72,17 @@ def load_stage_models(
     if unknown_stages:
         raise ValueError(f"Unknown stage(s) in {path}: {sorted(unknown_stages)}")
 
+    selected_stages = tuple(STAGES) if stages is None else tuple(stages)
+    unknown_requested = set(selected_stages) - set(STAGES)
+    if unknown_requested:
+        raise ValueError(
+            f"Unknown requested stage(s): {sorted(unknown_requested)}; "
+            f"expected subset of {list(STAGES)}"
+        )
+
     overrides = overrides or {}
     resolved: dict[str, str] = {}
-    for stage in STAGES:
+    for stage in selected_stages:
         override_val = overrides.get(f"{stage}_model")
         if override_val is None or str(override_val).strip() == "":
             override_val = overrides.get(stage)
