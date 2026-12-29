@@ -5738,3 +5738,4 @@
 | Decroocq et al. (2022) Leukemia | 35354920 | 19 | 2026-12-28 | 3f5c71c3, dd698dc1, 90613b06, 66ba03e3, 30fa74bf, 801b1b04, 8e9f6bd8, 297723e7, c24535e4, 82c3918f, bc7b1ad6, 5b548417, 8d9b1adb, a31acb94, 54d82507, 0f1f6f9a, a6824801, 4db116d5, c6bb1ab5 |
 | Ebel et al. (2022) Children (Basel) | 35455545 | 3 | 2026-12-28 | 4a529971, 30e95c6c, 4fae32b2 |
 | Rooper LM, White MJ, Duffield AS et al. (2022) | 35426462 | 1 | 2026-12-28 | 6e01d85f |
+| Bai et al. (2022) Biomed Res Int | 35496054 | 3 | 2026-12-28 | 433c371a, 0714d06c, a96ac3b3 |
