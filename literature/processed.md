@@ -5530,3 +5530,4 @@
 | Dhanasekaran SM et al. (2014) Nat Commun | 25531467 | 6 | 2026-12-28 | pending_5218a998, pending_88322531, pending_520facd6, pending_6082785b, pending_59527eff, pending_94457ed9 |
 | Tan M, Li H, Sun Y (2015) Neoplasia | 25622904 | 1 | 2026-12-28 | pending_1b0c4ee3 |
 | Al Kaissi et al. (2015) Case Rep Orthop | 25815222 | 5 | 2026-12-28 | 588444c0, f13c99a8, 5b927b0a, 75bbbb00, 3e0f15cc |
+| Zhao Z et al. (2015) Nat Genet | 25822087 | 5 | 2026-12-28 | 2fa280c5, 9fdd576b, 035b6b37, 14813685, 5043c34f |
