@@ -6,7 +6,28 @@
   "source_year": 2026,
   "source_date": "2026-01-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008093",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009735",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001000",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,12 +54,14 @@
   "source_tier": "primary",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "targeted panel next generation sequencing",
   "variant": {
     "text": "c.35G>A, p.(Gly12Asp)",
     "reference_sequence": "NM_004985.5"
   },
   "source_quote": "Targeted panel next generation sequencing performed on DNA extracted from the whole skin biopsy without cell culture identified a pathogenic variant NM_004985.5 KRAS c.35G>A, p.(Gly12Asp), at 39% variant allele frequency (VAF). This was undetectable in blood, confirming mosaicism.",
-  "notes": "Case Report, paragraph 4: skin biopsy taken from the Blaschkolinear epidermal nevus on the neck of the reported child who also had bilateral cervical spinal neurofibromas on MRI (Case Report, paragraph 3)."
+  "notes": "Case Report, paragraph 4: skin biopsy taken from the Blaschkolinear epidermal nevus on the neck of the reported child who also had bilateral cervical spinal neurofibromas on MRI (Case Report, paragraph 3). [Otto 2026-12-29] Grounded via SRI Name Resolver + Node Normalizer (2026-12-29): KRAS=NCBIGene:3845, epidermal nevus=MONDO:0008093, spinal neurofibroma=HP:0009735, pigmented birthmarks/skin pigmentation abnormality=HP:0001000; context NCBITaxon:9606, UBERON:0002097. RTX-KG2 edge checks (NCBIGene:3845|MONDO:0008093, NCBIGene:3845|HP:0009735) returned 0 matches. variant_normalizer.py is NF1-only, so KRAS NM_004985.5:c.35G>A was left as extracted. Left semantic_triple: null (claim-only) because claim reports somatic mosaic VAF in skin biopsy vs blood across multiple phenotypes."
 }
