@@ -5722,3 +5722,4 @@
 | Palande V, Siegal T, Detroja R et al. (2022) | 34875133 | 2 | 2026-12-28 | 80f05d50, b090292e |
 | Bennebroek et al. (2021) | 34673789 | 11 | 2026-12-28 | 3ffa48b2, c93b6b88, 859d27cb, 62d4aac4, 0d3d980d, 17168587, 90ddb61e, e4b30d21, 74a632b6, f316d078, 75cec972 |
 | Kaburagi et al. (2022) Haematologica | 33730843 | 8 | 2026-12-28 | 44d3acb1, 4049e774, ce6ff6d4, 61a1921a, 2281b116, 71d9617a, 8cd53512, 932aef33 |
+| Buddham et al. (2022) — J Microbiol Biotechnol | 35001007 | 3 | 2026-12-28 | ddee214a, db0cf4d4, ec41dc5f |
