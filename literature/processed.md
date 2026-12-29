@@ -5829,3 +5829,4 @@
 | Sanikommu et al. (2026) — CNS Drugs | 42467350 | 15 | 2026-12-28 | cfdbc90d, 71b94517, ccc9c1ab, b96f24d1, e7f314e6, 3106bede, 3efdd3ab, 8fab53d6, a27d14f1, a13a0a57, c8d8902b, 1fb437f2, 59d57f2f, 101e5c71, e6cbcc0c |
 | Ręka G et al. (2026) BMC Med Genomics | 42401939 | 1 | 2026-12-28 | pending_0bcf571c |
 | Ho et al. (2026) Explor Target Antitumor Ther | 42416402 | 1 | 2026-12-28 | pending_4677f68a |
+| Vargas JV et al. (2026) Diagnostics (Basel) | 42449844 | 11 | 2026-12-28 | pending_45dbdd4f, pending_03977601, pending_a619e115, pending_86a265a1, pending_55429d44, pending_ed4b9b46, pending_938ea499, pending_e912a2e8, pending_7abfafea, pending_3e27e842, pending_f950d24c |
