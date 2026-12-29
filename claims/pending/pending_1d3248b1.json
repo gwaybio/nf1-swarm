@@ -19,18 +19,66 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "diffuse midline glioma, H3 K27M-mutant",
+    "object_id": "MONDO:0957196"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0957196",
+      "name": "diffuse midline glioma, H3 K27M-mutant",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3020",
+      "name": "H3-3A",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5925",
+      "name": "RB1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "name": "PTEN",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:472",
+      "name": "ATM",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +91,5 @@
   "assay": "amplicon-based 50-gene glioma-tailored next-generation sequencing panel with matched leukocyte DNA copy number variation analysis",
   "assay_id": null,
   "variant": null,
-  "notes": "Small cohort of 10 WHO 2016-classified DMG FFPE tumor specimens (>=30% tumor cell content) with matched leukocyte DNA for CNV comparison (Materials and Methods, 'Diffuse glioma samples'); sequences aligned to GRCh37 (hg19) (Materials and Methods, 'Next-generation sequencing'). Exact hemizygous vs. homozygous breakdown for NF1 is shown in Fig. 2D/3C (not stated separately in text)."
+  "notes": "Small cohort of 10 WHO 2016-classified DMG FFPE tumor specimens (>=30% tumor cell content) with matched leukocyte DNA for CNV comparison (Materials and Methods, 'Diffuse glioma samples'); sequences aligned to GRCh37 (hg19) (Materials and Methods, 'Next-generation sequencing'). Exact hemizygous vs. homozygous breakdown for NF1 is shown in Fig. 2D/3C (not stated separately in text). Grounding (2026-12-28): SRI Name Resolver + Node Normalizer (NCBIGene, MONDO, NCBITaxon) and identifier_lookups.py (ECO:0000180 = clinical study evidence); WHO 2016 H3F3A-mutant DMG grounded to MONDO:0957196 ('diffuse midline glioma, H3 K27M-mutant') and H3F3A normalized to H3-3A (NCBIGene:3020); tissue_id left null (tumor identity in MONDO) and composite targeted NGS+CNV assay_id left null; RTX-KG2 check NCBIGene:4763|MONDO:0957196 returned 0 edges."
 }
