@@ -14,8 +14,27 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "In patients with high-CuproptosisScore, PIK3CA, MUC16, NF1, TTN, TP53, PTEN, and EGFR had high mutation frequency (over 10%, Figure 4B ), while in those with low-CuproptosisScore, IDH1, TP53, ATRX, CIC, and FUBP1 had high mutation frequency (over 10%, Figure 4C ).",
-  "related_nodes": [],
-  "notes": "Methods (Collection and preprocessing of data for glioma; Genomic mutation analysis for cuproptosis-signature): \"A total of 656 glioma patients with corresponding data were enrolled\" from TCGA via UCSC Xena; \"The data of somatic mutations (16, 27) or copy number variation (CNV) (16) was acquired from TCGA.\" Results (Establishment of cuproptosis-signature): CuproptosisScore was computed from six genes (H19, CYTOR, IGFBP2, KLRC2, C5orf38, CHI3L1). Exact NF1 mutation percentage, subgroup sample sizes, and any statistical test for NF1 mutation enrichment are not reported in the text (shown only graphically in Figure 4B/4C).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "name": "glioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009733",
+      "name": "Glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Methods (Collection and preprocessing of data for glioma; Genomic mutation analysis for cuproptosis-signature): \"A total of 656 glioma patients with corresponding data were enrolled\" from TCGA via UCSC Xena; \"The data of somatic mutations (16, 27) or copy number variation (CNV) (16) was acquired from TCGA.\" Results (Establishment of cuproptosis-signature): CuproptosisScore was computed from six genes (H19, CYTOR, IGFBP2, KLRC2, C5orf38, CHI3L1). Exact NF1 mutation percentage, subgroup sample sizes, and any statistical test for NF1 mutation enrichment are not reported in the text (shown only graphically in Figure 4B/4C). [Otto grounding 2026-12-28] Grounded via SRI Name Resolver + SRI Node Normalizer (batch_ground_lookup.py, 2026-12-28): NCBIGene:4763 (NF1), MONDO:0021042 (glioma), HP:0009733 (Glioma; normalizes to MONDO:0021042 in SRI Node Normalizer, included for genetic_association Phenotype label), NCBITaxon:9606 (Homo sapiens). RTX-KG2 check (batch_ground_lookup.py): NCBIGene:4763|MONDO:0021042 returned 0 matches; NCBIGene:4763|HP:0009733 returned 0 matches. Left semantic_triple: null (claim-only, DESIGN.md A7) because this is a descriptive subgroup-stratified mutation frequency observation (>10% in high-CuproptosisScore vs not >10% in low-CuproptosisScore TCGA glioma, where CuproptosisScore is a custom 6-gene signature with no ontology CURIE and no statistical test reported). assay_id left null (no exact OBI term for TCGA somatic mutation analysis).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +45,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
