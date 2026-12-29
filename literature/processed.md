@@ -5899,3 +5899,4 @@
 | Zhang L, Xie J, Dai W et al. (2025) Front Pharmacol | 39981185 | 3 | 2026-12-29 | c7c0005f, b7cb4254, f3758787 |
 | Dinikina et al. (2025) — J Comp Eff Res | 39835668 | 5 | 2026-12-29 | 9564ae49, 50c8054e, 37d6557e, 071ae50d, 513488f4 |
 | Bessis D, Vidaud D, Meyer P et al. (2025) Orphanet J Rare Dis | 40289159 | 14 | 2026-12-29 | 22d65a59, e622b27e, 3d2e3227, 3009ab44, 4affd231, d3a02962, 076b3dce, f63e980a, ff3fdaaf, 94240302, 087c6e72, 8a1aa0bc, 1dbb0b3c, 6ff72b13 |
+| Wang et al. (2025) BMC Pediatr | 40346602 | 10 | 2026-12-29 | 6ef1e637, 57bdca28, e3501d84, 5136ebc0, 137dc354, 70f2e62a, 38eb6a4e, 583eb521, 7df72e74, 2722839a |
