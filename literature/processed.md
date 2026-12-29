@@ -5675,3 +5675,4 @@
 | Beniczky S, Aurlien H, Franceschetti S et al. (2020) Epilepsia — interrater agreement of photoparoxysmal EEG response classification in 30 recordings (Unpaywall OA AAM PDF full text read; no ErratumIn, only CommentIn PMID:33137843; NF1 mentioned only once incidentally as 1 of 30 cohort patients with no NF1-stratified findings, biology, or NF1 references; out of scope, 0 NF1 claims) | 32949474 | 0 | 2026-12-28 | 0 claims |
 | Leung KCP, Ko TCS (2020) — Taiwan J Ophthalmol | 33110748 | 4 | 2026-12-28 | 620c9565, d881390c, 3418595f, 011a61b7 |
 | Diplomatico M et al. (2020) Dermatol Pract Concept | 33150036 | 2 | 2026-12-28 | 50c145c1, a2276c5c |
+| Albukhaty et al. (2020) — Molecules | 33076247 | 1 | 2026-12-28 | pending_c185427e |
