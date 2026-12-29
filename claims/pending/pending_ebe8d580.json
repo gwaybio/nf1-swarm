@@ -11,7 +11,32 @@
   "source_date": "2018-04-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019529",
+      "name": "radiation myelitis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002196",
+      "name": "Myelopathy",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,15 +47,22 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spinal canal",
+  "tissue_id": "UBERON:0006692",
   "pending_id": "ebe8d580",
   "claim_text": "In a case series of benign-appearing intraspinal MPNSTs, both patients who received postoperative radiotherapy after incomplete tumor excision (2/2, including 1 patient with NF1) developed severe delayed radiation-induced myelopathy that adversely affected survival and neurological function.",
   "source_quote": "In this study, we had two patients who went through radiotherapies after surgery. Based on the patients' clinical files, it could be found that they got severe delayed radiation-induced myelopathy which significantly affected their life spans and nerve function.",
   "knowledge_level": "observation",
   "assay": "clinical follow-up",
-  "notes": "Results (Management) identifies the two patients as Patient #9 (NF1-positive, intradural extramedullary without intact pseudocapsule, piecemeal resection, died at 32 months) and Patient #10 (NF1-negative, intramedullary, debulking resection, died at 24 months), both treated with postoperative radiotherapy due to incomplete excision."
+  "notes": "Results (Management) identifies the two patients as Patient #9 (NF1-positive, intradural extramedullary without intact pseudocapsule, piecemeal resection, died at 32 months) and Patient #10 (NF1-negative, intramedullary, debulking resection, died at 24 months), both treated with postoperative radiotherapy due to incomplete excision. | Grounding (Otto, 2026-12-28): SRI Name Resolver & Node Normalizer, EBI OLS4 MONDO/HPO/UBERON (accessed 2026-12-28); RTX-KG2 edge check MONDO:0018975|MONDO:0017827 returned 0 matches. semantic_triple left null (claim-only) because postoperative radiotherapy is a clinical radiation modality rather than a Drug entity for HAS_ADVERSE_EVENT and this is a clinical outcome observation. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0006692 (vertebral canal); assay_id omitted (no OBI term for clinical follow-up)."
 }
