@@ -5442,3 +5442,4 @@
 | Hrudka et al. (2024) Int J Mol Sci | 38542259 | 1 | 2026-12-28 | b3e739e8 |
 | Ross 2023 (Biochem J — AMPK-alpha2 missense mutations in skin cancers; out of scope, no primary NF1 findings) | 37962491 | 0 | 2026-12-28 | 0 claims |
 | Wang et al. (2024) | 38124509 | 2 | 2026-12-28 | 05dafaf3, 4ddef2f7 |
+| Alonso-Luna et al. (2024) | 38093606 | 1 | 2026-12-28 | 1b61a81c |
