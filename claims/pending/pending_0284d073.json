@@ -15,15 +15,43 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002321",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "The heterozygous NF1 deletion variant c.4887_4890delGACT (p.T1630*) was identified in a 42-year-old Turkish male with clinically diagnosed NF1 presenting with positional vertigo that improved after the Epley maneuver.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
@@ -32,9 +60,10 @@
   "source_quote": "His complaint improved by the Epley maneuver. p.T1630* (c.4887_4890delGACT) (Heterozygous) mutation was detected in case no 2.",
   "assay": "whole NF1 gene next-generation sequencing (Illumina MiSeq)",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "variant": {
     "text": "c.4887_4890delGACT (p.T1630*)",
     "reference_sequence": "not stated"
   },
-  "notes": "Case 2 (42-year-old male, positive Dix-Hallpike test, positional vertigo improved by Epley maneuver; Results, Tables 1-2). Authors reported this novel variant as causing NF1 based on MutationTaster and early stop codon formation, and listed 'NM_001042493' in Table 1 with legend 'NM: novel mutation'."
+  "notes": "Case 2 (42-year-old male, positive Dix-Hallpike test, positional vertigo improved by Epley maneuver; Results, Tables 1-2). Authors reported this novel variant as causing NF1 based on MutationTaster and early stop codon formation, and listed 'NM_001042493' in Table 1 with legend 'NM: novel mutation'. [Otto 2026-12-29] Grounded via SRI Name Resolver + Node Normalizer (nf1_core_cache) and EBI OLS4 (HP:0002321 Vertigo, UBERON:0000178 blood, NCBITaxon:9606, ECO:0000180 verified): NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (positional vertigo captured as HP:0002321 in related_nodes). Variant not normalized by variant_normalizer.py because paper does not state a RefSeq transcript (bare c. position ambiguous between NM_000267 and NM_001042492.3). RTX-KG2 lookup for NCBIGene:4763|MONDO:0018975 returned 0 matches (empty response may reflect API/query limitation)."
 }

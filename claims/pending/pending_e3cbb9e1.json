@@ -15,15 +15,37 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007309",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Charcot-Marie-Tooth disease type 1A (CMT1A) co-occurred with NF1 in a 22-year-old Turkish male (case 4, 1 of 20 cohort patients) carrying the heterozygous NF1 variant c.2970_2971delAA (p.M991Dfs*29), whereas an unrelated patient (case 5) with the same NF1 variant did not have CMT1A.",
   "claim_type": "phenotype_association",
   "evidence_strength": 2,
@@ -32,9 +54,10 @@
   "source_quote": "In cases no 4, 5, a mutation known as \"p.M991Dfs *29 (c.2970_2971delAA (Heterozygous) (HGMD ID: CD921025)\" was detected (Tables 1., 2). Case no 4 was diagnosed with CMT1A+NF1.",
   "assay": "whole NF1 gene next-generation sequencing (Illumina MiSeq), STR17 PCR analysis for PMP22 duplication, and electromyography/nerve conduction study",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "variant": {
     "text": "c.2970_2971delAA (p.M991Dfs*29)",
     "reference_sequence": "not stated"
   },
-  "notes": "Case 4 (22-year-old male, no family history of CMT1A, demyelinating sensorimotor polyneuropathy on ENMG and PMP22 17p11.2-12 duplication by STR17 D17S2220 marker; Results, Tables 1-3, Image 2). Note typo in Table 3 caption ('case No 3' instead of case No 4) and unclosed parenthesis in Discussion quote. Case 5 (21-year-old male) carried the same NF1 variant without CMT1A."
+  "notes": "Case 4 (22-year-old male, no family history of CMT1A, demyelinating sensorimotor polyneuropathy on ENMG and PMP22 17p11.2-12 duplication by STR17 D17S2220 marker; Results, Tables 1-3, Image 2). Note typo in Table 3 caption ('case No 3' instead of case No 4) and unclosed parenthesis in Discussion quote. Case 5 (21-year-old male) carried the same NF1 variant without CMT1A. [Otto 2026-12-29] Grounded via SRI Name Resolver + Node Normalizer (NCBIGene:4763, MONDO:0018975, MONDO:0007309 Charcot-Marie-Tooth disease type 1A) and EBI OLS4 (UBERON:0000178 blood, NCBITaxon:9606, ECO:0000180 verified). Claim-only (semantic_triple: null): single-case Disease-Disease co-occurrence of NF1 and CMT1A (with discordant carrier case 5) has no matching Biolink predicate in edge_constraints.yaml. Variant not normalized by variant_normalizer.py because paper does not state a RefSeq transcript."
 }
