@@ -8,7 +8,26 @@
   "source_date": "2009-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:77572",
+      "name": "Tranilast",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +38,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
@@ -43,5 +67,5 @@
   "source_quote": "The concentration of tryptase in the culture medium measured on the 3rd day was suppressed conspicuously for the co-culture system and monoculture of mast cells. Their relative ratios to the control were computed as 45.8 and 25.7, respectively and were significantly different from each other (*p* < 0.05).",
   "cell_type": "neurofibroma-derived mixed Schwann cells and fibroblasts (NF1 cells) co-cultured with PBMC-derived mast cells",
   "assay": "Mast Cell Degranulation Assay Kit (tryptase)",
-  "notes": "Results (Tryptase levels; Fig. 9): tryptase was undetectable in NF1 cell monoculture medium. Measured after 3 days of 50 uM tranilast treatment in DMEM with 1% FCS (6 to 10 replicates)."
+  "notes": "Results (Tryptase levels; Fig. 9): tryptase was undetectable in NF1 cell monoculture medium. Measured after 3 days of 50 uM tranilast treatment in DMEM with 1% FCS (6 to 10 replicates). [Otto 2026-12-28: Grounded via SRI Name Resolver + SRI Node Normalizer (CHEBI:77572 Tranilast, MONDO:0016755 neurofibroma, MONDO:0018975 neurofibromatosis type 1, NCBITaxon:9606). Claim-only (semantic_triple: null): comparative quantitative suppression of secreted mast cell tryptase in co-culture vs monoculture has no clean Biolink predicate, and human mast cell tryptase assayed by degranulation kit spans multiple isoforms (TPSAB1 NCBIGene:7177 / TPSB2 NCBIGene:64499; SRI returns class concept UMLS:C0147080) so left ungrounded rather than forced to a single gene/protein. tissue_id/cell_line_id/cell_type_id left null (tumor identity in MONDO; primary mixed co-culture). RTX-KG2 check: 0 existing edges for CHEBI:77572-NCBIGene:7177 or CHEBI:77572-MONDO:0016755.]"
 }

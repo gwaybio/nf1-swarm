@@ -8,7 +8,32 @@
   "source_date": "2009-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:77572",
+      "name": "Tranilast",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01137",
+      "name": "Transforming growth factor beta-1 proprotein",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +44,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
@@ -43,5 +73,5 @@
   "source_quote": "The concentrations were decreased significantly by tranilast treatment in any culture system. Percentages of TGF-β1 concentrations in contrast to those of the control were 85.3 for the monoculture, 87.0 for direct co-culture, and 83.9% for the mast cell culture (not significantly different).",
   "cell_type": "neurofibroma-derived mixed Schwann cells and fibroblasts (NF1 cells)",
   "assay": "human TGF-beta1 ELISA",
-  "notes": "Quote from Fig. 7 caption; Results text reports 'TGF-β1 and SCF levels were significantly decreased on the 3rd day after the addition of tranilast (*p* < 0.01)' following 50 uM tranilast treatment in DMEM with 1% FCS (6 to 10 replicates). Split from co-culture context into separate claims per DESIGN.md A5."
+  "notes": "Quote from Fig. 7 caption; Results text reports 'TGF-β1 and SCF levels were significantly decreased on the 3rd day after the addition of tranilast (*p* < 0.01)' following 50 uM tranilast treatment in DMEM with 1% FCS (6 to 10 replicates). Split from co-culture context into separate claims per DESIGN.md A5. [Otto 2026-12-28: Grounded via SRI Name Resolver + SRI Node Normalizer (CHEBI:77572 Tranilast, UniProtKB:P01137 / NCBIGene:7040 TGFB1, MONDO:0016755 neurofibroma, MONDO:0018975 neurofibromatosis type 1, NCBITaxon:9606). Claim-only (semantic_triple: null): ELISA measures secreted TGF-beta1 abundance in culture medium rather than direct protein activity inhibition (INHIBITS qualifier is object_aspect_qualifier: activity). tissue_id/cell_line_id/cell_type_id left null (tumor identity in MONDO; primary mixed culture). RTX-KG2 check: 0 existing edges for CHEBI:77572-NCBIGene:7040 or CHEBI:77572-MONDO:0016755.]"
 }
