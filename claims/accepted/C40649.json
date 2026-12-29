@@ -1,6 +1,6 @@
 {
-  "claim_id": null,
-  "pending_id": "d34204ee",
+  "claim_id": "C40649",
+  "pending_id": null,
   "resurrected_from": null,
   "claim_text": "In 10 patients with primary WHO grade II-IV glioma evaluated by stereotactic biopsy whole-exome sequencing and pre-surgical multiparametric MRI, a leave-one-patient-out regression-based generalized additive model using combined T1W, ADC, and T2W-FLAIR contrasts predicted somatic NF1 mutation status with a mean ROC AUC above 0.7.",
   "claim_type": "genetic_association",
@@ -13,7 +13,7 @@
   "source_date": "2024-06-16",
   "source_tier": "primary",
   "source_quote": "Figure 5 shows the mean ROC curves of the T1W, ADC, and T2W-FLAIR combination, resulting from averaging over all 10 iterations, along with the SEM band. For the gene targets IDH1, TP53, and EGFR, the AUC scores exceeded 0.9, signifying excellent predictivity. Additionally, the scores for PIK3CA and NF1 registered above 0.7, indicative of acceptable performance.",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Gene",
@@ -38,7 +38,7 @@
   "tissue": "brain",
   "tissue_id": "UBERON:0000955",
   "assay": "pre-surgical multiparametric MRI (T1W, ADC, T2W-FLAIR), stereotactic biopsy whole-exome sequencing, and leave-one-patient-out regression-based generalized additive model (GAM) ROC analysis",
-  "notes": "Cohort (Methods 2.2, Table 1): 10 patients (mean age 47.0 +/- 17.7 years, range 25-71; 7 males, 3 females) with primary WHO grade II-IV glioma (5 WHO grade IV glioblastoma, 2 grade II oligodendroglioma, 3 grade II astrocytoma; 9 treatment-naive and 1 recurring grade II diffuse astrocytoma). Model (Methods 2.5): regression-based GAM trained with leave-one-patient-out cross-validation across 10 iterations on voxel-wise mpMRI signals matched to stereotactic biopsy WES (60x coverage, tumor-only somatic variant calling on GRCh37.75). Caveats: Discussion states \"the WES analysis on most of the subjects’ tumor samples yielded no mutations for EGFR, PIK3CA, and NF1 (Table S2 in the Supplementary Materials)\" and \"The calculated AUC score for PIK3CA and NF1 as dependent variables was near 0.7\"; one-way ANOVA comparing AUC across the 31 MR contrast combinations was nonsignificant (Results, Table S3). Supplementary tables/figures (Tables S1-S3, Figures S2-S6) and numeric values inside Figure 5 legend were not accessible in PMC XML text. [Otto grounding 2026-12-28]: Grounded NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer), glioma -> MONDO:0021042 (SRI Name Resolver + SRI Node Normalizer, taxon NCBITaxon:9606), Homo sapiens -> NCBITaxon:9606, brain -> UBERON:0000955; ECO:0000180 verified via identifier_lookups.py; assay_id left null (composite mpMRI + WES + GAM ROC pipeline). Left semantic_triple=null (claim-only, DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml v2.2 represents MRI-based radiogenomic ML prediction performance (ROC AUC > 0.7) for somatic mutation status. RTX-KG2 edge check (NCBIGene:4763|MONDO:0021042): 0 edges returned.",
+  "notes": "Cohort (Methods 2.2, Table 1): 10 patients (mean age 47.0 +/- 17.7 years, range 25-71; 7 males, 3 females) with primary WHO grade II-IV glioma (5 WHO grade IV glioblastoma, 2 grade II oligodendroglioma, 3 grade II astrocytoma; 9 treatment-naive and 1 recurring grade II diffuse astrocytoma). Model (Methods 2.5): regression-based GAM trained with leave-one-patient-out cross-validation across 10 iterations on voxel-wise mpMRI signals matched to stereotactic biopsy WES (60x coverage, tumor-only somatic variant calling on GRCh37.75). Caveats: Discussion states \"the WES analysis on most of the subjects\u2019 tumor samples yielded no mutations for EGFR, PIK3CA, and NF1 (Table S2 in the Supplementary Materials)\" and \"The calculated AUC score for PIK3CA and NF1 as dependent variables was near 0.7\"; one-way ANOVA comparing AUC across the 31 MR contrast combinations was nonsignificant (Results, Table S3). Supplementary tables/figures (Tables S1-S3, Figures S2-S6) and numeric values inside Figure 5 legend were not accessible in PMC XML text. [Otto grounding 2026-12-28]: Grounded NF1 -> NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer), glioma -> MONDO:0021042 (SRI Name Resolver + SRI Node Normalizer, taxon NCBITaxon:9606), Homo sapiens -> NCBITaxon:9606, brain -> UBERON:0000955; ECO:0000180 verified via identifier_lookups.py; assay_id left null (composite mpMRI + WES + GAM ROC pipeline). Left semantic_triple=null (claim-only, DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml v2.2 represents MRI-based radiogenomic ML prediction performance (ROC AUC > 0.7) for somatic mutation status. RTX-KG2 edge check (NCBIGene:4763|MONDO:0021042): 0 edges returned.",
   "curation_history": [
     {
       "event": "extracted",
@@ -49,6 +49,11 @@
       "event": "grounded",
       "date": "2026-12-28",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-28",
+      "agent": "rey"
     }
   ]
 }
