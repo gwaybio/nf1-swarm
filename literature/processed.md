@@ -5622,3 +5622,4 @@
 | Patel et al. (2019) | 31801585 | 3 | 2026-12-28 | 444d8e6c, 1ab902b6, a61c7783 |
 | Newell et al. (2019) Nat Commun | 31320640 | 4 | 2026-12-28 | 7453d359, cb19eacc, 72862ef7, 98f14779 |
 | Rossi et al. (2019) Int J Mol Sci | 31683701 | 6 | 2026-12-28 | pending_694f17cf, pending_5def1073, pending_85244e2c, pending_fed188f5, pending_9c5393bb, pending_cb595233 |
+| Kang M, Lee YS (2019) — Mol Brain | 31752929 | 22 | 2026-12-28 | dece1c23, 50e1af9d, 42f0c304, 30b1cbb8, 94de1b25, b8994886, 3b329815, 34e5cd5b, e01f4f3f, e17efc98, a318540c, 4c75cc67, 1e79e204, 1618662b, b05e8ea6, 9fb557f8, 097c6a27, 6176b967, d55508bc, 593af91c, 191e6279, 0a2e2296 |
