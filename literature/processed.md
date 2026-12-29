@@ -5804,3 +5804,4 @@
 | Jonsson et al. (2019) Clin Cancer Res | 31263031 | 2 | 2026-12-28 | 2204498e, 6d1ff295 |
 | MacInnes et al. (2008) Proc Natl Acad Sci U S A | 18641120 | 3 | 2026-12-28 | 89a0bc4b, 16a328bb, 8aff991c |
 | Sloan et al. (2019) | 31515627 | 2 | 2026-12-28 | 1cdfd9c9, 97eed4a3 |
+| McCool KW, Freeman ZT, Zhai Y et al. (2020) Cancer Res | 31806642 | 13 | 2026-12-28 | a595a3b9, b17f3ca9, 0d04a364, 002ed975, 7b9aaa28, 2f8ecd0a, e2bb6540, ab033b1d, 20e43ce4, 34eae71e, d626ddc8, 4728e406, 58df1930 |
