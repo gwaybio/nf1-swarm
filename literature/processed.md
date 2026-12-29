@@ -5560,3 +5560,4 @@
 | Veltman et al. (2016) eLife | 27960076 | 3 | 2026-12-28 | ed687e98, 136a34f8, 55e0d167 |
 | Tanyıldız et al. (2016) Turk J Pediatr | 27976555 | 3 | 2026-12-28 | b2a02a7b, d423dd62, f2b1a11e |
 | Li Y, Buijs-Gladdines JG, Canté-Barrett K et al. (2016) PLoS Med | 27997540 | 3 | 2026-12-28 | bc6fa45a, 6c729c78, dabe85ca |
+| Tovmassian et al. (2016) — Int J Surg Oncol | 28058117 | 13 | 2026-12-28 | pending_953d0fcb, pending_2abd1a11, pending_4bfe07af, pending_20ad184e, pending_09418e20, pending_79c9b21d, pending_dacffb4b, pending_5dd74785, pending_ccff16aa, pending_b1071304, pending_b6044455, pending_92bf1eb7, pending_0197d0d4 |
