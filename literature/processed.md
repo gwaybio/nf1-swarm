@@ -5819,3 +5819,4 @@
 | Fiallo Arroyo J, Leon-Rojas JE (2026) — Med Sci (Basel) | 43091356 | 12 | 2026-12-28 | e655fc38, 10819179, 5fa8af5f, b9868118, e8a7a6bb, e6d692d9, 1b134702, 2a034163, e8cadc07, a3feab4b, cc5e1702, db887995 |
 | Tan et al. (2026) | 43028115 | 2 | 2026-12-28 | pending_f0aa36ed, pending_0496bfdb |
 | Adhikari et al. (2026) | 43173926 | 18 | 2026-12-28 | 38705ee1, 512590a2, c529535c, 29aec486, 73de7a82, a5cf2917, bdec6cd1, c594fa56, 45020b42, cae713c4, 4dc226a7, 6c5167bc, c1cc76ac, 19ea1ab6, 420f6504, 3316c5db, b3fc0071, adade8c4 |
+| Sologov et al. (2026) | 42794917 | 37 | 2026-12-28 | 1e8c4574, 045baafc, 785c0277, a6b6e57d, 1f8a6916, ab440818, 4d49bf23, 8fe69cfc, d8ef0c90, 3772b21d, 52d78d98, cd2565d9, f1db0e78, 92e47551, ef20a37b, 2adf7675, 90a8d1fc, be17eec3, 24e4076f, a4d05a25, cb419424, 545f2bc0, 35563b08, 0ddf3a60, 9e0a583c, 9eede691, 7658cd42, 2f59fffb, 098a1200, 273fff3d, 249f0f2c, a45cc2d8, 092021ec, 5f3300ee, c3033e3d, 0efead33, fd340985 |
