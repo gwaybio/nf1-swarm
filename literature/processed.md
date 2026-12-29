@@ -5538,3 +5538,4 @@
 | Gao L, Song H, Mu K et al. (2015) — Eur J Med Res | 26392076 | 3 | 2026-12-28 | pending_1e4fb978, pending_3a6e1a0c, pending_ab9fc471 |
 | Abdolrahimzadeh et al. (2015) Biomed Res Int | 26451378 | 3 | 2026-12-28 | pending_b38169b7, pending_ee90a9b1, pending_de197e6f |
 | Tzili et al. (2015) Pan Afr Med J | 26405492 | 8 | 2026-12-28 | pending_6495ef45, pending_65b4d94c, pending_a855342d, pending_c1ea4725, pending_7e7f7705, pending_618fbc38, pending_386834d5, pending_51ea22af |
+| Gut et al. (2015) Contemp Oncol (Pozn) | 26557756 | 4 | 2026-12-28 | a05aabbd, ed5ef588, 5a8a1d6a, ad65c43a |
