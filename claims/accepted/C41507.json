@@ -1,7 +1,7 @@
 {
-  "claim_id": null,
-  "pending_id": "3ca027b9",
-  "claim_text": "NF1-mutant cutaneous and unknown primary melanomas exhibit the highest fraction of alterations associated with a UV mutational signature (88%) among MAPK driver groups, compared with 70% in BRAF V600E-mutant melanomas (p < 1.0e-9).",
+  "claim_id": "C41507",
+  "pending_id": null,
+  "claim_text": "Predicted loss-of-function NF1 alterations occur in 23% of cutaneous and unknown primary melanomas (n = 696 unique patient tumors profiled by MSK-IMPACT).",
   "claim_type": "genetic_association",
   "evidence_strength": 4,
   "evidence_type": "ECO:0000180",
@@ -11,10 +11,10 @@
   "source_year": 2021,
   "source_date": "2021-04-15",
   "source_tier": "primary",
-  "source_quote": "The fraction of alterations associated with a UV signature also varied significantly by driver group and primary site, with the lowest rates in BRAF V600E and lower extremities (70% and 74%, respectively) and the highest rates in NF1 and the head (88% and 85%, respectively; p<1.0e-9 for both; Supp Figure 2C–D).",
-  "status": "pending",
+  "source_quote": "Predicted loss-of-function NF1 alterations were identified in 23%.",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
-  "knowledge_level": "statistical_association",
+  "knowledge_level": "observation",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
   "cell_line": null,
@@ -29,18 +29,20 @@
   "assay": "MSK-IMPACT targeted capture next-generation sequencing (341-468 genes)",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "related_nodes": [
     {
       "label": "Gene",
       "identifier": "NCBIGene:4763",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:673",
-      "edge_type": "HAS_OBJECT"
+      "edge_type": "HAS_SUBJECT"
     },
     {
       "label": "Disease",
@@ -66,7 +68,12 @@
       "event": "grounded",
       "date": "2026-12-28",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-28",
+      "agent": "rey"
     }
   ],
-  "notes": "Cohort context (Results): 696 cutaneous and unknown primary melanomas sequenced by MSK-IMPACT; driver group UV signature distributions shown in Supp Figure 2C-D (not embedded in extracted text). Grounding (2026-12-28): SRI Name Resolver + Node Normalizer (NF1=NCBIGene:4763, BRAF=NCBIGene:673, melanoma=MONDO:0005105, cutaneous melanoma=MONDO:0005012, human=NCBITaxon:9606). Claim-only (semantic_triple: null): comparative UV mutational signature fraction across MAPK driver groups has no matching Biolink predicate in edge_constraints.yaml."
+  "notes": "Cohort context (Results, para 1-2): 696 tumors from unique patients met inclusion criteria (556 cutaneous melanomas [80%], 140 melanomas of unknown primary [20%]); median sequencing depth 709X; OncoKB-predicted oncogenic variants. Grounding (2026-12-28): SRI Name Resolver + Node Normalizer (NF1=NCBIGene:4763, melanoma=MONDO:0005105, cutaneous melanoma=MONDO:0005012, human=NCBITaxon:9606). RTX-KG2 edge check (NCBIGene:4763|MONDO:0005105 and NCBIGene:4763|MONDO:0005012): 0 matches returned."
 }
