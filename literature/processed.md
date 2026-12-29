@@ -5499,3 +5499,4 @@
 | Repunte-Canonigo et al. (2010) | 20388501 | 5 | 2026-12-28 | c5102bdf, 97fcaa67, b0d8fdfa, 60c7a610, 2455a4f6 |
 | Stegelmann et al. (2010) Haematologica | 20015882 | 5 | 2026-12-28 | 816acff2, 8b9ea282, 1fa1cb5e, 1e094fe9, 97e18c1d |
 | Castorina et al. (2010) Int J Oncol | 20811714 | 7 | 2026-12-28 | e2396596, 15f923e4, 9db5b124, b08b534b, eae26ac6, 90350a80, 81bd972f |
+| Pacak K (2011) Endocr Regul | 21615192 | 3 | 2026-12-28 | caf20a3e, 993d5a7e, ecfd484a |
