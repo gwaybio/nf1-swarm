@@ -449,10 +449,25 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     assert city_html_path.is_file()
 
     cdata = _json.loads(city_json_path.read_text(encoding="utf-8"))
-    for key in ("meta", "districts", "plaza", "nodes", "edges", "assertion_monuments"):
+    for key in ("meta", "districts", "boroughs", "plaza", "nodes", "edges", "assertion_monuments"):
         assert key in cdata
 
-    assert len(cdata["districts"]) == 5
+    expected_borough_ids = {
+        "clinical_outcome",
+        "drug_response",
+        "molecular_function",
+        "pathway_interaction",
+        "genetic_association",
+        "phenotype_association",
+        "model_validation",
+    }
+    assert len(cdata["districts"]) == 7
+    assert len(cdata["boroughs"]) == 7
+    assert {b["id"] for b in cdata["boroughs"]} == expected_borough_ids
+    for b in cdata["boroughs"]:
+        for field in ("id", "label", "icon", "color", "center_x", "center_z", "node_count", "assertion_built", "assertion_under_construction"):
+            assert field in b
+
     assert len(cdata["nodes"]) >= 50
     assert len(cdata["edges"]) >= 50
     assert cdata["plaza"]["total_assertions"] == (
@@ -461,17 +476,36 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     assert cdata["plaza"]["total_assertions"] > 0
     assert len(cdata["assertion_monuments"]) > 0
 
-    # Deterministic coordinates & non-overlapping skyscraper grid lots outside central plaza
+    # Deterministic coordinates & zero overlapping coordinates across all nodes + monuments outside central plaza
     coords = set()
     for n in cdata["nodes"]:
         assert isinstance(n["x"], (int, float))
         assert isinstance(n["z"], (int, float))
         assert n["h"] > 2.0
         assert n["lay_summary"]
+        assert n["borough"] in expected_borough_ids
         assert not (abs(n["x"]) <= 22 and abs(n["z"]) <= 22)
         pair = (n["x"], n["z"])
         assert pair not in coords, f"Overlapping building coordinate: {pair}"
         coords.add(pair)
+
+    monument_boroughs = set()
+    for m in cdata["assertion_monuments"]:
+        assert m["borough"] in expected_borough_ids
+        monument_boroughs.add(m["borough"])
+        assert not (abs(m["x"]) <= 22 and abs(m["z"]) <= 22), f"Monument piled in central plaza: {m['id']}"
+        pair = (m["x"], m["z"])
+        assert pair not in coords, f"Overlapping monument coordinate: {pair}"
+        coords.add(pair)
+    assert len(monument_boroughs) >= 3, f"Expected monuments distributed across boroughs, got {monument_boroughs}"
+
+    # Verify top_authors populated from literature/paper_authors.jsonl when present
+    if (REPO_ROOT / "literature" / "paper_authors.jsonl").is_file():
+        nodes_with_authors = [n for n in cdata["nodes"] if n.get("top_authors")]
+        assert len(nodes_with_authors) >= 10
+        sample_author = nodes_with_authors[0]["top_authors"][0]
+        for afield in ("name", "author_id", "orcid_url", "papers", "claims"):
+            assert afield in sample_author
 
     # Verify determinism across repeated calls
     cdata2 = bp.collect_city_graph_data(REPO_ROOT, "https://github.com/gwaybio/nf1-swarm")
@@ -487,6 +521,9 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     assert "VRButton" in city_html
     assert 'fetch("city_graph.json")' in city_html
     assert "UNDER CONSTRUCTION" in city_html
+    assert "Enter Building" in city_html
+    assert "Exit to Street" in city_html
+    assert "Founders' Vault" in city_html
     assert "DETERMINISTIC 3D CITY · ZERO LLM · AUTO-GROWS WITH CORPUS" in city_html
 
     # Verify landing.html #questModal Explore section has only graph.html + city.html ("Overworld Map"), not nerd.html

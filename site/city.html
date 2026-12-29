@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NF1 Block City (3D / VR) — nf1-swarm</title>
-  <meta name="description" content="Explore NF1 Block City: a deterministic, auto-growing 3D Minecraft-style knowledge graph of verified NF1 biology with plain-English explanations, Under Construction Assertion monuments, and optional WebXR VR." />
+  <meta name="description" content="Explore NF1 Block City: a deterministic, auto-growing 3D Minecraft-style 7-borough knowledge metropolis of verified NF1 biology with walkable building interiors, Under Construction Assertion monuments, and optional WebXR VR." />
   <meta name="theme-color" content="#0d111a" />
   <link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
   <script type="importmap">
@@ -117,6 +117,15 @@
       box-shadow: inset 2px 2px 0 #5ce696, inset -2px -2px 0 #12522d, 2px 2px 0 #07090f;
     }
     .mc-btn.emerald:hover { background: #26a75c; }
+    .mc-btn.enter-door {
+      width: 100%;
+      justify-content: center;
+      padding: 9px 12px;
+      font-size: 12px;
+      background: #0e7490;
+      box-shadow: inset 2px 2px 0 #38bdf8, inset -2px -2px 0 #083344, 2px 2px 0 #07090f;
+    }
+    .mc-btn.enter-door:hover { background: #0284c7; }
 
     /* 3D Canvas Stage */
     #cityStage {
@@ -141,9 +150,10 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      width: min(330px, calc(100vw - 24px));
+      width: min(345px, calc(100vw - 24px));
       pointer-events: none;
     }
+    .hud-left.hidden { display: none; }
     .hud-card {
       pointer-events: auto;
       background: var(--panel);
@@ -224,7 +234,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
     .d-pill.active {
       border-color: #ffffff;
@@ -276,6 +286,75 @@
     .ticker-num { font-size: 14px; font-weight: 800; display: block; }
     .ticker-lbl { color: var(--muted); font-size: 9px; text-transform: uppercase; }
 
+    /* Interior Mode HUD */
+    #interiorHud {
+      position: fixed;
+      top: 58px;
+      left: 12px;
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      width: min(360px, calc(100vw - 24px));
+    }
+    #interiorHud.active { display: flex; }
+    .interior-card {
+      background: rgba(14, 18, 30, 0.94);
+      border: 2px solid var(--cyan);
+      border-radius: 6px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+    .interior-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .interior-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .vault-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: #1b1409;
+      border: 1px solid #b45309;
+      color: #fde68a;
+      margin-top: 8px;
+    }
+    .vault-hint.unlocked {
+      background: #0d2b1b;
+      border-color: var(--emerald);
+      color: #86efac;
+    }
+
+    #interactPrompt {
+      position: fixed;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 26;
+      display: none;
+      background: rgba(14, 22, 36, 0.94);
+      border: 2px solid var(--emerald);
+      color: #d1fae5;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 6px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    #interactPrompt.visible { display: block; }
+
     .controls-hint {
       position: fixed;
       bottom: 12px;
@@ -323,7 +402,7 @@
       border: 2px solid var(--cyan);
       border-radius: 5px;
       padding: 7px 10px;
-      max-width: 280px;
+      max-width: 290px;
       font-size: 12px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     }
@@ -433,7 +512,7 @@
       color: #eef4ff;
       font-size: 13.5px;
     }
-    .claim-card, .assertion-card {
+    .claim-card, .assertion-card, .author-card {
       background: #0d1220;
       border: 1px solid #26324f;
       border-radius: 5px;
@@ -442,6 +521,7 @@
     }
     .assertion-card.wip { border-left: 3px solid var(--amber); }
     .assertion-card.built { border-left: 3px solid var(--emerald); }
+    .author-card { border-left: 3px solid var(--gold); }
     .claim-meta {
       display: flex;
       flex-wrap: wrap;
@@ -528,7 +608,7 @@
     @media (max-width: 720px) {
       .controls-hint { display: none; }
       .inspector { top: auto; height: 48vh; right: 8px; left: 8px; width: auto; }
-      .hud-left { width: calc(100vw - 16px); left: 8px; }
+      .hud-left, #interiorHud { width: calc(100vw - 16px); left: 8px; }
     }
   </style>
 </head>
@@ -548,7 +628,7 @@
 
   <div id="cityStage" aria-label="Interactive 3D NF1 Block City"></div>
 
-  <aside class="hud-left" aria-label="City navigation controls">
+  <aside id="exteriorHud" class="hud-left" aria-label="City navigation controls">
     <div class="hud-card">
       <div class="search-wrap">
         <input id="citySearch" class="search-input" type="search" placeholder="Search gene, drug, tumor, or assertion..." autocomplete="off" />
@@ -556,7 +636,7 @@
       </div>
       <div id="districtPills" class="district-pills"></div>
       <div class="hud-actions">
-        <button id="plazaJumpBtn" class="hud-btn plaza-btn" type="button">🚧 Assertion Plaza</button>
+        <button id="plazaJumpBtn" class="hud-btn plaza-btn" type="button">🏛️ City Plaza</button>
         <button id="lightToggleBtn" class="hud-btn" type="button">🌙 Night</button>
         <button id="fullscreenBtn" class="hud-btn" type="button">⛶ Fullscreen</button>
       </div>
@@ -580,8 +660,19 @@
     </div>
   </aside>
 
-  <div class="controls-hint">
-    Drag: Orbit · Right-Drag: Pan · Scroll: Zoom · WASD: Fly · Click any skyscraper or 🚧 crane
+  <aside id="interiorHud" aria-label="Building interior controls">
+    <div class="interior-card">
+      <div id="interiorTitle" class="interior-title">🚪 Building Lobby</div>
+      <div id="interiorSub" class="interior-sub">Evidence Gallery · First-Person Mode</div>
+      <button id="exitBuildingBtn" class="mc-btn gold" type="button" style="width:100%; justify-content:center;">🚪 Exit to Street (ESC)</button>
+      <div id="vaultHintBanner" class="vault-hint">🔍 Rumor: Check the glowing emerald book on the north bookshelf...</div>
+    </div>
+  </aside>
+
+  <div id="interactPrompt" role="status" aria-live="polite"></div>
+
+  <div id="controlsHint" class="controls-hint">
+    Drag: Orbit · Right-Drag: Pan · Scroll: Zoom · WASD: Fly · Click or Double-Click skyscraper to Enter
   </div>
 
   <div id="vrMount"></div>
@@ -594,7 +685,7 @@
       <div>
         <div id="inspTitle" class="inspector-title">Welcome to NF1 Block City</div>
         <div id="inspBadges" class="inspector-badges">
-          <span class="badge built">✅ Plain-English Mode</span>
+          <span class="badge built">🏙️ 7 Claim-Type Boroughs</span>
           <span class="badge wip">🚧 Live Science Under Construction</span>
         </div>
       </div>
@@ -602,20 +693,20 @@
     </div>
     <div id="inspBody" class="inspector-body">
       <div class="lay-box">
-        Every skyscraper in this voxel city is a real gene, drug, tumor, pathway, or clinical concept from the NF1 scientific literature. Taller towers have more verified evidence links.
+        Explore our sprawling 7-borough NF1 knowledge metropolis! Each borough represents one canonical scientific claim type, with tallest skyscrapers at each downtown core and local Assertion Parks right inside every borough.
       </div>
       <div>
-        <div class="sec-title">🚧 Central Assertion Plaza</div>
+        <div class="sec-title">🚧 Local Borough Assertion Parks</div>
         <p style="color: var(--muted); font-size: 13px;">
-          At the center of town sit <strong>Assertions</strong> — our best current answers to big NF1 questions.
+          Inside every borough sit curated <strong>Assertions</strong> — our best current answers to NF1 questions.
           Glowing emerald &amp; gold towers are <strong>✅ Built</strong> (well-supported by studies).
           Rotating voxel cranes &amp; yellow-black hazard scaffolding mark <strong>🚧 UNDER CONSTRUCTION</strong> Assertions where the swarm is still gathering evidence.
         </p>
       </div>
       <div>
-        <div class="sec-title">✨ Try Clicking a Landmark</div>
+        <div class="sec-title">🚪 Walkable Building Interiors &amp; Secret Vault</div>
         <p style="color: var(--muted); font-size: 13px;">
-          Hover or click any skyscraper or plaza monument to light up its glowing neon roads and read its plain-English findings, with expandable original scientific quotes and PubMed links.
+          Click any skyscraper and hit <strong>🚪 Enter Building</strong> (or double-click it) to step inside its Minecraft-style Evidence Gallery! Look closely at the north bookshelf to uncover a hidden <strong>Founders' Vault</strong> honoring the real NF1 scientists behind that tower.
         </p>
       </div>
     </div>
@@ -624,7 +715,7 @@
   <div id="statusOverlay">
     <div class="status-box" id="webglFallback">
       <h2 id="statusTitle">🏗️ Constructing NF1 Block City...</h2>
-      <p id="statusMsg">Loading live verified claims, districts, and Assertion Plaza monuments from city_graph.json.</p>
+      <p id="statusMsg">Loading 7 canonical boroughs, walkable skyscrapers, and local Assertion monuments from city_graph.json.</p>
       <div id="fallbackLinks" style="display:none; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
         <a href="graph.html" class="mc-btn">🌌 2D/3D Graph Explorer</a>
         <a href="chat.html" class="mc-btn emerald">💬 Boring Chat</a>
@@ -680,7 +771,6 @@
       throw err;
     }
 
-    // Check WebGL support
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -699,57 +789,61 @@
     renderer.xr.enabled = true;
     stage.appendChild(renderer.domElement);
 
-    // Optional WebXR VR button (graceful when no headset)
     try {
       const vrBtn = VRButton.createButton(renderer);
-      const vrMount = document.getElementById("vrMount");
-      vrMount.appendChild(vrBtn);
+      document.getElementById("vrMount").appendChild(vrBtn);
     } catch (_) {
-      // WebXR unsupported — stay silent and clean
+      // WebXR unsupported
     }
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.5, 900);
-    camera.position.set(42, 34, 52);
+    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.25, 1100);
+    camera.position.set(110, 88, 128);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.maxPolarAngle = Math.PI * 0.485;
     controls.minDistance = 8;
-    controls.maxDistance = 320;
-    controls.target.set(0, 4, 0);
+    controls.maxDistance = 380;
+    controls.target.set(0, 6, 0);
 
-    // Lighting modes (Night / Sunset / Day)
+    // Master scene groups (exterior city vs on-demand walkable interior)
+    const exteriorGroup = new THREE.Group();
+    scene.add(exteriorGroup);
+    let interiorGroup = null;
+    let interiorState = null;
+
+    // Exterior Lighting
     const hemiLight = new THREE.HemisphereLight(0x9ec5ff, 0x161b2e, 0.9);
     scene.add(hemiLight);
     const dirLight = new THREE.DirectionalLight(0xfff1d6, 1.05);
-    dirLight.position.set(70, 110, 55);
+    dirLight.position.set(85, 130, 65);
     scene.add(dirLight);
-    const plazaLight = new THREE.PointLight(0x2ee57b, 2.2, 65);
-    plazaLight.position.set(0, 16, 0);
-    scene.add(plazaLight);
+    const plazaLight = new THREE.PointLight(0x2ee57b, 2.4, 80);
+    plazaLight.position.set(0, 18, 0);
+    exteriorGroup.add(plazaLight);
 
     const LIGHT_MODES = [
       {
         name: "🌙 Night",
         bg: 0x0b1020,
         fog: 0x0b1020,
-        fogDensity: 0.0038,
+        fogDensity: 0.0022,
         hemiSky: 0x89b4ff,
         hemiGround: 0x111524,
-        hemiInt: 0.85,
+        hemiInt: 0.9,
         dirColor: 0xcbdfff,
-        dirInt: 0.9,
+        dirInt: 0.95,
       },
       {
         name: "🌅 Sunset",
         bg: 0x26162b,
         fog: 0x301b2e,
-        fogDensity: 0.0034,
+        fogDensity: 0.002,
         hemiSky: 0xffb07c,
         hemiGround: 0x24172b,
-        hemiInt: 1.05,
+        hemiInt: 1.08,
         dirColor: 0xff9f5a,
         dirInt: 1.25,
       },
@@ -757,7 +851,7 @@
         name: "☀️ Day",
         bg: 0x7cb8e8,
         fog: 0x9acaf0,
-        fogDensity: 0.0024,
+        fogDensity: 0.0014,
         hemiSky: 0xffffff,
         hemiGround: 0x3b4d63,
         hemiInt: 1.35,
@@ -797,29 +891,92 @@
       return tex;
     }
 
+    function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        const test = cur ? `${cur} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth && cur) {
+          lines.push(cur);
+          cur = w;
+          if (lines.length >= maxLines) break;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur && lines.length < maxLines) lines.push(cur);
+      if (lines.length === maxLines && words.length > 0) {
+        const last = lines[maxLines - 1];
+        if (ctx.measureText(last).width > maxWidth - 10) {
+          lines[maxLines - 1] = last.slice(0, Math.max(4, last.length - 3)) + "...";
+        }
+      }
+      return lines;
+    }
+
+    function makeBillboardSprite(titleText, subText, accentHex, widthScale = 28, heightScale = 7.4) {
+      const c = document.createElement("canvas");
+      c.width = 640;
+      c.height = 168;
+      const ctx = c.getContext("2d");
+
+      // Minecraft-style dark oak/slate sign board with glowing accent border
+      ctx.fillStyle = "rgba(11, 15, 27, 0.92)";
+      ctx.fillRect(6, 6, c.width - 12, c.height - 12);
+      ctx.strokeStyle = "#06080f";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 5;
+      ctx.strokeRect(12, 12, c.width - 24, c.height - 24);
+
+      ctx.fillStyle = accentHex;
+      ctx.fillRect(14, 14, c.width - 28, 10);
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = '800 34px ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace';
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(titleText, c.width / 2, 74);
+
+      ctx.font = '700 22px ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace';
+      ctx.fillStyle = "#dbeafe";
+      ctx.fillText(subText, c.width / 2, 124);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(widthScale, heightScale, 1);
+      return sprite;
+    }
+
+    const boroughs = cityData.boroughs || cityData.districts || [];
+    const boroughById = {};
     const districtColorMap = {};
     const districtNameMap = {};
-    for (const d of cityData.districts || []) {
-      districtColorMap[d.id] = d.color;
-      districtNameMap[d.id] = d.name;
+    for (const b of boroughs) {
+      const lbl = b.label || b.name || b.id;
+      boroughById[b.id] = b;
+      districtColorMap[b.id] = b.color;
+      districtNameMap[b.id] = lbl;
     }
 
     function makeBuildingTexture(accentHex, seedNum) {
       return makePixelTexture(32, (ctx, s) => {
         ctx.fillStyle = "#1a2033";
         ctx.fillRect(0, 0, s, s);
-        // Subtle voxel brick noise
         for (let y = 0; y < s; y += 2) {
           for (let x = 0; x < s; x += 2) {
-            const h = ((x * 37 + y * 17 + seedNum * 13) & 15);
+            const h = (x * 37 + y * 17 + seedNum * 13) & 15;
             ctx.fillStyle = h < 5 ? "#161b2c" : h > 11 ? "#222a42" : "#1c2338";
             ctx.fillRect(x, y, 2, 2);
           }
         }
-        // Lit pixel windows in district color
         for (let row = 2; row < s - 2; row += 4) {
           for (let col = 2; col < s - 2; col += 4) {
-            const hash = ((row * 29 + col * 13 + seedNum * 7) % 11);
+            const hash = (row * 29 + col * 13 + seedNum * 7) % 11;
             if (hash < 6) {
               ctx.fillStyle = accentHex;
               ctx.fillRect(col, row, 2, 2);
@@ -837,23 +994,22 @@
 
     const buildingTextures = {};
     let dSeed = 1;
-    for (const d of cityData.districts || []) {
-      buildingTextures[d.id] = makeBuildingTexture(d.color, dSeed++);
+    for (const b of boroughs) {
+      buildingTextures[b.id] = makeBuildingTexture(b.color, dSeed++);
     }
 
     const groundTex = makePixelTexture(64, (ctx, s) => {
-      ctx.fillStyle = "#111622";
+      ctx.fillStyle = "#101623";
       ctx.fillRect(0, 0, s, s);
-      // Dark stone grid blocks + road stripes
-      ctx.strokeStyle = "#1d253b";
+      ctx.strokeStyle = "#1c263d";
       ctx.lineWidth = 2;
       ctx.strokeRect(1, 1, s - 2, s - 2);
-      ctx.fillStyle = "#29344f";
+      ctx.fillStyle = "#26324d";
       for (let i = 4; i < s; i += 12) {
         ctx.fillRect(s / 2 - 1, i, 2, 6);
         ctx.fillRect(i, s / 2 - 1, 6, 2);
       }
-    }, 56, 56);
+    }, 64, 64);
 
     const plazaTex = makePixelTexture(32, (ctx, s) => {
       ctx.fillStyle = "#222a3f";
@@ -864,6 +1020,18 @@
       ctx.fillStyle = "#2b3550";
       ctx.fillRect(4, 4, s - 8, s - 8);
     }, 10, 10);
+
+    const grassTex = makePixelTexture(16, (ctx, s) => {
+      ctx.fillStyle = "#184e30";
+      ctx.fillRect(0, 0, s, s);
+      for (let y = 0; y < s; y += 2) {
+        for (let x = 0; x < s; x += 2) {
+          const h = (x * 13 + y * 29) & 7;
+          ctx.fillStyle = h < 2 ? "#1f683f" : h > 5 ? "#133f26" : "#185332";
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+    }, 4, 4);
 
     const hazardTex = makePixelTexture(16, (ctx, s) => {
       ctx.fillStyle = "#f59e0b";
@@ -898,58 +1066,152 @@
       ctx.fillRect(4, 4, 4, 4);
     });
 
-    // Ground & Central Assertion Plaza
+    // Widened 520x520 Ground Plane & Central NF1 City Plaza
     const groundMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(460, 460),
+      new THREE.PlaneGeometry(520, 520),
       new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.92, metalness: 0.08 })
     );
     groundMesh.rotation.x = -Math.PI / 2;
-    scene.add(groundMesh);
+    exteriorGroup.add(groundMesh);
 
     const plazaBase = new THREE.Mesh(
-      new THREE.BoxGeometry(44, 0.5, 44),
+      new THREE.CylinderGeometry(24, 25, 0.55, 14),
       new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.78 })
     );
-    plazaBase.position.set(0, 0.25, 0);
-    scene.add(plazaBase);
+    plazaBase.position.set(0, 0.275, 0);
+    exteriorGroup.add(plazaBase);
 
-    // Hazard border trim around Assertion Plaza
-    const plazaTrimMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.35 });
-    const trimSegments = [
-      [44.6, 0.6, 0.6, 0, 0.3, 22.2],
-      [44.6, 0.6, 0.6, 0, 0.3, -22.2],
-      [0.6, 0.6, 44.6, 22.2, 0.3, 0],
-      [0.6, 0.6, 44.6, -22.2, 0.3, 0],
-    ];
-    for (const [w, h, d, x, y, z] of trimSegments) {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), plazaTrimMat);
-      m.position.set(x, y, z);
-      scene.add(m);
-    }
+    const plazaRing = new THREE.Mesh(
+      new THREE.RingGeometry(23.8, 25.0, 28),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide })
+    );
+    plazaRing.rotation.x = -Math.PI / 2;
+    plazaRing.position.y = 0.58;
+    exteriorGroup.add(plazaRing);
 
-    // Grand Central NF1 Obelisk Spire at (0, 0)
+    // Grand Central NF1 Beacon at (0, 0)
     const spireGroup = new THREE.Group();
     const spirePedestal = new THREE.Mesh(
-      new THREE.BoxGeometry(3.6, 1.4, 3.6),
+      new THREE.BoxGeometry(4.4, 1.5, 4.4),
       new THREE.MeshStandardMaterial({ map: hazardTex, roughness: 0.6 })
     );
-    spirePedestal.position.y = 1.2;
+    spirePedestal.position.y = 1.25;
     spireGroup.add(spirePedestal);
     const spireCol = new THREE.Mesh(
-      new THREE.BoxGeometry(1.6, 8.5, 1.6),
-      new THREE.MeshStandardMaterial({ map: emeraldBlockTex, emissive: 0x10b981, emissiveIntensity: 0.45 })
+      new THREE.BoxGeometry(2.0, 10.5, 2.0),
+      new THREE.MeshStandardMaterial({ map: emeraldBlockTex, emissive: 0x10b981, emissiveIntensity: 0.5 })
     );
-    spireCol.position.y = 6.0;
+    spireCol.position.y = 7.0;
     spireGroup.add(spireCol);
     const spireCrystal = new THREE.Mesh(
-      new THREE.OctahedronGeometry(1.4, 0),
-      new THREE.MeshStandardMaterial({ color: 0x5ce1e6, emissive: 0x38bdf8, emissiveIntensity: 0.8 })
+      new THREE.OctahedronGeometry(1.75, 0),
+      new THREE.MeshStandardMaterial({ color: 0x5ce1e6, emissive: 0x38bdf8, emissiveIntensity: 0.85 })
     );
-    spireCrystal.position.y = 12.2;
+    spireCrystal.position.y = 14.4;
     spireGroup.add(spireCrystal);
-    scene.add(spireGroup);
 
-    // Helper: Build a miniature voxel crane rig (for Under Construction monuments & roofs)
+    const plazaSign = makeBillboardSprite(
+      "🏙️ NF1 BLOCK CITY PLAZA",
+      `${cityData.plaza?.built_count ?? 0} Built · ${cityData.plaza?.under_construction_count ?? 0} 🚧 Under Construction`,
+      "#5ce1e6",
+      24,
+      6.2
+    );
+    plazaSign.position.set(0, 20.5, 0);
+    spireGroup.add(plazaSign);
+    exteriorGroup.add(spireGroup);
+
+    // Helper: Miniature Voxel Tree for green park patches
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.9 });
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.8 });
+    function makeVoxelTree(x, z, scale = 1.0) {
+      const tg = new THREE.Group();
+      tg.position.set(x, 0.25, z);
+      const trunk = new THREE.Mesh(new THREE.BoxGeometry(0.65 * scale, 2.4 * scale, 0.65 * scale), trunkMat);
+      trunk.position.y = 1.2 * scale;
+      tg.add(trunk);
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(2.3 * scale, 2.0 * scale, 2.3 * scale), leafMat);
+      canopy.position.y = 3.1 * scale;
+      tg.add(canopy);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(1.4 * scale, 1.0 * scale, 1.4 * scale), leafMat);
+      top.position.y = 4.4 * scale;
+      tg.add(top);
+      return tg;
+    }
+
+    // Radial Boulevards, Borough Ground Pads, Voxel Parks & Floating 3D Skyline Labels
+    const roadMat = new THREE.MeshStandardMaterial({ color: 0x1a2236, roughness: 0.88 });
+    const grassMat = new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.95 });
+
+    for (const b of boroughs) {
+      const cx = Number(b.center_x || 0);
+      const cz = Number(b.center_z || 0);
+      const px = Number(b.park_x || cx * 0.8);
+      const pz = Number(b.park_z || cz * 0.8);
+      const angle = Math.atan2(cz, cx);
+      const dist = Math.hypot(cx, cz);
+      const col = new THREE.Color(b.color || "#5ce1e6");
+
+      // Radial boulevard from plaza edge (24) to borough downtown (dist)
+      const roadLen = Math.max(20, dist - 22);
+      const road = new THREE.Mesh(new THREE.BoxGeometry(roadLen, 0.16, 4.6), roadMat);
+      road.position.set(Math.cos(angle) * (22 + roadLen / 2), 0.08, Math.sin(angle) * (22 + roadLen / 2));
+      road.rotation.y = -angle;
+      exteriorGroup.add(road);
+
+      // Glowing borough-colored center divider stripe along boulevard
+      const stripe = new THREE.Mesh(
+        new THREE.BoxGeometry(roadLen, 0.2, 0.36),
+        new THREE.MeshBasicMaterial({ color: col })
+      );
+      stripe.position.set(Math.cos(angle) * (22 + roadLen / 2), 0.11, Math.sin(angle) * (22 + roadLen / 2));
+      stripe.rotation.y = -angle;
+      exteriorGroup.add(stripe);
+
+      // Subtly tinted Borough Downtown Ground Pad
+      const pad = new THREE.Mesh(
+        new THREE.CylinderGeometry(34, 35, 0.18, 12),
+        new THREE.MeshStandardMaterial({
+          color: col.clone().multiplyScalar(0.28),
+          emissive: col,
+          emissiveIntensity: 0.08,
+          roughness: 0.9,
+        })
+      );
+      pad.position.set(cx, 0.09, cz);
+      exteriorGroup.add(pad);
+
+      // Borough Assertion Park / Construction Yard Pad
+      const parkPad = new THREE.Mesh(
+        new THREE.BoxGeometry(28, 0.32, 24),
+        new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.82 })
+      );
+      parkPad.position.set(px, 0.16, pz);
+      parkPad.rotation.y = -angle;
+      exteriorGroup.add(parkPad);
+
+      // Green voxel park patches flanking the boulevard
+      const ux = Math.cos(angle), uz = Math.sin(angle);
+      const tx = -uz, tz = ux;
+      for (const side of [-1, 1]) {
+        const gx = ux * 46 + tx * side * 12;
+        const gz = uz * 46 + tz * side * 12;
+        const grassPatch = new THREE.Mesh(new THREE.BoxGeometry(10, 0.22, 10), grassMat);
+        grassPatch.position.set(gx, 0.11, gz);
+        grassPatch.rotation.y = -angle;
+        exteriorGroup.add(grassPatch);
+        exteriorGroup.add(makeVoxelTree(gx + tx * side * 2, gz + tz * side * 2, 1.05));
+      }
+
+      // Bold Floating 3D Borough Skyline Label
+      const bTitle = `${b.icon || "🏙️"} ${(b.label || b.name || b.id).toUpperCase()}`;
+      const bSub = `${b.node_count ?? 0} towers · ${b.assertion_built ?? 0} built / ${b.assertion_under_construction ?? 0} 🚧`;
+      const sign = makeBillboardSprite(bTitle, bSub, b.color || "#5ce1e6", 30, 7.8);
+      sign.position.set(cx, 33, cz);
+      exteriorGroup.add(sign);
+    }
+
+    // Animated Voxel Cranes & Beacons
     const animatedCranes = [];
     const blinkingBeacons = [];
     const floatingCrystals = [spireCrystal];
@@ -957,8 +1219,10 @@
     const craneYellowMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5, emissive: 0x78350f, emissiveIntensity: 0.25 });
     const craneDarkMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.7 });
     const beaconAmberMat = new THREE.MeshStandardMaterial({ color: 0xffb703, emissive: 0xf59e0b, emissiveIntensity: 1.4 });
+    const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 });
+    const doorGlowMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.95, roughness: 0.3 });
 
-    function makeVoxelCrane(scale = 1.0) {
+    function makeVoxelCrane(scale = 1.0, trackArr = animatedCranes, beaconArr = blinkingBeacons) {
       const g = new THREE.Group();
       const mast = new THREE.Mesh(new THREE.BoxGeometry(0.32 * scale, 3.4 * scale, 0.32 * scale), craneYellowMat);
       mast.position.y = 1.7 * scale;
@@ -985,10 +1249,10 @@
       const beacon = new THREE.Mesh(new THREE.BoxGeometry(0.34 * scale, 0.34 * scale, 0.34 * scale), beaconAmberMat.clone());
       beacon.position.y = 0.36 * scale;
       armPivot.add(beacon);
-      blinkingBeacons.push({ mesh: beacon, phase: Math.random() * Math.PI * 2 });
+      beaconArr.push({ mesh: beacon, phase: Math.random() * Math.PI * 2 });
 
       g.add(armPivot);
-      animatedCranes.push({ pivot: armPivot, speed: 0.35 + Math.random() * 0.3, phase: Math.random() * Math.PI * 2 });
+      trackArr.push({ pivot: armPivot, speed: 0.35 + Math.random() * 0.3, phase: Math.random() * Math.PI * 2 });
       return g;
     }
 
@@ -997,22 +1261,24 @@
     const nodeMeshes = new Map();
     const nodeDataById = new Map();
     const buildingGroups = [];
+    const defaultTex = buildingTextures[boroughs[0]?.id] || makeBuildingTexture("#5ce1e6", 1);
 
     for (const node of cityData.nodes || []) {
       nodeDataById.set(node.id, node);
       const grp = new THREE.Group();
       grp.position.set(node.x, 0, node.z);
 
-      const accent = districtColorMap[node.district] || "#5ce1e6";
+      const bid = node.borough || node.district;
+      const accent = districtColorMap[bid] || "#5ce1e6";
       const sideMat = new THREE.MeshStandardMaterial({
-        map: buildingTextures[node.district] || buildingTextures.genes,
+        map: buildingTextures[bid] || defaultTex,
         roughness: 0.72,
         metalness: 0.14,
       });
       const roofMat = new THREE.MeshStandardMaterial({
         color: 0x1e263b,
         emissive: new THREE.Color(accent),
-        emissiveIntensity: 0.18,
+        emissiveIntensity: 0.2,
         roughness: 0.65,
       });
 
@@ -1021,22 +1287,30 @@
         [sideMat, sideMat, roofMat, roofMat, sideMat, sideMat]
       );
       body.position.y = node.h / 2;
-      body.userData = { kind: "node", data: node, baseEmissive: 0.18, roofMat, sideMat, group: grp };
+      body.userData = { kind: "node", data: node, baseEmissive: 0.2, roofMat, sideMat, group: grp };
       grp.add(body);
       pickables.push(body);
       nodeMeshes.set(node.id, body);
 
-      // Rooftop glowing trim / beacon for top hubs
+      // Glowing street-level voxel doorway on front face (+Z)
+      const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.25, 0.16), doorFrameMat);
+      doorFrame.position.set(0, 1.13, node.w / 2 + 0.04);
+      grp.add(doorFrame);
+      const doorPortal = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.9, 0.2), doorGlowMat);
+      doorPortal.position.set(0, 1.0, node.w / 2 + 0.05);
+      doorPortal.userData = { kind: "node", data: node, isDoor: true };
+      grp.add(doorPortal);
+      pickables.push(doorPortal);
+
       if (node.degree >= 25) {
         const trim = new THREE.Mesh(
-          new THREE.BoxGeometry(node.w + 0.25, 0.32, node.w + 0.25),
-          new THREE.MeshStandardMaterial({ color: accent, emissive: new THREE.Color(accent), emissiveIntensity: 0.7 })
+          new THREE.BoxGeometry(node.w + 0.26, 0.34, node.w + 0.26),
+          new THREE.MeshStandardMaterial({ color: accent, emissive: new THREE.Color(accent), emissiveIntensity: 0.72 })
         );
-        trim.position.y = node.h + 0.16;
+        trim.position.y = node.h + 0.17;
         grp.add(trim);
       }
 
-      // Miniature voxel crane + hazard scaffolding on skyscrapers with under_construction Assertions
       if (node.under_construction) {
         const roofPad = new THREE.Mesh(
           new THREE.BoxGeometry(node.w * 0.72, 0.35, node.w * 0.72),
@@ -1050,29 +1324,26 @@
         grp.add(miniCrane);
       }
 
-      scene.add(grp);
-      buildingGroups.push({ district: node.district, group: grp, mesh: body });
+      exteriorGroup.add(grp);
+      buildingGroups.push({ district: bid, group: grp, mesh: body });
     }
 
-    // Build Assertion Plaza Monuments
-    const monumentMeshes = new Map();
-    const monumentDataById = new Map();
-
+    // Build Assertion Monuments inside their respective boroughs
+    const monumentGroups = [];
     for (const mon of cityData.assertion_monuments || []) {
-      monumentDataById.set(mon.id, mon);
       const grp = new THREE.Group();
-      grp.position.set(mon.x, 0.5, mon.z);
+      grp.position.set(mon.x, 0.32, mon.z);
 
       const isBuilt = mon.status === "built";
       if (isBuilt) {
         const isEst = mon.verdict === "established";
         const tex = isEst ? emeraldBlockTex : goldBlockTex;
         const emColor = isEst ? 0x2ee57b : 0xffcf48;
-        const h = isEst ? 5.8 : 4.2 + Math.min(mon.studies, 12) * 0.18;
+        const h = isEst ? 6.2 : 4.3 + Math.min(mon.studies, 12) * 0.18;
         const towerMat = new THREE.MeshStandardMaterial({
           map: tex,
           emissive: new THREE.Color(emColor),
-          emissiveIntensity: 0.35,
+          emissiveIntensity: 0.38,
           roughness: 0.45,
         });
         const tower = new THREE.Mesh(new THREE.BoxGeometry(2.1, h, 2.1), towerMat);
@@ -1080,26 +1351,22 @@
         tower.userData = { kind: "monument", data: mon, mat: towerMat };
         grp.add(tower);
         pickables.push(tower);
-        monumentMeshes.set(mon.id, tower);
 
         const crystal = new THREE.Mesh(
           new THREE.OctahedronGeometry(0.62, 0),
           new THREE.MeshStandardMaterial({ color: emColor, emissive: new THREE.Color(emColor), emissiveIntensity: 0.9 })
         );
-        crystal.position.y = h + 1.0;
+        crystal.position.y = h + 1.05;
         grp.add(crystal);
         floatingCrystals.push(crystal);
       } else {
-        // Under Construction monument: hazard base + scaffolding + rotating voxel crane
         const baseMat = new THREE.MeshStandardMaterial({ map: hazardTex, roughness: 0.65 });
         const base = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.3, 2.4), baseMat);
         base.position.y = 0.65;
         base.userData = { kind: "monument", data: mon, mat: baseMat };
         grp.add(base);
         pickables.push(base);
-        monumentMeshes.set(mon.id, base);
 
-        // Voxel scaffolding pillars
         for (const [sx, sz] of [[-0.95, -0.95], [0.95, -0.95], [-0.95, 0.95], [0.95, 0.95]]) {
           const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.5, 0.18), craneDarkMat);
           post.position.set(sx, 2.5, sz);
@@ -1110,10 +1377,11 @@
         grp.add(crane);
       }
 
-      scene.add(grp);
+      exteriorGroup.add(grp);
+      monumentGroups.push({ district: mon.borough || "clinical_outcome", group: grp });
     }
 
-    // Build adjacency list & faint top ~60 backbone avenues (non-spaghetti by default!)
+    // Adjacency list & subtle backbone avenues
     const edgesByNode = new Map();
     for (const e of cityData.edges || []) {
       if (!edgesByNode.has(e.source)) edgesByNode.set(e.source, []);
@@ -1123,23 +1391,22 @@
     }
 
     const backbonePositions = [];
-    const topBackbone = (cityData.edges || []).slice(0, 60);
-    for (const e of topBackbone) {
+    for (const e of (cityData.edges || []).slice(0, 60)) {
       const a = nodeDataById.get(e.source);
       const b = nodeDataById.get(e.target);
       if (!a || !b) continue;
-      backbonePositions.push(a.x, 0.35, a.z, b.x, 0.35, b.z);
+      backbonePositions.push(a.x, 0.4, a.z, b.x, 0.4, b.z);
     }
     if (backbonePositions.length > 0) {
       const bbGeo = new THREE.BufferGeometry();
       bbGeo.setAttribute("position", new THREE.Float32BufferAttribute(backbonePositions, 3));
-      const bbMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16 });
-      scene.add(new THREE.LineSegments(bbGeo, bbMat));
+      const bbMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14 });
+      exteriorGroup.add(new THREE.LineSegments(bbGeo, bbMat));
     }
 
-    // Dynamic glowing neon skybridges / road highlights on hover or click
+    // Dynamic neon skybridges on hover / click
     const highlightGroup = new THREE.Group();
-    scene.add(highlightGroup);
+    exteriorGroup.add(highlightGroup);
 
     function clearHighlights() {
       while (highlightGroup.children.length > 0) {
@@ -1153,39 +1420,36 @@
       const midX = (x1 + x2) * 0.5;
       const midZ = (z1 + z2) * 0.5;
       const dist = Math.hypot(x2 - x1, z2 - z1);
-      const arcY = Math.max(y1, y2) + Math.min(18, 2.5 + dist * 0.12);
+      const arcY = Math.max(y1, y2) + Math.min(22, 3.0 + dist * 0.1);
       const curve = new THREE.QuadraticBezierCurve3(
         new THREE.Vector3(x1, y1, z1),
         new THREE.Vector3(midX, arcY, midZ),
         new THREE.Vector3(x2, y2, z2)
       );
-      const pts = curve.getPoints(20);
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(20));
       const mat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.92 });
       highlightGroup.add(new THREE.Line(geo, mat));
 
-      // Ground neon road line too
       const roadGeo = new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(x1, 0.55, z1),
         new THREE.Vector3(x2, 0.55, z2),
       ]);
-      const roadMat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.55 });
-      highlightGroup.add(new THREE.Line(roadGeo, roadMat));
+      const roadMatLine = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.5 });
+      highlightGroup.add(new THREE.Line(roadGeo, roadMatLine));
     }
 
     function highlightEntity(kind, data) {
       clearHighlights();
       if (!data) return;
       if (kind === "node") {
-        const accent = districtColorMap[data.district] || "#5ce1e6";
-        const conns = (edgesByNode.get(data.id) || []).slice(0, 28);
-        for (const e of conns) {
+        const bid = data.borough || data.district;
+        const accent = districtColorMap[bid] || "#5ce1e6";
+        for (const e of (edgesByNode.get(data.id) || []).slice(0, 26)) {
           const otherId = e.source === data.id ? e.target : e.source;
           const other = nodeDataById.get(otherId);
           if (!other) continue;
           addNeonArc(data.x, data.h * 0.7, data.z, other.x, other.h * 0.7, other.z, accent);
         }
-        // Selection halo ring
         const ring = new THREE.Mesh(
           new THREE.RingGeometry(data.w * 0.75, data.w * 0.95, 4),
           new THREE.MeshBasicMaterial({ color: accent, side: THREE.DoubleSide })
@@ -1204,18 +1468,568 @@
       }
     }
 
-    // Smooth camera fly-to target
+    // Smooth camera fly-to target (exterior only)
     let flyAnim = null;
-    function flyTo(tx, ty, tz, dist = 28) {
+    function flyTo(tx, ty, tz, dist = 30) {
+      if (interiorState) return;
       const startPos = camera.position.clone();
       const startTarget = controls.target.clone();
       const endTarget = new THREE.Vector3(tx, ty, tz);
-      const offset = new THREE.Vector3(dist * 0.65, Math.max(12, dist * 0.52), dist * 0.75);
+      const offset = new THREE.Vector3(dist * 0.62, Math.max(14, dist * 0.52), dist * 0.74);
       const endPos = endTarget.clone().add(offset);
       flyAnim = { startPos, endPos, startTarget, endTarget, t: 0 };
     }
 
-    // Inspector UI Rendering
+    // =========================================================================
+    // WALKABLE PROCEDURAL BUILDING INTERIORS + HIDDEN FOUNDERS' VAULT EASTER EGG
+    // =========================================================================
+    const exteriorHud = document.getElementById("exteriorHud");
+    const interiorHud = document.getElementById("interiorHud");
+    const interiorTitleEl = document.getElementById("interiorTitle");
+    const interiorSubEl = document.getElementById("interiorSub");
+    const vaultHintBanner = document.getElementById("vaultHintBanner");
+    const interactPrompt = document.getElementById("interactPrompt");
+    const controlsHint = document.getElementById("controlsHint");
+
+    function makePlaqueMesh(width, height, drawFn, userData) {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = Math.round(512 * (height / width));
+      const ctx = c.getContext("2d");
+      drawFn(ctx, c.width, c.height);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.MeshStandardMaterial({
+        map: tex,
+        roughness: 0.45,
+        metalness: 0.1,
+        emissive: 0x111827,
+        emissiveIntensity: 0.28,
+      });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.16), mat);
+      mesh.userData = userData;
+      return mesh;
+    }
+
+    function makeBookshelfTexture() {
+      return makePixelTexture(64, (ctx, s) => {
+        ctx.fillStyle = "#5c3a21";
+        ctx.fillRect(0, 0, s, s);
+        const palette = ["#b91c1c", "#1d4ed8", "#15803d", "#b45309", "#6d28d9", "#0f766e", "#9f1239"];
+        for (let shelf = 0; shelf < 3; shelf++) {
+          const y0 = 4 + shelf * 20;
+          ctx.fillStyle = "#3b2313";
+          ctx.fillRect(2, y0, s - 4, 16);
+          let bx = 3;
+          let bi = shelf * 5;
+          while (bx < s - 5) {
+            const bw = 4 + ((bi * 3) % 3);
+            const bh = 12 + ((bi * 5) % 4);
+            ctx.fillStyle = palette[bi % palette.length];
+            ctx.fillRect(bx, y0 + (16 - bh), Math.min(bw, s - 3 - bx), bh);
+            ctx.fillStyle = "rgba(255,255,255,0.22)";
+            ctx.fillRect(bx + 1, y0 + (16 - bh) + 2, 1, bh - 4);
+            bx += bw + 1;
+            bi++;
+          }
+        }
+      }, 2, 2);
+    }
+
+    function makeVillagerStan() {
+      const g = new THREE.Group();
+      const robeMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 });
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0xffcf48, roughness: 0.5 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xd6a582, roughness: 0.85 });
+      const eyeMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.6 });
+
+      // Body robe
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.55, 0.55), robeMat);
+      body.position.y = 0.85;
+      g.add(body);
+      const belt = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.16, 0.58), trimMat);
+      belt.position.y = 0.72;
+      g.add(belt);
+      // Crossed villager arms
+      const arms = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.36, 0.45), robeMat);
+      arms.position.set(0, 1.18, 0.24);
+      g.add(arms);
+      // Classic tall villager head + nose
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.88, 0.68), skinMat);
+      head.position.y = 2.08;
+      g.add(head);
+      const nose = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.32, 0.24), skinMat);
+      nose.position.set(0, 1.92, 0.4);
+      g.add(nose);
+      for (const ex of [-0.16, 0.16]) {
+        const eye = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 0.04), eyeMat);
+        eye.position.set(ex, 2.12, 0.35);
+        g.add(eye);
+      }
+      const bubble = makeBillboardSprite(
+        "🧙 VILLAGER STAN",
+        "Hrmm! You found the Founders' Vault!",
+        "#ffcf48",
+        5.8,
+        1.55
+      );
+      bubble.position.set(0, 3.45, 0);
+      g.add(bubble);
+      return g;
+    }
+
+    function disposeObject3D(obj) {
+      obj.traverse((child) => {
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          for (const m of mats) {
+            if (m.map) m.map.dispose();
+            m.dispose();
+          }
+        }
+      });
+    }
+
+    function enterBuilding(node) {
+      if (!node) return;
+      if (interiorState) exitBuilding(true);
+
+      const bid = node.borough || node.district;
+      const accent = districtColorMap[bid] || "#5ce1e6";
+      const bLabel = districtNameMap[bid] || bid;
+
+      // Save exterior camera state
+      const savedCamPos = camera.position.clone();
+      const savedTarget = controls.target.clone();
+      flyAnim = null;
+      clearHighlights();
+
+      exteriorGroup.visible = false;
+      controls.enabled = false;
+      exteriorHud.classList.add("hidden");
+      interiorHud.classList.add("active");
+      interiorTitleEl.textContent = `🚪 ${node.label}`;
+      interiorSubEl.textContent = `${bLabel} · Evidence Gallery`;
+      vaultHintBanner.className = "vault-hint";
+      vaultHintBanner.textContent = "🔍 Rumor: Check the glowing emerald book on the north bookshelf...";
+      controlsHint.textContent = "Interior Mode · WASD/Arrows: Walk · Drag Mouse or Q/E: Look · Click Plaques · F: Interact · ESC: Exit to Street";
+
+      scene.background = new THREE.Color(0x0c1120);
+      scene.fog = new THREE.FogExp2(0x0c1120, 0.018);
+
+      interiorGroup = new THREE.Group();
+      scene.add(interiorGroup);
+
+      const intPickables = [];
+      const intCranes = [];
+      const intBeacons = [];
+      const intCrystals = [];
+
+      // Textures for interior lobby
+      const floorTex = makePixelTexture(32, (ctx, s) => {
+        ctx.fillStyle = "#1b2236";
+        ctx.fillRect(0, 0, s, s);
+        ctx.fillStyle = "#26304a";
+        ctx.fillRect(0, 0, s / 2, s / 2);
+        ctx.fillRect(s / 2, s / 2, s / 2, s / 2);
+        ctx.strokeStyle = "#111726";
+        ctx.strokeRect(0, 0, s, s);
+      }, 10, 12);
+
+      const wallTex = makePixelTexture(32, (ctx, s) => {
+        ctx.fillStyle = "#151c2e";
+        ctx.fillRect(0, 0, s, s);
+        ctx.strokeStyle = "#24304d";
+        ctx.lineWidth = 1;
+        for (let y = 0; y < s; y += 8) {
+          ctx.strokeRect(0, y, s, 8);
+        }
+      }, 6, 3);
+
+      const floorMat = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.82 });
+      const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.86 });
+      const pillarMat = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.55, emissive: new THREE.Color(accent), emissiveIntensity: 0.16 });
+      const lanternMat = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffcf48, emissiveIntensity: 1.2 });
+
+      // Main Lobby Floor & Ceiling (x in [-10, 10], z in [-12, 12], y in [0, 8])
+      const lobbyFloor = new THREE.Mesh(new THREE.PlaneGeometry(20, 24), floorMat);
+      lobbyFloor.rotation.x = -Math.PI / 2;
+      interiorGroup.add(lobbyFloor);
+
+      const lobbyCeil = new THREE.Mesh(new THREE.PlaneGeometry(20, 24), wallMat);
+      lobbyCeil.rotation.x = Math.PI / 2;
+      lobbyCeil.position.y = 8;
+      interiorGroup.add(lobbyCeil);
+
+      // Left (West), Right (East), and South Walls
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 8, 24), wallMat);
+      leftWall.position.set(-10, 4, 0);
+      interiorGroup.add(leftWall);
+
+      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 8, 24), wallMat);
+      rightWall.position.set(10, 4, 0);
+      interiorGroup.add(rightWall);
+
+      const southWall = new THREE.Mesh(new THREE.BoxGeometry(20, 8, 0.4), wallMat);
+      southWall.position.set(0, 4, 12);
+      interiorGroup.add(southWall);
+
+      // North wall with central opening (x in [-2.4, 2.4], y in [0, 5.2]) hidden behind Secret Bookshelf
+      const northLeft = new THREE.Mesh(new THREE.BoxGeometry(7.6, 8, 0.4), wallMat);
+      northLeft.position.set(-6.2, 4, -12);
+      interiorGroup.add(northLeft);
+      const northRight = new THREE.Mesh(new THREE.BoxGeometry(7.6, 8, 0.4), wallMat);
+      northRight.position.set(6.2, 4, -12);
+      interiorGroup.add(northRight);
+      const northTop = new THREE.Mesh(new THREE.BoxGeometry(4.8, 2.8, 0.4), wallMat);
+      northTop.position.set(0, 6.6, -12);
+      interiorGroup.add(northTop);
+
+      // Corner Pillars & Glowing Ceiling Lanterns
+      for (const [px, pz] of [[-9.4, -11.4], [9.4, -11.4], [-9.4, 11.4], [9.4, 11.4], [-9.4, 0], [9.4, 0]]) {
+        const pil = new THREE.Mesh(new THREE.BoxGeometry(0.85, 8, 0.85), pillarMat);
+        pil.position.set(px, 4, pz);
+        interiorGroup.add(pil);
+      }
+      for (const lz of [-7, 0, 7]) {
+        const lant = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.75, 0.75), lanternMat);
+        lant.position.set(0, 7.55, lz);
+        interiorGroup.add(lant);
+      }
+      const lobbyLight1 = new THREE.PointLight(0xfff1d6, 2.2, 28);
+      lobbyLight1.position.set(0, 6.8, 4);
+      interiorGroup.add(lobbyLight1);
+      const lobbyLight2 = new THREE.PointLight(new THREE.Color(accent), 1.6, 26);
+      lobbyLight2.position.set(0, 6.5, -5);
+      interiorGroup.add(lobbyLight2);
+
+      // South Exit Doorway (click or walk through to exit)
+      const exitFrame = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.2, 0.35), doorFrameMat);
+      exitFrame.position.set(0, 2.1, 11.72);
+      interiorGroup.add(exitFrame);
+      const exitPortal = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.6, 0.42), doorGlowMat);
+      exitPortal.position.set(0, 1.85, 11.68);
+      exitPortal.userData = { interiorKind: "exit" };
+      interiorGroup.add(exitPortal);
+      intPickables.push(exitPortal);
+
+      const exitSign = makeBillboardSprite("🚪 EXIT TO STREET", "Walk here or press ESC", "#5ce1e6", 4.6, 1.2);
+      exitSign.position.set(0, 4.7, 11.2);
+      interiorGroup.add(exitSign);
+
+      // Center Pedestal (Trophy or Miniature Under Construction Scaffolding)
+      const pedBase = new THREE.Mesh(
+        new THREE.BoxGeometry(3.2, 1.0, 3.2),
+        new THREE.MeshStandardMaterial({ map: node.under_construction ? hazardTex : plazaTex, roughness: 0.65 })
+      );
+      pedBase.position.set(0, 0.5, 0);
+      interiorGroup.add(pedBase);
+      if (node.under_construction) {
+        const miniCrane = makeVoxelCrane(0.62, intCranes, intBeacons);
+        miniCrane.position.set(0, 1.0, 0);
+        interiorGroup.add(miniCrane);
+      } else {
+        const trophy = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.95, 0),
+          new THREE.MeshStandardMaterial({ color: accent, emissive: new THREE.Color(accent), emissiveIntensity: 0.8 })
+        );
+        trophy.position.set(0, 2.4, 0);
+        interiorGroup.add(trophy);
+        intCrystals.push(trophy);
+      }
+      const centerTitle = makeBillboardSprite(
+        node.label.slice(0, 30),
+        `${node.degree} links · ${node.papers} papers · ${bLabel}`,
+        accent,
+        6.5,
+        1.7
+      );
+      centerTitle.position.set(0, 4.8, 0);
+      interiorGroup.add(centerTitle);
+
+      // Left Wall Plaques: Plain-English Claims
+      const claims = (node.claims || []).slice(0, 3);
+      const claimSlotsZ = [-6.8, 0, 6.8];
+      claims.forEach((c, idx) => {
+        const plaque = makePlaqueMesh(5.2, 3.0, (ctx, w, h) => {
+          ctx.fillStyle = "#0e1526";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 8;
+          ctx.strokeRect(6, 6, w - 12, h - 12);
+          ctx.fillStyle = accent;
+          ctx.font = '800 22px ui-monospace, Menlo, monospace';
+          ctx.fillText(`💬 CLAIM ${c.id} · Strength ${c.strength}/5`, 24, 42);
+          ctx.fillStyle = "#f1f5f9";
+          ctx.font = '600 20px system-ui, sans-serif';
+          const lines = wrapCanvasLines(ctx, c.lay || c.scientific, w - 48, 5);
+          lines.forEach((ln, li) => ctx.fillText(ln, 24, 84 + li * 30));
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = '700 16px ui-monospace, Menlo, monospace';
+          ctx.fillText(`${c.pmid ? "PMID:" + c.pmid : ""} ${c.year ? "· " + c.year : ""} · Click to inspect`, 24, h - 24);
+        }, { interiorKind: "claim", claim: c });
+        plaque.position.set(-9.72, 3.0, claimSlotsZ[idx]);
+        plaque.rotation.y = Math.PI / 2;
+        interiorGroup.add(plaque);
+        intPickables.push(plaque);
+      });
+
+      // Right Wall Plaques: Linked Assertions
+      const assertions = (node.assertions || []).slice(0, 3);
+      const aSlotsZ = [-6.8, 0, 6.8];
+      if (assertions.length > 0) {
+        assertions.forEach((a, idx) => {
+          const isBuilt = a.status === "built";
+          const borderCol = isBuilt ? "#2ee57b" : "#f59e0b";
+          const plaque = makePlaqueMesh(5.2, 3.0, (ctx, w, h) => {
+            ctx.fillStyle = "#0f1524";
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = borderCol;
+            ctx.lineWidth = 8;
+            ctx.strokeRect(6, 6, w - 12, h - 12);
+            ctx.fillStyle = borderCol;
+            ctx.font = '800 21px ui-monospace, Menlo, monospace';
+            ctx.fillText(`${isBuilt ? "✅ BUILT" : "🚧 UNDER CONST."} · ${a.id} (${a.verdict})`, 24, 42);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = '700 19px system-ui, sans-serif';
+            const qLines = wrapCanvasLines(ctx, a.question, w - 48, 2);
+            qLines.forEach((ln, li) => ctx.fillText(ln, 24, 80 + li * 26));
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = '500 17px system-ui, sans-serif';
+            const sLines = wrapCanvasLines(ctx, a.lay_statement, w - 48, 3);
+            sLines.forEach((ln, li) => ctx.fillText(ln, 24, 142 + li * 24));
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = '700 15px ui-monospace, Menlo, monospace';
+            ctx.fillText("Click to inspect Assertion", 24, h - 22);
+          }, { interiorKind: "assertion", assertion: a });
+          plaque.position.set(9.72, 3.0, aSlotsZ[idx]);
+          plaque.rotation.y = -Math.PI / 2;
+          interiorGroup.add(plaque);
+          intPickables.push(plaque);
+        });
+      } else {
+        const emptyPlaque = makePlaqueMesh(5.2, 3.0, (ctx, w, h) => {
+          ctx.fillStyle = "#0f1524";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 8;
+          ctx.strokeRect(6, 6, w - 12, h - 12);
+          ctx.fillStyle = "#fde68a";
+          ctx.font = '800 24px ui-monospace, Menlo, monospace';
+          ctx.fillText("🚧 ASSERTIONS GALLERY", 24, 52);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = '500 20px system-ui, sans-serif';
+          const lines = wrapCanvasLines(ctx, "No curated Assertions link directly to this building yet. The swarm is continuously synthesizing new evidence!", w - 48, 4);
+          lines.forEach((ln, li) => ctx.fillText(ln, 24, 108 + li * 30));
+        }, { interiorKind: "info" });
+        emptyPlaque.position.set(9.72, 3.0, 0);
+        emptyPlaque.rotation.y = -Math.PI / 2;
+        interiorGroup.add(emptyPlaque);
+      }
+
+      // =======================================================================
+      // SECRET BOOKSHELF DOOR (North Wall) -> HIDDEN GOLDEN FOUNDERS' VAULT
+      // =======================================================================
+      const bookshelfDoorGroup = new THREE.Group();
+      bookshelfDoorGroup.position.set(0, 0, -11.78);
+      const bsTex = makeBookshelfTexture();
+      const bsMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(4.8, 5.2, 0.55),
+        new THREE.MeshStandardMaterial({ map: bsTex, roughness: 0.85 })
+      );
+      bsMesh.position.y = 2.6;
+      bsMesh.userData = { interiorKind: "secret_bookshelf" };
+      bookshelfDoorGroup.add(bsMesh);
+      intPickables.push(bsMesh);
+
+      // Subtly glowing protruding emerald book ("📚 ...push?")
+      const glowBook = new THREE.Mesh(
+        new THREE.BoxGeometry(0.32, 0.56, 0.44),
+        new THREE.MeshStandardMaterial({ color: 0x2ee57b, emissive: 0x10b981, emissiveIntensity: 1.35 })
+      );
+      glowBook.position.set(0.65, 2.15, 0.28);
+      glowBook.userData = { interiorKind: "secret_bookshelf" };
+      bookshelfDoorGroup.add(glowBook);
+      intPickables.push(glowBook);
+
+      const bookWhisper = makeBillboardSprite("📚 ...push?", "Press [F] or click", "#2ee57b", 2.4, 0.72);
+      bookWhisper.position.set(0.65, 2.85, 0.42);
+      bookshelfDoorGroup.add(bookWhisper);
+      interiorGroup.add(bookshelfDoorGroup);
+
+      // Hidden Golden Founders' Vault Room behind North Wall (z in [-23, -12], x in [-8, 8])
+      const vaultFloor = new THREE.Mesh(
+        new THREE.PlaneGeometry(16, 11),
+        new THREE.MeshStandardMaterial({ map: goldBlockTex, roughness: 0.55, metalness: 0.25 })
+      );
+      vaultFloor.rotation.x = -Math.PI / 2;
+      vaultFloor.position.set(0, 0.02, -17.5);
+      interiorGroup.add(vaultFloor);
+
+      const vaultWallMat = new THREE.MeshStandardMaterial({ color: 0x1e182e, roughness: 0.7, emissive: 0x3b2a0a, emissiveIntensity: 0.14 });
+      const vaultCeil = new THREE.Mesh(new THREE.PlaneGeometry(16, 11), vaultWallMat);
+      vaultCeil.rotation.x = Math.PI / 2;
+      vaultCeil.position.set(0, 7.2, -17.5);
+      interiorGroup.add(vaultCeil);
+
+      const vaultBack = new THREE.Mesh(new THREE.BoxGeometry(16, 7.2, 0.4), vaultWallMat);
+      vaultBack.position.set(0, 3.6, -23);
+      interiorGroup.add(vaultBack);
+      const vaultLeft = new THREE.Mesh(new THREE.BoxGeometry(0.4, 7.2, 11), vaultWallMat);
+      vaultLeft.position.set(-8, 3.6, -17.5);
+      interiorGroup.add(vaultLeft);
+      const vaultRight = new THREE.Mesh(new THREE.BoxGeometry(0.4, 7.2, 11), vaultWallMat);
+      vaultRight.position.set(8, 3.6, -17.5);
+      interiorGroup.add(vaultRight);
+
+      const vaultLight = new THREE.PointLight(0xffcf48, 2.6, 22);
+      vaultLight.position.set(0, 5.8, -17.5);
+      interiorGroup.add(vaultLight);
+
+      const vaultBanner = makeBillboardSprite(
+        "🏆 FOUNDERS' VAULT — WALL OF FAME",
+        `Top NF1 Scientists Contributing to ${node.label.slice(0, 26)}`,
+        "#ffcf48",
+        8.6,
+        2.1
+      );
+      vaultBanner.position.set(0, 5.7, -22.2);
+      interiorGroup.add(vaultBanner);
+
+      // Blocky Villager Stan cameo in the Founders' Vault
+      const stan = makeVillagerStan();
+      stan.position.set(0, 0, -20.2);
+      interiorGroup.add(stan);
+
+      // Golden Wall of Fame Plaques from node.top_authors (OpenAlex / ORCID)
+      const authors = (node.top_authors || []).slice(0, 6);
+      const authorPlacements = [
+        { pos: [-7.72, 2.8, -15.0], rotY: Math.PI / 2 },
+        { pos: [-7.72, 2.8, -20.0], rotY: Math.PI / 2 },
+        { pos: [-4.0, 2.8, -22.72], rotY: 0 },
+        { pos: [4.0, 2.8, -22.72], rotY: 0 },
+        { pos: [7.72, 2.8, -20.0], rotY: -Math.PI / 2 },
+        { pos: [7.72, 2.8, -15.0], rotY: -Math.PI / 2 },
+      ];
+      if (authors.length > 0) {
+        authors.forEach((au, idx) => {
+          const pl = authorPlacements[idx];
+          const plaque = makePlaqueMesh(4.0, 2.5, (ctx, w, h) => {
+            ctx.fillStyle = "#1c1408";
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = "#ffcf48";
+            ctx.lineWidth = 10;
+            ctx.strokeRect(6, 6, w - 12, h - 12);
+            ctx.fillStyle = "#fde68a";
+            ctx.font = '800 20px ui-monospace, Menlo, monospace';
+            ctx.fillText(`⭐ WALL OF FAME #${idx + 1}`, 24, 44);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = '800 28px system-ui, sans-serif';
+            const nmLines = wrapCanvasLines(ctx, au.name, w - 48, 2);
+            nmLines.forEach((ln, li) => ctx.fillText(ln, 24, 98 + li * 34));
+            ctx.fillStyle = "#86efac";
+            ctx.font = '700 20px ui-monospace, Menlo, monospace';
+            ctx.fillText(`${au.papers} paper${au.papers !== 1 ? "s" : ""} · ${au.claims} claim${au.claims !== 1 ? "s" : ""}`, 24, h - 66);
+            ctx.fillStyle = au.orcid_url ? "#5ce1e6" : "#94a3b8";
+            ctx.font = '700 17px ui-monospace, Menlo, monospace';
+            ctx.fillText(au.orcid_url ? "🔗 Click to open ORCID profile ↗" : au.author_id, 24, h - 28);
+          }, { interiorKind: "author", author: au });
+          plaque.position.set(...pl.pos);
+          plaque.rotation.y = pl.rotY;
+          interiorGroup.add(plaque);
+          intPickables.push(plaque);
+        });
+      } else {
+        const fallbackPlaque = makePlaqueMesh(5.0, 2.6, (ctx, w, h) => {
+          ctx.fillStyle = "#1c1408";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "#ffcf48";
+          ctx.lineWidth = 10;
+          ctx.strokeRect(6, 6, w - 12, h - 12);
+          ctx.fillStyle = "#fde68a";
+          ctx.font = '800 24px ui-monospace, Menlo, monospace';
+          ctx.fillText("🏆 FOUNDERS' VAULT", 24, 52);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '600 20px system-ui, sans-serif';
+          ctx.fillText("Honoring the NF1 research community.", 24, 118);
+        }, { interiorKind: "info" });
+        fallbackPlaque.position.set(0, 3.0, -22.72);
+        interiorGroup.add(fallbackPlaque);
+      }
+
+      // Set initial first-person camera inside lobby facing North
+      camera.position.set(0, 2.0, 9.2);
+      camera.rotation.order = "YXZ";
+      camera.rotation.set(0, 0, 0);
+
+      interiorState = {
+        node,
+        savedCamPos,
+        savedTarget,
+        yaw: 0,
+        pitch: 0,
+        draggingLook: false,
+        lastLookX: 0,
+        lastLookY: 0,
+        secretDoorTarget: 0,
+        secretDoorProgress: 0,
+        bookshelfDoorGroup,
+        stan,
+        pickables: intPickables,
+        cranes: intCranes,
+        beacons: intBeacons,
+        crystals: intCrystals,
+      };
+    }
+
+    function toggleSecretBookshelf() {
+      if (!interiorState) return;
+      interiorState.secretDoorTarget = interiorState.secretDoorTarget ? 0 : 1;
+      if (interiorState.secretDoorTarget === 1) {
+        vaultHintBanner.className = "vault-hint unlocked";
+        vaultHintBanner.textContent = "🏆 Founders' Vault Unlocked! Step through the north archway!";
+        showFoundersVaultInInspector(interiorState.node);
+      }
+    }
+
+    function exitBuilding(silent = false) {
+      if (!interiorState) return;
+      const { node, savedCamPos, savedTarget } = interiorState;
+      if (interiorGroup) {
+        scene.remove(interiorGroup);
+        disposeObject3D(interiorGroup);
+        interiorGroup = null;
+      }
+      interiorState = null;
+
+      exteriorGroup.visible = true;
+      controls.enabled = true;
+      exteriorHud.classList.remove("hidden");
+      interiorHud.classList.remove("active");
+      interactPrompt.classList.remove("visible");
+      controlsHint.textContent = "Drag: Orbit · Right-Drag: Pan · Scroll: Zoom · WASD: Fly · Click or Double-Click skyscraper to Enter";
+
+      applyLightMode(lightModeIdx);
+
+      // Return right in front of the building we just exited
+      if (!silent && node) {
+        camera.position.set(node.x + 12, Math.max(10, node.h * 0.65), node.z + 18);
+        controls.target.set(node.x, Math.min(node.h * 0.5, 14), node.z);
+        controls.update();
+        selectNode(node, false);
+      } else {
+        camera.position.copy(savedCamPos);
+        controls.target.copy(savedTarget);
+        controls.update();
+      }
+    }
+
+    document.getElementById("exitBuildingBtn").addEventListener("click", () => exitBuilding(false));
+
+    // =========================================================================
+    // INSPECTOR UI RENDERING
+    // =========================================================================
     const inspectorDrawer = document.getElementById("inspectorDrawer");
     const reopenInspectorBtn = document.getElementById("reopenInspectorBtn");
     const inspTitle = document.getElementById("inspTitle");
@@ -1235,14 +2049,43 @@
 
     let selectedItem = null;
 
+    function showFoundersVaultInInspector(node) {
+      openInspector();
+      const authors = node.top_authors || [];
+      inspTitle.textContent = `🏆 Founders' Vault — ${node.label}`;
+      inspBadges.innerHTML =
+        `<span class="badge built">🔓 Secret Bookshelf Unlocked</span>` +
+        `<span class="badge">${authors.length} Featured Scientist${authors.length !== 1 ? "s" : ""}</span>`;
+      let html = `<div class="lay-box"><strong>Villager Stan says:</strong> "Hrmm! You found the Founders' Vault!" These NF1 researchers authored the verified literature powering this skyscraper.</div>`;
+      if (authors.length > 0) {
+        html += `<div><div class="sec-title">⭐ Wall of Fame (OpenAlex / ORCID)</div>`;
+        for (const au of authors) {
+          html += `
+            <div class="author-card">
+              <div style="font-weight:800; font-size:13.5px; color:#fde68a;">${escapeHtml(au.name)}</div>
+              <div class="claim-meta">
+                <span>${au.papers} paper${au.papers !== 1 ? "s" : ""}</span>
+                <span>· ${au.claims} claim${au.claims !== 1 ? "s" : ""}</span>
+                ${au.orcid_url ? `<span>· <a href="${escapeHtml(au.orcid_url)}" target="_blank" rel="noopener noreferrer">ORCID ↗</a></span>` : `<span>· ${escapeHtml(au.author_id)}</span>`}
+              </div>
+            </div>`;
+        }
+        html += `</div>`;
+      }
+      html += `<button id="inspExitBtn" class="mc-btn gold" type="button" style="width:100%; justify-content:center;">🚪 Exit to Street</button>`;
+      inspBody.innerHTML = html;
+      document.getElementById("inspExitBtn")?.addEventListener("click", () => exitBuilding(false));
+    }
+
     function selectNode(node, shouldFly = false) {
       selectedItem = { kind: "node", data: node };
-      highlightEntity("node", node);
+      if (!interiorState) highlightEntity("node", node);
       openInspector();
-      if (shouldFly) flyTo(node.x, Math.min(node.h * 0.6, 18), node.z, Math.max(22, node.h * 1.4));
+      if (shouldFly && !interiorState) flyTo(node.x, Math.min(node.h * 0.6, 18), node.z, Math.max(24, node.h * 1.4));
 
-      const dColor = districtColorMap[node.district] || "#5ce1e6";
-      const dName = districtNameMap[node.district] || node.district;
+      const bid = node.borough || node.district;
+      const dColor = districtColorMap[bid] || "#5ce1e6";
+      const dName = districtNameMap[bid] || bid;
       inspTitle.textContent = node.label;
       inspBadges.innerHTML =
         `<span class="badge" style="border-color:${escapeHtml(dColor)}; color:${escapeHtml(dColor)};">${escapeHtml(dName)}</span>` +
@@ -1251,9 +2094,11 @@
           ? `<span class="badge wip">🚧 UNDER CONSTRUCTION</span>`
           : `<span class="badge built">🏙️ Height ${node.h}m</span>`);
 
-      let html = `<div class="lay-box">${escapeHtml(node.lay_summary)}</div>`;
+      let html = `
+        <button id="enterBuildingBtn" class="mc-btn enter-door" type="button">🚪 Enter Building (Walk Inside · Enter)</button>
+        <div class="lay-box">${escapeHtml(node.lay_summary)}</div>
+      `;
 
-      // Linked Assertions
       if (node.assertions && node.assertions.length > 0) {
         html += `<div><div class="sec-title">🏛️ Linked Assertions (${node.assertions.length})</div>`;
         for (const a of node.assertions) {
@@ -1271,7 +2116,6 @@
         html += `</div>`;
       }
 
-      // Plain-English Claims
       if (node.claims && node.claims.length > 0) {
         html += `<div><div class="sec-title">💬 Plain-English Claims</div>`;
         for (const c of node.claims) {
@@ -1297,7 +2141,6 @@
         html += `</div>`;
       }
 
-      // Connected Neighborhoods
       if (node.neighbors && node.neighbors.length > 0) {
         html += `<div><div class="sec-title">🛣️ Connected Neighborhoods</div><div class="neighbor-grid">`;
         for (const nb of node.neighbors) {
@@ -1307,24 +2150,30 @@
       }
 
       inspBody.innerHTML = html;
+      document.getElementById("enterBuildingBtn")?.addEventListener("click", () => enterBuilding(node));
       inspBody.querySelectorAll("[data-jump-node]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = nodeDataById.get(btn.getAttribute("data-jump-node"));
-          if (target) selectNode(target, true);
+          if (target) {
+            if (interiorState) exitBuilding(true);
+            selectNode(target, true);
+          }
         });
       });
     }
 
     function selectMonument(mon, shouldFly = false) {
       selectedItem = { kind: "monument", data: mon };
-      highlightEntity("monument", mon);
+      if (!interiorState) highlightEntity("monument", mon);
       openInspector();
-      if (shouldFly) flyTo(mon.x, 3, mon.z, 22);
+      if (shouldFly && !interiorState) flyTo(mon.x, 3, mon.z, 24);
 
       const isBuilt = mon.status === "built";
+      const bName = districtNameMap[mon.borough] || mon.borough || "NF1 City";
       inspTitle.textContent = `${mon.id}: ${mon.question || "Curated Assertion"}`;
       inspBadges.innerHTML =
         `<span class="badge ${isBuilt ? "built" : "wip"}">${isBuilt ? "✅ BUILT" : "🚧 UNDER CONSTRUCTION"}</span>` +
+        `<span class="badge">${escapeHtml(bName)}</span>` +
         `<span class="badge">Verdict: ${escapeHtml(mon.verdict)}</span>` +
         `<span class="badge">${mon.studies} studies · ${mon.claim_count} claims</span>`;
 
@@ -1364,18 +2213,28 @@
     document.getElementById("statBuilt").textContent = (cityData.plaza?.built_count ?? 0).toLocaleString();
     document.getElementById("statWip").textContent = (cityData.plaza?.under_construction_count ?? 0).toLocaleString();
 
-    // District Filter Pills
+    // 7-Borough Filter Pills (clicking smoothly flies to that borough's skyline!)
     const districtPillsEl = document.getElementById("districtPills");
     let activeDistrict = "all";
 
-    function applyDistrictFilter(distId) {
+    function applyDistrictFilter(distId, shouldFlyToBorough = false) {
       activeDistrict = distId;
       districtPillsEl.querySelectorAll(".d-pill").forEach((el) => {
         el.classList.toggle("active", el.getAttribute("data-district") === distId);
       });
       for (const item of buildingGroups) {
-        const visible = distId === "all" || item.district === distId;
-        item.group.visible = visible;
+        item.group.visible = distId === "all" || item.district === distId;
+      }
+      for (const item of monumentGroups) {
+        item.group.visible = distId === "all" || item.district === distId;
+      }
+      if (shouldFlyToBorough && !interiorState) {
+        if (distId === "all") {
+          flyTo(0, 10, 0, 145);
+        } else {
+          const b = boroughById[distId];
+          if (b) flyTo(b.center_x, 12, b.center_z, 58);
+        }
       }
     }
 
@@ -1383,36 +2242,36 @@
     allPill.type = "button";
     allPill.className = "d-pill active";
     allPill.setAttribute("data-district", "all");
-    allPill.textContent = "All Districts";
-    allPill.addEventListener("click", () => applyDistrictFilter("all"));
+    allPill.textContent = "🌐 All 7 Boroughs";
+    allPill.addEventListener("click", () => applyDistrictFilter("all", true));
     districtPillsEl.appendChild(allPill);
 
-    for (const d of cityData.districts || []) {
+    for (const b of boroughs) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "d-pill";
-      btn.setAttribute("data-district", d.id);
-      btn.innerHTML = `<span class="d-dot" style="background:${escapeHtml(d.color)};"></span>${escapeHtml(d.name)}`;
-      btn.addEventListener("click", () => applyDistrictFilter(d.id));
+      btn.setAttribute("data-district", b.id);
+      btn.innerHTML = `<span class="d-dot" style="background:${escapeHtml(b.color)};"></span>${escapeHtml(b.icon || "")} ${escapeHtml(b.short || b.label || b.name)}`;
+      btn.addEventListener("click", () => applyDistrictFilter(b.id, true));
       districtPillsEl.appendChild(btn);
     }
 
-    // Search Box (instant fly to any gene, drug, tumor, or assertion)
+    // Search Box
     const searchInput = document.getElementById("citySearch");
     const searchResults = document.getElementById("searchResults");
     const searchIndex = [
       ...(cityData.nodes || []).map((n) => ({
         kind: "node",
         label: n.label,
-        sub: districtNameMap[n.district] || n.district,
-        hay: `${n.label} ${n.id} ${n.district}`.toLowerCase(),
+        sub: boroughById[n.borough || n.district]?.short || n.district,
+        hay: `${n.label} ${n.id} ${n.borough || n.district}`.toLowerCase(),
         data: n,
       })),
       ...(cityData.assertion_monuments || []).map((m) => ({
         kind: "monument",
         label: `${m.id}: ${m.question}`,
         sub: m.status === "built" ? "✅ Built" : "🚧 Under Const.",
-        hay: `${m.id} ${m.question} ${m.verdict}`.toLowerCase(),
+        hay: `${m.id} ${m.question} ${m.verdict} ${m.borough || ""}`.toLowerCase(),
         data: m,
       })),
     ];
@@ -1439,8 +2298,8 @@
         btn.addEventListener("click", () => {
           searchResults.classList.remove("open");
           searchInput.value = hit.label;
+          applyDistrictFilter("all", false);
           if (hit.kind === "node") {
-            applyDistrictFilter("all");
             selectNode(hit.data, true);
           } else {
             selectMonument(hit.data, true);
@@ -1457,13 +2316,13 @@
       }
     });
 
-    // Toolbar buttons: Assertion Plaza, Lighting Toggle, Fullscreen
     document.getElementById("plazaJumpBtn").addEventListener("click", () => {
-      flyTo(0, 3, 0, 36);
+      applyDistrictFilter("all", false);
+      flyTo(0, 6, 0, 52);
     });
     document.getElementById("lightToggleBtn").addEventListener("click", () => {
       lightModeIdx = (lightModeIdx + 1) % LIGHT_MODES.length;
-      applyLightMode(lightModeIdx);
+      if (!interiorState) applyLightMode(lightModeIdx);
     });
     document.getElementById("fullscreenBtn").addEventListener("click", () => {
       if (!document.fullscreenElement) {
@@ -1473,14 +2332,14 @@
       }
     });
 
-    // Raycasting for Hover & Click
+    // Raycasting for Exterior & Interior Hover / Click / Double-Click
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     const hoverTip = document.getElementById("hoverTip");
     let pointerDownPos = { x: 0, y: 0 };
     let hoveredObj = null;
 
-    function getHit(clientX, clientY) {
+    function getExteriorHit(clientX, clientY) {
       pointer.x = (clientX / window.innerWidth) * 2 - 1;
       pointer.y = -(clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
@@ -1489,12 +2348,45 @@
       return hits.length > 0 ? hits[0].object : null;
     }
 
+    function getInteriorHit(clientX, clientY) {
+      if (!interiorState) return null;
+      pointer.x = (clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interiorState.pickables, false);
+      return hits.length > 0 ? hits[0].object : null;
+    }
+
     renderer.domElement.addEventListener("pointerdown", (e) => {
       pointerDownPos = { x: e.clientX, y: e.clientY };
+      if (interiorState && e.button === 0) {
+        interiorState.draggingLook = true;
+        interiorState.lastLookX = e.clientX;
+        interiorState.lastLookY = e.clientY;
+      }
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (interiorState) interiorState.draggingLook = false;
     });
 
     renderer.domElement.addEventListener("pointermove", (e) => {
-      const hit = getHit(e.clientX, e.clientY);
+      if (interiorState) {
+        hoverTip.style.display = "none";
+        if (interiorState.draggingLook) {
+          const dx = e.clientX - interiorState.lastLookX;
+          const dy = e.clientY - interiorState.lastLookY;
+          interiorState.lastLookX = e.clientX;
+          interiorState.lastLookY = e.clientY;
+          interiorState.yaw -= dx * 0.0045;
+          interiorState.pitch = Math.max(-0.85, Math.min(0.85, interiorState.pitch - dy * 0.004));
+        }
+        const ihit = getInteriorHit(e.clientX, e.clientY);
+        renderer.domElement.style.cursor = ihit ? "pointer" : (interiorState.draggingLook ? "grabbing" : "grab");
+        return;
+      }
+
+      const hit = getExteriorHit(e.clientX, e.clientY);
       if (hit !== hoveredObj) {
         hoveredObj = hit;
         if (hit) {
@@ -1513,9 +2405,10 @@
       if (hit) {
         const { kind, data } = hit.userData;
         if (kind === "node") {
+          const bid = data.borough || data.district;
           hoverTip.innerHTML =
             `<div class="tip-title">${escapeHtml(data.label)}</div>` +
-            `<div class="tip-meta">${escapeHtml(districtNameMap[data.district] || data.district)} · ${data.degree} links</div>` +
+            `<div class="tip-meta">${escapeHtml(districtNameMap[bid] || bid)} · ${data.degree} links · Double-click to Enter 🚪</div>` +
             (data.under_construction ? `<div class="tip-wip">🚧 UNDER CONSTRUCTION</div>` : "");
         } else {
           hoverTip.innerHTML =
@@ -1526,8 +2419,8 @@
               : `<div class="tip-wip">🚧 UNDER CONSTRUCTION (${escapeHtml(data.verdict)})</div>`);
         }
         hoverTip.style.display = "block";
-        hoverTip.style.left = `${Math.min(window.innerWidth - 290, e.clientX + 14)}px`;
-        hoverTip.style.top = `${Math.min(window.innerHeight - 90, e.clientY + 14)}px`;
+        hoverTip.style.left = `${Math.min(window.innerWidth - 300, e.clientX + 14)}px`;
+        hoverTip.style.top = `${Math.min(window.innerHeight - 95, e.clientY + 14)}px`;
       } else {
         hoverTip.style.display = "none";
       }
@@ -1535,8 +2428,30 @@
 
     renderer.domElement.addEventListener("pointerup", (e) => {
       const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-      if (moved > 6) return; // Ignore drags
-      const hit = getHit(e.clientX, e.clientY);
+      if (moved > 6) return;
+
+      if (interiorState) {
+        const ihit = getInteriorHit(e.clientX, e.clientY);
+        if (!ihit) return;
+        const ud = ihit.userData || {};
+        if (ud.interiorKind === "secret_bookshelf") {
+          toggleSecretBookshelf();
+        } else if (ud.interiorKind === "exit") {
+          exitBuilding(false);
+        } else if (ud.interiorKind === "author" && ud.author) {
+          showFoundersVaultInInspector(interiorState.node);
+          if (ud.author.orcid_url) {
+            window.open(ud.author.orcid_url, "_blank", "noopener,noreferrer");
+          }
+        } else if (ud.interiorKind === "claim" && ud.claim) {
+          selectNode(interiorState.node, false);
+        } else if (ud.interiorKind === "assertion" && ud.assertion) {
+          selectNode(interiorState.node, false);
+        }
+        return;
+      }
+
+      const hit = getExteriorHit(e.clientX, e.clientY);
       if (!hit) return;
       const { kind, data } = hit.userData;
       if (kind === "node") {
@@ -1546,11 +2461,29 @@
       }
     });
 
-    // WASD / Arrow Key Fly-Through Controls
+    renderer.domElement.addEventListener("dblclick", (e) => {
+      if (interiorState) return;
+      const hit = getExteriorHit(e.clientX, e.clientY);
+      if (hit && hit.userData?.kind === "node") {
+        enterBuilding(hit.userData.data);
+      }
+    });
+
+    // Keyboard Controls (Exterior Fly + Interior First-Person + Enter / F / ESC)
     const keysPressed = new Set();
     window.addEventListener("keydown", (e) => {
       if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
       keysPressed.add(e.code);
+
+      if (e.code === "Escape" && interiorState) {
+        exitBuilding(false);
+      } else if (e.code === "KeyF" && interiorState) {
+        if (camera.position.z < -5.5 && Math.abs(camera.position.x) < 4.5) {
+          toggleSecretBookshelf();
+        }
+      } else if (e.code === "Enter" && !interiorState && selectedItem?.kind === "node") {
+        enterBuilding(selectedItem.data);
+      }
     });
     window.addEventListener("keyup", (e) => keysPressed.delete(e.code));
 
@@ -1558,23 +2491,105 @@
     const rightVec = new THREE.Vector3();
     const upAxis = new THREE.Vector3(0, 1, 0);
 
-    // Resize Handler
     window.addEventListener("resize", () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // Hide loading overlay now that scene is ready
     statusOverlay.classList.add("hidden");
 
-    // Main Render Loop (XR-compatible via setAnimationLoop)
+    // Main XR-Compatible Animation Loop
     const clock = new THREE.Clock();
     renderer.setAnimationLoop(() => {
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
 
-      // Rotate voxel cranes & blink amber Under Construction beacons
+      if (interiorState) {
+        // Animate interior cranes/crystals/Villager Stan
+        for (const c of interiorState.cranes) {
+          c.pivot.rotation.y = Math.sin(elapsed * c.speed + c.phase) * 0.9;
+        }
+        for (const b of interiorState.beacons) {
+          const pulse = 0.4 + 0.6 * Math.abs(Math.sin(elapsed * 3.2 + b.phase));
+          b.mesh.material.emissiveIntensity = 0.4 + pulse * 1.6;
+        }
+        for (const cr of interiorState.crystals) {
+          cr.rotation.y += dt * 1.2;
+        }
+        if (interiorState.stan) {
+          interiorState.stan.position.y = Math.abs(Math.sin(elapsed * 2.2)) * 0.08;
+        }
+
+        // Smooth secret bookshelf slide animation
+        const diff = interiorState.secretDoorTarget - interiorState.secretDoorProgress;
+        if (Math.abs(diff) > 0.002) {
+          interiorState.secretDoorProgress += diff * Math.min(1, dt * 4.5);
+          interiorState.bookshelfDoorGroup.position.x = interiorState.secretDoorProgress * 4.7;
+        }
+
+        // Q/E yaw turn + WASD first-person walk
+        if (keysPressed.has("KeyQ")) interiorState.yaw += 1.65 * dt;
+        if (keysPressed.has("KeyE")) interiorState.yaw -= 1.65 * dt;
+        camera.rotation.set(interiorState.pitch, interiorState.yaw, 0);
+
+        const walkSpeed = 7.8 * dt;
+        const sinY = Math.sin(interiorState.yaw);
+        const cosY = Math.cos(interiorState.yaw);
+        let dx = 0, dz = 0;
+        if (keysPressed.has("KeyW") || keysPressed.has("ArrowUp")) { dx -= sinY * walkSpeed; dz -= cosY * walkSpeed; }
+        if (keysPressed.has("KeyS") || keysPressed.has("ArrowDown")) { dx += sinY * walkSpeed; dz += cosY * walkSpeed; }
+        if (keysPressed.has("KeyD") || keysPressed.has("ArrowRight")) { dx += cosY * walkSpeed; dz -= sinY * walkSpeed; }
+        if (keysPressed.has("KeyA") || keysPressed.has("ArrowLeft")) { dx -= cosY * walkSpeed; dz += sinY * walkSpeed; }
+
+        if (dx !== 0 || dz !== 0) {
+          let nx = camera.position.x + dx;
+          let nz = camera.position.z + dz;
+
+          const doorOpen = interiorState.secretDoorProgress > 0.72;
+          if (nz >= -11.15) {
+            // Main Lobby bounds
+            nx = Math.max(-8.8, Math.min(8.8, nx));
+            nz = Math.min(11.1, nz);
+          } else if (doorOpen && Math.abs(nx) < 7.1) {
+            // Inside doorway arch or Founders' Vault
+            if (nz > -12.6) {
+              nx = Math.max(-1.85, Math.min(1.85, nx));
+            } else {
+              nx = Math.max(-7.0, Math.min(7.0, nx));
+            }
+            nz = Math.max(-21.8, nz);
+          } else {
+            nz = -11.15;
+            nx = Math.max(-8.8, Math.min(8.8, nx));
+          }
+
+          camera.position.x = nx;
+          camera.position.z = nz;
+          camera.position.y = 2.0;
+
+          // Walk through front exit doorway to return to street
+          if (camera.position.z > 10.75 && Math.abs(camera.position.x) < 1.65) {
+            exitBuilding(false);
+            renderer.render(scene, camera);
+            return;
+          }
+        }
+
+        // Contextual interaction prompt near secret bookshelf
+        const nearShelf = camera.position.z < -6.2 && camera.position.z > -12.2 && Math.abs(camera.position.x) < 4.0;
+        if (nearShelf && interiorState.secretDoorTarget === 0) {
+          interactPrompt.textContent = "📚 Glowing Emerald Book! Press [F] or click the bookshelf to slide it open";
+          interactPrompt.classList.add("visible");
+        } else {
+          interactPrompt.classList.remove("visible");
+        }
+
+        renderer.render(scene, camera);
+        return;
+      }
+
+      // Exterior animations
       for (const c of animatedCranes) {
         c.pivot.rotation.y = Math.sin(elapsed * c.speed + c.phase) * 0.9;
       }
@@ -1586,18 +2601,16 @@
         cr.rotation.y += dt * 1.1;
       }
 
-      // Smooth camera fly-to
       if (flyAnim) {
-        flyAnim.t = Math.min(1, flyAnim.t + dt * 1.8);
+        flyAnim.t = Math.min(1, flyAnim.t + dt * 1.7);
         const ease = 1 - Math.pow(1 - flyAnim.t, 3);
         camera.position.lerpVectors(flyAnim.startPos, flyAnim.endPos, ease);
         controls.target.lerpVectors(flyAnim.startTarget, flyAnim.endTarget, ease);
         if (flyAnim.t >= 1) flyAnim = null;
       }
 
-      // WASD movement
       if (keysPressed.size > 0) {
-        const speed = 42 * dt;
+        const speed = 52 * dt;
         camera.getWorldDirection(fwdVec);
         fwdVec.y = 0;
         if (fwdVec.lengthSq() > 0.0001) fwdVec.normalize();

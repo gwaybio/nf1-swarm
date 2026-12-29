@@ -1812,16 +1812,73 @@ def to_lay_speech(text: str) -> str:
     return re.sub(r"\s+", " ", working).strip()
 
 
-CITY_DISTRICTS: list[dict[str, object]] = [
-    {"id": "genes", "name": "Genes & Proteins", "color": "#2ee57b", "sector": 0},
-    {"id": "drugs", "name": "Drugs & Therapies", "color": "#5ce1e6", "sector": 1},
-    {"id": "diseases", "name": "Tumors & Conditions", "color": "#ff5252", "sector": 2},
-    {"id": "pathways", "name": "Pathways & Biology", "color": "#ffcf48", "sector": 3},
-    {"id": "clinical", "name": "Models & Clinical", "color": "#a78bfa", "sector": 4},
+CITY_BOROUGHS: list[dict[str, object]] = [
+    {
+        "id": "clinical_outcome",
+        "label": "Clinical Borough",
+        "name": "Clinical Borough",
+        "icon": "🏥",
+        "color": "#38bdf8",
+        "short": "Clinical",
+    },
+    {
+        "id": "drug_response",
+        "label": "Therapeutics Borough",
+        "name": "Therapeutics Borough",
+        "icon": "💊",
+        "color": "#2ee57b",
+        "short": "Therapeutics",
+    },
+    {
+        "id": "molecular_function",
+        "label": "Molecular Borough",
+        "name": "Molecular Borough",
+        "icon": "🧬",
+        "color": "#a78bfa",
+        "short": "Molecular",
+    },
+    {
+        "id": "pathway_interaction",
+        "label": "Pathways Borough",
+        "name": "Pathways Borough",
+        "icon": "⚡",
+        "color": "#ffcf48",
+        "short": "Pathways",
+    },
+    {
+        "id": "genetic_association",
+        "label": "Genetics Borough",
+        "name": "Genetics Borough",
+        "icon": "🧫",
+        "color": "#fb7185",
+        "short": "Genetics",
+    },
+    {
+        "id": "phenotype_association",
+        "label": "Phenotypes Borough",
+        "name": "Phenotypes Borough",
+        "icon": "🩺",
+        "color": "#ff5252",
+        "short": "Phenotypes",
+    },
+    {
+        "id": "model_validation",
+        "label": "Model Systems Borough",
+        "name": "Model Systems Borough",
+        "icon": "🧪",
+        "color": "#5ce1e6",
+        "short": "Models",
+    },
 ]
 
-_CITY_DISTRICT_BY_ID: dict[str, dict[str, object]] = {
-    str(d["id"]): d for d in CITY_DISTRICTS
+# Backwards-compatible alias for the 7 canonical claim_type boroughs
+CITY_DISTRICTS: list[dict[str, object]] = CITY_BOROUGHS
+
+_CITY_BOROUGH_BY_ID: dict[str, dict[str, object]] = {
+    str(b["id"]): b for b in CITY_BOROUGHS
+}
+_BOROUGH_ORDER_INDEX: dict[str, int] = {
+    str(b["id"]): idx for idx, b in enumerate(CITY_BOROUGHS)
 }
 
 _PREDICATE_LAY_MAP: dict[str, str] = {
@@ -1853,27 +1910,110 @@ def _predicate_to_lay(predicate: str) -> str:
     return key.lower().replace("_", " ") or "connects to"
 
 
-def _classify_city_district(curie: str, explicit_type: str, label: str) -> str:
-    etype = _infer_entity_type(curie, explicit_type)
-    if etype in ("Gene", "Protein"):
-        return "genes"
-    if etype == "Drug":
-        return "drugs"
-    if etype in ("Disease", "Phenotype"):
-        return "diseases"
-    if etype == "Pathway":
-        return "pathways"
+def _dominant_borough(counts: Counter[str], fallback: str = "molecular_function") -> str:
+    valid = [(ct, cnt) for ct, cnt in counts.items() if ct in _CITY_BOROUGH_BY_ID and cnt > 0]
+    if not valid:
+        return fallback
+    valid.sort(key=lambda kv: (-kv[1], _BOROUGH_ORDER_INDEX.get(kv[0], 99)))
+    return valid[0][0]
 
-    low = label.lower()
-    if curie.startswith(("NCBITaxon:", "CL:", "UBERON:", "CVCL_", "EFO:", "ECO:")):
-        return "clinical"
-    if any(tok in low for tok in ("pathway", "signaling", "cascade", "kinase", "apoptosis", "proliferation")):
-        return "pathways"
-    if any(tok in low for tok in ("neurofibroma", "glioma", "mpnst", "tumor", "cancer", "sarcoma", "lesion")):
-        return "diseases"
-    if any(tok in low for tok in ("inhibitor", "tinib", "therapy", "drug", "treatment", "compound")):
-        return "drugs"
-    return "clinical"
+
+def _classify_assertion_borough_fallback(text: str) -> str:
+    low = (text or "").lower()
+    if any(tok in low for tok in ("selumetinib", "mirdametinib", "cabozantinib", "inhibitor", "drug", "therapy", "treatment", "trial", "chemotherapy", "response", "dosage", "tinib")):
+        return "drug_response"
+    if any(tok in low for tok in ("mouse", "mice", "murine", "zebrafish", "xenograft", "organoid", "model", "cell line", "pig", "swine")):
+        return "model_validation"
+    if any(tok in low for tok in ("pathway", "signaling", "cascade", "ras/mapk", "mapk", "mek", "erk", "mtor", "pi3k", "akt")):
+        return "pathway_interaction"
+    if any(tok in low for tok in ("mutation", "variant", "allele", "genotype", "microdeletion", "germline", "somatic", "loh", "exon", "codon")):
+        return "genetic_association"
+    if any(tok in low for tok in ("cafe-au-lait", "café-au-lait", "freckling", "lisch", "neurofibroma", "phenotype", "symptom", "scoliosis", "macrocephaly", "cognitive")):
+        return "phenotype_association"
+    if any(tok in low for tok in ("catalytic", "gap-related", "binding", "domain", "protein", "neurofibromin", "enzymatic", "ubiquitin")):
+        return "molecular_function"
+    return "clinical_outcome"
+
+
+def _load_literature_authors(
+    source_root: Path,
+) -> tuple[dict[str, dict[str, str]], dict[str, list[str]]]:
+    """Load author directory and paper-to-author mappings if present (gracefully empty otherwise)."""
+    authors_path = source_root / "literature" / "authors.jsonl"
+    paper_authors_path = source_root / "literature" / "paper_authors.jsonl"
+    if not (authors_path.is_file() and paper_authors_path.is_file()):
+        return {}, {}
+
+    authors_by_id: dict[str, dict[str, str]] = {}
+    try:
+        with authors_path.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except Exception:
+                    continue
+                if not isinstance(rec, dict) or rec.get("opt_out"):
+                    continue
+                aid = str(rec.get("author_id") or "").strip()
+                name = str(rec.get("display_name") or "").strip()
+                if not (aid and name):
+                    continue
+                orcid = str(rec.get("orcid") or "").strip()
+                if not orcid and aid.startswith("ORCID:"):
+                    orcid = aid[6:].strip()
+                orcid_url = f"https://orcid.org/{orcid}" if orcid else ""
+                authors_by_id[aid] = {
+                    "name": name,
+                    "author_id": aid,
+                    "orcid_url": orcid_url,
+                }
+    except Exception:
+        return {}, {}
+
+    pmid_to_authors: dict[str, list[str]] = {}
+    try:
+        with paper_authors_path.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except Exception:
+                    continue
+                if not isinstance(rec, dict):
+                    continue
+                pmid = str(rec.get("pmid") or "").replace("PMID:", "").strip()
+                if not pmid:
+                    continue
+                raw_authors = rec.get("authors")
+                if not isinstance(raw_authors, list):
+                    continue
+                seen_aids: set[str] = set()
+                aids: list[str] = []
+                for entry in raw_authors:
+                    if not isinstance(entry, dict):
+                        continue
+                    aid = str(entry.get("author_id") or "").strip()
+                    if aid and aid in authors_by_id and aid not in seen_aids:
+                        seen_aids.add(aid)
+                        aids.append(aid)
+                if aids:
+                    pmid_to_authors[pmid] = aids
+    except Exception:
+        return authors_by_id, {}
+
+    return authors_by_id, pmid_to_authors
+
+
+def _sprawl_offset(k: int, lot_step: float = 10.5, park_gap: float = 4.0) -> float:
+    """Grid coordinate offset with wider avenue/park gaps every 3 blocks."""
+    if k >= 0:
+        return k * lot_step + (k // 3) * park_gap
+    return k * lot_step - ((-k) // 3) * park_gap
 
 
 def collect_city_graph_data(
@@ -1881,9 +2021,9 @@ def collect_city_graph_data(
     repo_url: str,
     *,
     max_nodes: int = 240,
-    max_edges: int = 1200,
+    max_edges: int = 900,
 ) -> dict[str, object]:
-    """Build deterministic 3D NF1 Block City data from live accepted claims & Assertions."""
+    """Build deterministic 3D NF1 Block City data across 7 claim_type boroughs & embedded Assertions."""
     names: dict[str, str] = {}
     names_csv = source_root / "knowledge-graph" / "seeds" / "entity_names.csv"
     if names_csv.is_file():
@@ -1901,7 +2041,10 @@ def collect_city_graph_data(
     accepted_dir = source_root / "claims" / "accepted"
     node_deg: Counter[str] = Counter()
     node_pmids: dict[str, set[str]] = defaultdict(set)
+    node_pmid_counts: dict[str, Counter[str]] = defaultdict(Counter)
     node_types: dict[str, str] = {}
+    claim_type_counts: dict[str, Counter[str]] = defaultdict(Counter)
+    claim_to_type: dict[str, str] = {}
     node_claims: dict[str, list[tuple[int, int, str, dict[str, object]]]] = defaultdict(list)
     pair_preds: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
     claim_to_nodes: dict[str, tuple[str, str]] = {}
@@ -1916,6 +2059,11 @@ def collect_city_graph_data(
                 continue
             if not isinstance(data, dict):
                 continue
+            cid = str(data.get("claim_id") or data.get("id") or fpath.stem).strip()
+            claim_type = str(data.get("claim_type") or "").strip()
+            if claim_type in _CITY_BOROUGH_BY_ID:
+                claim_to_type[cid] = claim_type
+
             st = data.get("semantic_triple")
             if not isinstance(st, dict):
                 continue
@@ -1935,18 +2083,23 @@ def collect_city_graph_data(
             if st.get("object") and o not in names:
                 names[o] = str(st["object"]).strip()
 
-            cid = str(data.get("claim_id") or data.get("id") or fpath.stem).strip()
+            if claim_type in _CITY_BOROUGH_BY_ID:
+                claim_type_counts[s][claim_type] += 1
+                claim_type_counts[o][claim_type] += 1
+
             pmid = str(data.get("source_pmid") or "").replace("PMID:", "").strip()
             year = str(data.get("source_year") or "").strip()
             strength = int(data.get("evidence_strength") or 2)
-            raw_text = _trim_text(str(data.get("claim_text") or ""), 260)
-            quote = _trim_text(str(data.get("source_quote") or ""), 210)
+            raw_text = _trim_text(str(data.get("claim_text") or ""), 175)
+            quote = _trim_text(str(data.get("source_quote") or ""), 110)
 
             node_deg[s] += 1
             node_deg[o] += 1
             if pmid:
                 node_pmids[s].add(pmid)
                 node_pmids[o].add(pmid)
+                node_pmid_counts[s][pmid] += 1
+                node_pmid_counts[o][pmid] += 1
                 all_pmids.add(pmid)
 
             u, v = (s, o) if s < o else (o, s)
@@ -1969,7 +2122,6 @@ def collect_city_graph_data(
                     if len(bucket) < 12:
                         bucket.append((strength, has_quote, cid, c_obj))
                     else:
-                        # Keep highest-strength claims deterministically without unbounded memory
                         min_idx = min(range(len(bucket)), key=lambda i: (bucket[i][0], bucket[i][1], bucket[i][2]))
                         if (strength, has_quote, cid) > (bucket[min_idx][0], bucket[min_idx][1], bucket[min_idx][2]):
                             bucket[min_idx] = (strength, has_quote, cid, c_obj)
@@ -1980,24 +2132,34 @@ def collect_city_graph_data(
     ]
     selected_set = set(selected_ids)
 
-    # Precompute non-overlapping city grid lots per angular sector (5 districts) around Assertion Plaza
-    cell_size = 8.0
-    sector_lots: dict[int, list[tuple[int, int]]] = {i: [] for i in range(5)}
-    for gx in range(-28, 29):
-        for gz in range(-28, 29):
-            # Reserve central Assertion Plaza ([-22..22] with margin) and grand cardinal boulevards
-            if abs(gx) <= 3 and abs(gz) <= 3:
-                continue
-            if gx == 0 or gz == 0:
-                continue
-            angle = math.atan2(gz, gx)  # [-pi, pi]
-            # Shift by +36 deg so sector 0 is centered on +X (East), 5 equal 72-deg wedges
-            shifted = (angle + math.pi / 5.0) % (2.0 * math.pi)
-            sec = int(shifted / (2.0 * math.pi / 5.0)) % 5
-            sector_lots[sec].append((gx, gz))
+    # Load OpenAlex / ORCID author directory for the Interior Founders' Vault Easter Egg
+    authors_by_id, pmid_to_authors = _load_literature_authors(source_root)
 
-    for sec in sector_lots:
-        sector_lots[sec].sort(key=lambda c: (c[0] * c[0] + c[1] * c[1], abs(c[0]) + abs(c[1]), c[0], c[1]))
+    # Precompute 7-borough sprawling radial centers (ring radius = 96, ~83 units between adjacent centers)
+    ring_radius = 96.0
+    borough_geom: dict[str, dict[str, float]] = {}
+    for idx_b, b in enumerate(CITY_BOROUGHS):
+        bid = str(b["id"])
+        angle = idx_b * (2.0 * math.pi / len(CITY_BOROUGHS))
+        ux = math.cos(angle)
+        uz = math.sin(angle)
+        tx = -uz
+        tz = ux
+        cx = round(ring_radius * ux, 2)
+        cz = round(ring_radius * uz, 2)
+        park_x = round(cx - 19.0 * ux, 2)
+        park_z = round(cz - 19.0 * uz, 2)
+        borough_geom[bid] = {
+            "angle": round(angle, 5),
+            "ux": ux,
+            "uz": uz,
+            "tx": tx,
+            "tz": tz,
+            "cx": cx,
+            "cz": cz,
+            "park_x": park_x,
+            "park_z": park_z,
+        }
 
     # Build top edges between selected nodes
     edge_records: list[dict[str, object]] = []
@@ -2022,28 +2184,94 @@ def collect_city_graph_data(
     edge_records.sort(key=lambda e: (-int(e["weight"]), str(e["source"]), str(e["target"])))
     edge_records = edge_records[:max_edges]
 
-    # Bucket selected nodes by district and assign grid lots
-    district_buckets: dict[str, list[str]] = defaultdict(list)
-    node_district: dict[str, str] = {}
+    # Bucket selected nodes by dominant claim_type borough
+    borough_buckets: dict[str, list[str]] = defaultdict(list)
+    node_borough: dict[str, str] = {}
     for cid in selected_ids:
-        label = names.get(cid, cid)
-        dist_id = _classify_city_district(cid, node_types.get(cid, ""), label)
-        node_district[cid] = dist_id
-        district_buckets[dist_id].append(cid)
+        bid = _dominant_borough(claim_type_counts.get(cid, Counter()), fallback="molecular_function")
+        node_borough[cid] = bid
+        borough_buckets[bid].append(cid)
+
+    # Precompute candidate skyscraper lots per borough radiating outward from (cx, cz)
+    borough_lots: dict[str, list[tuple[float, float]]] = {}
+    for b in CITY_BOROUGHS:
+        bid = str(b["id"])
+        g = borough_geom[bid]
+        cx, cz = g["cx"], g["cz"]
+        ux, uz, tx, tz = g["ux"], g["uz"], g["tx"], g["tz"]
+        candidates: list[tuple[float, float, float, float]] = []
+        for kr in range(-5, 11):
+            off_r = _sprawl_offset(kr, lot_step=10.5, park_gap=4.0)
+            for kt in range(-8, 9):
+                off_t = _sprawl_offset(kt, lot_step=10.5, park_gap=4.0)
+                # Reserve local Assertion Park on plaza-facing side of borough downtown
+                if -32.0 <= off_r <= -6.5 and abs(off_t) <= 17.0:
+                    continue
+                wx = round(cx + off_r * ux + off_t * tx, 2)
+                wz = round(cz + off_r * uz + off_t * tz, 2)
+                # Keep outside central City Plaza [-24..24] and within world bounds
+                if abs(wx) <= 24.0 and abs(wz) <= 24.0:
+                    continue
+                if abs(wx) > 236.0 or abs(wz) > 236.0:
+                    continue
+                # Voronoi sector check: stay cleanly inside this borough's territory
+                own_d2 = (wx - cx) ** 2 + (wz - cz) ** 2
+                in_sector = True
+                for obid, og in borough_geom.items():
+                    if obid == bid:
+                        continue
+                    other_d2 = (wx - og["cx"]) ** 2 + (wz - og["cz"]) ** 2
+                    if other_d2 + 220.0 < own_d2:
+                        in_sector = False
+                        break
+                if not in_sector:
+                    continue
+                candidates.append((off_r * off_r + off_t * off_t, abs(off_r) + abs(off_t), wx, wz))
+        candidates.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
+        borough_lots[bid] = [(item[2], item[3]) for item in candidates]
+
+    occupied_points: list[tuple[float, float]] = []
+
+    def _is_clear(x: float, z: float, min_dist: float) -> bool:
+        md2 = min_dist * min_dist
+        for ox, oz in occupied_points:
+            if (x - ox) ** 2 + (z - oz) ** 2 < md2:
+                return False
+        return True
 
     node_by_id: dict[str, dict[str, object]] = {}
     nodes_out: list[dict[str, object]] = []
-    for dist in CITY_DISTRICTS:
-        dist_id = str(dist["id"])
-        dist_name = str(dist["name"])
-        sec = int(dist["sector"])
-        lots = sector_lots[sec]
-        members = district_buckets.get(dist_id, [])
+    for b in CITY_BOROUGHS:
+        bid = str(b["id"])
+        b_label = str(b["label"])
+        lots = borough_lots[bid]
+        members = borough_buckets.get(bid, [])
+        lot_cursor = 0
+        g = borough_geom[bid]
         for idx_m, cid in enumerate(members):
-            if idx_m < len(lots):
-                gx, gz = lots[idx_m]
-            else:
-                gx, gz = (30 + idx_m, sec * 4)
+            wx, wz = 0.0, 0.0
+            placed = False
+            while lot_cursor < len(lots):
+                cand_x, cand_z = lots[lot_cursor]
+                lot_cursor += 1
+                if _is_clear(cand_x, cand_z, 7.5):
+                    wx, wz = cand_x, cand_z
+                    placed = True
+                    break
+            if not placed:
+                # Deterministic outer suburb ring fallback, guaranteed collision-free
+                step_i = 0
+                while True:
+                    r_fb = 172.0 + (step_i // 5) * 11.0
+                    t_fb = ((step_i % 5) - 2) * 11.0
+                    cand_x = round(r_fb * g["ux"] + t_fb * g["tx"], 2)
+                    cand_z = round(r_fb * g["uz"] + t_fb * g["tz"], 2)
+                    step_i += 1
+                    if _is_clear(cand_x, cand_z, 7.5):
+                        wx, wz = cand_x, cand_z
+                        break
+            occupied_points.append((wx, wz))
+
             deg = node_deg[cid]
             label = names.get(cid, cid)
             height = round(2.2 + math.log2(deg + 1) * 3.1, 2)
@@ -2070,16 +2298,17 @@ def collect_city_graph_data(
                 else "."
             )
             lay_summary = (
-                f"{role_phrase} in the {dist_name} District with {deg:,} scientific "
+                f"{role_phrase} in the {b_label} with {deg:,} scientific "
                 f"link{'s' if deg != 1 else ''} across {papers_n:,} "
                 f"paper{'s' if papers_n != 1 else ''}{conn_tail}"
             )
 
-            # Top 4 claims for this entity, enriched with lay-speech translation
+            # Top claims for this entity (3 for major hubs, 2 for neighborhood blocks)
+            claim_cap = 3 if deg >= 15 else 2
             raw_claims = sorted(
                 node_claims.get(cid, []),
                 key=lambda t: (-t[0], -t[1], t[2]),
-            )[:4]
+            )[:claim_cap]
             top_claims_out: list[dict[str, object]] = []
             for _st, _hq, _cid_c, c_obj in raw_claims:
                 sci = str(c_obj["scientific"])
@@ -2096,19 +2325,51 @@ def collect_city_graph_data(
                     }
                 )
 
+            # Top 6 contributing NF1 scientists for the hidden Interior Founders' Vault
+            top_authors_out: list[dict[str, object]] = []
+            if pmid_to_authors:
+                auth_papers: dict[str, set[str]] = defaultdict(set)
+                auth_claims: Counter[str] = Counter()
+                for pmid_k, c_cnt in node_pmid_counts.get(cid, Counter()).items():
+                    for aid in pmid_to_authors.get(pmid_k, ()):
+                        auth_papers[aid].add(pmid_k)
+                        auth_claims[aid] += c_cnt
+                ranked_authors = sorted(
+                    auth_claims.keys(),
+                    key=lambda aid: (
+                        -len(auth_papers[aid]),
+                        -auth_claims[aid],
+                        authors_by_id[aid]["name"],
+                        aid,
+                    ),
+                )[:6]
+                for aid in ranked_authors:
+                    info = authors_by_id[aid]
+                    top_authors_out.append(
+                        {
+                            "name": info["name"],
+                            "author_id": aid,
+                            "orcid_url": info["orcid_url"],
+                            "papers": len(auth_papers[aid]),
+                            "claims": int(auth_claims[aid]),
+                        }
+                    )
+
             node_obj: dict[str, object] = {
                 "id": cid,
                 "label": label,
-                "district": dist_id,
+                "district": bid,
+                "borough": bid,
                 "degree": deg,
                 "papers": papers_n,
-                "x": round(gx * cell_size, 2),
-                "z": round(gz * cell_size, 2),
+                "x": wx,
+                "z": wz,
                 "w": width,
                 "h": height,
                 "lay_summary": lay_summary,
                 "neighbors": top_neighbors,
                 "claims": top_claims_out,
+                "top_authors": top_authors_out,
                 "assertions": [],
                 "under_construction": False,
             }
@@ -2118,11 +2379,13 @@ def collect_city_graph_data(
     # Keep nodes_out sorted by degree desc for predictable indexing/search
     nodes_out.sort(key=lambda n: (-int(n["degree"]), str(n["id"])))
 
-    # Collect Assertions for the central Assertion Plaza & link to hub skyscrapers
+    # Collect Assertions and assign each to its matching claim_type borough
     verdict_order = ("established", "supported", "conflicting", "refuted", "insufficient")
     built_verdicts = {"established", "supported"}
     built_assertions: list[dict[str, object]] = []
     wip_assertions: list[dict[str, object]] = []
+    borough_built_totals: Counter[str] = Counter()
+    borough_wip_totals: Counter[str] = Counter()
 
     # Precompile word-boundary regexes for top 100 hub labels for fallback text matching
     hub_matchers: list[tuple[str, re.Pattern[str]]] = []
@@ -2146,20 +2409,24 @@ def collect_city_graph_data(
                 if not isinstance(data, dict):
                     continue
                 aid = str(data.get("assertion_id") or fpath.stem).strip()
-                question = _trim_text(str(data.get("question") or ""), 220)
-                statement = _trim_text(str(data.get("statement") or ""), 360)
-                lay_stmt = to_lay_speech(statement)
+                question = _trim_text(str(data.get("question") or ""), 190)
+                statement = _trim_text(str(data.get("statement") or ""), 260)
+                lay_stmt = _trim_text(to_lay_speech(statement), 260)
                 studies = int(data.get("independent_study_count") or 0)
                 arg = data.get("argument") or []
                 status = "built" if verdict in built_verdicts else "under_construction"
                 url = f"{repo_url}/blob/main/assertions/accepted/{verdict}/{fpath.name}"
 
-                # Match linked hub nodes via cited claims first, then label mentions
+                # Match linked hub nodes & determine dominant claim_type borough
                 linked_counts: Counter[str] = Counter()
+                assertion_ct_counts: Counter[str] = Counter()
                 for item in arg:
                     if not isinstance(item, dict):
                         continue
                     c_id = str(item.get("claim_id") or "").strip()
+                    ct = claim_to_type.get(c_id)
+                    if ct:
+                        assertion_ct_counts[ct] += 1
                     pair = claim_to_nodes.get(c_id)
                     if pair:
                         if pair[0] in selected_set:
@@ -2179,8 +2446,17 @@ def collect_city_graph_data(
                     nid for nid, _ in sorted(linked_counts.items(), key=lambda kv: (-kv[1], -node_deg[kv[0]], kv[0]))[:8]
                 ]
 
+                if assertion_ct_counts:
+                    a_borough = _dominant_borough(assertion_ct_counts, fallback="clinical_outcome")
+                elif linked_node_ids:
+                    nb_counts = Counter(node_borough[nid] for nid in linked_node_ids if nid in node_borough)
+                    a_borough = _dominant_borough(nb_counts, fallback=_classify_assertion_borough_fallback(f"{question} {statement}"))
+                else:
+                    a_borough = _classify_assertion_borough_fallback(f"{question} {statement}")
+
                 a_entry: dict[str, object] = {
                     "id": aid,
+                    "borough": a_borough,
                     "verdict": verdict,
                     "status": status,
                     "question": question,
@@ -2193,16 +2469,19 @@ def collect_city_graph_data(
                 }
                 if status == "built":
                     built_assertions.append(a_entry)
+                    borough_built_totals[a_borough] += 1
                 else:
                     wip_assertions.append(a_entry)
+                    borough_wip_totals[a_borough] += 1
 
                 # Attach summary to matched skyscrapers (up to 4 per building)
                 a_summary = {
                     "id": aid,
+                    "borough": a_borough,
                     "verdict": verdict,
                     "status": status,
-                    "question": question,
-                    "lay_statement": lay_stmt,
+                    "question": _trim_text(question, 150),
+                    "lay_statement": _trim_text(lay_stmt, 175),
                     "url": url,
                 }
                 for nid in linked_node_ids[:4]:
@@ -2213,7 +2492,7 @@ def collect_city_graph_data(
                         n_obj["under_construction"] = True
                     alist = n_obj["assertions"]
                     assert isinstance(alist, list)
-                    if len(alist) < 4:
+                    if len(alist) < 3:
                         alist.append(a_summary)
 
     # Count active open questions in questions/backlog.jsonl
@@ -2234,31 +2513,114 @@ def collect_city_graph_data(
             if qstat not in ("merged", "rejected", "duplicate", "done", "answered") and str(q.get("question") or "").strip():
                 open_questions_count += 1
 
-    # Select up to 48 monuments for the 7x7-1 central Assertion Plaza grid
+    # Select up to 84 monuments: prioritize all built + balanced under_construction across all 7 boroughs
     verdict_rank = {"established": 0, "supported": 1, "conflicting": 0, "refuted": 1, "insufficient": 2}
     built_assertions.sort(key=lambda a: (verdict_rank.get(str(a["verdict"]), 9), -int(a["studies"]), str(a["id"])))
     wip_assertions.sort(key=lambda a: (verdict_rank.get(str(a["verdict"]), 9), -int(a["studies"]), -int(a["claim_count"]), str(a["id"])))
 
-    max_monuments = 48
+    max_monuments = 84
     if wip_assertions:
-        built_cap = min(len(built_assertions), 28)
+        built_cap = min(len(built_assertions), 56)
     else:
         built_cap = min(len(built_assertions), max_monuments)
-    chosen_monuments = built_assertions[:built_cap] + wip_assertions[: max_monuments - built_cap]
+    chosen_built = built_assertions[:built_cap]
 
-    # 7x7 grid (excluding center (0,0)) with 5.4 spacing -> fits cleanly inside [-18..18] plaza
-    plaza_slots: list[tuple[float, float]] = []
-    for px in range(-3, 4):
-        for pz in range(-3, 4):
-            if px == 0 and pz == 0:
-                continue
-            plaza_slots.append((round(px * 5.4, 2), round(pz * 5.4, 2)))
-    plaza_slots.sort(key=lambda p: (p[0] * p[0] + p[1] * p[1], abs(p[0]) + abs(p[1]), p[0], p[1]))
+    # Round-robin WIP assertions across the 7 boroughs for balanced construction sites everywhere
+    wip_by_borough: dict[str, list[dict[str, object]]] = defaultdict(list)
+    for w in wip_assertions:
+        wip_by_borough[str(w["borough"])].append(w)
 
+    chosen_wip: list[dict[str, object]] = []
+    wip_need = max_monuments - len(chosen_built)
+    borough_ids_order = [str(b["id"]) for b in CITY_BOROUGHS]
+    rr_idx = {bid: 0 for bid in borough_ids_order}
+    while len(chosen_wip) < wip_need:
+        progressed = False
+        for bid in borough_ids_order:
+            if len(chosen_wip) >= wip_need:
+                break
+            blist = wip_by_borough.get(bid, [])
+            if rr_idx[bid] < len(blist):
+                chosen_wip.append(blist[rr_idx[bid]])
+                rr_idx[bid] += 1
+                progressed = True
+        if not progressed:
+            break
+
+    chosen_monuments = chosen_built + chosen_wip
+
+    # Place each Assertion monument inside its matching borough's local Assertion Park / Construction Yard
+    park_slots_by_borough: dict[str, list[tuple[float, float]]] = {}
+    for b in CITY_BOROUGHS:
+        bid = str(b["id"])
+        g = borough_geom[bid]
+        cx, cz = g["cx"], g["cz"]
+        ux, uz, tx, tz = g["ux"], g["uz"], g["tx"], g["tz"]
+        slots: list[tuple[float, float, float]] = []
+        for r_off in (-35.8, -31.0, -26.2, -21.4, -16.6, -11.8):
+            for t_off in (-16.8, -12.0, -7.2, -2.4, 2.4, 7.2, 12.0, 16.8):
+                mx = round(cx + r_off * ux + t_off * tx, 2)
+                mz = round(cz + r_off * uz + t_off * tz, 2)
+                if abs(mx) <= 23.0 and abs(mz) <= 23.0:
+                    continue
+                dist_park = (r_off + 19.0) ** 2 + t_off ** 2
+                slots.append((dist_park, mx, mz))
+        slots.sort(key=lambda item: (item[0], item[1], item[2]))
+        park_slots_by_borough[bid] = [(item[1], item[2]) for item in slots]
+
+    park_cursor = {bid: 0 for bid in borough_ids_order}
     assertion_monuments: list[dict[str, object]] = []
-    for idx_a, mon in enumerate(chosen_monuments):
-        mx, mz = plaza_slots[idx_a]
+    for mon in chosen_monuments:
+        bid = str(mon["borough"])
+        slots = park_slots_by_borough[bid]
+        mx, mz = 0.0, 0.0
+        placed = False
+        while park_cursor[bid] < len(slots):
+            cand_x, cand_z = slots[park_cursor[bid]]
+            park_cursor[bid] += 1
+            if _is_clear(cand_x, cand_z, 4.4):
+                mx, mz = cand_x, cand_z
+                placed = True
+                break
+        if not placed:
+            # Overflow spiral around borough Assertion Park, guaranteed collision-free
+            g = borough_geom[bid]
+            step_i = 0
+            while True:
+                r_fb = -39.0 - (step_i // 7) * 4.8
+                t_fb = ((step_i % 7) - 3) * 4.8
+                cand_x = round(g["cx"] + r_fb * g["ux"] + t_fb * g["tx"], 2)
+                cand_z = round(g["cz"] + r_fb * g["uz"] + t_fb * g["tz"], 2)
+                step_i += 1
+                if not (abs(cand_x) <= 23.0 and abs(cand_z) <= 23.0) and _is_clear(cand_x, cand_z, 4.4):
+                    mx, mz = cand_x, cand_z
+                    break
+        occupied_points.append((mx, mz))
         assertion_monuments.append({**mon, "x": mx, "z": mz})
+
+    # Build enriched borough descriptors with live counts & center coordinates
+    boroughs_out: list[dict[str, object]] = []
+    for b in CITY_BOROUGHS:
+        bid = str(b["id"])
+        g = borough_geom[bid]
+        boroughs_out.append(
+            {
+                "id": bid,
+                "label": str(b["label"]),
+                "name": str(b["label"]),
+                "icon": str(b["icon"]),
+                "color": str(b["color"]),
+                "short": str(b["short"]),
+                "center_x": g["cx"],
+                "center_z": g["cz"],
+                "park_x": g["park_x"],
+                "park_z": g["park_z"],
+                "angle": g["angle"],
+                "node_count": len(borough_buckets.get(bid, [])),
+                "assertion_built": int(borough_built_totals.get(bid, 0)),
+                "assertion_under_construction": int(borough_wip_totals.get(bid, 0)),
+            }
+        )
 
     total_assertions = len(built_assertions) + len(wip_assertions)
     return {
@@ -2269,7 +2631,8 @@ def collect_city_graph_data(
             "total_papers": len(all_pmids),
             "repo_url": repo_url,
         },
-        "districts": CITY_DISTRICTS,
+        "districts": boroughs_out,
+        "boroughs": boroughs_out,
         "plaza": {
             "total_assertions": total_assertions,
             "built_count": len(built_assertions),
