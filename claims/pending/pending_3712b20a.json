@@ -8,7 +8,20 @@
   "source_date": "2020-04-14",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "name": "ovarian serous adenocarcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +33,15 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "high-grade serous ovarian cancer tumor (primary and metastatic sites)",
   "pending_id": "3712b20a",
   "claim_text": "In high-grade serous ovarian cancer (HGSC) tumors analyzed by tandem mass tag mass spectrometry (TMT-MS) global proteomics, NF1 (neurofibromin) protein abundance is significantly lower in patients achieving complete gross resection (R0) compared to neoadjuvant chemotherapy (NACT) groups (p < 0.0005).",
@@ -31,6 +50,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "assay": "tandem mass tag mass spectrometry (TMT-MS) global proteomics",
+  "assay_id": "OBI:0000470",
   "source_quote": "Notably, we validated transcript-level evidence at the protein level that NF1 is significantly lower in abundance in the R0 versus NACT groups by both MS proteomics (p < 0.0005) (Figure 4G) and immunohistochemistry (IHC) assay (p < 0.01) (Figure 4H).",
-  "notes": "Quantified across 87 laser-microdissected whole-tissue HGSC specimens from 30 patients via TMT-11-plex LC-MS/MS; differential analysis of neurofibromin (NF1) global protein abundance used Mann-Whitney U rank sum testing in MedCalc (Results 'Differential Analysis of Global Proteomic and Phosphoproteomic Data', Figure 4G; STAR Methods 'Differential analyses of global and phosphosite data')."
+  "notes": "Quantified across 87 laser-microdissected whole-tissue HGSC specimens from 30 patients via TMT-11-plex LC-MS/MS; differential analysis of neurofibromin (NF1) global protein abundance used Mann-Whitney U rank sum testing in MedCalc (Results 'Differential Analysis of Global Proteomic and Phosphoproteomic Data', Figure 4G; STAR Methods 'Differential analyses of global and phosphosite data'). | Grounded by Otto (2026-12-28; SRI Name Resolver + Node Normalizer via batch_ground_lookup.py, EBI OLS4 MONDO/OBI, ECO:0000180 verified via identifier_lookups.py): UniProtKB:P21359 (Neurofibromin), MONDO:0005211 (ovarian serous adenocarcinoma; closest MONDO Disease term for HGSC), organism_id=NCBITaxon:9606, assay_id=OBI:0000470 (mass spectrometry assay), tissue_id=null (primary and metastatic sites; tumor identity captured in MONDO). Claim-only (semantic_triple: null per DESIGN.md A7): differential protein abundance between clinical surgical/NACT subgroups (R0 vs NACT) has no clean Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check (2026-12-28, UniProtKB:P21359|MONDO:0005211, NCBIGene:4763|MONDO:0005211): 0 matches returned."
 }

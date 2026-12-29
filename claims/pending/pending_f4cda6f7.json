@@ -8,7 +8,20 @@
   "source_date": "2020-04-14",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "name": "ovarian serous adenocarcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +33,15 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "high-grade serous ovarian cancer tumor (primary and metastatic sites)",
   "pending_id": "f4cda6f7",
   "claim_text": "In high-grade serous ovarian cancer (HGSC) paraffin tumor sections evaluated by blinded immunohistochemistry (IHC), NF1 (neurofibromin) protein abundance is significantly lower in patients achieving complete gross resection (R0) compared to neoadjuvant chemotherapy (NACT) groups (p < 0.01).",
@@ -31,6 +50,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "assay": "immunohistochemistry (IHC)",
+  "assay_id": "OBI:0001986",
   "source_quote": "Notably, we validated transcript-level evidence at the protein level that NF1 is significantly lower in abundance in the R0 versus NACT groups by both MS proteomics (p < 0.0005) (Figure 4G) and immunohistochemistry (IHC) assay (p < 0.01) (Figure 4H).",
-  "notes": "Evaluated on 50 FFPE HGSC sections (R0 n = 24, NACT-ER/PR n = 26) stained with anti-Neurofibromin 1 antibody (1:150, Abcam) and scored (H-score, 0-300) independently by three blinded investigators including a board-certified pathologist (Results 'Differential Analysis of Global Proteomic and Phosphoproteomic Data', Figure 4H; STAR Methods 'Immunohistochemical analysis')."
+  "notes": "Evaluated on 50 FFPE HGSC sections (R0 n = 24, NACT-ER/PR n = 26) stained with anti-Neurofibromin 1 antibody (1:150, Abcam) and scored (H-score, 0-300) independently by three blinded investigators including a board-certified pathologist (Results 'Differential Analysis of Global Proteomic and Phosphoproteomic Data', Figure 4H; STAR Methods 'Immunohistochemical analysis'). | Grounded by Otto (2026-12-28; SRI Name Resolver + Node Normalizer via batch_ground_lookup.py, EBI OLS4 MONDO/OBI, ECO:0000180 verified via identifier_lookups.py): UniProtKB:P21359 (Neurofibromin), MONDO:0005211 (ovarian serous adenocarcinoma; closest MONDO Disease term for HGSC), organism_id=NCBITaxon:9606, assay_id=OBI:0001986 (immunohistochemistry), tissue_id=null (primary and metastatic sites; tumor identity captured in MONDO). Claim-only (semantic_triple: null per DESIGN.md A7): differential protein abundance by IHC between clinical surgical/NACT subgroups (R0 vs NACT) has no clean Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check (2026-12-28, UniProtKB:P21359|MONDO:0005211, NCBIGene:4763|MONDO:0005211): 0 matches returned."
 }
