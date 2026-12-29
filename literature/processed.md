@@ -5494,3 +5494,4 @@
 | Huang YH et al. (2008) | 18331998 | 2 | 2026-12-28 | 4156c9e8, 6c71f439 |
 | Rubio et al. (2007) | 17880527 | 3 | 2026-12-28 | 3c30866e, dc28a1e7, fab9f9ca |
 | Yamamoto et al. (2009) Tohoku J Exp Med | 19282654 | 9 | 2026-12-28 | 8ce739cf, 0a93afdd, e8521a97, 93eeb40d, 6b4e2825, af5d68b7, e463952a, ad803d38, 46309743 |
+| Chan et al. (2009) Leuk Res | 18954903 | 13 | 2026-12-28 | 311d3513, 0ff64259, 3f673bdd, 251179bb, fd042ed6, 4a4b2e74, 56ed8ee1, 412bac79, 11cd49f1, 30cbe082, eba15204, d473b2cd, e46bfecf |
