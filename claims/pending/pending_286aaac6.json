@@ -8,7 +8,43 @@
   "source_date": "2014-05-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:38562",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9150",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:40303",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-MMU-5684996",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63085",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q63844",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +55,16 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type": "pheochromocytoma cell",
   "cell_type_id": null,
@@ -32,7 +73,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null,
   "pending_id": "286aaac6",
   "claim_text": "Treatment with 25 µM fluvastatin, simvastatin, or lovastatin for 48 hours inhibits MAPK phosphorylation in mouse tumor tissue-derived (MTT) pheochromocytoma cells.",
@@ -43,5 +84,5 @@
   "source_quote": "Western blot revealed that the three most effective statins all inhibited MAPK phosphorylation at 48 h of treatment with 25 µM (Fig. 5A). In addition, fluvastatin, simvastatin, and lovastatin increased cleavage product levels of CASP-3 and PARP, indicating increased apoptosis (Fig. 5B).",
   "cell_line": "MTT",
   "assay": "Western blot",
-  "notes": "Full text from PMC4028222; PubMed XML erratum check: no ErratumIn. MPC 4/30PRR (ref 34, Powers et al. 2000) and MTT (ref 31, Martiniova et al. 2009) are mouse pheochromocytoma cell lines; the paper does not state their Nf1 genotype in the text. Results (Fig. 5A and caption): 'Western blot showing decreased levels of pMAPK1/3 in treated vs. untreated MPC and MTT relative to total MAPK1/3 and GAPDH' after '25 uM of the indicated statin for 48 hours' (rabbit anti-phospho-p44/p42 MAPK and rabbit anti-p44/p42 MAPK; Methods). Graded strength 2 because Western blot data are qualitative without reported replicate counts or quantitative densitometry."
+  "notes": "Full text from PMC4028222; PubMed XML erratum check: no ErratumIn. MPC 4/30PRR (ref 34, Powers et al. 2000) and MTT (ref 31, Martiniova et al. 2009) are mouse pheochromocytoma cell lines; the paper does not state their Nf1 genotype in the text. Results (Fig. 5A and caption): 'Western blot showing decreased levels of pMAPK1/3 in treated vs. untreated MPC and MTT relative to total MAPK1/3 and GAPDH' after '25 uM of the indicated statin for 48 hours' (rabbit anti-phospho-p44/p42 MAPK and rabbit anti-p44/p42 MAPK; Methods). Graded strength 2 because Western blot data are qualitative without reported replicate counts or quantitative densitometry. | Otto grounding (2026-12-28): Grounded via SRI Name Resolver/Node Normalizer, nf1_core_cache, EBI OLS4 (OBI), and Cellosaurus API. Claim-only (semantic_triple: null; multi-subject claim combining 3 statins inhibiting MAPK1/MAPK3 phosphorylation — split per drug if single-subject INHIBITS triples are desired). Entities: fluvastatin (CHEBI:38562), simvastatin (CHEBI:9150), lovastatin (CHEBI:40303), MAPK1/MAPK3 signaling (Mus musculus) (REACT:R-MMU-5684996), mouse Mapk1 (UniProtKB:P63085, normalizes to NCBIGene:26413), mouse Mapk3 (UniProtKB:Q63844, normalizes to NCBIGene:26417), pheochromocytoma (MONDO:0004975). Context: Mus musculus (NCBITaxon:10090), western blot assay (OBI:0000854); cell_line_id null (MTT not in Cellosaurus); cell_type_id null (tumor identity in MONDO). RTX-KG2 edge check (2026-12-28): 0 edges for CHEBI:38562/CHEBI:9150/CHEBI:40303 -> MONDO:0004975."
 }
