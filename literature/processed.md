@@ -5796,3 +5796,4 @@
 | Huddle KR (2011) S Afr Med J | 21382250 | 1 | 2026-12-28 | pending_fbb326af |
 | Cıtıl et al. (2012) Turk Patoloji Derg | 22207441 | 2 | 2026-12-28 | pending_a511f99e, pending_f5f7dfd5 |
 | Taïeb et al. (2009) J Nucl Med | 19372492 | 2 | 2026-12-28 | 8b67d954, e8c3f0f4 |
+| Karahan et al. (2013) | 23354800 | 3 | 2026-12-28 | pending_67a559aa, pending_3d435631, pending_4a3567b7 |
