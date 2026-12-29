@@ -13,12 +13,56 @@
   "source_date": "2024-06-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort context from Results (BAP1mut uveal melanoma, Table 2): n=11 BAP1-mutated uveal melanoma tumor samples (3 primary, 8 metastasis), sequenced with a 30-gene custom targeted NGS panel (average read coverage 1773x; >=10 variant reads, >=30 total coverage, >=10% VAF). Confirmed in Targeted next generation sequencing Results section: \"No BRAF, NRAS, NF1 or TERT promoter mutations were detected\". Note: GNA11 count in uveal melanoma has a minor internal text/table discrepancy (3 [27.3%] in text vs. 4 [36.4%] in Table 2 and NGS results), which does not affect NF1 (0/11).",
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0006486",
+      "label": "Disease",
+      "name": "uveal melanoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0007716",
+      "label": "Phenotype",
+      "name": "Uveal melanoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:8314",
+      "label": "Gene",
+      "name": "BAP1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:673",
+      "label": "Gene",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:4893",
+      "label": "Gene",
+      "name": "NRAS",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort context from Results (BAP1mut uveal melanoma, Table 2): n=11 BAP1-mutated uveal melanoma tumor samples (3 primary, 8 metastasis), sequenced with a 30-gene custom targeted NGS panel (average read coverage 1773x; >=10 variant reads, >=30 total coverage, >=10% VAF). Confirmed in Targeted next generation sequencing Results section: \"No BRAF, NRAS, NF1 or TERT promoter mutations were detected\". Note: GNA11 count in uveal melanoma has a minor internal text/table discrepancy (3 [27.3%] in text vs. 4 [36.4%] in Table 2 and NGS results), which does not affect NF1 (0/11). Grounded 2026-12-28 via SRI Name Resolver + Node Normalizer (NCBIGene:4763, NCBIGene:8314, NCBIGene:673, NCBIGene:4893, MONDO:0006486, NCBITaxon:9606) and EBI OLS4 (HP:0007716, ECO:0000180 verified via identifier_lookups.py; assay_id left null because OBI lacks an exact term for a 30-gene custom targeted NGS panel, broadest parent OBI:0000626 DNA sequencing assay). Negative result encoded with result_polarity: \"negative\" on GENE_ASSOCIATED_WITH_CONDITION (NF1 -> uveal melanoma); HP:0007716 (Uveal melanoma) included for genetic_association Phenotype coverage. RTX-KG2 checked 2026-12-28 via batch_ground_lookup.py: 0 edges returned for NCBIGene:4763|MONDO:0006486 (empty response may reflect absence or lookup limitation).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "uveal melanoma",
+    "object_id": "MONDO:0006486",
+    "result_polarity": "negative"
+  },
   "source_quote": "No BRAF, NRAS or NF1 mutations were detected in uveal melanoma samples.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +70,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
