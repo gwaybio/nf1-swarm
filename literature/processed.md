@@ -5490,3 +5490,4 @@
 | Gelsi-Boyer et al. (2008) BMC Cancer | 18925961 | 3 | 2026-12-28 | 083b1585, 13914ff0, 5b20d372 |
 | Radtke HB et al. (2007) J Genet Couns | 17636453 | 34 | 2026-12-28 | b7bd28d6, 5b5ad707, 1cd26da3, f1ec2a9b, c3c3d0ff, 322b30de, 8303029d, 958dc60b, dd912c78, 22675fe3, c9917e36, e788354b, 02f49836, c1666e7b, 2978a50e, aabdf302, 0d2e04e2, f98b225a, 73c6fc7e, 5ff4f343, 721a31e1, 1517a09b, 74e4e561, e2bfc388, 75232edf, 20d5f63e, 9207bedc, 89a6feec, 25395b58, aa864da9, 2f1fc724, f2335494, 830cd636, 15917de2 |
 | Suzuki H, Takahashi K, Shibahara S (1995) — Tohoku J Exp Med | 7570581 | 7 | 2026-12-28 | 55f93ebe, c0a35dfa, dda0c162, b0f7cdcd, 3d58100e, e3efd025, e84721dd |
+| Gerber et al. (2009) — Neurofibromatosis | 19380279 | 8 | 2026-12-28 | 07d68a26, 3ad6d99e, 9b1557db, 1918ed00, e1c1f6c3, d6a5408b, 44ab6dd0, 389a29d6 |
