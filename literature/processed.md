@@ -5801,3 +5801,4 @@
 | Fuchi T et al. (1997) Intern Med | 9313104 | 4 | 2026-12-28 | 32105cc6, af6e5a08, dc1ffd0d, 761053e6 |
 | Şalvız et al. (2018) | 29738061 | 4 | 2026-12-28 | pending_367bb5ed, pending_d60b950c, pending_cd946063, pending_e54b93c2 |
 | Lai et al. (2009) | 19097187 | 10 | 2026-12-28 | 83690a89, 5dd58d6d, 32e59f08, c226a840, ea6274f8, a351b290, bad7a18b, 5ad28bfb, 04f473ad, f27bfc52 |
+| Jonsson et al. (2019) Clin Cancer Res | 31263031 | 2 | 2026-12-28 | 2204498e, 6d1ff295 |
