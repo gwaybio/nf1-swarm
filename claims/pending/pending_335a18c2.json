@@ -12,14 +12,32 @@
   "source_year": 2014,
   "source_date": "2014-02-18",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Re-analysis of published Affymetrix 500K SNP array DNA copy number dataset of 100 paediatric high grade glioma (pHGG) cases and 26 matched normal DNA samples (GEO GSE19578; originally published in Paugh et al. 2010, PMID:20479398) using the iCNA algorithm (GTS package, delta=0.4, p<0.05, 95% high-confidence window) followed by manual inspection of copy number plots (Methods; Results, 'Intragenic amplifications and deletions'). Table 1 ('Nominated intragenic copy number aberration candidates', Candidate ID 34) lists NF1 intragenic deletions on chromosome 17 in 2 cases: HGG154 and HGG140. Figure 3a caption: 'Recurrent copy number breakpoint within NF1 on chromosome 17q11.2 in two cases of pHGG.' Breakpoints were not orthogonally validated by PCR or sequencing.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1010030",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Re-analysis of published Affymetrix 500K SNP array DNA copy number dataset of 100 paediatric high grade glioma (pHGG) cases and 26 matched normal DNA samples (GEO GSE19578; originally published in Paugh et al. 2010, PMID:20479398) using the iCNA algorithm (GTS package, delta=0.4, p<0.05, 95% high-confidence window) followed by manual inspection of copy number plots (Methods; Results, 'Intragenic amplifications and deletions'). Table 1 ('Nominated intragenic copy number aberration candidates', Candidate ID 34) lists NF1 intragenic deletions on chromosome 17 in 2 cases: HGG154 and HGG140. Figure 3a caption: 'Recurrent copy number breakpoint within NF1 on chromosome 17q11.2 in two cases of pHGG.' Breakpoints were not orthogonally validated by PCR or sequencing. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (2026-12-28; NCBIGene/MONDO/NCBITaxon): NF1 -> NCBIGene:4763 (Gene), paediatric high grade glioma -> MONDO:1010030 (pediatric high-grade glioma, Disease), human -> NCBITaxon:9606 (Homo sapiens); ECO:0000180 verified (clinical study evidence); assay_id left null (compound SNP array + iCNA method). RTX-KG2 edge check (NCBIGene:4763 | MONDO:1010030, queried 2026-12-28): 0 existing edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Re-analysis of published Affymetrix 500K SNP array pHGG cohort GSE19578 (PMID:20479398)"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pediatric high-grade glioma",
+    "object_id": "MONDO:1010030",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "The recurrent changes included copy number loss, resulting primarily in either the absence of the 3′ end of a gene or small deletions wholly within the coding sequence. These intragenic deletions included those targeting known tumour suppressors in glioblastoma such as NF1 (17q11.2, n = 2) (Figure 3a) and RB1 (13q14.2, n = 1) (Additional file 3: Figure S3), as well as putative novel GBM-associated genes including FAF1 (1p33, n = 2) and MTAP (9p21.3, n = 2) (Additional file 3: Figure S3).",
   "bel_notation": null,
@@ -28,12 +46,17 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
