@@ -10,7 +10,23 @@
   "source_date": "2018-02-09",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50595",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0112",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "On the other hand, SWCNT exposure showed hypermethylation on functionally important genes, such as SKI proto-oncogene (SKI), glutathione S-transferase pi 1 (GTSP1) and shroom family member 2 (SHROOM2) and neurofibromatosis type I (NF1), which the latter is both hypermethylated and downregulated.",
@@ -19,18 +35,26 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "16HBE14o-",
+  "cell_line_id": "CVCL_0112",
   "cell_type": "bronchial epithelial cell",
+  "cell_type_id": "CL:0002328",
   "tissue": null,
   "genotype": null,
   "construct": null,
   "assay": "Infinium HumanMethylation450K BeadChip array; Illumina HiSeq2500 RNA sequencing",
-  "notes": "Main text (Results: Gene-function analyses, Fig. 7) specifies gene-body CpG hypermethylation of NF1 (printed with typo \"neurofibromin 1 (NF, gene body)\") and states that among GSTP1, SKI, SHROOM2, and NF1, only NF1 showed both hypermethylation and downregulation. Exposures were 24 h with NIST SRM:2483 SWCNTs (25 and 100 ug/ml combined, N=3 replicates per condition, FDR q < 0.05 vs untreated/vehicle controls; limma for 450K array, EdgeR for RNA-seq). Note minor paper typo \"GTSP1\" in source_quote.",
+  "notes": "Main text (Results: Gene-function analyses, Fig. 7) specifies gene-body CpG hypermethylation of NF1 (printed with typo \"neurofibromin 1 (NF, gene body)\") and states that among GSTP1, SKI, SHROOM2, and NF1, only NF1 showed both hypermethylation and downregulation. Exposures were 24 h with NIST SRM:2483 SWCNTs (25 and 100 ug/ml combined, N=3 replicates per condition, FDR q < 0.05 vs untreated/vehicle controls; limma for 450K array, EdgeR for RNA-seq). Note minor paper typo \"GTSP1\" in source_quote. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (NCBIGene:4763 = NF1, CHEBI:50595 = single-walled carbon nanotube, NCBITaxon:9606 = Homo sapiens), Cellosaurus API (CVCL_0112 = 16HBE14o-), and EBI OLS4 CL (CL:0002328 = bronchial epithelial cell); ECO:0000178 confirmed (in vivo assay evidence, living cells in culture). Claim-only (semantic_triple: null): no predicate in edge_constraints.yaml v2.2 models nanomaterial exposure inducing gene-body CpG hypermethylation or mRNA downregulation of a Gene (INHIBITS requires Protein/Pathway activity decrease). assay_id left null (compound 450K methylation array + RNA-seq assay). RTX-KG2 check (2026-12-28): CHEBI:50595|NCBIGene:4763 (0 matches), CHEBI:50594|NCBIGene:4763 (0 matches).",
   "claim_id": null,
   "pending_id": "b25b9048"
 }

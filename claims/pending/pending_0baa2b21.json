@@ -10,7 +10,23 @@
   "source_date": "2018-02-09",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50595",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0112",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "We focused on lowest dose of exposure (25 μg/ml) in order to identify early contributor of potentially altered pathways such as p53 signalling, DNA damage response and cell cycle, by investigating the alterations of the hub-genes (i.e. ATM, P53 and AKT1) and downstream products (i.e. NF1, BCL2L11 and BAX). Demonstrated in Fig. 8, we noted downregulation of the expression of ATM gene for both CNTs, upregulation of the expression of BCL2L11 for SWCNTs and downregulation of the expression of NF1 for SWCNT genes, as expected.",
@@ -19,18 +35,27 @@
       "event": "extracted",
       "date": "2026-12-28",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-28",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "16HBE14o-",
+  "cell_line_id": "CVCL_0112",
   "cell_type": "bronchial epithelial cell",
+  "cell_type_id": "CL:0002328",
   "tissue": null,
   "genotype": null,
   "construct": null,
   "assay": "RT-PCR (SYBR Green qPCR, 2^-ddCt normalized to GAPDH)",
-  "notes": "Results: RT-PCR analysis of the selected genes (Fig. 8f) and Methods: Gene expression analysis by RT-PCR (Table 1 primers; N=4 replicates from two stock solutions, relative to vehicle-treated 16HBE14o- controls; Fig. 8 caption notes * p < 0.05 by two-tailed t-test, 95% confidence). Exact fold-change value is plotted in Fig. 8f and not numerically tabulated in text. Note paper wording quirk \"for SWCNT genes\" in source_quote meaning SWCNT-exposed cells.",
+  "assay_id": "OBI:0000911",
+  "notes": "Results: RT-PCR analysis of the selected genes (Fig. 8f) and Methods: Gene expression analysis by RT-PCR (Table 1 primers; N=4 replicates from two stock solutions, relative to vehicle-treated 16HBE14o- controls; Fig. 8 caption notes * p < 0.05 by two-tailed t-test, 95% confidence). Exact fold-change value is plotted in Fig. 8f and not numerically tabulated in text. Note paper wording quirk \"for SWCNT genes\" in source_quote meaning SWCNT-exposed cells. [Otto 2026-12-28] Grounded via SRI Name Resolver + Node Normalizer (NCBIGene:4763 = NF1, CHEBI:50595 = single-walled carbon nanotube, NCBITaxon:9606 = Homo sapiens), Cellosaurus API (CVCL_0112 = 16HBE14o-), and EBI OLS4 CL/OBI (CL:0002328 = bronchial epithelial cell, OBI:0000911 = real time reverse-transcription polymerase chain reaction assay); ECO:0000178 confirmed (in vivo assay evidence, living cells in culture). Claim-only (semantic_triple: null): no predicate in edge_constraints.yaml v2.2 models nanomaterial exposure downregulating gene mRNA expression (INHIBITS requires Protein/Pathway activity decrease). RTX-KG2 check (2026-12-28): CHEBI:50595|NCBIGene:4763 (0 matches), CHEBI:50594|NCBIGene:4763 (0 matches).",
   "claim_id": null,
   "pending_id": "0baa2b21"
 }
