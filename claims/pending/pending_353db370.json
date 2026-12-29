@@ -19,12 +19,17 @@
       "event": "extracted",
       "date": "2026-12-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-29",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -35,13 +40,34 @@
   "genotype_id": null,
   "construct": null,
   "assay": "brain-and-orbit MRI",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000648",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Results, 'Diagnostic yield of first and repeat MRI' (Table 2, Panel B). Of 31 second MRIs, 26 were prompted by ophthalmologic/neurologic/endocrinologic concerns (yield 1/26, 3.8%) and 5 had no specific documented OPG-related signs (0/5); no OPG was detected on third MRI after two prior negative MRIs (0/15, upper 95% bound ~20.0%)."
+  "notes": "Results, 'Diagnostic yield of first and repeat MRI' (Table 2, Panel B). Of 31 second MRIs, 26 were prompted by ophthalmologic/neurologic/endocrinologic concerns (yield 1/26, 3.8%) and 5 had no specific documented OPG-related signs (0/5); no OPG was detected on third MRI after two prior negative MRIs (0/15, upper 95% bound ~20.0%). | Grounded by Otto on 2026-12-29 (claim-only: semantic_triple=null — repeat-MRI diagnostic yield and NNS metric has no faithful Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), HP:0009734 (Optic glioma), HP:0000648 (Optic atrophy; normalizes to MONDO:0003608 in SRI); organism_id=NCBITaxon:9606, assay_id=OBI:0002985 (magnetic resonance imaging assay), tissue_id=null (no single UBERON term spans the full optic pathway). Sources: SRI Name Resolver + Node Normalizer via batch_ground_lookup.py (2026-12-29), EBI OLS4 / NCBI Taxonomy / OBI / ECO via identifier_lookups.py (2026-12-29). RTX-KG2c PloverDB checked 2026-12-29: 0 matches for MONDO:0018975|HP:0009734 and MONDO:0018975|MONDO:0016167."
 }
