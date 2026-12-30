@@ -1545,6 +1545,10 @@
 
     // Build Skyscrapers from cityData.nodes
     const pickables = [];
+    for (const plazaObj of [plazaBase, spirePedestal, spireCol, spireCrystal, plazaSign]) {
+      plazaObj.userData = { kind: "plaza", data: cityData.plaza || {} };
+      pickables.push(plazaObj);
+    }
     const nodeMeshes = new Map();
     const nodeDataById = new Map();
     const buildingGroups = [];
@@ -1767,6 +1771,14 @@
         ring.rotation.x = -Math.PI / 2;
         ring.rotation.z = Math.PI / 4;
         ring.position.set(data.x, 0.45, data.z);
+        highlightGroup.add(ring);
+      } else if (kind === "plaza") {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(25.5, 29.8, 32),
+          new THREE.MeshBasicMaterial({ color: 0x5ce1e6, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(0, 0.72, 0);
         highlightGroup.add(ring);
       } else if (kind === "monument") {
         const col = data.status === "built" ? "#2ee57b" : "#f59e0b";
@@ -2903,6 +2915,66 @@
       });
     }
 
+    function selectPlaza(shouldFly = false) {
+      const p = cityData.plaza || {};
+      selectedItem = { kind: "plaza", data: p };
+      if (!interiorState) highlightEntity("plaza", p);
+      openInspector();
+      if (shouldFly && !interiorState) flyTo(0, 8, 0, 68);
+
+      const meta = cityData.meta || {};
+      const built = p.built_count ?? 0;
+      const wip = p.under_construction_count ?? 0;
+      const openQ = p.open_questions_count ?? 0;
+
+      inspTitle.textContent = "🏙️ NF1 Block City Plaza";
+      inspBadges.innerHTML =
+        `<span class="badge built">✅ ${built} Built Assertions</span>` +
+        `<span class="badge wip">🚧 ${wip} Under Construction</span>` +
+        `<span class="badge" style="border-color:var(--cyan);color:var(--cyan);">🏢 ${(cityData.nodes || []).length} Skyscrapers</span>`;
+
+      const boroughChips = boroughs
+        .map(
+          (b) =>
+            `<button type="button" class="neighbor-chip" data-plaza-borough="${escapeHtml(b.id)}" style="border-color:${escapeHtml(b.color)};">` +
+            `${escapeHtml(b.icon || "🏙️")} ${escapeHtml(b.label)} · ${b.node_count || 0} towers` +
+            `</button>`
+        )
+        .join("");
+
+      inspBody.innerHTML =
+        `<div class="lay-box">` +
+        `Welcome to the central hub of <strong>NF1 Block City</strong> — a deterministic 3D skyline compiled from ` +
+        `<strong>${(meta.total_claims || 0).toLocaleString()}</strong> accepted claims across ` +
+        `<strong>${(meta.total_papers || 0).toLocaleString()}</strong> NF1 papers, plus ` +
+        `<strong>${openQ.toLocaleString()}</strong> open frontier questions in the queue.` +
+        `</div>` +
+        `<div>` +
+        `<div class="sec-title">🗺️ Jump to Any of the 7 Claim-Type Boroughs</div>` +
+        `<div class="neighbor-chips">${boroughChips}</div>` +
+        `</div>` +
+        `<div>` +
+        `<div class="sec-title">🚀 Quick Ways to Explore &amp; Contribute</div>` +
+        `<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;">` +
+        `<button type="button" id="plazaWalkBtn" class="mc-btn emerald">🚶 Start Street Walk (V)</button>` +
+        `<a href="chat.html" class="mc-btn">💬 Ask via Boring Chat</a>` +
+        `<a href="game.html" class="mc-btn gold">🕹️ Ask Villager Stan</a>` +
+        `</div>` +
+        `</div>`;
+
+      inspBody.querySelectorAll("[data-plaza-borough]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyDistrictFilter(btn.dataset.plazaBorough, true);
+        });
+      });
+      const walkBtn = document.getElementById("plazaWalkBtn");
+      if (walkBtn) {
+        walkBtn.addEventListener("click", () => {
+          if (!streetWalkState) toggleStreetWalk();
+        });
+      }
+    }
+
     function selectMonument(mon, shouldFly = false) {
       selectedItem = { kind: "monument", data: mon };
       if (!interiorState) highlightEntity("monument", mon);
@@ -3059,7 +3131,7 @@
 
     document.getElementById("plazaJumpBtn").addEventListener("click", () => {
       applyDistrictFilter("all", false);
-      flyTo(0, 8, 0, 68);
+      selectPlaza(true);
     });
     document.getElementById("lightToggleBtn").addEventListener("click", () => {
       lightModeIdx = (lightModeIdx + 1) % LIGHT_MODES.length;
@@ -3168,6 +3240,10 @@
             `<div class="tip-title">${escapeHtml(data.label)}</div>` +
             `<div class="tip-meta">${escapeHtml(districtNameMap[bid] || bid)} · ${tClaims} claims · Height ${data.h}m · Double-click to Enter 🚪</div>` +
             (data.under_construction ? `<div class="tip-wip">🚧 UNDER CONSTRUCTION</div>` : "");
+        } else if (kind === "plaza") {
+          hoverTip.innerHTML =
+            `<div class="tip-title">🏙️ NF1 Block City Plaza</div>` +
+            `<div class="tip-meta">${data.built_count ?? 0} Built · ${data.under_construction_count ?? 0} 🚧 Under Construction · Click for City Overview</div>`;
         } else {
           hoverTip.innerHTML =
             `<div class="tip-title">${escapeHtml(data.id)}</div>` +
@@ -3222,6 +3298,8 @@
         } else {
           selectNode(data, false);
         }
+      } else if (kind === "plaza") {
+        selectPlaza(false);
       } else {
         selectMonument(data, false);
       }
