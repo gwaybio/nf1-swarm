@@ -666,6 +666,30 @@
     .status-box h2 { color: var(--gold); font-size: 16px; margin-bottom: 10px; }
     .status-box p { font-family: var(--sans); color: #cbd5e1; font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
 
+    .see-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 5px;
+      padding: 1px 7px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: rgba(255, 207, 72, 0.14);
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .see-more-btn:hover,
+    .see-more-btn:focus-visible {
+      background: var(--gold);
+      color: #0b1020;
+      outline: none;
+    }
+
     @media (max-width: 720px) {
       .controls-hint { display: none; }
       .inspector { top: auto; height: 48vh; right: 8px; left: 8px; width: auto; }
@@ -992,6 +1016,7 @@
         }
         lines[maxLines - 1] = last + "...";
       }
+      lines.wasTruncated = truncated;
       return lines;
     }
 
@@ -2362,9 +2387,10 @@
               ctx.font = '500 21px system-ui, sans-serif';
               const sLines = wrapCanvasLines(ctx, a.lay_statement, w - 56, 4);
               sLines.forEach((ln, li) => ctx.fillText(ln, 28, 198 + li * 28));
-              ctx.fillStyle = "#94a3b8";
+              const isClipped = Boolean(qLines.wasTruncated || sLines.wasTruncated);
+              ctx.fillStyle = isClipped ? "#ffcf48" : "#94a3b8";
               ctx.font = '700 18px ui-monospace, Menlo, monospace';
-              ctx.fillText("Click to inspect Assertion in drawer", 28, h - 26);
+              ctx.fillText(isClipped ? "Click plaque to read full text →" : "Click to inspect Assertion in drawer", 28, h - 26);
             }, { interiorKind: "assertion", assertion: a }, 768);
             plaque.position.set(10.2, 3.2, aSlotsZ[idx]);
             plaque.rotation.y = -Math.PI / 2;
@@ -2597,9 +2623,16 @@
             const eLines = wrapCanvasLines(ctx, bEvid, w - 64, 1);
             if (eLines[0]) ctx.fillText(eLines[0], 44, yEvid + 26);
 
-            ctx.fillStyle = "#94a3b8";
+            const isClipped = Boolean(fLines.wasTruncated || cLines.wasTruncated || eLines.wasTruncated);
+            ctx.fillStyle = isClipped ? "#ffcf48" : "#94a3b8";
             ctx.font = '700 17px ui-monospace, Menlo, monospace';
-            ctx.fillText(`${c.pmid ? "PMID:" + c.pmid + " · " : ""}Click plaque for full details & PubMed ↗`, 30, h - 22);
+            ctx.fillText(
+              isClipped
+                ? `${c.pmid ? "PMID:" + c.pmid + " · " : ""}Click plaque to read full text →`
+                : `${c.pmid ? "PMID:" + c.pmid + " · " : ""}Click plaque for full details & PubMed ↗`,
+              30,
+              h - 22
+            );
           }, { interiorKind: "claim", claim: c }, 768);
           plaque.position.set(...slot.pos);
           plaque.rotation.y = slot.rotY;
@@ -2802,6 +2835,39 @@
 
     let selectedItem = null;
 
+    function renderExpandableHtml(fullText, limit = 240) {
+      const text = String(fullText || "");
+      if (text.length <= limit + 30) {
+        return escapeHtml(text);
+      }
+      let cut = text.slice(0, limit);
+      const lastSpace = cut.lastIndexOf(" ");
+      if (lastSpace > Math.floor(limit * 0.6)) {
+        cut = cut.slice(0, lastSpace);
+      }
+      cut = cut.replace(/[,;:\s]+$/, "");
+      return (
+        `<span class="exp-short">${escapeHtml(cut)}… </span>` +
+        `<span class="exp-full" style="display:none;">${escapeHtml(text)} </span>` +
+        `<button type="button" class="see-more-btn" aria-expanded="false">See more ▾</button>`
+      );
+    }
+
+    inspBody.addEventListener("click", (ev) => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest(".see-more-btn") : null;
+      if (!btn) return;
+      const parent = btn.parentElement;
+      if (!parent) return;
+      const shortEl = parent.querySelector(".exp-short");
+      const fullEl = parent.querySelector(".exp-full");
+      if (!shortEl || !fullEl) return;
+      const nextExpanded = btn.getAttribute("aria-expanded") !== "true";
+      shortEl.style.display = nextExpanded ? "none" : "";
+      fullEl.style.display = nextExpanded ? "" : "none";
+      btn.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
+      btn.textContent = nextExpanded ? "Show less ▴" : "See more ▾";
+    });
+
     function renderClaimCardHtml(c, focused = false) {
       const [bFinding, bConn, bEvid] = getClaimBullets(c);
       const pmLink = c.pmid
@@ -2810,7 +2876,7 @@
       return `
         <div class="claim-card${focused ? " focused" : ""}">
           <ul class="claim-bullets">
-            <li><span class="bullet-label">FOUND:</span>${escapeHtml(bFinding)}</li>
+            <li><span class="bullet-label">FOUND:</span>${renderExpandableHtml(bFinding, 220)}</li>
             <li><span class="bullet-label">LINK:</span>${escapeHtml(bConn)}</li>
             <li><span class="bullet-label">EVIDENCE:</span>${escapeHtml(bEvid)}</li>
           </ul>
@@ -2822,8 +2888,8 @@
           </div>
           <details class="sci-details">
             <summary>Original scientific wording &amp; verbatim quote</summary>
-            <p style="margin-top:5px;">${escapeHtml(c.scientific)}</p>
-            ${c.quote ? `<blockquote>"${escapeHtml(c.quote)}"</blockquote>` : ""}
+            <p style="margin-top:5px;">${renderExpandableHtml(c.scientific, 260)}</p>
+            ${c.quote ? `<blockquote>"${renderExpandableHtml(c.quote, 200)}"</blockquote>` : ""}
           </details>
         </div>`;
     }
@@ -2899,7 +2965,7 @@
 
       let html = `
         <button id="enterBuildingBtn" class="mc-btn enter-door" type="button">🚪 Enter Building (${totalFloors} Floors · All ${totalClaims.toLocaleString()} Claims)</button>
-        <div class="lay-box">${escapeHtml(node.lay_summary)}</div>
+        <div class="lay-box">${renderExpandableHtml(node.lay_summary, 260)}</div>
       `;
 
       if (node.assertions && node.assertions.length > 0) {
@@ -2913,7 +2979,7 @@
                 <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" style="font-family:var(--mono); font-size:10px;">${escapeHtml(a.id)} ↗</a>
               </div>
               <div style="font-weight:700; font-size:12.5px; margin-bottom:4px;">${escapeHtml(a.question)}</div>
-              <div style="color:#cbd5e1; font-size:12px;">${escapeHtml(a.lay_statement)}</div>
+              <div style="color:#cbd5e1; font-size:12px;">${renderExpandableHtml(a.lay_statement, 200)}</div>
             </div>`;
         }
         html += `</div>`;
@@ -3026,11 +3092,12 @@
       let html = `
         <div class="lay-box">
           <strong>Plain-English Answer:</strong><br/>
-          ${escapeHtml(mon.lay_statement || "Evidence is still being compiled for this scientific question.")}
+          ${renderExpandableHtml(mon.lay_statement || "Evidence is still being compiled for this scientific question.", 260)}
         </div>
         <details class="sci-details">
-          <summary>Original scientific Assertion statement</summary>
-          <p style="margin-top:6px;">${escapeHtml(mon.statement)}</p>
+          <summary>Original scientific Assertion statement${mon.scope ? " &amp; scope" : ""}</summary>
+          <p style="margin-top:6px;">${renderExpandableHtml(mon.statement, 260)}</p>
+          ${mon.scope ? `<p style="margin-top:6px; color:#94a3b8; font-size:11.5px;"><strong>Scope:</strong> ${renderExpandableHtml(mon.scope, 200)}</p>` : ""}
           <p style="margin-top:6px;"><a href="${escapeHtml(mon.url)}" target="_blank" rel="noopener noreferrer">View full ${escapeHtml(mon.id)} JSON on GitHub ↗</a></p>
         </details>
       `;

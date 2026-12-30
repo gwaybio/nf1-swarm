@@ -52,7 +52,8 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "Do you want to contribute to the knowledge?" in landing_html
     assert "Do you want to learn more?" in landing_html
     assert 'class="cheese-off"' in landing_html
-    assert "lofi-crt" not in landing_html
+    assert 'class="lofi-crt cheese-only"' in landing_html
+    assert 'id="lofiAudioBtn" type="button" class="hud-btn pixel-font cheese-only"' in landing_html
     assert "ticker-bar" not in landing_html
     assert "Open-Access NF1 Corpus Complete" in landing_html
     assert "Corpus Progress: 100% Open-Access Complete" in landing_html
@@ -725,3 +726,68 @@ def test_authors_explorer_easter_egg_generation_and_links(tmp_path: Path):
     assert "literature/paper_authors.jsonl" in push_paths
     assert "literature/authors.jsonl" in push_paths
     assert "literature/institutions.jsonl" in push_paths
+
+
+def test_expandable_see_more_and_uncut_scientific_text(tmp_path: Path):
+    """Site pages expose See more / Show less toggles and build_pages preserves full uncut scientific text."""
+    import json as _json
+
+    out = tmp_path / "_site_expandable"
+    bp.build_site(output_dir=out)
+
+    for page_name in ("index.html", "city.html", "game.html", "authors.html"):
+        html = (out / page_name).read_text(encoding="utf-8")
+        assert "see-more-btn" in html, f"{page_name} missing .see-more-btn"
+        assert "See more" in html, f"{page_name} missing See more toggle"
+        assert "Show less" in html, f"{page_name} missing Show less toggle"
+
+    assert "Click plaque to read full text" in (out / "city.html").read_text(encoding="utf-8")
+
+    # Synthetic long assertion (> 460 char statement, > 320 char scope, > 220 char contribution)
+    # must not be hard-truncated with '...' by collect_assertion_board_data.
+    long_stmt = (
+        "Neurofibromin functions as a RAS-GTPase activating protein across Schwann cells and neural crest derivatives, "
+        "and biallelic NF1 inactivation drives sustained RAS-MAPK signaling. " * 6
+    ).strip()
+    long_scope = (
+        "Applies to human NF1 patients and genetically engineered mouse models with biallelic Nf1 loss in the Schwann cell lineage. " * 4
+    ).strip()
+    long_contrib = (
+        "Primary functional assay demonstrating sustained ERK1/2 phosphorylation and tumor volume reduction under MEK1/2 inhibition. " * 3
+    ).strip()
+    assert len(long_stmt) > 460
+    assert len(long_scope) > 320
+    assert len(long_contrib) > 220
+
+    fake_root = tmp_path / "fake_repo"
+    est_dir = fake_root / "assertions" / "accepted" / "established"
+    est_dir.mkdir(parents=True)
+    (est_dir / "A9999.json").write_text(
+        _json.dumps(
+            {
+                "assertion_id": "A9999",
+                "question": "Does NF1 loss drive RAS-MAPK activation?",
+                "statement": long_stmt,
+                "scope": long_scope,
+                "independent_study_count": 5,
+                "argument": [
+                    {
+                        "claim_id": "C0001",
+                        "role": "supports",
+                        "contribution": long_contrib,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    board = bp.collect_assertion_board_data(fake_root, "https://github.com/gwaybio/nf1-swarm")
+    assert len(board["assertions"]) == 1
+    entry = board["assertions"][0]
+    assert entry["statement"] == long_stmt
+    assert not entry["statement"].endswith("...")
+    assert entry["scope"] == long_scope
+    assert not entry["scope"].endswith("...")
+    assert entry["sample_support"]["text"] == long_contrib
+    assert not entry["sample_support"]["text"].endswith("...")

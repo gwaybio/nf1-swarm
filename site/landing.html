@@ -80,6 +80,40 @@
     .chill-only { display: none; }
     body.cheese-off .chill-only { display: inline; }
 
+    /* Retro Arcade Mode (ONLY active when body:not(.cheese-off)) */
+    .lofi-crt {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0) 0px,
+          rgba(255, 255, 255, 0) 2px,
+          rgba(0, 0, 0, 0.14) 3px,
+          rgba(0, 0, 0, 0.14) 4px
+        );
+      opacity: 0.55;
+    }
+    body:not(.cheese-off) .nes-box,
+    body:not(.cheese-off) .nes-box-static {
+      border-color: rgba(92, 225, 230, 0.58);
+      box-shadow:
+        0 0 0 1px rgba(92, 225, 230, 0.32),
+        0 0 18px rgba(92, 225, 230, 0.18),
+        4px 4px 0 rgba(255, 107, 157, 0.3);
+    }
+    body:not(.cheese-off) .hero h1 {
+      text-shadow:
+        0 0 18px rgba(255, 209, 102, 0.4),
+        3px 3px 0 rgba(255, 107, 157, 0.55);
+    }
+    body:not(.cheese-off) #cheeseBtn {
+      background: rgba(255, 209, 102, 0.24);
+      box-shadow: 0 0 14px rgba(255, 209, 102, 0.35);
+    }
+
     /* Sticky HUD Header */
     .site-header {
       position: sticky;
@@ -669,11 +703,36 @@
     .quest-modal-btn.gold:hover { background: rgba(255, 209, 102, 0.22); }
     .quest-modal-btn.pink { border-color: var(--pink); color: var(--pink); background: rgba(255, 107, 157, 0.09); }
     .quest-modal-btn.pink:hover { background: rgba(255, 107, 157, 0.2); }
+    .see-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.12);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .see-more-btn:hover,
+    .see-more-btn:focus-visible {
+      background: var(--gold);
+      color: #141225;
+      outline: none;
+    }
   </style>
 </head>
 <body class="cheese-off">
 
   <canvas id="lofiCanvas" aria-hidden="true"></canvas>
+  <div class="lofi-crt cheese-only" aria-hidden="true"></div>
 
   <!-- Sticky Cozy HUD Header -->
   <header class="site-header">
@@ -709,10 +768,10 @@
       </nav>
 
       <div class="header-controls">
-        <button id="lofiAudioBtn" type="button" class="hud-btn pixel-font" title="Play gentle 8-bit lofi chords">
+        <button id="lofiAudioBtn" type="button" class="hud-btn pixel-font cheese-only" title="Mute or unmute 8-bit lofi chords">
           🎵 Lofi: <span id="lofiStatus">OFF</span>
         </button>
-        <button id="cheeseBtn" type="button" class="hud-btn gold pixel-font" title="Toggle extra retro 8-bit flair">
+        <button id="cheeseBtn" type="button" class="hud-btn gold pixel-font" title="Toggle Retro 8-bit mode &amp; Lofi synth">
           🧀 Retro: <span id="cheeseStatus">OFF</span>
         </button>
       </div>
@@ -1159,7 +1218,7 @@
         }
       });
 
-      // 1. Retro Flair Toggle (calm default)
+      // 1. Retro Flair Toggle (calm default; turning Retro ON reveals & starts Lofi)
       var cheeseBtn = document.getElementById("cheeseBtn");
       var cheeseStatus = document.getElementById("cheeseStatus");
       var cheeseOn = false;
@@ -1167,6 +1226,11 @@
         cheeseOn = !cheeseOn;
         document.body.classList.toggle("cheese-off", !cheeseOn);
         cheeseStatus.textContent = cheeseOn ? "ON" : "OFF";
+        if (cheeseOn) {
+          startLofi(true);
+        } else {
+          stopLofi();
+        }
       });
 
       // 2. Interactive 8-Bit Overworld Dialogue Inspector (Real Accepted Claims + Randomized Scientific Framing)
@@ -1205,6 +1269,48 @@
       var currentNodeKey = "nf1";
       var lastClaimIdByNode = {};
 
+      function escHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderExpandableHtml(fullText, limit) {
+        var text = String(fullText || "");
+        var cap = limit || 240;
+        if (text.length <= cap + 30) {
+          return escHtml(text);
+        }
+        var cut = text.slice(0, cap);
+        var lastSpace = cut.lastIndexOf(" ");
+        if (lastSpace > Math.floor(cap * 0.6)) {
+          cut = cut.slice(0, lastSpace);
+        }
+        cut = cut.replace(/[,;:\s]+$/, "");
+        return (
+          '<span class="exp-short">' + escHtml(cut) + '… </span>' +
+          '<span class="exp-full" style="display:none;">' + escHtml(text) + ' </span>' +
+          '<button type="button" class="see-more-btn" aria-expanded="false">See more ▾</button>'
+        );
+      }
+
+      function toggleExpandableBtn(btn) {
+        var parent = btn.parentNode;
+        if (!parent) return false;
+        var shortEl = parent.querySelector(".exp-short");
+        var fullEl = parent.querySelector(".exp-full");
+        if (!shortEl || !fullEl) return false;
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        var nextExpanded = !expanded;
+        shortEl.style.display = nextExpanded ? "none" : "";
+        fullEl.style.display = nextExpanded ? "" : "none";
+        btn.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
+        btn.textContent = nextExpanded ? "Show less ▴" : "See more ▾";
+        return nextExpanded;
+      }
+
       function renderStars(n) {
         var s = Math.max(1, Math.min(5, Number(n) || 3));
         return "STRENGTH: " + "★".repeat(s) + "☆".repeat(5 - s) + " (" + s + "/5)";
@@ -1237,10 +1343,10 @@
 
         dlgTitle.textContent = frameFn(claim, meta);
         dlgStat.textContent = renderStars(claim.strength);
-        dlgBody.textContent = lead + claim.text;
+        dlgBody.innerHTML = renderExpandableHtml(lead + claim.text, 260);
 
         if (claim.quote) {
-          dlgQuote.textContent = "“" + claim.quote + "”";
+          dlgQuote.innerHTML = "“" + renderExpandableHtml(claim.quote, 200) + "”";
           dlgQuote.style.display = "block";
         } else {
           dlgQuote.style.display = "none";
@@ -1271,6 +1377,14 @@
         dlgRollBtn.addEventListener("click", function () {
           showRandomClaimForNode(currentNodeKey);
           if (audioOn) playBlip(659.25);
+        });
+      }
+
+      var dlgBoxEl = document.querySelector(".dialogue-box");
+      if (dlgBoxEl) {
+        dlgBoxEl.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest(".see-more-btn") : null;
+          if (btn) toggleExpandableBtn(btn);
         });
       }
 
@@ -1308,14 +1422,6 @@
         refuted:     { icon: "❌", label: "REFUTED",     color: "var(--pink)" },
         insufficient:{ icon: "🔍", label: "KNOWLEDGE GAP (INSUFFICIENT)", color: "var(--violet)" }
       };
-
-      function escHtml(s) {
-        return String(s || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
 
       var activeBoardTab = "assertions";
       var boardIdxByTab = { assertions: 0, gaps: 0, questions: 0, showdown: 0 };
@@ -1369,8 +1475,8 @@
           var r = item.roles || {};
           boardContent.innerHTML =
             '<h4 style="font-size:16px;font-weight:800;color:var(--gold);line-height:1.35;margin-bottom:8px;">' + escHtml(item.question) + '</h4>' +
-            '<p class="dialogue-body" style="padding-right:0;">' + escHtml(item.statement) + '</p>' +
-            (item.scope ? '<p style="font-size:12.5px;color:var(--ink-muted);margin-top:9px;padding-left:10px;border-left:2px solid ' + vm.color + ';"><strong class="pixel-font" style="color:var(--ink-soft);">SCOPE &amp; LIMITS:</strong> ' + escHtml(item.scope) + '</p>' : '') +
+            '<p class="dialogue-body" style="padding-right:0;">' + renderExpandableHtml(item.statement, 260) + '</p>' +
+            (item.scope ? '<p style="font-size:12.5px;color:var(--ink-muted);margin-top:9px;padding-left:10px;border-left:2px solid ' + vm.color + ';"><strong class="pixel-font" style="color:var(--ink-soft);">SCOPE &amp; LIMITS:</strong> ' + renderExpandableHtml(item.scope, 200) + '</p>' : '') +
             '<div class="chip-row pixel-font">' +
               '<span class="meta-chip">📚 ' + item.studies + ' independent studies</span>' +
               '<span class="meta-chip">🧬 ' + item.claim_count + ' claims weighed</span>' +
@@ -1392,7 +1498,7 @@
             : '<span class="meta-chip" style="border-color:var(--pink);color:var(--pink);">🌌 Frontier gap (0 corpus claims yet)</span>';
           boardContent.innerHTML =
             '<h4 style="font-size:16px;font-weight:800;color:var(--gold);line-height:1.35;margin-bottom:8px;">' + escHtml(item.question) + '</h4>' +
-            (item.quote ? '<p style="font-size:13px;color:var(--ink-soft);font-style:italic;padding-left:10px;border-left:2px solid var(--peach);">“' + escHtml(item.quote) + '”</p>' : '') +
+            (item.quote ? '<p style="font-size:13px;color:var(--ink-soft);font-style:italic;padding-left:10px;border-left:2px solid var(--peach);">“' + renderExpandableHtml(item.quote, 200) + '”</p>' : '') +
             '<div class="chip-row pixel-font">' + readiness + entsHtml + '</div>';
           boardLinks.innerHTML =
             '<a href="' + escHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="side-badge" style="border-color:var(--cyan);color:var(--cyan);">📋 QUESTION BACKLOG ↗</a>' +
@@ -1409,12 +1515,12 @@
             '<div class="showdown-grid">' +
               '<div class="showdown-pane" style="border-color:var(--cyan);">' +
                 '<div class="pixel-font c-cyan" style="font-size:11px;font-weight:800;margin-bottom:6px;">🧬 ONE SINGLE CLAIM (' + escHtml(sup.id) + ')</div>' +
-                '<p style="font-size:13px;color:var(--ink-soft);">' + escHtml(sup.text) + '</p>' +
+                '<p style="font-size:13px;color:var(--ink-soft);">' + renderExpandableHtml(sup.text, 220) + '</p>' +
               '</div>' +
               '<div class="showdown-pane" style="border-color:' + vms.color + ';">' +
                 '<div class="pixel-font" style="font-size:11px;font-weight:800;margin-bottom:6px;color:' + vms.color + ';">💡 FULL ASSERTION (' + escHtml(item.id) + ' · ' + vms.label + ')</div>' +
-                '<p style="font-size:13px;color:var(--ink);">' + escHtml(item.statement) + '</p>' +
-                (nua ? '<p style="font-size:11.5px;color:var(--peach);margin-top:8px;"><strong>Key counterweight (' + escHtml(nua.id) + '):</strong> ' + escHtml(nua.text) + '</p>' : '') +
+                '<p style="font-size:13px;color:var(--ink);">' + renderExpandableHtml(item.statement, 220) + '</p>' +
+                (nua ? '<p style="font-size:11.5px;color:var(--peach);margin-top:8px;"><strong>Key counterweight (' + escHtml(nua.id) + '):</strong> ' + renderExpandableHtml(nua.text, 220) + '</p>' : '') +
               '</div>' +
             '</div>';
           boardLinks.innerHTML =
@@ -1471,6 +1577,16 @@
       if (assertionBoardEl) {
         assertionBoardEl.addEventListener("mouseenter", function () { boardHovered = true; });
         assertionBoardEl.addEventListener("mouseleave", function () { boardHovered = false; });
+        assertionBoardEl.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest(".see-more-btn") : null;
+          if (!btn) return;
+          var expanded = toggleExpandableBtn(btn);
+          if (expanded && boardAutoOn) {
+            boardAutoOn = false;
+            clearInterval(boardAutoTimer);
+            if (boardAutoBtn) boardAutoBtn.textContent = "🔁 AUTO-CYCLE: OFF";
+          }
+        });
       }
 
       renderBoard();
@@ -1525,18 +1641,51 @@
         step++;
       }
 
-      lofiBtn.addEventListener("click", function () {
+      function playPowerupChime() {
+        if (!audioCtx) return;
+        var notes = [523.25, 659.25, 783.99];
+        var now = audioCtx.currentTime;
+        for (var ni = 0; ni < notes.length; ni++) {
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(notes[ni], now + ni * 0.07);
+          gain.gain.setValueAtTime(0.035, now + ni * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + ni * 0.07 + 0.12);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + ni * 0.07);
+          osc.stop(now + ni * 0.07 + 0.13);
+        }
+      }
+
+      function startLofi(withChime) {
         var AudioCtor = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtor) return;
         if (!audioCtx) audioCtx = new AudioCtor();
         if (audioCtx.state === "suspended") audioCtx.resume();
-        audioOn = !audioOn;
-        lofiStatus.textContent = audioOn ? "ON" : "OFF";
-        if (audioOn) {
-          playLofiStep();
-          loopTimer = setInterval(playLofiStep, 480);
-        } else {
+        if (loopTimer) clearInterval(loopTimer);
+        audioOn = true;
+        if (lofiStatus) lofiStatus.textContent = "ON";
+        if (withChime) playPowerupChime();
+        playLofiStep();
+        loopTimer = setInterval(playLofiStep, 480);
+      }
+
+      function stopLofi() {
+        audioOn = false;
+        if (loopTimer) {
           clearInterval(loopTimer);
+          loopTimer = null;
+        }
+        if (lofiStatus) lofiStatus.textContent = "OFF";
+      }
+
+      lofiBtn.addEventListener("click", function () {
+        if (audioOn) {
+          stopLofi();
+        } else {
+          startLofi(false);
         }
       });
 
@@ -1573,15 +1722,16 @@
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
 
-        var t = performance.now() * 0.002;
+        var speed = cheeseOn ? 2.1 : 1.0;
+        var t = performance.now() * (cheeseOn ? 0.0045 : 0.002);
         for (var j = 0; j < stars.length; j++) {
           var s = stars[j];
-          s.x += s.vx;
-          s.y += s.vy;
+          s.x += s.vx * speed;
+          s.y += s.vy * speed;
           if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
           if (s.x < -10) s.x = w + 10;
           if (s.x > w + 10) s.x = -10;
-          ctx.globalAlpha = 0.35 + 0.55 * Math.abs(Math.sin(t + s.phase));
+          ctx.globalAlpha = (cheeseOn ? 0.45 : 0.35) + 0.55 * Math.abs(Math.sin(t + s.phase));
           ctx.fillStyle = s.color;
           ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
         }

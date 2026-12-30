@@ -940,7 +940,7 @@ def collect_overworld_claims(
         if not isinstance(data, dict):
             continue
         cid = str(data.get("claim_id") or fpath.stem)
-        ctext = str(data.get("claim_text") or "").strip()
+        ctext = _normalize_text(str(data.get("claim_text") or ""))
         if not ctext or len(ctext) > 420:
             continue
         strength = int(data.get("evidence_strength") or 2)
@@ -948,9 +948,7 @@ def collect_overworld_claims(
             continue
         pmid_raw = str(data.get("source_pmid") or "").replace("PMID:", "").strip()
         year = data.get("source_year") or ""
-        quote = str(data.get("source_quote") or "").strip()
-        if len(quote) > 220:
-            quote = quote[:217].rstrip() + "..."
+        quote = _normalize_text(str(data.get("source_quote") or ""))
         hits = _classify(data)
         for key in hits:
             if len(buckets[key]) >= max_per_node:
@@ -1285,25 +1283,19 @@ def collect_assertion_board_data(
                     if role in role_counts:
                         role_counts[role] += 1
                     cid = str(item.get("claim_id") or "")
-                    contrib = str(item.get("contribution") or "").strip()
-                    if len(contrib) > 220:
-                        contrib = contrib[:217].rstrip() + "..."
+                    contrib = _normalize_text(str(item.get("contribution") or ""))
                     if role == "supports" and first_support is None and cid:
                         first_support = {"id": cid, "role": role, "text": contrib, "url": f"{repo_url}/blob/main/claims/accepted/{cid}.json"}
                     elif role in ("qualifies", "contradicts") and first_nuance is None and cid:
                         first_nuance = {"id": cid, "role": role, "text": contrib, "url": f"{repo_url}/blob/main/claims/accepted/{cid}.json"}
 
-                stmt = str(data.get("statement") or "").strip()
-                scope = str(data.get("scope") or "").strip()
-                if len(stmt) > 460:
-                    stmt = stmt[:457].rstrip() + "..."
-                if len(scope) > 320:
-                    scope = scope[:317].rstrip() + "..."
+                stmt = _normalize_text(str(data.get("statement") or ""))
+                scope = _normalize_text(str(data.get("scope") or ""))
 
                 entry = {
                     "id": aid,
                     "verdict": verdict,
-                    "question": str(data.get("question") or "").strip(),
+                    "question": _normalize_text(str(data.get("question") or "")),
                     "statement": stmt,
                     "scope": scope,
                     "studies": int(data.get("independent_study_count") or 0),
@@ -1335,12 +1327,10 @@ def collect_assertion_board_data(
             status = str(q.get("status") or "").lower()
             if status in ("merged", "rejected", "duplicate", "done", "answered"):
                 continue
-            qtext = str(q.get("question") or "").strip()
+            qtext = _normalize_text(str(q.get("question") or ""))
             if not qtext:
                 continue
-            quote = str(q.get("discussion_quote") or "").strip()
-            if len(quote) > 220:
-                quote = quote[:217].rstrip() + "..."
+            quote = _normalize_text(str(q.get("discussion_quote") or ""))
             pmid = str(q.get("source_pmid") or "").replace("PMID:", "").strip()
             ents = [
                 str(e.get("name") or "")
@@ -1371,6 +1361,11 @@ def collect_assertion_board_data(
         "gaps": gaps,
         "questions": open_questions,
     }
+
+
+def _normalize_text(text: str) -> str:
+    """Normalize internal whitespace without truncating scientific text."""
+    return re.sub(r"\s+", " ", (text or "")).strip()
 
 
 def _trim_text(text: str, limit: int) -> str:
@@ -1448,9 +1443,9 @@ def collect_assertions_data(
                     pmid = str(cdata.get("source_pmid") or "").replace("PMID:", "").strip()
                     year = str(cdata.get("source_year") or "").strip()
                     strength = int(cdata.get("evidence_strength") or 2)
-                    quote = _trim_text(str(cdata.get("source_quote") or ""), 240)
+                    quote = _normalize_text(str(cdata.get("source_quote") or ""))
                     if not quote:
-                        quote = _trim_text(str(cdata.get("claim_text") or ""), 240)
+                        quote = _normalize_text(str(cdata.get("claim_text") or ""))
                     top_claims.append(
                         {
                             "id": cid,
@@ -1466,11 +1461,11 @@ def collect_assertions_data(
                 items.append(
                     {
                         "id": aid,
-                        "question": str(data.get("question") or "").strip(),
+                        "question": _normalize_text(str(data.get("question") or "")),
                         "verdict": verdict,
-                        "statement": str(data.get("statement") or "").strip(),
-                        "scope": str(data.get("scope") or "").strip(),
-                        "still_open": str(data.get("still_open") or "").strip(),
+                        "statement": _normalize_text(str(data.get("statement") or "")),
+                        "scope": _normalize_text(str(data.get("scope") or "")),
+                        "still_open": _normalize_text(str(data.get("still_open") or "")),
                         "independent_study_count": int(data.get("independent_study_count") or 0),
                         "claim_ids": claim_ids,
                         "top_claims": top_claims,
@@ -1858,7 +1853,7 @@ def to_lay_bullets(
     year: str,
 ) -> list[str]:
     """Return 3 deterministic, uncut plain-English bullets for a scientific claim."""
-    finding = to_lay_speech(_clean_sentence(claim_text, 420))
+    finding = to_lay_speech(_normalize_text(claim_text))
     subj_clean = re.sub(r"\s+", " ", (subject or "")).strip()
     obj_clean = re.sub(r"\s+", " ", (obj or "")).strip()
     pred_lay = _predicate_to_lay(predicate)
@@ -2202,8 +2197,8 @@ def collect_city_graph_and_shards(
             year = str(data.get("source_year") or "").strip()
             year_int = int(year) if year.isdigit() else 0
             strength = int(data.get("evidence_strength") or 2)
-            raw_text = _clean_sentence(str(data.get("claim_text") or ""), 420)
-            quote = _clean_sentence(str(data.get("source_quote") or ""), 360)
+            raw_text = _normalize_text(str(data.get("claim_text") or ""))
+            quote = _normalize_text(str(data.get("source_quote") or ""))
 
             node_deg[s] += 1
             node_deg[o] += 1
@@ -2585,9 +2580,10 @@ def collect_city_graph_and_shards(
                 if not isinstance(data, dict):
                     continue
                 aid = str(data.get("assertion_id") or fpath.stem).strip()
-                question = _clean_sentence(str(data.get("question") or ""), 240)
-                statement = _clean_sentence(str(data.get("statement") or ""), 420)
-                lay_stmt = _clean_sentence(to_lay_speech(statement), 420)
+                question = _normalize_text(str(data.get("question") or ""))
+                statement = _normalize_text(str(data.get("statement") or ""))
+                scope = _normalize_text(str(data.get("scope") or ""))
+                lay_stmt = to_lay_speech(statement) if statement else ""
                 studies = int(data.get("independent_study_count") or 0)
                 arg = data.get("argument") or []
                 status = "built" if verdict in built_verdicts else "under_construction"
@@ -2638,6 +2634,7 @@ def collect_city_graph_and_shards(
                     "question": question,
                     "lay_statement": lay_stmt,
                     "statement": statement,
+                    "scope": scope,
                     "studies": studies,
                     "claim_count": len(arg),
                     "url": url,
@@ -2656,8 +2653,10 @@ def collect_city_graph_and_shards(
                     "borough": a_borough,
                     "verdict": verdict,
                     "status": status,
-                    "question": _clean_sentence(question, 220),
-                    "lay_statement": _clean_sentence(lay_stmt, 320),
+                    "question": question,
+                    "lay_statement": lay_stmt,
+                    "statement": statement,
+                    "scope": scope,
                     "url": url,
                 }
                 for nid in linked_node_ids[:4]:
@@ -3165,8 +3164,8 @@ def collect_authors_explorer_data(
                 if not isinstance(data, dict):
                     continue
                 a_id = str(data.get("assertion_id") or fpath.stem).strip()
-                question = _clean_sentence(str(data.get("question") or ""), 240)
-                statement = _clean_sentence(str(data.get("statement") or ""), 420)
+                question = _normalize_text(str(data.get("question") or ""))
+                statement = _normalize_text(str(data.get("statement") or ""))
                 lay_statement = to_lay_speech(statement) if statement else ""
                 studies = int(data.get("independent_study_count") or 0)
                 url = f"{repo_url}/blob/main/assertions/accepted/{verdict}/{fpath.name}"

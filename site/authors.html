@@ -587,6 +587,29 @@
       padding: 36px;
       text-align: center;
     }
+    .see-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 5px;
+      padding: 1px 7px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: rgba(255, 207, 72, 0.14);
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .see-more-btn:hover,
+    .see-more-btn:focus-visible {
+      background: var(--gold);
+      color: #0b1020;
+      outline: none;
+    }
   </style>
 </head>
 <body>
@@ -1432,7 +1455,7 @@
                 <a style="font-family:var(--mono);font-size:10.5px;" href="${esc(as.url)}" target="_blank" rel="noopener noreferrer">View ↗</a>
               </div>
               ${as.question ? `<div class="profile-assert-q">${esc(as.question)}</div>` : ""}
-              <div class="profile-assert-stmt">${esc(as.statement || as.question || "")}</div>
+              <div class="profile-assert-stmt">${renderExpandableHtml(as.statement || as.question || "", 220)}</div>
             </div>
           `).join("") +
           `</div></div>`;
@@ -1456,6 +1479,39 @@
         });
       });
     }
+
+    function renderExpandableHtml(fullText, limit = 240) {
+      const text = String(fullText || "");
+      if (text.length <= limit + 30) {
+        return esc(text);
+      }
+      let cut = text.slice(0, limit);
+      const lastSpace = cut.lastIndexOf(" ");
+      if (lastSpace > Math.floor(limit * 0.6)) {
+        cut = cut.slice(0, lastSpace);
+      }
+      cut = cut.replace(/[,;:\s]+$/, "");
+      return (
+        `<span class="exp-short">${esc(cut)}… </span>` +
+        `<span class="exp-full" style="display:none;">${esc(text)} </span>` +
+        `<button type="button" class="see-more-btn" aria-expanded="false">See more ▾</button>`
+      );
+    }
+
+    document.addEventListener("click", (ev) => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest(".see-more-btn") : null;
+      if (!btn) return;
+      const parent = btn.parentElement;
+      if (!parent) return;
+      const shortEl = parent.querySelector(".exp-short");
+      const fullEl = parent.querySelector(".exp-full");
+      if (!shortEl || !fullEl) return;
+      const nextExpanded = btn.getAttribute("aria-expanded") !== "true";
+      shortEl.style.display = nextExpanded ? "none" : "";
+      fullEl.style.display = nextExpanded ? "" : "none";
+      btn.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
+      btn.textContent = nextExpanded ? "Show less ▴" : "See more ▾";
+    });
 
     // =========================================================================
     // TAB 2: ASSERTION LAB INDEPENDENCE
@@ -1512,7 +1568,7 @@
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;">
               <div class="assert-q">${esc(a.question)}</div>
-              <div class="assert-stmt">${esc(a.statement || a.question)}</div>
+              <div class="assert-stmt">${renderExpandableHtml(a.statement || a.question, 240)}</div>
             </div>
             <div>
               <div class="cluster-bar">${segs}</div>

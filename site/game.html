@@ -597,6 +597,29 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .see-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 5px;
+      padding: 1px 7px;
+      border: 1px solid var(--mc-gold);
+      border-radius: 999px;
+      background: rgba(255, 207, 72, 0.14);
+      color: var(--mc-gold);
+      font-family: var(--mc-mono);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .see-more-btn:hover,
+    .see-more-btn:focus-visible {
+      background: var(--mc-gold);
+      color: #0f172a;
+      outline: none;
+    }
   </style>
 </head>
 <body>
@@ -2198,6 +2221,47 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
         return node;
       }
 
+      function makeExpandableEl(tag, className, fullText, limit, prefix, suffix) {
+        var node = el(tag, className);
+        var text = String(fullText || "");
+        var cap = limit || 220;
+        var pre = prefix || "";
+        var suf = suffix || "";
+        if (text.length <= cap + 30) {
+          node.textContent = pre + text + suf;
+          return node;
+        }
+        var cut = text.slice(0, cap);
+        var lastSpace = cut.lastIndexOf(" ");
+        if (lastSpace > Math.floor(cap * 0.6)) {
+          cut = cut.slice(0, lastSpace);
+        }
+        cut = cut.replace(/[,;:\s]+$/, "");
+        var shortSpan = el("span", "exp-short", pre + cut + "…" + suf + " ");
+        var fullSpan = el("span", "exp-full", pre + text + suf + " ");
+        fullSpan.style.display = "none";
+        var btn = el("button", "see-more-btn", "See more ▾");
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", "false");
+        node.appendChild(shortSpan);
+        node.appendChild(fullSpan);
+        node.appendChild(btn);
+        return node;
+      }
+
+      evidenceTray.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest(".see-more-btn") : null;
+        if (!btn || !btn.parentNode) return;
+        var shortEl = btn.parentNode.querySelector(".exp-short");
+        var fullEl = btn.parentNode.querySelector(".exp-full");
+        if (!shortEl || !fullEl) return;
+        var nextExpanded = btn.getAttribute("aria-expanded") !== "true";
+        shortEl.style.display = nextExpanded ? "none" : "";
+        fullEl.style.display = nextExpanded ? "" : "none";
+        btn.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
+        btn.textContent = nextExpanded ? "Show less ▴" : "See more ▾";
+      });
+
       function renderEvidenceTray(res) {
         evidenceTray.innerHTML = "";
         var hasContent = false;
@@ -2213,6 +2277,14 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
             chips.appendChild(el("span", "rs-chip bm25", "⚙️ BM25 " + res.bm25Score.toFixed(1) + " · matched: " + mStr));
           }
           evidenceTray.appendChild(chips);
+          hasContent = true;
+        }
+
+        if (res.isCurated && res.statement) {
+          var stmtCard = el("div", "mc-quote-card");
+          stmtCard.appendChild(el("div", "mc-quote-meta", "📜 " + res.assertionId + " ASSERTION STATEMENT"));
+          stmtCard.appendChild(makeExpandableEl("div", "mc-claim-text", res.statement, 240));
+          evidenceTray.appendChild(stmtCard);
           hasContent = true;
         }
 
@@ -2241,7 +2313,7 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
               meta.appendChild(pm);
             }
             card.appendChild(meta);
-            if (c.quote) card.appendChild(el("div", "mc-quote-text", "“" + c.quote + "”"));
+            if (c.quote) card.appendChild(makeExpandableEl("div", "mc-quote-text", c.quote, 200, "“", "”"));
             qList.appendChild(card);
           }
           details.appendChild(qList);
@@ -2277,8 +2349,8 @@ Deterministic Redstone BM25 search (zero LLM, zero hallucinations) over {{ASSERT
               cMeta.appendChild(cPm);
             }
             cCard.appendChild(cMeta);
-            cCard.appendChild(el("div", "mc-claim-text", cl.text || ""));
-            if (cl.quote) cCard.appendChild(el("div", "mc-quote-text", "“" + cl.quote + "”"));
+            cCard.appendChild(makeExpandableEl("div", "mc-claim-text", cl.text || "", 220));
+            if (cl.quote) cCard.appendChild(makeExpandableEl("div", "mc-quote-text", cl.quote, 200, "“", "”"));
             cList.appendChild(cCard);
           }
           evidenceTray.appendChild(cList);
