@@ -110,9 +110,9 @@ Neurofibromatosis type 1 (NF1; [OMIM #162200](https://omim.org/entry/162200)) is
 
 Over 85 years of primary NF1 research (~16,000 PubMed articles) remain fragmented across PDFs, tables, and supplements. Static reviews drop cell-type and model context, omit negative results, and lose verbatim provenance. `nf1-swarm` compiles that record into a versioned, evidence-graded knowledge graph where every claim is falsifiable, ontology-grounded, and traceable to an exact source quote.
 
-### Milestone: Full Open-Access Corpus Complete → Road to `v1.0`
+### Milestone: Full Open-Access Corpus Complete
 
-With the **complete Open-Access (PMC) NF1 literature now processed**, our focus is running the full **Assertion synthesis wave** across all mined scientific questions. Once that Assertion wave lands and is verified, we will publish **`v1.0`** of the repository and prebuilt LadybugDB graph (`nf1_kg.lbug`), then expand into foundational paywalled literature.
+With the **complete Open-Access (PMC) NF1 literature now processed**, we are running the full **Assertion synthesis wave** across mined scientific questions and expanding into foundational paywalled literature.
 
 ![NF1 Literature Compiled Over Time (Cumulative Distribution)](literature/papers_by_year_cdf.png)
 

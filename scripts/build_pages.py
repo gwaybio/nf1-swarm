@@ -234,7 +234,11 @@ def extract_hero(markdown_text: str) -> tuple[str, str, str]:
     n = len(lines)
     idx = 0
 
-    while idx < n and (not lines[idx].strip() or HTML_COMMENT_SINGLE_RE.match(lines[idx])):
+    while idx < n and (
+        not lines[idx].strip()
+        or HTML_COMMENT_SINGLE_RE.match(lines[idx])
+        or lines[idx].lstrip().startswith("[![")
+    ):
         idx += 1
 
     title = "nf1-swarm"
@@ -244,7 +248,9 @@ def extract_hero(markdown_text: str) -> tuple[str, str, str]:
             title = m.group(2).strip()
             idx += 1
 
-    while idx < n and not lines[idx].strip():
+    while idx < n and (
+        not lines[idx].strip() or lines[idx].lstrip().startswith("[![")
+    ):
         idx += 1
 
     lead_lines: list[str] = []
