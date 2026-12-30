@@ -29,7 +29,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 <!-- STATS_START -->
 | 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
 |:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 41770 | 2424 | 0 | 5193 (~32.5%) | 2026-12-29 UTC |
+| 41770 | 2424 | 0 | 5193 (~32.5%) | 2026-12-30 UTC |
 <!-- STATS_END -->
 
 > **🧬 What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
@@ -45,7 +45,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 
 | 📄 Papers mined | ❓ Total questions | 🟡 Raw | 🟢 Ready | 🔀 Merged | 🗑️ Dropped |
 |:---------------:|:------------------:|:------:|:--------:|:---------:|:----------:|
-| 2561 | 4158 | 3862 | 268 | 10 | 18 |
+| 4196 | 6884 | 0 | 6799 | 29 | 56 |
 
 > **❓ What is a question?** A specific open scientific question mined from primary paper Discussions/Conclusions (or submitted by researchers) and tracked in [`questions/backlog.jsonl`](questions/backlog.jsonl).
 >
