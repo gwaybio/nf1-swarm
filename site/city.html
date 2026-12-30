@@ -2293,7 +2293,7 @@
         exitSign.position.set(0, 4.9, 11.7);
         interiorGroup.add(exitSign);
 
-        // Center Pedestal
+        // Center Pedestal (clickable construction status when under_construction!)
         const pedBase = new THREE.Mesh(
           new THREE.BoxGeometry(3.4, 1.0, 3.4),
           new THREE.MeshStandardMaterial({ map: node.under_construction ? hazardTex : plazaTex, roughness: 0.65 })
@@ -2301,9 +2301,28 @@
         pedBase.position.set(0, 0.5, 0);
         interiorGroup.add(pedBase);
         if (node.under_construction) {
+          pedBase.userData = { interiorKind: "construction_status" };
+          intPickables.push(pedBase);
           const miniCrane = makeVoxelCrane(0.65, intCranes, intBeacons);
           miniCrane.position.set(0, 1.0, 0);
+          miniCrane.traverse((ch) => {
+            if (ch.isMesh) {
+              ch.userData = { interiorKind: "construction_status" };
+              intPickables.push(ch);
+            }
+          });
           interiorGroup.add(miniCrane);
+          const wipSign = makeBillboardSprite(
+            "🚧 UNDER CONSTRUCTION",
+            "Click crane to see open Assertions & gaps",
+            "#f59e0b",
+            6.4,
+            1.55
+          );
+          wipSign.position.set(0, 3.65, 0);
+          wipSign.userData = { interiorKind: "construction_status" };
+          interiorGroup.add(wipSign);
+          intPickables.push(wipSign);
         } else {
           const trophy = new THREE.Mesh(
             new THREE.OctahedronGeometry(1.0, 0),
@@ -2320,7 +2339,7 @@
           7.4,
           1.85
         );
-        centerTitle.position.set(0, 5.0, 0);
+        centerTitle.position.set(0, node.under_construction ? 5.55 : 5.0, 0);
         interiorGroup.add(centerTitle);
 
         // West Wall: Visual Building Directory Plaque
@@ -2910,6 +2929,77 @@
       document.getElementById("backToBuildingBtn")?.addEventListener("click", () => selectNode(node, false));
     }
 
+    function showSingleAssertionInInspector(node, a) {
+      openInspector();
+      const bid = node.borough || node.district;
+      const dName = districtNameMap[bid] || bid;
+      const isBuilt = a.status === "built";
+      inspTitle.textContent = `${a.id} — ${node.label}`;
+      inspBadges.innerHTML =
+        `<span class="badge ${isBuilt ? "built" : "wip"}">${isBuilt ? "✅ BUILT" : "🚧 UNDER CONSTRUCTION"} (${escapeHtml(a.verdict)})</span>` +
+        `<span class="badge">${escapeHtml(dName)}</span>`;
+
+      let html = `
+        <div class="assertion-card ${isBuilt ? "built" : "wip"}">
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">❓ ${escapeHtml(a.question)}</div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--ink); line-height:1.5;">
+            ${renderExpandableHtml(a.lay_statement || a.statement || "", 300)}
+          </div>
+          ${a.scope ? `<div style="font-size:12px; color:#cbd5e1; margin-top:8px; padding-left:8px; border-left:2px solid var(--cyan);"><strong>Scope:</strong> ${renderExpandableHtml(a.scope, 200)}</div>` : ""}
+          ${a.statement && a.statement !== a.lay_statement ? `<details class="sci-details" style="margin-top:8px;"><summary>Original scientific Assertion statement</summary><p style="margin-top:5px;">${renderExpandableHtml(a.statement, 320)}</p></details>` : ""}
+          <div class="claim-meta" style="margin-top:8px;">
+            <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Inspect ${escapeHtml(a.id)} on GitHub ↗</a>
+          </div>
+        </div>`;
+      html += `<button id="backToBuildingBtn" class="hud-btn" type="button" style="width:100%;">← Back to ${escapeHtml(node.label)} overview</button>`;
+      inspBody.innerHTML = html;
+      document.getElementById("backToBuildingBtn")?.addEventListener("click", () => selectNode(node, false));
+    }
+
+    function showUnderConstructionInInspector(node) {
+      openInspector();
+      const bid = node.borough || node.district;
+      const dName = districtNameMap[bid] || bid;
+      const allA = node.assertions || [];
+      const wipA = allA.filter((a) => a.status !== "built");
+      const builtA = allA.filter((a) => a.status === "built");
+
+      inspTitle.textContent = `🚧 Under Construction — ${node.label}`;
+      inspBadges.innerHTML =
+        `<span class="badge wip">🚧 ${wipA.length} In-Progress / Gap${wipA.length !== 1 ? "s" : ""}</span>` +
+        (builtA.length ? `<span class="badge built">✅ ${builtA.length} Built</span>` : "") +
+        `<span class="badge">${escapeHtml(dName)}</span>`;
+
+      let html = `
+        <div class="lay-box">
+          <strong>Why is there a crane inside ${escapeHtml(node.label)}?</strong><br/>
+          A crane marks curated NF1 Assertions linked to this hub where the swarm found either <strong>insufficient evidence (a verified knowledge gap)</strong> or <strong>conflicting studies</strong> that still need more primary papers to resolve.
+        </div>`;
+
+      if (wipA.length > 0) {
+        html += `<div><div class="sec-title">🚧 Active Construction Sites (${wipA.length})</div>`;
+        for (const a of wipA) {
+          html += `
+            <div class="assertion-card wip">
+              <div class="assertion-head">
+                <span style="font-family:var(--mono); font-weight:800; font-size:11px; color:var(--amber);">🚧 ${escapeHtml(a.id)} · ${escapeHtml(a.verdict)}</span>
+                <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px; color:var(--cyan);">GitHub ↗</a>
+              </div>
+              <div style="font-size:11.5px; color:var(--muted); margin-bottom:4px;">❓ ${escapeHtml(a.question)}</div>
+              <div style="font-size:13px; color:var(--ink);">${renderExpandableHtml(a.lay_statement || a.statement || "", 240)}</div>
+            </div>`;
+        }
+        html += `</div>`;
+      } else {
+        html += `<p style="color:var(--muted); font-size:13px;">The swarm is still gathering and synthesizing Assertions for this hub.</p>`;
+      }
+
+      html += `<a class="mc-btn emerald" href="chat.html" style="width:100%; justify-content:center;">💬 Ask or Log a Question (Boring Chat) →</a>`;
+      html += `<button id="backToBuildingBtn" class="hud-btn" type="button" style="width:100%;">← Back to ${escapeHtml(node.label)} overview</button>`;
+      inspBody.innerHTML = html;
+      document.getElementById("backToBuildingBtn")?.addEventListener("click", () => selectNode(node, false));
+    }
+
     function showFoundersSuiteInInspector(node) {
       openInspector();
       const authors = node.top_authors || [];
@@ -3362,7 +3452,7 @@
 
     renderer.domElement.addEventListener("pointerup", (e) => {
       const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-      if (moved > 6) return;
+      if (moved > 10) return;
 
       if (interiorState) {
         const ihit = getInteriorHit(e.clientX, e.clientY);
@@ -3385,7 +3475,9 @@
         } else if (ud.interiorKind === "claim" && ud.claim) {
           showSingleClaimInInspector(interiorState.node, ud.claim);
         } else if (ud.interiorKind === "assertion" && ud.assertion) {
-          selectNode(interiorState.node, false);
+          showSingleAssertionInInspector(interiorState.node, ud.assertion);
+        } else if (ud.interiorKind === "construction_status") {
+          showUnderConstructionInInspector(interiorState.node);
         }
         return;
       }
