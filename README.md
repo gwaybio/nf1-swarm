@@ -271,9 +271,9 @@ Each field holds the text as the paper gives it (Dirk, at extraction), and a sta
 | Cell type | `cell_type`, e.g. "Schwann cell" | Cell Ontology (`cell_type_id`, e.g. `CL:0002573`) |
 | Tissue | `tissue`, e.g. "peripheral nerve" | UBERON (`tissue_id`, e.g. `UBERON:0001021`) |
 | Genotype (animal models) | `genotype` | MGI allele accession (`genotype_id`) |
-| Construct | `construct` | none |
+| Construct | `construct` | none (bespoke engineered plasmids, truncations, and shRNAs have no universal ontology) |
 | Assay | `assay` | optional OBI identifier (`assay_id`) |
-| Variant | `variant` object: the text as written, reference sequence, HGVS normalized by Otto | none |
+| Variant | `variant.text`, `variant.reference_sequence` (as written) | HGVS normalized by Otto on GRCh38 / MANE Select (`genomic_hgvs`: `NC_000017.11`, `mane_c_hgvs`: `NM_001042492.3`, `mane_p_hgvs`: `NP_001035957.1`) |
 
 These fields are optional — not all claims have cell-type or tissue specificity.
 When present, they make the graph queryable by biological context: "which claims about NF1 were demonstrated specifically in Schwann cells?" or "which drug response claims come from human tissue vs. mouse models?"
