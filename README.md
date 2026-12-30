@@ -25,8 +25,6 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 | **Submit a scientific question directly** | [Open a `[QUESTION]` GitHub Issue](https://github.com/gwaybio/nf1-swarm/issues/new?template=question.yml) — ingested automatically into `questions/backlog.jsonl` for Otto, Stan, and Agnes |
 | **Query the full graph with your own AI client** | [Connect the local MCP Oracle](#querying-the-graph-mcp-oracle) (Claude Desktop, Cursor, Antigravity) |
 
-> **Note on Discord:** Our lab Discord currently receives automated CI and PR notifications only and is **not** wired to ingest scientific questions — please submit questions via [Boring Chat](https://gwaybio.github.io/nf1-swarm/chat.html), [NF1-Craft](https://gwaybio.github.io/nf1-swarm/game.html), or a [`[QUESTION]` GitHub Issue](https://github.com/gwaybio/nf1-swarm/issues/new?template=question.yml).
-
 ### Claim stats
 
 <!-- STATS_START -->
