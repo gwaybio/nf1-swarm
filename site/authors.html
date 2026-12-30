@@ -1008,6 +1008,16 @@
         });
       });
 
+      // Auto-highlight borough when arriving from a skyscraper Penthouse portal (?borough=<id>)
+      const urlBorough = new URLSearchParams(window.location.search).get("borough");
+      if (urlBorough) {
+        const matchPill = pillsWrap.querySelector(`.pill-btn[data-borough="${CSS.escape(urlBorough)}"]`);
+        if (matchPill) {
+          netState.boroughFilter = urlBorough;
+          pillsWrap.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b === matchPill));
+        }
+      }
+
       document.getElementById("bridgeToggle").addEventListener("click", (ev) => {
         netState.bridgeOnly = !netState.bridgeOnly;
         ev.currentTarget.classList.toggle("bridge-on", netState.bridgeOnly);

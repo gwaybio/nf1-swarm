@@ -2471,31 +2471,66 @@
           interiorGroup.add(fallbackPlaque);
         }
 
-        // Secret Easter Egg Portal Plaque on the South wall of the Penthouse
-        const obsPortalPlaque = makePlaqueMesh(5.6, 3.2, (ctx, w, h) => {
-          ctx.fillStyle = "#081224";
-          ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "#5ce1e6";
-          ctx.lineWidth = 12;
-          ctx.strokeRect(8, 8, w - 16, h - 16);
-          ctx.fillStyle = "#ffcf48";
-          ctx.font = '800 24px ui-monospace, Menlo, monospace';
-          ctx.fillText("🥚 SECRET EASTER EGG PORTAL", 30, 56);
-          ctx.fillStyle = "#5ce1e6";
-          ctx.font = '800 32px system-ui, sans-serif';
-          ctx.fillText("🔭 AUTHORSHIP OBSERVATORY", 30, 120);
-          ctx.fillStyle = "#cbd5e1";
-          ctx.font = '600 22px system-ui, sans-serif';
-          const pLines = wrapCanvasLines(ctx, "Explore co-authorship networks, independent lab clusters, global research arcs & rising trainees.", w - 60, 3);
-          pLines.forEach((ln, li) => ctx.fillText(ln, 30, 174 + li * 30));
-          ctx.fillStyle = "#2ee57b";
-          ctx.font = '800 22px ui-monospace, Menlo, monospace';
-          ctx.fillText("🔭 ENTER AUTHORSHIP OBSERVATORY (EASTER EGG) →", 30, h - 34);
-        }, { interiorKind: "authors_observatory" }, 768);
-        obsPortalPlaque.position.set(4.2, 3.0, 11.9);
-        obsPortalPlaque.rotation.y = Math.PI;
-        interiorGroup.add(obsPortalPlaque);
-        intPickables.push(obsPortalPlaque);
+        // Shiny Easter Egg Floor Artifact on the open Penthouse floor (unobstructed & inviting!)
+        const obsBorough = node.borough || node.district || "";
+        const obsUserData = { interiorKind: "authors_observatory", borough: obsBorough };
+
+        const obsPad = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.75, 2.05, 0.24, 8),
+          new THREE.MeshStandardMaterial({
+            map: goldBlockTex,
+            emissive: 0xd97706,
+            emissiveIntensity: 0.45,
+            roughness: 0.25,
+            metalness: 0.5,
+          })
+        );
+        obsPad.position.set(0, 0.12, 4.2);
+        obsPad.userData = obsUserData;
+        interiorGroup.add(obsPad);
+        intPickables.push(obsPad);
+
+        const obsRing = new THREE.Mesh(
+          new THREE.RingGeometry(1.9, 2.35, 32),
+          new THREE.MeshBasicMaterial({ color: 0x5ce1e6, side: THREE.DoubleSide })
+        );
+        obsRing.rotation.x = -Math.PI / 2;
+        obsRing.position.set(0, 0.04, 4.2);
+        obsRing.userData = obsUserData;
+        interiorGroup.add(obsRing);
+        intPickables.push(obsRing);
+
+        const obsCrystal = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.85, 0),
+          new THREE.MeshStandardMaterial({
+            color: 0x5ce1e6,
+            emissive: 0x38bdf8,
+            emissiveIntensity: 1.15,
+            roughness: 0.12,
+            metalness: 0.35,
+          })
+        );
+        obsCrystal.position.set(0, 1.45, 4.2);
+        obsCrystal.userData = obsUserData;
+        interiorGroup.add(obsCrystal);
+        intCrystals.push(obsCrystal);
+        intPickables.push(obsCrystal);
+
+        const obsGlow = new THREE.PointLight(0x5ce1e6, 2.2, 12);
+        obsGlow.position.set(0, 1.8, 4.2);
+        interiorGroup.add(obsGlow);
+
+        const obsTag = makeBillboardSprite(
+          "✨ 🔭 AUTHORSHIP OBSERVATORY",
+          `Click shiny crystal · highlights ${bLabel}`,
+          "#5ce1e6",
+          6.8,
+          1.65
+        );
+        obsTag.position.set(0, 2.85, 4.2);
+        obsTag.userData = obsUserData;
+        interiorGroup.add(obsTag);
+        intPickables.push(obsTag);
       } else {
         // =====================================================================
         // FLOORS 2 .. (totalFloors - 1) — CLAIM GALLERY FLOORS (6 CLAIMS/FLOOR)
@@ -2835,7 +2870,8 @@
         }
         html += `</div>`;
       }
-      html += `<a class="mc-btn" href="authors.html" style="width:100%; justify-content:center; border-color:#5ce1e6; color:#5ce1e6;">🔭 ENTER AUTHORSHIP OBSERVATORY (EASTER EGG) →</a>`;
+      const obsHref = `authors.html${(node.borough || node.district) ? `?borough=${encodeURIComponent(node.borough || node.district)}` : ""}`;
+      html += `<a class="mc-btn" href="${obsHref}" style="width:100%; justify-content:center; border-color:#5ce1e6; color:#5ce1e6;">✨ 🔭 ENTER AUTHORSHIP OBSERVATORY (EASTER EGG) →</a>`;
       html += `<button id="inspExitBtn" class="mc-btn gold" type="button" style="width:100%; justify-content:center;">🚪 Exit to Street</button>`;
       inspBody.innerHTML = html;
       document.getElementById("inspExitBtn")?.addEventListener("click", () => exitBuilding(false));
@@ -3280,7 +3316,8 @@
             window.open(ud.author.orcid_url, "_blank", "noopener,noreferrer");
           }
         } else if (ud.interiorKind === "authors_observatory") {
-          window.location.href = "authors.html";
+          const bParam = ud.borough || interiorState.node?.borough || interiorState.node?.district || "";
+          window.location.href = bParam ? `authors.html?borough=${encodeURIComponent(bParam)}` : "authors.html";
         } else if (ud.interiorKind === "claim" && ud.claim) {
           showSingleClaimInInspector(interiorState.node, ud.claim);
         } else if (ud.interiorKind === "assertion" && ud.assertion) {
