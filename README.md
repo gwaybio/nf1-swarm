@@ -1,14 +1,14 @@
-# nf1-swarm
-
-An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1) biology and clinical outcomes into an auditable, evidence-graded, traversable knowledge graph.
-
 [![Open-Access Corpus](https://img.shields.io/badge/Open--Access%20NF1%20Corpus-100%25%20Processed-16a34a?style=plastic&labelColor=0f172a&logo=openaccess&logoColor=white)](literature/papers_by_access_stacked.png)
 [![Explore 3D Graph](https://img.shields.io/badge/Explore-3D%20Knowledge%20Graph-7c3aed?style=plastic&labelColor=0f172a&logo=wikidata&logoColor=white)](https://gwaybio.github.io/nf1-swarm/graph.html)
 [![NF1 Block City](https://img.shields.io/badge/Overworld-NF1%20Block%20City%20%283D%2FVR%29-d97706?style=plastic&labelColor=0f172a&logo=threedotjs&logoColor=white)](https://gwaybio.github.io/nf1-swarm/city.html)
 [![NF1 Authors](https://img.shields.io/badge/Observatory-NF1%20Authors-0891b2?style=plastic&labelColor=0f172a&logo=orcid&logoColor=white)](https://gwaybio.github.io/nf1-swarm/authors.html)
 [![YouTube Shorts](https://img.shields.io/badge/Watch-YouTube%20Shorts-dc2626?style=plastic&labelColor=0f172a&logo=youtube&logoColor=white)](https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q)
 
-> **🎉 Milestone — Full Open-Access Corpus Complete (Road to `v1.0`):** We have finished processing the **entire Open-Access (PMC) NF1 primary literature** (`5,193+` papers, `41,770+` accepted claims). Next up: running the full Assertion synthesis wave across all mined questions, after which we will tag and release the repository and compiled LadybugDB graph as **`v1.0`**.
+# NF1 Swarm
+
+An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1) biology and clinical outcomes into an auditable, evidence-graded, traversable knowledge graph.
+
+> **🎉 Milestone — Full Open-Access Corpus Complete:** We have finished processing the **entire Open-Access NF1 primary literature** (`5,193+` papers, `41,770+` accepted claims). Next up: running all paywalled articles.
 
 ## Explore & Contribute
 
