@@ -364,25 +364,38 @@ def build_assertion_stats_block(
     ref = verdict_counts.get("refuted", 0)
     ins = verdict_counts.get("insufficient", 0)
     total = verdict_counts.get("total", est + sup + conf + ref + ins)
-    questions_cell = format_question_counts(question_counts)
+    qc = question_counts or {}
+    q_total = qc.get("total", 0)
+    q_raw = qc.get("raw", 0)
+    q_ready = qc.get("ready", 0)
+    q_merged = qc.get("merged", 0)
+    q_dropped = qc.get("dropped", 0)
     return "\n".join([
         "<!-- ASSERTION_STATS_START -->",
-        "#### Questions & Assertions",
+        "#### Questions Backlog",
         "",
-        "| 📄 Papers processed for questions | ❓ Questions (total) | ✅ Accepted assertions | ⏳ Pending assertions | 🚫 Rejected assertions |",
-        "|:---------------------------------:|:--------------------:|:----------------------:|:---------------------:|:----------------------:|",
-        f"| {question_papers} | {questions_cell} | {total} | {pending_assertions} | {rejected_assertions} |",
+        "| 📄 Papers mined | ❓ Total questions | 🟡 Raw | 🟢 Ready | 🔀 Merged | 🗑️ Dropped |",
+        "|:---------------:|:------------------:|:------:|:--------:|:---------:|:----------:|",
+        f"| {question_papers} | {q_total} | {q_raw} | {q_ready} | {q_merged} | {q_dropped} |",
         "",
-        "> **❓ What is a question?** A specific open scientific question mined from primary paper Discussions/Conclusions (or submitted by researchers) and tracked in [`questions/backlog.jsonl`](questions/backlog.jsonl) through curation (`raw` → `ready`, `merged`, or `dropped`).",
+        "> **❓ What is a question?** A specific open scientific question mined from primary paper Discussions/Conclusions (or submitted by researchers) and tracked in [`questions/backlog.jsonl`](questions/backlog.jsonl).",
         ">",
+        "> **🟡 Raw:** Newly extracted question awaiting curation, ontology grounding, and deduplication by Otto.",
+        ">",
+        "> **🟢 Ready:** Curated, grounded to canonical biological CURIEs, and queued for Stan to synthesize into an Assertion.",
+        ">",
+        "> **🔀 Merged:** Near-duplicate question folded into an existing canonical question (original provenance preserved).",
+        ">",
+        "> **🗑️ Dropped:** Out-of-scope, unanswerable, or non-NF1 question archived without deletion for full auditability.",
+        "",
+        "#### Assertions & Verdicts",
+        "",
+        "| ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Accepted | ⏳ Pending | 🚫 Rejected |",
+        "|:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:-----------:|:----------:|:-----------:|",
+        f"| {est} | {sup} | {conf} | {ref} | {ins} | {total} | {pending_assertions} | {rejected_assertions} |",
+        "",
         "> **💡 What is an assertion?** An evidence-graded synthesis answering one scientific question by weighing all relevant accepted claims across independent studies — including null and contradictory results — with an explicit scope and verdict.",
-        "",
-        "#### Assertion Verdicts",
-        "",
-        "| ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Total |",
-        "|:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:--------:|",
-        f"| {est} | {sup} | {conf} | {ref} | {ins} | {total} |",
-        "",
+        ">",
         "> **✅ Established:** Replicated across genuinely independent studies (`≥ 2`) with no unexplained contrary evidence.",
         ">",
         "> **📈 Supported:** Supported by credible independent evidence (or a single strong scoped study) with explicit limits named.",

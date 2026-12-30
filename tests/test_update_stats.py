@@ -140,16 +140,20 @@ def test_count_assertions_by_verdict_and_stats_block(tmp_path):
     )
     assert "<!-- ASSERTION_STATS_START -->" in block
     assert "<!-- ASSERTION_STATS_END -->" in block
-    assert "#### Questions & Assertions" in block
-    assert "Papers processed for questions" in block
-    assert "Questions (total)" in block
-    assert "| 42 | 15 (6 ready · 7 raw · 1 merged · 1 dropped) | 5 | 2 | 3 |" in block
+    assert "#### Questions Backlog" in block
+    assert "Papers mined" in block
+    assert "Total questions" in block
+    assert "| 42 | 15 | 7 | 6 | 1 | 1 |" in block
     assert "What is a question?" in block
+    assert "**🟡 Raw:**" in block
+    assert "**🟢 Ready:**" in block
+    assert "**🔀 Merged:**" in block
+    assert "**🗑️ Dropped:**" in block
+    assert "#### Assertions & Verdicts" in block
     assert "What is an assertion?" in block
-    assert "#### Assertion Verdicts" in block
     assert "Established" in block
     assert "Insufficient (Gaps)" in block
-    assert "| 1 | 2 | 1 | 0 | 1 | 5 |" in block
+    assert "| 1 | 2 | 1 | 0 | 1 | 5 | 2 | 3 |" in block
 
 
 def test_count_question_papers_dedups_and_normalizes(tmp_path):

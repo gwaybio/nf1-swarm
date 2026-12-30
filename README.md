@@ -1,6 +1,31 @@
 # nf1-swarm
 
-An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1) biology and clinical outcomes into a structured, traversable knowledge graph.
+An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1) biology and clinical outcomes into an auditable, evidence-graded, traversable knowledge graph.
+
+[![Open-Access Corpus](https://img.shields.io/badge/Open--Access%20NF1%20Corpus-100%25%20Processed-2ee57b?style=for-the-badge)](literature/papers_by_access_stacked.png)
+[![Release Roadmap](https://img.shields.io/badge/Release-v1.0%20after%20full%20Assertion%20wave-58a6ff?style=for-the-badge)](#milestone-full-open-access-corpus-complete--road-to-v10)
+[![Explore 3D Graph](https://img.shields.io/badge/Explore-3D%20Knowledge%20Graph-a78bfa?style=for-the-badge)](https://gwaybio.github.io/nf1-swarm/graph.html)
+[![NF1 Block City](https://img.shields.io/badge/Overworld-NF1%20Block%20City%20%283D%2FVR%29-ffcf48?style=for-the-badge)](https://gwaybio.github.io/nf1-swarm/city.html)
+[![YouTube Shorts](https://img.shields.io/badge/Watch-YouTube%20Shorts-ff5252?style=for-the-badge)](https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q)
+
+> **🎉 Milestone — Full Open-Access Corpus Complete (Road to `v1.0`):** We have finished processing the **entire Open-Access (PMC) NF1 primary literature** (`5,193+` papers, `41,770+` accepted claims). Next up: running the full Assertion synthesis wave across all mined questions, after which we will tag and release the repository and compiled LadybugDB graph as **`v1.0`**.
+
+## Explore & Contribute
+
+Whether you're an NF1 researcher, clinician, patient, student, or developer, you can explore the live knowledge base or help steer what the swarm investigates next:
+
+| What you want to do | Where to go |
+|---|---|
+| **Start on the interactive landing page** | [gwaybio.github.io/nf1-swarm](https://gwaybio.github.io/nf1-swarm/) |
+| **Explore the 3D / 2D Knowledge Graph** | [Interactive 3D/2D Graph Explorer](https://gwaybio.github.io/nf1-swarm/graph.html) |
+| **Walk the Overworld Map (3D / WebXR VR)** | [NF1 Block City](https://gwaybio.github.io/nf1-swarm/city.html) — 7 claim-type boroughs, walkable multi-floor skyscrapers, and local Assertion construction parks |
+| **Watch quick evidence-first explainers** | [NF1-Swarm YouTube Shorts](https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q) |
+| **Ask an NF1 question (plain, zero-LLM search)** | [Boring Chat](https://gwaybio.github.io/nf1-swarm/chat.html) — deterministic BM25 search over curated Assertions & claims, with one-click question logging |
+| **Ask an NF1 question (8-bit game)** | [NF1-Craft](https://gwaybio.github.io/nf1-swarm/game.html) — ask Villager Stan at his lectern (and look east for an Easter egg) |
+| **Submit a scientific question directly** | [Open a `[QUESTION]` GitHub Issue](https://github.com/gwaybio/nf1-swarm/issues/new?template=question.yml) — ingested automatically into `questions/backlog.jsonl` for Otto, Stan, and Agnes |
+| **Query the full graph with your own AI client** | [Connect the local MCP Oracle](#querying-the-graph-mcp-oracle) (Claude Desktop, Cursor, Antigravity) |
+
+> **Note on Discord:** Our lab Discord currently receives automated CI and PR notifications only and is **not** wired to ingest scientific questions — please submit questions via [Boring Chat](https://gwaybio.github.io/nf1-swarm/chat.html), [NF1-Craft](https://gwaybio.github.io/nf1-swarm/game.html), or a [`[QUESTION]` GitHub Issue](https://github.com/gwaybio/nf1-swarm/issues/new?template=question.yml).
 
 ### Claim stats
 
@@ -19,22 +44,30 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 ### Assertion stats
 
 <!-- ASSERTION_STATS_START -->
-#### Questions & Assertions
+#### Questions Backlog
 
-| 📄 Papers processed for questions | ❓ Questions (total) | ✅ Accepted assertions | ⏳ Pending assertions | 🚫 Rejected assertions |
-|:---------------------------------:|:--------------------:|:----------------------:|:---------------------:|:----------------------:|
-| 2561 | 4158 (268 ready · 3862 raw · 10 merged · 18 dropped) | 249 | 0 | 5 |
+| 📄 Papers mined | ❓ Total questions | 🟡 Raw | 🟢 Ready | 🔀 Merged | 🗑️ Dropped |
+|:---------------:|:------------------:|:------:|:--------:|:---------:|:----------:|
+| 2561 | 4158 | 3862 | 268 | 10 | 18 |
 
-> **❓ What is a question?** A specific open scientific question mined from primary paper Discussions/Conclusions (or submitted by researchers) and tracked in [`questions/backlog.jsonl`](questions/backlog.jsonl) through curation (`raw` → `ready`, `merged`, or `dropped`).
+> **❓ What is a question?** A specific open scientific question mined from primary paper Discussions/Conclusions (or submitted by researchers) and tracked in [`questions/backlog.jsonl`](questions/backlog.jsonl).
 >
+> **🟡 Raw:** Newly extracted question awaiting curation, ontology grounding, and deduplication by Otto.
+>
+> **🟢 Ready:** Curated, grounded to canonical biological CURIEs, and queued for Stan to synthesize into an Assertion.
+>
+> **🔀 Merged:** Near-duplicate question folded into an existing canonical question (original provenance preserved).
+>
+> **🗑️ Dropped:** Out-of-scope, unanswerable, or non-NF1 question archived without deletion for full auditability.
+
+#### Assertions & Verdicts
+
+| ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Accepted | ⏳ Pending | 🚫 Rejected |
+|:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:-----------:|:----------:|:-----------:|
+| 1 | 30 | 5 | 0 | 213 | 249 | 0 | 5 |
+
 > **💡 What is an assertion?** An evidence-graded synthesis answering one scientific question by weighing all relevant accepted claims across independent studies — including null and contradictory results — with an explicit scope and verdict.
-
-#### Assertion Verdicts
-
-| ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Total |
-|:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:--------:|
-| 1 | 30 | 5 | 0 | 213 | 249 |
-
+>
 > **✅ Established:** Replicated across genuinely independent studies (`≥ 2`) with no unexplained contrary evidence.
 >
 > **📈 Supported:** Supported by credible independent evidence (or a single strong scoped study) with explicit limits named.
@@ -74,13 +107,13 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 
 ## The mission: compiling the complete history of NF1
 
-Neurofibromatosis type 1 (NF1; [OMIM #162200](https://omim.org/entry/162200)) is a rare autosomal dominant genetic disorder caused by loss-of-function variants in the *NF1* gene, which encodes neurofibromin — a RAS-GTPase activating protein (RAS-GAP).
-Affecting roughly 1 in 3,000 births, NF1 exhibits extraordinary clinical heterogeneity across skin, peripheral and central nervous systems, eyes, bones, vasculature, and cognition, ranging from benign cutaneous neurofibromas to disfiguring plexiform neurofibromas, optic pathway gliomas, and aggressive malignant peripheral nerve sheath tumors (MPNSTs).
+Neurofibromatosis type 1 (NF1; [OMIM #162200](https://omim.org/entry/162200)) is an autosomal dominant genetic disorder affecting ~1 in 3,000 births, caused by loss-of-function variants in *NF1* (encoding neurofibromin, a RAS-GAP tumor suppressor). Its clinical manifestations span skin, nerves, brain, eyes, bone, vasculature, and cognition — from cutaneous and plexiform neurofibromas to optic pathway gliomas and aggressive malignant peripheral nerve sheath tumors (MPNSTs).
 
-Decades of primary NF1 research — spanning clinical descriptions from the 1930s through the 1990 cloning of *NF1*, mechanistic RAS/MAPK signaling studies, and modern targeted-therapy trials — remain fragmented across ~16,000 PubMed publications.
-Static review articles and gene-disease databases cannot capture the full evidence base: they drop cell-type and model-organism context, omit negative results, lose verbatim provenance, and rarely reconcile conflicting cohorts or internal paper discrepancies.
+Over 85 years of primary NF1 research (~16,000 PubMed articles) remain fragmented across PDFs, tables, and supplements. Static reviews drop cell-type and model context, omit negative results, and lose verbatim provenance. `nf1-swarm` compiles that record into a versioned, evidence-graded knowledge graph where every claim is falsifiable, ontology-grounded, and traceable to an exact source quote.
 
-`nf1-swarm` exists to compile that full historical record into an auditable, versioned, evidence-graded knowledge graph where every statement is falsifiable, grounded to canonical biomedical ontologies, and traceable to an exact quote and publication.
+### Milestone: Full Open-Access Corpus Complete → Road to `v1.0`
+
+With the **complete Open-Access (PMC) NF1 literature now processed**, our focus is running the full **Assertion synthesis wave** across all mined scientific questions. Once that Assertion wave lands and is verified, we will publish **`v1.0`** of the repository and prebuilt LadybugDB graph (`nf1_kg.lbug`), then expand into foundational paywalled literature.
 
 ![NF1 Literature Compiled Over Time (Cumulative Distribution)](literature/papers_by_year_cdf.png)
 
@@ -96,20 +129,17 @@ Static review articles and gene-disease databases cannot capture the full eviden
 
 ## Why now: made tractable by harnessed agentic AI
 
-Compiling an entire disease's primary literature at verbatim-quote, ontology-grounded, statistically graded resolution has historically been intractable from both ends:
+Compiling an entire disease's primary literature at quote-level, ontology-grounded resolution has historically been intractable:
 
-- **Manual curation does not scale:** Reading hundreds to thousands of full-text primary articles, verifying table numbers against prose, normalizing every gene, phenotype, assay, and variant to canonical ontologies, and tracking errata requires years of dedicated specialist effort.
-- **Unharnessed LLMs fail scientific rigor:** Asking a single language model to summarize papers or emit knowledge-graph triples in one shot produces hallucinated ontology identifiers, conflates background citations with primary findings, misses negative controls, and leaves no auditable trail.
+- **Manual curation does not scale** across thousands of primary articles, tables, errata, and evolving ontologies.
+- **Unharnessed LLMs fail scientific rigor**, hallucinating ontology IDs, conflating background citations with primary results, and dropping negative controls.
 
-This work is tractable *only now* because **harnessed agentic AI** separates scientific reasoning into specialized roles wrapped inside deterministic, human-owned verification boundaries.
-Each agent performs one narrow cognitive step, every output is checked mechanically against formal schemas and external biomedical knowledge bases, and every change is versioned in git for human PI oversight.
+**Harnessed agentic AI** makes this tractable by splitting scientific reasoning into narrow specialist roles wrapped in deterministic, human-owned verification boundaries: every output is checked mechanically against formal schemas and external biomedical knowledge bases, and every change is versioned in git under PI oversight.
 
 ## What the completed knowledge base unlocks
 
-`nf1-swarm` is designed as a **living knowledge base** serving two complementary scientific goals:
-
-1. **An auditable NF1 research oracle:** Queryable across genes, proteins, pathways, mutations, cell types, animal models, phenotypes, and drugs — returning not just an answer, but the exact underlying papers, verbatim quotes, evidence strengths, biological context, negative results, and any documented contradictions or errata.
-2. **A substrate for computational inference and translational bridge-building:** By compiling molecular mechanisms and clinical outcomes into one standardized graph, researchers and automated reasoning tools can traverse paths across scales — drilling down from clinical manifestations to cell-type-specific signaling pathways, identifying targetable biological processes and candidate drugs, and systematically mapping under-explored knowledge gaps in NF1 biology ([GAPMAP, Salem et al., 2025](https://arxiv.org/abs/2510.25055)).
+1. **An auditable NF1 research oracle:** Queryable across genes, proteins, pathways, mutations, cell types, animal models, phenotypes, and drugs — returning exact papers, verbatim quotes, evidence grades, negative results, and documented contradictions.
+2. **Translational inference & gap mapping:** Connects molecular mechanisms to clinical outcomes in one standardized graph so researchers and tools can trace cross-scale paths, prioritize candidate therapies, and map verified NF1 knowledge gaps ([GAPMAP, Salem et al., 2025](https://arxiv.org/abs/2510.25055)).
 
 ## The harnessing system
 
