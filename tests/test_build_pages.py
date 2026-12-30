@@ -617,3 +617,85 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     assert 'href="nerd.html"' not in explore_block
     assert 'href="city.html"' in (out / "game.html").read_text(encoding="utf-8")
     assert 'href="city.html"' in (out / "chat.html").read_text(encoding="utf-8")
+
+
+def test_authors_explorer_easter_egg_generation_and_links(tmp_path: Path):
+    """Build generates authors_explorer.json + authors.html as a hidden Easter Egg wired in city.html & landing footer."""
+    import json as _json
+
+    out = tmp_path / "_site_authors"
+    bp.build_site(output_dir=out)
+
+    authors_json_path = out / "authors_explorer.json"
+    authors_html_path = out / "authors.html"
+    assert authors_json_path.is_file()
+    assert authors_html_path.is_file()
+
+    adata = _json.loads(authors_json_path.read_text(encoding="utf-8"))
+    for key in (
+        "meta",
+        "boroughs",
+        "authors",
+        "coauthor_edges",
+        "assertion_independence",
+        "geo",
+        "generations",
+        "trends",
+    ):
+        assert key in adata
+
+    assert len(adata["boroughs"]) == 7
+    assert len(adata["authors"]) >= 100
+    assert len(adata["coauthor_edges"]) >= 100
+    assert len(adata["assertion_independence"]) > 0
+    for row in adata["assertion_independence"][:20]:
+        assert row["independent_lab_clusters"] >= 1
+        assert row["paper_count"] >= row["independent_lab_clusters"]
+
+    assert len(adata["geo"]["countries"]) > 0
+    assert len(adata["geo"]["top_institutions"]) > 0
+    assert len(adata["generations"]["mentorship_arcs"]) > 0
+    assert len(adata["generations"]["rising_first_authors"]) > 0
+    assert len(adata["trends"]["team_size_by_year"]) > 0
+    assert len(adata["trends"]["independence_by_verdict"]) == 5
+
+    authors_html = authors_html_path.read_text(encoding="utf-8")
+    assert "{{" not in authors_html
+    assert "}}" not in authors_html
+    assert "https://cdn." not in authors_html
+    assert 'fetch("authors_explorer.json")' in authors_html
+    for tab_label in (
+        "Co-Authorship Network",
+        "Assertion Lab Independence",
+        "Global Research Map",
+        "Generations &amp; Trainee Spotlight",
+        "Team-Size &amp; Rigor Trends",
+    ):
+        assert tab_label in authors_html
+
+    # Easter-egg links in city.html (Penthouse) and landing.html footer — NEVER in #questModal
+    city_html = (out / "city.html").read_text(encoding="utf-8")
+    assert 'href="authors.html"' in city_html
+    assert "ENTER AUTHORSHIP OBSERVATORY (EASTER EGG)" in city_html
+
+    landing_html = (out / "index.html").read_text(encoding="utf-8")
+    footer_match = re.search(r"<footer.*?</footer\s*>", landing_html, re.DOTALL)
+    assert footer_match is not None
+    assert 'href="authors.html"' in footer_match.group(0)
+
+    quest_match = re.search(
+        r'<div id="questModal".*?<script',
+        landing_html,
+        re.DOTALL,
+    )
+    assert quest_match is not None
+    assert "authors.html" not in quest_match.group(0)
+
+    # Verify .github/workflows/pages.yml includes literature/paper_authors.jsonl and is valid YAML
+    wf_path = REPO_ROOT / ".github" / "workflows" / "pages.yml"
+    wf_data = yaml.safe_load(wf_path.read_text(encoding="utf-8"))
+    on_block = wf_data.get("on", wf_data.get(True))
+    push_paths = on_block["push"]["paths"]
+    assert "literature/paper_authors.jsonl" in push_paths
+    assert "literature/authors.jsonl" in push_paths
+    assert "literature/institutions.jsonl" in push_paths

@@ -33,6 +33,7 @@ DEFAULT_GAME_TEMPLATE = REPO_ROOT / "site" / "game.html"
 DEFAULT_GRAPH_TEMPLATE = REPO_ROOT / "site" / "graph.html"
 DEFAULT_CHAT_TEMPLATE = REPO_ROOT / "site" / "chat.html"
 DEFAULT_CITY_TEMPLATE = REPO_ROOT / "site" / "city.html"
+DEFAULT_AUTHORS_TEMPLATE = REPO_ROOT / "site" / "authors.html"
 DEFAULT_ASSETS = REPO_ROOT / "site" / "assets"
 DEFAULT_OUTPUT = REPO_ROOT / "_site"
 DEFAULT_REPO = "gwaybio/nf1-swarm"
@@ -2833,6 +2834,686 @@ def collect_city_graph_data(
     return city_graph
 
 
+def collect_authors_explorer_data(
+    source_root: Path,
+    repo_url: str,
+    *,
+    max_authors: int = 240,
+    max_edges: int = 1200,
+) -> dict[str, object]:
+    """Build deterministic NF1 Authorship Observatory payload from OpenAlex/ORCID + claims + assertions."""
+    boroughs_out = [
+        {
+            "id": str(b["id"]),
+            "label": str(b["label"]),
+            "icon": str(b["icon"]),
+            "color": str(b["color"]),
+        }
+        for b in CITY_BOROUGHS
+    ]
+    verdict_order = ("established", "supported", "conflicting", "refuted", "insufficient")
+
+    empty_payload: dict[str, object] = {
+        "meta": {
+            "total_authors": 0,
+            "total_papers_matched": 0,
+            "total_institutions": 0,
+            "total_countries": 0,
+            "orcid_pct": 0.0,
+            "top_authors_exported": 0,
+        },
+        "boroughs": boroughs_out,
+        "authors": [],
+        "coauthor_edges": [],
+        "assertion_independence": [],
+        "geo": {
+            "countries": [],
+            "country_links": [],
+            "top_institutions": [],
+        },
+        "generations": {
+            "mentorship_arcs": [],
+            "rising_first_authors": [],
+        },
+        "trends": {
+            "team_size_by_year": [],
+            "independence_by_verdict": [
+                {"verdict": v, "count": 0, "mean_papers": 0.0, "mean_lab_clusters": 0.0}
+                for v in verdict_order
+            ],
+        },
+    }
+
+    paper_authors_path = source_root / "literature" / "paper_authors.jsonl"
+    authors_path = source_root / "literature" / "authors.jsonl"
+    institutions_path = source_root / "literature" / "institutions.jsonl"
+    if not (paper_authors_path.is_file() and authors_path.is_file()):
+        return empty_payload
+
+    # 1. Load institutions directory
+    institutions_by_id: dict[str, dict[str, str]] = {}
+    if institutions_path.is_file():
+        try:
+            with institutions_path.open(encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except Exception:
+                        continue
+                    if not isinstance(rec, dict):
+                        continue
+                    iid = str(rec.get("id") or "").strip()
+                    iname = str(rec.get("name") or "").strip()
+                    icountry = str(rec.get("country") or "").strip().upper()
+                    if iid and iname:
+                        institutions_by_id[iid] = {
+                            "id": iid,
+                            "name": iname,
+                            "country": icountry,
+                        }
+        except Exception:
+            pass
+
+    # 2. Load authors directory (respecting opt_out)
+    authors_by_id: dict[str, dict[str, object]] = {}
+    try:
+        with authors_path.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except Exception:
+                    continue
+                if not isinstance(rec, dict) or rec.get("opt_out"):
+                    continue
+                aid = str(rec.get("author_id") or "").strip()
+                name = str(rec.get("display_name") or "").strip()
+                if not (aid and name):
+                    continue
+                orcid = str(rec.get("orcid") or "").strip()
+                if not orcid and aid.startswith("ORCID:"):
+                    orcid = aid[6:].strip()
+                orcid_url = f"https://orcid.org/{orcid}" if orcid else ""
+                affs = [
+                    str(x).strip()
+                    for x in (rec.get("affiliation_ids") or [])
+                    if isinstance(x, str) and x.strip()
+                ]
+                authors_by_id[aid] = {
+                    "id": aid,
+                    "name": name,
+                    "orcid_url": orcid_url,
+                    "affiliation_ids": affs,
+                }
+    except Exception:
+        return empty_payload
+
+    # 3. Load paper_authors.jsonl and accumulate per-author, per-institution, per-country, and yearly team-size stats
+    pmid_to_authors: dict[str, list[str]] = {}
+    author_papers: dict[str, set[str]] = defaultdict(set)
+    author_first_papers: dict[str, set[str]] = defaultdict(set)
+    author_last_papers: dict[str, set[str]] = defaultdict(set)
+    author_recent_first_papers: dict[str, set[str]] = defaultdict(set)
+    author_years: dict[str, list[int]] = defaultdict(list)
+    author_first_years: dict[str, list[int]] = defaultdict(list)
+    author_last_years: dict[str, list[int]] = defaultdict(list)
+    author_inst_counts: dict[str, Counter[str]] = defaultdict(Counter)
+
+    country_papers: dict[str, set[str]] = defaultdict(set)
+    country_authors: dict[str, set[str]] = defaultdict(set)
+    country_insts: dict[str, set[str]] = defaultdict(set)
+    country_decade_papers: dict[str, dict[str, set[str]]] = defaultdict(
+        lambda: {"1990s": set(), "2000s": set(), "2010s": set(), "2020s": set()}
+    )
+    country_pair_counts: Counter[tuple[str, str]] = Counter()
+
+    inst_papers: dict[str, set[str]] = defaultdict(set)
+    inst_authors: dict[str, set[str]] = defaultdict(set)
+    team_sizes_by_year: dict[int, list[int]] = defaultdict(list)
+
+    try:
+        with paper_authors_path.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except Exception:
+                    continue
+                if not isinstance(rec, dict):
+                    continue
+                pmid = str(rec.get("pmid") or "").replace("PMID:", "").strip()
+                if not pmid:
+                    continue
+                raw_year = rec.get("year")
+                year = int(raw_year) if isinstance(raw_year, int) else (int(raw_year) if isinstance(raw_year, str) and raw_year.isdigit() else 0)
+                raw_authors = rec.get("authors")
+                if not isinstance(raw_authors, list) or not raw_authors:
+                    continue
+
+                seen_aids: set[str] = set()
+                paper_aids: list[str] = []
+                paper_countries: set[str] = set()
+
+                for entry in raw_authors:
+                    if not isinstance(entry, dict):
+                        continue
+                    aid = str(entry.get("author_id") or "").strip()
+                    if not aid or aid not in authors_by_id:
+                        continue
+                    if aid not in seen_aids:
+                        seen_aids.add(aid)
+                        paper_aids.append(aid)
+
+                    pos = str(entry.get("position") or "").strip().lower()
+                    author_papers[aid].add(pmid)
+                    if year > 0:
+                        author_years[aid].append(year)
+                    if pos == "first":
+                        author_first_papers[aid].add(pmid)
+                        if year > 0:
+                            author_first_years[aid].append(year)
+                        if year >= 2020:
+                            author_recent_first_papers[aid].add(pmid)
+                    elif pos == "last":
+                        author_last_papers[aid].add(pmid)
+                        if year > 0:
+                            author_last_years[aid].append(year)
+
+                    raw_iids = entry.get("institution_ids") or []
+                    if isinstance(raw_iids, list):
+                        for iid in raw_iids:
+                            iid_s = str(iid).strip()
+                            if not iid_s or iid_s not in institutions_by_id:
+                                continue
+                            author_inst_counts[aid][iid_s] += 1
+                            inst_papers[iid_s].add(pmid)
+                            inst_authors[iid_s].add(aid)
+                            cc = institutions_by_id[iid_s]["country"]
+                            if cc:
+                                paper_countries.add(cc)
+                                country_papers[cc].add(pmid)
+                                country_authors[cc].add(aid)
+                                country_insts[cc].add(iid_s)
+
+                if not paper_aids:
+                    continue
+                pmid_to_authors[pmid] = paper_aids
+                if 1980 <= year <= 2026:
+                    team_sizes_by_year[year].append(len(paper_aids))
+
+                if paper_countries:
+                    decade_key = ""
+                    if 1990 <= year <= 1999:
+                        decade_key = "1990s"
+                    elif 2000 <= year <= 2009:
+                        decade_key = "2000s"
+                    elif 2010 <= year <= 2019:
+                        decade_key = "2010s"
+                    elif 2020 <= year <= 2029:
+                        decade_key = "2020s"
+                    if decade_key:
+                        for cc in paper_countries:
+                            country_decade_papers[cc][decade_key].add(pmid)
+                    if len(paper_countries) >= 2:
+                        sorted_cc = sorted(paper_countries)
+                        for idx_a in range(len(sorted_cc)):
+                            for idx_b in range(idx_a + 1, len(sorted_cc)):
+                                country_pair_counts[(sorted_cc[idx_a], sorted_cc[idx_b])] += 1
+    except Exception:
+        return empty_payload
+
+    if not pmid_to_authors:
+        return empty_payload
+
+    # 4. Load entity names + accepted claims joined by PMID
+    entity_names: dict[str, str] = {}
+    names_csv = source_root / "knowledge-graph" / "seeds" / "entity_names.csv"
+    if names_csv.is_file():
+        try:
+            with names_csv.open(newline="", encoding="utf-8") as fh:
+                for row in csv.DictReader(fh):
+                    cid = (row.get("id") or row.get("curie") or row.get("entity_id") or "").strip()
+                    nm = (row.get("name") or row.get("label") or "").strip()
+                    if cid and nm:
+                        entity_names[cid] = nm
+        except Exception:
+            pass
+    entity_names.update(CORE_ENTITY_LABELS)
+
+    claim_to_pmid: dict[str, str] = {}
+    pmid_claim_counts: Counter[str] = Counter()
+    pmid_claim_types: dict[str, Counter[str]] = defaultdict(Counter)
+    pmid_entities: dict[str, Counter[str]] = defaultdict(Counter)
+    global_type_counts: Counter[str] = Counter()
+
+    accepted_dir = source_root / "claims" / "accepted"
+    if accepted_dir.is_dir():
+        for fpath in sorted(accepted_dir.glob("C*.json")):
+            try:
+                data = json.loads(fpath.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(data, dict):
+                continue
+            cid = str(data.get("claim_id") or data.get("id") or fpath.stem).strip()
+            pmid = str(data.get("source_pmid") or "").replace("PMID:", "").strip()
+            if pmid:
+                claim_to_pmid[cid] = pmid
+            claim_type = str(data.get("claim_type") or "").strip()
+            if claim_type in _CITY_BOROUGH_BY_ID:
+                global_type_counts[claim_type] += 1
+            if not pmid or pmid not in pmid_to_authors:
+                continue
+            pmid_claim_counts[pmid] += 1
+            if claim_type in _CITY_BOROUGH_BY_ID:
+                pmid_claim_types[pmid][claim_type] += 1
+            st = data.get("semantic_triple")
+            if isinstance(st, dict):
+                s_id = str(st.get("subject_id") or st.get("subject") or "").strip()
+                o_id = str(st.get("object_id") or st.get("object") or "").strip()
+                s_nm = entity_names.get(s_id) or str(st.get("subject") or "").strip()
+                o_nm = entity_names.get(o_id) or str(st.get("object") or "").strip()
+                if s_nm:
+                    pmid_entities[pmid][s_nm] += 1
+                if o_nm:
+                    pmid_entities[pmid][o_nm] += 1
+
+    # Roll up claims, claim_types, and entities onto each author
+    author_claims: Counter[str] = Counter()
+    author_ct_counts: dict[str, Counter[str]] = defaultdict(Counter)
+    author_entities: dict[str, Counter[str]] = defaultdict(Counter)
+    for pmid, c_cnt in pmid_claim_counts.items():
+        aids = pmid_to_authors.get(pmid, ())
+        cts = pmid_claim_types.get(pmid)
+        ents = pmid_entities.get(pmid)
+        for aid in aids:
+            author_claims[aid] += c_cnt
+            if cts:
+                author_ct_counts[aid].update(cts)
+            if ents:
+                author_entities[aid].update(ents)
+
+    # 5. Load curated Assertions and compute Lab Independence (connected components of papers sharing >=1 author)
+    author_assertions: dict[str, dict[str, dict[str, str]]] = defaultdict(dict)
+    assertion_independence: list[dict[str, object]] = []
+    verdict_stats_acc: dict[str, list[tuple[int, int]]] = {v: [] for v in verdict_order}
+
+    acc_root = source_root / "assertions" / "accepted"
+    if acc_root.is_dir():
+        for verdict in verdict_order:
+            vdir = acc_root / verdict
+            if not vdir.is_dir():
+                continue
+            for fpath in sorted(vdir.glob("A*.json")):
+                try:
+                    data = json.loads(fpath.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if not isinstance(data, dict):
+                    continue
+                a_id = str(data.get("assertion_id") or fpath.stem).strip()
+                question = _clean_sentence(str(data.get("question") or ""), 240)
+                studies = int(data.get("independent_study_count") or 0)
+                url = f"{repo_url}/blob/main/assertions/accepted/{verdict}/{fpath.name}"
+                arg = data.get("argument") or []
+
+                matched_pmids_set: set[str] = set()
+                for item in arg:
+                    if not isinstance(item, dict):
+                        continue
+                    c_id = str(item.get("claim_id") or "").strip()
+                    pm = claim_to_pmid.get(c_id)
+                    if pm and pm in pmid_to_authors:
+                        matched_pmids_set.add(pm)
+
+                if not matched_pmids_set:
+                    continue
+
+                matched_pmids = sorted(matched_pmids_set)
+                # Build author -> list of paper indices for connected components
+                auth_to_pidx: dict[str, list[int]] = defaultdict(list)
+                auth_paper_counts: Counter[str] = Counter()
+                for idx_p, pm in enumerate(matched_pmids):
+                    for aid in pmid_to_authors.get(pm, ()):
+                        auth_to_pidx[aid].append(idx_p)
+                        auth_paper_counts[aid] += 1
+                        author_assertions[aid][a_id] = {"id": a_id, "verdict": verdict, "url": url}
+
+                # Union-Find over matched_pmids
+                parent = list(range(len(matched_pmids)))
+
+                def _find(x: int) -> int:
+                    while parent[x] != x:
+                        parent[x] = parent[parent[x]]
+                        x = parent[x]
+                    return x
+
+                def _union(x: int, y: int) -> None:
+                    rx, ry = _find(x), _find(y)
+                    if rx != ry:
+                        parent[ry] = rx
+
+                for pidxs in auth_to_pidx.values():
+                    if len(pidxs) >= 2:
+                        first_idx = pidxs[0]
+                        for other_idx in pidxs[1:]:
+                            _union(first_idx, other_idx)
+
+                comp_sizes_counter: Counter[int] = Counter(_find(i) for i in range(len(matched_pmids)))
+                cluster_sizes = sorted(comp_sizes_counter.values(), reverse=True)
+                independent_lab_clusters = len(cluster_sizes)
+
+                top_a_list = []
+                for aid, pcnt in sorted(
+                    auth_paper_counts.items(),
+                    key=lambda kv: (-kv[1], str(authors_by_id[kv[0]]["name"]), kv[0]),
+                )[:5]:
+                    ainfo = authors_by_id[aid]
+                    top_a_list.append(
+                        {
+                            "name": str(ainfo["name"]),
+                            "orcid_url": str(ainfo["orcid_url"]),
+                            "papers": int(pcnt),
+                        }
+                    )
+
+                verdict_stats_acc[verdict].append((len(matched_pmids), independent_lab_clusters))
+                assertion_independence.append(
+                    {
+                        "id": a_id,
+                        "verdict": verdict,
+                        "question": question,
+                        "url": url,
+                        "studies": studies,
+                        "paper_count": len(matched_pmids),
+                        "independent_lab_clusters": independent_lab_clusters,
+                        "top_authors": top_a_list,
+                        "cluster_sizes": cluster_sizes,
+                    }
+                )
+
+    assertion_independence.sort(key=lambda r: (-int(r["studies"]), -int(r["paper_count"]), str(r["id"])))
+
+    # Helper to resolve primary institution for an author
+    def _primary_institution(aid: str) -> dict[str, str]:
+        icounts = author_inst_counts.get(aid)
+        if icounts:
+            best_iid = sorted(icounts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+            inst = institutions_by_id.get(best_iid)
+            if inst:
+                return {"name": inst["name"], "country": inst["country"], "ror": inst["id"]}
+        for iid in authors_by_id[aid]["affiliation_ids"]:
+            inst = institutions_by_id.get(str(iid))
+            if inst:
+                return {"name": inst["name"], "country": inst["country"], "ror": inst["id"]}
+        return {"name": "", "country": "", "ror": ""}
+
+    global_type_total = max(sum(global_type_counts.values()), 1)
+
+    def _author_borough(aid: str) -> str:
+        return _enriched_borough(
+            author_ct_counts.get(aid, Counter()),
+            global_type_counts,
+            global_type_total,
+            fallback="clinical_outcome",
+        )
+
+    # 6. Rank top max_authors scientists
+    active_author_ids = list(author_papers.keys())
+    ranked_author_ids = sorted(
+        active_author_ids,
+        key=lambda aid: (
+            -len(author_papers[aid]),
+            -len(author_assertions.get(aid, ())),
+            -int(author_claims.get(aid, 0)),
+            str(authors_by_id[aid]["name"]),
+            aid,
+        ),
+    )
+    exported_ids = ranked_author_ids[:max_authors]
+    exported_set = set(exported_ids)
+
+    verdict_priority = {v: idx for idx, v in enumerate(verdict_order)}
+    authors_out: list[dict[str, object]] = []
+    for aid in exported_ids:
+        ainfo = authors_by_id[aid]
+        yrs = author_years.get(aid, [])
+        f_yrs = author_first_years.get(aid, [])
+        l_yrs = author_last_years.get(aid, [])
+        cts = author_ct_counts.get(aid, Counter())
+        b_span = sum(1 for ct, cnt in cts.items() if ct in _CITY_BOROUGH_BY_ID and cnt >= 2)
+        top_ents = [
+            nm
+            for nm, _ in sorted(author_entities.get(aid, Counter()).items(), key=lambda kv: (-kv[1], kv[0]))[:5]
+        ]
+        linked_a = sorted(
+            author_assertions.get(aid, {}).values(),
+            key=lambda a: (verdict_priority.get(a["verdict"], 9), a["id"]),
+        )[:5]
+        authors_out.append(
+            {
+                "id": aid,
+                "name": str(ainfo["name"]),
+                "orcid_url": str(ainfo["orcid_url"]),
+                "papers": len(author_papers[aid]),
+                "first_papers": len(author_first_papers.get(aid, ())),
+                "last_papers": len(author_last_papers.get(aid, ())),
+                "claims": int(author_claims.get(aid, 0)),
+                "assertions_count": len(author_assertions.get(aid, ())),
+                "borough": _author_borough(aid),
+                "borough_span": b_span,
+                "first_year": min(yrs) if yrs else None,
+                "last_year": max(yrs) if yrs else None,
+                "first_author_first_year": min(f_yrs) if f_yrs else None,
+                "last_author_first_year": min(l_yrs) if l_yrs else None,
+                "institution": _primary_institution(aid),
+                "top_entities": top_ents,
+                "top_assertions": linked_a,
+            }
+        )
+
+    # 7. Co-authorship edges among exported authors
+    coauthor_counts: Counter[tuple[str, str]] = Counter()
+    for aids in pmid_to_authors.values():
+        sub = sorted(aid for aid in aids if aid in exported_set)
+        if len(sub) < 2:
+            continue
+        for i in range(len(sub)):
+            u = sub[i]
+            for j in range(i + 1, len(sub)):
+                coauthor_counts[(u, sub[j])] += 1
+
+    coauthor_edges = [
+        {"source": u, "target": v, "weight": int(w)}
+        for (u, v), w in sorted(coauthor_counts.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1]))[:max_edges]
+    ]
+
+    # 8. Global Research Map (countries, country_links, top_institutions)
+    countries_out = []
+    for cc in sorted(country_papers.keys(), key=lambda c: (-len(country_papers[c]), -len(country_authors[c]), c))[:60]:
+        dec_map = country_decade_papers[cc]
+        countries_out.append(
+            {
+                "code": cc,
+                "papers": len(country_papers[cc]),
+                "authors": len(country_authors[cc]),
+                "institutions": len(country_insts[cc]),
+                "by_decade": {
+                    "1990s": len(dec_map["1990s"]),
+                    "2000s": len(dec_map["2000s"]),
+                    "2010s": len(dec_map["2010s"]),
+                    "2020s": len(dec_map["2020s"]),
+                },
+            }
+        )
+
+    country_links_out = [
+        {"source": u, "target": v, "weight": int(w)}
+        for (u, v), w in sorted(country_pair_counts.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1]))[:120]
+    ]
+
+    top_institutions_out = []
+    for iid in sorted(inst_papers.keys(), key=lambda k: (-len(inst_papers[k]), -len(inst_authors[k]), k))[:40]:
+        inst = institutions_by_id[iid]
+        top_institutions_out.append(
+            {
+                "id": iid,
+                "name": inst["name"],
+                "country": inst["country"],
+                "papers": len(inst_papers[iid]),
+                "authors": len(inst_authors[iid]),
+            }
+        )
+
+    # 9. Generations: Mentorship Arcs (Trainees -> Senior PIs) & Rising First Authors
+    mentorship_candidates: list[dict[str, object]] = []
+    for aid in active_author_ids:
+        fp = len(author_first_papers.get(aid, ()))
+        lp = len(author_last_papers.get(aid, ()))
+        if fp < 2 or lp < 2:
+            continue
+        f_yrs = author_first_years.get(aid, [])
+        l_yrs = author_last_years.get(aid, [])
+        if not (f_yrs and l_yrs):
+            continue
+        fafy = min(f_yrs)
+        lafy = min(l_yrs)
+        if lafy <= fafy:
+            continue
+        yrs = author_years.get(aid, [])
+        ainfo = authors_by_id[aid]
+        mentorship_candidates.append(
+            {
+                "id": aid,
+                "name": str(ainfo["name"]),
+                "orcid_url": str(ainfo["orcid_url"]),
+                "borough": _author_borough(aid),
+                "first_year": min(yrs) if yrs else fafy,
+                "first_author_first_year": fafy,
+                "last_author_first_year": lafy,
+                "last_year": max(yrs) if yrs else lafy,
+                "first_papers": fp,
+                "last_papers": lp,
+                "papers": len(author_papers[aid]),
+                "institution": _primary_institution(aid),
+            }
+        )
+    mentorship_candidates.sort(
+        key=lambda r: (-int(r["papers"]), -int(r["last_papers"]), str(r["name"]), str(r["id"]))
+    )
+    mentorship_arcs = mentorship_candidates[:40]
+
+    rising_candidates: list[dict[str, object]] = []
+    for aid in active_author_ids:
+        rfp = len(author_recent_first_papers.get(aid, ()))
+        fp = len(author_first_papers.get(aid, ()))
+        if fp < 1:
+            continue
+        yrs = author_years.get(aid, [])
+        ainfo = authors_by_id[aid]
+        rising_candidates.append(
+            {
+                "id": aid,
+                "name": str(ainfo["name"]),
+                "orcid_url": str(ainfo["orcid_url"]),
+                "borough": _author_borough(aid),
+                "recent_first_papers": rfp,
+                "first_papers": fp,
+                "papers": len(author_papers[aid]),
+                "last_year": max(yrs) if yrs else None,
+                "institution": _primary_institution(aid),
+            }
+        )
+    rising_candidates.sort(
+        key=lambda r: (
+            -int(r["recent_first_papers"]),
+            -int(r["first_papers"]),
+            -int(r["papers"]),
+            str(r["name"]),
+            str(r["id"]),
+        )
+    )
+    rising_first_authors = rising_candidates[:40]
+
+    # 10. Trends: Team Size by Year (1980..2026) & Independence by Verdict
+    team_size_by_year: list[dict[str, object]] = []
+    for yr in sorted(team_sizes_by_year.keys()):
+        sizes = sorted(team_sizes_by_year[yr])
+        n_sz = len(sizes)
+        if n_sz == 0:
+            continue
+        mean_a = round(sum(sizes) / n_sz, 2)
+        if n_sz % 2 == 1:
+            med_a = float(sizes[n_sz // 2])
+        else:
+            med_a = round((sizes[n_sz // 2 - 1] + sizes[n_sz // 2]) / 2.0, 2)
+        team_size_by_year.append(
+            {
+                "year": yr,
+                "papers": n_sz,
+                "mean_authors": mean_a,
+                "median_authors": med_a,
+            }
+        )
+
+    independence_by_verdict: list[dict[str, object]] = []
+    for v in verdict_order:
+        pairs = verdict_stats_acc[v]
+        cnt = len(pairs)
+        if cnt == 0:
+            independence_by_verdict.append(
+                {"verdict": v, "count": 0, "mean_papers": 0.0, "mean_lab_clusters": 0.0}
+            )
+        else:
+            independence_by_verdict.append(
+                {
+                    "verdict": v,
+                    "count": cnt,
+                    "mean_papers": round(sum(p for p, _ in pairs) / cnt, 2),
+                    "mean_lab_clusters": round(sum(c for _, c in pairs) / cnt, 2),
+                }
+            )
+
+    orcid_matched = sum(1 for aid in active_author_ids if authors_by_id[aid]["orcid_url"])
+    total_active_authors = len(active_author_ids)
+    orcid_pct = round(100.0 * orcid_matched / total_active_authors, 1) if total_active_authors else 0.0
+
+    return {
+        "meta": {
+            "total_authors": total_active_authors,
+            "total_papers_matched": len(pmid_to_authors),
+            "total_institutions": len(inst_papers),
+            "total_countries": len(country_papers),
+            "orcid_pct": orcid_pct,
+            "top_authors_exported": len(authors_out),
+        },
+        "boroughs": boroughs_out,
+        "authors": authors_out,
+        "coauthor_edges": coauthor_edges,
+        "assertion_independence": assertion_independence,
+        "geo": {
+            "countries": countries_out,
+            "country_links": country_links_out,
+            "top_institutions": top_institutions_out,
+        },
+        "generations": {
+            "mentorship_arcs": mentorship_arcs,
+            "rising_first_authors": rising_first_authors,
+        },
+        "trends": {
+            "team_size_by_year": team_size_by_year,
+            "independence_by_verdict": independence_by_verdict,
+        },
+    }
+
+
 def build_site(
     *,
     readme_path: Path = DEFAULT_README,
@@ -2842,6 +3523,7 @@ def build_site(
     graph_template_path: Path | None = DEFAULT_GRAPH_TEMPLATE,
     chat_template_path: Path | None = DEFAULT_CHAT_TEMPLATE,
     city_template_path: Path | None = DEFAULT_CITY_TEMPLATE,
+    authors_template_path: Path | None = DEFAULT_AUTHORS_TEMPLATE,
     assets_dir: Path = DEFAULT_ASSETS,
     output_dir: Path = DEFAULT_OUTPUT,
     repo: str = DEFAULT_REPO,
@@ -2990,6 +3672,16 @@ def build_site(
             for placeholder, value in landing_replacements.items():
                 city_html = city_html.replace(placeholder, value)
             (output_dir / "city.html").write_text(city_html, encoding="utf-8")
+        if authors_template_path is not None and Path(authors_template_path).is_file():
+            authors_data = collect_authors_explorer_data(source_root, repo_url)
+            (output_dir / "authors_explorer.json").write_text(
+                json.dumps(authors_data, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
+            authors_html = Path(authors_template_path).read_text(encoding="utf-8")
+            for placeholder, value in landing_replacements.items():
+                authors_html = authors_html.replace(placeholder, value)
+            (output_dir / "authors.html").write_text(authors_html, encoding="utf-8")
     else:
         index_path.write_text(rendered_html, encoding="utf-8")
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
