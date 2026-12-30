@@ -3,7 +3,6 @@
 An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1) biology and clinical outcomes into an auditable, evidence-graded, traversable knowledge graph.
 
 [![Open-Access Corpus](https://img.shields.io/badge/Open--Access%20NF1%20Corpus-100%25%20Processed-2ee57b?style=for-the-badge)](literature/papers_by_access_stacked.png)
-[![Release Roadmap](https://img.shields.io/badge/Release-v1.0%20after%20full%20Assertion%20wave-58a6ff?style=for-the-badge)](#milestone-full-open-access-corpus-complete--road-to-v10)
 [![Explore 3D Graph](https://img.shields.io/badge/Explore-3D%20Knowledge%20Graph-a78bfa?style=for-the-badge)](https://gwaybio.github.io/nf1-swarm/graph.html)
 [![NF1 Block City](https://img.shields.io/badge/Overworld-NF1%20Block%20City%20%283D%2FVR%29-ffcf48?style=for-the-badge)](https://gwaybio.github.io/nf1-swarm/city.html)
 [![YouTube Shorts](https://img.shields.io/badge/Watch-YouTube%20Shorts-ff5252?style=for-the-badge)](https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q)
