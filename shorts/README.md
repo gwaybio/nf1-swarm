@@ -23,9 +23,20 @@ uv run python -B -m unittest discover -s shorts/validation -p 'test_*.py' -v
 uv run python shorts/manifest.py sync --write
 uv run python shorts/manifest.py next --limit 5
 
-# Request an on-demand custom icon/diagram from GPT-6.3 Astra
+# Request an on-demand custom icon/diagram from GPT-6.3 Astra (diagrams only)
 uv run python shorts/graphic_agent.py --brief "two bars comparing selumetinib vs placebo pain drop" --theme iris --out-png /tmp/icon.png
+
+# One-shot production pipeline: pre-flight guards -> Editorial Agent -> ElevenLabs -> video -> MP3 music -> Layer 1 validate.py
+uv run python shorts/produce.py path/to/spec.json --dest shorts/workspace/Playlists/E01/v4 --editorial
 ```
+
+## Agent Pipeline (`shorts/produce.py`)
+
+1. **Graude (scripting):** Reads accepted Assertions/Claims and drafts a 5-scene `spec.json` against `shorts/EDITORIAL_BRIEF.md`.
+2. **Editorial Agent (`shorts/editorial_review.py`):** Independent cross-model pre-render gate checking four viewer criteria — directly answers the question, delivers a real "so what" takeaway, warm/accessible lay tone with restrained numbers, and evidence faithfulness — before spending narration or render time.
+3. **Astra Graphics (`shorts/graphic_agent.py`, on demand):** Generates custom declarative vector figures on the NF1 Shorts dark palette when needed (diagrams only).
+4. **Deterministic build & Layer 1 (`shorts/produce.py`):** Pre-flight language/spoken/quote-number guards → voice-first ElevenLabs narration + timed captions → 1080×1920 30 fps video render → ducked local MP3 music mix → Layer 1 `shorts/validation/validate.py`.
+5. **PI review & private upload:** Watch/listen in gitignored `shorts/workspace/`, then upload privately via `shorts/private_upload.py`.
 
 ## Evidence-first drafts
 

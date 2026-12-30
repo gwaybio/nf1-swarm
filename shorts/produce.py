@@ -65,7 +65,7 @@ def build_cfg(spec: dict) -> dict:
     }
 
 
-def produce(spec_path: Path, dest: Path, *, jobs: int = 4, silent: bool = False, run_review: bool = False) -> Path:
+def produce(spec_path: Path, dest: Path, *, jobs: int = 4, silent: bool = False, run_editorial: bool = False, run_review: bool = False) -> Path:
     import cv2
     import numpy as np
 
@@ -78,6 +78,17 @@ def produce(spec_path: Path, dest: Path, *, jobs: int = 4, silent: bool = False,
     story.check_language(cfg["cuts"]["short"])
     story.check_spoken_budget(cfg["cuts"]["short"])
     story.check_quote_numbers(cfg, rev)
+
+    # 1b. Optional cross-model Editorial Agent gate (BEFORE ElevenLabs or video render!)
+    if run_editorial:
+        import editorial_review
+
+        ed = editorial_review.review_script(spec)
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / "editorial-review.json").write_text(json.dumps(ed, indent=2, ensure_ascii=False) + "\n")
+        if ed["decision"] != "approve":
+            raise ValueError(f"Editorial Agent requested revisions: {ed['summary']} | Edits: {ed['edits']}")
+        print(f"Editorial Agent APPROVED: {ed['summary']}", flush=True)
 
     dest.mkdir(parents=True, exist_ok=True)
     story.finish(cfg, plan, rev, dest)
@@ -153,9 +164,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dest", type=Path, required=True, help="Output episode version directory")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--silent", action="store_true")
-    parser.add_argument("--review", action="store_true", help="Run live Layer 2 Astra review after rendering")
+    parser.add_argument("--editorial", action="store_true", help="Run independent Editorial Agent before narration/rendering")
+    parser.add_argument("--review", action="store_true", help="Run live Layer 2 Astra quote review after rendering")
     args = parser.parse_args(argv)
-    out = produce(args.spec, args.dest, jobs=args.jobs, silent=args.silent, run_review=args.review)
+    out = produce(args.spec, args.dest, jobs=args.jobs, silent=args.silent, run_editorial=args.editorial, run_review=args.review)
     print(f"PRODUCED: {out}")
     return 0
 

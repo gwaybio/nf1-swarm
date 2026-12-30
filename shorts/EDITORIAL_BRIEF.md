@@ -10,7 +10,7 @@ If the answer needs missing synthesis, return a request naming the question, evi
 Provisional examples are for local review only, never publication.
 
 The renderer first speaks and captions the full question on its own, with the question visible in the header.
-Begin the first answer scene with the answer, without repeating the question, then develop one clear example and end with a specific implication supported by the source.
+Begin the first answer scene by directly answering the opening question (including explaining *why* if the question asks *why*, and grounding relative odds in plain terms), without repeating the question, then develop one clear example and end with a specific "so what" implication supported by the source.
 Pair general biology with a concrete NF1 finding in the narration: what changed, in whom or in which cells, and what researchers observed.
 When editing, ask whether another gene or condition could replace NF1 without changing the story; if so, look for a specific example in the accepted Claims, starting with the same paper.
 An NF1 label or diagram alone does not count; flag a missing example rather than inventing one.

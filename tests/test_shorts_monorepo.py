@@ -201,3 +201,33 @@ def test_story_jargon_guard_rejects_raw_pv_and_undefined_mpnst():
         story.check_language(cut)
     for fp in sorted((SHORTS / "stories").glob("*.json")):
         story.check_language(json.loads(fp.read_text()))
+
+
+def test_editorial_review_validation_and_claim_loading():
+    ed = _import_shorts("editorial_review")
+    claims = ed.load_cited_claims({"scenes": [{"support": ["C7359", "C18572"]}]})
+    assert "C7359" in claims and "C18572" in claims
+    assert claims["C18572"]["source_pmid"] == "PMID:42387549"
+
+    ok = ed.validate_editorial_result({
+        "decision": "approve",
+        "answers_question": True,
+        "has_so_what": True,
+        "warm_and_accessible": True,
+        "evidence_faithful": True,
+        "summary": "Clear answer and strong takeaway.",
+        "edits": [],
+    })
+    assert ok["decision"] == "approve"
+
+    # Inconsistent approve with a False criterion is downgraded to revise
+    downgraded = ed.validate_editorial_result({
+        "decision": "approve",
+        "answers_question": False,
+        "has_so_what": True,
+        "warm_and_accessible": True,
+        "evidence_faithful": True,
+        "summary": "Never answered why.",
+        "edits": ["Explain why in Scene 2."],
+    })
+    assert downgraded["decision"] == "revise"
