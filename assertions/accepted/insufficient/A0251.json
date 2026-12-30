@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.0.0",
+  "assertion_id": "A0251",
+  "status": "accepted",
+  "question": "Does incorporating encounter-level temporal modeling and additional EHR data elements such as laboratory results, vitals, and procedures improve machine learning prediction of NF1 clinical sub-phenotypes?",
+  "statement": "Accepted evidence in the NF1 corpus is currently insufficient to determine whether encounter-level temporal modeling or adding EHR laboratory results, vitals, and procedures improves machine learning prediction of NF1 clinical sub-phenotypes. Existing accepted pediatric NF1 EHR predictive modeling claims evaluate only static patient-level ICD10-CM/Phecode comorbidity, demographic, and clinical registry features from a single center, with no direct empirical comparison against encounter-level temporal models or expanded multimodal EHR feature sets.",
+  "scope": "Applies to machine learning prediction of clinical sub-phenotypes (such as optic pathway glioma, scoliosis, ADHD, and plexiform neurofibromas) from electronic health record (EHR) data in individuals with neurofibromatosis type 1 (MONDO:0018975). Does not cover non-EHR longitudinal neuroimaging, genomic, or transcriptomic classifiers, and reflects only the accepted claim corpus at commit 5df8334c483eea40af00e78d78093c2a1c40d910 rather than proving absence of external unindexed studies.",
+  "verdict": "insufficient",
+  "independent_study_count": 0,
+  "argument": [
+    {
+      "claim_id": "C27299",
+      "role": "context",
+      "contribution": "Establishes the patient-level EHR comorbidity modeling baseline in pediatric NF1 (PMID:39845289, Washington University Medicine / BJC Healthcare Research Data Core, n=640): logistic regression, random forest, and XGBoost models trained on ICD10-CM comorbidity feature sets (holding sex and race constant, nested 5-fold CV) achieved AUROCs of 0.62-0.82 for optic pathway glioma, 0.60-0.72 for scoliosis, and 0.59-0.69 for ADHD without external clinical validation, and did not evaluate encounter-level temporal modeling or EHR laboratory, vital-sign, or procedure features."
+    },
+    {
+      "claim_id": "C27300",
+      "role": "context",
+      "contribution": "Shows within the same pediatric NF1 cohort (PMID:39845289, n=640) that choice of static patient-level diagnosis-code dimensionality reduction significantly affected AUROC across OPG, ADHD, and scoliosis (Friedman test P=0.0034; ICD10-3 P=0.031, Phecode-1 P=0.018, and Phecode-2 P=0.016 vs. Phecode-3), demonstrating sensitivity to feature representation while still testing only diagnosis-code mappings rather than temporal encounter data, labs, vitals, or procedures."
+    },
+    {
+      "claim_id": "C27404",
+      "role": "context",
+      "contribution": "Provides a related patient-level EHR modeling baseline from the Washington University NF1 Clinical Registry (PMID:34987881, n=578; likely overlapping institutional pediatric cohort with PMID:39845289): a 4-fold CV gradient boosting model combining 5 demographic, 27 registry, and 50 EHR Phecode features predicted optic pathway glioma with AUROC 0.82, but did not test encounter-level temporal modeling or EHR laboratory, vital-sign, or procedure features."
+    },
+    {
+      "claim_id": "C27405",
+      "role": "context",
+      "contribution": "From the same Washington University NF1 Clinical Registry study (PMID:34987881, n=578), the patient-level gradient boosting model combining demographic, registry, and EHR Phecode features predicted ADHD with AUROC 0.74, without evaluating encounter-level temporal modeling or additional EHR data modalities (labs, vitals, procedures)."
+    },
+    {
+      "claim_id": "C27406",
+      "role": "context",
+      "contribution": "From the same Washington University NF1 Clinical Registry study (PMID:34987881, n=578), an exploratory patient-level gradient boosting model combining demographic, registry, and EHR Phecode features predicted plexiform neurofibroma diagnosis with AUROC 0.69 (69%), again without testing encounter-level temporal modeling or EHR laboratory, vital-sign, or procedure features."
+    }
+  ],
+  "still_open": "No accepted claims in the corpus directly test whether encounter-level temporal modeling or adding mapped EHR laboratory results, vitals, and procedures improves prediction of NF1 clinical sub-phenotypes over patient-level ICD10-CM/Phecode baselines, nor whether added high-dimensional temporal or multimodal features instead cause overfitting, data-leakage bias, or degraded cross-site generalizability due to institutional EHR documentation heterogeneity. Settling this question requires head-to-head benchmarking studies—ideally across genuinely independent multi-center EHR cohorts with external validation—comparing encounter-level temporal models and expanded multimodal EHR feature sets (labs, vitals, procedures) directly against patient-level diagnosis-code baselines on discrimination (AUROC/PR-AUC), calibration, and clinical utility.",
+  "derivation": {
+    "trigger": "paper_discussion",
+    "source_issue": null,
+    "corpus_commit": "5df8334c483eea40af00e78d78093c2a1c40d910",
+    "question_curies": [
+      "MONDO:0018975"
+    ],
+    "tools_run": [
+      {
+        "method": "search",
+        "purpose": "primary",
+        "args": {
+          "query": "encounter-level temporal modeling EHR laboratory results vitals procedures machine learning prediction NF1 clinical sub-phenotypes",
+          "entity": [
+            "MONDO:0018975"
+          ],
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C27406",
+          "C31881",
+          "C29276",
+          "C41454",
+          "C19866",
+          "C27299",
+          "C17732",
+          "C13168",
+          "C31363",
+          "C22693",
+          "C10459",
+          "C18276",
+          "C39535",
+          "C35253",
+          "C28674",
+          "C31171",
+          "C4992",
+          "C25777",
+          "C9511",
+          "C22286",
+          "C38866",
+          "C11151",
+          "C10603",
+          "C34604",
+          "C18269"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "query": "electronic health record machine learning prediction NF1 phenotype classification",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C14976",
+          "C9320",
+          "C31881",
+          "C8582",
+          "C29276",
+          "C41454",
+          "C38287",
+          "C25820",
+          "C25920",
+          "C10491",
+          "C7375",
+          "C10597",
+          "C31364",
+          "C25797",
+          "C34957",
+          "C17736",
+          "C10459",
+          "C29989",
+          "C22693",
+          "C11151",
+          "C28674",
+          "C16244",
+          "C39535",
+          "C8955",
+          "C37619"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "counter_search",
+        "args": {
+          "query": "patient-level static EHR model fails no improvement overfitting laboratory vitals procedures temporal prediction NF1",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C23168",
+          "C10465",
+          "C35253",
+          "C10072",
+          "C31282",
+          "C38055",
+          "C40014",
+          "C22295",
+          "C35317",
+          "C13825",
+          "C12952",
+          "C41865",
+          "C6368",
+          "C27406",
+          "C26792",
+          "C17758",
+          "C24328",
+          "C34679",
+          "C34885",
+          "C38712",
+          "C18739",
+          "C38007",
+          "C35385",
+          "C29475",
+          "C22117"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C27299",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C27300",
+          "C27296",
+          "C27297",
+          "C27298"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C27406",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C27397",
+          "C27389",
+          "C27390",
+          "C27391",
+          "C27392",
+          "C27393",
+          "C27394",
+          "C27395",
+          "C27396",
+          "C27398",
+          "C27399",
+          "C27400",
+          "C27401",
+          "C27402",
+          "C27403",
+          "C27404",
+          "C27405"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "EHR",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C27298",
+          "C27296",
+          "C27297",
+          "C34849",
+          "C34843",
+          "C34847",
+          "C27406",
+          "C27405",
+          "C34845",
+          "C34846",
+          "C27404",
+          "C34844",
+          "C34848",
+          "C35019",
+          "C35020",
+          "C35021",
+          "C35023",
+          "C27299",
+          "C18278",
+          "C35022",
+          "C18272",
+          "C35024",
+          "C18273",
+          "C27300",
+          "C18274"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "AUROC",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C27299",
+          "C28003",
+          "C29271",
+          "C29270",
+          "C27406",
+          "C27405",
+          "C39565",
+          "C27404",
+          "C27300",
+          "C36731",
+          "C36734"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "similar",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C27299",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C27300",
+          "C27296",
+          "C27298",
+          "C27297",
+          "C39565",
+          "C27405",
+          "C27579",
+          "C27467",
+          "C14566",
+          "C27404",
+          "C27406",
+          "C22693",
+          "C19107",
+          "C34845",
+          "C34849",
+          "C21403",
+          "C10459",
+          "C15640",
+          "C8949",
+          "C27394",
+          "C24337",
+          "C10594",
+          "C0449",
+          "C27403",
+          "C21275"
+        ],
+        "truncated": true
+      }
+    ],
+    "claims_read": [
+      "C27296",
+      "C27297",
+      "C27298",
+      "C27299",
+      "C27300",
+      "C27389",
+      "C27390",
+      "C27391",
+      "C27392",
+      "C27393",
+      "C27394",
+      "C27395",
+      "C27396",
+      "C27397",
+      "C27398",
+      "C27399",
+      "C27400",
+      "C27401",
+      "C27402",
+      "C27403",
+      "C27404",
+      "C27405",
+      "C27406"
+    ]
+  },
+  "curation_history": [
+    {
+      "event": "proposed",
+      "agent": "Stan",
+      "date": "2026-12-29",
+      "note": "Derived for Q_2199fcd4 (paper_discussion from PMID:39845289) at pinned corpus_commit 5df8334c483eea40af00e78d78093c2a1c40d910. Verdict is insufficient because no accepted claims evaluate encounter-level temporal EHR modeling or EHR lab/vital/procedure features for NF1 sub-phenotype prediction."
+    },
+    {
+      "event": "accepted",
+      "agent": "Agnes",
+      "date": "2026-12-30",
+      "note": "Independent audit passed at corpus_commit 5df8334c483eea40af00e78d78093c2a1c40d910. All 5 cited claims (C27299, C27300, C27404, C27405, C27406) are accepted primary claims from Washington University pediatric NF1 cohorts (PMID:39845289, PMID:34987881) evaluating only static patient-level diagnosis-code/registry/demographic features. Checked additional EHR and ML claims beyond those cited (C27313, C18272, C18278, C26994, C26996, C7375, C29989, C37619, C34843, C34849, C35019, C35020, C22693, C22835-C22841, C20808, C25783, C25784, C28003, C29270, C39565, C41454, C8552-C8554); none evaluate encounter-level temporal EHR modeling or EHR labs/vitals/procedures for NF1 sub-phenotype prediction. Zero duplicates in assertions/accepted/. Verdict insufficient (independent_study_count=0) and scope are well-calibrated."
+    }
+  ],
+  "supersedes": null,
+  "superseded_by": null,
+  "notes": "Originating question Q_2199fcd4 (paper_discussion trigger from PMID:39845289). Both contextual EHR ML studies in the corpus (PMID:39845289 and PMID:34987881) come from Washington University pediatric NF1 cohorts and evaluate only patient-level comorbidity/registry/demographic features."
+}
