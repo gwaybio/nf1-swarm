@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0.0",
+  "assertion_id": "A0401",
+  "status": "accepted",
+  "question": "Does combining extensive radiomics analyses with larger CT imaging datasets improve the diagnostic accuracy of machine-learning models for distinguishing head and neck MPNSTs from benign neurofibromas in NF1 patients?",
+  "statement": "Current accepted evidence is insufficient to determine whether combining extensive radiomics analyses with larger CT imaging datasets improves machine-learning diagnostic accuracy for distinguishing head and neck MPNSTs from benign neurofibromas in NF1 patients, because no study in the corpus evaluates CT-based radiomics or tests CT dataset scaling for this task. The sole head-and-neck CT machine-learning study (PMID:32850344) trained a convolutional neural network directly on raw contrast-enhanced CT slices from a small single-center cohort without radiomics feature extraction or patient-independent head-and-neck external validation, while MRI radiomics studies suggest that larger feature sets or additional sequences do not automatically improve classification accuracy and may increase sensitivity to scanner domain shift.",
+  "scope": "Applies to machine-learning models using CT imaging and radiomics features to differentiate malignant peripheral nerve sheath tumors (MPNSTs) from benign neurofibromas in the head and neck region of patients with neurofibromatosis type 1 (NF1). Does not apply to MRI-based radiomics or deep-learning classifiers evaluated across mixed or whole-body anatomical sites, PET/CT metabolic thresholds, or histopathologic/molecular diagnostics.",
+  "verdict": "insufficient",
+  "independent_study_count": 0,
+  "argument": [
+    {
+      "claim_id": "C31362",
+      "role": "context",
+      "contribution": "Establishes the sole CT machine-learning baseline for head and neck NF1 lesions (PMID:32850344): a Keras CNN trained on raw contrast-enhanced CT slices (133 benign plexiform neurofibroma slices from 50 patients and 33 MPNST slices from 6 patients) achieved 90.74% training and 88.89% validation accuracy without radiomics feature extraction, patient-level stratification, or dataset-size ablation."
+    },
+    {
+      "claim_id": "C31363",
+      "role": "qualifies",
+      "contribution": "Shows that the 100% test accuracy (20/20 slices: 9 benign plexiform neurofibroma, 11 MPNST) reported in PMID:32850344 came from different CT slices of the same NF1 head and neck patient cohort rather than an independent patient cohort, leaving baseline head-and-neck generalizability unestablished."
+    },
+    {
+      "claim_id": "C31364",
+      "role": "qualifies",
+      "contribution": "Demonstrates that the head-and-neck-trained CT CNN from PMID:32850344 dropped to 51.72% accuracy on an external hospital set of 29 MPNST CT slices from 8 NF1 patients across other body regions, illustrating limited out-of-distribution generalization from the small single-center CT dataset without testing whether radiomics or larger CT cohorts resolve it."
+    },
+    {
+      "claim_id": "C20073",
+      "role": "qualifies",
+      "contribution": "Provides indirect MRI radiomics evidence (PMID:38893158; 35 MPNSTs, 74 BPNSTs across heterogeneous scanners) cautioning against assuming that extensive radiomics feature sets improve discrimination: of 564 extracted radiomics features, only two T1-weighted MRI shape features (major axis length and maximum 2D diameter) remained statistically significant after Bonferroni correction."
+    },
+    {
+      "claim_id": "C20074",
+      "role": "qualifies",
+      "contribution": "Shows in the same heterogeneous multi-scanner MRI cohort (PMID:38893158) that adding more imaging sequences alongside T1-weighted MRI did not improve WORC radiomics classification over T1-weighted MRI alone (mean AUC 0.71), indicating that more extensive imaging inputs do not automatically yield higher diagnostic accuracy under real-world scanner heterogeneity."
+    },
+    {
+      "claim_id": "C20072",
+      "role": "context",
+      "contribution": "Shows in PMID:38893158 that combining T1-weighted MRI radiomics with clinical features achieved only modest discrimination (mean AUC 0.74 vs 0.71 imaging-only) across mixed-site PNSTs on MRI rather than CT."
+    },
+    {
+      "claim_id": "C20808",
+      "role": "context",
+      "contribution": "Shows that in a single-center NF1 cohort (PMID:35426432), a compact 5-feature GLCM texture radiomics signature on 3T T2-weighted SPAIR MRI achieved 94% sensitivity (16/17 MPNSTs) and 97% specificity (114/117 BPNSTs) in leave-one-patient-out cross-validation, demonstrating feasibility of texture radiomics on MRI (not CT) without testing extensive feature expansion or head-and-neck-specific CT performance."
+    },
+    {
+      "claim_id": "C20813",
+      "role": "context",
+      "contribution": "Shows in PMID:35426432 that the 5-feature MRI texture radiomics signature outperformed a tumor-size-only logistic regression model (ROC AUC 0.69) for distinguishing MPNSTs from BPNSTs in NF1, though this comparison is restricted to 3T MRI rather than CT."
+    },
+    {
+      "claim_id": "C20811",
+      "role": "qualifies",
+      "contribution": "Demonstrates an important diagnostic boundary even for MRI radiomics in NF1 (PMID:35426432): the 5-feature T2-weighted SPAIR MRI radiomics model did not reliably separate MPNSTs from premalignant atypical neurofibromas (ROC AUC 0.60, 48% sensitivity)."
+    },
+    {
+      "claim_id": "C22840",
+      "role": "context",
+      "contribution": "Shows in a separate mixed-site PNST cohort (PMID:34131749) that axial T1-gadolinium MRI radiomics alone achieved a held-out test ROC AUC of 0.773, providing MRI context rather than CT evidence."
+    },
+    {
+      "claim_id": "C41792",
+      "role": "qualifies",
+      "contribution": "Shows across four 3D U-Net neurofibroma segmentation pipelines on whole-body MRI of NF1 patients (PMID:41241992) that automated tumor detection F1 performance was lowest in the head and neck region compared with legs, chest, and abdomen, underscoring region-specific imaging difficulty in the head and neck."
+    },
+    {
+      "claim_id": "C41793",
+      "role": "qualifies",
+      "contribution": "Shows in PMID:41241992 that adding radiomics-based candidate classification to a 3D U-Net pipeline caused a statistically significant drop in per-scan DSC under 3T-to-1.5T MRI scanner domain shift, illustrating that radiomics filtering can reduce cross-scanner robustness unless validated across acquisition protocols."
+    },
+    {
+      "claim_id": "C29175",
+      "role": "context",
+      "contribution": "Shows in a multicenter whole-body T2-weighted MRI deep-learning study of NF1 patients (PMID:39863790) that incorporating surrounding normal organ and tissue labels improved YOLO-v5 diagnostic accuracy for MPNST (61.90% to 79.37%) and PNF (46.67% to 70%), illustrating an alternative MRI-based modeling strategy rather than CT radiomics."
+    }
+  ],
+  "still_open": "Whether extracting standardized CT radiomics features and training on larger, multicenter, patient-stratified CT cohorts actually improves head and neck MPNST versus benign neurofibroma classification in NF1 remains untested. Settling this question requires a head-to-head study on multicenter contrast-enhanced CT datasets of NF1 head and neck lesions (including benign plexiform neurofibromas, atypical neurofibromas/ANNUBPs, and pathologically confirmed MPNSTs) that compares raw-image CNNs against CT radiomics and hybrid radiomics-plus-clinical models across sample-size learning curves with strict patient-level splits and external multi-scanner validation.",
+  "derivation": {
+    "trigger": "paper_discussion",
+    "source_issue": null,
+    "corpus_commit": "5df8334c483eea40af00e78d78093c2a1c40d910",
+    "question_curies": [
+      "MONDO:0018975",
+      "MONDO:0017827",
+      "MONDO:0016755",
+      "MONDO:0003304",
+      "UBERON:0007811",
+      "OBI:0002986"
+    ],
+    "tools_run": [
+      {
+        "method": "search",
+        "purpose": "primary",
+        "args": {
+          "query": "radiomics CT machine learning MPNST benign neurofibroma head and neck diagnostic accuracy",
+          "entity": [
+            "MONDO:0018177",
+            "MONDO:0016755",
+            "MONDO:0018975"
+          ],
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C31885",
+          "C18628",
+          "C28153",
+          "C31362",
+          "C22262",
+          "C40918",
+          "C18689",
+          "C23244",
+          "C9875",
+          "C37435",
+          "C25308",
+          "C2865",
+          "C36782",
+          "C23270",
+          "C35931",
+          "C41677",
+          "C25920",
+          "C0559",
+          "C8021",
+          "C38685",
+          "C41792",
+          "C23179",
+          "C10373",
+          "C3927",
+          "C2543"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "counter_search",
+        "args": {
+          "query": "radiomics MRI PET MPNST neurofibroma overfitting small sample size limitation no improvement",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C0047",
+          "C21077",
+          "C26730",
+          "C41788",
+          "C0690",
+          "C20070",
+          "C21221",
+          "C36559",
+          "C31098",
+          "C16540",
+          "C36062",
+          "C23303",
+          "C35159",
+          "C26314",
+          "C28279",
+          "C20809",
+          "C6310",
+          "C10012",
+          "C29218",
+          "C5526",
+          "C23969",
+          "C29695",
+          "C28150",
+          "C27052",
+          "C33127"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "query": "radiomics",
+          "limit": 50
+        },
+        "returned_claim_ids": [
+          "C41788",
+          "C20074",
+          "C20809",
+          "C20810",
+          "C20813",
+          "C20808",
+          "C20073",
+          "C41793",
+          "C41787",
+          "C20811",
+          "C41790",
+          "C41791",
+          "C20072",
+          "C20815",
+          "C41792",
+          "C20814",
+          "C22840",
+          "C20071",
+          "C20812",
+          "C20075",
+          "C10011",
+          "C10012",
+          "C20070",
+          "C41789",
+          "C22836",
+          "C10013",
+          "C22835",
+          "C41794",
+          "C22837",
+          "C41786"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "query": "head and neck MPNST CT machine learning radiomics neurofibroma",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C31362",
+          "C22262",
+          "C41792",
+          "C24494",
+          "C38669",
+          "C20227",
+          "C27412",
+          "C39715",
+          "C21649",
+          "C21789",
+          "C24235",
+          "C38297",
+          "C31878",
+          "C39012",
+          "C38660",
+          "C20070",
+          "C38292",
+          "C26730",
+          "C21808",
+          "C37482",
+          "C18298",
+          "C39535",
+          "C22757",
+          "C3927",
+          "C37498"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C31362",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C31363",
+          "C31364"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "query": "computed tomography texture analysis classifier MPNST neurofibroma head neck",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C31362",
+          "C21649",
+          "C19194",
+          "C32173",
+          "C37437",
+          "C24235",
+          "C38297",
+          "C39004",
+          "C38172",
+          "C26692",
+          "C13934",
+          "C39715",
+          "C35394",
+          "C37061",
+          "C27979",
+          "C37498",
+          "C27785",
+          "C27412",
+          "C21108",
+          "C32419",
+          "C21811",
+          "C31971",
+          "C30362",
+          "C36949",
+          "C37419"
+        ],
+        "truncated": true
+      }
+    ],
+    "claims_read": [
+      "C20070",
+      "C20071",
+      "C20072",
+      "C20073",
+      "C20074",
+      "C20808",
+      "C20809",
+      "C20810",
+      "C20811",
+      "C20812",
+      "C20813",
+      "C20814",
+      "C20815",
+      "C22835",
+      "C22836",
+      "C22840",
+      "C29172",
+      "C29173",
+      "C29174",
+      "C29175",
+      "C29176",
+      "C31362",
+      "C31363",
+      "C31364",
+      "C41786",
+      "C41787",
+      "C41788",
+      "C41789",
+      "C41790",
+      "C41791",
+      "C41792",
+      "C41793",
+      "C41794"
+    ]
+  },
+  "curation_history": [
+    {
+      "event": "proposed",
+      "agent": "Stan",
+      "date": "2026-12-29",
+      "note": "Derived for Q_89bc4aa9 (paper_discussion from PMID:32850344) against corpus_commit 5df8334c483eea40af00e78d78093c2a1c40d910. Exhaustive radiomics and CT machine-learning retrieval confirmed zero accepted studies testing CT radiomics or CT dataset scaling for head and neck MPNST vs benign neurofibroma in NF1; MRI radiomics studies provide indirect qualifying context."
+    },
+    {
+      "event": "accepted",
+      "agent": "Agnes",
+      "date": "2026-12-30",
+      "note": "Independent audit confirmed all 13 cited claims are accepted primary claims (C31362-C31364 and C29175 already Archie-verified), no duplicate accepted assertions exist, and zero accepted studies evaluate CT radiomics or CT dataset scaling for head-and-neck MPNST vs benign neurofibroma in NF1 (verdict=insufficient, independent_study_count=0). Checked additional claims beyond those cited: C22835, C29173, C22262, C39722, C23299, C23300, C23303, C23304, C35388, C35391, C28005, C35156, C24494. Minor in-place hygiene fix: removed uncited prose reference to C22835 from C22840 contribution."
+    }
+  ],
+  "supersedes": null,
+  "superseded_by": null,
+  "notes": "Originating question Q_89bc4aa9 from PMID:32850344 discussion. Note that PMID:32850344 and PMID:39863790 both include cohorts from Shanghai Ninth People's Hospital; neither tests CT radiomics. [Agnes 2026-12-29] Minor hygiene fix: removed uncited prose reference to C22835 from C22840 contribution."
+}
