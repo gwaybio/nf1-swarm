@@ -247,20 +247,31 @@
       top: 10px;
       right: 10px;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 6px;
+      z-index: 10;
     }
     .mini-btn {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.03em;
       background: rgba(15, 23, 42, 0.9);
       color: var(--ink);
       border: 1px solid var(--border-hi);
       border-radius: 5px;
-      padding: 4px 9px;
+      padding: 5px 9px;
       cursor: pointer;
+      transition: all 0.14s;
     }
     .mini-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .mini-btn.active {
+      background: rgba(92, 225, 230, 0.18);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 10px rgba(92, 225, 230, 0.22);
+    }
     .canvas-hint {
       position: absolute;
       bottom: 10px;
@@ -295,10 +306,37 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
-      min-height: 620px;
+      height: 620px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+    .profile-assert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .profile-assert-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .profile-assert-item:hover { border-color: var(--border-hi); }
+    .profile-assert-q {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .profile-assert-stmt {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
     }
     .profile-name { font-size: 19px; font-weight: 800; color: var(--gold); line-height: 1.25; }
     .profile-inst { font-size: 12.5px; color: var(--muted); }
@@ -387,7 +425,8 @@
       gap: 10px;
     }
     .assert-card:hover { border-color: var(--border-hi); }
-    .assert-q { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.38; }
+    .assert-q { font-size: 11.5px; font-weight: 500; color: var(--muted); line-height: 1.35; }
+    .assert-stmt { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.45; }
     .cluster-bar {
       display: flex;
       height: 12px;
@@ -593,11 +632,14 @@
         <div class="canvas-wrap">
           <canvas id="networkCanvas"></canvas>
           <div class="canvas-tools">
+            <button id="btn3d" class="mini-btn active" type="button" title="3D Orbit mode">3D ORBIT</button>
+            <button id="btn2d" class="mini-btn" type="button" title="2D Flat mode">2D FLAT</button>
+            <button id="btnSpin" class="mini-btn active" type="button" title="Toggle 3D auto-spin">AUTO-SPIN: ON</button>
             <button id="zoomInBtn" class="mini-btn" type="button" title="Zoom in">+</button>
             <button id="zoomOutBtn" class="mini-btn" type="button" title="Zoom out">−</button>
-            <button id="resetViewBtn" class="mini-btn" type="button" title="Reset view">Reset</button>
+            <button id="resetViewBtn" class="mini-btn" type="button" title="Reset view">RESET VIEW</button>
           </div>
-          <div class="canvas-hint">Drag to pan · Scroll to zoom · Click any scientist node to inspect</div>
+          <div id="canvasHint" class="canvas-hint">Drag to orbit · Shift+drag to pan · Scroll to zoom · Click any scientist to inspect</div>
           <div id="netTooltip" class="net-tooltip"></div>
         </div>
         <aside id="profileCard" class="profile-card" aria-label="Scientist Profile">
@@ -609,7 +651,7 @@
     <!-- TAB 2: ASSERTION LAB INDEPENDENCE -->
     <section id="tab-independence" class="tab-panel">
       <div class="controls-row">
-        <input id="assertSearch" class="search-input" type="search" placeholder="Filter assertions by question, ID, or author..." aria-label="Filter assertions" />
+        <input id="assertSearch" class="search-input" type="search" placeholder="Filter assertions by statement, question, ID, or author..." aria-label="Filter assertions" />
         <select id="assertSort" class="select-input" aria-label="Sort assertions">
           <option value="clusters">Sort: Independent Lab Clusters ↓</option>
           <option value="papers">Sort: Supporting Papers ↓</option>
@@ -753,31 +795,42 @@
     });
 
     // =========================================================================
-    // TAB 1: FORCE-DIRECTED CO-AUTHORSHIP NETWORK (PURE HTML5 CANVAS)
+    // TAB 1: 3D ORBIT / 2D FLAT CO-AUTHORSHIP NETWORK (ZERO-CDN HTML5 CANVAS)
     // =========================================================================
     const netCanvas = document.getElementById("networkCanvas");
     const netCtx = netCanvas.getContext("2d");
     const netTooltip = document.getElementById("netTooltip");
+    const canvasHint = document.getElementById("canvasHint");
+    const btn3d = document.getElementById("btn3d");
+    const btn2d = document.getElementById("btn2d");
+    const btnSpin = document.getElementById("btnSpin");
     const netState = {
       ready: false,
+      mode: "3d",
+      autoSpin: true,
       nodes: [],
       edges: [],
       nodeById: {},
+      projected: [],
       selectedId: null,
       hoverId: null,
       boroughFilter: "all",
       bridgeOnly: false,
       query: "",
-      camX: 0,
-      camY: 0,
-      zoom: 1,
+      rotY: 0.45,
+      rotX: 0.22,
+      panX: 0,
+      panY: 0,
+      zoom: 1.15,
       dragging: false,
-      dragNode: null,
+      panMode: false,
       lastX: 0,
       lastY: 0,
       moved: 0,
       w: 800,
       h: 620,
+      dpr: 1,
+      rafStarted: false,
     };
 
     function resizeNetCanvas() {
@@ -785,34 +838,64 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       netState.w = Math.max(300, rect.width);
       netState.h = Math.max(360, rect.height);
+      netState.dpr = dpr;
       netCanvas.width = Math.round(netState.w * dpr);
       netCanvas.height = Math.round(netState.h * dpr);
       netCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function syncNetButtons() {
+      btn3d.classList.toggle("active", netState.mode === "3d");
+      btn2d.classList.toggle("active", netState.mode === "2d");
+      btnSpin.classList.toggle("active", netState.autoSpin && netState.mode === "3d");
+      btnSpin.textContent = "AUTO-SPIN: " + (netState.autoSpin ? "ON" : "OFF");
+      canvasHint.textContent = netState.mode === "3d"
+        ? "Drag to orbit · Shift+drag or right-drag to pan · Scroll to zoom · Click any scientist to inspect"
+        : "Drag to pan · Scroll to zoom · Click any scientist to inspect";
     }
 
     function initNetwork(data) {
       const authors = data.authors || [];
       const edges = data.coauthor_edges || [];
       const boroughs = data.boroughs || [];
+      const bCount = Math.max(boroughs.length, 1);
       const bIndex = {};
-      boroughs.forEach((b, i) => { bIndex[b.id] = i; });
+      const bCenters = [];
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      boroughs.forEach((b, i) => {
+        bIndex[b.id] = i;
+        // Distribute borough hubs cleanly across a 3D sphere
+        const y = 1 - ((i + 0.5) / bCount) * 2;
+        const radAtY = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = i * goldenAngle * 2.1;
+        bCenters.push({
+          x: Math.cos(theta) * radAtY * 135,
+          y: y * 135,
+          z: Math.sin(theta) * radAtY * 135,
+        });
+      });
 
-      // Deterministic initial layout seeded around 7 borough sectors
-      const nCount = authors.length;
+      // Deterministic 3D spherical/borough-clustered initial coordinates
       netState.nodes = authors.map((a, idx) => {
         const bi = bIndex[a.borough] ?? 0;
-        const baseAngle = (bi / Math.max(boroughs.length, 1)) * Math.PI * 2;
-        const spread = ((idx * 137.508) % 360) * (Math.PI / 180);
-        const r = 70 + Math.sqrt(idx + 1) * 18;
-        const x = Math.cos(baseAngle) * 110 + Math.cos(spread) * r * 0.65;
-        const y = Math.sin(baseAngle) * 110 + Math.sin(spread) * r * 0.65;
-        const rad = Math.max(4.5, Math.min(18, 3.8 + Math.sqrt(a.papers || 1) * 1.45));
+        const bc = bCenters[bi] || { x: 0, y: 0, z: 0 };
+        const t = ((idx + 1) * 0.61803398875) % 1;
+        const u = 1 - 2 * t;
+        const phi = idx * goldenAngle;
+        const sinPhi = Math.sqrt(Math.max(0, 1 - u * u));
+        const localR = 38 + Math.sqrt(idx + 1) * 9.5;
+        const x = bc.x + Math.cos(phi) * sinPhi * localR;
+        const y = bc.y + u * localR;
+        const z = bc.z + Math.sin(phi) * sinPhi * localR;
+        const rad = Math.max(3.8, Math.min(14, 3.2 + Math.sqrt(a.papers || 1) * 1.15));
         return {
           ...a,
           x,
           y,
+          z,
           vx: 0,
           vy: 0,
+          vz: 0,
           r: rad,
           color: (BOROUGH_MAP[a.borough] && BOROUGH_MAP[a.borough].color) || "#5ce1e6",
           isBridge: (a.borough_span || 0) >= 3,
@@ -828,57 +911,87 @@
           weight: e.weight || 1,
         }));
 
-      // Fast deterministic force relaxation (85 ticks)
+      // Deterministic 3D force relaxation (85 ticks) so communities separate cleanly in 3D space
       const nodes = netState.nodes;
       const eList = netState.edges;
       for (let iter = 0; iter < 85; iter++) {
-        const alpha = 0.25 * (1 - iter / 95);
+        const alpha = 0.24 * (1 - iter / 95);
         for (let i = 0; i < nodes.length; i++) {
           const a = nodes[i];
-          a.vx += -a.x * 0.004 * alpha;
-          a.vy += -a.y * 0.004 * alpha;
+          a.vx += -a.x * 0.0035 * alpha;
+          a.vy += -a.y * 0.0035 * alpha;
+          a.vz += -a.z * 0.0035 * alpha;
           for (let j = i + 1; j < nodes.length; j++) {
             const b = nodes[j];
             const dx = b.x - a.x;
             const dy = b.y - a.y;
-            const d2 = dx * dx + dy * dy + 16;
-            if (d2 > 28000) continue;
-            const f = (420 / d2) * alpha;
+            const dz = b.z - a.z;
+            const d2 = dx * dx + dy * dy + dz * dz + 24;
+            if (d2 > 42000) continue;
+            const f = (520 / d2) * alpha;
             const invD = 1 / Math.sqrt(d2);
             const fx = dx * invD * f;
             const fy = dy * invD * f;
+            const fz = dz * invD * f;
             a.vx -= fx;
             a.vy -= fy;
+            a.vz -= fz;
             b.vx += fx;
             b.vy += fy;
+            b.vz += fz;
           }
         }
         for (let k = 0; k < eList.length; k++) {
           const e = eList[k];
           const dx = e.target.x - e.source.x;
           const dy = e.target.y - e.source.y;
-          const d = Math.sqrt(dx * dx + dy * dy) || 1;
-          const ideal = Math.max(26, 84 - Math.min(e.weight, 15) * 3.5);
-          const pull = (d - ideal) * 0.012 * alpha * Math.min(1 + e.weight * 0.12, 2.8);
+          const dz = e.target.z - e.source.z;
+          const d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+          const ideal = Math.max(28, 92 - Math.min(e.weight, 15) * 3.8);
+          const pull = (d - ideal) * 0.011 * alpha * Math.min(1 + e.weight * 0.12, 2.6);
           const fx = (dx / d) * pull;
           const fy = (dy / d) * pull;
+          const fz = (dz / d) * pull;
           e.source.vx += fx;
           e.source.vy += fy;
+          e.source.vz += fz;
           e.target.vx -= fx;
           e.target.vy -= fy;
+          e.target.vz -= fz;
         }
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
           n.vx *= 0.82;
           n.vy *= 0.82;
+          n.vz *= 0.82;
           n.x += n.vx;
           n.y += n.vy;
+          n.z += n.vz;
+        }
+      }
+
+      // Normalize relaxed 3D coordinates into [-1, 1] sphere centered at origin (like site/graph.html)
+      if (nodes.length) {
+        let cx = 0, cy = 0, cz = 0;
+        for (const n of nodes) { cx += n.x; cy += n.y; cz += n.z; }
+        cx /= nodes.length; cy /= nodes.length; cz /= nodes.length;
+        let maxR = 1;
+        for (const n of nodes) {
+          n.x -= cx; n.y -= cy; n.z -= cz;
+          const dist = Math.hypot(n.x, n.y, n.z);
+          if (dist > maxR) maxR = dist;
+        }
+        for (const n of nodes) {
+          n.x /= maxR;
+          n.y /= maxR;
+          n.z /= maxR;
         }
       }
 
       // Fit camera
       resizeNetCanvas();
       resetNetCamera();
+      syncNetButtons();
 
       // Borough filter pills
       const pillsWrap = document.getElementById("boroughPills");
@@ -908,45 +1021,69 @@
             (n) => n.name.toLowerCase().includes(netState.query) || (n.institution && n.institution.name.toLowerCase().includes(netState.query))
           );
           if (match) {
-            netState.selectedId = match.id;
-            renderProfileCard(match);
+            focusScientistNode(match);
           }
         }
         drawNetwork();
       });
 
-      document.getElementById("zoomInBtn").addEventListener("click", () => { netState.zoom = Math.min(4.5, netState.zoom * 1.25); drawNetwork(); });
-      document.getElementById("zoomOutBtn").addEventListener("click", () => { netState.zoom = Math.max(0.3, netState.zoom / 1.25); drawNetwork(); });
-      document.getElementById("resetViewBtn").addEventListener("click", () => { resetNetCamera(); drawNetwork(); });
+      btn3d.addEventListener("click", () => {
+        netState.mode = "3d";
+        netState.panX = 0;
+        netState.panY = 0;
+        syncNetButtons();
+        drawNetwork();
+      });
+      btn2d.addEventListener("click", () => {
+        netState.mode = "2d";
+        netState.panX = 0;
+        netState.panY = 0;
+        syncNetButtons();
+        drawNetwork();
+      });
+      btnSpin.addEventListener("click", () => {
+        netState.autoSpin = !netState.autoSpin;
+        syncNetButtons();
+      });
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        netState.zoom = Math.min(3.8, netState.zoom * 1.2);
+        drawNetwork();
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        netState.zoom = Math.max(0.45, netState.zoom / 1.2);
+        drawNetwork();
+      });
+      document.getElementById("resetViewBtn").addEventListener("click", () => {
+        resetNetCamera();
+        drawNetwork();
+      });
 
-      // Pointer interactions
-      function screenToWorld(sx, sy) {
-        return {
-          x: (sx - netState.w / 2) / netState.zoom + netState.camX,
-          y: (sy - netState.h / 2) / netState.zoom + netState.camY,
-        };
-      }
+      // Depth-aware hit-test against projected nodes (front-most node wins)
       function hitNode(sx, sy) {
-        const pt = screenToWorld(sx, sy);
-        for (let i = netState.nodes.length - 1; i >= 0; i--) {
-          const n = netState.nodes[i];
-          const dx = pt.x - n.x;
-          const dy = pt.y - n.y;
-          const hitR = n.r + 4 / netState.zoom;
-          if (dx * dx + dy * dy <= hitR * hitR) return n;
+        let best = null;
+        let bestZ = -Infinity;
+        for (let i = 0; i < netState.projected.length; i++) {
+          const p = netState.projected[i];
+          const dx = sx - p.sx;
+          const dy = sy - p.sy;
+          const hitR = Math.max(p.r + 5, 10);
+          if (dx * dx + dy * dy <= hitR * hitR && p.z > bestZ) {
+            best = p.node;
+            bestZ = p.z;
+          }
         }
-        return null;
+        return best;
       }
+
+      netCanvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
       netCanvas.addEventListener("pointerdown", (e) => {
         const rect = netCanvas.getBoundingClientRect();
-        const sx = e.clientX - rect.left;
-        const sy = e.clientY - rect.top;
         netState.dragging = true;
+        netState.panMode = netState.mode === "2d" || e.shiftKey || e.button === 2;
         netState.moved = 0;
-        netState.lastX = sx;
-        netState.lastY = sy;
-        netState.dragNode = hitNode(sx, sy);
+        netState.lastX = e.clientX - rect.left;
+        netState.lastY = e.clientY - rect.top;
         netCanvas.setPointerCapture(e.pointerId);
       });
 
@@ -960,12 +1097,12 @@
           netState.moved += Math.hypot(dx, dy);
           netState.lastX = sx;
           netState.lastY = sy;
-          if (netState.dragNode) {
-            netState.dragNode.x += dx / netState.zoom;
-            netState.dragNode.y += dy / netState.zoom;
+          if (netState.panMode) {
+            netState.panX += dx;
+            netState.panY += dy;
           } else {
-            netState.camX -= dx / netState.zoom;
-            netState.camY -= dy / netState.zoom;
+            netState.rotY += dx * 0.007;
+            netState.rotX = Math.max(-1.4, Math.min(1.4, netState.rotX + dy * 0.007));
           }
           drawNetwork();
           return;
@@ -977,8 +1114,9 @@
           drawNetwork();
         }
         if (hit) {
+          netCanvas.style.cursor = "pointer";
           netTooltip.style.display = "block";
-          netTooltip.style.left = Math.min(netState.w - 240, sx + 14) + "px";
+          netTooltip.style.left = Math.min(netState.w - 255, sx + 14) + "px";
           netTooltip.style.top = Math.max(8, sy - 12) + "px";
           netTooltip.innerHTML =
             `<div style="font-weight:800;color:var(--gold);">${esc(hit.name)}</div>` +
@@ -986,6 +1124,7 @@
             `<div style="font-family:var(--mono);font-size:11px;margin-top:3px;">${hit.papers} papers · ${hit.claims} claims · ${hit.assertions_count} assertions</div>` +
             (hit.isBridge ? `<div style="font-family:var(--mono);font-size:10.5px;color:var(--gold);margin-top:2px;">🌉 Bridge Scientist (${hit.borough_span} boroughs)</div>` : "");
         } else {
+          netCanvas.style.cursor = "grab";
           netTooltip.style.display = "none";
         }
       });
@@ -1001,13 +1140,20 @@
           }
         }
         netState.dragging = false;
-        netState.dragNode = null;
+        netState.panMode = false;
+      });
+
+      netCanvas.addEventListener("pointerleave", () => {
+        if (!netState.dragging) {
+          netTooltip.style.display = "none";
+          netState.hoverId = null;
+        }
       });
 
       netCanvas.addEventListener("wheel", (e) => {
         e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
-        netState.zoom = Math.max(0.28, Math.min(5, netState.zoom * factor));
+        const factor = e.deltaY < 0 ? 1.1 : 0.91;
+        netState.zoom = Math.max(0.45, Math.min(3.8, netState.zoom * factor));
         drawNetwork();
       }, { passive: false });
 
@@ -1017,22 +1163,36 @@
         renderProfileCard(netState.nodes[0]);
       }
       drawNetwork();
+      if (!netState.rafStarted) {
+        netState.rafStarted = true;
+        requestAnimationFrame(animateNetwork);
+      }
     }
 
     function resetNetCamera() {
-      if (!netState.nodes.length) return;
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      for (const n of netState.nodes) {
-        if (n.x < minX) minX = n.x;
-        if (n.x > maxX) maxX = n.x;
-        if (n.y < minY) minY = n.y;
-        if (n.y > maxY) maxY = n.y;
+      netState.rotY = 0.45;
+      netState.rotX = 0.22;
+      netState.panX = 0;
+      netState.panY = 0;
+      netState.zoom = 1.15;
+    }
+
+    function focusScientistNode(target) {
+      if (!target) return;
+      netState.selectedId = target.id;
+      if (netState.mode === "3d") {
+        netState.rotY = Math.atan2(target.x, target.z || 0.001);
+        netState.rotX = Math.max(-1.1, Math.min(1.1, -Math.asin(Math.max(-0.95, Math.min(0.95, target.y)))));
+        netState.panX = 0;
+        netState.panY = 0;
+      } else {
+        const scale = Math.min(netState.w, netState.h) * 0.42 * netState.zoom * 1.12;
+        netState.panX = -target.x * scale;
+        netState.panY = -target.y * scale;
       }
-      netState.camX = (minX + maxX) / 2;
-      netState.camY = (minY + maxY) / 2;
-      const spanX = Math.max(120, maxX - minX + 60);
-      const spanY = Math.max(120, maxY - minY + 60);
-      netState.zoom = Math.min(netState.w / spanX, netState.h / spanY) * 0.92;
+      netState.zoom = Math.max(netState.zoom, 1.35);
+      renderProfileCard(target);
+      drawNetwork();
     }
 
     function nodeMatchesFilter(n) {
@@ -1045,73 +1205,164 @@
       return true;
     }
 
+    function projectNetworkNodes() {
+      const cx = netState.w / 2 + netState.panX;
+      const cy = netState.h / 2 + netState.panY;
+      const scale = Math.min(netState.w, netState.h) * 0.42 * netState.zoom;
+      const cosY = Math.cos(netState.rotY), sinY = Math.sin(netState.rotY);
+      const cosX = Math.cos(netState.rotX), sinX = Math.sin(netState.rotX);
+      const zoomScale = Math.min(netState.zoom, 1.75);
+
+      netState.projected = new Array(netState.nodes.length);
+      for (let i = 0; i < netState.nodes.length; i++) {
+        const n = netState.nodes[i];
+        if (netState.mode === "3d") {
+          const x1 = n.x * cosY - n.z * sinY;
+          const z1 = n.x * sinY + n.z * cosY;
+          const y2 = n.y * cosX - z1 * sinX;
+          const z2 = n.y * sinX + z1 * cosX;
+          const persp = 2.6 / (2.6 - z2 * 0.85);
+          const r = n.r * persp * Math.max(0.72, zoomScale * 0.85);
+          const entry = { node: n, sx: cx + x1 * scale * persp, sy: cy + y2 * scale * persp, z: z2, r, persp };
+          n._proj = entry;
+          netState.projected[i] = entry;
+        } else {
+          const r = n.r * Math.max(0.72, zoomScale * 0.85);
+          const entry = { node: n, sx: cx + n.x * scale * 1.12, sy: cy + n.y * scale * 1.12, z: 0, r, persp: 1 };
+          n._proj = entry;
+          netState.projected[i] = entry;
+        }
+      }
+    }
+
+    function animateNetwork() {
+      if (netState.ready && document.getElementById("tab-network").classList.contains("active")) {
+        if (netState.mode === "3d" && netState.autoSpin && !netState.dragging) {
+          netState.rotY += 0.0026;
+          drawNetwork();
+        }
+      }
+      requestAnimationFrame(animateNetwork);
+    }
+
     function drawNetwork() {
+      if (!netState.ready) return;
+      projectNetworkNodes();
       const ctx = netCtx;
-      ctx.clearRect(0, 0, netState.w, netState.h);
+      const W = netState.w;
+      const H = netState.h;
       ctx.save();
-      ctx.translate(netState.w / 2, netState.h / 2);
-      ctx.scale(netState.zoom, netState.zoom);
-      ctx.translate(-netState.camX, -netState.camY);
+      ctx.setTransform(netState.dpr, 0, 0, netState.dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle spatial grid (matches site/graph.html)
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
+      ctx.lineWidth = 1;
+      const step = 42;
+      ctx.beginPath();
+      for (let gx = ((netState.panX % step) + step) % step; gx < W; gx += step) {
+        ctx.moveTo(gx, 0); ctx.lineTo(gx, H);
+      }
+      for (let gy = ((netState.panY % step) + step) % step; gy < H; gy += step) {
+        ctx.moveTo(0, gy); ctx.lineTo(W, gy);
+      }
+      ctx.stroke();
 
       const activeId = netState.hoverId || netState.selectedId;
       const activeNeighbors = activeId ? (ADJ[activeId] || {}) : {};
 
       // Edges
-      for (const e of netState.edges) {
+      for (let i = 0; i < netState.edges.length; i++) {
+        const e = netState.edges[i];
+        const ps = e.source._proj;
+        const pt = e.target._proj;
+        if (!ps || !pt) continue;
         const sMatch = nodeMatchesFilter(e.source);
         const tMatch = nodeMatchesFilter(e.target);
         const isInc = activeId && (e.source.id === activeId || e.target.id === activeId);
         if (!sMatch && !tMatch && !isInc) continue;
+
         ctx.beginPath();
-        ctx.moveTo(e.source.x, e.source.y);
-        ctx.lineTo(e.target.x, e.target.y);
+        ctx.moveTo(ps.sx, ps.sy);
+        ctx.lineTo(pt.sx, pt.sy);
         if (isInc) {
-          ctx.strokeStyle = "rgba(92, 225, 230, 0.72)";
-          ctx.lineWidth = Math.min(3.4, 0.9 + Math.log2(e.weight + 1) * 0.8) / Math.sqrt(netState.zoom);
+          ctx.strokeStyle = "rgba(92, 225, 230, 0.78)";
+          ctx.lineWidth = Math.min(3.2, 1.0 + Math.log2(e.weight + 1) * 0.75);
         } else if (sMatch && tMatch) {
-          ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-          ctx.lineWidth = Math.min(2.0, 0.5 + e.weight * 0.12) / Math.sqrt(netState.zoom);
+          const depthAlpha = netState.mode === "3d"
+            ? Math.max(0.06, Math.min(0.26, 0.15 + ((ps.z + pt.z) * 0.5) * 0.08))
+            : 0.16;
+          ctx.strokeStyle = `rgba(148, 163, 184, ${depthAlpha.toFixed(2)})`;
+          ctx.lineWidth = Math.min(1.8, 0.55 + e.weight * 0.1);
         } else {
           ctx.strokeStyle = "rgba(148, 163, 184, 0.04)";
-          ctx.lineWidth = 0.5 / Math.sqrt(netState.zoom);
+          ctx.lineWidth = 0.5;
         }
         ctx.stroke();
       }
 
-      // Nodes
-      for (const n of netState.nodes) {
+      // Depth-sorted nodes (back-to-front painter's order)
+      const sorted = netState.projected.slice().sort((a, b) => a.z - b.z);
+      const labelsToDraw = [];
+
+      for (let i = 0; i < sorted.length; i++) {
+        const p = sorted[i];
+        const n = p.node;
         const matched = nodeMatchesFilter(n);
         const isSel = n.id === netState.selectedId;
         const isHov = n.id === netState.hoverId;
         const isNbr = Boolean(activeId && activeNeighbors[n.id]);
-        const alpha = matched || isSel || isHov || isNbr ? 1.0 : 0.14;
+        const isActive = matched || isSel || isHov || isNbr;
+        const depthFade = netState.mode === "3d" ? Math.max(0.45, Math.min(1.0, 0.76 + p.z * 0.30)) : 1.0;
+        const alpha = isActive ? depthFade : 0.12;
 
         ctx.globalAlpha = alpha;
-        if (netState.bridgeOnly && n.isBridge) {
+        if (isSel || isHov || (netState.bridgeOnly && n.isBridge)) {
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r + 4.5, 0, Math.PI * 2);
-          ctx.strokeStyle = "#ffcf48";
-          ctx.lineWidth = 2.0 / Math.sqrt(netState.zoom);
-          ctx.stroke();
-        }
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = n.color;
-        ctx.fill();
-        if (isSel || isHov) {
-          ctx.lineWidth = 2.6 / Math.sqrt(netState.zoom);
-          ctx.strokeStyle = "#ffffff";
+          ctx.arc(p.sx, p.sy, p.r + (isSel ? 5.5 : 4.0), 0, Math.PI * 2);
+          ctx.strokeStyle = (netState.bridgeOnly && n.isBridge && !isSel && !isHov) ? "#ffcf48" : n.color;
+          ctx.lineWidth = isSel ? 2.4 : 1.8;
           ctx.stroke();
         }
 
-        // Labels for top scientists, hovered, selected, or zoomed-in matched nodes
-        if (isSel || isHov || (matched && (n.papers >= 24 || netState.zoom >= 1.45))) {
-          ctx.font = `700 ${Math.max(9, 11 / Math.sqrt(netState.zoom))}px system-ui, sans-serif`;
-          ctx.fillStyle = isSel || isHov ? "#ffcf48" : "#e2e8f0";
-          ctx.textAlign = "center";
-          ctx.fillText(n.name, n.x, n.y - n.r - 4);
+        // 3D sphere shading
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.fill();
+
+        if (p.r >= 5 && isActive) {
+          ctx.beginPath();
+          ctx.arc(p.sx - p.r * 0.28, p.sy - p.r * 0.28, p.r * 0.32, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.32)";
+          ctx.fill();
+        }
+
+        ctx.lineWidth = (isSel || isHov) ? 2.2 : 0.8;
+        ctx.strokeStyle = (isSel || isHov) ? "#ffffff" : "#070c18";
+        ctx.stroke();
+
+        // Collect crisp labels to render in a top pass
+        if (isSel || isHov || (matched && (n.papers >= 24 || (netState.zoom >= 1.55 && p.z > -0.25)))) {
+          labelsToDraw.push({ p, n, isSel, isHov, alpha: (isSel || isHov) ? 1.0 : Math.min(0.95, alpha + 0.15) });
         }
       }
+
+      // Labels pass (depth-ordered, crisp over nodes/edges)
+      for (let i = 0; i < labelsToDraw.length; i++) {
+        const { p, n, isSel, isHov, alpha } = labelsToDraw[i];
+        ctx.globalAlpha = alpha;
+        ctx.font = `${(isSel || isHov) ? 800 : 600} ${(isSel || isHov) ? 12 : 11}px system-ui, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        const ty = p.sy - p.r - 4;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "rgba(8, 13, 26, 0.85)";
+        ctx.strokeText(n.name, p.sx, ty);
+        ctx.fillStyle = (isSel || isHov) ? "#ffcf48" : "#e2e8f0";
+        ctx.fillText(n.name, p.sx, ty);
+      }
+
       ctx.globalAlpha = 1;
       ctx.restore();
     }
@@ -1156,10 +1407,17 @@
       }
 
       if (a.top_assertions && a.top_assertions.length) {
-        html += `<div><div class="sec-hdr">🏛️ Linked Curated Assertions</div><div class="badge-row">` +
-          a.top_assertions.map((as) =>
-            `<a class="badge ${esc(as.verdict)}" href="${esc(as.url)}" target="_blank" rel="noopener noreferrer">${esc(as.id)} · ${esc(as.verdict)} ↗</a>`
-          ).join("") +
+        html += `<div><div class="sec-hdr">🏛️ Linked Curated Assertions</div><div class="profile-assert-list">` +
+          a.top_assertions.map((as) => `
+            <div class="profile-assert-item">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span class="badge ${esc(as.verdict)}">${esc(as.id)} · ${esc(as.verdict)}</span>
+                <a style="font-family:var(--mono);font-size:10.5px;" href="${esc(as.url)}" target="_blank" rel="noopener noreferrer">View ↗</a>
+              </div>
+              ${as.question ? `<div class="profile-assert-q">${esc(as.question)}</div>` : ""}
+              <div class="profile-assert-stmt">${esc(as.statement || as.question || "")}</div>
+            </div>
+          `).join("") +
           `</div></div>`;
       }
 
@@ -1176,12 +1434,7 @@
         btn.addEventListener("click", () => {
           const target = netState.nodeById[btn.dataset.jump];
           if (target) {
-            netState.selectedId = target.id;
-            netState.camX = target.x;
-            netState.camY = target.y;
-            netState.zoom = Math.max(netState.zoom, 1.35);
-            renderProfileCard(target);
-            drawNetwork();
+            focusScientistNode(target);
           }
         });
       });
@@ -1201,7 +1454,7 @@
       const filtered = list.filter((a) => {
         if (assertVerdictFilter !== "all" && a.verdict !== assertVerdictFilter) return false;
         if (q) {
-          const hay = `${a.id} ${a.question} ${(a.top_authors || []).map((x) => x.name).join(" ")}`.toLowerCase();
+          const hay = `${a.id} ${a.question} ${a.statement || ""} ${a.lay_statement || ""} ${(a.top_authors || []).map((x) => x.name).join(" ")}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1240,7 +1493,10 @@
               <span class="badge ${esc(a.verdict)}">${esc(a.id)} · ${esc(a.verdict)}</span>
               <a style="font-family:var(--mono);font-size:11.5px;" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">View Assertion ↗</a>
             </div>
-            <div class="assert-q">${esc(a.question)}</div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div class="assert-q">${esc(a.question)}</div>
+              <div class="assert-stmt">${esc(a.statement || a.question)}</div>
+            </div>
             <div>
               <div class="cluster-bar">${segs}</div>
               <div class="cluster-caption" style="margin-top:5px;">

@@ -648,9 +648,20 @@ def test_authors_explorer_easter_egg_generation_and_links(tmp_path: Path):
     assert len(adata["authors"]) >= 100
     assert len(adata["coauthor_edges"]) >= 100
     assert len(adata["assertion_independence"]) > 0
-    for row in adata["assertion_independence"][:20]:
+    for row in adata["assertion_independence"]:
         assert row["independent_lab_clusters"] >= 1
         assert row["paper_count"] >= row["independent_lab_clusters"]
+        assert isinstance(row.get("statement"), str) and row["statement"].strip()
+        assert isinstance(row.get("lay_statement"), str) and row["lay_statement"].strip()
+
+    linked_assertions_checked = 0
+    for author in adata["authors"]:
+        for asrt in author.get("top_assertions", []):
+            assert isinstance(asrt.get("statement"), str) and asrt["statement"].strip()
+            assert isinstance(asrt.get("lay_statement"), str) and asrt["lay_statement"].strip()
+            assert isinstance(asrt.get("question"), str) and asrt["question"].strip()
+            linked_assertions_checked += 1
+    assert linked_assertions_checked > 0
 
     assert len(adata["geo"]["countries"]) > 0
     assert len(adata["geo"]["top_institutions"]) > 0
@@ -664,6 +675,8 @@ def test_authors_explorer_easter_egg_generation_and_links(tmp_path: Path):
     assert "}}" not in authors_html
     assert "https://cdn." not in authors_html
     assert 'fetch("authors_explorer.json")' in authors_html
+    for control_label in ("3D ORBIT", "2D FLAT", "AUTO-SPIN", "RESET VIEW"):
+        assert control_label in authors_html
     for tab_label in (
         "Co-Authorship Network",
         "Assertion Lab Independence",

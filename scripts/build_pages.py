@@ -3160,6 +3160,8 @@ def collect_authors_explorer_data(
                     continue
                 a_id = str(data.get("assertion_id") or fpath.stem).strip()
                 question = _clean_sentence(str(data.get("question") or ""), 240)
+                statement = _clean_sentence(str(data.get("statement") or ""), 420)
+                lay_statement = to_lay_speech(statement) if statement else ""
                 studies = int(data.get("independent_study_count") or 0)
                 url = f"{repo_url}/blob/main/assertions/accepted/{verdict}/{fpath.name}"
                 arg = data.get("argument") or []
@@ -3184,7 +3186,14 @@ def collect_authors_explorer_data(
                     for aid in pmid_to_authors.get(pm, ()):
                         auth_to_pidx[aid].append(idx_p)
                         auth_paper_counts[aid] += 1
-                        author_assertions[aid][a_id] = {"id": a_id, "verdict": verdict, "url": url}
+                        author_assertions[aid][a_id] = {
+                            "id": a_id,
+                            "verdict": verdict,
+                            "url": url,
+                            "question": question,
+                            "statement": statement,
+                            "lay_statement": lay_statement,
+                        }
 
                 # Union-Find over matched_pmids
                 parent = list(range(len(matched_pmids)))
@@ -3230,6 +3239,8 @@ def collect_authors_explorer_data(
                         "id": a_id,
                         "verdict": verdict,
                         "question": question,
+                        "statement": statement,
+                        "lay_statement": lay_statement,
                         "url": url,
                         "studies": studies,
                         "paper_count": len(matched_pmids),
