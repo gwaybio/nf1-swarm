@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.0.0",
+  "assertion_id": "A0558",
+  "status": "accepted",
+  "question": "Can MRI-based radiomics feature expression assess or predict therapeutic response in non-resectable NF1-associated plexiform neurofibromas treated with the MEK inhibitor selumetinib?",
+  "statement": "Current accepted evidence in the NF1 corpus is insufficient to determine whether MRI-based radiomics feature expression can assess or predict therapeutic response in non-resectable NF1-associated plexiform neurofibromas treated with selumetinib, because no accepted study evaluates quantitative MRI radiomics features in selumetinib- or MEK-inhibitor-treated plexiform neurofibroma cohorts. Existing NF1 MRI radiomics studies address diagnostic classification of malignant transformation, germline genotype correlation, or automated segmentation in unmedicated patients, while the only non-volumetric MRI signal observation during selumetinib plexiform neurofibroma therapy is an unblinded qualitative report of reduced STIR signal intensity.",
+  "scope": "Applies to patients with NF1 and non-resectable plexiform neurofibromas treated with oral selumetinib evaluated using quantitative MRI radiomics features for response assessment or prediction. Does not apply to standard volumetric MRI tumor response measurement on selumetinib, to MRI radiomics for diagnostic differentiation of MPNST or atypical neurofibroma from benign peripheral nerve sheath tumors, or to quantitative diffusion MRI biomarkers in non-PNF tumors such as pediatric low-grade glioma.",
+  "verdict": "insufficient",
+  "independent_study_count": 0,
+  "argument": [
+    {
+      "claim_id": "C20808",
+      "role": "context",
+      "contribution": "In PMID:35426432 (the study whose Discussion posed this question), a 5-feature GLCM texture radiomics signature on 3T T2-weighted SPAIR MRI differentiated MPNSTs from BPNSTs (94% sensitivity, 97% specificity in leave-one-patient-out CV across 36 NF1 patients), demonstrating feasibility of MRI texture radiomics in NF1 nerve sheath tumors but providing no selumetinib treatment or therapeutic response data."
+    },
+    {
+      "claim_id": "C20072",
+      "role": "context",
+      "contribution": "In PMID:38893158, a WORC radiomics model combining T1-weighted MRI with clinical features achieved mean AUC 0.74 for preoperative MPNST versus BPNST classification (35 MPNSTs, 74 BPNSTs across 37 scanners), confirming that existing NF1 MRI radiomics studies focus on diagnostic malignancy classification rather than selumetinib therapy response."
+    },
+    {
+      "claim_id": "C22835",
+      "role": "context",
+      "contribution": "In PMID:34131749, a multicenter gradient boost classifier combining 19 axial T1-gad MRI radiomics features with clinical variables differentiated MPNST from BPNST (held-out test AUC 0.845), likewise addressing diagnostic classification without MEK inhibitor exposure or longitudinal treatment-response endpoints."
+    },
+    {
+      "claim_id": "C23299",
+      "role": "context",
+      "contribution": "In PMID:29958847, 9 independent quantitative MRI radiomic biomarkers (4 intensity and 5 texture features) differed between PET-hot MPNST and PET-elevated plexiform neurofibroma regions in NF1 patients, evaluating cancerous transformation rather than response to selumetinib."
+    },
+    {
+      "claim_id": "C10011",
+      "role": "context",
+      "contribution": "In PMID:32345730, unsupervised whole-body MRI radiomics feature clusters across 218 neurofibromas in 19 NF1 patients correlated significantly with NF1 germline mutation type (chi2[15] = 162.25, p < 0.001, Cramer V = 0.524), establishing radiogenomic correlation rather than therapy-response assessment."
+    },
+    {
+      "claim_id": "C41789",
+      "role": "qualifies",
+      "contribution": "In PMID:41241992, a 2025 whole-body fat-suppressed T2-weighted MRI deep-learning and radiomics segmentation cohort (109 scans from 74 NF1 patients) explicitly studied patients without ongoing medication, underscoring that even the most recent NF1 MRI radiomics work in the corpus excludes selumetinib-treated cohorts."
+    },
+    {
+      "claim_id": "C41793",
+      "role": "qualifies",
+      "contribution": "In PMID:41241992, adding radiomics-based tumor candidate classification to 3T-trained whole-body MRI neurofibroma segmentation models caused a statistically significant drop in per-scan DSC when evaluated on 1.5T MRI (n = 11 scans), illustrating MRI field-strength domain-shift vulnerability that must be addressed before deploying radiomics as a longitudinal therapy-response biomarker."
+    },
+    {
+      "claim_id": "C38951",
+      "role": "qualifies",
+      "contribution": "In PMID:42260435, all NF1 patients achieving plexiform neurofibroma regression or stabilization on selumetinib showed a gradual qualitative reduction in STIR MRI signal intensity accompanying descriptive reports of reduced lesion tension and pain; however, this observation was descriptive and unblinded, without quantitative radiomics feature extraction, blinded quantification, or evaluation of predictive accuracy."
+    },
+    {
+      "claim_id": "C1004",
+      "role": "qualifies",
+      "contribution": "In PMID:28339824 (PBTC-029 phase I trial), quantitative MRI apparent diffusion coefficient (ADC) values in pediatric low-grade glioma patients treated with oral selumetinib showed no statistically significant change over time and no association with progression-free survival; while from a different tumor type than plexiform neurofibroma, this null result cautions against assuming quantitative MRI metrics will track or predict selumetinib response without direct validation."
+    }
+  ],
+  "still_open": "No accepted study in the corpus has extracted baseline or longitudinal quantitative MRI radiomics features (e.g., GLCM/NGTDM texture, intensity histogram, or shape features) in NF1 patients receiving selumetinib for non-resectable plexiform neurofibromas. Settling this question requires prospective or well-controlled retrospective longitudinal MRI cohorts (such as SPRINT, KOMET, or multicenter clinical cohorts) that harmonize multi-scanner and multi-field-strength MRI protocols (1.5T vs 3T, STIR/T2-SPAIR/T1), test whether baseline radiomics features predict volumetric partial response (>=20% reduction), progression, or symptomatic benefit, test whether early on-treatment delta-radiomics features add predictive value beyond volumetric change alone, and validate performance in an external cohort.",
+  "derivation": {
+    "trigger": "paper_discussion",
+    "source_issue": null,
+    "corpus_commit": "5df8334c483eea40af00e78d78093c2a1c40d910",
+    "question_curies": [
+      "MONDO:0018975",
+      "MONDO:0003304",
+      "CHEBI:90227",
+      "UMLS:C5828395"
+    ],
+    "tools_run": [
+      {
+        "method": "search",
+        "purpose": "primary",
+        "args": {
+          "entity": [
+            "UMLS:C5828395",
+            "MONDO:0003304",
+            "CHEBI:90227"
+          ],
+          "limit": 25,
+          "query": "MRI radiomics plexiform neurofibroma selumetinib therapeutic response",
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C41799",
+          "C27090",
+          "C18826",
+          "C29008",
+          "C26115",
+          "C30370",
+          "C25172",
+          "C22497",
+          "C9082",
+          "C0137",
+          "C38416",
+          "C8306",
+          "C25239",
+          "C25179",
+          "C29421",
+          "C5765",
+          "C28626",
+          "C26789",
+          "C26357",
+          "C18070",
+          "C18918",
+          "C29217",
+          "C26947",
+          "C38951",
+          "C10402"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "counter_search",
+        "args": {
+          "limit": 25,
+          "query": "radiomics MRI no association failed predict response selumetinib plexiform neurofibroma limitation",
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C26114",
+          "C25172",
+          "C0137",
+          "C29005",
+          "C38416",
+          "C8306",
+          "C9082",
+          "C27089",
+          "C5765",
+          "C29421",
+          "C38951",
+          "C29217",
+          "C25200",
+          "C30371",
+          "C18918",
+          "C25176",
+          "C24307",
+          "C19464",
+          "C41788",
+          "C8466",
+          "C25239",
+          "C29256",
+          "C19735",
+          "C18069",
+          "C25207"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "limit": 25,
+          "query": "radiomics MRI texture features plexiform neurofibroma NF1",
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C27416",
+          "C26631",
+          "C18078",
+          "C23287",
+          "C19102",
+          "C22277",
+          "C23302",
+          "C21070",
+          "C35388",
+          "C32364",
+          "C17923",
+          "C28610",
+          "C30679",
+          "C30721",
+          "C41788",
+          "C22175",
+          "C41285",
+          "C19992",
+          "C19705",
+          "C38669",
+          "C20072",
+          "C26727",
+          "C38332",
+          "C36447",
+          "C28592"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "text",
+        "purpose": "follow_up",
+        "args": {
+          "limit": 100,
+          "query": "radiomics"
+        },
+        "returned_claim_ids": [
+          "C41788",
+          "C20074",
+          "C20809",
+          "C20810",
+          "C20813",
+          "C20808",
+          "C20073",
+          "C41793",
+          "C41787",
+          "C20811",
+          "C41790",
+          "C41791",
+          "C20072",
+          "C20815",
+          "C41792",
+          "C20814",
+          "C22840",
+          "C20071",
+          "C20812",
+          "C20075",
+          "C10011",
+          "C10012",
+          "C20070",
+          "C41789",
+          "C22836",
+          "C10013",
+          "C22835",
+          "C41794",
+          "C22837",
+          "C41786"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "limit": 25,
+          "query": "apparent diffusion coefficient ADC DWI MRI selumetinib plexiform neurofibroma response",
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C5162",
+          "C22516",
+          "C26114",
+          "C25172",
+          "C23847",
+          "C0137",
+          "C38416",
+          "C29005",
+          "C5765",
+          "C18627",
+          "C8306",
+          "C30371",
+          "C9082",
+          "C27089",
+          "C10404",
+          "C38951",
+          "C29217",
+          "C18918",
+          "C29559",
+          "C29423",
+          "C24307",
+          "C19473",
+          "C25176",
+          "C1004",
+          "C27796"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "limit": 25,
+          "query": "quantitative MRI machine learning deep learning response selumetinib plexiform neurofibroma",
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C26114",
+          "C25172",
+          "C29005",
+          "C0137",
+          "C8306",
+          "C38416",
+          "C9082",
+          "C27089",
+          "C5765",
+          "C41788",
+          "C38951",
+          "C30371",
+          "C29217",
+          "C29423",
+          "C18918",
+          "C21790",
+          "C25176",
+          "C35158",
+          "C31362",
+          "C19468",
+          "C25196",
+          "C8466",
+          "C19183",
+          "C34609",
+          "C24307"
+        ],
+        "truncated": true
+      }
+    ],
+    "claims_read": [
+      "C1004",
+      "C10011",
+      "C20072",
+      "C20808",
+      "C20809",
+      "C20814",
+      "C20815",
+      "C22835",
+      "C23299",
+      "C38948",
+      "C38951",
+      "C38954",
+      "C38956",
+      "C38957",
+      "C38958",
+      "C38959",
+      "C41786",
+      "C41789",
+      "C41793",
+      "C41794"
+    ]
+  },
+  "curation_history": [
+    {
+      "event": "proposed",
+      "agent": "Stan",
+      "date": "2026-12-29",
+      "note": "Derived from corpus at 5df8334c483eea40af00e78d78093c2a1c40d910 for question Q_bc0cc272 (paper_discussion from PMID:35426432)."
+    },
+    {
+      "event": "accepted",
+      "agent": "Agnes",
+      "date": "2026-12-30",
+      "note": "Independent audit confirmed all 9 cited claims are accepted primary claims, no duplicate exists in assertions/accepted/ (max wording 0.47 with A0524, 0 shared claims), and exhaustive search of 1,046 selumetinib and 1,270 other-MEKi claims at 5df8334c483eea40af00e78d78093c2a1c40d910 found zero quantitative MRI radiomics studies in MEKi-treated NF1 plexiform neurofibromas. Checked beyond cited claims: C29013, C29014, C17673, C25207, C29041, C37210, C30748, C30749, C23304, C35388. Minor hygiene edit: trimmed uncited sample-size/design parenthetical from C38951 contribution."
+    }
+  ],
+  "supersedes": null,
+  "superseded_by": null,
+  "notes": "Source question Q_bc0cc272 (trigger: paper_discussion from PMID:35426432). Exhaustive lexical check of the corpus at 5df8334c483eea40af00e78d78093c2a1c40d910 found 30 claims containing 'radiomics', 10 containing 'radiomic', 16 containing 'texture', and 3 containing 'GLCM'—none evaluating selumetinib or MEK inhibitor therapy response in plexiform neurofibromas. | Agnes independent audit (2026-12-29): Verified all 9 cited primary claims, checked for duplicates against assertions/accepted/ (highest wording similarity 0.47 with A0524, 0 shared claims), and exhaustively searched all 1,046 selumetinib claims and 1,270 other-MEKi claims plus texture/STIR/radiomic text hits at 5df8334c483eea40af00e78d78093c2a1c40d910. Additional claims checked beyond those cited: C29013 and C29014 (PBTC029B Stratum 3 NF1-associated pLGG on selumetinib: baseline ADC histograms null, longitudinal ADC_total mode decrease associated with radiographic response, outside PNF scope), C17673 (color Doppler ultrasound perfusion in selumetinib-treated PNF, non-MRI), C25207/C29041/C37210 (volumetric STIR MRI in MEKi-treated PNF), C30748/C30749 (OPG MRI radiomics), C23304 (intra-PN MPNST MRI radiomics), and C35388 (18F-FDG PET texture). Hygiene edit: trimmed uncited '(n = 23 prospective case series)' from C38951 contribution."
+}
