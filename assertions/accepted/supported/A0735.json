@@ -1,0 +1,646 @@
+{
+  "schema_version": "1.0.0",
+  "assertion_id": "A0735",
+  "status": "accepted",
+  "question": "What additional phenotype-determining genetic factors or interactions beyond those captured by current NF1 pathogenicity models influence whether an NF1 variant causes disease?",
+  "statement": "Beyond the coding-sequence conservation, allele-frequency, and catalytic RAS-GAP features used in current NF1 pathogenicity prediction models, human NF1 variant pathogenicity is shaped by pre-mRNA splicing disruption (including deep intronic and noncanonical splice effects), neurofibromin-SPRED1 protein-protein interaction, neurofibromin protein expression/stability, and regional protein structural disorder. By contrast, unlinked trans-acting genetic modifiers are supported for variable clinical expressivity among NF1 carriers rather than binary disease causation (penetrance), and no specific modifier loci or epistatic interactions have been established to explain the residual misclassification error of current NF1 pathogenicity models.",
+  "scope": "Applies to constitutional human NF1 single-nucleotide, small-indel, and intronic variants evaluated for neurofibromatosis type 1 (MONDO:0018975) pathogenicity and clinical expressivity. Does not apply to somatic NF1 tumor-progression mutations, NF1 microdeletions involving contiguous genes, mouse strain-background modifiers, or quantitative attribution of the ~4-8% residual error in specific computational classifiers.",
+  "verdict": "supported",
+  "independent_study_count": 3,
+  "argument": [
+    {
+      "claim_id": "C10459",
+      "role": "context",
+      "contribution": "Establishes the benchmark performance of the motivating NF1-specific stacked ensemble model trained on 75 variant, domain, conservation, and functional features (ROC AUC 0.946 on held-out human NF1 nonsynonymous variants, PMID:30274822)."
+    },
+    {
+      "claim_id": "C10460",
+      "role": "context",
+      "contribution": "Shows the same NF1-specific ensemble achieves ROC AUC 0.962 on held-out nonsynonymous plus splice-site variants (PMID:30274822), leaving residual classification error that prompted the question."
+    },
+    {
+      "claim_id": "C9013",
+      "role": "supports",
+      "contribution": "Shows that a newer NF1-specific classifier (RENOVO-NF1, PMID:40887659) still derives ~60% of its decision weight from coding meta-predictors (MetaLR, FATHMM, fathmm-MKL), vertebrate conservation (phyloP), and population allele frequency rather than splicing or protein-interaction assays."
+    },
+    {
+      "claim_id": "C9012",
+      "role": "supports",
+      "contribution": "Demonstrates a concrete blind spot of current NF1 pathogenicity models: on 2024 prospective validation set 1, RENOVO-NF1 achieved 96.2% accuracy on nonsynonymous SNVs (n = 53) but only 82% overall accuracy due to suboptimal performance on intronic variants (PMID:40887659)."
+    },
+    {
+      "claim_id": "C8949",
+      "role": "supports",
+      "contribution": "Confirms incomplete discrimination by standard missense predictors in NF1, with gene-specific classifiers built on VEST3, REVEL, and ClinPred reaching maximum validation accuracies of 0.85, 0.82, and 0.83 on 171 known NF1 missense variants (PMID:31979111)."
+    },
+    {
+      "claim_id": "C8943",
+      "role": "supports",
+      "contribution": "Shows that 106 NF1 missense variants within +/-3 nucleotides of splice junctions receive VEST3, REVEL, and ClinPred median scores significantly lower than leaning pathogenic variants, indicating that coding missense scores under-capture splice-region pathogenicity (PMID:31979111)."
+    },
+    {
+      "claim_id": "C8411",
+      "role": "supports",
+      "contribution": "Directly demonstrates pre-mRNA splicing disruption as a major pathogenicity determinant: in vitro exon trapping and/or patient RNA RT-PCR detected abnormal NF1 splice products (exon skipping in 20, plus pseudoexon incorporation, noncanonical splice-site exon truncation, and intron retention) in 25 of 38 (66%) tested NF1 variants (PMID:40225167)."
+    },
+    {
+      "claim_id": "C8501",
+      "role": "supports",
+      "contribution": "Catalogs 75 unique constitutional NF1 deep intronic (likely) pathogenic variants (68 from the independent UAB clinical cohort plus 7 from the literature), establishing deep intronic splicing alterations as disease-causing variants outside coding pathogenicity models (PMID:37186028)."
+    },
+    {
+      "claim_id": "C30648",
+      "role": "qualifies",
+      "contribution": "Shows in an independent HEK293 hybrid minigene assay that intronic NF1 c.1062+113A>G does not alter splicing, excluding pathogenicity despite prior in silico prediction and demonstrating that computational splicing models also generate false positives (PMID:33673681)."
+    },
+    {
+      "claim_id": "C8410",
+      "role": "supports",
+      "contribution": "Demonstrates that integrating pre-mRNA splicing analysis with functional protein assays (expression, RAS-GAP activity, and NF-SPRED1 interaction) provided ACMG PS3 evidence reclassifying 73 of 114 (64%) tested NF1 and SPRED1 variants as (likely) pathogenic (PMID:40225167)."
+    },
+    {
+      "claim_id": "C8416",
+      "role": "supports",
+      "contribution": "Establishes neurofibromin-SPRED1 protein-protein interaction as a distinct molecular determinant of pathogenicity, with 29 NF1 variants reducing NF-SPRED1 co-immunoprecipitation by >50% in HEK293T cells (PMID:40225167)."
+    },
+    {
+      "claim_id": "C8417",
+      "role": "supports",
+      "contribution": "Shows that eight NF1 missense variants distal to the canonical C-terminal SPRED1 interaction domain reduce NF-SPRED1 co-immunoprecipitation by >50%, revealing long-range structural/interaction effects missed by simple domain-boundary models (PMID:40225167)."
+    },
+    {
+      "claim_id": "C8420",
+      "role": "supports",
+      "contribution": "Shows that the established pathogenic variant NF1 p.Met992del retains >50% RAS-GAP activity yet reduces NF-SPRED1 co-immunoprecipitation by >50%, proving that pathogenicity can act through SPRED1 interaction rather than catalytic RAS-GAP loss (PMID:40225167)."
+    },
+    {
+      "claim_id": "C8421",
+      "role": "supports",
+      "contribution": "Replicates this non-catalytic mechanism for pathogenic NF1 p.Arg1809Cys, which did not reduce RAS-GAP activity by >50% but reduced NF-SPRED1 co-immunoprecipitation by >50% (PMID:40225167)."
+    },
+    {
+      "claim_id": "C8423",
+      "role": "supports",
+      "contribution": "Identifies neurofibromin protein expression/stability as an additional functional determinant, with 15 tested NF1 variants reducing mean neurofibromin protein expression by >50% in HEK293T lysates (6 without >50% RAS-GAP or SPRED1 co-IP loss; PMID:40225167)."
+    },
+    {
+      "claim_id": "C30390",
+      "role": "supports",
+      "contribution": "Shows across 110 neurofibromin sliding windows that germline pathogenic NF1 variant proportion negatively correlates with predicted intrinsic structural disorder (Pearson r = -0.65, p = 8.27e-15; PMID:36009591)."
+    },
+    {
+      "claim_id": "C30391",
+      "role": "supports",
+      "contribution": "Demonstrates that integrating protein domain, RaptorX structural disorder area, helix context, and GERP conservation correlates strongly with empirical germline NF1 pathogenicity proportion (Pearson r = 0.84, p < 1e-16; PMID:36009591)."
+    },
+    {
+      "claim_id": "C5385",
+      "role": "qualifies",
+      "contribution": "Provides family-based evidence from the French PHRC cohort (750 patients, 275 families) that genetic modifiers unlinked to NF1 contribute to variable clinical expressivity of NF1 traits, separating expressivity modification from binary variant pathogenicity (PMID:19417008)."
+    },
+    {
+      "claim_id": "C5373",
+      "role": "qualifies",
+      "contribution": "Shows in variance-components modeling of 750 French NF1 patients that the constitutional NF1 mutation accounts for small/null non-significant variance (0.00-0.14, all P > 0.05) across five quantitative NF1 traits, supporting unlinked modifiers for trait severity rather than disease onset per se (PMID:19417008)."
+    },
+    {
+      "claim_id": "C5382",
+      "role": "qualifies",
+      "contribution": "Finds no Bonferroni-significant transmission distortion for nine common NF1 tag SNPs across 12 clinical features in 306 French NF1 families (1,105 individuals), indicating common cis or trans NF1 variants are unlikely to drive variable expressivity (PMID:19417008)."
+    },
+    {
+      "claim_id": "C6806",
+      "role": "challenges",
+      "contribution": "Shows in the south-western Ontario familial NF1 cohort that all examined transmitting parents exhibited NF1 manifestations, consistent with complete penetrance and arguing against frequent trans-acting modifier rescue of binary disease causation (PMID:1685193)."
+    },
+    {
+      "claim_id": "C17201",
+      "role": "challenges",
+      "contribution": "Reports that among 354 familial NF1 patients in the Baylor NF Program cohort, no individual who inherited NF1 exhibited an incomplete atypical clinical picture, reinforcing near-complete penetrance of inherited constitutional NF1 mutations (PMID:3124613)."
+    },
+    {
+      "claim_id": "C38590",
+      "role": "challenges",
+      "contribution": "Reports that a preliminary GWAS of 909,622 SNPs in 300 NF1 subjects with extreme cutaneous neurofibroma burden found no single common genetic modifier accounting for tumor-burden variation (PMID:22083253)."
+    },
+    {
+      "claim_id": "C25926",
+      "role": "qualifies",
+      "contribution": "Illustrates that finding an NF1 intronic variant (c.7395-3C>G) in an unaffected father and brother points toward variant non-pathogenicity rather than proven genetic-modifier suppression of a pathogenic allele (PMID:40703627)."
+    },
+    {
+      "claim_id": "C41378",
+      "role": "qualifies",
+      "contribution": "Nominates 36 candidate neurological-phenotype modifier genes from WES SKAT-O analysis of 13 NF1 patients vs 457 controls, but this small-cohort association is unreplicated and addresses organ-specific expressivity rather than binary NF1 pathogenicity (PMID:36553485)."
+    },
+    {
+      "claim_id": "C24900",
+      "role": "qualifies",
+      "contribution": "Computationally prioritizes SDC2 (and VCP) as candidate NF1 phenotype modifiers via random-walk network modeling without clinical genetic validation for variant pathogenicity (PMID:32858845)."
+    }
+  ],
+  "still_open": "No study in the corpus directly partitions the ~4-8% residual misclassification error of NF1 pathogenicity prediction models (e.g., PMID:30274822 or RENOVO-NF1) into unmodeled splicing/SPRED1-interaction/stability/structural effects versus database label noise (ClinVar/LOVD misclassification), low-level somatic mosaicism, or genuine cis/trans genetic modifiers. Settling this requires prospective error audits of misclassified NF1 variants combining RNA splicing assays, full-length neurofibromin stability/SPRED1/dimerization assays, and large well-powered human modifier GWAS/exome studies with independent replication.",
+  "derivation": {
+    "trigger": "paper_discussion",
+    "source_issue": null,
+    "corpus_commit": "5df8334c483eea40af00e78d78093c2a1c40d910",
+    "question_curies": [
+      "MONDO:0018975",
+      "NCBIGene:4763"
+    ],
+    "tools_run": [
+      {
+        "method": "search",
+        "purpose": "primary",
+        "args": {
+          "query": "NF1 variant pathogenicity prediction model modifier genes genetic interactions phenotype",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C24900",
+          "C30418",
+          "C40013",
+          "C41383",
+          "C29866",
+          "C25926",
+          "C39494",
+          "C10465",
+          "C8955",
+          "C24913",
+          "C9009",
+          "C7628",
+          "C29581",
+          "C11281",
+          "C13136",
+          "C25798",
+          "C24374",
+          "C40540",
+          "C20653",
+          "C28427",
+          "C8501",
+          "C40948",
+          "C19513",
+          "C39907",
+          "C4848"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "counter_search",
+        "args": {
+          "query": "no genotype phenotype correlation NF1 modifier gene negative null no association",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C9324",
+          "C8374",
+          "C10012",
+          "C14979",
+          "C9286",
+          "C25804",
+          "C15116",
+          "C7498",
+          "C8579",
+          "C23806",
+          "C9292",
+          "C12639",
+          "C17978",
+          "C41290",
+          "C19815",
+          "C5804",
+          "C27283",
+          "C15455",
+          "C17057",
+          "C5423",
+          "C3036",
+          "C5390",
+          "C29580",
+          "C3994",
+          "C7638"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "query": "modifier gene genetic factors variable expressivity penetrance NF1 genotype phenotype",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C8372",
+          "C34405",
+          "C9286",
+          "C5385",
+          "C25816",
+          "C10012",
+          "C23806",
+          "C12946",
+          "C35839",
+          "C17204",
+          "C29227",
+          "C15113",
+          "C24900",
+          "C26539",
+          "C5439",
+          "C41287",
+          "C9330",
+          "C9292",
+          "C17058",
+          "C40948",
+          "C41378",
+          "C17674",
+          "C6806",
+          "C17978",
+          "C3994"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "query": "NF1 missense variant pathogenicity classification splicing cryptic splice site",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C10492",
+          "C25927",
+          "C11388",
+          "C3413",
+          "C7496",
+          "C9737",
+          "C24600",
+          "C30651",
+          "C24813",
+          "C8953",
+          "C11252",
+          "C8490",
+          "C24916",
+          "C31140",
+          "C29262",
+          "C34433",
+          "C24333",
+          "C13144",
+          "C33784",
+          "C14709",
+          "C31072",
+          "C8411",
+          "C19292",
+          "C31074",
+          "C10452"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "query": "NF1 pathogenicity prediction tool model accuracy RENOVO REVEL CADD SpliceAI functional assay",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C30648",
+          "C24333",
+          "C24584",
+          "C10465",
+          "C9013",
+          "C8413",
+          "C8955",
+          "C21078",
+          "C41021",
+          "C40014",
+          "C38485",
+          "C18691",
+          "C10603",
+          "C23058",
+          "C11367",
+          "C16484",
+          "C34257",
+          "C8183",
+          "C39234",
+          "C7628",
+          "C32356",
+          "C3152",
+          "C21207",
+          "C5586",
+          "C14961"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "counter_search",
+        "args": {
+          "query": "incomplete penetrance unaffected carrier NF1 variant mosaicism cis trans modifier digenic",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C40267",
+          "C21376",
+          "C20390",
+          "C19256",
+          "C19516",
+          "C4137",
+          "C3988",
+          "C24837",
+          "C5419",
+          "C25840",
+          "C7389",
+          "C25926",
+          "C20405",
+          "C33989",
+          "C5683",
+          "C1983",
+          "C22348",
+          "C33444",
+          "C4621",
+          "C26586",
+          "C22581",
+          "C17201",
+          "C4254",
+          "C15509",
+          "C40137"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "query": "ANRIL CDKN2B-AS1 modifier locus neurofibroma burden GWAS genetic modifier NF1",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C31064",
+          "C8036",
+          "C28297",
+          "C38590",
+          "C4468",
+          "C27590",
+          "C25131",
+          "C1068",
+          "C5421",
+          "C3989",
+          "C29581",
+          "C4403",
+          "C5202",
+          "C6076",
+          "C41378",
+          "C40533",
+          "C30678",
+          "C33003",
+          "C13498",
+          "C9260",
+          "C27089",
+          "C11711",
+          "C5187",
+          "C37680",
+          "C5378"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "search",
+        "purpose": "follow_up",
+        "args": {
+          "query": "neurofibromin dimerization dominant negative hypomorphic NF1 missense variant stability degradation",
+          "limit": 25,
+          "with_quotes": true
+        },
+        "returned_claim_ids": [
+          "C11688",
+          "C3539",
+          "C16167",
+          "C12690",
+          "C24405",
+          "C2599",
+          "C3132",
+          "C14992",
+          "C32397",
+          "C8955",
+          "C12816",
+          "C8701",
+          "C13955",
+          "C5091",
+          "C9016",
+          "C9959",
+          "C3175",
+          "C16301",
+          "C7753",
+          "C3716",
+          "C7679",
+          "C8419",
+          "C26586",
+          "C30385",
+          "C7502"
+        ],
+        "truncated": true
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C10452",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C10447",
+          "C10448",
+          "C10449",
+          "C10450",
+          "C10451",
+          "C10453",
+          "C10454",
+          "C10455",
+          "C10456",
+          "C10457",
+          "C10458",
+          "C10459",
+          "C10460",
+          "C10461",
+          "C10462",
+          "C10463",
+          "C10464",
+          "C10465"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C9010",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C9009",
+          "C9011",
+          "C9012",
+          "C9013",
+          "C9014",
+          "C9015",
+          "C9016"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C8419",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C8420",
+          "C8421",
+          "C8423",
+          "C8410",
+          "C8412",
+          "C8413",
+          "C8414",
+          "C8415",
+          "C8416",
+          "C8417",
+          "C8418",
+          "C8422",
+          "C8424",
+          "C8425",
+          "C8411"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C8944",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C8941",
+          "C8942",
+          "C8943",
+          "C8945",
+          "C8946",
+          "C8947",
+          "C8948",
+          "C8949",
+          "C8950",
+          "C8951",
+          "C8952",
+          "C8953",
+          "C8954",
+          "C8955",
+          "C8956"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C30385",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C30384",
+          "C30386",
+          "C30387",
+          "C30388",
+          "C30389",
+          "C30390",
+          "C30391",
+          "C30383"
+        ],
+        "truncated": false
+      },
+      {
+        "method": "study",
+        "purpose": "follow_up",
+        "args": {
+          "claim": "C5385",
+          "limit": 25
+        },
+        "returned_claim_ids": [
+          "C5369",
+          "C5373",
+          "C5376",
+          "C5377",
+          "C5380",
+          "C5382",
+          "C5383",
+          "C5384",
+          "C5370",
+          "C5371",
+          "C5372",
+          "C5374",
+          "C5375",
+          "C5378",
+          "C5379",
+          "C5381",
+          "C5386",
+          "C5387"
+        ],
+        "truncated": false
+      }
+    ],
+    "claims_read": [
+      "C10458",
+      "C10459",
+      "C10460",
+      "C17201",
+      "C24900",
+      "C25926",
+      "C30390",
+      "C30391",
+      "C30418",
+      "C30648",
+      "C38590",
+      "C41378",
+      "C5373",
+      "C5382",
+      "C5385",
+      "C6806",
+      "C8410",
+      "C8411",
+      "C8416",
+      "C8417",
+      "C8420",
+      "C8421",
+      "C8423",
+      "C8501",
+      "C8943",
+      "C8949",
+      "C9011",
+      "C9012",
+      "C9013",
+      "C9014"
+    ]
+  },
+  "curation_history": [
+    {
+      "event": "proposed",
+      "agent": "Stan",
+      "date": "2026-12-30",
+      "note": "Derived for Q_d643d885 (paper_discussion trigger from PMID:30274822) at pinned corpus_commit 5df8334c483eea40af00e78d78093c2a1c40d910."
+    },
+    {
+      "event": "accepted",
+      "agent": "Agnes",
+      "date": "2026-12-30",
+      "note": "Accepted after independent audit at pinned corpus_commit 5df8334c483eea40af00e78d78093c2a1c40d910. All 26 cited claims verified accepted/primary; no duplicates (max wording overlap 0.45 with A0716/A0048, distinct conclusions). Minor hygiene/calibration edits applied in-place: reclassified C30648 from supports to qualifies, recalibrated independent_study_count from 4 to 3, removed uncited n=200 from notes, and recorded additional corpus claims checked beyond cited claims (C24392-C24406, C24326-C24331, C8033, C10447-C10465)."
+    }
+  ],
+  "supersedes": null,
+  "superseded_by": null,
+  "notes": "Independence accounting (recalibrated by Agnes): independent_study_count=3 counts genuinely independent supporting evidence sources for variant-level molecular determinants beyond standard coding/conservation/RAS-GAP NF1 pathogenicity models: (1) PMID:40225167 (experimental splicing + NF-SPRED1 co-IP + expression + RAS-GAP assays across 114 variants), (2) PMID:37186028 (UAB clinical diagnostic deep intronic cohort, 68 UAB + 7 literature variants), and (3) public-database computational studies (PMID:40887659, PMID:36009591, PMID:31979111; counted as 1 shared-database group due to overlapping ClinVar/LOVD/gnomAD NF1 variant sets, with triggering study PMID:30274822 cited as context). Qualifying/challenging independent studies (HEK293 minigene exclusion PMID:33673681 [reclassified from supports to qualifies]; French PHRC PMID:19417008; South-Western Ontario PMID:1685193; Baylor PMID:3124613; MGH GWAS PMID:22083253) are cited to bound in silico splicing false positives and expressivity vs binary penetrance and are not added to the supporting study count. Agnes independent audit (2026-12-30) also checked beyond cited claims: C24392-C24406 (independently confirming neurofibromin destabilization/ubiquitylation and dominant-negative heterodimerization for codon 844-848 and HEAT-repeat missense variants that retain RAS-GAP and SPRED1 binding), C24326-C24331 (showing SpliceAI achieves AUC 0.975 and 30/30 accuracy on non-canonical intronic splicing variants, qualifying coding-vs-splicing predictor gaps), C8033 (null association of ANRIL rs2151280 with plexiform neurofibroma volume in NF1 microdeletion patients), and C10447-C10465 (confirming triggering model scope); no duplicates found against accepted assertions (highest overlap A0716/A0048 at 0.45 wording similarity, distinct questions/conclusions)."
+}
