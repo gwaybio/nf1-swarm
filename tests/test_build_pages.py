@@ -51,10 +51,15 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "Do you want to explore the knowledge?" in landing_html
     assert "Do you want to contribute to the knowledge?" in landing_html
     assert "Do you want to learn more?" in landing_html
-    assert "BORING CHAT" in landing_html
-    assert "3D GRAPH EXPLORER" in landing_html
+    assert 'class="cheese-off"' in landing_html
+    assert "lofi-crt" not in landing_html
+    assert "ticker-bar" not in landing_html
+    assert "Open-Access NF1 Corpus Complete" in landing_html
+    assert "Corpus Progress: 100% Open-Access Complete" in landing_html
+    assert "Docs &amp; Methods" in landing_html
+    assert 'href="city.html"' in landing_html
+    assert 'href="authors.html"' in landing_html
     assert "https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q" in landing_html
-    assert "8-BIT DEMO CARTRIDGE" in landing_html
     assert "data:image/svg+xml," in landing_html
     # Verify real accepted claims were embedded for all 5 Overworld Map nodes with GitHub links
     assert "https://github.com/gwaybio/nf1-swarm/blob/main/claims/accepted/C" in landing_html
@@ -74,7 +79,10 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     graph_html = graph_path.read_text(encoding="utf-8")
     assert "{{" not in graph_html
     assert "}}" not in graph_html
+    assert "lofi-crt" not in graph_html
     assert 'href="./"' in graph_html
+    for nav_href in ('href="graph.html"', 'href="city.html"', 'href="authors.html"', 'href="chat.html"', 'href="game.html"', 'href="nerd.html"'):
+        assert nav_href in graph_html
     assert 'fetch("graph_data.json")' in graph_html
     assert 'id="predPills"' in graph_html
     assert "TRIPLE LEGEND" in graph_html
@@ -97,7 +105,7 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert 'href="nerd.html#querying-the-graph-mcp-oracle"' in game_html
     assert 'fetch("assertions_data.json")' in game_html
     assert 'fetch("claims_index.json")' in game_html
-    assert "REDSTONE BM25 BRAIN · ZERO LLM" in game_html
+    assert "Deterministic BM25 · No LLM" in game_html
     assert "NF1_SYNONYMS" in game_html
     assert "buildBM25Index" in game_html
     assert "Cited Primary Evidence" in game_html
@@ -189,7 +197,8 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert "buildBM25Index" in chat_html
     assert "Cited Primary Evidence" in chat_html
     assert "template=question.yml" in chat_html
-    assert "Just the science. No Minecraft, no chiptune." in chat_html
+    assert "NF1 Search &amp; Ask (Boring Chat)" in chat_html
+    assert "Just the science — deterministic search over curated NF1 Assertions &amp; claims." in chat_html
     assert "function filterQuestion(" in chat_html
 
     # Nerdier README-mirror page (nerd.html) checks
@@ -600,7 +609,7 @@ def test_nf1_block_city_generation_and_links(tmp_path: Path):
     assert "Street Walk" in city_html
     assert "Founders' Suite" in city_html
     assert "city_buildings" in city_html
-    assert "DETERMINISTIC 3D CITY · ZERO LLM · AUTO-GROWS WITH CORPUS" in city_html
+    assert "Deterministic · No LLM · Auto-updated" in city_html
 
     # Verify landing.html #questModal Explore section has only graph.html + city.html ("Overworld Map"), not nerd.html
     landing_html = (out / "index.html").read_text(encoding="utf-8")
@@ -675,6 +684,9 @@ def test_authors_explorer_easter_egg_generation_and_links(tmp_path: Path):
     assert "}}" not in authors_html
     assert "https://cdn." not in authors_html
     assert 'fetch("authors_explorer.json")' in authors_html
+    assert "Deterministic · OpenAlex · Auto-updated" in authors_html
+    for nav_href in ('href="./"', 'href="graph.html"', 'href="city.html"', 'href="authors.html"', 'href="chat.html"', 'href="game.html"', 'href="nerd.html"'):
+        assert nav_href in authors_html
     for control_label in ("3D ORBIT", "2D FLAT", "AUTO-SPIN", "RESET VIEW"):
         assert control_label in authors_html
     for tab_label in (

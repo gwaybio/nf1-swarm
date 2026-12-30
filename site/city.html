@@ -75,19 +75,26 @@
       color: var(--gold);
     }
     .det-badge {
-      padding: 3px 8px;
-      background: #1d1520;
-      border: 2px solid #b45309;
-      color: #fde68a;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
+      padding: 3px 9px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #394466;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
     }
     .nav-links {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+    }
+    .nav-links .mc-btn.active {
+      background: #2b3a5c;
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: inset 1px 1px 0 rgba(255, 207, 72, 0.35), 2px 2px 0 #07090f;
     }
     .mc-btn {
       font-family: var(--mono);
@@ -669,14 +676,17 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <a href="./" class="mc-btn">← 8-Bit Home</a>
-      <span>🏙️ NF1 BLOCK CITY (3D / VR)</span>
-      <span class="det-badge">⚙️ DETERMINISTIC 3D CITY · ZERO LLM · AUTO-GROWS WITH CORPUS</span>
+      <span>🏙️ NF1 Block City (3D / VR)</span>
+      <span class="det-badge">Deterministic · No LLM · Auto-updated</span>
     </div>
     <nav class="nav-links" aria-label="Site navigation">
-      <a href="game.html" class="mc-btn gold">🕹️ NF1-Craft</a>
-      <a href="chat.html" class="mc-btn">💬 Boring Chat</a>
-      <a href="nerd.html" class="mc-btn emerald">🤓 Nerdier Site</a>
+      <a href="./" class="mc-btn">Home</a>
+      <a href="graph.html" class="mc-btn">3D Graph</a>
+      <a href="city.html" class="mc-btn active" aria-current="page">Block City</a>
+      <a href="authors.html" class="mc-btn">Authors</a>
+      <a href="chat.html" class="mc-btn">Ask</a>
+      <a href="game.html" class="mc-btn">NF1-Craft</a>
+      <a href="nerd.html" class="mc-btn">Docs</a>
     </nav>
   </header>
 
@@ -759,26 +769,13 @@
     </div>
     <div id="inspBody" class="inspector-body">
       <div class="lay-box">
-        Explore our spacious 7-borough NF1 knowledge metropolis! Towering landmarks like <strong>NF1</strong> and <strong>Neurofibromatosis type 1</strong> rise above mid-rises and neighborhood blocks, connected by wide radial boulevards where voxel researchers and builders stroll.
+        Explore 7 NF1 research boroughs where building height reflects accepted evidence. Click any skyscraper or monument to inspect it in plain English.
       </div>
-      <div>
-        <div class="sec-title">🚶 Street Walk Mode &amp; Living City</div>
-        <p style="color: var(--muted); font-size: 13px;">
-          Click <strong>🚶 Street Walk</strong> (or press <strong>V</strong>) to drop down to human eye level, read street-level building nameplates, stroll alongside voxel citizens, and press <strong>E</strong> at any glowing doorway to walk inside!
-        </p>
-      </div>
-      <div>
-        <div class="sec-title">🏢 Multi-Floor Skyscrapers &amp; 🏆 Founders' Suite</div>
-        <p style="color: var(--muted); font-size: 13px;">
-          Step inside any skyscraper to ride its Minecraft Voxel Elevator across <strong>ALL</strong> accepted claims (6 per floor, loaded on the fly from <code>city_buildings/</code> shards) in uncut plain-English bullet points — then ride up to the <strong>Top Floor Penthouse: 🏆 Founders' Suite</strong> to visit the Wall of Fame and Villager Stan!
-        </p>
-      </div>
-      <div>
-        <div class="sec-title">🚧 Local Borough Assertion Parks</div>
-        <p style="color: var(--muted); font-size: 13px;">
-          Inside every borough sit curated <strong>Assertions</strong>. Emerald &amp; gold towers are <strong>✅ Built</strong>; rotating cranes &amp; hazard scaffolding mark <strong>🚧 UNDER CONSTRUCTION</strong> questions.
-        </p>
-      </div>
+      <ul class="claim-bullets" style="margin-top: 2px;">
+        <li><span class="bullet-label">Street Walk:</span> Press <strong>V</strong> (or click <strong>Street Walk</strong>) to stroll at eye level and press <strong>E</strong> at any glowing door to enter.</li>
+        <li><span class="bullet-label">Multi-Floor Skyscrapers &amp; Penthouse:</span> Ride the elevator across every accepted claim (loaded from <code>city_buildings/</code> shards) up to the top-floor <strong>Founders' Suite</strong>.</li>
+        <li><span class="bullet-label">Local Assertion Parks:</span> Emerald towers mark <strong>Built</strong> Assertions; cranes mark <strong>UNDER CONSTRUCTION</strong> questions.</li>
+      </ul>
     </div>
   </aside>
 

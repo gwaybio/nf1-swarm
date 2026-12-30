@@ -72,25 +72,24 @@
     .obs-subtitle {
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--cyan);
-      opacity: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--muted);
     }
     .obs-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
     .nav-pill {
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--ink);
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       transition: border-color 0.15s, background 0.15s, transform 0.1s;
     }
     .nav-pill:hover {
@@ -98,6 +97,11 @@
       background: var(--bg-card-hover);
       text-decoration: none;
       transform: translateY(-1px);
+    }
+    .nav-pill.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(255, 207, 72, 0.1);
     }
     .nav-pill.gold { border-color: rgba(255, 207, 72, 0.5); color: var(--gold); }
 
@@ -589,14 +593,17 @@
   <header class="obs-header">
     <div class="obs-header-inner">
       <div class="obs-brand">
-        <div class="obs-title">🔭 NF1 AUTHORSHIP OBSERVATORY</div>
-        <div class="obs-subtitle">⚙️ DETERMINISTIC · ZERO LLM · AUTO-UPDATED FROM OPENALEX</div>
+        <div class="obs-title">🔭 NF1 Authorship Observatory</div>
+        <div class="obs-subtitle">Deterministic · OpenAlex · Auto-updated</div>
       </div>
-      <nav class="obs-nav" aria-label="Observatory navigation">
-        <a class="nav-pill gold" href="city.html">🏙️ NF1 Block City</a>
-        <a class="nav-pill" href="graph.html">🕸️ 3D Graph</a>
-        <a class="nav-pill" href="./">🏠 8-Bit Home</a>
-        <a class="nav-pill" href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <nav class="obs-nav" aria-label="Site navigation">
+        <a class="nav-pill" href="./">Home</a>
+        <a class="nav-pill" href="graph.html">3D Graph</a>
+        <a class="nav-pill" href="city.html">Block City</a>
+        <a class="nav-pill active" href="authors.html" aria-current="page">Authors</a>
+        <a class="nav-pill" href="chat.html">Ask</a>
+        <a class="nav-pill" href="game.html">NF1-Craft</a>
+        <a class="nav-pill" href="nerd.html">Docs</a>
       </nav>
     </div>
   </header>

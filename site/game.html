@@ -57,10 +57,24 @@
       font-size: 11px;
     }
     .pill.redstone-pill {
-      border-color: #b91c1c;
-      background: #2b1318;
-      color: #fca5a5;
-      font-weight: 800;
+      border-color: #475569;
+      background: #141722;
+      color: #cbd5e1;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .mc-btn.active {
+      background: #334155;
+      border-color: var(--mc-gold);
+      color: var(--mc-gold);
+      box-shadow: inset 1px 1px 0 rgba(255, 207, 72, 0.35), 2px 2px 0 #090b10;
     }
     .mc-btn {
       font-family: var(--mono);
@@ -590,19 +604,21 @@
   <!-- Top Bar -->
   <div class="topbar">
     <div class="brand">
-      <a href="./" class="mc-btn" style="padding: 5px 10px;">← 8-Bit Home</a>
-      <span>🧱 NF1-CRAFT // ASK VILLAGER STAN</span>
-      <span class="pill redstone-pill">⚙️ REDSTONE BM25 BRAIN · ZERO LLM</span>
+      <span>🧱 NF1-Craft // Ask Villager Stan</span>
+      <span class="pill redstone-pill">Deterministic BM25 · No LLM</span>
     </div>
-    <div style="display:flex; gap:7px; flex-wrap:wrap;">
-      <button id="fullscreenBtn" class="mc-btn emerald" type="button" title="Play Overworld in Fullscreen (ESC to exit)">⛶ Fullscreen</button>
-      <button id="talkBtn" class="mc-btn" type="button">💬 Walk to Stan</button>
-      <button id="exportBtn" class="mc-btn gold" type="button">📦 Logged (<span id="logCount">0</span>)</button>
-      <a href="city.html" class="mc-btn">🏙️ Block City</a>
-      <a href="chat.html" class="mc-btn">💬 Boring Chat</a>
-      <a href="nerd.html#querying-the-graph-mcp-oracle" class="mc-btn mcp-btn">🔌 MCP Oracle</a>
-      <a href="nerd.html" class="mc-btn">🤓 Nerdier Site</a>
-    </div>
+    <nav class="nav-bar" aria-label="Site navigation">
+      <a href="./" class="mc-btn" style="padding: 5px 9px;">Home</a>
+      <a href="graph.html" class="mc-btn" style="padding: 5px 9px;">3D Graph</a>
+      <a href="city.html" class="mc-btn" style="padding: 5px 9px;">Block City</a>
+      <a href="authors.html" class="mc-btn" style="padding: 5px 9px;">Authors</a>
+      <a href="chat.html" class="mc-btn" style="padding: 5px 9px;">Ask</a>
+      <a href="game.html" class="mc-btn active" aria-current="page" style="padding: 5px 9px;">NF1-Craft</a>
+      <a href="nerd.html" class="mc-btn" style="padding: 5px 9px;">Docs</a>
+      <button id="fullscreenBtn" class="mc-btn emerald" type="button" style="padding: 5px 9px;" title="Play Overworld in Fullscreen (ESC to exit)">⛶ Fullscreen</button>
+      <button id="talkBtn" class="mc-btn" type="button" style="padding: 5px 9px;">💬 Stan</button>
+      <button id="exportBtn" class="mc-btn gold" type="button" style="padding: 5px 9px;">📦 Logged (<span id="logCount">0</span>)</button>
+    </nav>
   </div>
 
   <!-- Main World + Stan Lectern Panel -->

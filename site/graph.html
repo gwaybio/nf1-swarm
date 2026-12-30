@@ -41,21 +41,6 @@
     button, select, input { font: inherit; color: inherit; }
     .pixel-font { font-family: var(--mono); letter-spacing: 0.04em; }
 
-    /* CRT Scanlines */
-    .lofi-crt {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0) 0px,
-        rgba(0, 0, 0, 0) 2px,
-        rgba(18, 15, 36, 0.14) 3px,
-        rgba(0, 0, 0, 0) 4px
-      );
-    }
-
     /* Sticky Retro Header */
     .top-bar {
       position: sticky;
@@ -82,7 +67,27 @@
     .brand-title { font-weight: 800; font-size: 14px; color: var(--ink); }
     .brand-sub { font-size: 11px; color: var(--peach); display: block; }
 
-    .bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .site-nav a {
+      padding: 3px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .site-nav a:hover { color: var(--gold); }
+    .site-nav a.active {
+      color: var(--gold);
+      font-weight: 700;
+      border-bottom-color: var(--gold);
+    }
+
+    .bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .retro-btn {
       padding: 6px 11px;
       font-size: 11px;
@@ -395,16 +400,24 @@
   </style>
 </head>
 <body>
-  <div class="lofi-crt" aria-hidden="true"></div>
-
   <header class="top-bar">
     <div class="brand">
       <span class="brand-badge pixel-font">3D KG</span>
       <div>
-        <span class="brand-title pixel-font">NF1-SWARM // INTERACTIVE GRAPH EXPLORER</span>
-        <span class="brand-sub pixel-font">{{ACCEPTED_CLAIMS}} VERIFIED CLAIMS · {{TOTAL_NODES}} NODES · {{TOTAL_EDGES}} LINKS</span>
+        <span class="brand-title pixel-font">NF1-SWARM // 3D GRAPH EXPLORER</span>
+        <span class="brand-sub pixel-font">{{ACCEPTED_CLAIMS}} verified claims · {{TOTAL_NODES}} nodes · {{TOTAL_EDGES}} links</span>
       </div>
     </div>
+
+    <nav class="site-nav pixel-font" aria-label="Site navigation">
+      <a href="./">Home</a>
+      <a href="graph.html" class="active" aria-current="page">3D Graph</a>
+      <a href="city.html">Block City</a>
+      <a href="authors.html">Authors</a>
+      <a href="chat.html">Ask</a>
+      <a href="game.html">NF1-Craft</a>
+      <a href="nerd.html">Docs</a>
+    </nav>
 
     <div class="bar-actions pixel-font">
       <button id="btn3d" type="button" class="retro-btn active">3D ORBIT</button>
@@ -412,8 +425,6 @@
       <button id="btnSpin" type="button" class="retro-btn mint active">SPIN: ON</button>
       <button id="btnFlow" type="button" class="retro-btn mint active">FLOW: ON</button>
       <button id="btnReset" type="button" class="retro-btn gold">RESET</button>
-      <a href="./" class="retro-btn pink">← HOME</a>
-      <a href="nerd.html" class="retro-btn">🤓 NERD SITE</a>
     </div>
   </header>
 
@@ -463,9 +474,9 @@
       </div>
       <div id="inspectorBody" class="inspector-body">
         <div class="card">
-          <div class="card-title pixel-font" style="color:var(--gold);">CLICK ANY NODE TO INSPECT TRIPLES</div>
+          <div class="card-title pixel-font" style="color:var(--gold);">Inspect Any Node</div>
           <p style="margin-top:6px;color:var(--ink-soft);">
-            Every triple (<span class="pixel-font" style="color:var(--peach);">subject → predicate → object</span>) in this 3D graph is backed by peer-reviewed, validator-checked NF1 claims with verbatim quotes and PubMed receipts. Click any predicate in the <strong>Triple Legend</strong> above to light up that subset.
+            Click any node to inspect its verified claims, verbatim quotes, and PubMed links. Use the <strong>Triple Legend</strong> above to filter by relationship type.
           </p>
           <div class="quick-row pixel-font">
             <button type="button" data-focus="CHEBI:90227" class="quick-btn">Selumetinib</button>

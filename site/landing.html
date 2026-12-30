@@ -59,14 +59,13 @@
 
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     @keyframes floatPixel { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
     .pixel-font { font-family: var(--mono); letter-spacing: 0.04em; }
     .blink-cursor { animation: blink 1s steps(1) infinite; }
     .float-pixel { animation: floatPixel 3.2s steps(4) infinite; }
     svg.pixel-art { shape-rendering: crispEdges; image-rendering: pixelated; display: block; }
 
-    /* Background Canvas + CRT Scanlines */
+    /* Background Starfield Canvas */
     #lofiCanvas {
       position: fixed;
       inset: 0;
@@ -75,51 +74,11 @@
       pointer-events: none;
       z-index: 0;
     }
-    .lofi-crt {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0) 0px,
-        rgba(0, 0, 0, 0) 2px,
-        rgba(18, 15, 36, 0.16) 3px,
-        rgba(0, 0, 0, 0) 4px
-      );
-    }
 
-    /* Cheese Toggle */
+    /* Retro Flair Toggle (calm default via body.cheese-off) */
     body.cheese-off .cheese-only { display: none !important; }
-    body.cheese-off .lofi-crt { opacity: 0; }
     .chill-only { display: none; }
     body.cheese-off .chill-only { display: inline; }
-
-    /* Top Ticker */
-    .ticker-bar {
-      position: relative;
-      z-index: 20;
-      background: #0d0a1a;
-      border-bottom: 2px solid rgba(255, 158, 100, 0.5);
-      overflow: hidden;
-      padding: 6px 0;
-      font-size: 12px;
-      color: var(--gold);
-    }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: tickerMove 32s linear infinite;
-    }
-    .ticker-track:hover { animation-play-state: paused; }
-    .ticker-group {
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      padding-right: 36px;
-      white-space: nowrap;
-    }
 
     /* Sticky HUD Header */
     .site-header {
@@ -156,15 +115,24 @@
     .brand-sub { font-size: 11px; color: var(--peach); display: block; line-height: 1.1; margin-top: 2px; }
 
     .nav-links {
-      display: none;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 24px;
+      gap: 14px;
       font-size: 12px;
-      text-transform: uppercase;
       color: #cbd5e1;
     }
+    .nav-links a {
+      padding: 3px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.12s, border-color 0.12s;
+    }
     .nav-links a:hover { color: var(--gold); }
-    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .nav-links a.active {
+      color: var(--gold);
+      font-weight: 700;
+      border-bottom-color: var(--gold);
+    }
 
     .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .hud-btn {
@@ -703,30 +671,9 @@
     .quest-modal-btn.pink:hover { background: rgba(255, 107, 157, 0.2); }
   </style>
 </head>
-<body>
+<body class="cheese-off">
 
   <canvas id="lofiCanvas" aria-hidden="true"></canvas>
-  <div class="lofi-crt" aria-hidden="true"></div>
-
-  <!-- Top 8-Bit Quest Ticker -->
-  <div class="cheese-only ticker-bar pixel-font">
-    <div class="ticker-track">
-      <div class="ticker-group">
-        <span>★ WORLD 1-1: NF1-SWARM ONLINE</span>
-        <span class="c-mint">♥ {{ACCEPTED_CLAIMS}} VERIFIED CLAIMS</span>
-        <span class="c-cyan">📜 {{PAPERS_PROCESSED}} / 16,000 PAPERS READ ({{PAPERS_PCT}}%)</span>
-        <span class="c-pink">🕹️ 10 AI PARTY MEMBERS · 1 HUMAN PI</span>
-        <span class="c-peach">☕ LOFI BEATS TO COMPILE RARE-DISEASE HISTORY TO</span>
-      </div>
-      <div class="ticker-group" aria-hidden="true">
-        <span>★ WORLD 1-1: NF1-SWARM ONLINE</span>
-        <span class="c-mint">♥ {{ACCEPTED_CLAIMS}} VERIFIED CLAIMS</span>
-        <span class="c-cyan">📜 {{PAPERS_PROCESSED}} / 16,000 PAPERS READ ({{PAPERS_PCT}}%)</span>
-        <span class="c-pink">🕹️ 10 AI PARTY MEMBERS · 1 HUMAN PI</span>
-        <span class="c-peach">☕ LOFI BEATS TO COMPILE RARE-DISEASE HISTORY TO</span>
-      </div>
-    </div>
-  </div>
 
   <!-- Sticky Cozy HUD Header -->
   <header class="site-header">
@@ -751,24 +698,23 @@
         </div>
       </a>
 
-      <nav class="nav-links pixel-font" aria-label="Main sections">
-        <a href="#mission">01.Mission</a>
-        <a href="#building">02.Build</a>
-        <a href="#assertions" class="c-gold">03.Assertions</a>
-        <a href="#who">04.Party</a>
-        <a href="graph.html" class="c-cyan">05.3D Graph</a>
+      <nav class="nav-links pixel-font" aria-label="Site navigation">
+        <a href="./" class="active" aria-current="page">Home</a>
+        <a href="graph.html">3D Graph</a>
+        <a href="city.html">Block City</a>
+        <a href="authors.html">Authors</a>
+        <a href="chat.html">Ask</a>
+        <a href="game.html">NF1-Craft</a>
+        <a href="nerd.html">Docs</a>
       </nav>
 
       <div class="header-controls">
         <button id="lofiAudioBtn" type="button" class="hud-btn pixel-font" title="Play gentle 8-bit lofi chords">
-          🎵 LOFI: <span id="lofiStatus">OFF</span>
+          🎵 Lofi: <span id="lofiStatus">OFF</span>
         </button>
-        <button id="cheeseBtn" type="button" class="hud-btn gold pixel-font" title="Toggle retro 8-bit cheesiness">
-          🧀 <span id="cheeseStatus">MAX</span>
+        <button id="cheeseBtn" type="button" class="hud-btn gold pixel-font" title="Toggle extra retro 8-bit flair">
+          🧀 Retro: <span id="cheeseStatus">OFF</span>
         </button>
-        <a href="nerd.html" class="hud-btn pink pixel-font">
-          🤓 NERD SITE →
-        </a>
       </div>
     </div>
   </header>
@@ -779,8 +725,7 @@
       <div class="container-narrow">
         <div class="hero-badge pixel-font">
           <span class="blink-cursor">▶</span>
-          <span class="cheese-only">PRESS START // MIDNIGHT LOFI RARE-DISEASE LAB</span>
-          <span class="chill-only">OPEN-SCIENCE AI RESEARCH SWARM</span>
+          <span>Open-Access NF1 Corpus Complete · {{PAPERS_PROCESSED}} Papers</span>
         </div>
 
         <h1>
@@ -789,20 +734,19 @@
         </h1>
 
         <p class="hero-lead">
-          <strong class="c-gold">nf1-swarm</strong> pairs AI research agents with one human PI to turn 90 years of Neurofibromatosis type 1 papers into an open, fact-checked knowledge graph.
+          <strong class="c-gold">nf1-swarm</strong> pairs specialist AI agents with one human PI to compile 90 years of Neurofibromatosis type 1 literature into an open, verifiable knowledge graph.
         </p>
 
         <div class="cta-row">
-          <button id="startQuestBtn" type="button" class="nes-btn gold pixel-font">▶ START QUEST</button>
-          <a href="graph.html" class="nes-btn mint pixel-font">🌌 EXPLORE 3D GRAPH</a>
-          <a href="nerd.html" class="nes-btn cyan pixel-font">🤓 ENTER NERDIER SITE →</a>
+          <button id="startQuestBtn" type="button" class="nes-btn gold pixel-font">▶ Start Here</button>
+          <a href="graph.html" class="nes-btn mint pixel-font">🌌 Explore 3D Graph</a>
         </div>
 
-        <!-- 8-Bit RPG Quest HUD -->
+        <!-- Corpus Progress HUD -->
         <div class="nes-box-static quest-hud">
           <div class="quest-top pixel-font">
-            <span class="c-gold">⚔️ MAIN QUEST: READ ALL ~16,000 NF1 PAPERS (1938–PRESENT)</span>
-            <span class="c-mint">LVL {{PAPERS_LEVEL}} · {{PAPERS_PCT}}% CLEARED</span>
+            <span class="c-gold">Corpus Progress: 100% Open-Access Complete · Expanding to Paywalled Literature (~16,000 total)</span>
+            <span class="c-mint">{{PAPERS_PCT}}% of PubMed NF1</span>
           </div>
 
           <div class="xp-track" role="progressbar" aria-valuenow="{{PAPERS_PCT}}" aria-valuemin="0" aria-valuemax="100" aria-label="NF1 papers compiled">
@@ -839,26 +783,26 @@
 
         <div class="grid-3">
           <div class="nes-box">
-            <div class="card-kicker pixel-font c-cyan">[ ITEM 01: THE CONDITION ]</div>
+            <div class="card-kicker pixel-font c-cyan">The Condition</div>
             <h3 class="card-title">What is NF1?</h3>
             <p class="card-body">
-              Classically diagnosed in ~<strong class="c-cyan">1 in 3,000</strong> births, biobank studies find pathogenic <em>NF1</em> variants in closer to <a href="{{REPO_URL}}/blob/main/claims/accepted/C7359.json" target="_blank" rel="noopener noreferrer" class="c-mint" style="text-decoration: underline; text-decoration-style: dotted;"><strong>1 in 1,286</strong></a>. Variants in this single gene affect skin, nerves, eyes, bones, and cancer risk.
+              Diagnosed in ~<strong class="c-cyan">1 in 3,000</strong> births — and found in <a href="{{REPO_URL}}/blob/main/claims/accepted/C7359.json" target="_blank" rel="noopener noreferrer" class="c-mint" style="text-decoration: underline; text-decoration-style: dotted;"><strong>1 in 1,286</strong></a> biobank genomes — <em>NF1</em> variants affect nerves, skin, eyes, bones, and cancer risk.
             </p>
           </div>
 
           <div class="nes-box">
-            <div class="card-kicker pixel-font c-pink">[ ITEM 02: THE BOSS FIGHT ]</div>
+            <div class="card-kicker pixel-font c-pink">The Problem</div>
             <h3 class="card-title">16,000 Scattered Papers</h3>
             <p class="card-body">
-              ~16,000 NF1 papers since 1938 — too many for any lab to track, and reviews drop negative results and exact experimental proof.
+              No single lab can track ~16,000 papers since 1938, and narrative reviews routinely omit negative results and exact experimental proof.
             </p>
           </div>
 
           <div class="nes-box">
-            <div class="card-kicker pixel-font c-mint">[ ITEM 03: THE VICTORY ]</div>
+            <div class="card-kicker pixel-font c-mint">The Goal</div>
             <h3 class="card-title">One Open Map of NF1</h3>
             <p class="card-body">
-              The <strong class="c-mint">entire history of NF1</strong> in one searchable, evidence-graded graph — so researchers, clinicians, and families connect clues faster.
+              The <strong class="c-mint">history of NF1</strong> in one searchable, evidence-graded graph — helping researchers, clinicians, and families connect clues faster.
             </p>
           </div>
         </div>
@@ -871,7 +815,7 @@
         <div class="stage-label pixel-font c-cyan">STAGE 02 // WHAT WE'RE BUILDING</div>
         <h2>A living knowledge graph where every fact has a receipt.</h2>
         <p class="section-intro">
-          No guessing chatbots — a disciplined assembly line of AI specialists checked by deterministic validators and human rules.
+          Specialist AI agents checked by deterministic validators and human-owned scientific rules.
         </p>
 
         <div class="grid-3">
@@ -879,7 +823,7 @@
             <div class="card-kicker pixel-font c-gold">1. READ &amp; QUOTE</div>
             <h3 class="card-title" style="color: var(--ink);">Verbatim receipts only</h3>
             <p class="card-body">
-              Agents extract claims from full-text papers with verbatim quotes, 1–5 evidence grades, and dedicated fact-checking.
+              Claims are extracted from full text with verbatim quotes, 1–5 evidence grades, and independent fact-checking.
             </p>
           </div>
 
@@ -887,7 +831,7 @@
             <div class="card-kicker pixel-font c-cyan">2. SNAP TOGETHER</div>
             <h3 class="card-title" style="color: var(--ink);">Standardized biology IDs</h3>
             <p class="card-body">
-              Every gene, protein, cell type, phenotype, and drug gets a canonical ID — linking 1990 lab work to 2026 trials.
+              Genes, proteins, cells, phenotypes, and drugs map to canonical ontology IDs — linking 1990 lab work to 2026 trials.
             </p>
           </div>
 
@@ -900,23 +844,12 @@
           </div>
         </div>
 
-        <!-- Interactive 8-Bit Overworld Map -->
+        <!-- Interactive Overworld Node Inspector -->
         <div class="nes-box-static map-card">
           <div class="map-header">
             <div>
-              <div class="pixel-font c-peach" style="font-size: 12px;">OVERWORLD MAP // CLICK A NODE TO INSPECT</div>
+              <div class="pixel-font c-peach" style="font-size: 12px;">INTERACTIVE GRAPH SAMPLE // CLICK A NODE TO INSPECT</div>
               <h3 style="font-size: 18px; font-weight: 700; margin-top: 2px;">How decades of NF1 science link up in the graph</h3>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-              <a href="graph.html" id="graphExplorerBadge" class="side-badge pixel-font" style="border-color: var(--mint); color: var(--mint);" title="Launch interactive 3D/2D NF1 Knowledge Graph Explorer">
-                🌌 3D GRAPH EXPLORER
-              </a>
-              <a href="game.html" id="cartridgeBadge" class="side-badge pixel-font" title="Play NF1-Craft: Ask Villager Stan">
-                🕹️ 8-BIT DEMO CARTRIDGE
-              </a>
-              <a href="chat.html" id="boringChatBadge" class="side-badge pixel-font" style="border-color: var(--cyan); color: var(--cyan);" title="Boring Chat: Just the science, no Minecraft">
-                💬 BORING CHAT
-              </a>
             </div>
           </div>
 
@@ -1021,10 +954,10 @@
     <section id="who" class="section">
       <div class="container">
         <div class="stage-label pixel-font c-pink">STAGE 04 // WHO WE ARE</div>
-        <h2>Meet the party.</h2>
+        <h2>Meet the team.</h2>
 
         <div class="party-grid">
-          <!-- Player 1: Gregory Way -->
+          <!-- Principal Investigator: Gregory Way -->
           <div class="nes-box party-card">
             <div>
               <div class="player-head">
@@ -1046,17 +979,17 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="pixel-font c-mint" style="font-size: 12px;">PLAYER 1 // HUMAN PI &amp; COMMANDER</div>
+                  <div class="pixel-font c-mint" style="font-size: 12px;">Principal Investigator</div>
                   <h3 style="font-size: 24px; font-weight: 900; margin-top: 2px;">Gregory Way, PhD</h3>
                   <div class="pixel-font c-peach" style="font-size: 11px; margin-top: 2px;">WAY LAB · CU ANSCHUTZ MEDICAL CAMPUS</div>
                 </div>
               </div>
 
-              <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 10px;">
-                Computational biologist building open ML and cell-biology tools. <strong class="c-gold">nf1-swarm</strong> tests how AI agents — under strict, human-owned rules — can map a rare disease in the open.
+              <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 8px;">
+                Computational biologist building open ML and cell-biology tools. <strong class="c-gold">nf1-swarm</strong> tests how AI agents — under human-owned scientific rules — can map a rare disease in the open.
               </p>
               <p style="font-size: 14px; color: var(--ink-muted);">
-                Every schema, validator, and decision is public in git and co-authored with me as PI.
+                Every schema, validator, and curation decision is public in git.
               </p>
             </div>
 
@@ -1066,11 +999,11 @@
             </div>
           </div>
 
-          <!-- AI Party + Nonchalant YouTube Shorts Side Badge -->
+          <!-- Specialist Agents + YouTube Shorts Badge -->
           <div class="nes-box party-card">
             <div>
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
-                <div class="pixel-font c-pink" style="font-size: 12px;">AI PARTY // 10 SPECIALISTS</div>
+                <div class="pixel-font c-pink" style="font-size: 12px;">AI TEAM // 10 SPECIALISTS</div>
                 <a
                   href="https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q"
                   target="_blank"
@@ -1078,12 +1011,12 @@
                   class="side-badge pink pixel-font"
                   title="Watch bite-sized NF1-swarm YouTube Shorts"
                 >
-                  📺 CH.03 SHORTS ↗
+                  📺 YouTube Shorts ↗
                 </a>
               </div>
 
-              <h3 class="card-title">The Pixel Swarm</h3>
-              <p class="card-body">Each bot has one narrow class and zero permission to skip validation:</p>
+              <h3 class="card-title">The Specialist Agents</h3>
+              <p class="card-body">Each agent owns one narrow stage and cannot bypass validation:</p>
 
               <div class="bot-grid pixel-font">
                 <div class="bot-chip c-cyan" style="border-color: rgba(92, 225, 230, 0.5);">🧭 GRAUDE · Lead</div>
@@ -1123,19 +1056,19 @@
             </svg>
           </div>
 
-          <div class="warp-warn pixel-font">⚠️ WARP ZONE: WORLD 9-9 (MAXIMUM NERDINESS AHEAD)</div>
+          <div class="warp-warn pixel-font">Technical Documentation &amp; Raw Data</div>
 
           <h2 style="margin-bottom: 12px;">
             Ready for the <span class="lofi-sunset" style="display: inline;">Nerdier Site</span>?
           </h2>
 
           <p class="section-intro" style="margin: 0 auto 28px; max-width: 560px;">
-            Full technical docs: live corpus plots, FETA architecture, evidence rubrics, Biolink schemas, LadybugDB stats, and raw data.
+            Live corpus plots, FETA architecture, evidence rubrics, Biolink schemas, LadybugDB stats, and raw data.
           </p>
 
           <div class="cta-row" style="margin-bottom: 0;">
-            <a href="nerd.html" class="nes-btn mint pixel-font">🤓 WARP TO NERDIER SITE →</a>
-            <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer" class="nes-btn dark pixel-font">💻 GITHUB REPO ↗</a>
+            <a href="nerd.html" class="nes-btn mint pixel-font">📚 Open Docs &amp; Methods →</a>
+            <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer" class="nes-btn dark pixel-font">💻 GitHub Repo ↗</a>
           </div>
         </div>
       </div>
@@ -1145,7 +1078,7 @@
   <footer class="pixel-font">
     <div class="footer-inner">
       <span>NF1-SWARM · WAY LAB · OPEN SCIENCE · <a href="authors.html" title="NF1 Authorship Observatory" aria-label="NF1 Authorship Observatory" style="opacity:0.88; text-decoration:none; color:var(--cyan); transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.88'">🔭 NF1 Authors</a></span>
-      <span class="cheese-only c-peach">INSERT COIN TO CONTINUE RESEARCH · {{UPDATED_DATE}}</span>
+      <span><span class="cheese-only c-peach">INSERT COIN TO CONTINUE RESEARCH · </span>Updated {{UPDATED_DATE}}</span>
     </div>
   </footer>
 
@@ -1185,7 +1118,7 @@
           <div class="quest-path-actions pixel-font">
             <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer" class="quest-modal-btn">🐙 GITHUB REPO ↗</a>
             <a href="https://www.youtube.com/channel/UC79RWXmRCY8Gua2gpHdZG9Q" target="_blank" rel="noopener noreferrer" class="quest-modal-btn pink">📺 YOUTUBE SHORTS ↗</a>
-            <a href="nerd.html" class="quest-modal-btn mint">🤓 NERDIER SITE →</a>
+            <a href="nerd.html" class="quest-modal-btn mint">📚 DOCS &amp; METHODS →</a>
           </div>
         </div>
       </div>
@@ -1226,14 +1159,14 @@
         }
       });
 
-      // 1. Cheese Level Toggle
+      // 1. Retro Flair Toggle (calm default)
       var cheeseBtn = document.getElementById("cheeseBtn");
       var cheeseStatus = document.getElementById("cheeseStatus");
-      var cheeseOn = true;
+      var cheeseOn = false;
       cheeseBtn.addEventListener("click", function () {
         cheeseOn = !cheeseOn;
         document.body.classList.toggle("cheese-off", !cheeseOn);
-        cheeseStatus.textContent = cheeseOn ? "MAX" : "CHILL";
+        cheeseStatus.textContent = cheeseOn ? "ON" : "OFF";
       });
 
       // 2. Interactive 8-Bit Overworld Dialogue Inspector (Real Accepted Claims + Randomized Scientific Framing)
