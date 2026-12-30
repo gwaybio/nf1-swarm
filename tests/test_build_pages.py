@@ -686,10 +686,11 @@ def test_authors_explorer_easter_egg_generation_and_links(tmp_path: Path):
     ):
         assert tab_label in authors_html
 
-    # Easter-egg links in city.html (Penthouse) and landing.html footer — NEVER in #questModal
+    # Easter-egg links in city.html (Penthouse shiny floor crystal -> ?borough=) and landing.html footer — NEVER in #questModal
     city_html = (out / "city.html").read_text(encoding="utf-8")
-    assert 'href="authors.html"' in city_html
+    assert "authors.html?borough=" in city_html
     assert "ENTER AUTHORSHIP OBSERVATORY (EASTER EGG)" in city_html
+    assert "URLSearchParams" in authors_html
 
     landing_html = (out / "index.html").read_text(encoding="utf-8")
     footer_match = re.search(r"<footer.*?</footer\s*>", landing_html, re.DOTALL)
