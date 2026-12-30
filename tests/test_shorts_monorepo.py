@@ -119,9 +119,6 @@ def test_graphic_agent_validates_and_renders_offline(tmp_path):
         ],
     }
     assert ga.validate_spec(spec)["name"] == "placebo_bars"
-    out_png = tmp_path / "bars.png"
-    ga.render_spec(spec, out_png, size=256)
-    assert out_png.is_file() and out_png.stat().st_size > 500
 
     # Reject unsupported shape types and out-of-range coordinates
     bad = dict(spec, shapes=[{"type": "eval", "x0": 0.1, "y0": 0.1, "x1": 0.2, "y1": 0.2}])
@@ -130,6 +127,12 @@ def test_graphic_agent_validates_and_renders_offline(tmp_path):
         raise AssertionError("Expected ValueError for unsupported shape type")
     except ValueError:
         pass
+
+    import pytest
+    pytest.importorskip("PIL", reason="pillow is an optional --extra shorts dependency")
+    out_png = tmp_path / "bars.png"
+    ga.render_spec(spec, out_png, size=256)
+    assert out_png.is_file() and out_png.stat().st_size > 500
 
 
 def test_story_jargon_guard_rejects_raw_pv_and_undefined_mpnst():
