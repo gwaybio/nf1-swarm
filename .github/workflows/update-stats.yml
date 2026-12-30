@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '0 3 * * *'   # 03:00 UTC daily (after the nightly stats at 02:00)
   workflow_dispatch:
+    inputs:
+      fast_stats_only:
+        description: "Skip slow plots/API refreshes and only update README tables + claims/provenance.csv (~25s)"
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: update-stats
@@ -26,20 +32,97 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync --extra docs
+        run: |
+          if [ "${{ inputs.fast_stats_only }}" = "true" ]; then
+            uv sync --frozen
+          else
+            uv sync --frozen --extra docs
+          fi
 
-      - name: Generate scope drift figure
+      - name: Generate plots and refresh entity names in parallel
+        if: ${{ !inputs.fast_stats_only }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          rm -f /tmp/scope_drift.png
-          if ! uv run --extra docs python scripts/plot_scope_drift.py \
-            --repo "${{ github.repository }}" \
-            --git-ref HEAD \
-            --output /tmp/scope_drift.png; then
-            echo "::warning::plot_scope_drift.py failed transiently (e.g. NCBI E-utilities outage); proceeding with README and provenance stats update only."
-            rm -f /tmp/scope_drift.png
+          set -uo pipefail
+          rm -rf /tmp/stats_stage /tmp/stats_logs
+          mkdir -p /tmp/stats_stage /tmp/stats_logs
+          : > /tmp/update_stats.out
+
+          # Copy entity_names.csv into staging so refresh_entity_names.py never races with plot_graph_overview.py
+          if [ -f knowledge-graph/seeds/entity_names.csv ]; then
+            cp knowledge-graph/seeds/entity_names.csv /tmp/stats_stage/entity_names.csv
           fi
+
+          # 1. Scope drift figure (non-fatal on transient NCBI/GitHub failure)
+          (
+            uv run --no-sync python scripts/plot_scope_drift.py \
+              --repo "${{ github.repository }}" \
+              --git-ref HEAD \
+              --output /tmp/stats_stage/scope_drift.png
+          ) > /tmp/stats_logs/scope_drift.log 2>&1 &
+          pid_scope=$!
+
+          # 2. Entity name backfill (non-fatal on transient external API failure)
+          (
+            uv run --no-sync python scripts/refresh_entity_names.py \
+              --csv /tmp/stats_stage/entity_names.csv
+          ) > /tmp/stats_logs/entity_names.log 2>&1 &
+          pid_names=$!
+
+          # 3. Knowledge graph overview figures (required)
+          (
+            uv run --no-sync python scripts/plot_graph_overview.py \
+              --hairball-output /tmp/stats_stage/graph_hairball.png \
+              --composition-output /tmp/stats_stage/graph_composition.png
+          ) > /tmp/stats_logs/graph_overview.log 2>&1 &
+          pid_graph=$!
+
+          # 4. Literature corpus figures + CSV caches (required)
+          (
+            uv run --no-sync python literature/plots.py \
+              --output /tmp/stats_stage/papers_by_year_cdf.png \
+              --field-output /tmp/stats_stage/papers_by_field_cdf.png \
+              --access-output /tmp/stats_stage/papers_by_access_stacked.png
+          ) > /tmp/stats_logs/lit_plots.log 2>&1 &
+          pid_lit=$!
+
+          rc_scope=0; wait "$pid_scope" || rc_scope=$?
+          rc_names=0; wait "$pid_names" || rc_names=$?
+          rc_graph=0; wait "$pid_graph" || rc_graph=$?
+          rc_lit=0;   wait "$pid_lit"   || rc_lit=$?
+
+          echo "=== refresh_entity_names.py (exit=$rc_names) ===" | tee -a /tmp/update_stats.out
+          cat /tmp/stats_logs/entity_names.log | tee -a /tmp/update_stats.out
+          if [ "$rc_names" -ne 0 ]; then
+            echo "::warning::refresh_entity_names.py failed transiently (exit=$rc_names); proceeding with existing entity_names.csv."
+            rm -f /tmp/stats_stage/entity_names.csv
+          fi
+
+          echo "=== plot_scope_drift.py (exit=$rc_scope) ===" | tee -a /tmp/update_stats.out
+          cat /tmp/stats_logs/scope_drift.log | tee -a /tmp/update_stats.out
+          if [ "$rc_scope" -ne 0 ]; then
+            echo "::warning::plot_scope_drift.py failed transiently (exit=$rc_scope, e.g. NCBI E-utilities outage); proceeding without scope_drift.png."
+            rm -f /tmp/stats_stage/scope_drift.png
+          fi
+
+          echo "=== plot_graph_overview.py (exit=$rc_graph) ===" | tee -a /tmp/update_stats.out
+          cat /tmp/stats_logs/graph_overview.log | tee -a /tmp/update_stats.out
+
+          echo "=== literature/plots.py (exit=$rc_lit) ===" | tee -a /tmp/update_stats.out
+          cat /tmp/stats_logs/lit_plots.log | tee -a /tmp/update_stats.out
+
+          if [ "$rc_graph" -ne 0 ] || [ "$rc_lit" -ne 0 ]; then
+            echo "ERROR: required plotting step failed (plot_graph_overview=$rc_graph, literature/plots=$rc_lit)" >&2
+            exit 1
+          fi
+
+          # Preserve updated literature CSV caches in staging so git reset --hard on push retry won't lose them
+          for csv_name in paper_access.csv paper_fields.csv; do
+            if [ -f "literature/${csv_name}" ]; then
+              cp "literature/${csv_name}" "/tmp/stats_stage/${csv_name}"
+            fi
+          done
 
       - name: Update stats and push with retry
         run: |
@@ -53,15 +136,33 @@ jobs:
               git reset --hard origin/main
             fi
 
-            uv run python scripts/refresh_entity_names.py | tee /tmp/update_stats.out || echo "::warning::refresh_entity_names.py failed transiently; proceeding with existing entity_names.csv."
-            uv run python scripts/update_stats.py | tee -a /tmp/update_stats.out
-            uv run --extra docs python scripts/plot_graph_overview.py --hairball-output docs/graph_hairball.png --composition-output docs/graph_composition.png | tee -a /tmp/update_stats.out
-            uv run --extra docs python literature/plots.py --output literature/papers_by_year_cdf.png --field-output literature/papers_by_field_cdf.png --access-output literature/papers_by_access_stacked.png | tee -a /tmp/update_stats.out
-            if [ -f /tmp/scope_drift.png ]; then
-              cp /tmp/scope_drift.png docs/scope_drift.png
-              git add README.md claims/provenance.csv knowledge-graph/seeds/entity_names.csv docs/graph_hairball.png docs/graph_composition.png literature/papers_by_year_cdf.png literature/papers_by_field_cdf.png literature/papers_by_access_stacked.png literature/paper_access.csv literature/paper_fields.csv docs/scope_drift.png
-            else
-              git add README.md claims/provenance.csv knowledge-graph/seeds/entity_names.csv docs/graph_hairball.png docs/graph_composition.png literature/papers_by_year_cdf.png literature/papers_by_field_cdf.png literature/papers_by_access_stacked.png literature/paper_access.csv literature/paper_fields.csv
+            stage_files=()
+            copy_staged() {
+              local src="$1"
+              local dst="$2"
+              if [ -f "$src" ]; then
+                cp "$src" "$dst"
+                stage_files+=("$dst")
+              fi
+            }
+
+            if [ "${{ inputs.fast_stats_only }}" != "true" ]; then
+              copy_staged /tmp/stats_stage/entity_names.csv knowledge-graph/seeds/entity_names.csv
+              copy_staged /tmp/stats_stage/scope_drift.png docs/scope_drift.png
+              copy_staged /tmp/stats_stage/graph_hairball.png docs/graph_hairball.png
+              copy_staged /tmp/stats_stage/graph_composition.png docs/graph_composition.png
+              copy_staged /tmp/stats_stage/papers_by_year_cdf.png literature/papers_by_year_cdf.png
+              copy_staged /tmp/stats_stage/papers_by_field_cdf.png literature/papers_by_field_cdf.png
+              copy_staged /tmp/stats_stage/papers_by_access_stacked.png literature/papers_by_access_stacked.png
+              copy_staged /tmp/stats_stage/paper_access.csv literature/paper_access.csv
+              copy_staged /tmp/stats_stage/paper_fields.csv literature/paper_fields.csv
+            fi
+
+            uv run --no-sync python scripts/update_stats.py | tee /tmp/update_stats_fast.out
+
+            git add README.md claims/provenance.csv
+            if [ "${#stage_files[@]}" -gt 0 ]; then
+              git add "${stage_files[@]}"
             fi
 
             if git diff --cached --quiet; then
@@ -87,12 +188,16 @@ jobs:
             fi
           done
 
-          if [ -f /tmp/update_stats.out ]; then
-            {
-              echo "## README stats update"
-              echo ""
-              echo '```text'
+          {
+            echo "## README stats update"
+            echo ""
+            echo '```text'
+            if [ -f /tmp/update_stats.out ]; then
               cat /tmp/update_stats.out
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
+            fi
+            if [ -f /tmp/update_stats_fast.out ]; then
+              echo "=== update_stats.py ==="
+              cat /tmp/update_stats_fast.out
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
