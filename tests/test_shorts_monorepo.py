@@ -231,3 +231,25 @@ def test_editorial_review_validation_and_claim_loading():
         "edits": ["Explain why in Scene 2."],
     })
     assert downgraded["decision"] == "revise"
+
+
+def test_private_upload_metadata_sets_ai_disclosure_and_content_fields(tmp_path):
+    pu = _import_shorts("private_upload")
+    body = pu.metadata("How common is NF1?", "Evidence-backed NF1 summary.")
+    assert body["snippet"]["categoryId"] == "27"
+    assert body["snippet"]["defaultLanguage"] == "en"
+    assert body["snippet"]["defaultAudioLanguage"] == "en"
+    assert body["status"]["privacyStatus"] == "private"
+    assert body["status"]["containsSyntheticMedia"] is True
+    assert body["status"]["selfDeclaredMadeForKids"] is False
+    assert body["status"]["embeddable"] is True
+    assert body["status"]["publicStatsViewable"] is True
+    assert body["status"]["license"] == "youtube"
+
+    # Non-private or scheduled uploads must still be rejected
+    bad = {"status": {"privacyStatus": "public"}}
+    try:
+        pu.deliver(None, "UC123", tmp_path / "v.mp4", bad, tmp_path / "upload.json")
+        raise AssertionError("Expected ValueError for public upload")
+    except ValueError as exc:
+        assert "private" in str(exc).lower()

@@ -41,13 +41,28 @@ def lookup(session,resource,**params):
     r=session.get(API+resource,params=params,timeout=30);r.raise_for_status();return r.json()['items']
 
 
-def metadata(title,description):
+ALLOWED_STATUS_KEYS=frozenset({'privacyStatus','selfDeclaredMadeForKids','containsSyntheticMedia','embeddable','publicStatsViewable','license'})
+
+
+def metadata(title,description,*,contains_synthetic_media=True,made_for_kids=False):
     if not title.strip() or len(title)>100 or len(description.encode())>5000 or re.search('[<>]',title+description):raise ValueError('Invalid YouTube metadata')
-    return {'snippet':{'title':title,'description':description,'categoryId':'27','defaultLanguage':'en','defaultAudioLanguage':'en'},'status':{'privacyStatus':'private'}}
+    return {
+        'snippet':{'title':title,'description':description,'categoryId':'27','defaultLanguage':'en','defaultAudioLanguage':'en'},
+        'status':{
+            'privacyStatus':'private',
+            'selfDeclaredMadeForKids':bool(made_for_kids),
+            'containsSyntheticMedia':bool(contains_synthetic_media),
+            'embeddable':True,
+            'publicStatsViewable':True,
+            'license':'youtube',
+        },
+    }
 
 
 def deliver(session,channel,video,body,receipt):
-    if body['status']!={'privacyStatus':'private'}:raise ValueError('Only unscheduled private uploads allowed')
+    status_in=body.get('status') or {}
+    if status_in.get('privacyStatus')!='private' or status_in.get('publishAt') or not set(status_in).issubset(ALLOWED_STATUS_KEYS):
+        raise ValueError('Only unscheduled private uploads allowed')
     if receipt.exists():
         record=json.loads(receipt.read_text())
         if record.get('channel')!=channel or not record.get('id'):raise ValueError('Pending or mismatched upload. Check Studio before retrying: '+str(receipt))
@@ -73,3 +88,25 @@ def deliver(session,channel,video,body,receipt):
             if status['uploadStatus']!='uploaded':raise ValueError('Upload status: '+status['uploadStatus'])
         time.sleep(5)
     raise ValueError('Processing not confirmed. Retry the same question to recheck without uploading twice.')
+
+
+def upload_episode(episode_dir):
+    folder=Path(episode_dir).resolve()
+    out=folder/'out'/'short'
+    video=out/'short.mp4'
+    if not video.is_file():raise FileNotFoundError(f'Missing rendered video: {video}')
+    ep=json.loads((folder/'episode.json').read_text())
+    title=ep['cuts']['short']['question']
+    desc=(out/'description.txt').read_text()
+    body=metadata(title,desc)
+    (out/'metadata.json').write_text(json.dumps(body,indent=2,ensure_ascii=False))
+    session,channel=connect()
+    return deliver(session,channel,video,body,folder/'upload.json')
+
+
+if __name__=='__main__':
+    import sys
+    if len(sys.argv)<2:sys.exit('Usage: private_upload.py <episode_dir> [<episode_dir> ...]')
+    for arg in sys.argv[1:]:
+        url=upload_episode(arg)
+        print(f'UPLOADED {arg} -> {url}',flush=True)
