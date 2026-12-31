@@ -8,7 +8,33 @@
   "source_date": "2017-11-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +45,16 @@
       "event": "extracted",
       "date": "2026-12-31",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-31",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": null,
   "tissue": null,
@@ -37,5 +69,5 @@
   "knowledge_level": "observation",
   "assay": "targeted massively parallel sequencing (108-gene MEL V1 capture panel)",
   "source_quote": "In the samples from the 371 unique individuals, 203 (55%) had mutations in BRAF, 72 (19%) in RAS (NRAS, KRAS) and 22 (6%) in NF1 (Figure 1D). As discussed in detail below, some samples had mutations in more than one of these genes, and for this purpose they were included in the most prevalent mutation group (e.g. those with BRAF and RAS mutations in the BRAF mutant group, and those with RAS and NF1 mutations in the RAS group).",
-  "notes": "Results (Variability between cell lines, PDX, PDX CL and patient tumors; Figure 1D). Hierarchical mutually exclusive subtype assignment across 371 unique melanoma patients (cell lines, PDX, PDX CL, and patient tumors; 6% non-cutaneous). Samples with both BRAF or RAS and NF1 mutations were assigned to the BRAF or RAS group respectively, explaining why 22 (6%) are in the NF1 subtype whereas 35 (10.2%) carried deleterious NF1 mutations overall."
+  "notes": "Results (Variability between cell lines, PDX, PDX CL and patient tumors; Figure 1D). Hierarchical mutually exclusive subtype assignment across 371 unique melanoma patients (cell lines, PDX, PDX CL, and patient tumors; 6% non-cutaneous). Samples with both BRAF or RAS and NF1 mutations were assigned to the BRAF or RAS group respectively, explaining why 22 (6%) are in the NF1 subtype whereas 35 (10.2%) carried deleterious NF1 mutations overall. Grounding (Otto, 2026-12-31): NF1=NCBIGene:4763, BRAF=NCBIGene:673, NRAS=NCBIGene:4893, KRAS=NCBIGene:3845, melanoma=MONDO:0005105, human=NCBITaxon:9606 via SRI Name Resolver/Node Normalizer & NF1 core cache. Claim-only (semantic_triple: null): multi-subtype prevalence breakdown across four mutually exclusive driver groups does not map cleanly to a single binary Biolink predicate. RTX-KG2 lookup for NCBIGene:4763|MONDO:0005105 returned 0 matches."
 }

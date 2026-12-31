@@ -8,7 +8,23 @@
   "source_date": "2017-11-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5683057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-31",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-31",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": null,
   "tissue": null,
@@ -37,5 +59,5 @@
   "knowledge_level": "observation",
   "assay": "targeted massively parallel sequencing (108-gene MEL V1 / 119-gene MEL V2 capture panels)",
   "source_quote": "Twenty-six of the 30 NF1-mutated melanomas (87%) harbored concurrent deleterious/likely deleterious MAPK signaling pathway mutations (Table 1). Two of the remaining four NF1 mutated melanomas had VUSs in MAP3K5 (WM4242 also had a deleterious mutation in ROS1 [c.780-1G>A]).",
-  "notes": "Results (MAPK signaling pathway mutations; Table 1). Evaluated within the treatment-naive and immunotherapy cohort (317 unique patients; 85% of unique cohort) sequenced on the 108-gene MEL V1 / 119-gene MEL V2 panels. Discussion notes no observed difference between tumors with one or two truncating NF1 mutations or accompanying wild-type allele loss, and notes co-occurring deleterious mutations across numerous MAPK genes including MAP3K5 and MAP3K9 without specific enrichment for RASopathy genes. Flag: Table 1 body is empty/inaccessible in the PMC BioC full text."
+  "notes": "Results (MAPK signaling pathway mutations; Table 1). Evaluated within the treatment-naive and immunotherapy cohort (317 unique patients; 85% of unique cohort) sequenced on the 108-gene MEL V1 / 119-gene MEL V2 panels. Discussion notes no observed difference between tumors with one or two truncating NF1 mutations or accompanying wild-type allele loss, and notes co-occurring deleterious mutations across numerous MAPK genes including MAP3K5 and MAP3K9 without specific enrichment for RASopathy genes. Flag: Table 1 body is empty/inaccessible in the PMC BioC full text. Grounding (Otto, 2026-12-31): NF1=NCBIGene:4763, MAPK signaling pathway=REACT:R-HSA-5683057 (MAPK family signaling cascades), melanoma=MONDO:0005105, human=NCBITaxon:9606 via SRI Name Resolver/Node Normalizer & NF1 core cache. Claim-only (semantic_triple: null): concurrent mutation prevalence across NF1 and other MAPK pathway genes in melanoma has no clean binary Biolink predicate. RTX-KG2 lookup for NCBIGene:4763|MONDO:0005105 returned 0 matches."
 }
