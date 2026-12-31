@@ -31,7 +31,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 <!-- STATS_START -->
 | 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
 |:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 41770 | 2424 | 0 | 5193 (~32.5%) | 2026-12-31 UTC |
+| 41910 | 2430 | 1 | 5213 (~32.6%) | 2026-12-31 UTC |
 <!-- STATS_END -->
 
 > **🧬 What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
@@ -47,7 +47,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 
 | 📄 Papers mined | ❓ Total questions | 🟡 Raw | 🟢 Ready | 🔀 Merged | 🗑️ Dropped |
 |:---------------:|:------------------:|:------:|:--------:|:---------:|:----------:|
-| 4196 | 6885 | 1 | 6799 | 29 | 56 |
+| 4221 | 6929 | 0 | 6841 | 31 | 57 |
 
 > **❓ What is a question?** A specific open scientific question mined from primary paper Discussions/Conclusions (or submitted by researchers) and tracked in [`questions/backlog.jsonl`](questions/backlog.jsonl).
 >
@@ -63,7 +63,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 
 | ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Accepted | ⏳ Pending | 🚫 Rejected |
 |:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:-----------:|:----------:|:-----------:|
-| 5 | 162 | 33 | 7 | 905 | 1112 | 0 | 51 |
+| 5 | 165 | 33 | 7 | 919 | 1129 | 0 | 52 |
 
 > **💡 What is an assertion?** An evidence-graded synthesis answering one scientific question by weighing all relevant accepted claims across independent studies — including null and contradictory results — with an explicit scope and verdict.
 >
@@ -83,7 +83,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 <!-- GRAPH_STATS_START -->
 | 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |
 |:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|
-| 59892 | 11842 | 206437 | 2438 | 162229 |
+| 60096 | 11869 | 207144 | 2444 | 162790 |
 <!-- GRAPH_STATS_END -->
 
 > **🕸️ What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, curated `Assertion` nodes, their source `Publication` nodes, and all biological entities.
