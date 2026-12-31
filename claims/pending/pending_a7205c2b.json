@@ -13,22 +13,54 @@
   "source_tier": "primary",
   "source_quote": "One patient with NF-1 had an aneurysm of the anterior communicating artery, and one patient with idiopathic MAS had diffuse abnormalities, with multiple aneurysms and areas of discrete stenosis.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Dilatation of the cerebral artery",
+    "object_id": "HP:0004944"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "Neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "HP:0004944",
+      "label": "Phenotype",
+      "name": "Dilatation of the cerebral artery",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0015446",
+      "label": "Disease",
+      "name": "atypical coarctation of aorta",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-31",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-31",
+      "agent": "otto"
     }
   ],
-  "notes": "Results, Neurovascular involvement: \"Fifteen patients (28%) underwent neurovascular imaging. The indication was neurologic symptoms in 10 patients, whereas in 5 patients imaging was carried out as part of a general evaluation of vasculopathy. Seven of the 10 patients undergoing neurovascular imaging due to symptoms were found to have vascular abnormalities.\" (53-patient retrospective MAS cohort).",
-  "tissue": "anterior communicating artery"
+  "notes": "Results, Neurovascular involvement: \"Fifteen patients (28%) underwent neurovascular imaging. The indication was neurologic symptoms in 10 patients, whereas in 5 patients imaging was carried out as part of a general evaluation of vasculopathy. Seven of the 10 patients undergoing neurovascular imaging due to symptoms were found to have vascular abnormalities.\" (53-patient retrospective MAS cohort). [Otto 2026-12-31] Grounded via SRI Name Resolver + Node Normalizer and EBI OLS4 (MONDO, HPO, UBERON, NCBITaxon). Cerebral aneurysm -> HP:0004944 (Dilatation of the cerebral artery; exact synonym 'Cerebral aneurysm'), with anatomic specificity in tissue_id UBERON:0006764 (anterior communicating artery). Midaortic syndrome -> MONDO:0015446. RTX-KG2 checks: MONDO:0018975|HP:0004944 and MONDO:0018975|MONDO:0005291 returned 0 edges.",
+  "tissue": "anterior communicating artery",
+  "tissue_id": "UBERON:0006764"
 }

@@ -15,19 +15,44 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "Neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0015446",
+      "label": "Disease",
+      "name": "atypical coarctation of aorta",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002617",
+      "label": "Phenotype",
+      "name": "Vascular dilatation",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-31",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-31",
+      "agent": "otto"
     }
   ],
-  "notes": "Results, Percutaneous Interventions: \"Thirty patients underwent a total of 59 percutaneous interventions.\" and \"There were 16 complications in 59 catheterization procedures (27%) (Table 3).\" Retrospective single-center cohort of 53 MAS patients; Fisher's exact test / Wilcoxon rank sum test (Methods, Statistical Analysis). Table 3 not present in PMC full-text XML."
+  "notes": "Results, Percutaneous Interventions: \"Thirty patients underwent a total of 59 percutaneous interventions.\" and \"There were 16 complications in 59 catheterization procedures (27%) (Table 3).\" Retrospective single-center cohort of 53 MAS patients; Fisher's exact test / Wilcoxon rank sum test (Methods, Statistical Analysis). Table 3 not present in PMC full-text XML. [Otto 2026-12-31] Grounded via SRI Name Resolver + Node Normalizer and EBI OLS4 (MONDO, HPO, NCBITaxon). Midaortic syndrome -> MONDO:0015446; aneurysm -> HP:0002617 (Vascular dilatation; exact synonym 'Aneurysm'). Iatrogenic vascular tears not mapped to HP:0005294 (Arterial dissection) to avoid over-mapping. Claim-only (semantic_triple: null, DESIGN.md A7): procedural risk factor / clinical complication outcome for catheter-based interventions; no Biolink predicate in edge_constraints.yaml fits cleanly. RTX-KG2 checks: MONDO:0018975|MONDO:0015446 and MONDO:0018975|HP:0002617 returned 0 edges."
 }
