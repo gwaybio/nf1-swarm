@@ -6037,3 +6037,4 @@
 | Kawamata et al. (2008) — Exp Hematol | 18723266 | 1 | 2026-12-31 | pending_1575a295 |
 | Dehner CA, Platero-Portillo T, Jour G et al. (2025) Mod Pathol — retrospective series of 20 sporadic fusion-driven benign hybrid peripheral nerve sheath tumors (14 VGLL3 fusions, 2 TOX::TEAD1, 1 TEAD1::NCOA2, 1 KANK1::CDK5RAP2, 1 SRF::MYOCD, 1 RREB1::LPP hybrid schwannoma-neurofibroma; PMC13140565 NIHMS2162630 full text and Tables 1-2 read; ErratumIn PMID:40716357 noted; zero NF1 patients, NF1 sequencing, or NF1 biology — NF1 mentioned only in background/Discussion citing Harder et al. 2012 [PMID:22446939], Nihous et al. 2022 [PMID:35256555], and Montgomery et al. 2016 [PMID:26709712]; out of scope, 0 NF1 claims) | 40484320 | 0 | 2026-12-31 | 0 claims |
 | Hu et al. (2021) | 33471974 | 1 | 2026-12-31 | d2e64487 |
+| Chen et al. (2013) Cancer Cell | 24332040 | 3 | 2026-12-31 | c5df92b7, 12095350, e140f3b3 |
