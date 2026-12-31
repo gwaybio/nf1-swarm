@@ -6042,3 +6042,4 @@
 | Porras et al. (2013) Pediatr Nephrol | 23775038 | 4 | 2026-12-31 | pending_8a62e5b7, pending_f20a344e, pending_4a4c59e0, pending_a7205c2b |
 | Lai JP et al. (2012) Mod Pathol | 22388761 | 1 | 2026-12-31 | pending_974d35a9 |
 | Garman et al. (2017) Cell Rep | 29141224 | 8 | 2026-12-31 | c4c92db8, cca4ec57, 409ad62d, 7733eaf3, c7be7680, d23f8a2f, 5b5aeb36, efd70428 |
+| Spunt et al. (2020) Lancet Oncol | 31786124 | 2 | 2026-12-31 | 6d78f8bb, 45fdfee6 |
