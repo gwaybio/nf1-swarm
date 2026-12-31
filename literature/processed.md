@@ -6043,3 +6043,4 @@
 | Lai JP et al. (2012) Mod Pathol | 22388761 | 1 | 2026-12-31 | pending_974d35a9 |
 | Garman et al. (2017) Cell Rep | 29141224 | 8 | 2026-12-31 | c4c92db8, cca4ec57, 409ad62d, 7733eaf3, c7be7680, d23f8a2f, 5b5aeb36, efd70428 |
 | Spunt et al. (2020) Lancet Oncol | 31786124 | 2 | 2026-12-31 | 6d78f8bb, 45fdfee6 |
+| Janku et al. 2019 (Mol Cancer Ther) | 31015311 | 1 | 2026-12-31 | pending_6e551f9c |
