@@ -10,7 +10,18 @@
   "source_date": "2020-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +32,21 @@
       "event": "extracted",
       "date": "2026-12-31",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-31",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse (Mus musculus, FVB/NJ strain)",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
-  "cell_type_id": null,
+  "cell_type_id": "CL:2000064",
   "tissue": "ovarian surface epithelium",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001304",
   "genotype": "Trp53+/-",
   "genotype_id": null,
   "construct": "LentiCRISPRv2 minilibrary (60 constructs, 3 sgRNAs per gene targeting 20 putative HGSOC driver genes including Nf1; MOI ~7)",
@@ -43,5 +59,5 @@
   "knowledge_level": "knowledge_assertion",
   "cell_type": "ovarian surface epithelium cell",
   "source_quote": "For many genes in our study, there was no evidence for their involvement in OSE transformation. They include Apc, Crebbp, Fancm, Nf1, Csmd3, Map2k4, Brca1, and Prim2.",
-  "notes": "Primary screen of 20 TCGA-identified putative HGSOC driver genes (3 sgRNAs/gene, MOI ~7) in primary FVB/NJ Trp53+/- mouse OSE cells plated in soft agar (Discussion, paragraph 10). Study assessed transformation initiation only ('Our study only assessed transformation initiation, so it is possible that these genes facilitate later stages of carcinogenesis'). Nf1 was not individually tested in targeted validation assays (Figure 4B/S11) because it was underrepresented overall in OSE-SC transformants."
+  "notes": "Primary screen of 20 TCGA-identified putative HGSOC driver genes (3 sgRNAs/gene, MOI ~7) in primary FVB/NJ Trp53+/- mouse OSE cells plated in soft agar (Discussion, paragraph 10). Study assessed transformation initiation only ('Our study only assessed transformation initiation, so it is possible that these genes facilitate later stages of carcinogenesis'). Nf1 was not individually tested in targeted validation assays (Figure 4B/S11) because it was underrepresented overall in OSE-SC transformants. | Grounded by Otto (2026-12-31): claim-only (semantic_triple=null per DESIGN.md A7 — null finding of no evidence for mouse Nf1 involvement in soft-agar adhesion-independent transformation initiation; no Biolink predicate in edge_constraints.yaml v2.2 captures assay-level transformation initiation non-involvement). Entities: NCBIGene:18015 (Mus musculus Nf1; human ortholog NCBIGene:4763 / HGNC:7765), NCBIGene:22059 (Mus musculus Trp53; human ortholog NCBIGene:7157). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:2000064 (ovarian surface epithelial cell), tissue_id=UBERON:0001304 (germinal epithelium of ovary; exact synonym: ovarian surface epithelium); genotype_id=null (Trp53+/- MGI allele accession not specified in claim text); assay_id=null (no exact OBI term for combined soft agar colony formation + sgRNA barcode NGS). Evidence type ECO:0000178 (in vivo assay evidence; living cells in culture) verified via identifier_lookups.py. RTX-KG2c check (2026-12-31): 0 edges for NCBIGene:4763 -> MONDO:0005140 (ovarian carcinoma) and 0 edges for NCBIGene:4763 -> MONDO:0006046 (ovarian serous cystadenocarcinoma). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-31); EBI OLS4 (UBERON, CL, MONDO, NCBITaxon, ECO; accessed 2026-12-31); RTX-KG2c PloverDB (accessed 2026-12-31)."
 }
