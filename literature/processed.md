@@ -6041,3 +6041,4 @@
 | Wang et al. (2019) | 30576282 | 21 | 2026-12-31 | a3368c42, 4f33e893, 1365e551, cc506c5d, 7d7bb2d0, caf91453, 04612df2, 50a7b46e, 3cd04d8e, 639561ce, 55fd8820, 8c995f4d, 04000a39, a4daf91e, 26721fc8, a4709fd0, 782093ab, ec3dda6a, 578aad74, 2f87cf60, 4bee01fb |
 | Porras et al. (2013) Pediatr Nephrol | 23775038 | 4 | 2026-12-31 | pending_8a62e5b7, pending_f20a344e, pending_4a4c59e0, pending_a7205c2b |
 | Lai JP et al. (2012) Mod Pathol | 22388761 | 1 | 2026-12-31 | pending_974d35a9 |
+| Garman et al. (2017) Cell Rep | 29141224 | 8 | 2026-12-31 | c4c92db8, cca4ec57, 409ad62d, 7733eaf3, c7be7680, d23f8a2f, 5b5aeb36, efd70428 |
