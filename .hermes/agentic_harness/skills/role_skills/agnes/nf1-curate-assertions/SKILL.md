@@ -22,7 +22,7 @@ An Assertion is the best current answer to a scientific question, derived by Sta
 
    | Verdict | What it requires |
    |---|---|
-   | `established` | Replicated in independent studies, no unexplained contrary evidence |
+   | `established` | Replicated in independent studies, no unexplained contrary evidence (minority `challenges` claims are permitted only when `independent_study_count >= 3`, `supports >= 3x challenges`, and you verify each `challenges` entry's explanation is genuinely accounted for by scope/cohort/model/power rather than hand-waved) |
    | `supported` | More than one independent study agrees, limits named |
    | `conflicting` | Credible evidence on both sides, with the difference explained rather than averaged |
    | `refuted` | The weight of the evidence is against it |

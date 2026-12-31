@@ -130,13 +130,46 @@ def test_study_count_inflation_is_rejected(fake_claims_dir: Path):
     assert any("exceeds distinct source PMIDs" in e for e in res.errors)
 
 
-def test_established_rejects_challenging_claim(fake_claims_dir: Path):
+def test_established_rejects_unexplained_or_imbalanced_challenging_claim(fake_claims_dir: Path):
     data = _valid_established_assertion()
     data["argument"].append({"claim_id": "C0003", "role": "challenges", "contribution": "Null result in Trial 3."})
     data["derivation"]["claims_read"].append("C0003")
     res = av.validate_assertion_dict(data, claims_dir=fake_claims_dir)
     assert not res.ok
     assert any("established" in e and "challenges" in e for e in res.errors)
+
+
+def test_established_allows_explained_minority_challenge_with_preponderance(tmp_path: Path):
+    cdir = tmp_path / "claims" / "accepted"
+    cdir.mkdir(parents=True)
+    for cid, pmid in [("C0001", "PMID:10000001"), ("C0002", "PMID:10000002"), ("C0003", "PMID:10000003"), ("C0004", "PMID:10000004")]:
+        (cdir / f"{cid}.json").write_text(
+            json.dumps({"claim_id": cid, "status": "accepted", "source_pmid": pmid, "claim_text": f"Study {cid}."}),
+            encoding="utf-8",
+        )
+    data = _valid_established_assertion()
+    data["independent_study_count"] = 3
+    data["argument"] = [
+        {"claim_id": "C0001", "role": "supports", "contribution": "Independent cohort 1 (PMID:10000001) showed volumetric shrinkage."},
+        {"claim_id": "C0002", "role": "supports", "contribution": "Independent cohort 2 (PMID:10000002) replicated volumetric shrinkage."},
+        {"claim_id": "C0003", "role": "supports", "contribution": "Independent cohort 3 (PMID:10000003) confirmed durable partial responses."},
+        {
+            "claim_id": "C0004",
+            "role": "challenges",
+            "contribution": "Small retrospective adult subgroup (PMID:10000004) showed lower response rate, explained by adult age and shorter follow-up outside pediatric scope.",
+        },
+    ]
+    data["derivation"]["claims_read"] = ["C0001", "C0002", "C0003", "C0004"]
+    data["derivation"]["tools_run"][0]["returned_claim_ids"] = ["C0001", "C0002", "C0003", "C0004"]
+    res = av.validate_assertion_dict(data, claims_dir=cdir)
+    assert res.ok, res.errors
+
+    # Short/unexplained challenge contribution must still fail
+    data_short = copy.deepcopy(data)
+    data_short["argument"][3]["contribution"] = "Null in C0004."
+    res_short = av.validate_assertion_dict(data_short, claims_dir=cdir)
+    assert not res_short.ok
+    assert any("substantive explanation" in e for e in res_short.errors)
 
 
 def test_conflicting_verdict_passes_with_support_and_challenge(fake_claims_dir: Path):
