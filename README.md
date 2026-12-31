@@ -32,7 +32,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 <!-- STATS_START -->
 | 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
 |:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 41910 | 2430 | 1 | 5213 (~32.6%) | 2026-12-31 UTC |
+| 41911 | 2430 | 0 | 5213 (~32.6%) | 2026-12-31 UTC |
 <!-- STATS_END -->
 
 > **🧬 What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
@@ -84,7 +84,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 <!-- GRAPH_STATS_START -->
 | 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |
 |:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|
-| 60096 | 11869 | 207144 | 2444 | 162790 |
+| 60097 | 11869 | 207151 | 2444 | 162796 |
 <!-- GRAPH_STATS_END -->
 
 > **🕸️ What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, curated `Assertion` nodes, their source `Publication` nodes, and all biological entities.
