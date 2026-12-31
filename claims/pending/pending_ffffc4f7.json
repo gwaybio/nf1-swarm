@@ -12,8 +12,14 @@
   "source_year": 2022,
   "source_date": "2022-09-02",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "SEER 18 cohort (2000-2016), N=2,432 primary MPNST cases (ICD-O-3 9540, 9560, 9561; 1,274 MPNST-related deaths). Adjusted Cox proportional hazards models controlled for sex, race/ethnicity, CT-SES (Yost quintile), metastasis at diagnosis, tumor site, age at diagnosis, and treatment by surgery (radiation, grade, and tumor size excluded from main models due to missingness). SEER lacks NF1 status. Sub-analysis in cases with non-missing tumor size (almost 30% missing); exact HR not reported in full text (inaccessible table). Source: Discussion.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "SEER 18 cohort (2000-2016), N=2,432 primary MPNST cases (ICD-O-3 9540, 9560, 9561; 1,274 MPNST-related deaths). Adjusted Cox proportional hazards models controlled for sex, race/ethnicity, CT-SES (Yost quintile), metastasis at diagnosis, tumor site, age at diagnosis, and treatment by surgery (radiation, grade, and tumor size excluded from main models due to missingness). SEER lacks NF1 status. Sub-analysis in cases with non-missing tumor size (almost 30% missing); exact HR not reported in full text (inaccessible table). Source: Discussion. | Grounded by Otto (2026-12-31): claim-only (semantic_triple: null per DESIGN.md A7 — measured clinical survival/mortality association with tumor size >7 cm in SEER 18 Cox models has no faithful Layer 1 Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): Disease MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no single OBI term for Cox proportional hazards survival modeling), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB: claim-only clinical outcome (no applicable Layer 1 triple). Sources (accessed 2026-12-31): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; MONDO:0017827 verified), scripts/identifier_lookups.py (ECO/NCBITaxon), edge_constraints.yaml v2.2.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +32,17 @@
       "event": "extracted",
       "date": "2026-12-31",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-31",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
