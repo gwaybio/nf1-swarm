@@ -6046,3 +6046,4 @@
 | Janku et al. 2019 (Mol Cancer Ther) | 31015311 | 1 | 2026-12-31 | pending_6e551f9c |
 | Hou et al. (2022) | 35414426 | 9 | 2026-12-31 | be4671ba, ba43989c, 1e898afd, 41a7f414, 0f4b0ad3, fb9bc95f, 73baab15, 2b565c88, a4cfc2d9 |
 | Wilson et al. (2019) SLAS Technol | 30289729 | 11 | 2026-12-31 | 9832749c, 554b8c20, 14b7ec72, 5ea43b5b, 8882bc91, 23008699, 44eda86d, b2b19d33, 8b8f72de, fac53a70, e6d134f9 |
+| Yousefi M, Boross G, Weiss C et al. (2022) — Cancer Res | 35425962 | 12 | 2026-12-31 | fd100dce, 2068c14e, da19028e, 054fde60, 76e51691, c84043cc, 8411a16e, 497da599, 14c6a4fc, 0a7d58fc, 5ed9b866, fc7687f3 |
