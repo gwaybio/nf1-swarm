@@ -6049,3 +6049,4 @@
 | Yousefi M, Boross G, Weiss C et al. (2022) — Cancer Res | 35425962 | 12 | 2026-12-31 | fd100dce, 2068c14e, da19028e, 054fde60, 76e51691, c84043cc, 8411a16e, 497da599, 14c6a4fc, 0a7d58fc, 5ed9b866, fc7687f3 |
 | Goldhoff P et al. (2008) — Clin Cancer Res | 19047098 | 10 | 2026-12-31 | pending_5cca58ba, pending_dfd18600, pending_0041989a, pending_24ed8933, pending_d0e8a133, pending_94e90e25, pending_a9634a3a, pending_382b11af, pending_068a8364, pending_34a3469a |
 | Zhai et al. (2017) J Pathol | 28608929 | 5 | 2026-12-31 | pending_ba34529d, pending_650023f2, pending_3bce3a81, pending_5c7f30c4, pending_5a954c99 |
+| Elsensohn A, Shiu J, Grove N et al. (2018) Am J Surg Pathol | 29112020 | 3 | 2026-12-31 | 7f43b65c, 3952dae9, 957552aa |
