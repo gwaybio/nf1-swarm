@@ -6051,3 +6051,4 @@
 | Zhai et al. (2017) J Pathol | 28608929 | 5 | 2026-12-31 | pending_ba34529d, pending_650023f2, pending_3bce3a81, pending_5c7f30c4, pending_5a954c99 |
 | Elsensohn A, Shiu J, Grove N et al. (2018) Am J Surg Pathol | 29112020 | 3 | 2026-12-31 | 7f43b65c, 3952dae9, 957552aa |
 | Domingues AM, Moertel CL, Marcotte EL (2022) Cancer Epidemiol Biomarkers Prev | 35437584 | 12 | 2026-12-31 | 0c42b31e, 5a145f6e, 855a08a8, fb026401, 579a6a5e, b543280d, 61331b8e, 11c10e48, 86f87015, f7c20102, 93554e2b, ffffc4f7 |
+| Zhang S, Iyer S, Ran H et al. (2021) — Cancer Discov | 33158842 | 14 | 2026-12-31 | pending_3e347236, pending_c0368613, pending_ff31261f, pending_572fbe6a, pending_e01323cb, pending_9754d22a, pending_ec16de43, pending_ccbcf507, pending_8e18e38e, pending_e1ace178, pending_f0d5b76c, pending_84c615bd, pending_55da38c1, pending_5422a87b |
