@@ -6056,3 +6056,4 @@
 | Jiang et al. (2021) Oncogene | 34345017 | 21 | 2026-12-31 | a6099264, c1e50507, 700b1aa1, 9246e06f, 94f565b3, b1302712, 09c3c5bb, 891cd659, 5479abf7, 77985496, 2211653f, af985421, e6b7a374, 1bffdf25, ae452fab, ff50699c, 8795cee4, 9f75ae57, 24d86845, 25bb2edd, a7d2357c |
 | Moutal et al. (2019) Mol Neurobiol | 30915713 | 7 | 2026-12-31 | pending_addf3776, pending_0017afd7, pending_245711f9, pending_d37e14e4, pending_673ed8da, pending_012bf284, pending_2232747c |
 | Ma et al. (2018) Glia | 30306639 | 14 | 2026-12-31 | pending_0a63a419, pending_321291c0, pending_10752963, pending_4b865232, pending_00dd3de6, pending_8d821d35, pending_1c91882a, pending_c898a951, pending_0e3e504e, pending_f5c52b79, pending_4282c56a, pending_c232dd7b, pending_829961c2, pending_bd005888 |
+| Yamulla et al. (2020) Cell Rep | 32877668 | 3 | 2026-12-31 | pending_855e7d09, pending_827d6e60, pending_5c533c77 |
