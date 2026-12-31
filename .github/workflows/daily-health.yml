@@ -33,19 +33,16 @@ jobs:
         id: health
         run: |
           set +e
-          uv run python scientific-governance/claim-validation-harness/claim_validator.py | tee /tmp/pending_validation.log
-          pending_rc=${PIPESTATUS[0]}
-          uv run python scripts/validate_accepted_claims.py | tee /tmp/accepted_validation.log
-          accepted_rc=${PIPESTATUS[0]}
+          uv run python scientific-governance/claim-validation-harness/claim_validator.py | tee /tmp/claim_validation.log
+          validation_rc=${PIPESTATUS[0]}
           set -e
 
           echo "claim_count=$(find claims/accepted -name '*.json' | wc -l)" >> $GITHUB_OUTPUT
           echo "pending_count=$(find claims/pending -name '*.json' | wc -l)" >> $GITHUB_OUTPUT
-          echo "pending_validation=$(tail -1 /tmp/pending_validation.log)" >> $GITHUB_OUTPUT
-          echo "accepted_validation=$(tail -1 /tmp/accepted_validation.log)" >> $GITHUB_OUTPUT
+          echo "claim_validation=$(tail -1 /tmp/claim_validation.log)" >> $GITHUB_OUTPUT
 
-          if [ "$pending_rc" -ne 0 ] || [ "$accepted_rc" -ne 0 ]; then
-            echo "Claim validation failed (pending_rc=$pending_rc, accepted_rc=$accepted_rc)"
+          if [ "$validation_rc" -ne 0 ]; then
+            echo "Claim validation failed (rc=$validation_rc)"
             exit 1
           fi
 
@@ -59,8 +56,7 @@ jobs:
           echo "| Graph engine | LadybugDB |" >> $GITHUB_STEP_SUMMARY
           echo "| Accepted claims | ${{ steps.health.outputs.claim_count }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Pending claims | ${{ steps.health.outputs.pending_count }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| Pending claim validation | ${{ steps.health.outputs.pending_validation }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| Accepted claim validation | ${{ steps.health.outputs.accepted_validation }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Claim validation (all folders) | ${{ steps.health.outputs.claim_validation }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Run | [${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) |" >> $GITHUB_STEP_SUMMARY
 
   close-graphed-issues:
