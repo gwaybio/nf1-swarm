@@ -260,9 +260,27 @@ def validate_assertion_dict(
             f"Verdict '{verdict}' requires >= {min_chal} 'challenges' claim(s), got {roles_count['challenges']}."
         )
     if vrule.get("allow_unexplained_challenges") is False and roles_count["challenges"] > 0:
-        result.errors.append(
-            "Verdict 'established' cannot carry 'challenges' claims (use 'conflicting' or 'supported' with explicit limits)."
-        )
+        min_studies_chal = int(vrule.get("min_independent_studies_with_challenges", 3))
+        min_ratio = int(vrule.get("min_supports_to_challenges_ratio", 3))
+        min_expl_chars = int(vrule.get("min_challenge_explanation_chars", 40))
+        if study_count < min_studies_chal:
+            result.errors.append(
+                f"Verdict '{verdict}' with 'challenges' claims requires independent_study_count >= "
+                f"{min_studies_chal}, got {study_count} (use 'supported' or 'conflicting')."
+            )
+        if roles_count["supports"] < min_ratio * roles_count["challenges"]:
+            result.errors.append(
+                f"Verdict '{verdict}' with 'challenges' claims requires supports >= "
+                f"{min_ratio}x challenges ({roles_count['supports']} supports vs {roles_count['challenges']} challenges; "
+                "use 'supported' or 'conflicting')."
+            )
+        for entry in argument:
+            if entry.get("role") == "challenges" and len(str(entry.get("contribution") or "").strip()) < min_expl_chars:
+                result.errors.append(
+                    f"Verdict '{verdict}' requires every 'challenges' claim ({entry.get('claim_id')}) "
+                    f"to include a substantive explanation (>= {min_expl_chars} chars) of why the dissent "
+                    "is explained by scope, cohort, model, or design."
+                )
     if vrule.get("requires_still_open") and len(data["still_open"].strip()) < 15:
         result.errors.append("Verdict 'insufficient' requires a substantive 'still_open' explanation (>= 15 chars).")
 

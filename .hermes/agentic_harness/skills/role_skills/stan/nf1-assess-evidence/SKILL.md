@@ -24,7 +24,7 @@ Choose the weakest verdict the evidence allows, and justify it in the argument.
 
 | Verdict | What it requires |
 |---|---|
-| `established` | Replicated in genuinely independent studies, no unexplained contrary evidence |
+| `established` | Replicated in genuinely independent studies, no unexplained contrary evidence (minority `challenges` claims are permitted when `independent_study_count >= 3`, `supports >= 3x challenges`, and each `challenges` entry explains the scope, cohort, model, or power difference — aligned with GRADE/ClinGen) |
 | `supported` | More than one independent study agrees, limits named |
 | `conflicting` | Credible evidence on both sides, with the difference explained rather than averaged |
 | `refuted` | The weight of the evidence is against the proposition |
