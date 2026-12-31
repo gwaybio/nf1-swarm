@@ -1,3 +1,4 @@
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25840892-0284c7?style=plastic&labelColor=0f172a&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25840892)
 [![Open-Access Corpus](https://img.shields.io/badge/Open--Access%20NF1%20Corpus-100%25%20Processed-16a34a?style=plastic&labelColor=0f172a&logo=openaccess&logoColor=white)](literature/papers_by_access_stacked.png)
 [![Explore 3D Graph](https://img.shields.io/badge/Explore-3D%20Knowledge%20Graph-7c3aed?style=plastic&labelColor=0f172a&logo=wikidata&logoColor=white)](https://gwaybio.github.io/nf1-swarm/graph.html)
 [![NF1 Block City](https://img.shields.io/badge/Overworld-NF1%20Block%20City%20%283D%2FVR%29-d97706?style=plastic&labelColor=0f172a&logo=threedotjs&logoColor=white)](https://gwaybio.github.io/nf1-swarm/city.html)
@@ -8,7 +9,7 @@
 
 An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1) biology and clinical outcomes into an auditable, evidence-graded, traversable knowledge graph.
 
-> **🎉 Milestone — Full Open-Access Corpus Complete:** We have finished processing the **entire Open-Access NF1 primary literature** (`5,193+` papers, `41,770+` accepted claims). Next up: running all paywalled articles.
+> **🎉 Milestone — Full Open-Access Corpus Complete (`v1.0`):** We have finished processing the **entire Open-Access & PMC Author Manuscript NF1 literature** (`5,213+` papers, `41,910` accepted claims, `1,129` accepted Assertions; Zenodo DOI: [10.5281/zenodo.25840892](https://doi.org/10.5281/zenodo.25840892)). Next up: running all paywalled articles.
 
 ## Explore & Contribute
 
