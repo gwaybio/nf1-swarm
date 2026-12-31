@@ -6050,3 +6050,4 @@
 | Goldhoff P et al. (2008) — Clin Cancer Res | 19047098 | 10 | 2026-12-31 | pending_5cca58ba, pending_dfd18600, pending_0041989a, pending_24ed8933, pending_d0e8a133, pending_94e90e25, pending_a9634a3a, pending_382b11af, pending_068a8364, pending_34a3469a |
 | Zhai et al. (2017) J Pathol | 28608929 | 5 | 2026-12-31 | pending_ba34529d, pending_650023f2, pending_3bce3a81, pending_5c7f30c4, pending_5a954c99 |
 | Elsensohn A, Shiu J, Grove N et al. (2018) Am J Surg Pathol | 29112020 | 3 | 2026-12-31 | 7f43b65c, 3952dae9, 957552aa |
+| Domingues AM, Moertel CL, Marcotte EL (2022) Cancer Epidemiol Biomarkers Prev | 35437584 | 12 | 2026-12-31 | 0c42b31e, 5a145f6e, 855a08a8, fb026401, 579a6a5e, b543280d, 61331b8e, 11c10e48, 86f87015, f7c20102, 93554e2b, ffffc4f7 |
