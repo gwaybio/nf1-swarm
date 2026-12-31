@@ -10,7 +10,23 @@
   "source_tier": "primary",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231366",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,17 +36,22 @@
       "event": "extracted",
       "date": "2026-12-31",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-31",
+      "agent": "otto"
     }
   ],
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0003583",
   "variant": null,
   "pending_id": "44eda86d",
   "claim_text": "The MEK inhibitor TAK-733 was inactive in NF1-deficient human glioblastoma oncosphere Br23C cells in an Alamar Blue viability assay, preventing calculation of an IC50.",
@@ -43,5 +64,5 @@
   "cell_line": "Br23C",
   "tissue": "brain",
   "assay": "alamarBlue cell viability assay",
-  "notes": "Single Agent Follow up Screening (0.005 to 10 uM, 6 replicates, readings every 48 hours due to slow growth, normalized to DMSO control; Supplemental Figure 2). Br23C carries NF1 I526S (Table 1) and lacks NF1 protein by western blot (Figure 1B, Table 2)."
+  "notes": "Single Agent Follow up Screening (0.005 to 10 uM, 6 replicates, readings every 48 hours due to slow growth, normalized to DMSO control; Supplemental Figure 2). Br23C carries NF1 I526S (Table 1) and lacks NF1 protein by western blot (Figure 1B, Table 2). | Grounded by Otto on 2026-12-31 (claim-only: semantic_triple=null — in vitro single-cell-line inactivity observation in Br23C alamarBlue viability assay; BENEFICIAL_IN_MODELS_OF is reserved for in vivo preclinical efficacy). Entities: CHEBI:231366 (TAK-733), MONDO:0018177 (glioblastoma), NCBIGene:4763 (NF1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0003583 (cell viability assay); cell_line_id left null because Br23C has no Cellosaurus accession. RTX-KG2c check: 0 direct edges for CHEBI:231366 -> MONDO:0018177. Sources: SRI Name Resolver & Node Normalizer, EBI OLS4 (MONDO, UBERON, OBI, ECO), Cellosaurus REST API, and RTX-KG2c PloverDB (accessed 2026-12-31)."
 }

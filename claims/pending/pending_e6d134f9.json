@@ -8,9 +8,37 @@
   "source_date": "2019-02-01",
   "status": "pending",
   "source_tier": "primary",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "pictilisib",
+    "subject_id": "CHEBI:65326",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:65326",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_VT33",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,13 +48,18 @@
       "event": "extracted",
       "date": "2026-12-31",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-31",
+      "agent": "otto"
     }
   ],
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_VT33",
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +76,5 @@
   "cell_line": "JHH-520",
   "tissue": "brain",
   "assay": "orthotopic intracranial xenograft survival assay",
-  "notes": "Animal Drug Efficacy Studies: 4-6 week female athymic nude mice (NCI-Frederick) intracranially implanted with 500,000 human JHH-520 cells; oral gavage initiated day 7 post-implantation (Figure 4A; paper states only PD0325901 alone and GDC-0941 plus PD0325901 significantly improved MST over control). JHH-520 carries NF1 Hom Del (Table 1) and lacks NF1 protein (Figure 1B)."
+  "notes": "Animal Drug Efficacy Studies: 4-6 week female athymic nude mice (NCI-Frederick) intracranially implanted with 500,000 human JHH-520 cells; oral gavage initiated day 7 post-implantation (Figure 4A; paper states only PD0325901 alone and GDC-0941 plus PD0325901 significantly improved MST over control). JHH-520 carries NF1 Hom Del (Table 1) and lacks NF1 protein (Figure 1B). | Grounded by Otto on 2026-12-31. Triple: CHEBI:65326 (pictilisib / GDC-0941) BENEFICIAL_IN_MODELS_OF MONDO:0018177 (glioblastoma), result_polarity=negative. Related: NCBIGene:4763 (NF1), CVCL_VT33 (JHH-520). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_VT33 (JHH-520), tissue_id=UBERON:0000955 (brain); assay_id left null (no exact OBI term for orthotopic intracranial xenograft survival assay). RTX-KG2c check: 0 direct edges for CHEBI:65326 -> MONDO:0018177. Sources: SRI Name Resolver & Node Normalizer, EBI OLS4 (MONDO, UBERON, ECO), Cellosaurus REST API, and RTX-KG2c PloverDB (accessed 2026-12-31)."
 }
