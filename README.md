@@ -63,7 +63,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 
 | ✅ Established | 📈 Supported | ⚖️ Conflicting | ❌ Refuted | 🔍 Insufficient (Gaps) | 📊 Accepted | ⏳ Pending | 🚫 Rejected |
 |:--------------:|:------------:|:--------------:|:----------:|:----------------------:|:-----------:|:----------:|:-----------:|
-| 5 | 165 | 33 | 7 | 919 | 1129 | 0 | 52 |
+| 33 | 137 | 33 | 7 | 919 | 1129 | 0 | 52 |
 
 > **💡 What is an assertion?** An evidence-graded synthesis answering one scientific question by weighing all relevant accepted claims across independent studies — including null and contradictory results — with an explicit scope and verdict.
 >
