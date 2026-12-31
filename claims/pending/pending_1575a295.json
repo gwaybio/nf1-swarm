@@ -13,9 +13,32 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Seven of 16 samples of PMF had loss and/or gain of genomic material. Notably, five of the nine cases of PMF with no JAK2 mutations had genomic alterations including deletion involving RB1 (13q14) (PMF case #29, #84 and #287); deletion involving NF1 (17q11) (PMF case #485), duplication of 8q21.3, duplication of 9q21.11-qter, duplication of 4q28.1-qter, deletion of 12p13 and deletion of 4q24.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "primary myelofibrosis",
+    "object_id": "MONDO:0009692",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0009692",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3717",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,23 +47,28 @@
       "event": "extracted",
       "date": "2026-12-31",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-31",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "neutrophil",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000775",
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "GeneChip Human mapping 50k array XbaI 240 SNP-chip; quantitative genomic PCR",
   "assay_id": null,
   "variant": null,
-  "notes": "Assay context from Materials and Methods: peripheral blood neutrophil DNA from 43 MPD patients (10 PV, 17 ET, 16 PMF) analyzed on Affymetrix GeneChip Human Mapping 50K XbaI 240 SNP-chip. Results ('Chromosomal duplications and deletions in MPDs') also states: 'Deletions of NF1 and RB1 were also confirmed by quantitative genomic PCR (Supplement Figure).' Minor internal count discrepancy in paper: Methods ('Clinical samples and DNA preparation') reports 10 JAK2V617F-negative and 6 JAK2V617F-positive PMF cases, whereas Results refers to 'nine cases of PMF with no JAK2 mutations'. Table 1 and Supplement Figure were not included in the extracted full text."
+  "notes": "Assay context from Materials and Methods: peripheral blood neutrophil DNA from 43 MPD patients (10 PV, 17 ET, 16 PMF) analyzed on Affymetrix GeneChip Human Mapping 50K XbaI 240 SNP-chip. Results ('Chromosomal duplications and deletions in MPDs') also states: 'Deletions of NF1 and RB1 were also confirmed by quantitative genomic PCR (Supplement Figure).' Minor internal count discrepancy in paper: Methods ('Clinical samples and DNA preparation') reports 10 JAK2V617F-negative and 6 JAK2V617F-positive PMF cases, whereas Results refers to 'nine cases of PMF with no JAK2 mutations'. Table 1 and Supplement Figure were not included in the extracted full text. Grounding (otto, 2026-12-31): NF1=NCBIGene:4763 (nf1_core_cache + SRI Node Normalizer), primary myelofibrosis=MONDO:0009692 (SRI Name Resolver + Node Normalizer), JAK2=NCBIGene:3717 (SRI Name Resolver + Node Normalizer); context organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000775 (neutrophil), tissue_id=UBERON:0000178 (blood), evidence_type=ECO:0000180 (clinical study evidence) verified via identifier_lookups.py (OLS4/NCBI); assay_id left null (multi-assay: SNP-chip + quantitative genomic PCR). RTX-KG2 edge check (NCBIGene:4763|MONDO:0009692, 2026-12-31): 0 matches."
 }
