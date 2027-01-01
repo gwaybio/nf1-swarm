@@ -9,7 +9,7 @@
 
 An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1) biology and clinical outcomes into an auditable, evidence-graded, traversable knowledge graph.
 
-> **🎉 Milestone — Full Open-Access Corpus Complete (`v1.0`):** We have finished processing the **entire Open-Access & PMC Author Manuscript NF1 literature** (`5,213+` papers, `41,910` accepted claims, `1,129` accepted Assertions; Zenodo DOI: [10.5281/zenodo.25840892](https://doi.org/10.5281/zenodo.25840892)). Next up: running all paywalled articles.
+> **🎉 Milestone — Full Open-Access Corpus Complete (`v1.0`):** We have finished processing the **entire Open-Access & PMC Author Manuscript NF1 literature** (`5,213+` papers, `41,911` accepted claims, `1,129` accepted Assertions; Zenodo DOI: [10.5281/zenodo.25840892](https://doi.org/10.5281/zenodo.25840892)). Next up: running all paywalled articles.
 
 ## Explore & Contribute
 

@@ -4,13 +4,13 @@ title: "nf1-swarm"
 abstract: >
   An agentic AI swarm that compiles the known history of NF1
   (Neurofibromatosis type 1) biology and clinical outcomes into a
-  structured, traversable knowledge graph (LadybugDB primary, Neo4j
-  secondary mirror). The pipeline uses a multi-agent team (Graude, Dirk,
-  Otto, Archie, Stan, Kim, Rey, Agnes, Emily, Milo) to read primary
-  literature, extract structured claims with verbatim quotes, ground
-  entities to canonical ontology identifiers, curate claims through
-  PI-level review, rebuild the derived graphs deterministically, and
-  derive evidence-graded Assertions.
+  structured, traversable embedded LadybugDB knowledge graph. The pipeline
+  uses a multi-agent team (Graude, Dirk, Otto, Archie, Stan, Kim, Rey,
+  Agnes, Emily, Milo) to read primary literature, extract structured claims
+  with verbatim quotes, ground entities to canonical ontology identifiers,
+  curate claims through PI-level review, rebuild the derived graph
+  deterministically, mine open scientific questions, and derive
+  evidence-graded Assertions.
 authors:
   - family-names: Way
     given-names: Gregory
@@ -36,7 +36,6 @@ keywords:
   - biomedical NLP
   - literature mining
   - LadybugDB
-  - Neo4j
   - Model Context Protocol
 
 references:
@@ -399,11 +398,69 @@ references:
     notes: >
       Adaptive budgeted forgetting framework: scores memory entries by recency,
       frequency, and semantic alignment; enforces constrained selection under a
-      fixed budget. Formalizes an importance scoring function; background for a
-      future dreaming design (issue #176). Key insight: importance-driven forgetting (combining temporal
-      decay + access frequency + semantic signals) outperforms naive time-based
-      or LRU eviction. NF1-core proximity (Gene/Protein/Pathway nodes,
-      evidence_strength >= 4) used as the semantic alignment signal in our implementation.
+      fixed budget. Reviewed during the issue #176 memory-consolidation
+      evaluation before the swarm retired offline dreaming in favor of live git
+      and GitHub issue queries (issue #176, closed).
+
+  # ── Evidence grading & clinical validity ───────────────────────────────────
+
+  - type: article
+    title: "Evaluating the Clinical Validity of Gene-Disease Associations: An Evidence-Based Framework Developed by the Clinical Genome Resource"
+    abbreviation: "ClinGen"
+    authors:
+      - family-names: Strande
+        given-names: Natasha T.
+      - family-names: Riggs
+        given-names: Erin Rooney
+      - family-names: Buchanan
+        given-names: Adam H.
+      - family-names: Berg
+        given-names: Jonathan S.
+    year: 2017
+    journal: "American Journal of Human Genetics"
+    volume: "100"
+    issue: "6"
+    pages: "895-906"
+    identifiers:
+      - type: doi
+        value: "10.1016/j.ajhg.2017.04.015"
+    notes: >
+      Defines categorical gene-disease clinical validity verdicts (Definitive,
+      Strong, Moderate, Limited, Disputed, Refuted) anchored on independent
+      replication without unexplained contradiction. Directly informs the
+      Assertion verdict rubric in assertion_contract.yaml.
+
+  - type: article
+    title: "GRADE: an emerging consensus on rating quality of evidence and strength of recommendations"
+    abbreviation: "GRADE"
+    authors:
+      - family-names: Guyatt
+        given-names: Gordon H.
+      - family-names: Oxman
+        given-names: Andrew D.
+      - family-names: Vist
+        given-names: Gunn E.
+      - family-names: Kunz
+        given-names: Regina
+      - family-names: Falck-Ytter
+        given-names: Yngve
+      - family-names: Alonso-Coello
+        given-names: Pablo
+      - family-names: Schünemann
+        given-names: Holger J.
+    year: 2008
+    journal: "BMJ"
+    volume: "336"
+    issue: "7650"
+    pages: "924-926"
+    identifiers:
+      - type: doi
+        value: "10.1136/bmj.39489.470347.AD"
+    notes: >
+      Establishes that only unexplained inconsistency downgrades certainty of
+      evidence; scope- or design-explained heterogeneity does not prevent high
+      certainty. Directly informs the PR #11412 calibration of the established
+      Assertion verdict.
 
   - type: software
     title: "Git as RAG — Curated Retrieval as Long-Term Memory for AI Agents"

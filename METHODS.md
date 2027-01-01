@@ -11,17 +11,18 @@ pipeline and situates our approach relative to the state of the art.
 
 The extraction protocol follows FETA (First Extract, Tag Afterwards) [1].
 
-Stage 1 (Dirk) identifies candidate claim sentences from full text (PubMed/PMC
-Open Access XML or local PDFs) using heuristic pattern matching followed by LLM
-review. For scanned historical PDFs lacking selectable text, extraction runs
-through `marker-pdf` OCR, and Archie can audit disputed quotes or numbers
-directly against rendered PDF page images. No ontology grounding happens at
-Stage 1 — LLMs hallucinate ontology identifiers when asked to extract and ground
-simultaneously [1].
+Stage 1 (Dirk) identifies candidate claim sentences from full text via an
+ordered fallback chain (`literature/fetcher.py`): local PDFs, PubMed Central
+Open Access XML and **PMC Author Manuscripts (NIHMS)** via NCBI `efetch`,
+Europe PMC `fullTextXML`, and Unpaywall PDFs. For scanned historical PDFs
+lacking selectable text, extraction runs through `marker-pdf` OCR, and Archie
+can audit disputed quotes or numbers directly against rendered PDF page images.
+No ontology grounding happens at Stage 1 — LLMs hallucinate ontology
+identifiers when asked to extract and ground simultaneously [1].
 
 Stage 2 (Otto) grounds each extracted entity to a canonical CURIE using the
 **SRI Name Resolver** and **SRI Node Normalizer** — constrained by the
-priority-ordered Biolink/RTX-KG2/Monarch prefix allowlists in
+priority-ordered Biolink/RTX-KG2/Monarch/HPO [10] prefix allowlists in
 `scientific-governance/scientific-claim-rules/node_schemas.yaml` (v2.1) —
 alongside **RTX-KG2 TRAPI** [3] for edge-existence and corroborating source-count
 checks, with a self-verification step to confirm every CURIE resolves to the
@@ -84,9 +85,11 @@ any CURIE deprecations or ontology term merges.
 An Assertion is the best current answer to one scientific question, drawn from the accepted claims that bear on it.
 It carries a conclusion, the scope it holds in, a verdict saying how sure we are, the argument, and the claims behind it.
 The verdict is one of `established`, `supported`, `conflicting`, `refuted` or `insufficient`, and Stan chooses the weakest one the evidence allows.
-This follows the practice of curated resources that bound a question first and then grade the evidence against it, rather than searching for conclusions that happen to span papers: ClinGen scores a gene-disease relationship, and CIViC scopes an Assertion around a molecular profile, disease and clinical significance.
+This follows the practice of curated resources that bound a question first and then grade the evidence against it, rather than searching for conclusions that happen to span papers: ClinGen [11] scores a gene-disease relationship, GRADE [12] downgrades certainty only for *unexplained* inconsistency, and CIViC scopes an Assertion around a molecular profile, disease and clinical significance.
+Under `assertion_contract.yaml`, `established` requires replication across genuinely independent studies (`>= 2` with zero `challenges`; or `>= 3` with `supports >= 3x challenges` when every minority `challenges` entry carries a substantive explanation of the scope, cohort, model, or power difference, independently verified by Agnes).
 
-Questions come from three places: Gregory or Graude asks one, a paper's discussion names what remains unknown, or the corpus itself shows two studies of the same thing disagreeing.
+Questions come from three places: Gregory or Graude asks one, a paper's Discussion/Conclusion names what remains unknown (mined verbatim into the git-native backlog `questions/backlog.jsonl` and `questions/mined_papers.csv` during extraction or via `scripts/workflows/mine_closed_discussions.py`, inspired by GAPMAP [4]), or the corpus itself shows two studies of the same thing disagreeing.
+Otto curates raw questions (`nf1-curate-questions`) by grounding target entities to CURIEs, merging near-duplicates, dropping non-falsifiable or already-answered items, and scoring corpus readiness (`corpus_claim_count` and `corpus_pmid_count` via `scripts/question_queue.py score-readiness`).
 A question the evidence cannot answer is recorded as a gap rather than answered weakly.
 Stan builds a baseline set in waves across the accepted claims, and adds to it in response to questions or new claims.
 He finds claims with `scripts/group_claims.py`, by text search, shared entities, study, graph paths, similarity or clustering, and records the method, arguments and commit with each Assertion.
@@ -106,7 +109,7 @@ State plausible alternatives and what remains unresolved, without assessing lite
 Stan returns proposed Assertions; Agnes, who did not write them, judges whether the conclusion follows, whether the scope and verdict match the evidence, and whether it duplicates one already accepted.
 Two Assertions are the same when their conclusion and scope match, whatever claims or wording they use.
 Accepted Assertions live under `assertions/accepted/<verdict>/A####.json` (and rejected ones under `assertions/rejected/AR####.json`), validated against `assertions/schema.json` and `scientific-governance/scientific-claim-rules/assertion_contract.yaml` and compiled into LadybugDB via `scripts/assertion_graph.py`.
-Reconsider an Assertion when the question or its claims change.
+Reconsider an Assertion when the question or its claims change: `scripts/check_assertion_staleness.py` detects accepted Assertions whose grounded CURIEs have gained new accepted claims/PMIDs since their pinned `corpus_commit`, enabling targeted `claim_update` audits and explicit `supersedes` / `superseded_by` lineage without overwriting prior verdicts.
 
 Publication bias remains a concern [7,8,9], but neither a DOI threshold nor a
 shared triple selects a statistical model. This review does not pool estimates,
@@ -143,3 +146,7 @@ Full citation metadata for all referenced works is in `CITATION.cff`.
 9. Langan D et al. "Rethinking publication bias analysis methods in clinical meta-analyses." PMC13244164 (2026).
 
 10. Gargano MA et al. "The Human Phenotype Ontology in 2024." *Nucleic Acids Research* 2024. DOI: [10.1093/nar/gkad1005](https://doi.org/10.1093/nar/gkad1005)
+
+11. Strande NT, Riggs ER, Buchanan AH, Berg JS et al. "Evaluating the Clinical Validity of Gene-Disease Associations: An Evidence-Based Framework Developed by the Clinical Genome Resource." *American Journal of Human Genetics* 2017;100(6):895–906. DOI: [10.1016/j.ajhg.2017.04.015](https://doi.org/10.1016/j.ajhg.2017.04.015)
+
+12. Guyatt GH, Oxman AD, Vist GE, Kunz R, Falck-Ytter Y, Alonso-Coello P, Schünemann HJ. "GRADE: an emerging consensus on rating quality of evidence and strength of recommendations." *BMJ* 2008;336(7650):924–926. DOI: [10.1136/bmj.39489.470347.AD](https://doi.org/10.1136/bmj.39489.470347.AD)
