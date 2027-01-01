@@ -32,7 +32,7 @@ Whether you're an NF1 researcher, clinician, patient, student, or developer, you
 <!-- STATS_START -->
 | 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
 |:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 41911 | 2430 | 0 | 5213 (~32.6%) | 2026-12-31 UTC |
+| 41911 | 2430 | 0 | 5213 (~32.6%) | 2027-01-01 UTC |
 <!-- STATS_END -->
 
 > **🧬 What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
