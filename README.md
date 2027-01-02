@@ -146,6 +146,8 @@ Compiling an entire disease's primary literature at quote-level, ontology-ground
 Scientific trust comes from the harness around the agents, not from trusting any single model output.
 `nf1-swarm` enforces rigor across four coupled harnesses: **GitHub**, **claim derivation**, **graph construction**, and **Assertion synthesis**.
 
+![nf1-swarm open-access ingestion and 10-agent curation workflow](docs/workflow_overview.png)
+
 ### 1. Harnessing GitHub as the operational backbone
 
 GitHub is not just storage — it is the swarm's execution ledger, concurrency boundary, and governance plane:
@@ -155,8 +157,6 @@ GitHub is not just storage — it is the swarm's execution ledger, concurrency b
 - **Path-scoped governance and automation:** Pre-push hooks (`scripts/refuse_main_push.sh`) block direct pushes to `main` on human-owned rules, schemas, or agent-harness files, enforcing PR review where policy lives while letting validated claims flow directly to `main`. GitHub Actions runs continuous validation, daily stats, scope-drift checks, nightly graphed-issue closing, weekly MCP oracle benchmarks, and Pages deployment.
 
 ### 2. Harnessing claim derivation
-
-![nf1-swarm architecture](docs/architecture.png)
 
 Claims pass sequentially through a four-stage derivation and verification pipeline:
 
@@ -169,8 +169,6 @@ Claims pass sequentially through a four-stage derivation and verification pipeli
 - **Property graph ([LadybugDB](https://github.com/LadybugDB/ladybug)):** Accepted claims and curated Assertions are compiled into **14 node types** (`Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `Assertion`, `CellLine`, `AnimalModel`, `Dataset`) and **19 typed Biolink relationship types** plus `CITES_CLAIM` and `SUPERSEDES` provenance edges governed by `scientific-governance/scientific-claim-rules/`. *Why this is essential:* unlike flat tables or embedding-only vector stores, a native property graph supports exact multi-hop mechanistic traversal (e.g., *Drug* → *Pathway* → *Gene* → *CellType* → *Phenotype*) with full claim-level provenance on every edge. **Kim** deterministically builds and verifies the single-file embedded LadybugDB graph (`knowledge-graph/nf1_kg.lbug`, with BM25 full-text search and all 14 verification checks in ~35–40s, zero Docker) via `scripts/build_ladybug.py`. Closing completed `[DIRK]` issues runs nightly at 1:00 AM MST (`08:00 UTC`) in `.github/workflows/daily-health.yml` via `scripts/close_graphed_issues.py` (politely paced at up to 250 issues/night with automatic secondary rate-limit abort).
 
 ### 4. Harnessing Assertions
-
-![nf1-swarm Assertion Harness](docs/assertion_harness.png)
 
 If accepted **Claims** are the genomic *exons* of the NF1 literature (atomic, paper-level facts), **Assertions** are the spliced *transcripts*: curated, question-level scientific answers synthesized across multiple accepted claims. Because cross-paper synthesis has different failure modes than single-paper extraction (cherry-picking, citing unverified claims, fabricating PMIDs, or hiding uncertainty behind arbitrary numeric scores), Assertions run through their own dedicated harness:
 
