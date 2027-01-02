@@ -141,6 +141,12 @@ Compiling an entire disease's primary literature at quote-level, ontology-ground
 1. **An auditable NF1 research oracle:** Queryable across genes, proteins, pathways, mutations, cell types, animal models, phenotypes, and drugs — returning exact papers, verbatim quotes, evidence grades, negative results, and documented contradictions.
 2. **Translational inference & gap mapping:** Connects molecular mechanisms to clinical outcomes in one standardized graph so researchers and tools can trace cross-scale paths, prioritize candidate therapies, and map verified NF1 knowledge gaps ([GAPMAP, Salem et al., 2025](https://arxiv.org/abs/2510.25055)).
 
+### Watch: The MEK Inhibitor Translational Bridge (1990–2025)
+
+[![Watch: The MEK Inhibitor Translational Bridge in NF1 (1990–2025)](docs/meki_bridge_thumb.png)](https://www.youtube.com/watch?v=XpEkT22cftE)
+
+*35 years of open-access NF1 research traced through the knowledge graph — from 1990 NF1 gene cloning to FDA approval of selumetinib (2020) and mirdametinib (2025). Can this graph reveal existing bridges, or guide the experiments to build new ones?*
+
 ## The harnessing system
 
 Scientific trust comes from the harness around the agents, not from trusting any single model output.
